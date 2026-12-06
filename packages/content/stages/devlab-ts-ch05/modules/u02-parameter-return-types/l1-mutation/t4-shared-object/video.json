@@ -1,0 +1,417 @@
+{
+  "schema": 2,
+  "summary": [
+    "record と loan は同じ貸出記録を指します。",
+    "renewalsLeft から 1 を引いて書き戻します。",
+    "呼び出し元から残り 1 回を読めます。"
+  ],
+  "brief": {
+    "goal": "`{ renewalsLeft: 2 }` を受け取る関数で `loan.renewalsLeft -= 1` と書き、呼び出し元から残り 1 回を読める。",
+    "stuck": "残り回数の欄への代入と、引数への別の貸出記録の代入を混同する。",
+    "points": ["貸出記録の renewalsLeft に減らした回数を書き戻す。"],
+    "leaveOut": ["延長回数がゼロのときの制御", "任意のキーを使った読み書き"]
+  },
+  "scenes": [
+    {
+      "id": "loan-before-renewal",
+      "kind": "code",
+      "role": "example",
+      "title": "延長を受け付ける前の貸出記録",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数に型注釈が書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        }
+      ],
+      "code": [
+        "function useRenewal(loan: { renewalsLeft: number }): void {",
+        "  loan.renewalsLeft -= 1;",
+        "}",
+        "const record = { renewalsLeft: 2 };",
+        "useRenewal(record);",
+        "console.log(record.renewalsLeft);"
+      ],
+      "show": [3],
+      "panel": {
+        "kind": "values",
+        "items": ["record"]
+      },
+      "beats": [
+        {
+          "say": "窓口が持っているのは、この本の貸出記録です。",
+          "part": {
+            "line": 3,
+            "text": "record"
+          },
+          "set": {
+            "record": "{ renewalsLeft: 2 }"
+          }
+        },
+        {
+          "say": "貸出期限は、あと 2 回延ばせます。",
+          "speech": "貸出期限は、あと二回延ばせます。",
+          "part": {
+            "line": 3,
+            "text": "2"
+          }
+        },
+        {
+          "say": "今回、窓口で延長を 1 回受け付けます。",
+          "part": {
+            "line": 4,
+            "text": "useRenewal"
+          },
+          "type": [4]
+        },
+        {
+          "say": "次にこの欄を読むと、残りは何回でしょうか。",
+          "part": {
+            "line": 5,
+            "text": "renewalsLeft"
+          },
+          "type": [5]
+        }
+      ]
+    },
+    {
+      "id": "subtract-from-loan-field",
+      "kind": "code",
+      "role": "syntax",
+      "title": "貸出記録の残り回数を書き換える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "その変数を別の変数に代入したとき、オブジェクトがコピーされて新たなオブジェクトが作られるのではなく、異なる変数から同じオブジェクトを参照します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        }
+      ],
+      "code": [
+        "function useRenewal(loan: { renewalsLeft: number }): void {",
+        "  loan.renewalsLeft -= 1;",
+        "}",
+        "const record = { renewalsLeft: 2 };",
+        "useRenewal(record);",
+        "console.log(record.renewalsLeft);"
+      ],
+      "show": [0, 2, 3, 4],
+      "panel": {
+        "kind": "values",
+        "items": ["record", "loan"]
+      },
+      "beats": [
+        {
+          "say": "呼び出しでは record を渡します。",
+          "speech": "呼び出しではレコードを渡します。",
+          "part": {
+            "line": 4,
+            "text": "record"
+          },
+          "set": {
+            "record": "{ renewalsLeft: 2 }"
+          }
+        },
+        {
+          "say": "loan も同じ貸出記録を指します。",
+          "speech": "ローンも同じ貸出記録を指します。",
+          "part": {
+            "line": 0,
+            "text": "loan"
+          },
+          "set": {
+            "loan": "{ renewalsLeft: 2 }"
+          }
+        },
+        {
+          "say": "残り回数の欄から、今回使った 1 を引きます。",
+          "speech": "残り回数の欄から、今回使った一を引きます。",
+          "part": {
+            "line": 1,
+            "text": "-= 1"
+          },
+          "type": [1]
+        },
+        {
+          "say": "引いた結果を、同じ欄に書き戻します。",
+          "part": {
+            "line": 1,
+            "text": "loan.renewalsLeft"
+          },
+          "set": {
+            "loan": "{ renewalsLeft: 1 }",
+            "record": "{ renewalsLeft: 1 }"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-renewal-write-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "残り回数を減らす行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "したがって、仮引数に値を代入しても関数呼び出し元には影響しません。"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        }
+      ],
+      "code": [
+        "function useRenewal(loan: { renewalsLeft: number }): void {",
+        "// A",
+        "  loan = { renewalsLeft: 1 };",
+        "// B",
+        "  loan.renewalsLeft -= 1;",
+        "// C",
+        "  loan.renewalsLeft = 2;",
+        "}",
+        "const record = { renewalsLeft: 2 };",
+        "useRenewal(record);"
+      ],
+      "show": [0, 7, 8, 9],
+      "beats": [
+        {
+          "say": "呼び出し元から残り 1 回を読める行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-renewal-write-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "残り回数を減らす行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "したがって、仮引数に値を代入しても関数呼び出し元には影響しません。"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        }
+      ],
+      "code": [
+        "function useRenewal(loan: { renewalsLeft: number }): void {",
+        "// A",
+        "  loan = { renewalsLeft: 1 };",
+        "// B",
+        "  loan.renewalsLeft -= 1;",
+        "// C",
+        "  loan.renewalsLeft = 2;",
+        "}",
+        "const record = { renewalsLeft: 2 };",
+        "useRenewal(record);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、引数に別の貸出記録を入れます。",
+          "speech": "エーは、引数に別の貸出記録を入れます。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、同じ記録の回数を一つ減らします。",
+          "speech": "ビーは、同じ記録の回数を一つ減らします。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、同じ欄に元の回数である二を書きます。",
+          "speech": "シーは、同じ欄に元の回数である二を書きます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reassigned-loan-record",
+      "kind": "code",
+      "role": "explain",
+      "title": "貸出記録を引数に入れ直した場合",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "その変数を別の変数に代入したとき、オブジェクトがコピーされて新たなオブジェクトが作られるのではなく、異なる変数から同じオブジェクトを参照します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "したがって、仮引数に値を代入しても関数呼び出し元には影響しません。"
+        }
+      ],
+      "code": [
+        "function useRenewal(loan: { renewalsLeft: number }): void {",
+        "  loan = { renewalsLeft: 1 };",
+        "}",
+        "const record = { renewalsLeft: 2 };",
+        "useRenewal(record);",
+        "console.log(record.renewalsLeft);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["record", "loan"]
+      },
+      "beats": [
+        {
+          "say": "同じ貸出記録で、引数への代入を試します。",
+          "part": {
+            "line": 3,
+            "text": "{ renewalsLeft: 2 }"
+          },
+          "set": {
+            "record": "{ renewalsLeft: 2 }"
+          }
+        },
+        {
+          "say": "呼ばれた直後の loan は同じ記録を指します。",
+          "speech": "呼ばれた直後のローンは同じ記録を指します。",
+          "part": {
+            "line": 0,
+            "text": "loan"
+          },
+          "set": {
+            "loan": "{ renewalsLeft: 2 }"
+          }
+        },
+        {
+          "say": "引数だけが残り 1 回の別の記録を指します。",
+          "part": {
+            "line": 1,
+            "text": "loan ="
+          },
+          "set": {
+            "loan": "{ renewalsLeft: 1 }"
+          }
+        },
+        {
+          "say": "呼び出し元が読むのは、残り 2 回の元の記録です。",
+          "part": {
+            "line": 5,
+            "text": "record.renewalsLeft"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-remaining-renewals",
+      "kind": "code",
+      "role": "apply",
+      "title": "窓口で更新後の残り回数を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        },
+        {
+          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
+          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
+        }
+      ],
+      "code": [
+        "function useRenewal(loan: { renewalsLeft: number }): void {",
+        "  loan.renewalsLeft -= 1;",
+        "}",
+        "const record = { renewalsLeft: 2 };",
+        "useRenewal(record);",
+        "console.log(record.renewalsLeft);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "useRenewal(record)",
+            "result": "1",
+            "note": "呼び出し後の残り回数"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "窓口から、残り 2 回の貸出記録を渡します。",
+          "part": {
+            "line": 4,
+            "text": "record"
+          }
+        },
+        {
+          "say": "今度は残り回数の欄から 1 を引きます。",
+          "part": {
+            "line": 1,
+            "text": "-= 1"
+          }
+        },
+        {
+          "say": "書き戻した先は、窓口と共有する記録です。",
+          "part": {
+            "line": 1,
+            "text": "loan.renewalsLeft"
+          }
+        },
+        {
+          "say": "呼び出し元から残り 1 回を読めます。",
+          "speech": "呼び出し元から残り一回を読めます。",
+          "part": {
+            "line": 5,
+            "text": "record.renewalsLeft"
+          },
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "b7346be9167f4afe06e68d754cc2aeed831047f59d7febdba83343a200dbc37e"
+  }
+}

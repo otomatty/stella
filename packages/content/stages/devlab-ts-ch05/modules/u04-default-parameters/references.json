@@ -1,9 +1,87 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u04-default-parameters@4",
-  "contentHash": "4b0f2b85f4bb66d308f0732e3c517fd12fa25254cf553a1f2f228ac926294498",
+  "unitId": "devlab-ts-ch05/u04-default-parameters@9",
+  "contentHash": "e4ac770a1f12bbbe8d630d444b1711a69f33b3cb37ecb856dd85e20ef4b6e770",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-default-values/t1-default-parameter/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-default-parameters",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-functions-function-declaration"
+      ],
+      "usedFor": "スライドと絵コンテで参照。関数定義で窓口の既定値を指定し、呼び出しで窓口を省略した場合と指定した場合を絵コンテで確認。 既定値の位置と関数宣言の戻り値の型注釈を示す。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-default-values/t2-inferred-type/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-default-parameters",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptlang-handbook-functions-20261205",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-values-types-variables-string"
+      ],
+      "usedFor": "スライドと絵コンテで参照。既定値から日数の型を推論し、数値と文字列を渡した場合の違いを絵コンテで確認。 引用符の付いた文字列と、数値の引数に渡したときの型エラーを示す。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-default-values/t3-explicit-undefined/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-default-parameters",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。省略と明示的な undefined で既定値を使い、数値の 0 を渡した場合と絵コンテで比較。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-default-values/t4-multiple-defaults/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-default-parameters",
+        "SRC-typescriptbook-functions-function-parameters",
+        "SRC-typescriptbook-values-types-variables-string"
+      ],
+      "usedFor": "スライドと絵コンテで参照。開室と閉室の既定値を別々に書き、閉室だけを指定する呼び出しを絵コンテで確認。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-default-values/t5-page-offset/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-default-parameters",
+        "SRC-mdn-js-array-slice-20261203",
+        "SRC-mdn-js-array-from",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-error-constructor-20261205"
+      ],
+      "usedFor": "スライドと絵コンテで参照。ページ番号を開始添字に換算し、配列の切り出しと範囲外の挙動を絵コンテで確認。 例外を投げるとき、Error に渡した文字列がエラーの説明になることを示す。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-default-values/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-default-parameters",
+        "SRC-mdn-js-array-slice-20261203"
+      ],
+      "usedFor": "引数の省略、型の推論、0 を渡す場合、後ろの引数だけ指定する方法、ページの開始添字を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q04/README.md",
       "environmentRef": "ts-test-02@1",

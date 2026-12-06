@@ -1,0 +1,382 @@
+{
+  "schema": 2,
+  "summary": [
+    "引数と本体を空にし、戻り値の型を void にします。",
+    "空の丸かっこで呼び出すと、案内を出さず次の行に進みます。",
+    "実行時の値は undefined です。"
+  ],
+  "brief": {
+    "goal": "呼んでも何も行わない `function skipDeskNotice(): void {}` を書ける。",
+    "stuck": "呼び出す位置を残したまま、その端末では案内を表示しない関数の書き方が分からない。",
+    "points": ["引数と本体の処理を空にした void 関数を宣言して呼ぶ。"],
+    "leaveOut": ["コールバックとして渡す方法", "undefined 型と void 型の代入関係"]
+  },
+  "scenes": [
+    {
+      "id": "desk-notice-slot",
+      "kind": "code",
+      "role": "example",
+      "title": "受付の前後にある案内の位置",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "function hello() {\n  return \"hello\";\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-is-a-value",
+          "quote": "const helloWorld = hello; // 関数を変数に代入\nhelloWorld(); // 関数呼び出しも問題なくできる"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "TypeScriptで戻り値がない関数の戻り値を型注釈するにはvoid型を用います。"
+        }
+      ],
+      "code": [
+        "function skipDeskNotice(): void {",
+        "  // この端末では案内を出さない",
+        "}",
+        "console.log(\"受付前\");",
+        "skipDeskNotice();",
+        "console.log(\"受付後\");"
+      ],
+      "show": [3],
+      "beats": [
+        {
+          "say": "受付が始まる前には、受付前と表示します。",
+          "part": {
+            "line": 3,
+            "text": "\"受付前\""
+          }
+        },
+        {
+          "say": "次の行が、閲覧席の案内を呼ぶ位置です。",
+          "part": {
+            "line": 4,
+            "text": "skipDeskNotice"
+          },
+          "type": [4]
+        },
+        {
+          "say": "この端末では、閲覧席の案内を出さずに進めます。",
+          "focus": [4]
+        },
+        {
+          "say": "次に見たい表示は、受付後です。",
+          "part": {
+            "line": 5,
+            "text": "\"受付後\""
+          },
+          "type": [5]
+        }
+      ]
+    },
+    {
+      "id": "declare-empty-desk-notice",
+      "kind": "code",
+      "role": "syntax",
+      "title": "引数と本体の処理を空にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "function hello() {\n  return \"hello\";\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "TypeScriptで戻り値がない関数の戻り値を型注釈するにはvoid型を用います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "function fn(): void {\n  // 戻り値のない関数\n}"
+        }
+      ],
+      "code": [
+        "function skipDeskNotice(): void {",
+        "  // この端末では案内を出さない",
+        "}",
+        "console.log(\"受付前\");",
+        "skipDeskNotice();",
+        "console.log(\"受付後\");"
+      ],
+      "show": [3, 4, 5],
+      "beats": [
+        {
+          "say": "案内を担当する関数に名前を付けます。",
+          "part": {
+            "line": 0,
+            "text": "skipDeskNotice"
+          },
+          "type": [0, 2]
+        },
+        {
+          "say": "引数は取らないので、丸かっこの中は空です。",
+          "part": {
+            "line": 0,
+            "text": "()"
+          }
+        },
+        {
+          "say": "本体には処理を書きません。",
+          "focus": [0, 2]
+        },
+        {
+          "say": "戻り値の型には void を書きます。",
+          "speech": "戻り値の型にはボイドを書きます。",
+          "part": {
+            "line": 0,
+            "text": "void"
+          }
+        },
+        {
+          "say": "本体には、案内を出さない理由だけ残せます。",
+          "focus": [1],
+          "type": [1]
+        }
+      ]
+    },
+    {
+      "id": "choose-empty-notice-call-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "引数を渡さずに呼び出す行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-is-a-value",
+          "quote": "const helloWorld = hello; // 関数を変数に代入\nhelloWorld(); // 関数呼び出しも問題なくできる"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数の数が一致していないとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "function skipDeskNotice(): void {",
+        "  // この端末では案内を出さない",
+        "}",
+        "console.log(\"受付前\");",
+        "// A",
+        "skipDeskNotice;",
+        "// B",
+        "skipDeskNotice(\"受付前\");",
+        "// C",
+        "skipDeskNotice();",
+        "console.log(\"受付後\");"
+      ],
+      "show": [0, 1, 2, 3, 10],
+      "beats": [
+        {
+          "say": "引数を渡さずに、案内の関数を呼ぶ行はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-empty-notice-call-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "引数を渡さずに呼び出す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-is-a-value",
+          "quote": "const helloWorld = hello; // 関数を変数に代入\nhelloWorld(); // 関数呼び出しも問題なくできる"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-parameters",
+          "quote": "TypeScriptでは、関数の引数の数が一致していないとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "function skipDeskNotice(): void {",
+        "  // この端末では案内を出さない",
+        "}",
+        "console.log(\"受付前\");",
+        "// A",
+        "skipDeskNotice;",
+        "// B",
+        "skipDeskNotice(\"受付前\");",
+        "// C",
+        "skipDeskNotice();",
+        "console.log(\"受付後\");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、関数の値を参照するだけです。",
+          "speech": "エーは、関数の値を参照するだけです。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、呼び出しに文字列を一つ渡しています。",
+          "speech": "ビーは、呼び出しに文字列を一つ渡しています。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、空の丸かっこで、引数なしの関数を呼びます。",
+          "speech": "シーは、空の丸かっこで、引数なしの関数を呼びます。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-empty-notice-value",
+      "kind": "code",
+      "role": "explain",
+      "title": "空の関数を呼び出したときの値",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "TypeScriptで戻り値がない関数の戻り値を型注釈するにはvoid型を用います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "JavaScriptでは、戻り値がない関数を呼び出したとき、その関数から返る値はundefinedです。"
+        }
+      ],
+      "code": [
+        "function skipDeskNotice(): void {",
+        "  // この端末では案内を出さない",
+        "}",
+        "console.log(\"受付前\");",
+        "skipDeskNotice();",
+        "console.log(\"受付後\");"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["実行時の値"]
+      },
+      "beats": [
+        {
+          "say": "受付前の行の次で、案内の関数を呼びます。",
+          "part": {
+            "line": 4,
+            "text": "skipDeskNotice()"
+          }
+        },
+        {
+          "say": "呼び出した先には、案内を出す処理がありません。",
+          "focus": [0, 2]
+        },
+        {
+          "say": "呼び出しの実行時の値は undefined です。",
+          "speech": "呼び出しの実行時の値はアンディファインドです。",
+          "part": {
+            "line": 4,
+            "text": "skipDeskNotice()"
+          },
+          "set": {
+            "実行時の値": "undefined"
+          }
+        },
+        {
+          "say": "受付のコードは、その値を受け取らずに進みます。",
+          "part": {
+            "line": 4,
+            "text": "skipDeskNotice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-desk-output-order",
+      "kind": "code",
+      "role": "apply",
+      "title": "受付前の次に受付後が出る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "TypeScriptで戻り値がない関数の戻り値を型注釈するにはvoid型を用います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "JavaScriptでは、戻り値がない関数を呼び出したとき、その関数から返る値はundefinedです。"
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "function skipDeskNotice(): void {",
+        "  // この端末では案内を出さない",
+        "}",
+        "console.log(\"受付前\");",
+        "skipDeskNotice();",
+        "console.log(\"受付後\");"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "console.log(\"受付前\")",
+            "result": "受付前"
+          },
+          {
+            "call": "console.log(\"受付後\")",
+            "result": "受付後"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "最初の表示は受付前です。",
+          "focus": [3],
+          "row": [0]
+        },
+        {
+          "say": "次の呼び出しでは、案内を表示しません。",
+          "part": {
+            "line": 4,
+            "text": "skipDeskNotice()"
+          }
+        },
+        {
+          "say": "関数から戻ったら、次の行に進みます。",
+          "focus": [5]
+        },
+        {
+          "say": "次に表示されるのは受付後です。",
+          "part": {
+            "line": 5,
+            "text": "\"受付後\""
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "dbd8d49e43aea8b1fb31487e83a94acdb1b415bf7be28865a86dc312495ec69e"
+  }
+}

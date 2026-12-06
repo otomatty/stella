@@ -1,0 +1,500 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`showHold([shelfCode, daysLeft]: [string, number])` と書き、棚番号を `string`、取り置き日数を `number` として使える。",
+    "stuck": "棚の名前と日数の順や、両方の値が要ることを見落としやすい。",
+    "points": ["タプル型を仮引数に添え、位置ごとの値を決めた型で受ける。"],
+    "leaveOut": ["省略可能なタプル要素と残りの要素。"]
+  },
+  "summary": ["先頭の shelf は文字列", "次の days は数値", "このタプルには二つの要素が要る"],
+  "scenes": [
+    {
+      "id": "read-hold-records",
+      "kind": "code",
+      "role": "example",
+      "title": "取り置きの記録の位置を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "たとえば、[1, 2, 3, 4, 5]のような配列から、最初の3要素を取り出して変数に代入するには次のように書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数の型注釈をタプル型にすると、noUncheckedIndexedAccessが有効な場合でも、undefinedとのユニオン型にはなりません。"
+        }
+      ],
+      "code": [
+        "function holdTag([shelf, days]: [string, number]): string {",
+        "  return `${shelf}${days}日`;",
+        "}",
+        "console.log(holdTag([\"児童\", 2]));",
+        "console.log(holdTag([\"資料\", 5]));"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["一つ目", "二つ目"]
+      },
+      "beats": [
+        {
+          "say": "取り置きの札には、棚の名前と日数を載せます。",
+          "part": {
+            "line": 3,
+            "text": "[\"児童\", 2]"
+          },
+          "type": [3]
+        },
+        {
+          "say": "記録の先頭は児童の棚です。",
+          "part": {
+            "line": 3,
+            "text": "\"児童\""
+          },
+          "set": {
+            "一つ目": "\"児童\""
+          }
+        },
+        {
+          "say": "その次の 2 が残りの日数です。",
+          "speech": "その次のにが残りの日数です。",
+          "part": {
+            "line": 3,
+            "text": "2"
+          },
+          "set": {
+            "二つ目": "2"
+          }
+        },
+        {
+          "say": "資料の棚の記録も同じ順で並びます。",
+          "part": {
+            "line": 4,
+            "text": "[\"資料\", 5]"
+          },
+          "type": [4],
+          "set": {
+            "一つ目": "\"資料\"",
+            "二つ目": "5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bind-hold-tuple",
+      "kind": "code",
+      "role": "syntax",
+      "title": "位置と型を対応させる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "タプルの型は簡単で[]を書いて中に型を書くだけです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "string型 (文字列型)"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "number型 (数値型)"
+        }
+      ],
+      "code": [
+        "function holdTag([shelf, days]: [string, number]): string {",
+        "  return `${shelf}${days}日`;",
+        "}",
+        "console.log(holdTag([\"児童\", 2]));",
+        "console.log(holdTag([\"資料\", 5]));"
+      ],
+      "show": [3],
+      "panel": {
+        "kind": "values",
+        "items": ["shelf", "days"]
+      },
+      "beats": [
+        {
+          "say": "受け取るタプルの型を角かっこに書きます。",
+          "part": {
+            "line": 0,
+            "text": "[string, number]"
+          },
+          "type": [0, 2]
+        },
+        {
+          "say": "タプル型の 1 番目は string です。",
+          "speech": "タプル型のいちばんめはストリングです。",
+          "part": {
+            "line": 0,
+            "text": "string"
+          },
+          "set": {
+            "shelf": "string"
+          }
+        },
+        {
+          "say": "タプル型の 2 番目は number です。",
+          "speech": "タプル型のにばんめはナンバーです。",
+          "part": {
+            "line": 0,
+            "text": "number"
+          },
+          "set": {
+            "days": "number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "format-hold-tag",
+      "kind": "code",
+      "role": "explain",
+      "title": "棚の名前から札に入れる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "JavaScriptで、バッククォート`で囲んだ文字列はテンプレートリテラル（template literal）と言います。テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。"
+        }
+      ],
+      "code": [
+        "function holdTag([shelf, days]: [string, number]): string {",
+        "  return `${shelf}${days}日`;",
+        "}",
+        "console.log(holdTag([\"児童\", 2]));",
+        "console.log(holdTag([\"資料\", 5]));"
+      ],
+      "show": [0, 2, 3],
+      "beats": [
+        {
+          "say": "札の文字列には棚の名前から入れます。",
+          "part": {
+            "line": 1,
+            "text": "${shelf}${days}"
+          },
+          "type": [1]
+        }
+      ]
+    },
+    {
+      "id": "choose-hold-tag-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚の後ろに日数を付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数は、カギカッコの中に配列要素を代入する変数名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数の型注釈をタプル型にすると、noUncheckedIndexedAccessが有効な場合でも、undefinedとのユニオン型にはなりません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        }
+      ],
+      "code": [
+        "function holdTag([shelf, days]: [string, number]): string {",
+        "  // ここに入る行",
+        "}",
+        "console.log(holdTag([\"児童\", 2]));",
+        "",
+        "// A",
+        "  return `${days}${shelf}日`;",
+        "// B",
+        "  return `${shelf}${days}日`;",
+        "// C",
+        "  return `${shelf}日`;"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "think": 5,
+      "beats": [
+        {
+          "say": "取り置きの札に、棚の名前から並べる行はどれですか。",
+          "type": [5, 6, 7, 8, 9, 10]
+        }
+      ]
+    },
+    {
+      "id": "choose-hold-tag-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "棚の後ろに日数を付けるの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数は、カギカッコの中に配列要素を代入する変数名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数の型注釈をタプル型にすると、noUncheckedIndexedAccessが有効な場合でも、undefinedとのユニオン型にはなりません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        }
+      ],
+      "code": [
+        "function holdTag([shelf, days]: [string, number]): string {",
+        "  // ここに入る行",
+        "}",
+        "console.log(holdTag([\"児童\", 2]));",
+        "",
+        "// A",
+        "  return `${days}${shelf}日`;",
+        "// B",
+        "  return `${shelf}${days}日`;",
+        "// C",
+        "  return `${shelf}日`;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [7]
+        },
+        {
+          "say": "A は日数を棚の名前より先に置きます。",
+          "speech": "エーは日数を棚の名前より先に置きます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は棚の名前の後ろに日数を置きます。",
+          "speech": "ビーは棚の名前の後ろに日数を置きます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は棚の名前だけを文字列に入れます。",
+          "speech": "シーは棚の名前だけを文字列に入れます。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-hold-tag",
+      "kind": "code",
+      "role": "apply",
+      "title": "最初の取り置きの値を札に入れる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数は、カギカッコの中に配列要素を代入する変数名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数の型注釈をタプル型にすると、noUncheckedIndexedAccessが有効な場合でも、undefinedとのユニオン型にはなりません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        }
+      ],
+      "code": [
+        "function holdTag([shelf, days]: [string, number]): string {",
+        "  return `${shelf}${days}日`;",
+        "}",
+        "console.log(holdTag([\"児童\", 2]));",
+        "console.log(holdTag([\"資料\", 5]));"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "values",
+        "items": ["引数", "shelf", "days", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "児童の棚の記録を一組で渡します。",
+          "part": {
+            "line": 3,
+            "text": "[\"児童\", 2]"
+          },
+          "type": [3],
+          "set": {
+            "引数": "[\"児童\", 2]"
+          }
+        },
+        {
+          "say": "先頭の文字列が shelf に入ります。",
+          "speech": "先頭の文字列がシェルフに入ります。",
+          "part": {
+            "line": 0,
+            "text": "shelf"
+          },
+          "set": {
+            "shelf": "\"児童\""
+          }
+        },
+        {
+          "say": "次の数値が days に入ります。",
+          "speech": "次の数値がデイズに入ります。",
+          "part": {
+            "line": 0,
+            "text": "days"
+          },
+          "set": {
+            "days": "2"
+          }
+        },
+        {
+          "say": "札の文字列は児童 2 日です。",
+          "speech": "札の文字列は児童ふつかです。",
+          "part": {
+            "line": 1,
+            "text": "`${shelf}${days}日`"
+          },
+          "set": {
+            "戻り値": "\"児童2日\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "reject-short-hold",
+      "kind": "code",
+      "role": "note",
+      "title": "残り日数が無い記録を渡した診断",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数の型注釈をタプル型にすると、noUncheckedIndexedAccessが有効な場合でも、undefinedとのユニオン型にはなりません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "Source has 0 element(s) but target requires 1."
+        }
+      ],
+      "code": [
+        "function holdTag([shelf, days]: [string, number]): string {",
+        "  return `${shelf}${days}日`;",
+        "}",
+        "console.log(holdTag([\"児童\"]));",
+        "// Argument of type '[string]' is not assignable",
+        "// to parameter of type '[string, number]'.",
+        "//   Source has 1 element(s) but target requires 2."
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "日数が無い記録を渡すとエラーになります。",
+          "part": {
+            "line": 3,
+            "text": "[\"児童\"]"
+          },
+          "type": [3]
+        },
+        {
+          "say": "このタプルには二つの要素が要ると出ています。",
+          "type": [4, 5, 6],
+          "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "compare-hold-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "棚と日数がそろった二組の結果",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数は、カギカッコの中に配列要素を代入する変数名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数の型注釈をタプル型にすると、noUncheckedIndexedAccessが有効な場合でも、undefinedとのユニオン型にはなりません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        }
+      ],
+      "code": [
+        "function holdTag([shelf, days]: [string, number]): string {",
+        "  return `${shelf}${days}日`;",
+        "}",
+        "console.log(holdTag([\"児童\", 2]));",
+        "console.log(holdTag([\"資料\", 5]));"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "holdTag([\"児童\", 2])",
+            "result": "児童2日"
+          },
+          {
+            "call": "holdTag([\"資料\", 5])",
+            "result": "資料5日"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "児童の棚の札には 2 日と入ります。",
+          "speech": "児童の棚の札にはふつかと入ります。",
+          "part": {
+            "line": 3,
+            "text": "holdTag([\"児童\", 2])"
+          },
+          "row": [0]
+        },
+        {
+          "say": "資料の棚も一組で渡します。",
+          "part": {
+            "line": 4,
+            "text": "[\"資料\", 5]"
+          },
+          "type": [4]
+        },
+        {
+          "say": "資料の棚の残り日数は 5 です。",
+          "speech": "資料の棚の残り日数はごです。",
+          "part": {
+            "line": 4,
+            "text": "5"
+          }
+        },
+        {
+          "say": "二つ目の札は資料 5 日です。",
+          "speech": "ふたつめの札は資料いつかです。",
+          "part": {
+            "line": 4,
+            "text": "holdTag([\"資料\", 5])"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "56491efd7fc7fff090ac2b87c8b084fe808ce5d6e69ea2ebc919aea58bde8d77"
+  }
+}

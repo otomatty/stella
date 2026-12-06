@@ -1,0 +1,395 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "返却日 `dueDay` を `extendDay` で延ばし、その戻り値を `stampDay(extendDay(dueDay))` で案内文にできる。",
+    "stuck": "延長前の返却日と、延長した戻り値のどちらを案内の処理に渡すか迷う。",
+    "points": ["延長した日付を戻り値として受け取り、そのまま案内を作る関数に渡します。"],
+    "leaveOut": ["一般化した関数の合成", "非同期の処理をつなぐ方法"]
+  },
+  "summary": ["先に返却日を延ばします。", "延長した日付を stampDay に渡します。"],
+  "scenes": [
+    {
+      "id": "due-slip-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "案内に載せる返却日",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "const plus2 = (day: number): number => day + 2;",
+        "const stamp = (day: number): string => `返却${day}日`;",
+        "console.log(dueSlip(10, plus2, stamp));"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "延長する前の返却日は 10 日です。",
+          "speech": "延長する前の返却日は、とおかです。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "10"
+          }
+        },
+        {
+          "say": "plus2 で、返却日を 2 日延ばします。",
+          "speech": "プラスツーで、返却日をふつか延ばします。",
+          "type": [0],
+          "part": {
+            "line": 0,
+            "text": "day + 2"
+          }
+        },
+        {
+          "say": "stamp は、渡された日付で案内を作ります。",
+          "speech": "スタンプは、渡された日付で案内を作ります。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "返却${day}日"
+          }
+        },
+        {
+          "say": "案内に載せたいのは、延長した日付です。",
+          "part": {
+            "line": 2,
+            "text": "stamp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pass-extended-day",
+      "kind": "code",
+      "role": "syntax",
+      "title": "延長した日を案内に渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "By chaining or nesting an assignment expression, its result can itself be assigned to another variable. It can be logged, it can be put inside an array literal or function call, and so on."
+        }
+      ],
+      "code": [
+        "function dueSlip(",
+        "  dueDay: number,",
+        "  extendDay: (day: number) => number,",
+        "  stampDay: (day: number) => string,",
+        "): string {",
+        "  return stampDay(extendDay(dueDay));",
+        "}",
+        "const plus2 = (day: number): number => day + 2;",
+        "const stamp = (day: number): string => `返却${day}日`;",
+        "console.log(dueSlip(10, plus2, stamp));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["dueDay", "extendDay", "stampDay", "延長後", "stamp の day", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "返却日の 10 が dueDay に入ります。",
+          "speech": "返却日のじゅうがデューデイに入ります。",
+          "set": {
+            "dueDay": "10"
+          },
+          "part": {
+            "line": 1,
+            "text": "dueDay"
+          }
+        },
+        {
+          "say": "extendDay に延長する関数が入ります。",
+          "speech": "エクステンドデイに延長する関数が入ります。",
+          "set": {
+            "extendDay": "plus2"
+          },
+          "part": {
+            "line": 2,
+            "text": "extendDay"
+          }
+        },
+        {
+          "say": "stampDay に案内を作る関数が入ります。",
+          "speech": "スタンプデイに案内を作る関数が入ります。",
+          "set": {
+            "stampDay": "stamp"
+          },
+          "part": {
+            "line": 3,
+            "text": "stampDay"
+          }
+        },
+        {
+          "say": "先に返却日を延ばします。",
+          "part": {
+            "line": 5,
+            "text": "extendDay(dueDay)"
+          }
+        },
+        {
+          "say": "延長した日付は 12 です。",
+          "speech": "延長した日付はじゅうにです。",
+          "set": {
+            "延長後": "12"
+          },
+          "part": {
+            "line": 7,
+            "text": "day + 2"
+          }
+        },
+        {
+          "say": "延長した日付を stampDay に渡します。",
+          "speech": "延長した日付をスタンプデイに渡します。",
+          "set": {
+            "stamp の day": "12"
+          },
+          "part": {
+            "line": 5,
+            "text": "stampDay"
+          }
+        },
+        {
+          "say": "案内の文字列が返ります。",
+          "set": {
+            "戻り値": "返却12日"
+          },
+          "part": {
+            "line": 8,
+            "text": "返却${day}日"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-extended-day-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "延長後の返却日を渡す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "By chaining or nesting an assignment expression, its result can itself be assigned to another variable. It can be logged, it can be put inside an array literal or function call, and so on."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function dueSlip(",
+        "  dueDay: number,",
+        "  extendDay: (day: number) => number,",
+        "  stampDay: (day: number) => string,",
+        "): string {",
+        "// A",
+        "  return stampDay(dueDay);",
+        "// B",
+        "  return stampDay(extendDay(dueDay));",
+        "// C",
+        "  return stampDay(extendDay(extendDay(dueDay)));",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "think": 5,
+      "beats": [
+        {
+          "say": "返却日を一度延ばして案内にする行は、どれでしょうか。",
+          "type": [5, 6, 7, 8, 9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-extended-day-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "延長後の返却日を渡す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "By chaining or nesting an assignment expression, its result can itself be assigned to another variable. It can be logged, it can be put inside an array literal or function call, and so on."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "function dueSlip(",
+        "  dueDay: number,",
+        "  extendDay: (day: number) => number,",
+        "  stampDay: (day: number) => string,",
+        "): string {",
+        "// A",
+        "  return stampDay(dueDay);",
+        "// B",
+        "  return stampDay(extendDay(dueDay));",
+        "// C",
+        "  return stampDay(extendDay(extendDay(dueDay)));",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、延長前の 10 日を案内に使います。",
+          "speech": "エーは、延長前のとおかを案内に使います。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、一度だけ延ばした日付を案内に使います。",
+          "speech": "ビーは、一度だけ延ばした日付を案内に使います。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、延長する関数を二度呼びます。",
+          "speech": "シーは、延長する関数を二度呼びます。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "due-slip-result",
+      "kind": "code",
+      "role": "apply",
+      "title": "呼び出し順と案内の表示",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "function dueSlip(",
+        "  dueDay: number,",
+        "  extendDay: (day: number) => number,",
+        "  stampDay: (day: number) => string,",
+        "): string {",
+        "  return stampDay(extendDay(dueDay));",
+        "}",
+        "const plus2 = (day: number): number => day + 2;",
+        "const stamp = (day: number): string => `返却${day}日`;",
+        "console.log(dueSlip(10, plus2, stamp));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "extendDay(10)",
+            "result": "12"
+          },
+          {
+            "call": "stampDay(12)",
+            "result": "返却12日"
+          },
+          {
+            "call": "dueSlip(10, plus2, stamp)",
+            "result": "返却12日"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "二つの関数を渡して案内を出します。",
+          "type": [9]
+        },
+        {
+          "say": "最初の呼び出しで、12 が返ります。",
+          "speech": "最初の呼び出しで、じゅうにが返ります。",
+          "row": [0],
+          "part": {
+            "line": 5,
+            "text": "extendDay(dueDay)"
+          }
+        },
+        {
+          "say": "次の呼び出しで、12 日の案内が返ります。",
+          "speech": "次の呼び出しで、じゅうににちの案内が返ります。",
+          "row": [1],
+          "part": {
+            "line": 5,
+            "text": "stampDay"
+          }
+        },
+        {
+          "say": "表示された案内は「返却12日」です。",
+          "speech": "表示された案内は、へんきゃくじゅうににちです。",
+          "row": [2],
+          "part": {
+            "line": 9,
+            "text": "console.log"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "7bb2bcb5ec46fdf8143ae7aac564200baf3a0c0c9b6e769a20ec769ec254b177"
+  }
+}

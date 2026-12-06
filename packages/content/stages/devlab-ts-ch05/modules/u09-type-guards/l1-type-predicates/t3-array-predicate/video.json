@@ -1,0 +1,502 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`unknown` の値が配列で、すべての要素が数値なら、呼び出し側で棚番号の `number[]` として使える。",
+    "stuck": "配列だと分かっただけで、すべての棚番号も数値だと考えてしまう。",
+    "points": ["配列かどうかと全要素が数値かを順に確認し、呼び出し側で棚番号の配列として扱う。"],
+    "leaveOut": ["疎な配列や単体の値から null と undefined を除く判定は扱わない。"]
+  },
+  "summary": [
+    "配列かを確認してから要素を調べます",
+    "every は条件に合わない要素があると false です",
+    "空の配列も受け付けます"
+  ],
+  "scenes": [
+    {
+      "id": "compare-shelf-list-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "棚番号の一覧に文字が混ざる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型にはどのような値も代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "The Array.isArray() static method determines whether the passed value is an Array."
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "As each operand is converted to a boolean, if the result of one conversion is found to be false, the AND operator stops and returns the original value of that falsy operand; it does not evaluate any of the remaining operands."
+        }
+      ],
+      "code": [
+        "function shelfCount(input: unknown): number | null {",
+        "  return isShelfList(input) ? input.length : null;",
+        "}",
+        "console.log(shelfCount([4, 8]));",
+        "console.log(shelfCount([4, \"西\"]));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["input"]
+      },
+      "beats": [
+        {
+          "say": "届いた一覧は unknown で受け取ります。",
+          "speech": "届いた一覧はアンノウンで受け取ります。",
+          "part": {
+            "line": 0,
+            "text": "input: unknown"
+          }
+        },
+        {
+          "say": "4 と 8 は番号で指定する棚です。",
+          "speech": "よんとはちは番号で指定する棚です。",
+          "part": {
+            "line": 3,
+            "text": "[4, 8]"
+          },
+          "set": {
+            "input": "[4, 8]"
+          }
+        },
+        {
+          "say": "別の一覧では、二つ目が文字の西です。",
+          "part": {
+            "line": 4,
+            "text": "[4, \"西\"]"
+          },
+          "set": {
+            "input": "[4, \"西\"]"
+          }
+        },
+        {
+          "say": "棚番号として受け付けられるのはどちらでしょうか。",
+          "focus": [3, 4]
+        }
+      ]
+    },
+    {
+      "id": "check-array-then-items",
+      "kind": "code",
+      "role": "syntax",
+      "title": "配列と要素を順に確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-isarray-20261204",
+          "quote": "The Array.isArray() static method determines whether the passed value is an Array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array, until the callbackFn returns a falsy value."
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns true then x has the type T."
+        }
+      ],
+      "code": [
+        "function isShelfList(input: unknown): input is number[] {",
+        "  return (",
+        "    Array.isArray(input) &&",
+        "    input.every((item: unknown): boolean => typeof item === \"number\")",
+        "  );",
+        "}",
+        "function shelfCount(input: unknown): number | null {",
+        "  return isShelfList(input) ? input.length : null;",
+        "}",
+        "console.log(shelfCount([4, 8]));"
+      ],
+      "show": [0, 1, 4, 5, 6, 7, 8, 9],
+      "panel": {
+        "kind": "values",
+        "items": ["shelfCount の input", "判定の input", "配列の判定"]
+      },
+      "beats": [
+        {
+          "say": "棚番号の一覧が件数を数える関数に入ります。",
+          "part": {
+            "line": 9,
+            "text": "[4, 8]"
+          },
+          "set": {
+            "shelfCount の input": "[4, 8]"
+          }
+        },
+        {
+          "say": "一覧を判定関数に渡します。",
+          "part": {
+            "line": 7,
+            "text": "isShelfList(input)"
+          },
+          "set": {
+            "判定の input": "[4, 8]"
+          }
+        },
+        {
+          "say": "配列かを確認してから要素を調べます。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "Array.isArray(input)"
+          },
+          "set": {
+            "配列の判定": "true"
+          }
+        },
+        {
+          "say": "要素が数値かを調べる関数を渡します。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "(item: unknown): boolean => typeof item === \"number\""
+          }
+        },
+        {
+          "say": "every が要素ごとに、その関数を呼びます。",
+          "speech": "エブリが要素ごとに、その関数を呼びます。",
+          "part": {
+            "line": 3,
+            "text": "every"
+          }
+        },
+        {
+          "say": "両方の判定を通った配列を数値の配列に絞ります。",
+          "part": {
+            "line": 0,
+            "text": "input is number[]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-list-test-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "数値の配列に絞る判定",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "The every() method of Array instances returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\""
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
+        }
+      ],
+      "code": [
+        "function isShelfList(input: unknown): input is number[] {",
+        "  return (",
+        "    Array.isArray(input) &&",
+        "    // A",
+        "    true",
+        "    // B",
+        "    input.every((item: unknown): boolean => typeof item === \"string\")",
+        "    // C",
+        "    input.every((item: unknown): boolean => typeof item === \"number\")",
+        "  );",
+        "}"
+      ],
+      "show": [0, 1, 2, 9, 10],
+      "think": 5,
+      "beats": [
+        {
+          "say": "すべての要素が数値かを確かめる行はどれですか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-list-test-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "数値の配列に絞る判定の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "The every() method of Array instances returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\""
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
+        }
+      ],
+      "code": [
+        "function isShelfList(input: unknown): input is number[] {",
+        "  return (",
+        "    Array.isArray(input) &&",
+        "    // A",
+        "    true",
+        "    // B",
+        "    input.every((item: unknown): boolean => typeof item === \"string\")",
+        "    // C",
+        "    input.every((item: unknown): boolean => typeof item === \"number\")",
+        "  );",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、要素を調べないので、西が混ざっていても真です。",
+          "speech": "エーは、要素を調べないので、西が混ざっていても真です。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、文字列を調べるので、数値の一覧が偽になります。",
+          "speech": "ビーは、文字列を調べるので、数値の一覧が偽になります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、すべての要素が数値なら真です。",
+          "speech": "シーは、すべての要素が数値なら真です。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-mixed-shelf-list",
+      "kind": "code",
+      "role": "apply",
+      "title": "文字が混ざった一覧の判定",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array, until the callbackFn returns a falsy value."
+        },
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "The every() method of Array instances returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If condition is true, the operator has the value of val1. Otherwise it has the value of val2."
+        }
+      ],
+      "code": [
+        "function isShelfList(input: unknown): input is number[] {",
+        "  return (",
+        "    Array.isArray(input) &&",
+        "    input.every((item: unknown): boolean => typeof item === \"number\")",
+        "  );",
+        "}",
+        "function shelfCount(input: unknown): number | null {",
+        "  return isShelfList(input) ? input.length : null;",
+        "}",
+        "console.log(shelfCount([4, 8]));",
+        "console.log(shelfCount([4, \"西\"]));",
+        "console.log(shelfCount([]));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": [
+          "shelfCount の input",
+          "判定の input",
+          "item",
+          "要素の判定",
+          "every",
+          "件数の結果"
+        ]
+      },
+      "beats": [
+        {
+          "say": "今度は文字が混ざった一覧を渡します。",
+          "part": {
+            "line": 10,
+            "text": "[4, \"西\"]"
+          },
+          "set": {
+            "shelfCount の input": "[4, \"西\"]"
+          }
+        },
+        {
+          "say": "判定関数が同じ一覧を受け取ります。",
+          "part": {
+            "line": 7,
+            "text": "isShelfList(input)"
+          },
+          "set": {
+            "判定の input": "[4, \"西\"]"
+          }
+        },
+        {
+          "say": "一回目は 4 が item に入り、真を返します。",
+          "speech": "一回目はよんがアイテムに入り、真を返します。",
+          "part": {
+            "line": 3,
+            "text": "item: unknown"
+          },
+          "set": {
+            "item": "4",
+            "要素の判定": "true"
+          }
+        },
+        {
+          "say": "二回目は西が item に入り、偽を返します。",
+          "speech": "二回目は西がアイテムに入り、偽を返します。",
+          "part": {
+            "line": 3,
+            "text": "typeof item === \"number\""
+          },
+          "set": {
+            "item": "\"西\"",
+            "要素の判定": "false"
+          }
+        },
+        {
+          "say": "every は条件に合わない要素があると false です。",
+          "speech": "エブリは条件に合わない要素があるとフォールスです。",
+          "part": {
+            "line": 3,
+            "text": "every"
+          },
+          "set": {
+            "every": "false"
+          }
+        },
+        {
+          "say": "一覧の判定が偽なので、結果は null です。",
+          "speech": "一覧の判定が偽なので、結果はヌルです。",
+          "part": {
+            "line": 7,
+            "text": "null"
+          },
+          "set": {
+            "件数の結果": "null"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-shelf-counts",
+      "kind": "code",
+      "role": "apply",
+      "title": "件数と受け付けられない一覧",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-every-20261203",
+          "quote": "In particular, for an empty array, it returns true."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns true then x has the type T."
+        }
+      ],
+      "code": [
+        "function isShelfList(input: unknown): input is number[] {",
+        "  return (",
+        "    Array.isArray(input) &&",
+        "    input.every((item: unknown): boolean => typeof item === \"number\")",
+        "  );",
+        "}",
+        "function shelfCount(input: unknown): number | null {",
+        "  return isShelfList(input) ? input.length : null;",
+        "}",
+        "console.log(shelfCount([4, 8]));",
+        "console.log(shelfCount([4, \"西\"]));",
+        "console.log(shelfCount([]));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfCount([4, 8])",
+            "result": "2"
+          },
+          {
+            "call": "shelfCount([4, \"西\"])",
+            "result": "null"
+          },
+          {
+            "call": "shelfCount([])",
+            "result": "0"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "数値の配列に絞ったあとで length を読みます。",
+          "speech": "数値の配列に絞ったあとでレングスを読みます。",
+          "part": {
+            "line": 7,
+            "text": "input.length"
+          }
+        },
+        {
+          "say": "4 と 8 の一覧は 2 件です。",
+          "speech": "よんとはちの一覧はにけんです。",
+          "focus": [9],
+          "row": [0]
+        },
+        {
+          "say": "文字が混ざった一覧は null が返ります。",
+          "speech": "文字が混ざった一覧はヌルが返ります。",
+          "focus": [10],
+          "row": [1]
+        },
+        {
+          "say": "空の配列も受け付けます。",
+          "part": {
+            "line": 11,
+            "text": "[]"
+          }
+        },
+        {
+          "say": "空の一覧の件数は 0 です。",
+          "speech": "空の一覧の件数はゼロです。",
+          "focus": [11],
+          "row": [2]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "50a6a8f0b198964ec0dec49c8e6ee4e60ed0744556a660712c3d38ec41f8d936"
+  }
+}

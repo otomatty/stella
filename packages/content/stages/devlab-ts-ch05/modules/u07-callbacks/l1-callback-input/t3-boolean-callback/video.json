@@ -1,0 +1,453 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "閲覧時間 `[15, 30, 45]` から `fitsSlot(minutes)` が真の要素だけを残せる。",
+    "stuck": "閲覧時間の候補を集めるとき、追加する値と判定が返す真偽値を混同しやすい。",
+    "points": ["各候補を渡して判定を呼び、true のときだけ元の分数を足す。"],
+    "leaveOut": ["Array.prototype.filter", "型述語", "複数の条件の組み合わせ"]
+  },
+  "summary": ["判定の戻り値を if の条件に使う", "true のときだけ元の分数を足す"],
+  "scenes": [
+    {
+      "id": "reading-slot-candidates",
+      "kind": "code",
+      "role": "example",
+      "title": "残り三十分に収まる閲覧時間",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        }
+      ],
+      "code": [
+        "function slotOptions(",
+        "  slots: readonly number[], fitsSlot: (minutes: number) => boolean,",
+        "): number[] {",
+        "  const available: number[] = [];",
+        "  for (const minutes of slots) {",
+        "    if (fitsSlot(minutes)) {",
+        "      available.push(minutes);",
+        "    }",
+        "  }",
+        "  return available;",
+        "}",
+        "const fits = (minutes: number): boolean => minutes <= 30;",
+        "const slots = [15, 30, 45];",
+        "console.log(slotOptions(slots, fits));"
+      ],
+      "show": [11, 12, 13],
+      "panel": {
+        "kind": "values",
+        "items": ["slots"]
+      },
+      "beats": [
+        {
+          "say": "閲覧時間の候補は 15 分、30 分、45 分です。",
+          "speech": "閲覧時間の候補はじゅうごふん、さんじゅっぷん、よんじゅうごふんです。",
+          "focus": [12],
+          "set": {
+            "slots": "[15, 30, 45]"
+          }
+        },
+        {
+          "say": "閉室までの残り時間は 30 分です。",
+          "speech": "閉室までの残り時間はさんじゅっぷんです。",
+          "part": {
+            "line": 11,
+            "text": "30"
+          }
+        },
+        {
+          "say": "残り時間と比べるのは fits です。",
+          "speech": "残り時間と比べるのはフィッツです。",
+          "part": {
+            "line": 11,
+            "text": "minutes <= 30"
+          }
+        },
+        {
+          "say": "収まる候補だけを、どのように集めるのでしょうか。",
+          "part": {
+            "line": 13,
+            "text": "slotOptions(slots, fits)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-current-minutes",
+      "kind": "code",
+      "role": "syntax",
+      "title": "判定を条件にして元の分数を足す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数の型は(arg: [引数の型]) => [戻り値の型]と記述します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "if (value === 0) {\n  result = \"OK\";\n} else {\n  result = \"NG\";\n}"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function slotOptions(",
+        "  slots: readonly number[], fitsSlot: (minutes: number) => boolean,",
+        "): number[] {",
+        "  const available: number[] = [];",
+        "  for (const minutes of slots) {",
+        "    if (fitsSlot(minutes)) {",
+        "      available.push(minutes);",
+        "    }",
+        "  }",
+        "  return available;",
+        "}",
+        "const fits = (minutes: number): boolean => minutes <= 30;",
+        "const slots = [15, 30, 45];",
+        "console.log(slotOptions(slots, fits));"
+      ],
+      "show": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11, 12, 13],
+      "panel": {
+        "kind": "values",
+        "items": ["fitsSlot"]
+      },
+      "beats": [
+        {
+          "say": "fitsSlot は判定する関数を受け取ります。",
+          "speech": "フィッツスロットは判定する関数を受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "fitsSlot: (minutes: number) => boolean"
+          },
+          "set": {
+            "fitsSlot": "fits"
+          }
+        },
+        {
+          "say": "判定の戻り値の型は boolean です。",
+          "speech": "判定の戻り値の型はブーリアンです。",
+          "part": {
+            "line": 1,
+            "text": "boolean"
+          }
+        },
+        {
+          "say": "判定の戻り値を if の条件に使います。",
+          "speech": "判定の戻り値をイフの条件に使います。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "fitsSlot(minutes)"
+          }
+        },
+        {
+          "say": "true のときだけ元の分数を足します。",
+          "speech": "トゥルーのときだけ元の分数を足します。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "available.push(minutes)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-slot-condition-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "候補の分数で判定する条件",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "if (value === 0) {\n  result = \"OK\";\n} else {\n  result = \"NG\";\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        }
+      ],
+      "code": [
+        "for (const minutes of slots) {",
+        "",
+        "// A",
+        "  if (fitsSlot(45)) {",
+        "// B",
+        "  if (fitsSlot(30)) {",
+        "// C",
+        "  if (fitsSlot(minutes)) {"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "候補の分数を毎回判定する行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-slot-condition-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "候補の分数で判定する条件の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "if (value === 0) {\n  result = \"OK\";\n} else {\n  result = \"NG\";\n}"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        }
+      ],
+      "code": [
+        "for (const minutes of slots) {",
+        "",
+        "// A",
+        "  if (fitsSlot(45)) {",
+        "// B",
+        "  if (fitsSlot(30)) {",
+        "// C",
+        "  if (fitsSlot(minutes)) {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は毎回 45 分を判定します。",
+          "speech": "エーは毎回よんじゅうごふんを判定します。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は毎回 30 分を判定します。",
+          "speech": "ビーは毎回さんじゅっぷんを判定します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C はその回の minutes を判定します。",
+          "speech": "シーはその回のミニッツを判定します。",
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 7,
+            "text": "if (fitsSlot(minutes)) {"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slot-passes-and-fails",
+      "kind": "code",
+      "role": "apply",
+      "title": "収まる候補と収まらない候補",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than or equal to the right operand."
+        }
+      ],
+      "code": [
+        "function slotOptions(",
+        "  slots: readonly number[], fitsSlot: (minutes: number) => boolean,",
+        "): number[] {",
+        "  const available: number[] = [];",
+        "  for (const minutes of slots) {",
+        "    if (fitsSlot(minutes)) {",
+        "      available.push(minutes);",
+        "    }",
+        "  }",
+        "  return available;",
+        "}",
+        "const fits = (minutes: number): boolean => minutes <= 30;",
+        "const slots = [15, 30, 45];",
+        "console.log(slotOptions(slots, fits));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "fitsSlot(15)",
+            "result": "true"
+          },
+          {
+            "call": "fitsSlot(45)",
+            "result": "false"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "呼び出し元から渡す判定は fits です。",
+          "speech": "呼び出し元から渡す判定はフィッツです。",
+          "part": {
+            "line": 13,
+            "text": "fits"
+          }
+        },
+        {
+          "say": "最初に取り出す候補は 15 分です。",
+          "speech": "最初に取り出す候補はじゅうごふんです。",
+          "part": {
+            "line": 4,
+            "text": "minutes"
+          }
+        },
+        {
+          "say": "15 分を渡すと true が返ります。",
+          "speech": "じゅうごふんを渡すとトゥルーが返ります。",
+          "part": {
+            "line": 5,
+            "text": "fitsSlot(minutes)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "最後に取り出す候補は 45 分です。",
+          "speech": "最後に取り出す候補はよんじゅうごふんです。",
+          "part": {
+            "line": 12,
+            "text": "45"
+          }
+        },
+        {
+          "say": "45 分を渡すと false が返ります。",
+          "speech": "よんじゅうごふんを渡すとフォルスが返ります。",
+          "part": {
+            "line": 11,
+            "text": "minutes <= 30"
+          },
+          "row": [1]
+        }
+      ]
+    },
+    {
+      "id": "available-minutes-result",
+      "kind": "code",
+      "role": "apply",
+      "title": "残り時間に収まる配列を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "if (value === 0) {\n  result = \"OK\";\n} else {\n  result = \"NG\";\n}"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than or equal to the right operand."
+        }
+      ],
+      "code": [
+        "function slotOptions(",
+        "  slots: readonly number[], fitsSlot: (minutes: number) => boolean,",
+        "): number[] {",
+        "  const available: number[] = [];",
+        "  for (const minutes of slots) {",
+        "    if (fitsSlot(minutes)) {",
+        "      available.push(minutes);",
+        "    }",
+        "  }",
+        "  return available;",
+        "}",
+        "const fits = (minutes: number): boolean => minutes <= 30;",
+        "const slots = [15, 30, 45];",
+        "console.log(slotOptions(slots, fits));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["available"]
+      },
+      "beats": [
+        {
+          "say": "最初に足すのは 15 分です。",
+          "speech": "最初に足すのはじゅうごふんです。",
+          "part": {
+            "line": 6,
+            "text": "available.push(minutes)"
+          },
+          "set": {
+            "available": "[15]"
+          }
+        },
+        {
+          "say": "残り時間と同じ 30 分も足します。",
+          "speech": "残り時間と同じさんじゅっぷんも足します。",
+          "part": {
+            "line": 11,
+            "text": "<= 30"
+          },
+          "set": {
+            "available": "[15, 30]"
+          }
+        },
+        {
+          "say": "45 分では追加する行を通りません。",
+          "speech": "よんじゅうごふんでは追加する行を通りません。",
+          "focus": [5]
+        },
+        {
+          "say": "戻る配列には 15 分と 30 分が残ります。",
+          "speech": "戻る配列にはじゅうごふんとさんじゅっぷんが残ります。",
+          "focus": [9, 13]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "86ad430266632e2da8a385ea265c7bbf4cf52768503209fbe207ba6eb113fe92"
+  }
+}

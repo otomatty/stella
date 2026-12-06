@@ -1,9 +1,114 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch05/u03-optional-parameters@4",
-  "contentHash": "b5cde527ba0e4c65b060ed9e864e1d48b1963e84500141320ec54b682d604549",
+  "unitId": "devlab-ts-ch05/u03-optional-parameters@8",
+  "contentHash": "453c7be2911f598fbbb2f7f4a4a3978ec00be2a32102db4d884784d931a10a61",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-optional-values/t1-optional-parameter/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-optional-parameters",
+        "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。貸出ラベルの窓口コードを省ける宣言と、両方の呼び出しで受け取る値を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-optional-values/t2-fallback/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-optional-parameters",
+        "SRC-mdn-js-nullish-coalescing-20261203",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。延長日数を ?? で補い、指定された 0 を保つ式を呼び出し結果で説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-optional-values/t3-branch-on-missing/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-optional-parameters",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-typescriptbook-values-types-variables-string"
+      ],
+      "usedFor": "スライドと絵コンテで参照。返却窓口の値を undefined と比べ、条件に応じて案内文を返す処理を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-optional-values/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-optional-parameters",
+        "SRC-mdn-js-nullish-coalescing-20261203"
+      ],
+      "usedFor": "省略した引数の値、0 日を保つ補い方、値が無いときの分岐を確認する問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-optional-fields/t1-omit-key/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-optional-parameters",
+        "SRC-typescriptbook-values-types-variables-object-optional-property",
+        "SRC-mdn-js-object-keys-20261203",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+        "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+        "SRC-mdn-js-comparison-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。窓口のキーが無い伝票と値が undefined の伝票を比べ、返す形の選び方を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-optional-fields/t2-multiple-optional/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-optional-parameters",
+        "SRC-typescriptlang-handbook-functions-20261205",
+        "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+        "SRC-mdn-js-nullish-coalescing-20261203",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-typescriptbook-values-types-variables-string"
+      ],
+      "usedFor": "スライドと絵コンテで参照。複数のオプション引数の位置と、途中の列だけを省く呼び出しを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-optional-fields/t3-required-first/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-optional-parameters",
+        "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-mdn-js-return-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。必須の閲覧室コードを先に置く宣言と、後ろに置いたときの型エラーを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-optional-fields/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-optional-parameters",
+        "SRC-typescriptbook-values-types-variables-object-optional-property",
+        "SRC-typescriptlang-handbook-functions-20261205"
+      ],
+      "usedFor": "省略時に返すキーの集合、途中の引数を省く呼び出し、必須引数の位置を確認する問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q03/README.md",
       "environmentRef": "ts-test-02@1",

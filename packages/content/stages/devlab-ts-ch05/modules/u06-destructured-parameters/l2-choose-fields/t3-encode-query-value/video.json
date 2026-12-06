@@ -1,0 +1,441 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`encodeURIComponent(\"本&雑誌\")` を使い、`&` を蔵書検索の値の一部としてクエリに入れられる。",
+    "stuck": "検索語に含まれる区切り記号と、クエリを組み立てる記号を混同しやすい。",
+    "points": ["検索語だけを encodeURIComponent に渡し、クエリを組み立てる。"],
+    "leaveOut": ["クエリの復号と、複数の検索項目の組み立て。"]
+  },
+  "summary": ["検索語だけを符号化する", "検索語の & は %26 に変わる", "クエリの s= はそのまま残す"],
+  "scenes": [
+    {
+      "id": "see-unencoded-query",
+      "kind": "code",
+      "role": "example",
+      "title": "検索語とクエリの区切りを見分ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-encodeuricomponent-20261205",
+          "quote": "For example, if a user writes Jack & Jill, without encodeURIComponent(), the ampersand could be interpreted on the server as the start of a new field and jeopardize the integrity of the data."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        }
+      ],
+      "code": [
+        "function bookKey({ term = \"A\" }: { term?: string }): string {",
+        "  return `s=${term}`;",
+        "}",
+        "console.log(bookKey({}));",
+        "console.log(bookKey({ term: \"&\" }));"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["検索語", "クエリ", "区切りに見える文字", "値として渡したい文字"]
+      },
+      "beats": [
+        {
+          "say": "蔵書検索に、入力された検索語を渡します。",
+          "part": {
+            "line": 4,
+            "text": "{ term: \"&\" }"
+          },
+          "type": [4],
+          "set": {
+            "検索語": "\"&\""
+          }
+        },
+        {
+          "say": "検索語をそのまま入れると、この文字列になります。",
+          "part": {
+            "line": 1,
+            "text": "${term}"
+          },
+          "type": [0, 1, 2],
+          "set": {
+            "クエリ": "\"s=&\""
+          }
+        },
+        {
+          "say": "検索語の & が区切りに見えてしまいます。",
+          "speech": "検索語のアンパサンドが区切りに見えてしまいます。",
+          "part": {
+            "line": 4,
+            "text": "\"&\""
+          },
+          "set": {
+            "区切りに見える文字": "\"&\""
+          }
+        },
+        {
+          "say": "検索語は一つの値として渡したいです。",
+          "part": {
+            "line": 1,
+            "text": "s="
+          },
+          "set": {
+            "値として渡したい文字": "\"&\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "encode-search-term",
+      "kind": "code",
+      "role": "syntax",
+      "title": "検索語だけを符号化する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-encodeuricomponent-20261205",
+          "quote": "Use encodeURIComponent() on user-entered fields from forms sent to the server — this will encode & symbols that may inadvertently be generated during data entry for character references or other characters that require encoding/decoding."
+        },
+        {
+          "ref": "SRC-mdn-glossary-percent-encoding-20261205",
+          "quote": "The encoding consists of a substitution: A '%' followed by the hexadecimal representation of the ASCII value of the replaced character."
+        },
+        {
+          "ref": "SRC-mdn-glossary-percent-encoding-20261205",
+          "quote": "'&'\t%26"
+        }
+      ],
+      "code": [
+        "function bookKey({ term = \"A\" }: { term?: string }): string {",
+        "  return `s=${encodeURIComponent(term)}`;",
+        "}",
+        "console.log(bookKey({}));",
+        "console.log(bookKey({ term: \"&\" }));"
+      ],
+      "show": [0, 2, 4],
+      "panel": {
+        "kind": "values",
+        "items": ["term", "符号化した値", "クエリ"]
+      },
+      "beats": [
+        {
+          "say": "検索語の term を符号化する関数に渡します。",
+          "speech": "検索語のタームを符号化する関数に渡します。",
+          "part": {
+            "line": 1,
+            "text": "encodeURIComponent(term)"
+          },
+          "type": [1],
+          "set": {
+            "term": "\"&\""
+          }
+        },
+        {
+          "say": "encodeURIComponent で値を符号化します。",
+          "speech": "エンコードユーアールアイコンポーネントで値を符号化します。",
+          "part": {
+            "line": 1,
+            "text": "encodeURIComponent"
+          },
+          "term": {
+            "text": "値の符号化",
+            "ruby": "あたいのふごうか",
+            "note": "クエリに入れる値"
+          }
+        },
+        {
+          "say": "検索語の & は %26 に変わります。",
+          "speech": "検索語のアンパサンドはパーセントにろくに変わります。",
+          "part": {
+            "line": 4,
+            "text": "\"&\""
+          },
+          "set": {
+            "符号化した値": "\"%26\""
+          }
+        },
+        {
+          "say": "クエリの s= はそのまま残します。",
+          "speech": "クエリのエスイコールはそのまま残します。",
+          "part": {
+            "line": 1,
+            "text": "s="
+          },
+          "set": {
+            "クエリ": "\"s=%26\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-query-value-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "検索語だけを符号化する行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-encodeuricomponent-20261205",
+          "quote": "Use encodeURIComponent() on user-entered fields from forms sent to the server — this will encode & symbols that may inadvertently be generated during data entry for character references or other characters that require encoding/decoding."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        },
+        {
+          "ref": "SRC-mdn-js-encodeuricomponent-20261205",
+          "quote": "It escapes all characters except:\nA–Z a–z 0–9 - _ . ! ~ * ' ( )"
+        }
+      ],
+      "code": [
+        "function bookKey({ term = \"A\" }: { term?: string }): string {",
+        "  // ここに入る行",
+        "}",
+        "console.log(bookKey({ term: \"&\" }));",
+        "",
+        "// A",
+        "  return `s=${term}`;",
+        "// B",
+        "  return `s=${encodeURIComponent(term)}`;",
+        "// C",
+        "  return encodeURIComponent(`s=${term}`);"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "think": 5,
+      "beats": [
+        {
+          "say": "クエリの形を保ち、検索語だけを符号化する行はどれですか。",
+          "type": [5, 6, 7, 8, 9, 10]
+        }
+      ]
+    },
+    {
+      "id": "choose-query-value-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "検索語だけを符号化する行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-encodeuricomponent-20261205",
+          "quote": "Use encodeURIComponent() on user-entered fields from forms sent to the server — this will encode & symbols that may inadvertently be generated during data entry for character references or other characters that require encoding/decoding."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        },
+        {
+          "ref": "SRC-mdn-js-encodeuricomponent-20261205",
+          "quote": "It escapes all characters except:\nA–Z a–z 0–9 - _ . ! ~ * ' ( )"
+        }
+      ],
+      "code": [
+        "function bookKey({ term = \"A\" }: { term?: string }): string {",
+        "  // ここに入る行",
+        "}",
+        "console.log(bookKey({ term: \"&\" }));",
+        "",
+        "// A",
+        "  return `s=${term}`;",
+        "// B",
+        "  return `s=${encodeURIComponent(term)}`;",
+        "// C",
+        "  return encodeURIComponent(`s=${term}`);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [7]
+        },
+        {
+          "say": "A は検索語の & をそのまま残します。",
+          "speech": "エーは検索語のアンパサンドをそのまま残します。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は検索語だけを符号化します。",
+          "speech": "ビーは検索語だけを符号化します。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C はクエリの等号まで符号化します。",
+          "speech": "シーはクエリの等号まで符号化します。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-default-book-key",
+      "kind": "code",
+      "role": "apply",
+      "title": "検索語を省いた呼び出しを追う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptで分割代入引数のデフォルト引数を指定する場合、引数名の後に=と既定値を書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-encodeuricomponent-20261205",
+          "quote": "It escapes all characters except:\nA–Z a–z 0–9 - _ . ! ~ * ' ( )"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の部分は変数だけでなく、計算式や関数を使った式も書けます。"
+        }
+      ],
+      "code": [
+        "function bookKey({ term = \"A\" }: { term?: string }): string {",
+        "  return `s=${encodeURIComponent(term)}`;",
+        "}",
+        "console.log(bookKey({}));",
+        "console.log(bookKey({ term: \"&\" }));"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "values",
+        "items": ["引数", "term", "符号化した値", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "検索語を指定せずに呼び出します。",
+          "part": {
+            "line": 3,
+            "text": "{}"
+          },
+          "type": [3],
+          "set": {
+            "引数": "{}"
+          }
+        },
+        {
+          "say": "term には既定値の A が入ります。",
+          "speech": "タームには既定値のエーが入ります。",
+          "part": {
+            "line": 0,
+            "text": "term = \"A\""
+          },
+          "set": {
+            "term": "\"A\""
+          }
+        },
+        {
+          "say": "A は符号化しても変わりません。",
+          "speech": "エーは符号化しても変わりません。",
+          "part": {
+            "line": 1,
+            "text": "encodeURIComponent(term)"
+          },
+          "set": {
+            "符号化した値": "\"A\""
+          }
+        },
+        {
+          "say": "戻り値は s=A です。",
+          "speech": "戻り値はエスイコールエーです。",
+          "part": {
+            "line": 3,
+            "text": "bookKey({})"
+          },
+          "set": {
+            "戻り値": "\"s=A\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-book-keys",
+      "kind": "code",
+      "role": "apply",
+      "title": "既定の検索語と記号を渡した結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-encodeuricomponent-20261205",
+          "quote": "It escapes all characters except:\nA–Z a–z 0–9 - _ . ! ~ * ' ( )"
+        },
+        {
+          "ref": "SRC-mdn-glossary-percent-encoding-20261205",
+          "quote": "The encoding consists of a substitution: A '%' followed by the hexadecimal representation of the ASCII value of the replaced character."
+        },
+        {
+          "ref": "SRC-mdn-glossary-percent-encoding-20261205",
+          "quote": "'&'\t%26"
+        }
+      ],
+      "code": [
+        "function bookKey({ term = \"A\" }: { term?: string }): string {",
+        "  return `s=${encodeURIComponent(term)}`;",
+        "}",
+        "console.log(bookKey({}));",
+        "console.log(bookKey({ term: \"&\" }));"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "bookKey({})",
+            "result": "s=A"
+          },
+          {
+            "call": "bookKey({ term: \"&\" })",
+            "result": "s=%26"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "検索語を省いた呼び出しは s=A を返します。",
+          "speech": "検索語を省いた呼び出しはエスイコールエーを返します。",
+          "part": {
+            "line": 3,
+            "text": "bookKey({})"
+          },
+          "row": [0]
+        },
+        {
+          "say": "次は検索語に & を指定します。",
+          "speech": "次は検索語にアンパサンドを指定します。",
+          "part": {
+            "line": 4,
+            "text": "term: \"&\""
+          },
+          "type": [4]
+        },
+        {
+          "say": "符号化するのは term の値です。",
+          "speech": "符号化するのはタームの値です。",
+          "part": {
+            "line": 1,
+            "text": "encodeURIComponent(term)"
+          }
+        },
+        {
+          "say": "記号を指定した呼び出しは s=%26 を返します。",
+          "speech": "記号を指定した呼び出しはエスイコールパーセントにろくを返します。",
+          "part": {
+            "line": 4,
+            "text": "bookKey({ term: \"&\" })"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "1fa987a0dc1b2e4f0ba7ff2f816fc0a5df1e433b5f9c72bc4f5b4ae67f059e82"
+  }
+}

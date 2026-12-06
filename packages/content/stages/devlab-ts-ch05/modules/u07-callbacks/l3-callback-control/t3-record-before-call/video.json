@@ -1,0 +1,465 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "閲覧席 12 の「点検開始」を記録へ足してから `inspectSeat(12)` を呼び、その結果を返せる。",
+    "stuck": "点検の処理から記録を読むとき、どの位置で開始を記録すれば見えるか迷う。",
+    "points": ["点検開始を記録に足してから点検を呼び、その結果を返す。"],
+    "leaveOut": ["例外の処理", "終了時の記録", "非同期の点検"]
+  },
+  "summary": [
+    "先に点検開始を記録に足す",
+    "点検の中から追加済みの記録を読む",
+    "点検の結果をそのまま返す"
+  ],
+  "scenes": [
+    {
+      "id": "seat-inspection-request",
+      "role": "example",
+      "title": "点検の結果と開始の記録",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式 ? 真の場合の値 : 偽の場合の値;\nコピー\n演算の結果は変数に代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type. See also Object.is and sameness in JS."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        }
+      ],
+      "code": [
+        "const log: string[] = [];",
+        "const check = (seat: number): string => {",
+        "  console.log(log);",
+        "  return seat === 12 ? \"使用可\" : \"要確認\";",
+        "};",
+        "console.log(seatCheck(log, 12, check));"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["log", "seatNo", "点検結果"]
+      },
+      "beats": [
+        {
+          "say": "点検の記録は、はじめは空です。",
+          "type": [0],
+          "set": {
+            "log": "[]"
+          }
+        },
+        {
+          "say": "点検するのは 12 番の閲覧席です。",
+          "speech": "点検するのはじゅうにばんの閲覧席です。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "12"
+          },
+          "set": {
+            "seatNo": "12"
+          }
+        },
+        {
+          "say": "点検の途中で、いまある記録を表示します。",
+          "type": [1, 2, 3, 4],
+          "focus": [2]
+        },
+        {
+          "say": "12 番の点検結果は使用可です。",
+          "speech": "じゅうにばんの点検結果は使用可です。",
+          "part": {
+            "line": 3,
+            "text": "\"使用可\""
+          },
+          "set": {
+            "点検結果": "\"使用可\""
+          }
+        },
+        {
+          "say": "記録はどの時点で足せばよいでしょうか。",
+          "focus": [0, 2],
+          "set": {
+            "点検結果": "—"
+          }
+        }
+      ]
+    },
+    {
+      "id": "log-before-inspection",
+      "role": "syntax",
+      "title": "記録してから点検を呼ぶ",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function seatCheck(",
+        "  log: string[], seatNo: number,",
+        "  inspectSeat: (seat: number) => string,",
+        "): string {",
+        "  log.push(\"点検開始\");",
+        "  return inspectSeat(seatNo);",
+        "}",
+        "console.log(seatCheck(log, 12, check));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["log", "inspectSeat", "seatNo", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "check を点検用の関数として渡します。",
+          "speech": "チェックを点検用の関数として渡します。",
+          "part": {
+            "line": 7,
+            "text": "check"
+          },
+          "set": {
+            "log": "[]"
+          }
+        },
+        {
+          "say": "その関数が inspectSeat に入ります。",
+          "speech": "その関数がインスペクトシートに入ります。",
+          "part": {
+            "line": 2,
+            "text": "inspectSeat"
+          },
+          "set": {
+            "inspectSeat": "check"
+          }
+        },
+        {
+          "say": "先に点検開始を記録に足します。",
+          "focus": [4],
+          "set": {
+            "log": "[\"点検開始\"]"
+          }
+        },
+        {
+          "say": "次に seatNo の 12 を渡して点検します。",
+          "speech": "次にシートナンバーのじゅうにを渡して点検します。",
+          "part": {
+            "line": 5,
+            "text": "seatNo"
+          },
+          "set": {
+            "seatNo": "12"
+          }
+        },
+        {
+          "say": "return で点検の結果をそのまま返します。",
+          "speech": "リターンで点検の結果をそのまま返します。",
+          "part": {
+            "line": 5,
+            "text": "return"
+          },
+          "set": {
+            "戻り値": "\"使用可\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-start-log-position-quiz",
+      "role": "quiz",
+      "title": "点検開始を書く位置",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "log.push(\"点検開始\");",
+        "",
+        "function seatCheck(",
+        "  log: string[], seatNo: number,",
+        "  inspectSeat: (seat: number) => string,",
+        "): string {",
+        "  // A",
+        "  const result = inspectSeat(seatNo);",
+        "  // B",
+        "  return result;",
+        "  // C",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 7, 9, 11],
+      "think": 5,
+      "beats": [
+        {
+          "say": "点検を呼ぶ前に記録を足すには、どこに書きますか。",
+          "type": [6, 8, 10]
+        }
+      ]
+    },
+    {
+      "id": "choose-start-log-position-answer",
+      "role": "answer",
+      "title": "点検開始を書く位置の答え",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "log.push(\"点検開始\");",
+        "",
+        "function seatCheck(",
+        "  log: string[], seatNo: number,",
+        "  inspectSeat: (seat: number) => string,",
+        "): string {",
+        "  // A",
+        "  const result = inspectSeat(seatNo);",
+        "  // B",
+        "  return result;",
+        "  // C",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、点検を呼ぶ前に記録を足します。",
+          "speech": "エーは、点検を呼ぶ前に記録を足します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、記録を足す時点で、点検は終わっています。",
+          "speech": "ビーは、記録を足す時点で、点検は終わっています。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、関数はすでに戻っているので、記録を足せません。",
+          "speech": "シーは、関数はすでに戻っているので、記録を足せません。",
+          "focus": [10, 11],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-start-log",
+      "role": "apply",
+      "title": "点検を呼んだ時点の記録",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "参照型変数：参照値のコピーが渡され、参照先の値はコピーされずに共有される（参照の値渡し、共有渡し、値共有）"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        }
+      ],
+      "code": [
+        "function seatCheck(",
+        "  log: string[], seatNo: number,",
+        "  inspectSeat: (seat: number) => string,",
+        "): string {",
+        "  log.push(\"点検開始\");",
+        "  return inspectSeat(seatNo);",
+        "}",
+        "const log: string[] = [];",
+        "const check = (seat: number): string => {",
+        "  console.log(log);",
+        "  return seat === 12 ? \"使用可\" : \"要確認\";",
+        "};"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["log", "inspectSeat", "seat", "記録の出力"]
+      },
+      "beats": [
+        {
+          "say": "点検の前に、同じ記録の配列に書き込みます。",
+          "part": {
+            "line": 4,
+            "text": "\"点検開始\""
+          },
+          "set": {
+            "log": "[\"点検開始\"]"
+          }
+        },
+        {
+          "say": "inspectSeat で点検用の check を呼びます。",
+          "speech": "インスペクトシートで点検用のチェックを呼びます。",
+          "part": {
+            "line": 5,
+            "text": "inspectSeat"
+          },
+          "set": {
+            "inspectSeat": "check"
+          }
+        },
+        {
+          "say": "seat には、渡された番号の 12 が入ります。",
+          "speech": "シートには、渡された番号のじゅうにが入ります。",
+          "part": {
+            "line": 8,
+            "text": "seat:"
+          },
+          "set": {
+            "seat": "12"
+          }
+        },
+        {
+          "say": "点検の中から、追加済みの記録が見えます。",
+          "focus": [9],
+          "set": {
+            "記録の出力": "[\"点検開始\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "verify-seat-result",
+      "role": "apply",
+      "title": "点検結果を呼び出し元で確かめる",
+      "kind": "code",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type. See also Object.is and sameness in JS."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式 ? 真の場合の値 : 偽の場合の値;\nコピー\n演算の結果は変数に代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function seatCheck(",
+        "  log: string[], seatNo: number,",
+        "  inspectSeat: (seat: number) => string,",
+        "): string {",
+        "  log.push(\"点検開始\");",
+        "  return inspectSeat(seatNo);",
+        "}",
+        "const log: string[] = [];",
+        "const check = (seat: number): string => {",
+        "  console.log(log);",
+        "  return seat === 12 ? \"使用可\" : \"要確認\";",
+        "};",
+        "console.log(seatCheck(log, 12, check));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "console.log(log)",
+            "result": "[\"点検開始\"]"
+          },
+          {
+            "call": "inspectSeat(12)",
+            "result": "使用可"
+          },
+          {
+            "call": "seatCheck(log, 12, check)",
+            "result": "使用可"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "点検を始めた記録が先に表示されます。",
+          "focus": [9],
+          "row": [0]
+        },
+        {
+          "say": "12 番なら、点検の関数は使用可を返します。",
+          "speech": "じゅうにばんなら、点検の関数は使用可を返します。",
+          "part": {
+            "line": 10,
+            "text": "\"使用可\""
+          },
+          "row": [1]
+        },
+        {
+          "say": "呼び出し元にも、同じ使用可が返ります。",
+          "part": {
+            "line": 12,
+            "text": "seatCheck(log, 12, check)"
+          },
+          "row": [2]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "abd42dbdd5062e5679066dac04a4dcd6631df7b4177c2024b2cbb7e75fa594a5"
+  }
+}

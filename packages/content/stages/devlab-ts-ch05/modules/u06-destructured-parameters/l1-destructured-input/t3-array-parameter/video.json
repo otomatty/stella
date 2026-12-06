@@ -1,0 +1,425 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`firstWaitingSeat([seatNo]: readonly number[])` と書き、空の待ち列では `seatNo` が `undefined` になることを戻り値の型に反映できる。",
+    "stuck": "配列には必ず先頭の席番号があると思いやすい。",
+    "points": ["先頭を角かっこで取り出し、空の配列で返り得る undefined を型に含める。"],
+    "leaveOut": ["先頭以外の席の選び方と、既定値で補う実装。"]
+  },
+  "summary": [
+    "角かっこの最初の変数に先頭の要素が入る",
+    "空の配列では seatNo は undefined",
+    "戻り値の型にも undefined を含める"
+  ],
+  "scenes": [
+    {
+      "id": "read-seat-lines",
+      "kind": "code",
+      "role": "example",
+      "title": "席がある待ち列と空の待ち列",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "たとえば、[1, 2, 3, 4, 5]のような配列から、最初の3要素を取り出して変数に代入するには次のように書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        }
+      ],
+      "code": [
+        "function firstSeat([seatNo]: readonly number[]): number | undefined {",
+        "  return seatNo;",
+        "}",
+        "console.log(firstSeat([4, 8]));",
+        "console.log(firstSeat([]));"
+      ],
+      "show": [],
+      "panel": {
+        "kind": "values",
+        "items": ["待ち列", "案内する席"]
+      },
+      "beats": [
+        {
+          "say": "待ち列は次に案内する席から並べます。",
+          "part": {
+            "line": 3,
+            "text": "[4, 8]"
+          },
+          "type": [3],
+          "set": {
+            "待ち列": "[4, 8]"
+          }
+        },
+        {
+          "say": "先頭の席番号は 4 です。",
+          "speech": "先頭の席番号はよんです。",
+          "part": {
+            "line": 3,
+            "text": "4"
+          },
+          "set": {
+            "案内する席": "4"
+          }
+        },
+        {
+          "say": "待ち列が空になることもあります。",
+          "part": {
+            "line": 4,
+            "text": "[]"
+          },
+          "type": [4],
+          "set": {
+            "待ち列": "[]"
+          }
+        },
+        {
+          "say": "空の配列に、先頭の席番号はありません。",
+          "part": {
+            "line": 4,
+            "text": "firstSeat([])"
+          },
+          "set": {
+            "案内する席": "なし"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bind-first-seat",
+      "kind": "code",
+      "role": "syntax",
+      "title": "先頭を取る仮引数と戻り値の型",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数は、カギカッコの中に配列要素を代入する変数名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列を分割代入する場合も、分割代入引数の右に配列型の型注釈を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "型注釈が配列型の場合、コンパイラオプションnoUncheckedIndexedAccessを有効にした場合、分割代入引数はundefinedとのユニオン型になります。"
+        }
+      ],
+      "code": [
+        "function firstSeat([seatNo]: readonly number[]): number | undefined {",
+        "  return seatNo;",
+        "}",
+        "console.log(firstSeat([4, 8]));",
+        "console.log(firstSeat([]));"
+      ],
+      "show": [3, 4],
+      "beats": [
+        {
+          "say": "角かっこの最初の変数に先頭の要素が入ります。",
+          "part": {
+            "line": 0,
+            "text": "[seatNo]"
+          },
+          "type": [0, 2]
+        },
+        {
+          "say": "受け取る配列の型は角かっこの右に書きます。",
+          "part": {
+            "line": 0,
+            "text": "readonly number[]"
+          }
+        },
+        {
+          "say": "本体では取り出した seatNo を返します。",
+          "speech": "本体では取り出したシートナンバーを返します。",
+          "part": {
+            "line": 1,
+            "text": "seatNo"
+          },
+          "type": [1]
+        },
+        {
+          "say": "戻り値の型にも undefined を含めます。",
+          "speech": "戻り値の型にもアンディファインドを含めます。",
+          "part": {
+            "line": 0,
+            "text": "number | undefined"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-first-seat-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "そのまま先頭を取る仮引数",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "その場合、取り出さない要素の数だけカンマを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptで分割代入引数のデフォルト引数を指定する場合、引数名の後に=と既定値を書きます。"
+        }
+      ],
+      "code": [
+        "// ここに入る行",
+        "  return seatNo;",
+        "}",
+        "console.log(firstSeat([4, 8]));",
+        "console.log(firstSeat([]));",
+        "",
+        "// A",
+        "function firstSeat([, seatNo]: readonly number[]): number | undefined {",
+        "// B",
+        "function firstSeat([seatNo = 8]: readonly number[]): number | undefined {",
+        "// C",
+        "function firstSeat([seatNo]: readonly number[]): number | undefined {"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "think": 5,
+      "beats": [
+        {
+          "say": "先頭を取り出し、空なら undefined を返す行はどれですか。",
+          "speech": "先頭を取り出し、空ならアンディファインドを返す行はどれですか。",
+          "type": [6, 7, 8, 9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-first-seat-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "そのまま先頭を取る仮引数の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "その場合、取り出さない要素の数だけカンマを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "JavaScriptで分割代入引数のデフォルト引数を指定する場合、引数名の後に=と既定値を書きます。"
+        }
+      ],
+      "code": [
+        "// ここに入る行",
+        "  return seatNo;",
+        "}",
+        "console.log(firstSeat([4, 8]));",
+        "console.log(firstSeat([]));",
+        "",
+        "// A",
+        "function firstSeat([, seatNo]: readonly number[]): number | undefined {",
+        "// B",
+        "function firstSeat([seatNo = 8]: readonly number[]): number | undefined {",
+        "// C",
+        "function firstSeat([seatNo]: readonly number[]): number | undefined {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [10]
+        },
+        {
+          "say": "A は一つ目を飛ばして 8 を取り出します。",
+          "speech": "エーはひとつめを飛ばしてはちを取り出します。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は待ち列が空だと既定値の 8 を入れます。",
+          "speech": "ビーは待ち列が空だと既定値のはちを入れます。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は待ち列が空だと undefined を返します。",
+          "speech": "シーは待ち列が空だとアンディファインドを返します。",
+          "focus": [10, 11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-seat-number",
+      "kind": "code",
+      "role": "apply",
+      "title": "先頭の席番号を追う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "配列の分割代入引数は、カギカッコの中に配列要素を代入する変数名を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "たとえば、[1, 2, 3, 4, 5]のような配列から、最初の3要素を取り出して変数に代入するには次のように書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function firstSeat([seatNo]: readonly number[]): number | undefined {",
+        "  return seatNo;",
+        "}",
+        "console.log(firstSeat([4, 8]));",
+        "console.log(firstSeat([]));"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "values",
+        "items": ["引数", "seatNo", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "待ち列を配列で渡します。",
+          "part": {
+            "line": 3,
+            "text": "[4, 8]"
+          },
+          "type": [3],
+          "set": {
+            "引数": "[4, 8]"
+          }
+        },
+        {
+          "say": "先頭の 4 が seatNo に入ります。",
+          "speech": "先頭のよんがシートナンバーに入ります。",
+          "part": {
+            "line": 0,
+            "text": "[seatNo]"
+          },
+          "set": {
+            "seatNo": "4"
+          }
+        },
+        {
+          "say": "本体で読むのは seatNo です。",
+          "speech": "本体で読むのはシートナンバーです。",
+          "part": {
+            "line": 1,
+            "text": "seatNo"
+          }
+        },
+        {
+          "say": "呼び出しの戻り値は 4 です。",
+          "speech": "呼び出しの戻り値はよんです。",
+          "part": {
+            "line": 3,
+            "text": "firstSeat([4, 8])"
+          },
+          "set": {
+            "戻り値": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-seat-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "席がある場合と空の場合を比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "たとえば、[1, 2, 3, 4, 5]のような配列から、最初の3要素を取り出して変数に代入するには次のように書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
+          "quote": "存在しない要素に対して分割代入した場合は、変数にundefinedが代入されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function firstSeat([seatNo]: readonly number[]): number | undefined {",
+        "  return seatNo;",
+        "}",
+        "console.log(firstSeat([4, 8]));",
+        "console.log(firstSeat([]));"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "firstSeat([4, 8])",
+            "result": "4"
+          },
+          {
+            "call": "firstSeat([])",
+            "result": "undefined"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "席がある待ち列からは 4 が返ります。",
+          "speech": "席がある待ち列からはよんが返ります。",
+          "part": {
+            "line": 3,
+            "text": "firstSeat([4, 8])"
+          },
+          "row": [0]
+        },
+        {
+          "say": "次は空の配列を渡します。",
+          "part": {
+            "line": 4,
+            "text": "[]"
+          },
+          "type": [4]
+        },
+        {
+          "say": "空の配列では seatNo は undefined です。",
+          "speech": "空の配列ではシートナンバーはアンディファインドです。",
+          "part": {
+            "line": 0,
+            "text": "[seatNo]"
+          }
+        },
+        {
+          "say": "戻り値も undefined です。",
+          "speech": "戻り値もアンディファインドです。",
+          "part": {
+            "line": 4,
+            "text": "firstSeat([])"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "fc335c29a48b8cfe4278303c727c9373adde6afda0297b5754c1ea2ec170f51c"
+  }
+}

@@ -1,0 +1,505 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`isNumericInput(input: unknown): input is number` で数値かを調べ、真の分岐で `input` を席番号の計算に使える。",
+    "stuck": "端末から届いた値を、そのまま席番号の計算に使おうとする。",
+    "points": [
+      "戻り値に input is number と書くと、判定が真の分岐で呼び出し側の input が数値に絞られる。"
+    ],
+    "leaveOut": ["偽の分岐で候補が外れる仕組みと、型述語の推論は扱わない。"]
+  },
+  "summary": ["判定関数の本体は真偽値を返します", "真の分岐で input は number です"],
+  "scenes": [
+    {
+      "id": "seat-input-before-check",
+      "kind": "code",
+      "role": "example",
+      "title": "型を確かめる前の席番号",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型にはどのような値も代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "'value' is of type 'unknown'."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "An arithmetic operator takes numerical values (either literals or variables) as their operands and returns a single numerical value"
+        }
+      ],
+      "code": [
+        "function seatNo(input: unknown): number | string {",
+        "  return input + 1;",
+        "}",
+        "console.log(seatNo(2));",
+        "console.log(seatNo(\"東\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["入力", "型検査"]
+      },
+      "beats": [
+        {
+          "say": "端末から位置 2 が届きます。",
+          "speech": "端末から位置にが届きます。",
+          "part": {
+            "line": 3,
+            "text": "seatNo(2)"
+          },
+          "set": {
+            "入力": "2"
+          }
+        },
+        {
+          "say": "同じ欄に文字の東が入ることもあります。",
+          "part": {
+            "line": 4,
+            "text": "seatNo(\"東\")"
+          },
+          "set": {
+            "入力": "\"東\""
+          }
+        },
+        {
+          "say": "仮引数の型は unknown です。",
+          "speech": "仮引数の型はアンノウンです。",
+          "part": {
+            "line": 0,
+            "text": "input: unknown"
+          }
+        },
+        {
+          "say": "このまま 1 を足す行には、型エラーが出ます。",
+          "speech": "このままいちを足す行には、型エラーが出ます。",
+          "part": {
+            "line": 1,
+            "text": "input + 1"
+          },
+          "set": {
+            "型検査": "'input' is of type 'unknown'."
+          }
+        }
+      ]
+    },
+    {
+      "id": "declare-number-predicate",
+      "kind": "code",
+      "role": "syntax",
+      "title": "数値の型述語を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "このように型述語を持つ型ガード関数は制御フローにおいて静的に型の絞り込みを行うことができますが、単にboolean型を返すという注釈がなされた関数ではそのように型の絞り込みができません。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "A predicate takes the form parameterName is Type, where parameterName must be the name of a parameter from the current function signature."
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\""
+        }
+      ],
+      "code": [
+        "function isNumericInput(input: unknown): input is number {",
+        "  return typeof input === \"number\";",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "まず、値の型が number かを調べます。",
+          "speech": "まず、値の型がナンバーかを調べます。",
+          "part": {
+            "line": 1,
+            "text": "typeof input === \"number\""
+          }
+        },
+        {
+          "say": "判定関数の本体は真偽値を返します。",
+          "part": {
+            "line": 1,
+            "text": "return"
+          }
+        },
+        {
+          "say": "戻り値の注釈に input is number と書きます。",
+          "speech": "戻り値の注釈にインプットイズナンバーと書きます。",
+          "part": {
+            "line": 0,
+            "text": "input is number"
+          }
+        },
+        {
+          "say": "この注釈を型述語と呼びます。",
+          "part": {
+            "line": 0,
+            "text": "input is number"
+          },
+          "term": {
+            "text": "型述語",
+            "ruby": "かたじゅつご",
+            "note": "仮引数の型を示す注釈"
+          }
+        },
+        {
+          "say": "左の input は仮引数の名前です。",
+          "speech": "左のインプットは仮引数の名前です。",
+          "part": {
+            "line": 0,
+            "text": "input",
+            "nth": 2
+          }
+        },
+        {
+          "say": "この判定関数を型ガード関数と呼びます。",
+          "part": {
+            "line": 0,
+            "text": "isNumericInput"
+          },
+          "term": {
+            "text": "型ガード関数",
+            "ruby": "かたがーどかんすう",
+            "note": "型述語で型を絞り込む関数"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-number-predicate-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "席番号を計算できる注釈",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "5.5以降であっても、単にboolean型を返す関数として型注釈した場合には型ガード関数としては利用できないことに注意していください。"
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns true then x has the type T."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "An arithmetic operator takes numerical values (either literals or variables) as their operands and returns a single numerical value"
+        }
+      ],
+      "code": [
+        "// A",
+        "function isNumericInput(input: unknown): boolean {",
+        "// B",
+        "function isNumericInput(input: unknown): input is number {",
+        "// C",
+        "function isNumericInput(input: unknown): number {",
+        "  return typeof input === \"number\";",
+        "}",
+        "function seatNo(input: unknown): number | string {",
+        "  if (isNumericInput(input)) {",
+        "    return input + 1;",
+        "  }",
+        "  return \"番号を確認\";",
+        "}"
+      ],
+      "show": [8, 9, 10, 11, 12, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "真の分岐で数値として足せる宣言はどれですか。",
+          "type": [0, 1, 2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-number-predicate-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "席番号を計算できる注釈の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "5.5以降であっても、単にboolean型を返す関数として型注釈した場合には型ガード関数としては利用できないことに注意していください。"
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns true then x has the type T."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "A predicate takes the form parameterName is Type, where parameterName must be the name of a parameter from the current function signature."
+        }
+      ],
+      "code": [
+        "// A",
+        "function isNumericInput(input: unknown): boolean {",
+        "// B",
+        "function isNumericInput(input: unknown): input is number {",
+        "// C",
+        "function isNumericInput(input: unknown): number {",
+        "  return typeof input === \"number\";",
+        "}",
+        "function seatNo(input: unknown): number | string {",
+        "  if (isNumericInput(input)) {",
+        "    return input + 1;",
+        "  }",
+        "  return \"番号を確認\";",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["A", "C"]
+      },
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、真偽値を返す注釈だけなので、型は絞れません。",
+          "speech": "エーは、真偽値を返す注釈だけなので、型は絞れません。",
+          "focus": [0, 1, 10],
+          "part": {
+            "line": 10,
+            "text": "input + 1"
+          },
+          "set": {
+            "A": "'input' is of type 'unknown'."
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、真の分岐で数値に絞ります。",
+          "speech": "ビーは、真の分岐で数値に絞ります。",
+          "focus": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "input is number"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、戻り値の注釈が number なので、型述語ではありません。",
+          "speech": "シーは、戻り値の注釈がナンバーなので、型述語ではありません。",
+          "focus": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "): number"
+          },
+          "set": {
+            "C": "型述語ではない"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-seat-number",
+      "kind": "code",
+      "role": "apply",
+      "title": "位置から席番号を計算する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\""
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-5-5-20261205",
+          "quote": "If the function returns true then x has the type T."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "An arithmetic operator takes numerical values (either literals or variables) as their operands and returns a single numerical value"
+        }
+      ],
+      "code": [
+        "function isNumericInput(input: unknown): input is number {",
+        "  return typeof input === \"number\";",
+        "}",
+        "function seatNo(input: unknown): number | string {",
+        "  if (isNumericInput(input)) {",
+        "    return input + 1;",
+        "  }",
+        "  return \"番号を確認\";",
+        "}",
+        "console.log(seatNo(2));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["seatNo の input", "判定の input", "typeof input", "判定", "絞った型", "席番号"]
+      },
+      "beats": [
+        {
+          "say": "位置 2 が席番号を出す関数の input に入ります。",
+          "speech": "位置にが席番号を出す関数のインプットに入ります。",
+          "part": {
+            "line": 9,
+            "text": "seatNo(2)"
+          },
+          "set": {
+            "seatNo の input": "2"
+          }
+        },
+        {
+          "say": "数値かを調べる関数にも 2 を渡します。",
+          "speech": "数値かを調べる関数にもにを渡します。",
+          "part": {
+            "line": 4,
+            "text": "isNumericInput(input)"
+          },
+          "set": {
+            "判定の input": "2"
+          }
+        },
+        {
+          "say": "型を調べた結果は number です。",
+          "speech": "型を調べた結果はナンバーです。",
+          "part": {
+            "line": 1,
+            "text": "typeof input"
+          },
+          "set": {
+            "typeof input": "\"number\""
+          }
+        },
+        {
+          "say": "判定関数から true が返ります。",
+          "speech": "判定関数からトゥルーが返ります。",
+          "part": {
+            "line": 1,
+            "text": "=== \"number\""
+          },
+          "set": {
+            "判定": "true"
+          }
+        },
+        {
+          "say": "真の分岐で input は number です。",
+          "speech": "真の分岐でインプットはナンバーです。",
+          "part": {
+            "line": 5,
+            "text": "input"
+          },
+          "set": {
+            "絞った型": "number"
+          }
+        },
+        {
+          "say": "1 を足した席番号は 3 です。",
+          "speech": "いちを足した席番号はさんです。",
+          "part": {
+            "line": 5,
+            "text": "+ 1"
+          },
+          "set": {
+            "席番号": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-seat-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "端末に表示する結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "数値型\t\"number\""
+        },
+        {
+          "ref": "SRC-mdn-js-typeof",
+          "quote": "文字列型\t\"string\""
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function isNumericInput(input: unknown): input is number {",
+        "  return typeof input === \"number\";",
+        "}",
+        "function seatNo(input: unknown): number | string {",
+        "  if (isNumericInput(input)) {",
+        "    return input + 1;",
+        "  }",
+        "  return \"番号を確認\";",
+        "}",
+        "console.log(seatNo(2));",
+        "console.log(seatNo(\"東\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "seatNo(2)",
+            "result": "3"
+          },
+          {
+            "call": "seatNo(\"東\")",
+            "result": "番号を確認"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "位置 2 なら、席番号 3 を返します。",
+          "speech": "位置になら、席番号さんを返します。",
+          "focus": [9],
+          "row": [0]
+        },
+        {
+          "say": "文字の東を数値の判定に渡します。",
+          "part": {
+            "line": 4,
+            "text": "isNumericInput(input)"
+          }
+        },
+        {
+          "say": "文字列なので、数値の判定は false です。",
+          "speech": "文字列なので、数値の判定はフォールスです。",
+          "focus": [1]
+        },
+        {
+          "say": "番号を確認という案内が返ります。",
+          "part": {
+            "line": 7,
+            "text": "\"番号を確認\""
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "49c93a2e020f179b15151f5dab6b02ce2719cc56504067b42167ff01ba734169"
+  }
+}

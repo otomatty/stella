@@ -1,0 +1,426 @@
+{
+  "schema": 2,
+  "summary": ["窓口が未定なら本の番号だけを返します。", "窓口を渡せば deskCode キーもあります。"],
+  "brief": {
+    "goal": "`deskCode` が省略されたら `{ bookCode: \"B42\" }` を、指定されたら `deskCode` を足したオブジェクトを返せる。",
+    "stuck": "窓口の値が undefined の伝票と、窓口のキー自体を持たない伝票を区別したい。",
+    "points": ["deskCode が undefined のときは、返すオブジェクトにそのキーを書かない。"],
+    "leaveOut": ["既存のオブジェクトからキーを削除する処理", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "slip-key-shapes",
+      "kind": "code",
+      "role": "example",
+      "title": "窓口欄がある伝票と無い伝票",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "また、オプションプロパティの値がundefinedのオブジェクトも代入できます。 const size: Size = { width: undefined, }; // OK"
+        },
+        {
+          "ref": "SRC-mdn-js-object-keys-20261203",
+          "quote": "The Object.keys() static method returns an array of a given object's own enumerable string-keyed property names."
+        }
+      ],
+      "code": [
+        "type LoanSlip = { bookCode: string; deskCode?: string };",
+        "const pending: LoanSlip = { bookCode: \"B42\" };",
+        "const blank: LoanSlip = { bookCode: \"B42\", deskCode: undefined };",
+        "Object.keys(pending);",
+        "Object.keys(blank);"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "この伝票には本の番号だけがあります。",
+          "set": {
+            "bookCode キー": "あり"
+          },
+          "part": {
+            "line": 1,
+            "text": "bookCode"
+          }
+        },
+        {
+          "say": "窓口のキーは一覧に出ません。",
+          "focus": [3],
+          "type": [3],
+          "set": {
+            "deskCode キー": "なし"
+          }
+        },
+        {
+          "say": "値が undefined でも、キーは残ります。",
+          "speech": "値がアンディファインドでも、キーは残ります。",
+          "part": {
+            "line": 2,
+            "text": "deskCode: undefined"
+          },
+          "type": [2, 4],
+          "set": {
+            "deskCode キー": "あり"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["bookCode キー", "deskCode キー"]
+      }
+    },
+    {
+      "id": "choose-slip-shape",
+      "kind": "code",
+      "role": "syntax",
+      "title": "窓口の値に合わせて返す形を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式 ? 真の場合の値 : 偽の場合の値;"
+        }
+      ],
+      "code": [
+        "type LoanSlip = { bookCode: string; deskCode?: string };",
+        "function loanSlip(bookCode: string, deskCode?: string): LoanSlip {",
+        "  return deskCode === undefined",
+        "    ? { bookCode }",
+        "    : { bookCode, deskCode };",
+        "}",
+        "",
+        "console.log(loanSlip(\"B42\"));",
+        "console.log(loanSlip(\"B42\", \"北\"));"
+      ],
+      "show": [0, 1, 5],
+      "beats": [
+        {
+          "say": "戻り値の型では窓口のキーを省けます。",
+          "part": {
+            "line": 0,
+            "text": "deskCode?: string"
+          }
+        },
+        {
+          "say": "窓口を省くと、受け取る値は undefined です。",
+          "speech": "窓口を省くと、受け取る値はアンディファインドです。",
+          "part": {
+            "line": 1,
+            "text": "deskCode?: string"
+          },
+          "set": {
+            "deskCode": "undefined"
+          }
+        },
+        {
+          "say": "条件が成り立つときは上の形を選びます。",
+          "part": {
+            "line": 3,
+            "text": "{ bookCode }"
+          },
+          "type": [2, 3]
+        },
+        {
+          "say": "窓口の値があれば下の形を選びます。",
+          "part": {
+            "line": 4,
+            "text": "{ bookCode, deskCode }"
+          },
+          "type": [4],
+          "set": {
+            "deskCode": "\"北\""
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["deskCode"]
+      }
+    },
+    {
+      "id": "choose-slip-return-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "窓口のキーを持たない戻り値",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "また、オプションプロパティの値がundefinedのオブジェクトも代入できます。 const size: Size = { width: undefined, }; // OK"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "bmi({ height: height, weight: weight }); // プロパティ名を省略した呼び出し bmi({ weight, height });"
+        }
+      ],
+      "code": [
+        "type LoanSlip = { bookCode: string; deskCode?: string };",
+        "function loanSlip(bookCode: string, deskCode?: string): LoanSlip {",
+        "",
+        "// A",
+        "  return { bookCode };",
+        "// B",
+        "  return { bookCode, deskCode };",
+        "// C",
+        "  return { bookCode, deskCode: undefined };",
+        "}"
+      ],
+      "show": [0, 1, 2, 9],
+      "beats": [
+        {
+          "say": "窓口を省いたとき、窓口のキーも省く行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-slip-return-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "窓口のキーを持たない戻り値の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "また、オプションプロパティの値がundefinedのオブジェクトも代入できます。 const size: Size = { width: undefined, }; // OK"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "bmi({ height: height, weight: weight }); // プロパティ名を省略した呼び出し bmi({ weight, height });"
+        }
+      ],
+      "code": [
+        "type LoanSlip = { bookCode: string; deskCode?: string };",
+        "function loanSlip(bookCode: string, deskCode?: string): LoanSlip {",
+        "",
+        "// A",
+        "  return { bookCode };",
+        "// B",
+        "  return { bookCode, deskCode };",
+        "// C",
+        "  return { bookCode, deskCode: undefined };",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、本の番号のキーだけを書いています。",
+          "speech": "エーは、本の番号のキーだけを書いています。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 4,
+            "text": "{ bookCode }"
+          }
+        },
+        {
+          "say": "B は、窓口のキーに受け取った値を入れます。",
+          "speech": "ビーは、窓口のキーに受け取った値を入れます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、窓口のキーに undefined を書いています。",
+          "speech": "シーは、窓口のキーにアンディファインドを書いています。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-slip-arguments",
+      "kind": "code",
+      "role": "explain",
+      "title": "伝票を作る関数に渡る値",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-keyword-arguments-and-options-object-pattern",
+          "quote": "位置引数を採用した関数では、場合によってはデフォルト引数が省略できません。たとえば、デフォルト引数を持つ位置引数3つを持つ関数で、1番目を2番目をデフォルトにしたい場合、それぞれにundefinedを書く必要があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        }
+      ],
+      "code": [
+        "type LoanSlip = { bookCode: string; deskCode?: string };",
+        "function loanSlip(bookCode: string, deskCode?: string): LoanSlip {",
+        "  return deskCode === undefined",
+        "    ? { bookCode }",
+        "    : { bookCode, deskCode };",
+        "}",
+        "",
+        "console.log(loanSlip(\"B42\"));",
+        "console.log(loanSlip(\"B42\", \"北\"));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "beats": [
+        {
+          "say": "本の番号だけで関数を呼びます。",
+          "part": {
+            "line": 7,
+            "text": "\"B42\""
+          },
+          "type": [7]
+        },
+        {
+          "say": "最初の引数に B42 が入ります。",
+          "speech": "最初の引数にビーよんにが入ります。",
+          "part": {
+            "line": 1,
+            "text": "bookCode"
+          },
+          "set": {
+            "bookCode": "\"B42\""
+          }
+        },
+        {
+          "say": "二番目の値は省いています。",
+          "focus": [7]
+        },
+        {
+          "say": "deskCode と undefined が等しくなります。",
+          "speech": "デスクコードとアンディファインドが等しくなります。",
+          "part": {
+            "line": 2,
+            "text": "deskCode === undefined"
+          },
+          "set": {
+            "deskCode": "undefined"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["bookCode", "deskCode"]
+      }
+    },
+    {
+      "id": "check-slip-fields",
+      "kind": "code",
+      "role": "apply",
+      "title": "返した伝票にあるキーを比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式 ? 真の場合の値 : 偽の場合の値;"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-destructuring-assignment-parameters",
+          "quote": "bmi({ height: height, weight: weight }); // プロパティ名を省略した呼び出し bmi({ weight, height });"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        }
+      ],
+      "code": [
+        "type LoanSlip = { bookCode: string; deskCode?: string };",
+        "function loanSlip(bookCode: string, deskCode?: string): LoanSlip {",
+        "  return deskCode === undefined",
+        "    ? { bookCode }",
+        "    : { bookCode, deskCode };",
+        "}",
+        "",
+        "console.log(loanSlip(\"B42\"));",
+        "console.log(loanSlip(\"B42\", \"北\"));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "beats": [
+        {
+          "say": "窓口を指定せずに呼び出します。",
+          "focus": [7],
+          "type": [7]
+        },
+        {
+          "say": "窓口が未定なら本の番号だけを返します。",
+          "part": {
+            "line": 3,
+            "text": "{ bookCode }"
+          },
+          "set": {
+            "戻り値の bookCode": "\"B42\"",
+            "戻り値の deskCode": "キーなし"
+          }
+        },
+        {
+          "say": "次は窓口として北を渡します。",
+          "set": {
+            "戻り値の deskCode": "​"
+          },
+          "part": {
+            "line": 8,
+            "text": "\"北\""
+          },
+          "type": [8]
+        },
+        {
+          "say": "窓口を渡せば deskCode キーもあります。",
+          "speech": "窓口を渡せばデスクコードキーもあります。",
+          "part": {
+            "line": 4,
+            "text": "deskCode"
+          },
+          "set": {
+            "戻り値の deskCode": "\"北\""
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["戻り値の bookCode", "戻り値の deskCode"]
+      }
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "33f7262c07bc8620cb2561a860a516f0574b0b0c6c82433afbfbd894cf1936b3"
+  }
+}

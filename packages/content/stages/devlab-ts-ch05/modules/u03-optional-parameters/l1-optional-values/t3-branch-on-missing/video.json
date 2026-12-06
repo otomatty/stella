@@ -1,0 +1,428 @@
+{
+  "schema": 2,
+  "summary": [
+    "窓口の値を undefined と比べます。",
+    "窓口が未定なら返却場所未定が返ります。",
+    "窓口を渡すと北窓口へ返却が返ります。"
+  ],
+  "brief": {
+    "goal": "`returnDesk === undefined` で分岐し、省略時は「返却場所未定」、指定時は「北窓口へ返却」といった案内を返せる。",
+    "stuck": "窓口が未定のときは、窓口名を補うより案内文を切り替えたい。",
+    "points": ["returnDesk が undefined の場合は、先に未定の案内を返す。"],
+    "leaveOut": ["空文字列による判定", "型の絞り込みの詳しい規則", "課題の解答"]
+  },
+  "scenes": [
+    {
+      "id": "return-desk-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "返却窓口の指定があるか",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "function hello(person?: string) {} hello(); // 引数を省略して呼び出せる hello(\"alice\"); // 省略しない呼び出しももちろんOK"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        }
+      ],
+      "code": [
+        "function returnGuide(returnDesk?: string): string {",
+        "  if (returnDesk === undefined) {",
+        "    return \"返却場所未定\";",
+        "  }",
+        "  return `${returnDesk}窓口へ返却`;",
+        "}",
+        "",
+        "console.log(returnGuide());",
+        "console.log(returnGuide(\"北\"));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 8],
+      "beats": [
+        {
+          "say": "窓口が北と決まっていれば、窓口名を渡します。",
+          "set": {
+            "returnDesk": "\"北\""
+          },
+          "part": {
+            "line": 8,
+            "text": "\"北\""
+          }
+        },
+        {
+          "say": "返却窓口が未定なら引数を省きます。",
+          "focus": [7],
+          "type": [7]
+        },
+        {
+          "say": "関数が受け取る値は undefined です。",
+          "speech": "関数が受け取る値はアンディファインドです。",
+          "part": {
+            "line": 0,
+            "text": "returnDesk"
+          },
+          "set": {
+            "returnDesk": "undefined"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["returnDesk"]
+      }
+    },
+    {
+      "id": "test-missing-desk",
+      "kind": "code",
+      "role": "syntax",
+      "title": "未定の案内に進む条件",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "function hello(person?: string) { if (typeof person === \"undefined\") { return \"Hello ANONYMOUS\"; } return \"Hello \" + person.toUpperCase(); }"
+        }
+      ],
+      "code": [
+        "function returnGuide(returnDesk?: string): string {",
+        "  if (returnDesk === undefined) {",
+        "    return \"返却場所未定\";",
+        "  }",
+        "  return `${returnDesk}窓口へ返却`;",
+        "}",
+        "",
+        "console.log(returnGuide());",
+        "console.log(returnGuide(\"北\"));"
+      ],
+      "show": [0, 3, 4, 5],
+      "beats": [
+        {
+          "say": "窓口の値を undefined と比べます。",
+          "speech": "窓口の値をアンディファインドと比べます。",
+          "part": {
+            "line": 1,
+            "text": "returnDesk === undefined"
+          },
+          "type": [1]
+        },
+        {
+          "say": "省略したときは条件が成り立ちます。",
+          "part": {
+            "line": 1,
+            "text": "==="
+          },
+          "set": {
+            "条件": "true"
+          }
+        },
+        {
+          "say": "成り立つときに返す案内を中に書きます。",
+          "part": {
+            "line": 2,
+            "text": "\"返却場所未定\""
+          },
+          "type": [2]
+        },
+        {
+          "say": "北を受け取ったときは条件が成り立ちません。",
+          "focus": [1],
+          "set": {
+            "条件": "false"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["条件"]
+      }
+    },
+    {
+      "id": "choose-missing-desk-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "省略時だけ未定を返す条件",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
+        }
+      ],
+      "code": [
+        "function returnGuide(returnDesk?: string): string {",
+        "",
+        "// A",
+        "  if (returnDesk !== undefined) { return \"返却場所未定\"; }",
+        "// B",
+        "  if (returnDesk === \"北\") { return \"返却場所未定\"; }",
+        "// C",
+        "  if (returnDesk === undefined) { return \"返却場所未定\"; }",
+        "  return `${returnDesk}窓口へ返却`;",
+        "}"
+      ],
+      "show": [0, 1, 8, 9],
+      "beats": [
+        {
+          "say": "窓口を省いたときだけ未定の案内を返す行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-missing-desk-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "省略時だけ未定を返す条件の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict equal (===)\tReturns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
+        }
+      ],
+      "code": [
+        "function returnGuide(returnDesk?: string): string {",
+        "",
+        "// A",
+        "  if (returnDesk !== undefined) { return \"返却場所未定\"; }",
+        "// B",
+        "  if (returnDesk === \"北\") { return \"返却場所未定\"; }",
+        "// C",
+        "  if (returnDesk === undefined) { return \"返却場所未定\"; }",
+        "  return `${returnDesk}窓口へ返却`;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、窓口名があるときに成り立ちます。",
+          "speech": "エーは、窓口名があるときに成り立ちます。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、北を渡したときに成り立ちます。",
+          "speech": "ビーは、北を渡したときに成り立ちます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、省略した値と undefined が等しいか調べます。",
+          "speech": "シーは、省略した値とアンディファインドが等しいか調べます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-return-branches",
+      "kind": "code",
+      "role": "explain",
+      "title": "二つの案内が返る行を追う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "function hello(person?: string) { if (typeof person === \"undefined\") { return \"Hello ANONYMOUS\"; } return \"Hello \" + person.toUpperCase(); }"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式を計算する必要があるときはテンプレートリテラル`を使用します。"
+        }
+      ],
+      "code": [
+        "function returnGuide(returnDesk?: string): string {",
+        "  if (returnDesk === undefined) {",
+        "    return \"返却場所未定\";",
+        "  }",
+        "  return `${returnDesk}窓口へ返却`;",
+        "}",
+        "",
+        "console.log(returnGuide());",
+        "console.log(returnGuide(\"北\"));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 7],
+      "beats": [
+        {
+          "say": "まず窓口を省いた呼び出しを見ます。",
+          "set": {
+            "returnDesk": "undefined"
+          },
+          "focus": [7]
+        },
+        {
+          "say": "最初の return で関数の処理が終わります。",
+          "speech": "最初のリターンで関数の処理が終わります。",
+          "part": {
+            "line": 2,
+            "text": "return"
+          },
+          "set": {
+            "戻り値": "返却場所未定"
+          }
+        },
+        {
+          "say": "次は、北を窓口名として渡します。",
+          "set": {
+            "戻り値": "​"
+          },
+          "part": {
+            "line": 8,
+            "text": "\"北\""
+          },
+          "type": [8]
+        },
+        {
+          "say": "受け取った北を案内文の先頭に入れます。",
+          "part": {
+            "line": 4,
+            "text": "returnDesk"
+          },
+          "set": {
+            "returnDesk": "\"北\""
+          }
+        },
+        {
+          "say": "窓口名を入れた案内文が返ります。",
+          "focus": [4],
+          "set": {
+            "戻り値": "北窓口へ返却"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "values",
+        "items": ["returnDesk", "戻り値"]
+      }
+    },
+    {
+      "id": "check-return-messages",
+      "kind": "code",
+      "role": "apply",
+      "title": "返却案内の表示を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "引数を省略した場合、オプション引数の実行時の値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-optional-parameters",
+          "quote": "function hello(person?: string) { if (typeof person === \"undefined\") { return \"Hello ANONYMOUS\"; } return \"Hello \" + person.toUpperCase(); }"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function returnGuide(returnDesk?: string): string {",
+        "  if (returnDesk === undefined) {",
+        "    return \"返却場所未定\";",
+        "  }",
+        "  return `${returnDesk}窓口へ返却`;",
+        "}",
+        "",
+        "console.log(returnGuide());",
+        "console.log(returnGuide(\"北\"));"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "beats": [
+        {
+          "say": "窓口を渡さずに呼び出します。",
+          "focus": [7],
+          "type": [7]
+        },
+        {
+          "say": "窓口が未定なら返却場所未定が返ります。",
+          "part": {
+            "line": 2,
+            "text": "\"返却場所未定\""
+          },
+          "row": [0]
+        },
+        {
+          "say": "次の呼び出しでは北を渡します。",
+          "part": {
+            "line": 8,
+            "text": "\"北\""
+          },
+          "type": [8]
+        },
+        {
+          "say": "窓口を渡すと北窓口へ返却が返ります。",
+          "focus": [4],
+          "row": [1]
+        }
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "returnGuide()",
+            "result": "返却場所未定"
+          },
+          {
+            "call": "returnGuide(\"北\")",
+            "result": "北窓口へ返却"
+          }
+        ]
+      }
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "825aa725fa7e40ffafef0c1f3dc7270d0ae3633d85068469d9cb4a6904bf4ddf"
+  }
+}

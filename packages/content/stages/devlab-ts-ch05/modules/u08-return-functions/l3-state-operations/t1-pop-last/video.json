@@ -1,0 +1,441 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`returnedTitles.pop()` で最後の返却資料を取り出し、空なら `undefined` を受け取れる。",
+    "stuck": "末尾を読んだだけで、箱から資料が消えたと思いやすい。",
+    "points": ["同じ配列に pop を使い、取り出した資料と残った資料を対応させる。"],
+    "leaveOut": ["配列をコピーして別の箱を作る処理。"]
+  },
+  "summary": [
+    "pop は末尾の要素を取り出して消します。",
+    "次の呼び出しも同じ配列を使います。",
+    "配列が空なら undefined が返ります。"
+  ],
+  "scenes": [
+    {
+      "id": "return-box-order",
+      "kind": "code",
+      "role": "example",
+      "title": "返却箱に置いた順番",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-pop-20261205",
+          "quote": "The pop() method removes the last element from an array and returns that value to the caller. If you call pop() on an empty array, it returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Running this code has exactly the same effect as the previous example of the init() function above. What's different (and interesting) is that the displayName() inner function is returned from the outer function before being executed."
+        }
+      ],
+      "code": [
+        "function openReturnBox(): () => string | undefined {",
+        "  const returnedTitles = [\"地図\", \"詩集\"];",
+        "}",
+        "const takeBook = openReturnBox();"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "返却箱には地図を先に置きました。",
+          "part": {
+            "line": 1,
+            "text": "\"地図\""
+          }
+        },
+        {
+          "say": "あとから置いた資料は詩集です。",
+          "part": {
+            "line": 1,
+            "text": "\"詩集\""
+          }
+        },
+        {
+          "say": "取り出す関数は takeBook に入ります。",
+          "speech": "取り出す関数はテイクブックに入ります。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "takeBook"
+          }
+        },
+        {
+          "say": "取り出した資料は箱の記録からも消したいところです。",
+          "focus": [1, 3]
+        }
+      ]
+    },
+    {
+      "id": "remove-last-title",
+      "kind": "code",
+      "role": "syntax",
+      "title": "同じ配列の末尾を取り出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-pop-20261205",
+          "quote": "The pop() method removes the last element from an array and returns that value to the caller. If you call pop() on an empty array, it returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Running this code has exactly the same effect as the previous example of the init() function above. What's different (and interesting) is that the displayName() inner function is returned from the outer function before being executed."
+        }
+      ],
+      "code": [
+        "function openReturnBox(): () => string | undefined {",
+        "  const returnedTitles = [\"地図\", \"詩集\"];",
+        "  return () => returnedTitles.pop();",
+        "}",
+        "const takeBook = openReturnBox();",
+        "console.log(takeBook());"
+      ],
+      "show": [0, 1, 3, 4],
+      "panel": {
+        "kind": "values",
+        "items": ["returnedTitles", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "openReturnBox が返すのは関数です。",
+          "speech": "オープンリターンボックスが返すのは関数です。",
+          "focus": [0, 4]
+        },
+        {
+          "say": "返した関数は外側の returnedTitles を参照します。",
+          "speech": "返した関数は外側のリターンドタイトルズを参照します。",
+          "set": {
+            "returnedTitles": "[\"地図\", \"詩集\"]"
+          },
+          "part": {
+            "line": 1,
+            "text": "returnedTitles"
+          }
+        },
+        {
+          "say": "pop は末尾の要素を取り出して消します。",
+          "speech": "ポップは末尾の要素を取り出して消します。",
+          "type": [2],
+          "term": {
+            "text": "pop",
+            "ruby": "ぽっぷ",
+            "note": "末尾を取り出して消す"
+          },
+          "part": {
+            "line": 2,
+            "text": "pop"
+          }
+        },
+        {
+          "say": "最初の呼び出しで詩集が返ります。",
+          "type": [5],
+          "set": {
+            "戻り値": "\"詩集\"",
+            "returnedTitles": "[\"地図\"]"
+          },
+          "part": {
+            "line": 5,
+            "text": "takeBook"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-last-title-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "末尾を取り出す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-pop-20261205",
+          "quote": "The pop() method removes the last element from an array and returns that value to the caller. If you call pop() on an empty array, it returns undefined."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "shift\t配列から最初の要素を取り除き、その要素を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        }
+      ],
+      "code": [
+        "function openReturnBox(): () => string | undefined {",
+        "  const returnedTitles = [\"地図\", \"詩集\"];",
+        "// A",
+        "  return () => returnedTitles.pop();",
+        "// B",
+        "  return () => returnedTitles.shift();",
+        "// C",
+        "  return () => returnedTitles[0];",
+        "}"
+      ],
+      "show": [0, 1, 8],
+      "think": 5,
+      "beats": [
+        {
+          "say": "最後に置いた資料を取り出して消す行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-last-title-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "末尾を取り出す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-pop-20261205",
+          "quote": "The pop() method removes the last element from an array and returns that value to the caller. If you call pop() on an empty array, it returns undefined."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "shift\t配列から最初の要素を取り除き、その要素を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "TypeScriptでは、Type[]型の配列から要素を取り出したとき、その値の型はTypeになります。たとえば、string[]型から0番目の要素の型はstringになります。"
+        }
+      ],
+      "code": [
+        "function openReturnBox(): () => string | undefined {",
+        "  const returnedTitles = [\"地図\", \"詩集\"];",
+        "// A",
+        "  return () => returnedTitles.pop();",
+        "// B",
+        "  return () => returnedTitles.shift();",
+        "// C",
+        "  return () => returnedTitles[0];",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、末尾の詩集を取り出して消します。",
+          "speech": "エーは、末尾の詩集を取り出して消します。",
+          "focus": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "return () => returnedTitles.pop();"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、先頭の地図を取り出して消します。",
+          "speech": "ビーは、先頭の地図を取り出して消します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、添字 0 で先頭の地図にアクセスします。",
+          "speech": "シーは、添字ゼロで先頭の地図にアクセスします。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "take-two-titles",
+      "kind": "code",
+      "role": "apply",
+      "title": "箱に残る資料を追う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-pop-20261205",
+          "quote": "The pop() method removes the last element from an array and returns that value to the caller. If you call pop() on an empty array, it returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "function openReturnBox(): () => string | undefined {",
+        "  const returnedTitles = [\"地図\", \"詩集\"];",
+        "  return () => returnedTitles.pop();",
+        "}",
+        "const takeBook = openReturnBox();",
+        "console.log(takeBook());",
+        "console.log(takeBook());"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "values",
+        "items": ["returnedTitles", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "最初は地図と詩集が入っています。",
+          "set": {
+            "returnedTitles": "[\"地図\", \"詩集\"]"
+          },
+          "part": {
+            "line": 1,
+            "text": "[\"地図\", \"詩集\"]"
+          }
+        },
+        {
+          "say": "1 回目の戻り値は詩集です。",
+          "speech": "一回目の戻り値は詩集です。",
+          "type": [5],
+          "focus": [5],
+          "set": {
+            "戻り値": "\"詩集\""
+          }
+        },
+        {
+          "say": "箱には地図だけが残ります。",
+          "set": {
+            "returnedTitles": "[\"地図\"]"
+          },
+          "part": {
+            "line": 2,
+            "text": "pop"
+          }
+        },
+        {
+          "say": "2 回目も同じ配列を使います。",
+          "speech": "二回目も同じ配列を使います。",
+          "type": [6],
+          "focus": [6],
+          "set": {
+            "戻り値": "​"
+          }
+        },
+        {
+          "say": "今度の戻り値は地図です。",
+          "set": {
+            "戻り値": "\"地図\""
+          },
+          "part": {
+            "line": 2,
+            "text": "pop"
+          }
+        },
+        {
+          "say": "箱は空になります。",
+          "focus": [6],
+          "set": {
+            "returnedTitles": "[]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty-box-result",
+      "kind": "code",
+      "role": "apply",
+      "title": "空になるまでの呼び出し結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-pop-20261205",
+          "quote": "The pop() method removes the last element from an array and returns that value to the caller. If you call pop() on an empty array, it returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "function openReturnBox(): () => string | undefined {",
+        "  const returnedTitles = [\"地図\", \"詩集\"];",
+        "  return () => returnedTitles.pop();",
+        "}",
+        "const takeBook = openReturnBox();",
+        "console.log(takeBook());",
+        "console.log(takeBook());",
+        "console.log(takeBook());"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "takeBook()",
+            "result": "\"詩集\"",
+            "note": "残りは地図"
+          },
+          {
+            "call": "takeBook()",
+            "result": "\"地図\"",
+            "note": "残りなし"
+          },
+          {
+            "call": "takeBook()",
+            "result": "undefined",
+            "note": "残りなし"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "1 回目は詩集が返ります。",
+          "speech": "一回目は詩集が返ります。",
+          "type": [5],
+          "row": [0]
+        },
+        {
+          "say": "2 回目は地図が返ります。",
+          "speech": "二回目は地図が返ります。",
+          "type": [6],
+          "row": [1]
+        },
+        {
+          "say": "3 回目は空の配列に対する呼び出しです。",
+          "speech": "三回目は空の配列に対する呼び出しです。",
+          "type": [7],
+          "focus": [7]
+        },
+        {
+          "say": "配列が空なら undefined が返ります。",
+          "speech": "配列が空ならアンディファインドが返ります。",
+          "row": [2],
+          "part": {
+            "line": 0,
+            "text": "undefined"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "01b491b0706826ac456eecf60a5fbd2e3c642a79b42f202fe7c97ea7139bd8d0"
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`[string, ...number[]]` と書き、`[\"西\", 2, 5]` と `[\"西\"]` を受け付ける引数の並びを表せる。",
+    "stuck": "閲覧室コードは必須だが、そのあとの棚番号の個数は変わる並びを一つの型で表したい。",
+    "points": ["タプル型で、先頭の文字列と、あとに続く任意個の数値を表します。"],
+    "leaveOut": ["途中に残余要素を置くタプル型", "ラベル付きタプル"]
+  },
+  "summary": [
+    "先頭の文字列は必須です。",
+    "そのあとには数値が 0 個以上並びます。",
+    "タプルを広げて、並んだ値を引数として渡します。"
+  ],
+  "scenes": [
+    {
+      "id": "room-argument-sequences",
+      "kind": "code",
+      "role": "example",
+      "title": "閲覧室を先頭にした二つの並び",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "function func(param1, ...params) {\n  console.log(param1, params);\n}\nfunc(1, 2, 3);\n1 [ 2, 3 ]"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-functions-20261205",
+          "quote": "we can also define functions that take an unbounded number of arguments using rest parameters."
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "console.log(shelfNotice(\"西\", 2, 5));",
+        "console.log(shelfNotice(\"西\"));"
+      ],
+      "show": false,
+      "beats": [
+        {
+          "say": "閲覧室の案内には、最初に西を渡します。",
+          "part": {
+            "line": 3,
+            "text": "\"西\""
+          },
+          "type": [3]
+        },
+        {
+          "say": "点検する棚がある日は、そのあとに番号を並べます。",
+          "part": {
+            "line": 3,
+            "text": "2, 5"
+          }
+        },
+        {
+          "say": "棚番号がない日は、閲覧室コードだけを渡します。",
+          "part": {
+            "line": 4,
+            "text": "\"西\""
+          },
+          "type": [4]
+        },
+        {
+          "say": "この二つの並びを、同じ型で表します。",
+          "focus": [3, 4]
+        }
+      ]
+    },
+    {
+      "id": "write-room-rest-tuple",
+      "kind": "code",
+      "role": "syntax",
+      "title": "タプル型を先頭と残りに分けて読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "type StringNumberBooleans = [string, number, ...boolean[]];"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "StringNumberBooleans describes a tuple whose first two elements are string and number respectively, but which may have any number of booleans following."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "const a: StringNumberBooleans = [\"hello\", 1];"
+        }
+      ],
+      "code": [
+        "const visit: [string, ...number[]] = [\"西\", 2, 5];",
+        "const room: [string, ...number[]] = [\"西\"];"
+      ],
+      "show": false,
+      "panel": {
+        "kind": "values",
+        "items": ["先頭", "残り"]
+      },
+      "beats": [
+        {
+          "say": "まず、先頭の文字列の型を書きます。",
+          "part": {
+            "line": 0,
+            "text": "string"
+          },
+          "type": [0]
+        },
+        {
+          "say": "先頭の文字列は必須です。",
+          "part": {
+            "line": 0,
+            "text": "\"西\""
+          },
+          "set": {
+            "先頭": "\"西\""
+          }
+        },
+        {
+          "say": "残りを表す配列の前に、ドットを三つ書きます。",
+          "part": {
+            "line": 0,
+            "text": "...number[]"
+          }
+        },
+        {
+          "say": "そのあとには数値が 0 個以上並びます。",
+          "speech": "そのあとには数値がゼロ個以上並びます。",
+          "part": {
+            "line": 0,
+            "text": "2, 5"
+          },
+          "set": {
+            "残り": "[2, 5]"
+          }
+        },
+        {
+          "say": "残りが空でも、先頭の文字列は置きます。",
+          "part": {
+            "line": 1,
+            "text": "[\"西\"]"
+          },
+          "type": [1],
+          "set": {
+            "残り": "[]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-room-tuple-value-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚番号を省いたタプルの行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Tuples can also have rest elements, which have to be an array/tuple type."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "StringNumberBooleans describes a tuple whose first two elements are string and number respectively, but which may have any number of booleans following."
+        }
+      ],
+      "code": [
+        "const visit: [string, ...number[]] = [\"西\", 2, 5];",
+        "",
+        "// A",
+        "const room: [string, ...number[]] = [];",
+        "// B",
+        "const room: [string, ...number[]] = [\"西\"];",
+        "// C",
+        "const room: [string, ...number[]] = [\"西\", \"2\"];"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "棚番号を省いて、このタプル型に合う行はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-room-tuple-value-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "棚番号を省いたタプルの行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Tuples can also have rest elements, which have to be an array/tuple type."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "StringNumberBooleans describes a tuple whose first two elements are string and number respectively, but which may have any number of booleans following."
+        }
+      ],
+      "code": [
+        "const visit: [string, ...number[]] = [\"西\", 2, 5];",
+        "",
+        "// A",
+        "const room: [string, ...number[]] = [];",
+        "// B",
+        "const room: [string, ...number[]] = [\"西\"];",
+        "// C",
+        "const room: [string, ...number[]] = [\"西\", \"2\"];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、必須の先頭の文字列がありません。",
+          "speech": "エーは、必須の先頭の文字列がありません。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、先頭に文字列があり、棚番号は空です。",
+          "speech": "ビーは、先頭に文字列があり、棚番号は空です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、二つ目にも文字列があり、数値の位置で型が合いません。",
+          "speech": "シーは、二つ目にも文字列があり、数値の位置で型が合いません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-empty-tuple-error",
+      "kind": "code",
+      "role": "note",
+      "title": "先頭も省いたときの型エラー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Tuples can also have rest elements, which have to be an array/tuple type."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "StringNumberBooleans describes a tuple whose first two elements are string and number respectively, but which may have any number of booleans following."
+        }
+      ],
+      "code": [
+        "const room: [string, ...number[]] = [\"西\"];",
+        "const visit: [string, ...number[]] = [];"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "先頭も省き、空の配列を代入してみます。",
+          "part": {
+            "line": 1,
+            "text": "= [];"
+          },
+          "type": [1]
+        },
+        {
+          "say": "空の配列では、この型に代入できません。",
+          "part": {
+            "line": 1,
+            "text": "[]",
+            "nth": 2
+          },
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "このタプル型では、先頭の要素に文字列が要ります。",
+          "part": {
+            "line": 1,
+            "text": "string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trace-tuple-call",
+      "kind": "code",
+      "role": "apply",
+      "title": "タプルの値を順に引数へ渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-rest-parameters-20261205",
+          "quote": "Below, only one argument is provided, so b gets the default value undefined, but manyMoreArgs is still an empty array."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "StringNumberBooleans describes a tuple whose first two elements are string and number respectively, but which may have any number of booleans following."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "残余引数もスプレッド構文も...と同じ表記ですが、スプレッド構文は配列を引数にバラすものです。"
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "const visit: [string, ...number[]] = [\"西\", 2, 5];",
+        "const room: [string, ...number[]] = [\"西\"];",
+        "console.log(shelfNotice(...visit));",
+        "console.log(shelfNotice(...room));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode", "shelfNos"]
+      },
+      "beats": [
+        {
+          "say": "タプルを広げて、並んだ値を引数として渡します。",
+          "part": {
+            "line": 5,
+            "text": "...visit"
+          }
+        },
+        {
+          "say": "先頭の西が roomCode に入ります。",
+          "speech": "先頭の西がルームコードに入ります。",
+          "part": {
+            "line": 0,
+            "text": "roomCode"
+          },
+          "set": {
+            "roomCode": "\"西\""
+          }
+        },
+        {
+          "say": "二つの棚番号が shelfNos に入ります。",
+          "speech": "二つの棚番号がシェルフナンバーズに入ります。",
+          "part": {
+            "line": 0,
+            "text": "...shelfNos"
+          },
+          "set": {
+            "shelfNos": "[2, 5]"
+          }
+        },
+        {
+          "say": "room を広げても、閲覧室コードは西です。",
+          "set": {
+            "shelfNos": "​"
+          },
+          "speech": "ルームを広げても、閲覧室コードは西です。",
+          "part": {
+            "line": 6,
+            "text": "...room"
+          }
+        },
+        {
+          "say": "渡す棚番号がないので、shelfNos は空の配列です。",
+          "speech": "渡す棚番号がないので、シェルフナンバーズは空の配列です。",
+          "part": {
+            "line": 0,
+            "text": "...shelfNos"
+          },
+          "set": {
+            "shelfNos": "[]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "show-tuple-notices",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つのタプルで結果を比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
+        }
+      ],
+      "code": [
+        "function shelfNotice(roomCode: string, ...shelfNos: number[]): string {",
+        "  return `${roomCode}${shelfNos.length}棚`;",
+        "}",
+        "const visit: [string, ...number[]] = [\"西\", 2, 5];",
+        "const room: [string, ...number[]] = [\"西\"];",
+        "console.log(shelfNotice(...visit));",
+        "console.log(shelfNotice(...room));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelfNotice(...visit)",
+            "result": "西2棚"
+          },
+          {
+            "call": "shelfNotice(...room)",
+            "result": "西0棚"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "案内には、棚番号の配列の長さを入れます。",
+          "part": {
+            "line": 1,
+            "text": "shelfNos.length"
+          }
+        },
+        {
+          "say": "visit を広げた呼び出しは、西2棚を返します。",
+          "speech": "ビジットを広げた呼び出しは、にしにたなを返します。",
+          "part": {
+            "line": 5,
+            "text": "...visit"
+          },
+          "row": [0]
+        },
+        {
+          "say": "room を広げた呼び出しは、西0棚を返します。",
+          "speech": "ルームを広げた呼び出しは、にしゼロたなを返します。",
+          "part": {
+            "line": 6,
+            "text": "...room"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "8ee3a6ae5bd842611eea3cb298957db0176571a76060844865b0d398cdb46148"
+  }
+}

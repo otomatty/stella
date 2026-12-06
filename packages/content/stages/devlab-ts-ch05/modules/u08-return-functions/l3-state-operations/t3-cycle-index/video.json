@@ -1,0 +1,584 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "3 つの窓口を順に案内する関数で `turn % deskCodes.length` を添字に使い、4 回目に先頭の窓口へ戻れる。",
+    "stuck": "回数をそのまま添字にすると、四回目は窓口を読めない。",
+    "points": ["配列の長さで割った余りを添字にして、先頭へ戻す。"],
+    "leaveOut": ["窓口の一覧が途中で変わる場合と負の数の余り。"]
+  },
+  "summary": [
+    "添字には窓口の数で割った余りを使います。",
+    "呼び出すたびに turn を 1 増やします。",
+    "4 回目は添字が 0 に戻ります。"
+  ],
+  "scenes": [
+    {
+      "id": "three-desks",
+      "kind": "code",
+      "role": "example",
+      "title": "三つの窓口を順に使う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array. The value is an unsigned, 32-bit integer that is always numerically greater than the highest index in the array. It may be greater than the number of elements if the array is sparse."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "TypeScriptでは、Type[]型の配列から要素を取り出したとき、その値の型はTypeになります。たとえば、string[]型から0番目の要素の型はstringになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "noUncheckedIndexedAccessはインデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にするコンパイラオプションです。"
+        }
+      ],
+      "code": [
+        "const desks = [\"東口\", \"西口\", \"北口\"];",
+        "const guide = makeDeskGuide(desks);",
+        "console.log(guide());",
+        "console.log(guide());",
+        "console.log(guide());",
+        "console.log(guide());"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "panel": {
+        "kind": "values",
+        "items": ["先頭", "末尾", "窓口の数"]
+      },
+      "beats": [
+        {
+          "say": "案内先は東口から始まります。",
+          "set": {
+            "先頭": "\"東口\""
+          },
+          "part": {
+            "line": 0,
+            "text": "\"東口\""
+          }
+        },
+        {
+          "say": "最後の窓口は北口です。",
+          "set": {
+            "末尾": "\"北口\""
+          },
+          "part": {
+            "line": 0,
+            "text": "\"北口\""
+          }
+        },
+        {
+          "say": "窓口は全部で 3 つです。",
+          "speech": "窓口は全部で三つです。",
+          "focus": [0],
+          "set": {
+            "窓口の数": "3"
+          }
+        },
+        {
+          "say": "4 回目も案内先が必要です。",
+          "speech": "四回目も案内先が必要です。",
+          "type": [5],
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "wrap-desk-index",
+      "kind": "code",
+      "role": "syntax",
+      "title": "余りを添字にする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array. The value is an unsigned, 32-bit integer that is always numerically greater than the highest index in the array. It may be greater than the number of elements if the array is sparse."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Remainder (%)\tBinary operator. Returns the integer remainder of dividing the two operands.\t12 % 5 returns 2."
+        },
+        {
+          "ref": "SRC-mdn-js-addition-assignment-20261203",
+          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
+        }
+      ],
+      "code": [
+        "function makeDeskGuide(deskCodes: readonly string[]): () => string {",
+        "  if (deskCodes.length === 0) {",
+        "    throw new Error(\"窓口なし\");",
+        "  }",
+        "  let turn = 0;",
+        "  return () => {",
+        "    const code = deskCodes[turn % deskCodes.length];",
+        "    if (code === undefined) {",
+        "      throw new Error(\"窓口なし\");",
+        "    }",
+        "    turn += 1;",
+        "    return code;",
+        "  };",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["turn", "窓口の数", "添字"]
+      },
+      "beats": [
+        {
+          "say": "turn は 0 から数えます。",
+          "speech": "ターンはゼロから数えます。",
+          "set": {
+            "turn": "0"
+          },
+          "part": {
+            "line": 4,
+            "text": "turn = 0"
+          }
+        },
+        {
+          "say": "deskCodes.length で窓口の数を読みます。",
+          "speech": "デスクコーズドットレングスで窓口の数を読みます。",
+          "set": {
+            "窓口の数": "3"
+          },
+          "part": {
+            "line": 6,
+            "text": "deskCodes.length"
+          }
+        },
+        {
+          "say": "添字には窓口の数で割った余りを使います。",
+          "set": {
+            "添字": "0"
+          },
+          "part": {
+            "line": 6,
+            "text": "turn % deskCodes.length"
+          }
+        },
+        {
+          "say": "呼び出すたびに turn を 1 増やします。",
+          "speech": "呼び出すたびにターンを一増やします。",
+          "set": {
+            "turn": "1"
+          },
+          "part": {
+            "line": 10,
+            "text": "turn += 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-desk-index-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "先頭に戻る添字の行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Remainder (%)\tBinary operator. Returns the integer remainder of dividing the two operands.\t12 % 5 returns 2."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "TypeScriptでは、Type[]型の配列から要素を取り出したとき、その値の型はTypeになります。たとえば、string[]型から0番目の要素の型はstringになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "noUncheckedIndexedAccessはインデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にするコンパイラオプションです。"
+        }
+      ],
+      "code": [
+        "function makeDeskGuide(deskCodes: readonly string[]): () => string {",
+        "  let turn = 0;",
+        "  return () => {",
+        "// A",
+        "    const code = deskCodes[turn];",
+        "// B",
+        "    const code = deskCodes[0];",
+        "// C",
+        "    const code = deskCodes[turn % deskCodes.length];",
+        "    if (code === undefined) { throw new Error(\"窓口なし\"); }",
+        "    turn += 1;",
+        "    return code;",
+        "  };",
+        "}"
+      ],
+      "show": [0, 1, 2, 9, 10, 11, 12, 13],
+      "think": 5,
+      "beats": [
+        {
+          "say": "北口の次に東口へ戻るには、添字をどの行で決めますか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-desk-index-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "先頭に戻る添字の行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Remainder (%)\tBinary operator. Returns the integer remainder of dividing the two operands.\t12 % 5 returns 2."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "TypeScriptでは、Type[]型の配列から要素を取り出したとき、その値の型はTypeになります。たとえば、string[]型から0番目の要素の型はstringになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "noUncheckedIndexedAccessはインデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にするコンパイラオプションです。"
+        }
+      ],
+      "code": [
+        "function makeDeskGuide(deskCodes: readonly string[]): () => string {",
+        "  let turn = 0;",
+        "  return () => {",
+        "// A",
+        "    const code = deskCodes[turn];",
+        "// B",
+        "    const code = deskCodes[0];",
+        "// C",
+        "    const code = deskCodes[turn % deskCodes.length];",
+        "    if (code === undefined) { throw new Error(\"窓口なし\"); }",
+        "    turn += 1;",
+        "    return code;",
+        "  };",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、4 回目に添字が 3 になり、窓口がありません。",
+          "speech": "エーは、四回目に添字が三になり、窓口がありません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、添字がいつも 0 なので、東口だけを読みます。",
+          "speech": "ビーは、添字がいつもゼロなので、東口だけを読みます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、余りを使うので、添字は 0 に戻ります。",
+          "speech": "シーは、余りを使うので、添字はゼロに戻ります。",
+          "focus": [7, 8],
+          "part": {
+            "line": 8,
+            "text": "const code = deskCodes[turn % deskCodes.length];"
+          },
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reject-empty-desks",
+      "kind": "code",
+      "role": "note",
+      "title": "空の配列を受け取ったとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array. The value is an unsigned, 32-bit integer that is always numerically greater than the highest index in the array. It may be greater than the number of elements if the array is sparse."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。"
+        }
+      ],
+      "code": [
+        "function makeDeskGuide(deskCodes: readonly string[]): () => string {",
+        "  if (deskCodes.length === 0) { throw new Error(\"窓口なし\"); }",
+        "  // …",
+        "}",
+        "makeDeskGuide([]);"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "values",
+        "items": ["deskCodes", "窓口の数", "エラー"]
+      },
+      "beats": [
+        {
+          "say": "空の配列を makeDeskGuide に渡します。",
+          "speech": "空の配列をメイクデスクガイドに渡します。",
+          "type": [4],
+          "set": {
+            "deskCodes": "[]"
+          },
+          "part": {
+            "line": 4,
+            "text": "[]"
+          }
+        },
+        {
+          "say": "deskCodes.length は 0 です。",
+          "speech": "デスクコーズドットレングスはゼロです。",
+          "set": {
+            "窓口の数": "0"
+          },
+          "part": {
+            "line": 1,
+            "text": "deskCodes.length"
+          }
+        },
+        {
+          "say": "窓口なしというエラーを投げます。",
+          "set": {
+            "エラー": "窓口なし"
+          },
+          "part": {
+            "line": 1,
+            "text": "\"窓口なし\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-unchecked-desk-code",
+      "kind": "code",
+      "role": "note",
+      "title": "添字を読んだ関数の型エラー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "noUncheckedIndexedAccessはインデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にするコンパイラオプションです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "Type 'string | undefined' is not assignable to type 'string'."
+        }
+      ],
+      "code": [
+        "function makeDeskGuide(deskCodes: readonly string[]): () => string {",
+        "  if (deskCodes.length === 0) {",
+        "    throw new Error(\"窓口なし\");",
+        "  }",
+        "  let turn = 0;",
+        "  return () => {",
+        "    const code = deskCodes[turn % deskCodes.length];",
+        "    turn += 1;",
+        "    return code;",
+        "  };",
+        "}",
+        "// Type '() => string | undefined' is not assignable to type '() => string'.",
+        "//   Type 'string | undefined' is not assignable to type 'string'.",
+        "//     Type 'undefined' is not assignable to type 'string'."
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "beats": [
+        {
+          "say": "添字で読んだ code の型には undefined が残ります。",
+          "speech": "添字で読んだコードの型にはアンディファインドが残ります。",
+          "part": {
+            "line": 6,
+            "text": "deskCodes[turn % deskCodes.length]"
+          }
+        },
+        {
+          "say": "code をそのまま返すと型エラーになります。",
+          "speech": "コードをそのまま返すと型エラーになります。",
+          "type": [11, 12, 13],
+          "focus": [5, 8, 11, 12, 13],
+          "part": {
+            "line": 5,
+            "text": "return () =>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-desk-code",
+      "kind": "code",
+      "role": "explain",
+      "title": "添字で読んだ値も確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "noUncheckedIndexedAccessはインデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にするコンパイラオプションです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptは制御フローと型ガードにより、処理の流れに応じて変数の型を絞り込むことができます。"
+        }
+      ],
+      "code": [
+        "function makeDeskGuide(deskCodes: readonly string[]): () => string {",
+        "  if (deskCodes.length === 0) {",
+        "    throw new Error(\"窓口なし\");",
+        "  }",
+        "  let turn = 0;",
+        "  return () => {",
+        "    const code = deskCodes[turn % deskCodes.length];",
+        "    if (code === undefined) {",
+        "      throw new Error(\"窓口なし\");",
+        "    }",
+        "    turn += 1;",
+        "    return code;",
+        "  };",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["code の型"]
+      },
+      "beats": [
+        {
+          "say": "code を返す前に値があるか確かめます。",
+          "speech": "コードを返す前に値があるか確かめます。",
+          "set": {
+            "code の型": "string | undefined"
+          },
+          "part": {
+            "line": 7,
+            "text": "code === undefined"
+          }
+        },
+        {
+          "say": "undefined なら窓口なしのエラーを投げます。",
+          "speech": "アンディファインドなら窓口なしのエラーを投げます。",
+          "focus": [7, 8],
+          "set": {
+            "code の型": "undefined"
+          }
+        },
+        {
+          "say": "この条件を通り過ぎた code は文字列です。",
+          "speech": "この条件を通り過ぎたコードは文字列です。",
+          "set": {
+            "code の型": "string"
+          },
+          "part": {
+            "line": 11,
+            "text": "code"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-to-east-desk",
+      "kind": "code",
+      "role": "apply",
+      "title": "四回目に東口へ戻る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Remainder (%)\tBinary operator. Returns the integer remainder of dividing the two operands.\t12 % 5 returns 2."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "TypeScriptでは、Type[]型の配列から要素を取り出したとき、その値の型はTypeになります。たとえば、string[]型から0番目の要素の型はstringになります。"
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "code": [
+        "const desks = [\"東口\", \"西口\", \"北口\"];",
+        "const guide = makeDeskGuide(desks);",
+        "console.log(guide());",
+        "console.log(guide());",
+        "console.log(guide());",
+        "console.log(guide());"
+      ],
+      "show": [0, 1],
+      "panel": {
+        "kind": "values",
+        "items": ["1 回目", "2 回目", "3 回目", "turn", "4 回目"]
+      },
+      "beats": [
+        {
+          "say": "1 回目は先頭の東口です。",
+          "speech": "一回目は先頭の東口です。",
+          "type": [2],
+          "focus": [2],
+          "set": {
+            "1 回目": "添字 0   東口"
+          }
+        },
+        {
+          "say": "2 回目は西口です。",
+          "speech": "二回目は西口です。",
+          "type": [3],
+          "focus": [3],
+          "set": {
+            "2 回目": "添字 1   西口"
+          }
+        },
+        {
+          "say": "3 回目は末尾の北口です。",
+          "speech": "三回目は末尾の北口です。",
+          "type": [4],
+          "focus": [4],
+          "set": {
+            "3 回目": "添字 2   北口"
+          }
+        },
+        {
+          "say": "4 回目の直前の turn は 3 です。",
+          "speech": "四回目の直前のターンは三です。",
+          "focus": [4],
+          "set": {
+            "turn": "3"
+          }
+        },
+        {
+          "say": "4 回目は添字が 0 に戻ります。",
+          "speech": "四回目は添字がゼロに戻ります。",
+          "type": [5],
+          "focus": [5],
+          "set": {
+            "4 回目": "3 % 3 = 0"
+          }
+        },
+        {
+          "say": "先頭の東口が返ります。",
+          "set": {
+            "4 回目": "添字 0   東口"
+          },
+          "part": {
+            "line": 0,
+            "text": "\"東口\""
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "75751b6fdc3f9ffc205ba026229b28f8052a5c85ad290c76cb36db71638783e6"
+  }
+}

@@ -32,9 +32,9 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   page,
 }) => {
   await signInAs(page, "seed-learner");
-  // 開発ラボG 05章 u01-function-forms の課題レッスンの安定 UUID。
-  const taskListStageId = "5118426f-4e60-54f9-88a2-51943d3b019c";
-  const taskListLessonId = "df4b2086-7ef6-59f9-98e2-033e5537cf8a";
+  // 開発ラボG 06章 u01-class-basics の課題レッスンの安定 UUID。
+  const taskListStageId = "3e1462cc-5fa7-54ca-afea-30f36143149f";
+  const taskListLessonId = "64320457-00b4-5bbd-aed7-bd839510d220";
   let firstSubmitted = false;
   let completedByAdmin = false;
   await page.route(`**/api/tasks/for-stage/${taskListStageId}`, async (route) => {
@@ -42,12 +42,12 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
     const response = await route.fetch();
     const { tasks } = (await response.json()) as { tasks: TaskSummary[] };
     const task = tasks.find(({ lessonId }) => lessonId === taskListLessonId);
-    expect(task?.problem_items).toHaveLength(21);
+    expect(task?.problem_items).toHaveLength(2);
     expect(task?.problems).toBeUndefined();
     if (task) {
       task.status = "not-started";
       for (const problem of task.problem_items ?? []) {
-        const first = problem.id === "q01-01-add3";
+        const first = problem.id === "q01-class-basics-drill";
         problem.state = firstSubmitted && first ? "submitted" : "open";
         problem.resultSource =
           firstSubmitted && first ? (completedByAdmin ? "manual" : "tests") : undefined;
@@ -58,26 +58,22 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await page.goto(`/stages/${taskListStageId}/lessons/${taskListLessonId}`);
 
   const lesson = page.getByTestId("lesson-screen");
-  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText(
-    "05章 q01 関数宣言・関数式・アロー関数の問題",
-  );
+  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText("06章 q01 クラスの基本の問題");
   await expect(lesson.getByRole("tab")).toHaveCount(0);
   await expect(lesson.getByRole("button", { name: "完了にする" })).toHaveCount(0);
   const nextAction = lesson.getByRole("region", { name: "いまやること" });
-  await expect(nextAction).toContainText("問1 【関数宣言】3つの数を足す");
+  await expect(nextAction).toContainText("問1 クラスの基本（ドリル）");
   await expect(nextAction.getByRole("button", { name: "VS Code で開く" })).toBeVisible();
-  await expect(lesson.getByRole("list", { name: "21 問中 0 問完了" })).toBeVisible();
+  await expect(lesson.getByRole("list", { name: "2 問中 0 問完了" })).toBeVisible();
 
   firstSubmitted = true;
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await expect(lesson.getByRole("list", { name: "21 問中 1 問完了" })).toBeVisible();
+  await expect(lesson.getByRole("list", { name: "2 問中 1 問完了" })).toBeVisible();
   await expect(lesson.getByText("取り組み中", { exact: true })).toBeVisible();
-  await expect(nextAction).toContainText("問2 【関数宣言】3乗を返す");
+  await expect(nextAction).toContainText("応用 クラスの基本（応用問題）");
   const problems = lesson.getByRole("region", { name: "問題の一覧" });
-  await expect(problems.getByRole("listitem")).toHaveCount(21);
-  const firstProblem = problems
-    .getByRole("listitem")
-    .filter({ hasText: "【関数宣言】3つの数を足す" });
+  await expect(problems.getByRole("listitem")).toHaveCount(2);
+  const firstProblem = problems.getByRole("listitem").filter({ hasText: "クラスの基本（ドリル）" });
   await expect(firstProblem).toContainText("完了");
   await expect(firstProblem.getByRole("link")).toHaveCount(0);
   completedByAdmin = true;
@@ -92,7 +88,7 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   if (usesTocDrawer) await tocButton.click();
   await expect(
     page.locator(`[data-testid="lesson-toc-text"][data-lesson-id="${taskListLessonId}"]`),
-  ).toContainText("課題 ・ 完了 1/21");
+  ).toContainText("課題 ・ 完了 1/2");
   if (usesTocDrawer) {
     await page.getByRole("dialog").getByRole("button", { name: "閉じる" }).click();
   }
@@ -101,10 +97,13 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await expect(references.getByRole("heading", { name: "単元の参照元" })).toBeVisible();
   await expect(
     references.getByRole("link", {
-      name: "サバイバルTypeScript: 関数宣言・関数式・アロー関数 (function-declaration)",
+      name: "サバイバルTypeScript: クラスの基本 (constructor)",
       exact: true,
     }),
-  ).toHaveAttribute("href", "https://typescriptbook.jp/reference/functions/function-declaration");
+  ).toHaveAttribute(
+    "href",
+    "https://typescriptbook.jp/reference/object-oriented/class/constructor",
+  );
 });
 
 test("問題のレッスンは手元の進捗でロックし、提出は取り直す。閲覧では完了にならない", async ({

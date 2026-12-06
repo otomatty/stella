@@ -1,0 +1,563 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "閲覧席の点検件数 `requested` を 0 以上 `deskLogs.length` 以下に収めてから切り出せる。",
+    "stuck": "負の件数をそのまま slice に渡すと、末尾から数えた位置で切ってしまう。",
+    "points": ["点検する件数をゼロ以上かつ記録数以下にしてから、先頭を切り出します。"],
+    "leaveOut": ["小数や NaN の扱い", "範囲の上下限を引数で指定する場合"]
+  },
+  "summary": [
+    "負の指定は 0 件になります。",
+    "記録数を超える指定は、記録数にそろえます。",
+    "決まった件数で、先頭から切り出します。"
+  ],
+  "scenes": [
+    {
+      "id": "negative-end-is-a-position",
+      "kind": "code",
+      "role": "example",
+      "title": "負の件数をそのまま切り出しに使う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "Negative index counts back from the end of the array — if -array.length <= end < 0, end + array.length is used."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        }
+      ],
+      "code": [
+        "const desks = [\"窓側\", \"中央\", \"奥\"];",
+        "const requested = -1;",
+        "console.log(desks.slice(0, requested));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["記録数", "requested", "終わりの位置", "表示"]
+      },
+      "beats": [
+        {
+          "say": "閲覧席の記録は、3 件あります。",
+          "speech": "閲覧席の記録は、さんけんあります。",
+          "set": {
+            "記録数": "3"
+          },
+          "focus": [0]
+        },
+        {
+          "say": "受付で、マイナス 1 件を指定したとします。",
+          "speech": "受付で、マイナスいっけんを指定したとします。",
+          "set": {
+            "requested": "-1"
+          },
+          "part": {
+            "line": 1,
+            "text": "-1"
+          }
+        },
+        {
+          "say": "slice に負の値を渡すと、末尾から数えます。",
+          "speech": "スライスに負の値を渡すと、末尾から数えます。",
+          "set": {
+            "終わりの位置": "2"
+          },
+          "part": {
+            "line": 2,
+            "text": "requested"
+          }
+        },
+        {
+          "say": "このままでは、窓側と中央が結果に入ります。",
+          "set": {
+            "表示": "[\"窓側\", \"中央\"]"
+          },
+          "focus": [2]
+        }
+      ]
+    },
+    {
+      "id": "choose-count-within-bounds",
+      "kind": "code",
+      "role": "syntax",
+      "title": "下限のゼロと上限の記録数を使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "JavaScriptに組み込みのメソッドにMath.max()があります。これは、引数に与えられた数値の中から最大値を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is less than the right operand."
+        }
+      ],
+      "code": [
+        "function desksToCheck(deskLogs: readonly string[], requested: number) {",
+        "  const nonNegative = Math.max(0, requested);",
+        "  const count = nonNegative < deskLogs.length",
+        "    ? nonNegative : deskLogs.length;",
+        "  return deskLogs.slice(0, count);",
+        "}",
+        "const desks = [\"窓側\", \"中央\", \"奥\"];",
+        "desksToCheck(desks, 6);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["渡す件数", "requested", "nonNegative", "deskLogs.length", "count", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "呼び出しで指定した件数は、6 です。",
+          "speech": "呼び出しで指定した件数は、ろくです。",
+          "set": {
+            "渡す件数": "6"
+          },
+          "part": {
+            "line": 7,
+            "text": "6"
+          }
+        },
+        {
+          "say": "その件数は、仮引数 requested に入ります。",
+          "speech": "その件数は、仮引数リクエステッドに入ります。",
+          "set": {
+            "requested": "6"
+          },
+          "part": {
+            "line": 0,
+            "text": "requested"
+          }
+        },
+        {
+          "say": "Math.max で、ゼロと指定件数の大きい方を選びます。",
+          "speech": "マスドットマックスで、ゼロと指定件数の大きい方を選びます。",
+          "set": {
+            "nonNegative": "6"
+          },
+          "part": {
+            "line": 1,
+            "text": "Math.max"
+          }
+        },
+        {
+          "say": "次は、記録数と比べます。",
+          "set": {
+            "deskLogs.length": "3"
+          },
+          "part": {
+            "line": 2,
+            "text": "deskLogs.length"
+          }
+        },
+        {
+          "say": "記録数を超える指定は、記録数にそろえます。",
+          "set": {
+            "count": "3"
+          },
+          "focus": [3]
+        },
+        {
+          "say": "決まった件数で、先頭から切り出します。",
+          "set": {
+            "戻り値": "[\"窓側\", \"中央\", \"奥\"]"
+          },
+          "part": {
+            "line": 4,
+            "text": "slice(0, count)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-inspection-count-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "記録数を超えない件数",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "A comparison operator compares its operands and returns a logical value based on whether the comparison is true."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": [
+        "function desksToCheck(deskLogs: readonly string[], requested: number) {",
+        "  const nonNegative = Math.max(0, requested);",
+        "  const available = deskLogs.length;",
+        "  // A",
+        "  const count = nonNegative < available ? nonNegative : available;",
+        "  // B",
+        "  const count = nonNegative > available ? nonNegative : available;",
+        "  // C",
+        "  const count = available;",
+        "  return deskLogs.slice(0, count);",
+        "}"
+      ],
+      "show": [0, 1, 2, 9, 10],
+      "think": 5,
+      "beats": [
+        {
+          "say": "記録数を上限にして、範囲内の件数はそのまま使う行はどれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-inspection-count-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "記録数を超えない件数の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "A comparison operator compares its operands and returns a logical value based on whether the comparison is true."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": [
+        "function desksToCheck(deskLogs: readonly string[], requested: number) {",
+        "  const nonNegative = Math.max(0, requested);",
+        "  const available = deskLogs.length;",
+        "  // A",
+        "  const count = nonNegative < available ? nonNegative : available;",
+        "  // B",
+        "  const count = nonNegative > available ? nonNegative : available;",
+        "  // C",
+        "  const count = available;",
+        "  return deskLogs.slice(0, count);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [3, 4]
+        },
+        {
+          "say": "A は、件数が長さより小さいときは、その件数を使います。",
+          "speech": "エーは、件数が長さより小さいときは、その件数を使います。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ],
+          "focus": [3, 4]
+        },
+        {
+          "say": "B は、6 件を指定すると、件数が 6 のままです。",
+          "speech": "ビーは、ろっけんを指定すると、件数がろくのままです。",
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "focus": [5, 6]
+        },
+        {
+          "say": "C は、2 件を指定すると、件数が 3 に増えます。",
+          "speech": "シーは、にけんを指定すると、件数がさんに増えます。",
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ],
+          "focus": [7, 8]
+        }
+      ]
+    },
+    {
+      "id": "check-negative-request",
+      "kind": "code",
+      "role": "apply",
+      "title": "負の指定をゼロ件にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "JavaScriptに組み込みのメソッドにMath.max()があります。これは、引数に与えられた数値の中から最大値を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end implies a position before or at the position that start implies, an empty array is returned."
+        }
+      ],
+      "code": [
+        "function desksToCheck(deskLogs: readonly string[], requested: number) {",
+        "  const nonNegative = Math.max(0, requested);",
+        "  const count = nonNegative < deskLogs.length",
+        "    ? nonNegative : deskLogs.length;",
+        "  return deskLogs.slice(0, count);",
+        "}",
+        "const desks = [\"窓側\", \"中央\", \"奥\"];",
+        "console.log(desksToCheck(desks, -1));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["渡す件数", "requested", "nonNegative", "count", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "受付で、マイナス 1 件を指定します。",
+          "speech": "受付で、マイナスいっけんを指定します。",
+          "set": {
+            "渡す件数": "-1"
+          },
+          "part": {
+            "line": 7,
+            "text": "-1"
+          }
+        },
+        {
+          "say": "requested に、マイナス 1 が入ります。",
+          "speech": "リクエステッドに、マイナスいちが入ります。",
+          "set": {
+            "requested": "-1"
+          },
+          "part": {
+            "line": 0,
+            "text": "requested"
+          }
+        },
+        {
+          "say": "ゼロの方が大きいので、ゼロを残します。",
+          "set": {
+            "nonNegative": "0"
+          },
+          "part": {
+            "line": 1,
+            "text": "Math.max"
+          }
+        },
+        {
+          "say": "負の指定は 0 件になります。",
+          "speech": "負の指定はゼロ件になります。",
+          "set": {
+            "count": "0"
+          },
+          "focus": [2, 3]
+        },
+        {
+          "say": "切り出した結果は、空の配列です。",
+          "set": {
+            "戻り値": "[]"
+          },
+          "part": {
+            "line": 4,
+            "text": "slice(0, count)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-in-range-request",
+      "kind": "code",
+      "role": "apply",
+      "title": "範囲内の指定には手を加えない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "JavaScriptに組み込みのメソッドにMath.max()があります。これは、引数に与えられた数値の中から最大値を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        }
+      ],
+      "code": [
+        "function desksToCheck(deskLogs: readonly string[], requested: number) {",
+        "  const nonNegative = Math.max(0, requested);",
+        "  const count = nonNegative < deskLogs.length",
+        "    ? nonNegative : deskLogs.length;",
+        "  return deskLogs.slice(0, count);",
+        "}",
+        "const desks = [\"窓側\", \"中央\", \"奥\"];",
+        "console.log(desksToCheck(desks, 2));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["渡す件数", "requested", "nonNegative", "count", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "次は、2 件を指定します。",
+          "speech": "次は、にけんを指定します。",
+          "set": {
+            "渡す件数": "2"
+          },
+          "part": {
+            "line": 7,
+            "text": "2"
+          }
+        },
+        {
+          "say": "requested に 2 が入ります。",
+          "speech": "リクエステッドに、にが入ります。",
+          "set": {
+            "requested": "2"
+          },
+          "part": {
+            "line": 0,
+            "text": "requested"
+          }
+        },
+        {
+          "say": "ゼロより大きいので、件数は 2 のままです。",
+          "speech": "ゼロより大きいので、件数はにのままです。",
+          "set": {
+            "nonNegative": "2"
+          },
+          "part": {
+            "line": 1,
+            "text": "Math.max"
+          }
+        },
+        {
+          "say": "記録数より少ないので、その件数を使います。",
+          "set": {
+            "count": "2"
+          },
+          "focus": [2, 3]
+        },
+        {
+          "say": "窓側と中央が、点検する席です。",
+          "set": {
+            "戻り値": "[\"窓側\", \"中央\"]"
+          },
+          "part": {
+            "line": 4,
+            "text": "slice(0, count)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-over-limit-request",
+      "kind": "code",
+      "role": "apply",
+      "title": "記録数より多い指定を収める",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-rest-parameters",
+          "quote": "JavaScriptに組み込みのメソッドにMath.max()があります。これは、引数に与えられた数値の中から最大値を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式、真の場合の値、偽の場合の値の三項を取るため三項演算子と呼ばれています。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        }
+      ],
+      "code": [
+        "function desksToCheck(deskLogs: readonly string[], requested: number) {",
+        "  const nonNegative = Math.max(0, requested);",
+        "  const count = nonNegative < deskLogs.length",
+        "    ? nonNegative : deskLogs.length;",
+        "  return deskLogs.slice(0, count);",
+        "}",
+        "const desks = [\"窓側\", \"中央\", \"奥\"];",
+        "console.log(desksToCheck(desks, 6));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["渡す件数", "requested", "nonNegative", "count", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "最後に、6 件を指定します。",
+          "speech": "最後に、ろっけんを指定します。",
+          "set": {
+            "渡す件数": "6"
+          },
+          "part": {
+            "line": 7,
+            "text": "6"
+          }
+        },
+        {
+          "say": "requested に 6 が入ります。",
+          "speech": "リクエステッドに、ろくが入ります。",
+          "set": {
+            "requested": "6"
+          },
+          "part": {
+            "line": 0,
+            "text": "requested"
+          }
+        },
+        {
+          "say": "下限を通った時点では、まだ 6 件です。",
+          "speech": "下限を通った時点では、まだろっけんです。",
+          "set": {
+            "nonNegative": "6"
+          },
+          "part": {
+            "line": 1,
+            "text": "Math.max"
+          }
+        },
+        {
+          "say": "上限の記録数にそろえると、3 件です。",
+          "speech": "上限の記録数にそろえると、さんけんです。",
+          "set": {
+            "count": "3"
+          },
+          "focus": [2, 3]
+        },
+        {
+          "say": "点検する席には、奥までの全件が入ります。",
+          "set": {
+            "戻り値": "[\"窓側\", \"中央\", \"奥\"]"
+          },
+          "part": {
+            "line": 4,
+            "text": "slice(0, count)"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "968ca0f82726d15fb8ceedb905119eae156e6749b66e1580070ecdadc33bf258"
+  }
+}

@@ -1,0 +1,443 @@
+{
+  "schema": 2,
+  "summary": ["棟は外側の関数を呼ぶときに渡します。", "棚札を作るときは、外側の引数を読みます。"],
+  "brief": {
+    "goal": "クロージャ",
+    "stuck": "棚番号だけで棚札を作るとき、端末を開いたときの棟の値をどこから得るか迷う。",
+    "points": ["返した関数は、作られた場所にある外側の引数をあとから参照できます。"],
+    "leaveOut": ["外側の変数の更新", "窓口ごとの状態の独立"]
+  },
+  "scenes": [
+    {
+      "id": "west-desk-inputs",
+      "kind": "code",
+      "role": "example",
+      "title": "西棟の端末で棚番号を変える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this example, we have defined a function makeAdder(x), that takes a single argument x, and returns a new function. The function it returns takes a single argument y, and returns the sum of x and y."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "The instance of displayName maintains a reference to its lexical environment, within which the variable name exists. For this reason, when myFunc is invoked, the variable name remains available for use, and \"Mozilla\" is passed to console.log."
+        }
+      ],
+      "code": [
+        "const west = makeShelfStamp(\"西\");",
+        "console.log(west(3));",
+        "console.log(west(8));"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "西棟の端末を開くときに、棟を渡します。",
+          "part": {
+            "line": 0,
+            "text": "\"西\""
+          },
+          "type": [0]
+        },
+        {
+          "say": "最初の印刷では、棚番号の 3 を渡します。",
+          "speech": "最初の印刷では、棚番号のさんを渡します。",
+          "part": {
+            "line": 1,
+            "text": "3"
+          },
+          "type": [1]
+        },
+        {
+          "say": "棚番号が 8 に変わっても、どこから西を読めるでしょうか。",
+          "speech": "棚番号がはちに変わっても、どこから西を読めるでしょうか。",
+          "part": {
+            "line": 2,
+            "text": "8"
+          },
+          "type": [2]
+        }
+      ]
+    },
+    {
+      "id": "read-outer-wing",
+      "kind": "code",
+      "role": "syntax",
+      "title": "返す関数から外側の棟を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this example, we have defined a function makeAdder(x), that takes a single argument x, and returns a new function. The function it returns takes a single argument y, and returns the sum of x and y."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "The instance of displayName maintains a reference to its lexical environment, within which the variable name exists. For this reason, when myFunc is invoked, the variable name remains available for use, and \"Mozilla\" is passed to console.log."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "A closure is the combination of a function and the lexical environment within which that function was declared. This environment consists of any variables that were in-scope at the time the closure was created."
+        }
+      ],
+      "code": [
+        "function makeShelfStamp(wing: string): (shelfNo: number) => string {",
+        "  return (shelfNo) => `${wing}-${shelfNo}`;",
+        "}",
+        "const west = makeShelfStamp(\"西\");"
+      ],
+      "show": [3],
+      "panel": {
+        "kind": "values",
+        "items": ["wing"]
+      },
+      "beats": [
+        {
+          "say": "棟は外側の関数を呼ぶときに渡します。",
+          "part": {
+            "line": 3,
+            "text": "\"西\""
+          }
+        },
+        {
+          "say": "外側の引数 wing に西が入ります。",
+          "speech": "外側の引数ウィングに西が入ります。",
+          "part": {
+            "line": 0,
+            "text": "wing: string"
+          },
+          "type": [0, 2],
+          "set": {
+            "wing": "\"西\""
+          }
+        },
+        {
+          "say": "棚番号は返した関数の引数です。",
+          "part": {
+            "line": 0,
+            "text": "(shelfNo: number)"
+          }
+        },
+        {
+          "say": "返す関数は、外側の引数を読みます。",
+          "part": {
+            "line": 1,
+            "text": "${wing}"
+          },
+          "type": [1]
+        },
+        {
+          "say": "関数が返ったあとも、作ったときの wing を読めます。",
+          "speech": "関数が返ったあとも、作ったときのウィングを読めます。",
+          "part": {
+            "line": 3,
+            "text": "west"
+          }
+        },
+        {
+          "say": "関数と、作られた場所の環境を合わせてクロージャと呼びます。",
+          "focus": [0, 1],
+          "term": {
+            "text": "クロージャ",
+            "note": "関数と作られた場所の環境"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-west-stamp-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棟を先に入れる棚札の行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this example, we have defined a function makeAdder(x), that takes a single argument x, and returns a new function. The function it returns takes a single argument y, and returns the sum of x and y."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "The instance of displayName maintains a reference to its lexical environment, within which the variable name exists. For this reason, when myFunc is invoked, the variable name remains available for use, and \"Mozilla\" is passed to console.log."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。\nconst count = 10;\nconsole.log(`現在、${count}名が見ています。`);\n現在、10名が見ています。"
+        }
+      ],
+      "code": [
+        "function makeShelfStamp(wing: string): (shelfNo: number) => string {",
+        "// A",
+        "  return (shelfNo) => `${shelfNo}-${wing}`;",
+        "// B",
+        "  return (shelfNo) => `${shelfNo}`;",
+        "// C",
+        "  return (shelfNo) => `${wing}-${shelfNo}`;",
+        "}",
+        "const west = makeShelfStamp(\"西\");",
+        "console.log(west(3));",
+        "console.log(west(8));"
+      ],
+      "show": [0, 7, 8, 9, 10],
+      "think": 5,
+      "beats": [
+        {
+          "say": "棟を先に入れて棚札を作る行はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-west-stamp-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "棟を先に入れる棚札の行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this example, we have defined a function makeAdder(x), that takes a single argument x, and returns a new function. The function it returns takes a single argument y, and returns the sum of x and y."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "The instance of displayName maintains a reference to its lexical environment, within which the variable name exists. For this reason, when myFunc is invoked, the variable name remains available for use, and \"Mozilla\" is passed to console.log."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。\nconst count = 10;\nconsole.log(`現在、${count}名が見ています。`);\n現在、10名が見ています。"
+        }
+      ],
+      "code": [
+        "function makeShelfStamp(wing: string): (shelfNo: number) => string {",
+        "// A",
+        "  return (shelfNo) => `${shelfNo}-${wing}`;",
+        "// B",
+        "  return (shelfNo) => `${shelfNo}`;",
+        "// C",
+        "  return (shelfNo) => `${wing}-${shelfNo}`;",
+        "}",
+        "const west = makeShelfStamp(\"西\");",
+        "console.log(west(3));",
+        "console.log(west(8));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、棚番号が棟より前に来ます。",
+          "speech": "エーは、棚番号が棟より前に来ます。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、棚番号だけの文字列を返します。",
+          "speech": "ビーは、棚番号だけの文字列を返します。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、外側の引数を先頭に入れます。",
+          "speech": "シーは、外側の引数を先頭に入れます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-west-three",
+      "kind": "code",
+      "role": "explain",
+      "title": "西棟の関数に棚番号3を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this example, we have defined a function makeAdder(x), that takes a single argument x, and returns a new function. The function it returns takes a single argument y, and returns the sum of x and y."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "The instance of displayName maintains a reference to its lexical environment, within which the variable name exists. For this reason, when myFunc is invoked, the variable name remains available for use, and \"Mozilla\" is passed to console.log."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。\nconst count = 10;\nconsole.log(`現在、${count}名が見ています。`);\n現在、10名が見ています。"
+        }
+      ],
+      "code": [
+        "function makeShelfStamp(wing: string): (shelfNo: number) => string {",
+        "  return (shelfNo) => `${wing}-${shelfNo}`;",
+        "}",
+        "const west = makeShelfStamp(\"西\");",
+        "console.log(west(3));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["wing", "shelfNo", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "西棟用の関数を取り出します。",
+          "part": {
+            "line": 3,
+            "text": "makeShelfStamp(\"西\")"
+          },
+          "set": {
+            "wing": "\"西\""
+          }
+        },
+        {
+          "say": "west に棚番号の 3 を渡します。",
+          "speech": "ウェストに棚番号のさんを渡します。",
+          "part": {
+            "line": 4,
+            "text": "west(3)"
+          }
+        },
+        {
+          "say": "3 は返した関数の shelfNo に入ります。",
+          "speech": "さんは返した関数のシェルフナンバーに入ります。",
+          "part": {
+            "line": 1,
+            "text": "(shelfNo)"
+          },
+          "set": {
+            "shelfNo": "3"
+          }
+        },
+        {
+          "say": "棟の値は外側の wing から読みます。",
+          "speech": "棟の値は外側のウィングから読みます。",
+          "part": {
+            "line": 1,
+            "text": "${wing}"
+          }
+        },
+        {
+          "say": "西-3 が棚札の文字列として返ります。",
+          "speech": "にしハイフンさんが棚札の文字列として返ります。",
+          "part": {
+            "line": 1,
+            "text": "`${wing}-${shelfNo}`"
+          },
+          "set": {
+            "戻り値": "\"西-3\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "west-stamp-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "同じ西棟の関数で二つの棚札を作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this example, we have defined a function makeAdder(x), that takes a single argument x, and returns a new function. The function it returns takes a single argument y, and returns the sum of x and y."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "The instance of displayName maintains a reference to its lexical environment, within which the variable name exists. For this reason, when myFunc is invoked, the variable name remains available for use, and \"Mozilla\" is passed to console.log."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "式の挿入は${式}のように書きます。\nconst count = 10;\nconsole.log(`現在、${count}名が見ています。`);\n現在、10名が見ています。"
+        }
+      ],
+      "code": [
+        "function makeShelfStamp(wing: string): (shelfNo: number) => string {",
+        "  return (shelfNo) => `${wing}-${shelfNo}`;",
+        "}",
+        "const west = makeShelfStamp(\"西\");",
+        "console.log(west(3));",
+        "console.log(west(8));"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "makeShelfStamp(\"西\")",
+            "result": "西棟用の関数"
+          },
+          {
+            "call": "west(3)",
+            "result": "西-3"
+          },
+          {
+            "call": "west(8)",
+            "result": "西-8"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "外側の関数を呼ぶと、西棟用の関数が返ります。",
+          "part": {
+            "line": 3,
+            "text": "makeShelfStamp(\"西\")"
+          },
+          "row": [0]
+        },
+        {
+          "say": "棚番号の 3 を渡すと、西-3 が返ります。",
+          "speech": "棚番号のさんを渡すと、にしハイフンさんが返ります。",
+          "part": {
+            "line": 4,
+            "text": "west(3)"
+          },
+          "type": [4],
+          "row": [1]
+        },
+        {
+          "say": "次の棚番号は 8 です。",
+          "speech": "次の棚番号ははちです。",
+          "part": {
+            "line": 5,
+            "text": "8"
+          },
+          "type": [5]
+        },
+        {
+          "say": "棟の値は同じ西を使います。",
+          "part": {
+            "line": 1,
+            "text": "${wing}"
+          }
+        },
+        {
+          "say": "今度は西-8 が返ります。",
+          "speech": "今度はにしハイフンはちが返ります。",
+          "part": {
+            "line": 5,
+            "text": "west(8)"
+          },
+          "row": [2]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "bbfd34f3ce4af2c54f44ec6a361257cf1449e153363d2160367454e54d9e4ead"
+  }
+}

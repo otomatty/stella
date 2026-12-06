@@ -1,0 +1,441 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`openingHour(hour = 9)` に `undefined` を渡すと 9、`0` を渡すと 0 を使うことを確かめられる。",
+    "stuck": "設定が未入力の日と、午前 0 時を指定した日を同じ扱いにしてしまう。",
+    "points": ["undefined は既定値に置き換わり、数値の 0 はそのまま入ります。"],
+    "leaveOut": ["null の渡し方", "前の引数だけで既定値を使う書き方"]
+  },
+  "summary": ["undefined を渡すと、既定値が入ります。", "数値の 0 を渡すと、そのまま入ります。"],
+  "scenes": [
+    {
+      "id": "midnight-or-missing",
+      "kind": "code",
+      "role": "example",
+      "title": "予約棚の未入力と午前零時",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "次のように、引数にundefinedを渡す場合も、デフォルト値が代入されます。"
+        }
+      ],
+      "code": [
+        "function openingHour(hour = 9): number {",
+        "  return hour;",
+        "}",
+        "console.log(openingHour());",
+        "console.log(openingHour(undefined));",
+        "console.log(openingHour(0));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "予約棚は通常、朝の 9 時から使えます。",
+          "speech": "予約棚は通常、朝のくじから使えます。",
+          "part": {
+            "line": 0,
+            "text": "9"
+          }
+        },
+        {
+          "say": "時刻の設定が未入力なら undefined を渡します。",
+          "speech": "時刻の設定が未入力ならアンディファインドを渡します。",
+          "part": {
+            "line": 4,
+            "text": "undefined"
+          }
+        },
+        {
+          "say": "午前 0 時に開ける日は、0 を渡します。",
+          "speech": "午前れいじに開ける日は、ゼロを渡します。",
+          "part": {
+            "line": 5,
+            "text": "0"
+          }
+        },
+        {
+          "say": "この二つは、同じ時刻になるでしょうか。",
+          "part": {
+            "line": 1,
+            "text": "hour"
+          }
+        }
+      ]
+    },
+    {
+      "id": "default-on-undefined",
+      "kind": "code",
+      "role": "syntax",
+      "title": "未入力なら既定の九時を使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptの引数は省略するとundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "次のように、引数にundefinedを渡す場合も、デフォルト値が代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        }
+      ],
+      "code": [
+        "function openingHour(hour = 9): number {",
+        "  return hour;",
+        "}",
+        "console.log(openingHour());",
+        "console.log(openingHour(undefined));",
+        "console.log(openingHour(0));"
+      ],
+      "show": [0, 1, 2, 3],
+      "panel": {
+        "kind": "values",
+        "items": ["hour"]
+      },
+      "beats": [
+        {
+          "say": "引数を省略すると、既定値の 9 が入ります。",
+          "speech": "引数を省略すると、既定値のきゅうが入ります。",
+          "part": {
+            "line": 3,
+            "text": "openingHour()"
+          },
+          "set": {
+            "hour": "9"
+          }
+        },
+        {
+          "say": "未入力の設定として undefined を渡します。",
+          "speech": "未入力の設定としてアンディファインドを渡します。",
+          "part": {
+            "line": 4,
+            "text": "undefined"
+          },
+          "type": [4]
+        },
+        {
+          "say": "undefined を渡すと、既定値が入ります。",
+          "speech": "アンディファインドを渡すと、既定値が入ります。",
+          "part": {
+            "line": 0,
+            "text": "9"
+          }
+        },
+        {
+          "say": "数値の 0 を渡すと、そのまま入ります。",
+          "speech": "数値のゼロを渡すと、そのまま入ります。",
+          "part": {
+            "line": 5,
+            "text": "0"
+          },
+          "type": [5],
+          "set": {
+            "hour": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-midnight-call-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "午前零時を返す呼び出し",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptの引数は省略するとundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "次のように、引数にundefinedを渡す場合も、デフォルト値が代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        }
+      ],
+      "code": [
+        "function openingHour(hour = 9): number {",
+        "  return hour;",
+        "}",
+        "",
+        "// A",
+        "openingHour();",
+        "// B",
+        "openingHour(undefined);",
+        "// C",
+        "openingHour(0);"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "午前 0 時を返す呼び出しはどれですか。",
+          "speech": "午前れいじを返す呼び出しはどれですか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-midnight-call-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "午前零時を返す呼び出しの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptの引数は省略するとundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "次のように、引数にundefinedを渡す場合も、デフォルト値が代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        }
+      ],
+      "code": [
+        "function openingHour(hour = 9): number {",
+        "  return hour;",
+        "}",
+        "",
+        "// A",
+        "openingHour();",
+        "// B",
+        "openingHour(undefined);",
+        "// C",
+        "openingHour(0);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、引数を省略したので、既定値の 9 が入ります。",
+          "speech": "エーは、引数を省略したので、既定値のきゅうが入ります。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、undefined を渡したので、既定値の 9 が入ります。",
+          "speech": "ビーは、アンディファインドを渡したので、既定値のきゅうが入ります。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、指定した 0 がそのまま入ります。",
+          "speech": "シーは、指定したゼロがそのまま入ります。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-opening-hour",
+      "kind": "code",
+      "role": "apply",
+      "title": "設定から戻り値までを追う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "次のように、引数にundefinedを渡す場合も、デフォルト値が代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function openingHour(hour = 9): number {",
+        "  return hour;",
+        "}",
+        "console.log(openingHour(undefined));",
+        "console.log(openingHour(0));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["hour", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "まず、時刻の設定が未入力の呼び出しです。",
+          "part": {
+            "line": 3,
+            "text": "undefined"
+          }
+        },
+        {
+          "say": "hour に既定値の 9 が入ります。",
+          "speech": "アワーに既定値のきゅうが入ります。",
+          "part": {
+            "line": 0,
+            "text": "9"
+          },
+          "set": {
+            "hour": "9"
+          }
+        },
+        {
+          "say": "決まった時刻の 9 を返します。",
+          "speech": "決まった時刻のきゅうを返します。",
+          "part": {
+            "line": 1,
+            "text": "hour"
+          },
+          "set": {
+            "戻り値": "9"
+          }
+        },
+        {
+          "say": "次は、設定に入っていた数値の 0 を渡します。",
+          "set": {
+            "hour": "​",
+            "戻り値": "​"
+          },
+          "speech": "次は、設定に入っていた数値のゼロを渡します。",
+          "part": {
+            "line": 4,
+            "text": "0"
+          }
+        },
+        {
+          "say": "hour に指定した 0 が入ります。",
+          "speech": "アワーに指定したゼロが入ります。",
+          "part": {
+            "line": 0,
+            "text": "hour"
+          },
+          "set": {
+            "hour": "0"
+          }
+        },
+        {
+          "say": "今度は 0 を返します。",
+          "speech": "今度はゼロを返します。",
+          "part": {
+            "line": 1,
+            "text": "hour"
+          },
+          "set": {
+            "戻り値": "0"
+          }
+        }
+      ]
+    },
+    {
+      "id": "opening-hour-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "端末に出る時刻を見比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptの引数は省略するとundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "次のように、引数にundefinedを渡す場合も、デフォルト値が代入されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        }
+      ],
+      "code": [
+        "function openingHour(hour = 9): number {",
+        "  return hour;",
+        "}",
+        "console.log(openingHour());",
+        "console.log(openingHour(undefined));",
+        "console.log(openingHour(0));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "openingHour()",
+            "result": "9"
+          },
+          {
+            "call": "openingHour(undefined)",
+            "result": "9"
+          },
+          {
+            "call": "openingHour(0)",
+            "result": "0"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "引数を省略すると、結果は 9 です。",
+          "speech": "引数を省略すると、結果はきゅうです。",
+          "part": {
+            "line": 3,
+            "text": "openingHour()"
+          },
+          "row": [0]
+        },
+        {
+          "say": "undefined を渡したときも、結果は 9 です。",
+          "speech": "アンディファインドを渡したときも、結果はきゅうです。",
+          "part": {
+            "line": 4,
+            "text": "undefined"
+          },
+          "row": [1]
+        },
+        {
+          "say": "午前 0 時を指定した日の結果は 0 です。",
+          "speech": "午前れいじを指定した日の結果はゼロです。",
+          "part": {
+            "line": 5,
+            "text": "0"
+          },
+          "row": [2]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "dda991a2d25e5d631ea9129b61d5e5e693f913b699b79fb42cc006d334942de7"
+  }
+}

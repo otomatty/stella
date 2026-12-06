@@ -1,0 +1,411 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`showDesk(deskCode: string = \"北\")` と書き、`showDesk()` で「北」の窓口案内を作れる。",
+    "stuck": "通常の北窓口の案内で、呼び出すたびに窓口を指定する手間を省きたい。",
+    "points": ["引数の右に = と既定値を書くと、その引数を省略できます。"],
+    "leaveOut": ["既定値から引数の型を推論する仕組み", "undefined を明示する呼び出し"]
+  },
+  "summary": ["引数の右に等号と既定値を書きます。", "引数を省略すると、既定値が入ります。"],
+  "scenes": [
+    {
+      "id": "desk-code-at-call",
+      "kind": "code",
+      "role": "example",
+      "title": "既定値の北を定義に書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptのデフォルト引数は、引数の右に=とデフォルト値を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-declaration",
+          "quote": "TypeScriptでは関数宣言の引数と戻り値に型注釈を書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "function showDesk(deskCode = \"北\"): string {",
+        "  return `${deskCode}窓口へ`;",
+        "}",
+        "console.log(showDesk());",
+        "console.log(showDesk(\"南\"));"
+      ],
+      "show": [3, 4],
+      "beats": [
+        {
+          "say": "町の図書室では、通常は北の窓口を案内します。",
+          "part": {
+            "line": 3,
+            "text": "showDesk()"
+          }
+        },
+        {
+          "say": "南の窓口を指定する日もあります。",
+          "part": {
+            "line": 4,
+            "text": "\"南\""
+          }
+        },
+        {
+          "say": "呼び出しで渡した窓口が案内に入ります。",
+          "part": {
+            "line": 1,
+            "text": "${deskCode}"
+          },
+          "type": [0, 1, 2]
+        },
+        {
+          "say": "窓口を省略した日は、どこで北を指定するのでしょうか。",
+          "focus": [0]
+        }
+      ]
+    },
+    {
+      "id": "write-north-default",
+      "kind": "code",
+      "role": "syntax",
+      "title": "引数の右に北を置く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptのデフォルト引数は、引数の右に=とデフォルト値を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptの引数は省略するとundefinedになります。"
+        }
+      ],
+      "code": [
+        "function showDesk(deskCode = \"北\"): string {",
+        "  return `${deskCode}窓口へ`;",
+        "}",
+        "console.log(showDesk());"
+      ],
+      "show": [1, 2],
+      "panel": {
+        "kind": "values",
+        "items": ["deskCode"]
+      },
+      "beats": [
+        {
+          "say": "引数の右に等号と既定値を書きます。",
+          "part": {
+            "line": 0,
+            "text": "= \"北\""
+          },
+          "type": [0]
+        },
+        {
+          "say": "呼び出しでは窓口の指定を省略できます。",
+          "part": {
+            "line": 3,
+            "text": "showDesk()"
+          },
+          "type": [3]
+        },
+        {
+          "say": "引数を省略すると、既定値が入ります。",
+          "part": {
+            "line": 0,
+            "text": "\"北\""
+          },
+          "set": {
+            "deskCode": "\"北\""
+          }
+        },
+        {
+          "say": "この書き方をデフォルト引数と呼びます。",
+          "part": {
+            "line": 0,
+            "text": "deskCode = \"北\""
+          },
+          "term": {
+            "text": "デフォルト引数",
+            "ruby": "デフォルトひきすう",
+            "note": "省略時に使う値を指定"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-north-parameter-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "北を既定値にする定義",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "TypeScriptで、型注釈とデフォルト引数の両方を書く場合は、型注釈のほうを先に書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptのデフォルト引数は、引数の右に=とデフォルト値を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        }
+      ],
+      "code": [
+        "// A",
+        "function showDesk(deskCode: string): string {",
+        "// B",
+        "function showDesk(deskCode: string = \"北\"): string {",
+        "// C",
+        "function showDesk(deskCode: string = \"南\"): string {",
+        "  return `${deskCode}窓口へ`;",
+        "}"
+      ],
+      "show": [6, 7],
+      "think": 5,
+      "beats": [
+        {
+          "say": "型注釈も書くなら、北を既定値にする行はどれですか。",
+          "type": [0, 1, 2, 3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "choose-north-parameter-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "北を既定値にする定義の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "TypeScriptで、型注釈とデフォルト引数の両方を書く場合は、型注釈のほうを先に書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptのデフォルト引数は、引数の右に=とデフォルト値を書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        }
+      ],
+      "code": [
+        "// A",
+        "function showDesk(deskCode: string): string {",
+        "// B",
+        "function showDesk(deskCode: string = \"北\"): string {",
+        "// C",
+        "function showDesk(deskCode: string = \"南\"): string {",
+        "  return `${deskCode}窓口へ`;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、型注釈だけで、既定値がありません。",
+          "speech": "エーは、型注釈だけで、既定値がありません。",
+          "focus": [0, 1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、型注釈のあとに、既定値の北を書いています。",
+          "speech": "ビーは、型注釈のあとに、既定値の北を書いています。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、既定値が南です。",
+          "speech": "シーは、既定値が南です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill-desk-code",
+      "kind": "code",
+      "role": "apply",
+      "title": "省略と指定で窓口を決める",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptの引数は省略するとundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "code": [
+        "function showDesk(deskCode = \"北\"): string {",
+        "  return `${deskCode}窓口へ`;",
+        "}",
+        "console.log(showDesk());",
+        "console.log(showDesk(\"南\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["deskCode", "案内"]
+      },
+      "beats": [
+        {
+          "say": "通常の日は、窓口の指定を省略します。",
+          "part": {
+            "line": 3,
+            "text": "showDesk()"
+          }
+        },
+        {
+          "say": "deskCode に既定値の北が入ります。",
+          "speech": "デスクコードに既定値のきたが入ります。",
+          "part": {
+            "line": 0,
+            "text": "\"北\""
+          },
+          "set": {
+            "deskCode": "\"北\""
+          }
+        },
+        {
+          "say": "北が入った案内を返します。",
+          "part": {
+            "line": 1,
+            "text": "${deskCode}"
+          },
+          "set": {
+            "案内": "北窓口へ"
+          }
+        },
+        {
+          "say": "南を指定する日は、呼び出しに南を書きます。",
+          "set": {
+            "deskCode": "​",
+            "案内": "​"
+          },
+          "part": {
+            "line": 4,
+            "text": "\"南\""
+          }
+        },
+        {
+          "say": "deskCode には指定した南が入ります。",
+          "speech": "デスクコードには指定したみなみが入ります。",
+          "part": {
+            "line": 0,
+            "text": "deskCode"
+          },
+          "set": {
+            "deskCode": "\"南\""
+          }
+        },
+        {
+          "say": "今度は南が入った案内を返します。",
+          "part": {
+            "line": 1,
+            "text": "${deskCode}"
+          },
+          "set": {
+            "案内": "南窓口へ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "show-desk-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの窓口案内を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "引数の値がundefinedのとき、代わりの値を指定できるのがデフォルト引数(default parameter)です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "function showDesk(deskCode = \"北\"): string {",
+        "  return `${deskCode}窓口へ`;",
+        "}",
+        "console.log(showDesk());",
+        "console.log(showDesk(\"南\"));"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "showDesk()",
+            "result": "北窓口へ"
+          },
+          {
+            "call": "showDesk(\"南\")",
+            "result": "南窓口へ"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "窓口を省略すると、北窓口への案内が返ります。",
+          "part": {
+            "line": 3,
+            "text": "showDesk()"
+          },
+          "row": [0]
+        },
+        {
+          "say": "南を指定すると、南窓口への案内が返ります。",
+          "part": {
+            "line": 4,
+            "text": "showDesk(\"南\")"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "57a0cae1f91a36f2502e6f28eb28c6cf043c46242e042c2964a9c29aadb61c7a"
+  }
+}
