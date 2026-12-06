@@ -139,38 +139,60 @@ function normalizeLabel(label: string): string {
   return label.trim().replace(/\s+/g, " ").toLowerCase();
 }
 
-function referenceLabels(text: string): Set<string> {
+function referenceLabels(paragraphs: string[]): Set<string> {
   const labels = new Set<string>();
-  for (const line of text.split("\n")) {
-    const definition = /^ {0,3}\[((?:[^[\]\\]|\\.)+)\]:/.exec(line);
-    if (definition) labels.add(normalizeLabel(definition[1]));
+  for (const paragraph of paragraphs) {
+    for (const line of paragraph.split("\n")) {
+      const definition = /^ {0,3}\[((?:[^[\]\\]|\\.)+)\]:/.exec(line);
+      if (definition) labels.add(normalizeLabel(definition[1]));
+    }
   }
   return labels;
 }
 
+// 角かっこの対応とエスケープを 1 回の走査で追い、`[` の位置から対応する `]` の位置への表を返す。
+function bracketPairs(prose: string): Map<number, number> {
+  const pairs = new Map<number, number>();
+  const open: number[] = [];
+  for (let index = 0; index < prose.length; index++) {
+    const char = prose[index];
+    if (char === "\\") index++;
+    else if (char === "[") open.push(index);
+    else if (char === "]") {
+      const start = open.pop();
+      if (start !== undefined) pairs.set(start, index);
+    }
+  }
+  return pairs;
+}
+
 function hasMarkdownImage(text: string): boolean {
   if (!text.includes("![")) return false;
-  const stripped = stripFencedCode(text);
-  const labels = referenceLabels(stripped);
-  const paragraphs = stripped.split(/\n[ \t]*\n/);
-  for (const paragraph of paragraphs) {
-    const prose = stripInlineCode(paragraph);
-    if (labels.size > 0) {
-      for (const match of prose.matchAll(/(?:^|[^\\])(?:\\\\)*!\[((?:[^[\]\\]|\\.)+)\]/g)) {
-        if (labels.has(normalizeLabel(match[1]))) return true;
-      }
-    }
+  const paragraphs = stripFencedCode(text)
+    .split(/\n[ \t]*\n/)
+    .map(stripInlineCode);
+  const labels = referenceLabels(paragraphs);
+  for (const prose of paragraphs) {
+    const pairs = bracketPairs(prose);
     const lastParen = prose.lastIndexOf(")");
     const lastBracket = prose.lastIndexOf("]");
-    let start = 0;
-    for (const { index } of prose.matchAll(/\]/g)) {
-      const delimiter = prose[index + 1];
-      const hasDestination =
-        (delimiter === "(" && lastParen > index + 1) ||
-        (delimiter === "[" && lastBracket > index + 1);
-      // Between two closing brackets, any unescaped image opener starts valid alt text.
-      if (hasDestination && /(?:^|[^\\])(?:\\\\)*!\[/.test(prose.slice(start, index))) return true;
-      start = index + 1;
+    for (let index = 0; index < prose.length; index++) {
+      const char = prose[index];
+      if (char === "\\") {
+        index++;
+        continue;
+      }
+      if (char !== "!" || prose[index + 1] !== "[") continue;
+      const close = pairs.get(index + 1);
+      if (close === undefined) continue;
+      const delimiter = prose[close + 1];
+      if (delimiter === "(") {
+        if (lastParen >= close + 2) return true;
+      } else if (delimiter === "[") {
+        if (lastBracket >= close + 2) return true;
+      } else if (labels.has(normalizeLabel(prose.slice(index + 2, close)))) {
+        return true;
+      }
     }
   }
   return false;

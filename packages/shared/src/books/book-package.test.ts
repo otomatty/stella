@@ -297,6 +297,10 @@ describe("parseBookPackage", () => {
     "![図]\n\n[図]: https://example.com/a.png",
     "![Foo  Bar]\n\n   [foo bar]: ./ref",
     "```code``` ![x](https://example.com/a.png)",
+    "![図 [詳細]](https://example.com/a.png)",
+    "![図\\]詳細](https://example.com/a.png)",
+    "![図 [詳細]][ref]\n\n[ref]: https://example.com/a.png",
+    "![a ![b](x)]",
   ])("画像の記法 %s を拒否する", (summary) => {
     const input = book();
     input.chapters[0].summary = summary;
@@ -318,6 +322,8 @@ describe("parseBookPackage", () => {
     "```code``` と ![x] と ```\n```\n![a]\n\n[b]: ./ref",
     "![a\n\n](b)",
     "![a](b\n\nc)",
+    "![a]\n\n`注記\n[a]: ./ref\n`",
+    "注意! [リンク](https://example.com) と [a [b]] の話",
   ])("画像にあたらない記法 %j は通る", (summary) => {
     const input = book();
     input.chapters[0].summary = summary;

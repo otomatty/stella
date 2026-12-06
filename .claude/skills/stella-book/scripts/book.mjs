@@ -1,5 +1,5 @@
 // 生成したファイルです。手で直さず、bun run book:bundle で作り直してください。
-// source-hash: 1f046be8a91afe5fc9a349435bb88d144c220f878945049c1181fe208c29e603
+// source-hash: d95ec5d248a4f61f1fcd9fe00fda1d57611a5cd59156cf2aa246288005d6e45d
 // packages/shared/scripts/book-package-cli.ts
 import { dirname as dirname2, join as join2, resolve as resolve2 } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 // packages/shared/scripts/book-package-files.ts
 import { randomUUID } from "node:crypto";
 import {
+  chmod,
   lstat,
   mkdir,
   open,
@@ -115,39 +116,65 @@ function stripInlineCode(text) {
 function normalizeLabel(label) {
   return label.trim().replace(/\s+/g, " ").toLowerCase();
 }
-function referenceLabels(text) {
+function referenceLabels(paragraphs) {
   const labels = new Set;
-  for (const line of text.split(`
+  for (const paragraph of paragraphs) {
+    for (const line of paragraph.split(`
 `)) {
-    const definition = /^ {0,3}\[((?:[^[\]\\]|\\.)+)\]:/.exec(line);
-    if (definition)
-      labels.add(normalizeLabel(definition[1]));
+      const definition = /^ {0,3}\[((?:[^[\]\\]|\\.)+)\]:/.exec(line);
+      if (definition)
+        labels.add(normalizeLabel(definition[1]));
+    }
   }
   return labels;
+}
+function bracketPairs(prose) {
+  const pairs = new Map;
+  const open = [];
+  for (let index = 0;index < prose.length; index++) {
+    const char = prose[index];
+    if (char === "\\")
+      index++;
+    else if (char === "[")
+      open.push(index);
+    else if (char === "]") {
+      const start = open.pop();
+      if (start !== undefined)
+        pairs.set(start, index);
+    }
+  }
+  return pairs;
 }
 function hasMarkdownImage(text) {
   if (!text.includes("!["))
     return false;
-  const stripped = stripFencedCode(text);
-  const labels = referenceLabels(stripped);
-  const paragraphs = stripped.split(/\n[ \t]*\n/);
-  for (const paragraph of paragraphs) {
-    const prose = stripInlineCode(paragraph);
-    if (labels.size > 0) {
-      for (const match of prose.matchAll(/(?:^|[^\\])(?:\\\\)*!\[((?:[^[\]\\]|\\.)+)\]/g)) {
-        if (labels.has(normalizeLabel(match[1])))
-          return true;
-      }
-    }
+  const paragraphs = stripFencedCode(text).split(/\n[ \t]*\n/).map(stripInlineCode);
+  const labels = referenceLabels(paragraphs);
+  for (const prose of paragraphs) {
+    const pairs = bracketPairs(prose);
     const lastParen = prose.lastIndexOf(")");
     const lastBracket = prose.lastIndexOf("]");
-    let start = 0;
-    for (const { index } of prose.matchAll(/\]/g)) {
-      const delimiter = prose[index + 1];
-      const hasDestination = delimiter === "(" && lastParen > index + 1 || delimiter === "[" && lastBracket > index + 1;
-      if (hasDestination && /(?:^|[^\\])(?:\\\\)*!\[/.test(prose.slice(start, index)))
+    for (let index = 0;index < prose.length; index++) {
+      const char = prose[index];
+      if (char === "\\") {
+        index++;
+        continue;
+      }
+      if (char !== "!" || prose[index + 1] !== "[")
+        continue;
+      const close = pairs.get(index + 1);
+      if (close === undefined)
+        continue;
+      const delimiter = prose[close + 1];
+      if (delimiter === "(") {
+        if (lastParen >= close + 2)
+          return true;
+      } else if (delimiter === "[") {
+        if (lastBracket >= close + 2)
+          return true;
+      } else if (labels.has(normalizeLabel(prose.slice(index + 2, close)))) {
         return true;
-      start = index + 1;
+      }
     }
   }
   return false;
@@ -552,11 +579,15 @@ async function findStellaRepository(start) {
 async function repositoryWriteError(repo, path) {
   const message = `${path}: STELLA のリポジトリの中には書き出せません。作業フォルダーはリポジトリの外に置いてください`;
   const target = await resolvedWritePath(path);
+  const replaced = join(await resolvedWritePath(dirname(path)), basename(path));
   if (repo === null) {
-    return await findStellaRepository(target) === null ? null : message;
+    const found = await findStellaRepository(target) ?? await findStellaRepository(replaced);
+    return found === null ? null : message;
   }
-  if (isInside(repo, path) || isInside(await resolvedWritePath(repo), target))
+  const realRepo = await resolvedWritePath(repo);
+  if (isInside(repo, path) || isInside(realRepo, target) || isInside(realRepo, replaced)) {
     return message;
+  }
   return null;
 }
 function bookPackageOutputPath(folder) {
@@ -591,6 +622,13 @@ async function writeText(path, text) {
   const temporary = join(dirname(path), `.${basename(path)}.${randomUUID()}.tmp`);
   try {
     await writeFile(temporary, text, { flag: "wx" });
+    const existing = await stat(path).catch((error) => {
+      if (isMissing(error))
+        return null;
+      throw error;
+    });
+    if (existing)
+      await chmod(temporary, existing.mode & 4095);
     await rename(temporary, path);
     return { ok: true, value: path };
   } catch {

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import {
+  chmod,
   lstat,
   mkdir,
   open,
@@ -72,12 +73,18 @@ export async function repositoryWriteError(
   path: string,
 ): Promise<string | null> {
   const message = `${path}: STELLA のリポジトリの中には書き出せません。作業フォルダーはリポジトリの外に置いてください`;
+  // リンク先 (A) と、rename で実際に置き換わる場所 (B = 親フォルダーの実体 + 名前) の両方を確かめる。
   const target = await resolvedWritePath(path);
+  const replaced = join(await resolvedWritePath(dirname(path)), basename(path));
   if (repo === null) {
     // スキルをリポジトリの外に写して使うときも、出力先の親にリポジトリがあれば断る。
-    return (await findStellaRepository(target)) === null ? null : message;
+    const found = (await findStellaRepository(target)) ?? (await findStellaRepository(replaced));
+    return found === null ? null : message;
   }
-  if (isInside(repo, path) || isInside(await resolvedWritePath(repo), target)) return message;
+  const realRepo = await resolvedWritePath(repo);
+  if (isInside(repo, path) || isInside(realRepo, target) || isInside(realRepo, replaced)) {
+    return message;
+  }
   return null;
 }
 
@@ -119,6 +126,12 @@ async function writeText(path: string, text: string): Promise<BookParseResult<st
   const temporary = join(dirname(path), `.${basename(path)}.${randomUUID()}.tmp`);
   try {
     await writeFile(temporary, text, { flag: "wx" });
+    // 既存の出力があれば、その権限を引き継ぐ (無ければ既定のまま)。
+    const existing = await stat(path).catch((error: unknown) => {
+      if (isMissing(error)) return null;
+      throw error;
+    });
+    if (existing) await chmod(temporary, existing.mode & 0o7777);
     await rename(temporary, path);
     return { ok: true, value: path };
   } catch {

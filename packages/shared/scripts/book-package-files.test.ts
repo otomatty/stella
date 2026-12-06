@@ -1,4 +1,5 @@
 import {
+  chmod,
   link,
   lstat,
   mkdir,
@@ -6,6 +7,7 @@ import {
   readFile,
   readdir,
   rm,
+  stat,
   symlink,
   writeFile,
 } from "node:fs/promises";
@@ -517,4 +519,34 @@ it("リポジトリの外に写したスキルでも、出力先の親に STELLA
     `${inside}: STELLA のリポジトリの中には書き出せません。作業フォルダーはリポジトリの外に置いてください`,
   );
   expect(await repositoryWriteError(null, join(root, "elsewhere", "preview.md"))).toBeNull();
+});
+
+it("出力先がリポジトリの中にあるリンクなら、リンク先が外でも断る", async () => {
+  const repo = join(root, "checkout");
+  const markerDir = join(repo, "packages/shared/src/books");
+  await mkdir(markerDir, { recursive: true });
+  await writeFile(join(markerDir, "book-package.ts"), "");
+  const outside = join(root, "elsewhere.md");
+  await writeFile(outside, "外のファイル");
+  const link = join(repo, "review.md");
+  try {
+    await symlink(outside, link);
+  } catch {
+    return;
+  }
+  const message = `${link}: STELLA のリポジトリの中には書き出せません。作業フォルダーはリポジトリの外に置いてください`;
+  expect(await repositoryWriteError(null, link)).toBe(message);
+  expect(await repositoryWriteError(repo, link)).toBe(message);
+});
+
+it.skipIf(process.platform === "win32")("既存の出力の権限を引き継いで置き換える", async () => {
+  await createBook(["ch01"]);
+  await writeFile(join(folder, "chapters", "ch01.json"), JSON.stringify(sampleChapter));
+  const { path } = unwrap(await packBookFolder(folder));
+  const output = join(root, "private.md");
+  await writeFile(output, "古い内容", { mode: 0o600 });
+  await chmod(output, 0o600);
+  unwrap(await previewBookFile(path, output));
+  expect((await stat(output)).mode & 0o7777).toBe(0o600);
+  expect(await readFile(output, "utf8")).not.toBe("古い内容");
 });
