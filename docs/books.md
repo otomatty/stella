@@ -107,6 +107,30 @@
 
 `.claude/skills/stella-book/` に置きます。スキルには手順と検査だけを書き、書籍の中身は置きません。
 
+### 導入
+
+| 使う場所 | 入れ方 | 要るもの |
+|---|---|---|
+| Claude アプリ (claude.ai・デスクトップ) | `stella-book.zip` をアップロードします | 設定の「コード実行とファイル作成」をオンにします |
+| Claude Code | STELLA のチェックアウトで `bun run skills:install stella-book` を実行します | Node.js 18 以上 |
+
+1. Claude アプリの「設定」→「機能」(Settings > Capabilities) で「コード実行とファイル作成」(Code execution and file creation。新しい設定画面では Create and edit files) をオンにします。
+2. 「カスタマイズ」→「スキル」(Customize > Skills) →「+」→「スキルを作成」(Create skill) →「スキルをアップロード」(Upload a skill) で `stella-book.zip` を選びます。
+3. 新しいチャットに書籍の PDF を添付し、「この本を STELLA に入れたい」と頼みます。
+4. できた `<名前>.stellabook.json` と確認用の Markdown を受け取り、読み直します。
+5. 続きの章を作るときは、前に受け取った `.stellabook.json` を添付して頼みます。スキルが `unpack` で作業フォルダーに戻します。
+
+- チャットに添付した PDF は、100 ページまでは文字と図、101〜1,000 ページは文字だけが読まれます。図や表が大事な本は章ごとに分けて渡します。[Upload files to Claude](https://support.claude.com/en/articles/8241126-upload-files-to-claude)
+- Claude アプリの実行環境で Node.js が使えることは、公式の文書では確かめられていません (2026-12-06 時点)。使えなければスキルが作業を止め、その旨を伝えます。そのときは Claude Code で使います。
+- Team・Enterprise では、組織の管理者が Organization settings > Plugins & skills の Policy で、コード実行とスキルを有効にしている必要があります。[Use Skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+- アップロードするスキルの `name` は 64 文字、`description` は 200 文字までです。`bun run skills:pack` が超過を検査します。[How to create custom Skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
+- ZIP に入る書籍データは架空の本の見本だけです。
+
+STELLA のチェックアウトで `bun run skills:pack stella-book` を実行すると、`dist/skills/stella-book.zip` ができます。同じ内容からは同じ ZIP ができます。
+配布場所 (取り込み画面からのリンクか GitHub Release) は段階 2 で決めます。
+
+### 作業の流れ
+
 1. PDF の目次を読み、章の一覧を決めます (Claude Code は PDF をページの範囲で読めます)。
 2. 章ごとに本文を読み、要点・要約・問題を書きます。
 3. 検査 (`parseBookPackage`) を通し、`<書名>.stellabook.json` を書き出します。
@@ -351,3 +375,5 @@ A → B → D の順に作り、C と E は使ってみてから決めます。A
 - ポイント: [ポイント・ミッション・ポイント交換](points.md)
 - グループ: [グループ機能](groups.md)
 - 著作権法 第30条: <https://laws.e-gov.go.jp/law/345AC0000000048>
+- [Use Skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+- [How to create custom Skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)

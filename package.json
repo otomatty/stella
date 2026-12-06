@@ -41,6 +41,7 @@
     "db:seed": "bun run --filter=@stella/api db:seed",
     "db:seed:remote:content": "bun run --filter=@stella/api db:seed:remote:content",
     "skills:install": "node scripts/install-skill.mjs",
+    "skills:pack": "bun run packages/shared/scripts/pack-skill.ts",
     "tutorials": "bun run --cwd apps/web tutorials",
     "tutorials:vscode": "bun run --cwd apps/web tutorials:vscode",
     "tutorials:check": "bun run --cwd apps/web tutorials:check"
