@@ -28,6 +28,7 @@ export interface BookDetail {
   reviewEnabled: boolean;
   revision: number;
   chapters: (ChapterHeading & BookChapterProgress & { questionCount: number })[];
+  /** 章順で最初の未合格の章。全章合格なら null。 */
   nextChapterId: string | null;
 }
 
@@ -38,6 +39,7 @@ export interface BookChapterView {
     options: { label: string }[];
   })[];
   prevChapterId: string | null;
+  /** 開いている章のひとつ次。最後の章なら null。 */
   nextChapterId: string | null;
   progress: BookChapterProgress;
 }
@@ -56,6 +58,7 @@ export interface BookQuizResult {
   }[];
   chapterPassedNow: boolean;
   bookCompleted: boolean;
+  /** 採点後、章順で最初の未合格の章。全章合格なら null。 */
   nextChapterId: string | null;
 }
 

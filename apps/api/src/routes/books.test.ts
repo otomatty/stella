@@ -295,7 +295,7 @@ describe("本 API", () => {
     expect(view).toMatchObject({
       chapter: { summary: SUMMARY },
       prevChapterId: chapters[0].id,
-      nextChapterId: chapters[0].id,
+      nextChapterId: null,
       progress: { status: "opened", bestScore: null },
     });
     expect(view.questions[0]).toEqual({
@@ -316,6 +316,17 @@ describe("本 API", () => {
     database.sqlite.exec("UPDATE book_chapter_progress SET opened_at = 1");
     expect((await send(chapterPath)).status).toBe(200);
     expect(opened()).toBe(1);
+  });
+
+  it("章の前後は章順で返し、本の続きは最初の未合格の章を返す", async () => {
+    const { path, chapters } = await createBook();
+    const first = await json<BookChapterView>(await send(`${path}/chapters/${chapters[0].id}`));
+    const last = await json<BookChapterView>(await send(`${path}/chapters/${chapters[1].id}`));
+    expect(first).toMatchObject({ prevChapterId: null, nextChapterId: chapters[1].id });
+    expect(last).toMatchObject({ prevChapterId: chapters[0].id, nextChapterId: null });
+    expect(await json<BookDetail>(await send(path))).toMatchObject({
+      nextChapterId: chapters[0].id,
+    });
   });
 
   it("全問を採点し、初回合格と最高点を保って全章合格を返す", async () => {

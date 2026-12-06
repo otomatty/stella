@@ -88,3 +88,14 @@ it("特訓の記録がある受講者には現在の教材の次に特訓を表�
     "daily-review",
   );
 });
+
+it("本を使える受講者にだけ特訓の直後に本を表示する", () => {
+  expect(navForRole("learner", false, false, true, false).map(({ id }) => id)).not.toContain(
+    "books",
+  );
+  expect(navForRole("learner", false, false, true, true).slice(2, 4)).toMatchObject([
+    { id: "training" },
+    { id: "books", label: "本" },
+  ]);
+  expect(navForRole("admin", false, false, false, true)).toEqual(navForRole("admin"));
+});

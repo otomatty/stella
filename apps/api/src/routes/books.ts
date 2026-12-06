@@ -454,7 +454,7 @@ booksRoute.get(CHAPTER_PATH, async (c) => {
       page,
     })),
     prevChapterId: chapters[position - 1]?.id ?? null,
-    nextChapterId: nextUnpassedChapter(chapters),
+    nextChapterId: chapters[position + 1]?.id ?? null,
     progress: progressOf(progress),
   };
   return c.json(result);

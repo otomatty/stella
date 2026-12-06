@@ -51,6 +51,10 @@ export async function setUserDisabled(userId: string, disabled: boolean): Promis
   });
 }
 
+export async function setUserBooksEnabled(userId: string, enabled: boolean): Promise<void> {
+  await apiFetch("/api/admin/users/books", { method: "POST", body: { userId, enabled } });
+}
+
 /** 受講者を削除する。メールの一致はサーバーが確かめる。 */
 export async function deleteUser(
   userId: string,

@@ -22,6 +22,7 @@ export interface AppShellValue {
   currentUserId: string | null;
   backendEnabled: boolean;
   myGroups: MyGroups;
+  bookCapabilities: { enabled: boolean; loading: boolean };
   stageOffers: ReturnType<typeof useStageOffers>;
   trainingCount: SrsTrainingCount | null;
   refetchTrainingCount: () => Promise<void>;

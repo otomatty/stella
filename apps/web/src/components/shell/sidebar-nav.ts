@@ -32,6 +32,7 @@ export type NavId =
   | "stages"
   | "lesson"
   | "training"
+  | "books"
   | "exchange"
   | "cert"
   | "review-queue"
@@ -59,6 +60,7 @@ const NAV: Record<Role, NavItem[]> = {
     { id: "dash", label: "ステージ一覧", icon: Compass },
     { id: "lesson", label: "現在の教材", icon: Play },
     { id: "training", label: "特訓", icon: TrendingUp },
+    { id: "books", label: "本", icon: Book },
     { id: "learner-groups", label: "グループ", icon: Users },
     { id: "exchange", label: "ポイント交換", icon: Coins },
     { id: "cert", label: "修了証", icon: Award },
@@ -84,11 +86,13 @@ export function navForRole(
   hasLearnerGroups = false,
   hasStageOffers = false,
   hasTraining = false,
+  hasBooks = false,
 ): NavItem[] {
   return NAV[role].filter(
     (item) =>
       (item.id !== "learner-groups" || hasLearnerGroups) &&
       (item.id !== "exchange" || hasStageOffers) &&
-      (item.id !== "training" || hasTraining),
+      (item.id !== "training" || hasTraining) &&
+      (item.id !== "books" || hasBooks),
   );
 }
