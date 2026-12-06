@@ -1,5 +1,5 @@
 {
-  "plannedHours": 6,
+  "plannedHours": 6.25,
   "skills": {
     "uses": [
       "claude-api-errors",

@@ -1,5 +1,5 @@
 {
-  "plannedHours": 1.5,
+  "plannedHours": 1.75,
   "skills": {
     "uses": [
       "claude-messages-request",
@@ -7,7 +7,12 @@
       "claude-stop-reason",
       "claude-tool-design"
     ],
-    "assesses": ["claude-api-errors", "claude-structured-output", "claude-tool-use"]
+    "assesses": [
+      "claude-api-errors",
+      "claude-app-boundary",
+      "claude-structured-output",
+      "claude-tool-use"
+    ]
   },
   "reuses": []
 }

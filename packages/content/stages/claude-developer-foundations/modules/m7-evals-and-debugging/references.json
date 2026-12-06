@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m7-evals-and-debugging@8",
-  "contentHash": "592ec1e31e2fcd1db765bac1d64e2af343ec785276cf40e6abb34906f1869fc2",
+  "unitId": "claude-developer-foundations/m7-evals-and-debugging@9",
+  "contentHash": "94ed09a1c227ba92114afb363e3e3db0d490dc6fd8641738d641652ebe9ab4d1",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -20,8 +20,12 @@
     },
     {
       "contentId": "l2-improve-with-evals/knowledge.md",
-      "sourceRefs": ["SRC-claude-docs-evals-20261031", "SRC-claude-code-memory-load-20261126"],
-      "usedFor": "レッスン7-2の知識問題。プロンプトの版管理と変更の切り分けを確かめる自作の試験形式の問題の正答と解説。",
+      "sourceRefs": [
+        "SRC-claude-docs-evals-20261031",
+        "SRC-claude-code-memory-load-20261126",
+        "SRC-claude-docs-prompting-20261031"
+      ],
+      "usedFor": "レッスン7-2の教材独自の知識問題。原因に合う指示の改訂、同じ条件での再評価、プロンプトの版管理と変更の切り分けの正答と解説。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -79,6 +83,14 @@
       "reuse": "concept-reference",
       "sourceRefs": ["SRC-anthropic-agent-evals-20261118"],
       "usedFor": "人と採点器で合格件数が一致したときも、回答単位で誤合格を見分ける手順",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-improve-with-evals/t1-close-gap-with-prompt/slides.md",
+      "sourceRefs": ["SRC-claude-docs-prompting-20261031", "SRC-claude-docs-evals-20261031"],
+      "usedFor": "評価の不合格の原因からプロンプトの修正箇所を選び、同じ入力と採点で変更の前後を比べる説明",
+      "authorship": "summary",
+      "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
