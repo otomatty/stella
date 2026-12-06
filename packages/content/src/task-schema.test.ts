@@ -491,7 +491,6 @@ describe("問題つきの課題のファイル", () => {
       usedFor: "表示を確かめる操作",
       authorship: "original",
       reuse: "original",
-      reviewStatus: "draft",
     });
     references.contentHash = unitContentHash(unitDir);
     writeFileSync(referencesPath, JSON.stringify(references));

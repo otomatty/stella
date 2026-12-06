@@ -508,7 +508,7 @@
 </tr>
 <tr>
 <td>確認記録</td>
-<td>内容確認日、確認者、確認範囲、リンク確認、レビュー状態</td>
+<td>内容確認日、リンク確認</td>
 </tr>
 </tbody></table>
 </div><p>学習者の画面では、まず「何を確認する資料か」「読む場所」を見せ、詳細な管理項目は参照元の詳細に置く。WebViewでも通常のWeb画面でも同じ参照元を表示し、配布・印刷した教材にも一覧を含める。</p>
@@ -534,7 +534,7 @@
           unit.json
           references.json
           tasks.json
-          01-解説と参考例.md</code></pre><p>次のJSONは登録形式の例であり、実際の承認記録ではない。確認日を入れたことと、内容・版・再利用条件のレビューが済んだことを分ける。</p>
+          01-解説と参考例.md</code></pre><p>次のJSONは登録形式の例である。</p>
 <pre><code class="language-json">{
   &quot;schemaVersion&quot;: &quot;2.1&quot;,
   &quot;sources&quot;: [
@@ -547,8 +547,7 @@
       &quot;kind&quot;: &quot;explanation&quot;,
       &quot;language&quot;: &quot;en&quot;,
       &quot;documentVersion&quot;: { &quot;kind&quot;: &quot;rolling&quot;, &quot;revision&quot;: null },
-      &quot;checkedAt&quot;: &quot;2026-10-04&quot;,
-      &quot;review&quot;: { &quot;status&quot;: &quot;draft&quot;, &quot;reviewer&quot;: null, &quot;reviewedAt&quot;: null }
+      &quot;checkedAt&quot;: &quot;2026-10-04&quot;
     }
   ]
 }</code></pre><pre><code class="language-json">{
@@ -561,13 +560,12 @@
       &quot;sourceRefs&quot;: [&quot;SRC-mdn-label-20261004&quot;],
       &quot;usedFor&quot;: &quot;ラベルと入力の関連付けという受入条件&quot;,
       &quot;authorship&quot;: &quot;original-exercise&quot;,
-      &quot;reuse&quot;: &quot;concept-reference&quot;,
-      &quot;reviewStatus&quot;: &quot;draft&quot;
+      &quot;reuse&quot;: &quot;concept-reference&quot;
     }
   ]
 }</code></pre><p>上例は資料と課題の対応を示す最小例である。Reactの状態や参考コードを説明する実単元では、その参照も追加する。environmentRefの参照先には、package.json・lockfile・Node.js・Router・OS・ブラウザ等の対象と確認環境を登録する。環境レコードのない参照は公開できない。</p>
 <p>引用、転載、改変のレコードには、対象範囲、原作者、条件のURL、確認日、必要な帰属表示と教材上の表示位置を追加する。書籍レコードにはISBN、刊行年、版、章・節、ページ、本文を確認した記録を追加する。独自の実験を根拠にする場合は実験ID、コード、入力、結果、環境、日時を記録し、結果を一般仕様と断定しない。</p>
-<p>学習者へ渡す公開データと教材の出力には、資料名、作成者、参照箇所、URL、確認日、対象環境、利用方法、必要な帰属表示を含める。講師の内部レビュー記録と、学習者に必要な出典を分ける。講師用解答や非公開の評価素材が参照元のリンクから漏れないようにする。</p>
+<p>学習者へ渡す公開データと教材の出力には、資料名、作成者、参照箇所、URL、確認日、対象環境、利用方法、必要な帰属表示を含める。講師用解答や非公開の評価素材が参照元のリンクから漏れないようにする。</p>
 <h2 id="section-11">9 公開前の確認と更新</h2><p>LXPの公開操作と教材ビルドに、次の検証を追加する。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -597,10 +595,6 @@
 <td>コピー・引用・改変の範囲と条件、必要な表示を確認し、未確認の素材を含めない</td>
 </tr>
 <tr>
-<td>講師レビュー</td>
-<td>資料が該当する説明・受入条件を支えることを確認し、draftからapprovedへ変更する</td>
-</tr>
-<tr>
 <td>リンク</td>
 <td>明確な削除・404や参照箇所の消失を解消する。タイムアウト・アクセス制限は別に扱い、手動確認とその記録を求める</td>
 </tr>
@@ -609,7 +603,7 @@
 <td>学習画面、WebView、配布・印刷用出力で参照元と必要な表示を確認できる</td>
 </tr>
 </tbody></table>
-</div><p>JSONの検査やリンクの応答確認だけでは、資料が説明の根拠になっているかは判断できない。自動検査と講師による内容確認を併用する。学習者が必ず読む資料はアクセス条件も確認し、有料書籍を使う場合は必要部数や閲覧方法を研修側で用意する。</p>
+</div><p>JSONの検査やリンクの応答確認だけでは、資料が説明の根拠になっているかは判断できない。学習者が必ず読む資料はアクセス条件も確認し、有料書籍を使う場合は必要部数や閲覧方法を研修側で用意する。</p>
 <p>更新型の公式Docsは、内容や既定の対象版が変わる。Node.jsとPostgreSQLは版別Docsを選び、Next.jsは版とRouter、Honoはランタイムとアダプターを残す。版固定のURLがない資料は確認日・見出し・利用した主張を記録し、公式リポジトリの改訂番号等を使える場合は併記する。確認日だけで当時の内容を完全に保存できるとは扱わない。</p>
 <p>教材を公開する前、次の受講期を開始する前、技術を更新する時に、対象版、参照先、コード、受入条件を再確認する。受講途中の参照元や問題を上書きせず、変更した単元を新しい版として公開する。重大な誤りを修正する場合は、影響を受ける課題・評価と受講者を特定して訂正を案内する。</p>
 <p>C# の基礎は 2026-12-03 に退役した (#428)。C# 教材を作るときも、単元ごとに Microsoft Learn 等と照合し、独自課題の表示、参照元、対象の C#・.NET 版を記録する。</p>

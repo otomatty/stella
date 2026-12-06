@@ -15,7 +15,6 @@ import {
   checkSourceReferences,
   createLegacyBaseline,
   isTechnologyLandingPage,
-  pendingApprovalSummary,
   unitContentHash,
 } from "./check-source-references.js";
 import { buildContentManifest } from "./manifest.js";
@@ -43,7 +42,6 @@ function fixture() {
   cpSync(join(content, "src/__fixtures__/format2-sample"), join(root, "stages/dev-env-basics"), {
     recursive: true,
   });
-  // 参照元の変更を検証する承認済み単元だけを使う。
   rmSync(join(root, "stages/dev-env-basics/modules/u00-start"), { recursive: true });
   for (const name of ["skills.json", "patterns.json", "environments", "sources"])
     cpSync(join(content, name), join(root, name), { recursive: true });
@@ -53,18 +51,8 @@ function fixture() {
     (source: { id: string }) => source.id === "SRC-mdn-html-20261005",
   );
   if (registry.sources.length !== 1) throw new Error("fixture の参照元が台帳にありません");
-  // この承認はテストデータだけ。実教材の草稿を承認済みにしない。
-  registry.sources[0].review = {
-    status: "approved",
-    reviewer: "fixture-reviewer",
-    reviewedAt: "2026-10-05",
-    scope: "test fixture",
-  };
   writeFileSync(join(root, "sources/registry.json"), JSON.stringify(registry));
   const unit = join(root, "stages/dev-env-basics/modules/m0-first-page");
-  const refs = JSON.parse(readFileSync(join(unit, "references.json"), "utf8"));
-  for (const use of refs.uses) use.reviewStatus = "approved";
-  writeFileSync(join(unit, "references.json"), JSON.stringify(refs));
   return { root, unit };
 }
 function legacyStageFixture(root: string) {
@@ -107,7 +95,7 @@ function reReview(unit: string, version: string) {
   });
 }
 describe("参照元の公開ゲートと表示", () => {
-  it("承認済みで具体的な参照と環境がある単元は通す", () => {
+  it("具体的な参照と環境がある単元は通す", () => {
     const { root } = fixture();
     expect(checkSourceReferences(root)).toEqual([]);
   });
@@ -558,90 +546,23 @@ describe("参照元の公開ゲートと表示", () => {
       });
     expect(checkSourceReferences(root).some((d) => d.severity === "error")).toBe(true);
   });
-  it.each(["reviewer", "reviewedAt", "scope"])("承認済み資料の %s は必須のまま", (field) => {
-    const { root } = fixture();
-    patch(join(root, "sources/registry.json"), (row) => {
-      const review = (row.sources as Record<string, unknown>[])[0].review as Record<
-        string,
-        unknown
-      >;
-      delete review[field];
-    });
-    expect(() => checkSourceReferences(root)).toThrow(field);
-  });
-  it.each(["usage", "source", "legacy-usage", "legacy-source"])(
-    "%s の承認待ちだけなら警告にして通す",
-    (target) => {
-      const { root, unit } = fixture();
-      if (target.startsWith("legacy-"))
-        patch(join(root, "stages/dev-env-basics/stage.json"), (row) => {
-          delete row.format;
-        });
-      reReview(unit, "2");
-      if (target.endsWith("usage"))
-        patch(join(unit, "references.json"), (row) => {
-          (row.uses as Record<string, unknown>[])[0].reviewStatus = "draft";
-        });
-      else
-        patch(join(root, "sources/registry.json"), (row) => {
-          (row.sources as Record<string, unknown>[])[0].review = { status: "draft" };
-        });
-      expect(checkSourceReferences(root)).toEqual([
-        {
-          unitId: "dev-env-basics/m0-first-page",
-          severity: "warning",
-          kind: "pending-approval",
-          message: expect.stringContaining("レビュー状態が approved ではありません"),
-        },
-      ]);
-      patch(join(unit, "references.json"), (row) => {
-        row.contentHash = "0".repeat(64);
-        (row.uses as Record<string, unknown>[])[0].contentId = "missing.md";
+  it("`review`・`reviewStatus` があっても無くても解析と検査が通る", () => {
+    const { root, unit } = fixture();
+    for (const withLegacyFields of [true, false]) {
+      patch(join(root, "sources/registry.json"), (row) => {
+        for (const source of row.sources as Record<string, unknown>[]) {
+          if (withLegacyFields) source.review = { status: "approved" };
+          else delete source.review;
+        }
       });
-      const diagnostics = checkSourceReferences(root);
-      for (const message of ["contentHash", "参照の対応先がありません"])
-        expect(diagnostics).toContainEqual(
-          expect.objectContaining({
-            severity: "error",
-            message: expect.stringContaining(message),
-          }),
-        );
-      expect(diagnostics.some((d) => d.kind === "pending-approval")).toBe(true);
-    },
-  );
-  it("承認待ちの要約を単元ごとに集計し、ほかの指摘を含めない", () => {
-    const pending = (unitId: string) => ({
-      unitId,
-      severity: "warning" as const,
-      kind: "pending-approval" as const,
-      message: "承認待ち",
-    });
-    const others = [
-      { unitId: "legacy/m0", severity: "warning" as const, message: "不足" },
-      { unitId: "stage/m0", severity: "error" as const, message: "不一致" },
-    ];
-    expect(pendingApprovalSummary([])).toBe("");
-    expect(pendingApprovalSummary(others)).toBe("");
-    expect(
-      pendingApprovalSummary([
-        pending("stage/m0"),
-        ...others,
-        pending("stage/m1"),
-        pending("stage/m0"),
-      ]),
-    ).toBe(
-      [
-        "### 参照元の承認待ち",
-        "",
-        "| 単元 | 承認待ち |",
-        "| --- | ---: |",
-        "| stage/m0 | 2 件 |",
-        "| stage/m1 | 1 件 |",
-        "",
-        "承認待ちはマージ・公開を止めません。講師は [SOURCE_GUIDE の「書く順序」5](https://github.com/otomatty/stella/blob/main/packages/content/SOURCE_GUIDE.md#書く順序) に沿って資料と本文を確認し、承認してください。",
-        "",
-      ].join("\n"),
-    );
+      patch(join(unit, "references.json"), (row) => {
+        for (const use of row.uses as Record<string, unknown>[]) {
+          if (withLegacyFields) use.reviewStatus = "ignored";
+          else delete use.reviewStatus;
+        }
+      });
+      expect(checkSourceReferences(root)).toEqual([]);
+    }
   });
   it("旧形式は未改訂の不足を警告、新規・本文改訂をエラーにする", () => {
     const { root, unit } = fixture();
@@ -935,7 +856,6 @@ describe("参照元の公開ゲートと表示", () => {
           usedFor: "教材独自の知識問題",
           authorship: "original-exercise",
           reuse: "original",
-          reviewStatus: "approved",
         },
         {
           contentId,
@@ -943,7 +863,6 @@ describe("参照元の公開ゲートと表示", () => {
           usedFor: "知識問題に引用した説明",
           authorship: "quotation",
           reuse: "quote",
-          reviewStatus: "approved",
           attribution: {
             text: "Required quiz credit",
             creator: "Fixture author",
@@ -991,7 +910,6 @@ describe("参照元の公開ゲートと表示", () => {
           usedFor: "見出しの説明",
           authorship,
           reuse,
-          reviewStatus: "approved",
           attribution: {
             text: "Original credit",
             creator: "Fixture author",
@@ -1088,7 +1006,6 @@ describe("参照元の公開ゲートと表示", () => {
         usedFor: "図で説明する概念",
         authorship: "adapted",
         reuse: "adapt-diagram",
-        reviewStatus: "approved",
         attribution: {
           // 文言には原作者も条件も書かない。台帳の項目から補って表示することを確かめる。
           text: "Original diagram credit",
