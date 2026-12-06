@@ -2,8 +2,8 @@
   "schema": 2,
   "summary": [
     "seats と takenSeats は同じ配列を指します。",
-    "push で座席番号を末尾に足します。",
-    "呼び出し元の seats にも 12 が残ります。"
+    "引数に代入すると、別の配列を指します。",
+    "push は同じ配列の末尾に足します。"
   ],
   "brief": {
     "goal": "`markSeatUsed(takenSeats: number[]): void` で座席番号 12 を追加し、呼び出した側の配列に 12 が残ることを確かめられる。",
@@ -13,79 +13,241 @@
   },
   "scenes": [
     {
-      "id": "seat-list-at-desk",
+      "id": "assign-does-not-stay",
       "kind": "code",
       "role": "example",
-      "title": "受付が持つ利用中の座席",
+      "title": "代入しても受付の一覧は変わらない",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-pass-by-value",
-          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+          "quote": "したがって、仮引数に値を代入しても関数呼び出し元には影響しません。"
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-array-as-a-object",
           "quote": "配列はオブジェクトです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-void-type",
+          "quote": "TypeScriptで戻り値がない関数の戻り値を型注釈するにはvoid型を用います。"
         }
       ],
       "code": [
         "function markSeatUsed(takenSeats: number[]): void {",
-        "  takenSeats.push(12);",
+        "  takenSeats = [12];",
         "}",
         "const seats = [5];",
-        "markSeatUsed(seats);",
-        "console.log(seats);"
+        "markSeatUsed(seats);"
       ],
-      "show": [3],
+      "show": [0, 1, 2, 3],
       "panel": {
-        "kind": "values",
-        "items": ["seats"]
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "markSeatUsed(seats)",
+            "result": "seats は [5]"
+          }
+        ]
       },
       "beats": [
         {
-          "say": "座席 5 はすでに利用中です。",
-          "speech": "座席五はすでに利用中です。",
+          "say": "受付の一覧 seats には、座席 5 が入っています。",
           "part": {
             "line": 3,
             "text": "[5]"
-          },
-          "set": {
-            "seats": "[5]"
           }
         },
         {
-          "say": "次の来室者は座席 12 を使い始めました。",
-          "speech": "次の来室者は座席十二を使い始めました。",
-          "part": {
-            "line": 4,
-            "text": "markSeatUsed"
-          },
+          "say": "座席 12 が使われ始めたので、関数を呼びます。",
           "type": [4]
         },
         {
-          "say": "呼び出しの後で、受付は同じ一覧を読みます。",
-          "part": {
-            "line": 5,
-            "text": "seats"
-          },
-          "type": [5]
+          "say": "関数の中では、引数に 12 の配列を代入しています。",
+          "focus": [1]
         },
         {
-          "say": "座席 5 を残したまま、どこに 12 を足しますか。",
-          "speech": "座席五を残したまま、どこに十二を足しますか。",
-          "focus": [3]
+          "say": "呼び出したあとも、seats は 5 だけです。",
+          "row": [0]
+        },
+        {
+          "say": "なぜ 12 が残らないのでしょうか。",
+          "part": {
+            "line": 1,
+            "text": "[12]"
+          }
         }
       ]
     },
     {
-      "id": "append-seat-in-place",
-      "kind": "code",
-      "role": "syntax",
-      "title": "引数が指す配列の末尾に追加",
+      "id": "two-names-one-array",
+      "kind": "motion",
+      "role": "explain",
+      "title": "二つの名前が一つの配列を指す",
+      "motion": "local:shared-array-assign",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-pass-by-value",
-          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+          "quote": "参照型変数：参照値のコピーが渡され、参照先の値はコピーされずに共有される（参照の値渡し、共有渡し、値共有）"
         },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "引数の場合も、変数の再代入の仕様と同様に、変数yに別の値を代入した場合は、変数xと変数yは同じオブジェクトを参照しなくなるため、変数yへの変更は変数xに影響しなくなります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "seats という名前は、配列を指しています。"
+        },
+        {
+          "say": "関数を呼ぶと、takenSeats も同じ配列を指します。"
+        },
+        {
+          "say": "配列はコピーされず、二つの名前で共有されます。"
+        },
+        {
+          "say": "代入すると、takenSeats だけが新しい配列を指します。"
+        },
+        {
+          "say": "seats が指す配列は、5 のままです。"
+        },
+        {
+          "say": "関数が終わっても、新しい配列は受付に渡りません。"
+        }
+      ]
+    },
+    {
+      "id": "push-into-shared-array",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "push は同じ配列に足す",
+      "motion": "local:shared-array-push",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "今度は、代入の代わりに push を使います。"
+        },
+        {
+          "say": "push は、takenSeats が指す配列の末尾に 12 を足します。"
+        },
+        {
+          "say": "同じ配列なので、seats から読んでも 12 があります。"
+        },
+        {
+          "say": "関数が終わっても、配列は seats が指したままです。"
+        }
+      ]
+    },
+    {
+      "id": "index-write-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "添字に代入したときの seats",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        }
+      ],
+      "code": [
+        "function markSeatUsed(takenSeats: number[]): void {",
+        "  takenSeats[0] = 12;",
+        "}",
+        "const seats = [5];",
+        "markSeatUsed(seats);",
+        "// 呼び出したあとの seats",
+        "// A  [5]",
+        "// B  [12]",
+        "// C  [5, 12]"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "think": 5,
+      "beats": [
+        {
+          "say": "添字 0 に 12 を代入すると、seats はどうなるでしょうか。",
+          "type": [6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "index-write-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "添字に代入したときの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        }
+      ],
+      "code": [
+        "function markSeatUsed(takenSeats: number[]): void {",
+        "  takenSeats[0] = 12;",
+        "}",
+        "const seats = [5];",
+        "markSeatUsed(seats);",
+        "// 呼び出したあとの seats",
+        "// A  [5]",
+        "// B  [12]",
+        "// C  [5, 12]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [7]
+        },
+        {
+          "say": "A は、引数に別の配列を代入したときの結果です。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            },
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B では、同じ配列の先頭が 12 に置き換わります。",
+          "focus": [1, 7],
+          "part": {
+            "line": 1,
+            "text": "takenSeats[0] = 12"
+          }
+        },
+        {
+          "say": "C は、push で末尾に足したときの結果です。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "push-and-void",
+      "kind": "code",
+      "role": "apply",
+      "title": "pushで足し、戻り値はvoid",
+      "sources": [
         {
           "ref": "SRC-mdn-js-array-push",
           "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
@@ -100,318 +262,35 @@
         "  takenSeats.push(12);",
         "}",
         "const seats = [5];",
-        "markSeatUsed(seats);",
-        "console.log(seats);"
+        "markSeatUsed(seats);"
       ],
       "show": [0, 2, 3, 4],
-      "panel": {
-        "kind": "values",
-        "items": ["seats", "takenSeats"]
-      },
-      "beats": [
-        {
-          "say": "呼び出しで渡すのは seats です。",
-          "speech": "呼び出しで渡すのはシーツです。",
-          "part": {
-            "line": 4,
-            "text": "seats"
-          },
-          "set": {
-            "seats": "[5]"
-          }
-        },
-        {
-          "say": "takenSeats も同じ配列を指します。",
-          "speech": "テイクンシーツも同じ配列を指します。",
-          "part": {
-            "line": 0,
-            "text": "takenSeats"
-          },
-          "set": {
-            "takenSeats": "[5]"
-          }
-        },
-        {
-          "say": "push で座席番号を末尾に足します。",
-          "speech": "プッシュで座席番号を末尾に足します。",
-          "part": {
-            "line": 1,
-            "text": "push(12)"
-          },
-          "type": [1],
-          "set": {
-            "takenSeats": "[5, 12]",
-            "seats": "[5, 12]"
-          }
-        },
-        {
-          "say": "戻り値を渡さないので、型には void を書きます。",
-          "speech": "戻り値を渡さないので、型にはボイドを書きます。",
-          "part": {
-            "line": 0,
-            "text": "void"
-          }
-        }
-      ]
-    },
-    {
-      "id": "choose-seat-write-quiz",
-      "kind": "code",
-      "role": "quiz",
-      "title": "座席番号を末尾に足す行",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-functions-pass-by-value",
-          "quote": "したがって、仮引数に値を代入しても関数呼び出し元には影響しません。"
-        },
-        {
-          "ref": "SRC-mdn-js-array-push",
-          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
-          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
-        }
-      ],
-      "code": [
-        "function markSeatUsed(takenSeats: number[]): void {",
-        "// A",
-        "  takenSeats = [12];",
-        "// B",
-        "  takenSeats.push(12);",
-        "// C",
-        "  takenSeats[0] = 12;",
-        "}",
-        "const seats = [5];",
-        "markSeatUsed(seats);"
-      ],
-      "show": [0, 7, 8, 9],
-      "beats": [
-        {
-          "say": "呼び出し元に座席 5 と 12 が残る行はどれでしょうか。",
-          "speech": "呼び出し元に座席五と十二が残る行はどれでしょうか。",
-          "type": [1, 2, 3, 4, 5, 6]
-        }
-      ],
-      "think": 5
-    },
-    {
-      "id": "choose-seat-write-answer",
-      "kind": "code",
-      "role": "answer",
-      "title": "座席番号を末尾に足す行の答え",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-functions-pass-by-value",
-          "quote": "したがって、仮引数に値を代入しても関数呼び出し元には影響しません。"
-        },
-        {
-          "ref": "SRC-mdn-js-array-push",
-          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
-          "quote": "JavaScriptの配列の要素にアクセスするにはブラケット[]を使います。ブラケットにはアクセスする要素のインデックス番号を書きます。インデックス番号は0始まりです。"
-        }
-      ],
-      "code": [
-        "function markSeatUsed(takenSeats: number[]): void {",
-        "// A",
-        "  takenSeats = [12];",
-        "// B",
-        "  takenSeats.push(12);",
-        "// C",
-        "  takenSeats[0] = 12;",
-        "}",
-        "const seats = [5];",
-        "markSeatUsed(seats);"
-      ],
-      "show": true,
-      "beats": [
-        {
-          "say": "答えは B です。",
-          "speech": "答えはビーです。",
-          "focus": [4],
-          "mark": [
-            {
-              "line": 4,
-              "kind": "check"
-            }
-          ]
-        },
-        {
-          "say": "A は、引数に別の配列を入れます。",
-          "speech": "エーは、引数に別の配列を入れます。",
-          "focus": [1, 2],
-          "mark": [
-            {
-              "line": 2,
-              "kind": "cross"
-            }
-          ]
-        },
-        {
-          "say": "B は、同じ配列の末尾に 12 を足します。",
-          "speech": "ビーは、同じ配列の末尾に十二を足します。",
-          "focus": [3, 4],
-          "mark": [
-            {
-              "line": 4,
-              "kind": "check"
-            }
-          ]
-        },
-        {
-          "say": "C は、先頭の 5 を 12 に置き換えます。",
-          "speech": "シーは、先頭の五を十二に置き換えます。",
-          "focus": [5, 6],
-          "mark": [
-            {
-              "line": 6,
-              "kind": "cross"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "reassigned-seat-list",
-      "kind": "code",
-      "role": "explain",
-      "title": "別の配列を引数に入れた場合",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-functions-pass-by-value",
-          "quote": "その変数を別の変数に代入したとき、オブジェクトがコピーされて新たなオブジェクトが作られるのではなく、異なる変数から同じオブジェクトを参照します。"
-        },
-        {
-          "ref": "SRC-typescriptbook-functions-pass-by-value",
-          "quote": "したがって、仮引数に値を代入しても関数呼び出し元には影響しません。"
-        }
-      ],
-      "code": [
-        "function markSeatUsed(takenSeats: number[]): void {",
-        "  takenSeats = [12];",
-        "}",
-        "const seats = [5];",
-        "markSeatUsed(seats);",
-        "console.log(seats);"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["seats", "takenSeats"]
-      },
-      "beats": [
-        {
-          "say": "同じ座席一覧から、引数への代入を試します。",
-          "focus": [3, 4],
-          "set": {
-            "seats": "[5]"
-          }
-        },
-        {
-          "say": "関数に入った時点では、同じ配列です。",
-          "part": {
-            "line": 0,
-            "text": "takenSeats"
-          },
-          "set": {
-            "takenSeats": "[5]"
-          }
-        },
-        {
-          "say": "代入すると、引数だけが別の配列を指します。",
-          "part": {
-            "line": 1,
-            "text": "takenSeats = [12]"
-          },
-          "set": {
-            "takenSeats": "[12]"
-          }
-        },
-        {
-          "say": "受付が持つ一覧には、座席 5 だけが残ります。",
-          "speech": "受付が持つ一覧には、座席五だけが残ります。",
-          "part": {
-            "line": 5,
-            "text": "seats"
-          }
-        }
-      ]
-    },
-    {
-      "id": "check-used-seats",
-      "kind": "code",
-      "role": "apply",
-      "title": "受付が読む利用中の座席",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-functions-pass-by-value",
-          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
-        },
-        {
-          "ref": "SRC-mdn-js-array-push",
-          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
-        }
-      ],
-      "code": [
-        "function markSeatUsed(takenSeats: number[]): void {",
-        "  takenSeats.push(12);",
-        "}",
-        "const seats = [5];",
-        "markSeatUsed(seats);",
-        "console.log(seats);"
-      ],
-      "show": true,
       "panel": {
         "kind": "calls",
         "rows": [
           {
             "call": "markSeatUsed(seats)",
-            "result": "[5, 12]",
-            "note": "呼び出し後の seats"
+            "result": "seats は [5, 12]"
           }
         ]
       },
       "beats": [
         {
-          "say": "受付の一覧には、最初は座席 5 が入っています。",
-          "speech": "受付の一覧には、最初は座席五が入っています。",
+          "say": "座席 12 を残すには、push で同じ配列に足します。",
+          "type": [1]
+        },
+        {
+          "say": "戻り値を渡さない関数なので、戻り値の型には void を書きます。",
           "part": {
-            "line": 3,
-            "text": "[5]"
+            "line": 0,
+            "text": "void"
           }
         },
         {
-          "say": "呼び出しで、関数にその配列が渡ります。",
-          "part": {
-            "line": 4,
-            "text": "seats"
-          }
-        },
-        {
-          "say": "同じ配列に座席 12 を足す行に戻します。",
-          "speech": "同じ配列に座席十二を足す行に戻します。",
-          "part": {
-            "line": 1,
-            "text": "push(12)"
-          }
-        },
-        {
-          "say": "呼び出し元の seats にも 12 が残ります。",
-          "speech": "呼び出し元のシーツにも十二が残ります。",
-          "part": {
-            "line": 5,
-            "text": "seats"
-          },
+          "say": "呼び出したあとの seats に、5 と 12 が残ります。",
           "row": [0]
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "12044413dc4c6d037028fc3d331b5abe5507e918188023f60b87f86ddf5297df"
-  }
+  ]
 }

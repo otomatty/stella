@@ -1,0 +1,13 @@
+{
+  "A": "エー",
+  "B": "ビー",
+  "C": "シー",
+  "seats": "シーツ",
+  "takenSeats": "テイクンシーツ",
+  "markSeatUsed": "マークシートユーズド",
+  "canUse": "キャンユーズ",
+  "canUseDesk": "キャンユーズデスク",
+  "hasDesk": "ハズデスク",
+  "issue": "イシュー",
+  "makeSeatIssuer": "メイクシートイシュアー"
+}

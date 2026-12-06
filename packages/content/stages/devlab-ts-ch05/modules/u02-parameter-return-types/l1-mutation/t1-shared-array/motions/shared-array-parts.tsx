@@ -1,0 +1,245 @@
+import type { ReactNode } from "react";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { beatElapsed } from "../../../../../../../remotion/lib/beat-clock";
+import type { MotionProps } from "../../../../../../../remotion/motions";
+
+const blue = "#2563EB";
+const violet = "#8330C7";
+const pink = "#E62F9A";
+const grey = "#DDDDE2";
+const ink = "#0E0E10";
+const white = "#FFFFFF";
+const mono = "JetBrains Mono";
+const monoStyle = { fontVariantLigatures: "none" } as const;
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+const names = {
+  seats: { x: 440, color: blue, label: "呼び出し元" },
+  takenSeats: { x: 1480, color: violet, label: "関数の中" },
+};
+const cardY = 310;
+const cardWidth = 400;
+const cardHeight = 112;
+const boxWidth = 340;
+const boxHeight = 144;
+const boxY = 642;
+export const sharedArray = { x: 790, y: boxY };
+export const newArray = { x: 1310, y: 710 };
+export const seatsTarget = { x: 865, y: boxY - 10 };
+export const takenSeatsTarget = { x: 1055, y: boxY - 10 };
+export const newArrayTarget = { x: 1480, y: newArray.y - 10 };
+
+export function useBeatProgress(beats: MotionProps["beats"]) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const elapsed = beatElapsed(beats, frame, fps);
+  return (index: number, duration = 0.45, delay = 0) => {
+    const beat = beats[index];
+    const pace = beat ? Math.min(1, Math.max(0.1, beat.end - beat.start) / 1.2) : 1;
+    return interpolate(elapsed(index), [delay * pace, (delay + duration) * pace], [0, 1], clamp);
+  };
+}
+
+export function appear(x: number, y: number, progress: number) {
+  return `translate(${x} ${y}) scale(${0.94 + 0.06 * progress}) translate(${-x} ${-y})`;
+}
+
+export function Diagram({ children }: { children: ReactNode }) {
+  return (
+    <svg
+      width={1920}
+      height={1080}
+      viewBox="0 0 1920 1080"
+      fontFamily="Noto Sans JP"
+      fill={ink}
+      style={{ backgroundColor: white }}
+    >
+      {children}
+    </svg>
+  );
+}
+
+export function NameCard({
+  name,
+  show,
+  opacity = 1,
+}: {
+  name: keyof typeof names;
+  show: number;
+  opacity?: number;
+}) {
+  const { x, color, label } = names[name];
+  const centerY = cardY + cardHeight / 2;
+  return (
+    <g opacity={show * opacity} transform={appear(x, centerY, show)}>
+      <text x={x} y={266} textAnchor="middle" fontSize={36}>
+        {label}
+      </text>
+      <rect
+        x={x - cardWidth / 2}
+        y={cardY}
+        width={cardWidth}
+        height={cardHeight}
+        rx={22}
+        fill={color}
+      />
+      <text
+        x={x}
+        y={centerY}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontFamily={mono}
+        style={monoStyle}
+        fontSize={56}
+        fill={white}
+      >
+        {name}
+      </text>
+    </g>
+  );
+}
+
+export function Pointer({
+  name,
+  target,
+  draw,
+  opacity = 1,
+  highlight = 0,
+}: {
+  name: keyof typeof names;
+  target: { x: number; y: number };
+  draw: number;
+  opacity?: number;
+  highlight?: number;
+}) {
+  const { x, color } = names[name];
+  const fromY = cardY + cardHeight;
+  const bendY = (fromY + target.y) / 2;
+  const path = `M ${x} ${fromY} C ${x} ${bendY}, ${target.x} ${bendY}, ${target.x} ${target.y}`;
+  const tip = `M ${target.x - 15} ${target.y - 19} L ${target.x} ${target.y} L ${target.x + 15} ${target.y - 19}`;
+  return (
+    <g opacity={opacity * draw} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={path} stroke={pink} strokeWidth={18} opacity={highlight} />
+      <path
+        d={path}
+        pathLength={1}
+        strokeDasharray="1 1"
+        strokeDashoffset={1 - draw}
+        stroke={color}
+        strokeWidth={8}
+      />
+      <g opacity={interpolate(draw, [0.85, 1], [0, 1], clamp)}>
+        <path d={tip} stroke={pink} strokeWidth={18} opacity={highlight} />
+        <path d={tip} stroke={color} strokeWidth={8} />
+      </g>
+    </g>
+  );
+}
+
+export function ArrayBox({
+  position: { x, y },
+  value,
+  show,
+  opacity = 1,
+  highlight = 0,
+  expand = 0,
+  insert = 0,
+}: {
+  position: { x: number; y: number };
+  value: "[5]" | "[12]";
+  show: number;
+  opacity?: number;
+  highlight?: number;
+  expand?: number;
+  insert?: number;
+}) {
+  const centerX = x + boxWidth / 2;
+  const centerY = y + boxHeight / 2;
+  const width = boxWidth + 154 * expand;
+  const afterFive = centerX + 19.2;
+  const bracketX = afterFive + 153.6 * expand;
+
+  return (
+    <g opacity={show * opacity} transform={appear(centerX, centerY, show)}>
+      <rect
+        x={x}
+        y={y}
+        width={width}
+        height={boxHeight}
+        rx={22}
+        fill={white}
+        stroke={grey}
+        strokeWidth={6}
+      />
+      <rect
+        x={x - 8}
+        y={y - 8}
+        width={width + 16}
+        height={boxHeight + 16}
+        rx={30}
+        fill="none"
+        stroke={pink}
+        strokeWidth={6}
+        opacity={highlight}
+      />
+      <g fontFamily={mono} style={monoStyle} fontSize={64} dominantBaseline="central">
+        {value === "[12]" ? (
+          <text x={centerX} y={centerY} textAnchor="middle">
+            [12]
+          </text>
+        ) : (
+          <>
+            <text
+              x={afterFive}
+              y={centerY}
+              textAnchor="end"
+              textLength={76.8}
+              lengthAdjust="spacingAndGlyphs"
+            >
+              [5
+            </text>
+            <svg
+              x={afterFive}
+              y={y}
+              width={Math.max(0, bracketX - afterFive)}
+              height={boxHeight}
+              overflow="hidden"
+            >
+              <text
+                x={38 * (1 - insert)}
+                y={boxHeight / 2}
+                opacity={insert}
+                textLength={153.6}
+                lengthAdjust="spacingAndGlyphs"
+              >
+                , 12
+              </text>
+            </svg>
+            <text x={bracketX} y={centerY}>
+              ]
+            </text>
+          </>
+        )}
+      </g>
+    </g>
+  );
+}
+
+export function PushCode({ show }: { show: number }) {
+  return (
+    <g opacity={show} transform={appear(960, 132, show)}>
+      <rect x={580} y={82} width={760} height={100} rx={20} fill={grey} />
+      <text
+        x={960}
+        y={132}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontFamily={mono}
+        style={monoStyle}
+        fontSize={48}
+      >
+        takenSeats.push(12);
+      </text>
+    </g>
+  );
+}
