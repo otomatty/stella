@@ -15,6 +15,7 @@
     "typecheck": "bun --filter '@stella/*' typecheck && bun run --cwd apps/vscode typecheck",
     "test": "vitest run",
     "book": "bun run packages/shared/scripts/book-package-cli.ts",
+    "book:bundle": "bun run packages/shared/scripts/build-book-skill.ts",
     "test:coverage": "vitest run --coverage",
     "content:check": "bun run --filter=@stella/content check:ci",
     "content:upload:remote": "bun run --filter=@stella/content upload:remote",

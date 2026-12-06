@@ -1,5 +1,16 @@
 import { randomUUID } from "node:crypto";
-import { lstat, mkdir, readFile, readdir, readlink, realpath, writeFile } from "node:fs/promises";
+import {
+  lstat,
+  mkdir,
+  open,
+  readFile,
+  readdir,
+  readlink,
+  realpath,
+  stat,
+  unlink,
+  writeFile,
+} from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import {
   BOOK_PACKAGE_EXTENSION,
@@ -43,7 +54,23 @@ async function resolvedWritePath(input: string): Promise<string> {
   return join(await resolvedWritePath(parent), basename(path));
 }
 
-export async function repositoryWriteError(repo: string, path: string): Promise<string | null> {
+export async function findStellaRepository(start: string): Promise<string | null> {
+  let folder = resolve(start);
+  while (true) {
+    const marker = join(folder, "packages/shared/src/books/book-package.ts");
+    if ((await stat(marker).catch(() => null))?.isFile()) return folder;
+
+    const parent = dirname(folder);
+    if (parent === folder) return null;
+    folder = parent;
+  }
+}
+
+export async function repositoryWriteError(
+  repo: string | null,
+  path: string,
+): Promise<string | null> {
+  if (repo === null) return null;
   if (
     isInside(repo, path) ||
     isInside(await resolvedWritePath(repo), await resolvedWritePath(path))
@@ -275,6 +302,71 @@ export async function checkBookFile(path: string): Promise<BookParseResult<BookP
       error.startsWith("book:") ? `${path}${error.slice("book".length)}` : `${path}.${error}`,
     ),
   };
+}
+
+export async function unpackBookFile(
+  input: string,
+  folder: string,
+): Promise<BookParseResult<string>> {
+  const result = await checkBookFile(input);
+  if (!result.ok) return result;
+
+  const bookPath = join(folder, "book.json");
+  const chapterDir = join(folder, "chapters");
+  const { chapters, ...book } = result.value;
+  const omitNull = (_key: string, value: unknown) => (value === null ? undefined : value);
+
+  // Reserve book.json before touching chapters, including when two commands run together.
+  let metadata: Awaited<ReturnType<typeof open>>;
+  try {
+    await mkdir(folder, { recursive: true });
+    metadata = await open(bookPath, "wx");
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "EEXIST") {
+      return fileError(bookPath, "すでにあります");
+    }
+    return fileError(bookPath, "作業フォルダーを準備できません");
+  }
+
+  const written = [bookPath];
+  let output = chapterDir;
+  let complete = false;
+  try {
+    try {
+      await mkdir(chapterDir, { recursive: true });
+      const entries = await readdir(chapterDir, { withFileTypes: true });
+      const existing = entries.find(
+        (entry) => !entry.isDirectory() && entry.name.endsWith(".json"),
+      );
+      if (existing) {
+        return fileError(join(chapterDir, existing.name), "章ファイルがすでにあります");
+      }
+      for (const chapter of chapters) {
+        output = join(chapterDir, `${chapter.id}.json`);
+        const file = await open(output, "wx");
+        written.push(output);
+        try {
+          await file.writeFile(`${JSON.stringify(chapter, omitNull, 2)}\n`);
+        } finally {
+          await file.close();
+        }
+      }
+      output = bookPath;
+      const contents = { ...book, chapters: chapters.map((chapter) => chapter.id) };
+      await metadata.writeFile(`${JSON.stringify(contents, omitNull, 2)}\n`);
+    } finally {
+      await metadata.close();
+    }
+    complete = true;
+    return { ok: true, value: bookPath };
+  } catch {
+    return fileError(output, "ファイルを書き出せません");
+  } finally {
+    if (!complete) {
+      // Remove only files created by this invocation, releasing book.json last.
+      for (const path of written.reverse()) await unlink(path).catch(() => undefined);
+    }
+  }
 }
 
 export async function previewBookFile(

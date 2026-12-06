@@ -8,11 +8,13 @@ import {
   bookPackageOutputPath,
   bookPreviewOutputPath,
   checkBookFile,
+  findStellaRepository,
   isInside,
   newBookFolder,
   packBookFolder,
   previewBookFile,
   repositoryWriteError,
+  unpackBookFile,
 } from "./book-package-files";
 import { BOOK_PACKAGE_LIMITS, type BookParseResult } from "../src/books/book-package";
 
@@ -85,6 +87,73 @@ it("book.json が既にあると new は書き換えず、chapters も作らな�
   });
   expect(await readFile(join(root, "book.json"), "utf8")).toBe("元の内容");
   await expect(lstat(join(root, "chapters"))).rejects.toMatchObject({ code: "ENOENT" });
+});
+
+it("book.json が既にあると unpack は書き換えず、chapters も作らない", async () => {
+  await createBook(["ch01"]);
+  await writeFile(join(folder, "chapters", "ch01.json"), JSON.stringify(sampleChapter));
+  const { path } = unwrap(await packBookFolder(folder));
+  const bookPath = join(root, "book.json");
+  await writeFile(bookPath, "元の内容");
+
+  expect(await unpackBookFile(path, root)).toEqual({
+    ok: false,
+    errors: [`${bookPath}: すでにあります`],
+  });
+  expect(await readFile(bookPath, "utf8")).toBe("元の内容");
+  await expect(lstat(join(root, "chapters"))).rejects.toMatchObject({ code: "ENOENT" });
+});
+
+it("unpack は未検査の内容を書き出さない", async () => {
+  const path = join(root, "invalid.stellabook.json");
+  await writeFile(path, "{");
+  expect(await unpackBookFile(path, folder)).toEqual(await checkBookFile(path));
+  await expect(lstat(folder)).rejects.toMatchObject({ code: "ENOENT" });
+});
+
+it("unpack は既存の章ファイルを残し、作りかけの book.json を片付ける", async () => {
+  await createBook(["ch01"]);
+  await writeFile(join(folder, "chapters", "ch01.json"), JSON.stringify(sampleChapter));
+  const { path } = unwrap(await packBookFolder(folder));
+  const restored = join(root, "restored");
+  await mkdir(join(restored, "chapters"), { recursive: true });
+  const chapterPath = join(restored, "chapters", "ch01.json");
+  await writeFile(chapterPath, "元の章");
+
+  expect(await unpackBookFile(path, restored)).toEqual({
+    ok: false,
+    errors: [`${chapterPath}: 章ファイルがすでにあります`],
+  });
+  expect(await readFile(chapterPath, "utf8")).toBe("元の章");
+  await expect(lstat(join(restored, "book.json"))).rejects.toMatchObject({ code: "ENOENT" });
+});
+
+it("unpack は null の項目を省き、再度 pack すると元の JSON に戻る", async () => {
+  const original = await createBook(["ch02", "ch01"]);
+  const chapter = chapterWithId("ch02");
+  await writeFile(
+    join(folder, "chapters", "ch02.json"),
+    JSON.stringify({
+      ...chapter,
+      pages: null,
+      questions: chapter.questions.map((question) => ({ ...question, page: null })),
+    }),
+  );
+  await writeFile(join(folder, "chapters", "ch01.json"), JSON.stringify(sampleChapter));
+  const { path, book } = unwrap(await packBookFolder(folder));
+
+  const restored = join(root, "restored");
+  const bookPath = unwrap(await unpackBookFile(path, restored));
+  const metadataText = await readFile(bookPath, "utf8");
+  const metadata = JSON.parse(metadataText);
+  expect(metadata).toEqual({ ...original, authors: [], chapters: ["ch02", "ch01"] });
+  expect(metadataText).toBe(`${JSON.stringify(metadata, null, 2)}\n`);
+  const chapterPath = join(restored, "chapters", "ch02.json");
+  expect(await readFile(chapterPath, "utf8")).toBe(
+    `${JSON.stringify(book.chapters[0], (_key, value) => value ?? undefined, 2)}\n`,
+  );
+  const repacked = unwrap(await packBookFolder(restored));
+  expect(await readFile(repacked.path, "utf8")).toBe(await readFile(path, "utf8"));
 });
 
 it("章の不足、余分、ID の不一致、壊れた JSON、章の項目をまとめて報告する", async () => {
@@ -234,6 +303,26 @@ it("CLI の書き出し先がリポジトリの中にあるかを判定する", 
   }
   expect(isInside(repo, sibling)).toBe(false);
   expect(await repositoryWriteError(repo, bookPackageOutputPath(sibling))).toBeNull();
+});
+
+it("スクリプトのフォルダーから親をたどって STELLA の目印を探す", async () => {
+  const repo = join(root, "stella");
+  const markerDir = join(repo, "packages/shared/src/books");
+  const marker = join(markerDir, "book-package.ts");
+  const scripts = join(repo, ".claude/skills/stella-book/scripts");
+  const standalone = join(root, "standalone/stella-book/scripts");
+  await Promise.all([
+    mkdir(markerDir, { recursive: true }),
+    mkdir(scripts, { recursive: true }),
+    mkdir(standalone, { recursive: true }),
+  ]);
+  await mkdir(marker);
+  expect(await findStellaRepository(scripts)).toBeNull();
+  await rm(marker, { recursive: true });
+  await writeFile(marker, "");
+  expect(await findStellaRepository(scripts)).toBe(repo);
+  expect(await findStellaRepository(repo)).toBe(repo);
+  expect(await findStellaRepository(standalone)).toBeNull();
 });
 
 it("new の直後に pack すると章の置き方を案内する", async () => {

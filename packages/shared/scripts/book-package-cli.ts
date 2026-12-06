@@ -1,12 +1,15 @@
-import { resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   bookPackageOutputPath,
   bookPreviewOutputPath,
   checkBookFile,
+  findStellaRepository,
   newBookFolder,
   packBookFolder,
   previewBookFile,
   repositoryWriteError,
+  unpackBookFile,
 } from "./book-package-files";
 import {
   type BookPackage,
@@ -15,11 +18,12 @@ import {
 } from "../src/books/book-package";
 
 const usage = `使い方
-  bun run book new <フォルダー> --title <書名>
-  bun run book pack <フォルダー> [--out <ファイル>]
-  bun run book check <ファイル>
-  bun run book preview <ファイル> [--out <ファイル>]`;
-const repo = resolve(import.meta.dirname, "../../..");
+  book new <フォルダー> --title <書名>
+  book pack <フォルダー> [--out <ファイル>]
+  book check <ファイル>
+  book preview <ファイル> [--out <ファイル>]
+  book unpack <ファイル> <フォルダー>`;
+const repo = await findStellaRepository(dirname(fileURLToPath(import.meta.url)));
 
 function showSummary(book: BookPackage) {
   const summary = summarizeBookPackage(book);
@@ -59,6 +63,17 @@ async function main(args: string[]): Promise<number> {
     const result = await checkBookFile(path);
     if (!result.ok) return showErrors(result.errors);
     showSummary(result.value);
+    return 0;
+  }
+  if (command === "unpack" && args.length === 3 && flag && !flag.startsWith("--")) {
+    const folder = resolve(cwd, flag);
+    const error =
+      (await repositoryWriteError(repo, folder)) ??
+      (await repositoryWriteError(repo, join(folder, "chapters")));
+    if (error) return showErrors([error]);
+    const result = await unpackBookFile(path, folder);
+    if (!result.ok) return showErrors(result.errors);
+    console.log(result.value);
     return 0;
   }
   if (

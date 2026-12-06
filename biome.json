@@ -47,6 +47,8 @@
       "!**/apps/vscode/samples",
       "!**/apps/web/src/routeTree.gen.ts",
       "!**/apps/web/public/pdf.worker.min.mjs",
+      "!.claude/skills/stella-book/scripts/book.mjs",
+      "!**/.claude/skills/stella-book/scripts/book.mjs",
       "!docs/curriculum/**/*.html",
       "!**/docs/curriculum/**/*.html",
       "!docs/devlab-ts-prework-guide/**/*.html",

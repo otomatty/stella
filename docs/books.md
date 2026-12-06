@@ -120,14 +120,17 @@
   chapters/<id>.json   章ごとの要点・要約・問題
 ```
 
-STELLA のチェックアウトのルートでコマンドを動かします。
+コマンドは Node.js (18 以上) で `node <スキルのフォルダー>/scripts/book.mjs …` の形で動かします。STELLA のチェックアウトのルートでは `bun run book …` でも同じコマンドを使えます。
 
-- `bun run book new <フォルダー> --title <書名>` で、本の ID を入れた `book.json` と `chapters/` を作ります。
-- `bun run book pack <フォルダー> [--out <ファイル>]` で、章を順にまとめて検査します。既定では作業フォルダーに `<フォルダー名>.stellabook.json` を書き出します。
-- `bun run book check <ファイル>` で、まとまったファイルを検査します。章ごとの問題数と要約の文字数、注意が表示されます。
-- `bun run book preview <ファイル> [--out <ファイル>]` で、検査に通った内容を読み直し用の Markdown にします。既定では入力ファイルの末尾を `.stellabook.preview.md` に替えた名前で書き出します。
+- `new <フォルダー> --title <書名>` で、本の ID を入れた `book.json` と `chapters/` を作ります。
+- `pack <フォルダー> [--out <ファイル>]` で、章を順にまとめて検査します。既定では作業フォルダーに `<フォルダー名>.stellabook.json` を書き出します。
+- `check <ファイル>` で、まとまったファイルを検査します。章ごとの問題数と要約の文字数、注意が表示されます。
+- `preview <ファイル> [--out <ファイル>]` で、検査に通った内容を読み直し用の Markdown にします。既定では入力ファイルの末尾を `.stellabook.preview.md` に替えた名前で書き出します。
+- `unpack <ファイル> <フォルダー>` で、まとまったファイルを検査して `book.json` と `chapters/<id>.json` に戻します。`book.json` がすでにあるフォルダーには書き出しません。
 
-コマンドの出力先はリポジトリの外に置き、`pack` の出力先には作業フォルダーの `book.json` と `chapters/` を指定できません。
+スクリプトのあるフォルダーから親をたどり、`packages/shared/src/books/book-package.ts` があるフォルダーを STELLA のリポジトリとみなします。見つかった場合はその中への書き出しを止めます。`pack` の出力先には作業フォルダーの `book.json` と `chapters/` を指定できません。
+
+`book.mjs` は生成したファイルです。`packages/shared/src/books/` または `packages/shared/scripts/book-package-*.ts` のコマンドに使うファイルを変えたら、`bun run book:bundle` で作り直します。生成元と食い違うとテストが失敗します。
 
 書き方の決まりは次のとおりです。
 
