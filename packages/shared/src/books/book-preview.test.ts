@@ -44,3 +44,19 @@ it("要約の最も浅い見出しを第 4 階層に置き、第 6 階層まで�
     "### 要約\n\n#### 主題\n\n##### 詳細\n\n###### 補足\n\n```md\n# 見出しの書き方\n```",
   );
 });
+
+it("問題文と解説の閉じていないフェンスを閉じ、後ろの項目をコードにしない", () => {
+  const question = {
+    ...rawChapter.questions[0],
+    prompt: "次のコードの結果は。\n\n````js\nconsole.log(1);",
+    explanation: "~~~\n解説の途中",
+  };
+  const parsed = parseBookPackage({
+    ...rawBook,
+    chapters: [{ ...rawChapter, questions: [question, ...rawChapter.questions.slice(1)] }],
+  });
+  if (!parsed.ok) throw new Error(parsed.errors.join("\n"));
+  const preview = renderBookPreview(parsed.value);
+  expect(preview).toContain("````js\nconsole.log(1);\n````\n\n- ");
+  expect(preview).toContain("**解説**\n\n~~~\n解説の途中\n~~~\n\n**ページ**");
+});

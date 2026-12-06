@@ -1,4 +1,14 @@
-import { lstat, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import {
+  link,
+  lstat,
+  mkdir,
+  mkdtemp,
+  readFile,
+  readdir,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,7 +26,11 @@ import {
   repositoryWriteError,
   unpackBookFile,
 } from "./book-package-files";
-import { BOOK_PACKAGE_LIMITS, type BookParseResult } from "../src/books/book-package";
+import {
+  BOOK_PACKAGE_LIMITS,
+  type BookParseResult,
+  parseBookPackageText,
+} from "../src/books/book-package";
 
 let root: string;
 let folder: string;
@@ -344,4 +358,163 @@ it("book.json の __proto__ は未知の項目として報告する", async () =
     ok: false,
     errors: [`${bookPath}.__proto__: 知らない項目です`],
   });
+});
+
+async function linkOrSkip(existing: string, path: string): Promise<boolean> {
+  try {
+    await link(existing, path);
+    return true;
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      "code" in error &&
+      ["EPERM", "ENOTSUP", "EXDEV"].includes(String(error.code))
+    ) {
+      return false;
+    }
+    throw error;
+  }
+}
+
+it("preview の出力が入力とハードリンクでも入力の中身を書き換えない", async () => {
+  await createBook(["ch01"]);
+  await writeFile(join(folder, "chapters", "ch01.json"), JSON.stringify(sampleChapter));
+  const { path } = unwrap(await packBookFolder(folder));
+  const content = await readFile(path, "utf8");
+  const output = join(root, "linked.md");
+  if (!(await linkOrSkip(path, output))) return;
+  unwrap(await previewBookFile(path, output));
+  expect(await readFile(path, "utf8")).toBe(content);
+  expect(await readFile(output, "utf8")).toContain("#### 問 1");
+});
+
+it("pack の出力が book.json や章のファイルとハードリンクでも入力の中身を書き換えない", async () => {
+  await createBook(["ch01"]);
+  const chapterPath = join(folder, "chapters", "ch01.json");
+  await writeFile(chapterPath, JSON.stringify(sampleChapter));
+  const bookContent = await readFile(join(folder, "book.json"), "utf8");
+  const chapterContent = await readFile(chapterPath, "utf8");
+  const bookLink = join(root, "book-link.json");
+  const chapterLink = join(root, "chapter-link.json");
+  if (!(await linkOrSkip(join(folder, "book.json"), bookLink))) return;
+  await link(chapterPath, chapterLink);
+  unwrap(await packBookFolder(folder, bookLink));
+  unwrap(await packBookFolder(folder, chapterLink));
+  expect(await readFile(join(folder, "book.json"), "utf8")).toBe(bookContent);
+  expect(await readFile(chapterPath, "utf8")).toBe(chapterContent);
+});
+
+it("書き出しのあとに一時ファイルを残さない", async () => {
+  await createBook(["ch01"]);
+  await writeFile(join(folder, "chapters", "ch01.json"), JSON.stringify(sampleChapter));
+  unwrap(await packBookFolder(folder));
+  expect((await readdir(folder)).filter((name) => name.endsWith(".tmp"))).toEqual([]);
+});
+
+it("pack は章のファイルの実体が出力先なら断る", async () => {
+  await createBook(["ch01"]);
+  const real = join(root, "outside-chapter.json");
+  await writeFile(real, JSON.stringify(sampleChapter));
+  try {
+    await symlink(real, join(folder, "chapters", "ch01.json"));
+  } catch {
+    return;
+  }
+  const before = await readFile(real, "utf8");
+  expect(await packBookFolder(folder, real)).toEqual({
+    ok: false,
+    errors: [`${real}: 作業フォルダーの book.json と chapters には書き出せません`],
+  });
+  expect(await readFile(real, "utf8")).toBe(before);
+});
+
+it("pack は 101 件目以降の章のファイルを読まない", async () => {
+  const ids = Array.from({ length: 101 }, (_, index) => `ch${String(index + 1).padStart(3, "0")}`);
+  await createBook(ids);
+  for (const id of ids.slice(0, 100)) {
+    await writeFile(join(folder, "chapters", `${id}.json`), JSON.stringify(chapterWithId(id)));
+  }
+  const result = await packBookFolder(folder);
+  expect(result).toEqual({
+    ok: false,
+    errors: [`${join(folder, "book.json")}.chapters: 1〜100 個の配列にしてください`],
+  });
+});
+
+it("整形した JSON が上限を超える本は、詰めた JSON で書き、check も通る", async () => {
+  const ids = Array.from({ length: 100 }, (_, index) => `ch${String(index + 1).padStart(3, "0")}`);
+  await createBook(ids);
+  const base = chapterWithId("ch001");
+  const build = async (length: number) => {
+    for (const id of ids) {
+      const questions = Array.from({ length: 20 }, (_, index) => ({
+        ...base.questions[0],
+        id: `${id}-q${String(index + 1).padStart(2, "0")}`,
+        explanation: "ab ".repeat(length).slice(0, length),
+      }));
+      await writeFile(
+        join(folder, "chapters", `${id}.json`),
+        JSON.stringify({ ...base, id, questions }),
+      );
+    }
+  };
+  // 説明 1 文字ぶんで本全体が 2000 バイト増える。詰めた JSON が上限の少し下に収まるよう調整する。
+  await build(100);
+  const probe = unwrap(await packBookFolder(folder, join(root, "probe.json")));
+  const compact = Buffer.byteLength(JSON.stringify(probe.book), "utf8");
+  const length = 100 + Math.floor((BOOK_PACKAGE_LIMITS.maxBytes - 20_000 - compact) / 2000);
+  expect(length).toBeLessThanOrEqual(BOOK_PACKAGE_LIMITS.maxExplanationLength);
+  await build(length);
+  const output = join(root, "large.stellabook.json");
+  const result = unwrap(await packBookFolder(folder, output));
+  const text = await readFile(output, "utf8");
+  expect(Buffer.byteLength(`${JSON.stringify(result.book, null, 2)}\n`, "utf8")).toBeGreaterThan(
+    BOOK_PACKAGE_LIMITS.maxBytes,
+  );
+  expect(text).toBe(`${JSON.stringify(result.book)}\n`);
+  expect(Buffer.byteLength(text, "utf8")).toBeLessThanOrEqual(BOOK_PACKAGE_LIMITS.maxBytes);
+  expect(parseBookPackageText(text)).toMatchObject({ ok: true });
+  expect(unwrap(await checkBookFile(output))).toEqual(result.book);
+});
+
+it("check は大きすぎるファイルを読まずに断る", async () => {
+  const path = join(root, "huge.stellabook.json");
+  await writeFile(path, " ".repeat(BOOK_PACKAGE_LIMITS.maxBytes + 1));
+  const expected = {
+    ok: false,
+    errors: [`${path}: UTF-8 で ${BOOK_PACKAGE_LIMITS.maxBytes} バイトまでです`],
+  };
+  expect(await checkBookFile(path)).toEqual(expected);
+  expect(await previewBookFile(path, join(root, "out.md"))).toEqual(expected);
+  expect(await unpackBookFile(path, folder)).toEqual(expected);
+});
+
+it("preview は .json の出力先を断り、.md は上書きできる", async () => {
+  await createBook(["ch01"]);
+  await writeFile(join(folder, "chapters", "ch01.json"), JSON.stringify(sampleChapter));
+  const { path } = unwrap(await packBookFolder(folder));
+  const bookPath = join(folder, "book.json");
+  const before = await readFile(bookPath, "utf8");
+  for (const output of [bookPath, join(root, "OUT.JSON")]) {
+    expect(await previewBookFile(path, output)).toEqual({
+      ok: false,
+      errors: [`${output}: 確認用の Markdown は .json には書き出せません`],
+    });
+  }
+  expect(await readFile(bookPath, "utf8")).toBe(before);
+  const markdown = join(root, "again.md");
+  unwrap(await previewBookFile(path, markdown));
+  unwrap(await previewBookFile(path, markdown));
+});
+
+it("リポジトリの外に写したスキルでも、出力先の親に STELLA のリポジトリがあれば断る", async () => {
+  const repo = join(root, "checkout");
+  const markerDir = join(repo, "packages/shared/src/books");
+  await mkdir(markerDir, { recursive: true });
+  await writeFile(join(markerDir, "book-package.ts"), "");
+  const inside = join(repo, "work", "preview.md");
+  expect(await repositoryWriteError(null, inside)).toBe(
+    `${inside}: STELLA のリポジトリの中には書き出せません。作業フォルダーはリポジトリの外に置いてください`,
+  );
+  expect(await repositoryWriteError(null, join(root, "elsewhere", "preview.md"))).toBeNull();
 });

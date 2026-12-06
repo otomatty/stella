@@ -1,4 +1,4 @@
-import type { BookPackage } from "./book-package";
+import { type BookPackage, fenceOpening } from "./book-package";
 
 function inline(text: string): string {
   return text.replace(/\s*\r?\n\s*/g, " ");
@@ -6,6 +6,20 @@ function inline(text: string): string {
 
 function listItem(text: string): string {
   return `- ${text.replace(/\r?\n/g, "\n  ")}`;
+}
+
+// 開いたままのコードフェンスを閉じる。後ろの項目がコードブロックに入らないようにする。
+function closeOpenFence(text: string): string {
+  let fence: string | undefined;
+  for (const line of text.split(/\r?\n/)) {
+    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if (fence) {
+      if (marker?.[1].startsWith(fence) && !marker[2].trim()) fence = undefined;
+      continue;
+    }
+    fence = fenceOpening(line);
+  }
+  return fence ? `${text}\n${fence}` : text;
 }
 
 function summaryBelowHeading(summary: string): string {
@@ -21,8 +35,9 @@ function summaryBelowHeading(summary: string): string {
       blocks.push(line);
       continue;
     }
-    if (marker && (!marker[1].startsWith("`") || !marker[2].includes("`"))) {
-      fence = marker[1];
+    const opening = fenceOpening(line);
+    if (opening) {
+      fence = opening;
       blocks.push(line);
       continue;
     }
@@ -71,13 +86,16 @@ export function renderBookPreview(pkg: BookPackage): string {
     sections.push("### 問題");
     for (const [index, question] of chapter.questions.entries()) {
       const kind = question.kind === "single" ? "1 つ選ぶ" : "すべて選ぶ";
-      sections.push(`#### 問 ${index + 1} (${question.id} / ${kind})`, question.prompt);
+      sections.push(
+        `#### 問 ${index + 1} (${question.id} / ${kind})`,
+        closeOpenFence(question.prompt),
+      );
       sections.push(
         question.options
           .map(({ label, correct }) => listItem(`${correct ? "✅ " : ""}${label}`))
           .join("\n"),
       );
-      sections.push(`**解説**\n\n${question.explanation}`);
+      sections.push(`**解説**\n\n${closeOpenFence(question.explanation)}`);
       if (question.page) sections.push(`**ページ** ${inline(question.page)}`);
     }
   }

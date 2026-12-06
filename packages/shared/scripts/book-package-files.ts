@@ -7,6 +7,7 @@ import {
   readdir,
   readlink,
   realpath,
+  rename,
   stat,
   unlink,
   writeFile,
@@ -70,13 +71,13 @@ export async function repositoryWriteError(
   repo: string | null,
   path: string,
 ): Promise<string | null> {
-  if (repo === null) return null;
-  if (
-    isInside(repo, path) ||
-    isInside(await resolvedWritePath(repo), await resolvedWritePath(path))
-  ) {
-    return `${path}: STELLA のリポジトリの中には書き出せません。作業フォルダーはリポジトリの外に置いてください`;
+  const message = `${path}: STELLA のリポジトリの中には書き出せません。作業フォルダーはリポジトリの外に置いてください`;
+  const target = await resolvedWritePath(path);
+  if (repo === null) {
+    // スキルをリポジトリの外に写して使うときも、出力先の親にリポジトリがあれば断る。
+    return (await findStellaRepository(target)) === null ? null : message;
   }
+  if (isInside(repo, path) || isInside(await resolvedWritePath(repo), target)) return message;
   return null;
 }
 
@@ -114,10 +115,14 @@ async function readJson(path: string): Promise<BookParseResult<unknown>> {
 }
 
 async function writeText(path: string, text: string): Promise<BookParseResult<string>> {
+  // 同じフォルダーの一時ファイルへ書いてから置き換える。出力先がハードリンクでも入力の中身を書き換えず、書きかけも見えない。
+  const temporary = join(dirname(path), `.${basename(path)}.${randomUUID()}.tmp`);
   try {
-    await writeFile(path, text);
+    await writeFile(temporary, text, { flag: "wx" });
+    await rename(temporary, path);
     return { ok: true, value: path };
   } catch {
+    await unlink(temporary).catch(() => undefined);
     return fileError(path, "ファイルを書き出せません");
   }
 }
@@ -197,6 +202,12 @@ export async function packBookFolder(
       const id = typeof rawId === "string" ? rawId.trim() : rawId;
       const field = `${bookPath}.chapters[${index}]`;
       chapters.push(null);
+      if (index >= BOOK_PACKAGE_LIMITS.maxChapters) {
+        // 上限を超えた章は読まない。章の数のエラーは parseBookPackage が出す。
+        if (isBookEntryId(id)) listedFiles.add(`${id}.json`);
+        unavailable.add(index);
+        continue;
+      }
       if (!isBookEntryId(id)) {
         errors.push(
           `${field}: 英小文字・数字・-・_ の ${minIdLength}〜${maxIdLength} 文字の章 ID を指定してください`,
@@ -213,6 +224,9 @@ export async function packBookFolder(
       }
       listedFiles.add(name);
       chapterFiles.set(index, path);
+      if (relative(await resolvedWritePath(path), destination) === "") {
+        return fileError(output, "作業フォルダーの book.json と chapters には書き出せません");
+      }
       const chapter = await readJson(path);
       if (!chapter.ok) {
         errors.push(...chapter.errors);
@@ -282,9 +296,13 @@ export async function packBookFolder(
   }
   if (errors.length) return { ok: false, errors };
 
-  const packed = jsonText(parsed.value);
+  // 整形した JSON が上限を超えるときは、check を通る詰めた JSON で書く。
+  let packed = jsonText(parsed.value);
   if (Buffer.byteLength(packed, "utf8") > BOOK_PACKAGE_LIMITS.maxBytes) {
-    return fileError(output, sizeMessage);
+    packed = `${JSON.stringify(parsed.value)}\n`;
+    if (Buffer.byteLength(packed, "utf8") > BOOK_PACKAGE_LIMITS.maxBytes) {
+      return fileError(output, sizeMessage);
+    }
   }
   const written = await writeText(output, packed);
   if (!written.ok) return written;
@@ -292,6 +310,10 @@ export async function packBookFolder(
 }
 
 export async function checkBookFile(path: string): Promise<BookParseResult<BookPackage>> {
+  const info = await stat(path).catch(() => null);
+  if (info && info.size > BOOK_PACKAGE_LIMITS.maxBytes) {
+    return fileError(path, `UTF-8 で ${BOOK_PACKAGE_LIMITS.maxBytes} バイトまでです`);
+  }
   const text = await readText(path);
   if (!text.ok) return text;
   const result = parseBookPackageText(text.value);
@@ -378,6 +400,9 @@ export async function previewBookFile(
     relative(await resolvedWritePath(path), await resolvedWritePath(output)) === ""
   ) {
     return fileError(output, "入力ファイルと同じ場所には書き出せません");
+  }
+  if (output.toLowerCase().endsWith(".json")) {
+    return fileError(output, "確認用の Markdown は .json には書き出せません");
   }
   const result = await checkBookFile(path);
   if (!result.ok) return result;

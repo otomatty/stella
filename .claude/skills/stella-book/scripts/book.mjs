@@ -1,5 +1,5 @@
 // 生成したファイルです。手で直さず、bun run book:bundle で作り直してください。
-// source-hash: ffaf3fa75a747f7e7d6dbca5694860c3406570d2f2212773dad012c85eb8e838
+// source-hash: 1f046be8a91afe5fc9a349435bb88d144c220f878945049c1181fe208c29e603
 // packages/shared/scripts/book-package-cli.ts
 import { dirname as dirname2, join as join2, resolve as resolve2 } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,6 +14,7 @@ import {
   readdir,
   readlink,
   realpath,
+  rename,
   stat,
   unlink,
   writeFile
@@ -64,6 +65,12 @@ var ISBN = new RegExp(`^(?:[0-9]{${limits.isbn10Length - 1}}[0-9X]|[0-9]{${limit
 function isBookEntryId(value) {
   return typeof value === "string" && BOOK_ENTRY_ID.test(value);
 }
+function fenceOpening(line) {
+  const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+  if (!marker)
+    return;
+  return !marker[1].startsWith("`") || !marker[2].includes("`") ? marker[1] : undefined;
+}
 function stripFencedCode(text) {
   let fence;
   return text.split(/\r\n?|\n/).map((line) => {
@@ -74,8 +81,9 @@ function stripFencedCode(text) {
       }
       return " ";
     }
-    if (marker) {
-      fence = marker[1];
+    const opening = fenceOpening(line);
+    if (opening) {
+      fence = opening;
       return " ";
     }
     return line;
@@ -104,12 +112,33 @@ function stripInlineCode(text) {
   parts.push(text.slice(start));
   return parts.join("");
 }
+function normalizeLabel(label) {
+  return label.trim().replace(/\s+/g, " ").toLowerCase();
+}
+function referenceLabels(text) {
+  const labels = new Set;
+  for (const line of text.split(`
+`)) {
+    const definition = /^ {0,3}\[((?:[^[\]\\]|\\.)+)\]:/.exec(line);
+    if (definition)
+      labels.add(normalizeLabel(definition[1]));
+  }
+  return labels;
+}
 function hasMarkdownImage(text) {
   if (!text.includes("!["))
     return false;
-  const paragraphs = stripFencedCode(text).split(/\n[ \t]*\n/);
+  const stripped = stripFencedCode(text);
+  const labels = referenceLabels(stripped);
+  const paragraphs = stripped.split(/\n[ \t]*\n/);
   for (const paragraph of paragraphs) {
     const prose = stripInlineCode(paragraph);
+    if (labels.size > 0) {
+      for (const match of prose.matchAll(/(?:^|[^\\])(?:\\\\)*!\[((?:[^[\]\\]|\\.)+)\]/g)) {
+        if (labels.has(normalizeLabel(match[1])))
+          return true;
+      }
+    }
     const lastParen = prose.lastIndexOf(")");
     const lastBracket = prose.lastIndexOf("]");
     let start = 0;
@@ -145,7 +174,7 @@ class BookValidator {
       const count = min === 0 ? `${max} 個まで` : `${min}〜${max} 個`;
       this.add(field, `${count}の配列にしてください`);
     }
-    return Array.isArray(input) ? input.slice(0, max) : [];
+    return Array.isArray(input) ? Array.from(input.slice(0, max)) : [];
   }
   string(input, field, max, markdown = false) {
     const value = typeof input === "string" ? input.trim() : "";
@@ -387,6 +416,20 @@ function listItem(text) {
   return `- ${text.replace(/\r?\n/g, `
   `)}`;
 }
+function closeOpenFence(text) {
+  let fence;
+  for (const line of text.split(/\r?\n/)) {
+    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if (fence) {
+      if (marker?.[1].startsWith(fence) && !marker[2].trim())
+        fence = undefined;
+      continue;
+    }
+    fence = fenceOpening(line);
+  }
+  return fence ? `${text}
+${fence}` : text;
+}
 function summaryBelowHeading(summary) {
   const lines = summary.split(/\r?\n/);
   const blocks = [];
@@ -401,8 +444,9 @@ function summaryBelowHeading(summary) {
       blocks.push(line);
       continue;
     }
-    if (marker && (!marker[1].startsWith("`") || !marker[2].includes("`"))) {
-      fence = marker[1];
+    const opening = fenceOpening(line);
+    if (opening) {
+      fence = opening;
       blocks.push(line);
       continue;
     }
@@ -450,12 +494,12 @@ function renderBookPreview(pkg) {
     sections.push("### 問題");
     for (const [index, question] of chapter.questions.entries()) {
       const kind = question.kind === "single" ? "1 つ選ぶ" : "すべて選ぶ";
-      sections.push(`#### 問 ${index + 1} (${question.id} / ${kind})`, question.prompt);
+      sections.push(`#### 問 ${index + 1} (${question.id} / ${kind})`, closeOpenFence(question.prompt));
       sections.push(question.options.map(({ label, correct }) => listItem(`${correct ? "✅ " : ""}${label}`)).join(`
 `));
       sections.push(`**解説**
 
-${question.explanation}`);
+${closeOpenFence(question.explanation)}`);
       if (question.page)
         sections.push(`**ページ** ${inline(question.page)}`);
     }
@@ -506,11 +550,13 @@ async function findStellaRepository(start) {
   }
 }
 async function repositoryWriteError(repo, path) {
-  if (repo === null)
-    return null;
-  if (isInside(repo, path) || isInside(await resolvedWritePath(repo), await resolvedWritePath(path))) {
-    return `${path}: STELLA のリポジトリの中には書き出せません。作業フォルダーはリポジトリの外に置いてください`;
+  const message = `${path}: STELLA のリポジトリの中には書き出せません。作業フォルダーはリポジトリの外に置いてください`;
+  const target = await resolvedWritePath(path);
+  if (repo === null) {
+    return await findStellaRepository(target) === null ? null : message;
   }
+  if (isInside(repo, path) || isInside(await resolvedWritePath(repo), target))
+    return message;
   return null;
 }
 function bookPackageOutputPath(folder) {
@@ -542,10 +588,15 @@ async function readJson(path) {
   }
 }
 async function writeText(path, text) {
+  const temporary = join(dirname(path), `.${basename(path)}.${randomUUID()}.tmp`);
   try {
-    await writeFile(path, text);
+    await writeFile(temporary, text, { flag: "wx" });
+    await rename(temporary, path);
     return { ok: true, value: path };
   } catch {
+    await unlink(temporary).catch(() => {
+      return;
+    });
     return fileError(path, "ファイルを書き出せません");
   }
 }
@@ -605,6 +656,12 @@ async function packBookFolder(folder, output = bookPackageOutputPath(folder)) {
       const id = typeof rawId === "string" ? rawId.trim() : rawId;
       const field = `${bookPath}.chapters[${index}]`;
       chapters.push(null);
+      if (index >= BOOK_PACKAGE_LIMITS.maxChapters) {
+        if (isBookEntryId(id))
+          listedFiles.add(`${id}.json`);
+        unavailable.add(index);
+        continue;
+      }
       if (!isBookEntryId(id)) {
         errors.push(`${field}: 英小文字・数字・-・_ の ${minIdLength}〜${maxIdLength} 文字の章 ID を指定してください`);
         unavailable.add(index);
@@ -619,6 +676,9 @@ async function packBookFolder(folder, output = bookPackageOutputPath(folder)) {
       }
       listedFiles.add(name);
       chapterFiles.set(index, path);
+      if (relative(await resolvedWritePath(path), destination) === "") {
+        return fileError(output, "作業フォルダーの book.json と chapters には書き出せません");
+      }
       const chapter = await readJson(path);
       if (!chapter.ok) {
         errors.push(...chapter.errors);
@@ -675,9 +735,13 @@ async function packBookFolder(folder, output = bookPackageOutputPath(folder)) {
   }
   if (errors.length)
     return { ok: false, errors };
-  const packed = jsonText(parsed.value);
+  let packed = jsonText(parsed.value);
   if (Buffer.byteLength(packed, "utf8") > BOOK_PACKAGE_LIMITS.maxBytes) {
-    return fileError(output, sizeMessage);
+    packed = `${JSON.stringify(parsed.value)}
+`;
+    if (Buffer.byteLength(packed, "utf8") > BOOK_PACKAGE_LIMITS.maxBytes) {
+      return fileError(output, sizeMessage);
+    }
   }
   const written = await writeText(output, packed);
   if (!written.ok)
@@ -685,6 +749,10 @@ async function packBookFolder(folder, output = bookPackageOutputPath(folder)) {
   return { ok: true, value: { path: written.value, book: parsed.value } };
 }
 async function checkBookFile(path) {
+  const info = await stat(path).catch(() => null);
+  if (info && info.size > BOOK_PACKAGE_LIMITS.maxBytes) {
+    return fileError(path, `UTF-8 で ${BOOK_PACKAGE_LIMITS.maxBytes} バイトまでです`);
+  }
   const text = await readText(path);
   if (!text.ok)
     return text;
@@ -759,6 +827,9 @@ async function unpackBookFile(input, folder) {
 async function previewBookFile(path, output = bookPreviewOutputPath(path)) {
   if (relative(path, output) === "" || relative(await resolvedWritePath(path), await resolvedWritePath(output)) === "") {
     return fileError(output, "入力ファイルと同じ場所には書き出せません");
+  }
+  if (output.toLowerCase().endsWith(".json")) {
+    return fileError(output, "確認用の Markdown は .json には書き出せません");
   }
   const result = await checkBookFile(path);
   if (!result.ok)

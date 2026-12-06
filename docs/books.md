@@ -95,8 +95,8 @@
 - `keyPoints` は 1 章 3〜5 個、`summary` は 1 章 4,000 文字まで、問題は 1 章 3〜20 問です。要約に上限を置くのは、本文の代わりにならない長さに保つためです。
 - `kind` は `single` / `multiple` で、既存の知識問題 (`knowledge.md`) と同じです。選択肢は 2〜6 個で、同じ問題の中で重複できません。`single` の正解は 1 つ、`multiple` は 2 つ以上です。どの問題にも不正解の選択肢を 1 個以上入れます。
 - `explanation` (解説) は必須です。`summary` と `explanation` は Markdown です。画面に生の HTML は描きません。要点・要約・問題文・選択肢・解説に Markdown の画像の記法を入れると誤りになります。
-- 画像の検査はコードの外にあるインライン形式と参照形式を対象とし、定義だけで解決する `![a]` は画面で描画を省きます。
-- 著者は 10 人まで、各 100 文字までです。ISBN は 10 桁か 13 桁です。版とページは各 50 文字までです。要点は 1 個 200 文字、問題文は 1,000 文字、選択肢は 1 個 500 文字、解説は 2,000 文字までです。数の正本は `BOOK_PACKAGE_LIMITS` です。
+- 画像の検査は、コードの外にあるインライン形式・参照形式・定義のある省略形 (`![a]` と `[a]: …`) を対象にします。定義の無い `![a]` はただの文字なので通します。
+- 著者は 10 人まで、各 100 文字までです。ISBN は 10 桁 (末尾は `X` でもよい) か 13 桁です。ハイフンと空白は取り除いて検査します。版とページは各 50 文字までです。要点は 1 個 200 文字、問題文は 1,000 文字、選択肢は 1 個 500 文字、解説は 2,000 文字までです。数の正本は `BOOK_PACKAGE_LIMITS` です。
 - `bookPackageWarnings` は次の 3 種類の注意を条件に応じて返します。注意があっても取り込めます。
   - 選択肢が 3 個以上の `single` が 5 問以上あり、その 7 割以上で正解がほかのどの選択肢よりも長い。
   - ページのない問題がある章がある。
@@ -147,12 +147,12 @@ STELLA のチェックアウトで `bun run skills:pack stella-book` を実行�
 コマンドは Node.js (18 以上) で `node <スキルのフォルダー>/scripts/book.mjs …` の形で動かします。STELLA のチェックアウトのルートでは `bun run book …` でも同じコマンドを使えます。
 
 - `new <フォルダー> --title <書名>` で、本の ID を入れた `book.json` と `chapters/` を作ります。
-- `pack <フォルダー> [--out <ファイル>]` で、章を順にまとめて検査します。既定では作業フォルダーに `<フォルダー名>.stellabook.json` を書き出します。
+- `pack <フォルダー> [--out <ファイル>]` で、章を順にまとめて検査します。既定では作業フォルダーに `<フォルダー名>.stellabook.json` を書き出します。整形した JSON が上限を超えるときは、詰めた JSON で書き出します。
 - `check <ファイル>` で、まとまったファイルを検査します。章ごとの問題数と要約の文字数、注意が表示されます。
-- `preview <ファイル> [--out <ファイル>]` で、検査に通った内容を読み直し用の Markdown にします。既定では入力ファイルの末尾を `.stellabook.preview.md` に替えた名前で書き出します。
+- `preview <ファイル> [--out <ファイル>]` で、検査に通った内容を読み直し用の Markdown にします。既定では入力ファイルの末尾を `.stellabook.preview.md` に替えた名前で書き出します。出力先に `.json` は指定できません。
 - `unpack <ファイル> <フォルダー>` で、まとまったファイルを検査して `book.json` と `chapters/<id>.json` に戻します。`book.json` がすでにあるフォルダーには書き出しません。
 
-スクリプトのあるフォルダーから親をたどり、`packages/shared/src/books/book-package.ts` があるフォルダーを STELLA のリポジトリとみなします。見つかった場合はその中への書き出しを止めます。`pack` の出力先には作業フォルダーの `book.json` と `chapters/` を指定できません。
+スクリプトのあるフォルダーから親をたどり、`packages/shared/src/books/book-package.ts` があるフォルダーを STELLA のリポジトリとみなします。見つかった場合はその中への書き出しを止めます。見つからなくても、出力先の親をたどって STELLA のリポジトリが見つかった場合も止めます。`pack` の出力先には作業フォルダーの `book.json` と `chapters/` を指定できません。
 
 `book.mjs` は生成したファイルです。`packages/shared/src/books/` または `packages/shared/scripts/book-package-*.ts` のコマンドに使うファイルを変えたら、`bun run book:bundle` で作り直します。生成元と食い違うとテストが失敗します。
 
@@ -181,12 +181,21 @@ profiles ──< books ──< book_chapters ──1 quizzes ──< quiz_questi
 
 ### 5.1 既存の設問の表を使う理由
 
-復習の仕組み (出題の順、朝と夜の枠、特訓、1 日 1 回の制限、ミッションの集計) は、`review_cards` → `quiz_questions` → `quizzes` の結合に載っています。本の問題を同じ表に入れると、変えるのは次の 2 か所で済みます。
+復習の仕組み (出題の順、朝と夜の枠、特訓、1 日 1 回の制限、ミッションの集計) は、`review_cards` → `quiz_questions` → `quizzes` の結合に載っています。本の問題を同じ表に入れると、出題と採点で変えるのは次の 2 か所です。
 
 | 変える場所 | 変更 |
 | --- | --- |
 | `apps/api/src/lib/srs-access.ts` の `selectAccessibleCards` | 「受講中の公開ステージの設問」に、「本人の本 (`books.owner_id` が本人、`review_enabled = 1`) の設問」を足す |
 | `apps/api/src/lib/srs-cards.ts` の `applyOutcomesToCards` | カードにできる設問の判定に、同じ条件を足す |
+
+見直しの教材と出どころの表示には、次の変更も要ります。
+
+| 変える場所 | 変更 |
+| --- | --- |
+| `apps/api/src/lib/srs-queries.ts` の `loadMaterials` | 本の問題では、章 (本の ID・章の ID・章の題) とページ番号 (`quiz_questions.source_note`) を返す。本人の本だけを返す |
+| 教材の応答の型 `SrsMaterialLink` (`@stella/shared` の `srs/types.ts`) | レッスンと本の章を `kind` で区別する。古い画面が知らない `kind` を受け取っても壊れないよう、本の章は別の項目で返すか、画面の版を申告させる (段階 3 で決める) |
+| `apps/web/src/components/learner/training/TrainingSession.tsx` の `MaterialLinks` と今日の復習の画面 | 本の章は `/books/$bookId/$chapterId` へのリンクとページ番号を出す |
+| 出題の出どころ (ステージ名を返している箇所。特訓では `apps/api/src/routes/srs-training.ts` の `stage_title`) | 本の問題では「本: 〈書名〉 第 n 章」を返す |
 
 別の表 (`book_questions`・`book_review_cards`) を作る案は採りません。復習の出題・採点・特訓・ポイントの集計をすべて二重に書くことになるためです。
 

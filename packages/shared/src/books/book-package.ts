@@ -84,6 +84,13 @@ export function isBookEntryId(value: unknown): value is string {
   return typeof value === "string" && BOOK_ENTRY_ID.test(value);
 }
 
+// フェンスの開始行か。バッククォートのフェンスは、開始行の残りにバッククォートを含められない。
+export function fenceOpening(line: string): string | undefined {
+  const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+  if (!marker) return undefined;
+  return !marker[1].startsWith("`") || !marker[2].includes("`") ? marker[1] : undefined;
+}
+
 function stripFencedCode(text: string): string {
   let fence: string | undefined;
   return text
@@ -96,8 +103,9 @@ function stripFencedCode(text: string): string {
         }
         return " ";
       }
-      if (marker) {
-        fence = marker[1];
+      const opening = fenceOpening(line);
+      if (opening) {
+        fence = opening;
         return " ";
       }
       return line;
@@ -127,11 +135,31 @@ function stripInlineCode(text: string): string {
   return parts.join("");
 }
 
+function normalizeLabel(label: string): string {
+  return label.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+function referenceLabels(text: string): Set<string> {
+  const labels = new Set<string>();
+  for (const line of text.split("\n")) {
+    const definition = /^ {0,3}\[((?:[^[\]\\]|\\.)+)\]:/.exec(line);
+    if (definition) labels.add(normalizeLabel(definition[1]));
+  }
+  return labels;
+}
+
 function hasMarkdownImage(text: string): boolean {
   if (!text.includes("![")) return false;
-  const paragraphs = stripFencedCode(text).split(/\n[ \t]*\n/);
+  const stripped = stripFencedCode(text);
+  const labels = referenceLabels(stripped);
+  const paragraphs = stripped.split(/\n[ \t]*\n/);
   for (const paragraph of paragraphs) {
     const prose = stripInlineCode(paragraph);
+    if (labels.size > 0) {
+      for (const match of prose.matchAll(/(?:^|[^\\])(?:\\\\)*!\[((?:[^[\]\\]|\\.)+)\]/g)) {
+        if (labels.has(normalizeLabel(match[1]))) return true;
+      }
+    }
     const lastParen = prose.lastIndexOf(")");
     const lastBracket = prose.lastIndexOf("]");
     let start = 0;
@@ -171,7 +199,7 @@ class BookValidator {
       const count = min === 0 ? `${max} 個まで` : `${min}〜${max} 個`;
       this.add(field, `${count}の配列にしてください`);
     }
-    return Array.isArray(input) ? input.slice(0, max) : [];
+    return Array.isArray(input) ? Array.from(input.slice(0, max)) : [];
   }
 
   string(input: unknown, field: string, max: number, markdown = false): string {

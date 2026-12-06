@@ -288,14 +288,20 @@ describe("parseBookPackage", () => {
     expect(parseBookPackage(input)).toMatchObject({ ok: true });
   });
 
-  it.each(["![a](b.png)", "![a](<b c.png>)", "![a](b c.png)", "![a][b]", "![a][]"])(
-    "画像の記法 %s を拒否する",
-    (summary) => {
-      const input = book();
-      input.chapters[0].summary = summary;
-      expect(errorsFor(input)).toEqual(["chapters[0].summary: 画像の記法は使えません"]);
-    },
-  );
+  it.each([
+    "![a](b.png)",
+    "![a](<b c.png>)",
+    "![a](b c.png)",
+    "![a][b]",
+    "![a][]",
+    "![図]\n\n[図]: https://example.com/a.png",
+    "![Foo  Bar]\n\n   [foo bar]: ./ref",
+    "```code``` ![x](https://example.com/a.png)",
+  ])("画像の記法 %s を拒否する", (summary) => {
+    const input = book();
+    input.chapters[0].summary = summary;
+    expect(errorsFor(input)).toEqual(["chapters[0].summary: 画像の記法は使えません"]);
+  });
 
   it.each([
     "`![a](b.png)`",
@@ -308,7 +314,8 @@ describe("parseBookPackage", () => {
     "[a](b)",
     "a[1] と (b)",
     "![注意]",
-    "![a]\n\n[a]: ./ref",
+    "![a]\n\n[b]: ./ref",
+    "```code``` と ![x] と ```\n```\n![a]\n\n[b]: ./ref",
     "![a\n\n](b)",
     "![a](b\n\nc)",
   ])("画像にあたらない記法 %j は通る", (summary) => {
@@ -327,6 +334,15 @@ describe("parseBookPackage", () => {
     const errors = errorsFor(input);
     expect(performance.now() - start).toBeLessThan(1000);
     expect(errors).toEqual(["chapters[0].summary: 1〜4000 文字で指定してください"]);
+  });
+
+  it("疎な配列の空きを各要素の誤りとして検査する", () => {
+    const input = book();
+    input.chapters[0].keyPoints = new Array(3);
+    input.authors = new Array(2);
+    const errors = errorsFor(input);
+    expect(errors).toContain("chapters[0].keyPoints[0]: 1〜200 文字で指定してください");
+    expect(errors).toContain("authors[1]: 1〜100 文字で指定してください");
   });
 
   it("章を 10 万個渡しても上限までの章だけを検査する", () => {
