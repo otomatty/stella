@@ -30,10 +30,7 @@ function fixture() {
   const registry = JSON.parse(
     readFileSync(resolve(import.meta.dirname, "../sources/registry.json"), "utf8"),
   );
-  const source = {
-    ...registry.sources[0],
-    review: { status: "draft", reviewer: null, reviewedAt: null, scope: null },
-  };
+  const source = registry.sources[0];
   writeFileSync(
     join(root, "sources/registry.json"),
     JSON.stringify({ schemaVersion: "2.1", sources: [source] }),

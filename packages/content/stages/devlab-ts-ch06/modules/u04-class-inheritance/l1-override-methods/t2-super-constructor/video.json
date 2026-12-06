@@ -1,0 +1,333 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`GroupBooth` のコンストラクタで先に `super(\"R2\")` を呼び、そのあと `this.maxReaders = 4` を設定できる。",
+    "stuck": "部屋番号と定員を設定するとき、子のコンストラクタでどちらを先に書くか迷う。",
+    "points": ["子のコンストラクタで this を使う前に super で親のコンストラクタを呼びます。"],
+    "leaveOut": ["親のメソッドを super で呼ぶ書き方", "子にコンストラクタを書かない場合"]
+  },
+  "summary": [
+    "super で親のコンストラクタを呼びます。",
+    "親の初期化が済んでから this で定員を設定します。"
+  ],
+  "scenes": [
+    {
+      "id": "room-code",
+      "kind": "code",
+      "role": "example",
+      "title": "部屋番号と定員",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "TypeScript offers special syntax for turning a constructor parameter into a class property with the same name and value."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "public readonly x: number,"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        }
+      ],
+      "code": [
+        "class BoothUse {",
+        "  constructor(",
+        "    public readonly roomCode: string,",
+        "  ) {}",
+        "}",
+        "class GroupBooth extends BoothUse {",
+        "  maxReaders: number;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "図書室では、ブースごとに部屋番号を記録します。",
+          "focus": [0]
+        },
+        {
+          "say": "BoothUse は受け取った部屋番号を roomCode に保存します。",
+          "speech": "ブースユースは受け取った部屋番号をルームコードに保存します。",
+          "part": {
+            "line": 2,
+            "text": "roomCode"
+          }
+        },
+        {
+          "say": "GroupBooth には、定員も記録します。",
+          "type": [5, 6, 7],
+          "part": {
+            "line": 6,
+            "text": "maxReaders"
+          }
+        },
+        {
+          "say": "部屋番号と定員は、どちらを先に設定するのでしょうか。",
+          "focus": [2, 6]
+        }
+      ]
+    },
+    {
+      "id": "initialize-parent-first",
+      "kind": "code",
+      "role": "syntax",
+      "title": "親の初期化を先に呼ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-class-inheritance",
+          "quote": "サブクラスにコンストラクタを書く場合、スーパークラスのコンストラクタは必ず呼び出す必要があります。スーパークラスのコンストラクタはsuper()で呼び出します。"
+        },
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "（派生クラスの場合） super() 呼び出しが評価され、同じ処理で親クラスが初期化されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "super() 呼び出し後の constructor 本体（基底クラスの場合は本体全体）が評価されます。"
+        }
+      ],
+      "code": [
+        "class BoothUse {",
+        "  constructor(",
+        "    public readonly roomCode: string,",
+        "  ) {}",
+        "}",
+        "class GroupBooth extends BoothUse {",
+        "  maxReaders: number;",
+        "  constructor() {",
+        "    super(\"R2\");",
+        "    this.maxReaders = 4;",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode", "maxReaders"]
+      },
+      "beats": [
+        {
+          "say": "GroupBooth を作ると、子のコンストラクタが動きます。",
+          "focus": [5, 7]
+        },
+        {
+          "say": "まず、親のコンストラクタに R2 を渡します。",
+          "speech": "まず、親のコンストラクタにアールにを渡します。",
+          "type": [8],
+          "part": {
+            "line": 8,
+            "text": "\"R2\""
+          }
+        },
+        {
+          "say": "親の初期化で roomCode に R2 が入ります。",
+          "speech": "親の初期化でルームコードにアールにが入ります。",
+          "part": {
+            "line": 2,
+            "text": "roomCode"
+          },
+          "set": {
+            "roomCode": "\"R2\""
+          }
+        },
+        {
+          "say": "親のコンストラクタを呼ぶときは super を使います。",
+          "speech": "親のコンストラクタを呼ぶときはスーパーを使います。",
+          "part": {
+            "line": 8,
+            "text": "super"
+          },
+          "term": {
+            "text": "super",
+            "ruby": "スーパー",
+            "note": "親のコンストラクタを呼ぶ"
+          }
+        },
+        {
+          "say": "親の初期化が済んでから、this.maxReaders に 4 を入れます。",
+          "speech": "親の初期化が済んでから、ディスのマックスリーダーズによんを入れます。",
+          "type": [9, 10, 11],
+          "part": {
+            "line": 9,
+            "text": "this.maxReaders"
+          },
+          "set": {
+            "maxReaders": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-init-order-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "部屋番号と定員の順序",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "（派生クラスの場合） super() 呼び出しが評価される前の constructor 本体。この部分はまだ初期化されていないので、 this にアクセスしてはいけません。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "'super' must be called before accessing 'this' in the constructor of a derived class."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-class-inheritance",
+          "quote": "サブクラスにコンストラクタを書く場合、スーパークラスのコンストラクタは必ず呼び出す必要があります。スーパークラスのコンストラクタはsuper()で呼び出します。"
+        }
+      ],
+      "code": [
+        "class GroupBooth extends BoothUse {",
+        "  maxReaders: number;",
+        "  constructor() {",
+        "    this.maxReaders = 4; super(\"R2\"); // A",
+        "    super(\"R2\"); this.maxReaders = 4; // B",
+        "    this.maxReaders = 4; // C",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 6, 7],
+      "think": 5,
+      "beats": [
+        {
+          "say": "部屋番号と定員を設定できるのは、どの順番ですか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "choose-init-order-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "部屋番号と定員の順序の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "（派生クラスの場合） super() 呼び出しが評価される前の constructor 本体。この部分はまだ初期化されていないので、 this にアクセスしてはいけません。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "'super' must be called before accessing 'this' in the constructor of a derived class."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-class-inheritance",
+          "quote": "サブクラスにコンストラクタを書く場合、スーパークラスのコンストラクタは必ず呼び出す必要があります。スーパークラスのコンストラクタはsuper()で呼び出します。"
+        }
+      ],
+      "code": [
+        "class GroupBooth extends BoothUse {",
+        "  maxReaders: number;",
+        "  constructor() {",
+        "    this.maxReaders = 4; super(\"R2\"); // A",
+        "    super(\"R2\"); this.maxReaders = 4; // B",
+        "    this.maxReaders = 4; // C",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4]
+        },
+        {
+          "say": "A は super より先に this を使うため、型エラーになります。",
+          "speech": "エーはスーパーより先にディスを使うため、かたエラーになります。",
+          "part": {
+            "line": 3,
+            "text": "this.maxReaders"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            },
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は super を呼んでから this で定員を設定します。",
+          "speech": "ビーはスーパーを呼んでからディスで定員を設定します。",
+          "part": {
+            "line": 4,
+            "text": "super(\"R2\")"
+          }
+        },
+        {
+          "say": "C は親のコンストラクタを呼んでいません。",
+          "speech": "シーは親のコンストラクタを呼んでいません。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-group-booth",
+      "kind": "code",
+      "role": "apply",
+      "title": "部屋番号と定員を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "TypeScript offers special syntax for turning a constructor parameter into a class property with the same name and value."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "A derived class has all the properties and methods of its base class, and can also define additional members."
+        }
+      ],
+      "code": ["const booth = new GroupBooth();", "booth.roomCode;", "booth.maxReaders;"],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode", "maxReaders"]
+      },
+      "beats": [
+        {
+          "say": "受付で使う GroupBooth を作ります。",
+          "focus": [0]
+        },
+        {
+          "say": "部屋番号を読むと R2 です。",
+          "speech": "部屋番号を読むとアールにです。",
+          "part": {
+            "line": 1,
+            "text": "roomCode"
+          },
+          "set": {
+            "roomCode": "\"R2\""
+          }
+        },
+        {
+          "say": "定員を読むと 4 人です。",
+          "speech": "定員を読むとよにんです。",
+          "part": {
+            "line": 2,
+            "text": "maxReaders"
+          },
+          "set": {
+            "maxReaders": "4"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "3584b8be490d88cb6409f6a85d8e5d388a0b13759ce3d65a40bb7c27a61e86b8"
+  }
+}

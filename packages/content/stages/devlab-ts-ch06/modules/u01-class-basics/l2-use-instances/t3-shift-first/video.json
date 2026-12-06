@@ -1,0 +1,379 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`ReturnBasket` の `takeNext(): string | undefined` で `this.shelfCodes.shift()` を使い、`[\"B2\"]` から `\"B2\"`、次の呼び出しで `undefined` を返せる。",
+    "stuck": "一度取り出した棚番号が配列に残ると思い、二回目の戻り値を読み違える。",
+    "points": ["shift は先頭の要素を除いて返し、空のときは undefined を返します。"],
+    "leaveOut": ["複数の要素を一度に取り出す方法"]
+  },
+  "summary": [
+    "shift は配列の先頭を取り除き、その要素を返します。",
+    "空の配列では undefined が返ります。"
+  ],
+  "scenes": [
+    {
+      "id": "create-return-basket",
+      "kind": "code",
+      "role": "example",
+      "title": "返却かごを作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "JavaScript classes are instantiated with the new operator."
+        }
+      ],
+      "code": ["const basket = new ReturnBasket();"],
+      "show": true,
+      "beats": [
+        {
+          "say": "返却かごを一つ作ります。",
+          "part": {
+            "line": 0,
+            "text": "new ReturnBasket()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "queued-shelf-code",
+      "kind": "code",
+      "role": "example",
+      "title": "残った一件の返却先",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "shift() は Array インスタンスのメソッドで、配列から最初の要素を取り除き、その要素を返します。"
+        }
+      ],
+      "code": [
+        "const basket = new ReturnBasket();",
+        "basket.shelfCodes.push(\"B2\");",
+        "basket.takeNext();",
+        "basket.takeNext();"
+      ],
+      "show": [0, 1],
+      "panel": {
+        "kind": "values",
+        "items": ["shelfCodes"]
+      },
+      "beats": [
+        {
+          "say": "返却かごの記録には、棚番号 B2 が一件あります。",
+          "speech": "返却かごの記録には、棚番号ビーにがいっけんあります。",
+          "part": {
+            "line": 1,
+            "text": "push(\"B2\")"
+          },
+          "set": {
+            "shelfCodes": "[\"B2\"]"
+          }
+        },
+        {
+          "say": "同じかごから続けて取り出すと、何が返るでしょうか。",
+          "part": {
+            "line": 2,
+            "text": "takeNext()"
+          },
+          "type": [2, 3],
+          "set": {
+            "shelfCodes": "​"
+          }
+        }
+      ]
+    },
+    {
+      "id": "remove-first-code",
+      "kind": "code",
+      "role": "syntax",
+      "title": "先頭を除いて返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "配列から取り除かれた要素を返します。配列が空の場合は、undefined を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        }
+      ],
+      "code": [
+        "class ReturnBasket {",
+        "  shelfCodes: string[] = [];",
+        "  takeNext(): string | undefined {",
+        "    return this.shelfCodes.shift();",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["shelfCodes", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "取り出しの対象は、かごが持つ配列です。",
+          "part": {
+            "line": 3,
+            "text": "this.shelfCodes"
+          },
+          "set": {
+            "shelfCodes": "[\"B2\"]"
+          }
+        },
+        {
+          "say": "配列の先頭にある B2 を取り除きます。",
+          "speech": "配列の先頭にあるビーにを取り除きます。",
+          "part": {
+            "line": 3,
+            "text": "shift()"
+          },
+          "set": {
+            "shelfCodes": "[]"
+          }
+        },
+        {
+          "say": "取り除いた B2 は、呼び出し元に返ります。",
+          "speech": "取り除いたビーには、呼び出し元に返ります。",
+          "part": {
+            "line": 3,
+            "text": "return"
+          },
+          "set": {
+            "戻り値": "\"B2\""
+          }
+        },
+        {
+          "say": "先頭を取り除いて返すメソッドが shift です。",
+          "speech": "先頭を取り除いて返すメソッドが、シフトです。",
+          "part": {
+            "line": 3,
+            "text": "shift()"
+          },
+          "term": {
+            "text": "shift",
+            "ruby": "シフト",
+            "note": "先頭を取り除いて返す"
+          }
+        },
+        {
+          "say": "空の配列では undefined が返ります。",
+          "speech": "空の配列では、アンディファインドが返ります。",
+          "part": {
+            "line": 2,
+            "text": "undefined"
+          },
+          "set": {
+            "戻り値": "undefined"
+          }
+        },
+        {
+          "say": "戻り値の型には、文字列と undefined の両方を書きます。",
+          "speech": "戻り値の型には、文字列とアンディファインドの両方を書きます。",
+          "part": {
+            "line": 2,
+            "text": "string | undefined"
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-takes-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "続けて取り出した結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "shift() は Array インスタンスのメソッドで、配列から最初の要素を取り除き、その要素を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "配列から取り除かれた要素を返します。配列が空の場合は、undefined を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "shift() メソッドは変更メソッドです。長さと this の内容を変更します。"
+        }
+      ],
+      "code": [
+        "const basket = new ReturnBasket();",
+        "basket.shelfCodes.push(\"B2\");",
+        "basket.takeNext();",
+        "basket.takeNext();",
+        "[\"B2\", \"B2\"]; // A",
+        "[\"B2\", undefined]; // B",
+        "[undefined, undefined]; // C"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "二回の戻り値を順番に並べたのはどれですか。",
+          "type": [4, 5, 6]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "two-takes-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "続けて取り出した結果の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "shift() は Array インスタンスのメソッドで、配列から最初の要素を取り除き、その要素を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "配列から取り除かれた要素を返します。配列が空の場合は、undefined を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "shift() メソッドは変更メソッドです。長さと this の内容を変更します。"
+        }
+      ],
+      "code": [
+        "const basket = new ReturnBasket();",
+        "basket.shelfCodes.push(\"B2\");",
+        "basket.takeNext();",
+        "basket.takeNext();",
+        "[\"B2\", \"B2\"]; // A",
+        "[\"B2\", undefined]; // B",
+        "[undefined, undefined]; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5]
+        },
+        {
+          "say": "A は、B2 がかごに残ると考えた結果です。",
+          "speech": "エーは、ビーにがかごに残ると考えた結果です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B では、B2 を取り除いたあとの二回目が undefined です。",
+          "speech": "ビーでは、ビーにを取り除いたあとの二回目がアンディファインドです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、一回目からかごが空だと考えた結果です。",
+          "speech": "シーは、一回目からかごが空だと考えた結果です。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-two-takes",
+      "kind": "code",
+      "role": "apply",
+      "title": "同じかごから二回取り出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "shift() は Array インスタンスのメソッドで、配列から最初の要素を取り除き、その要素を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "配列から取り除かれた要素を返します。配列が空の場合は、undefined を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "shift() メソッドは変更メソッドです。長さと this の内容を変更します。"
+        }
+      ],
+      "code": [
+        "class ReturnBasket {",
+        "  shelfCodes: string[] = [];",
+        "  takeNext(): string | undefined {",
+        "    return this.shelfCodes.shift();",
+        "  }",
+        "}",
+        "const basket = new ReturnBasket();",
+        "basket.shelfCodes.push(\"B2\");",
+        "basket.takeNext();",
+        "basket.takeNext();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "basket.takeNext()",
+            "result": "\"B2\"",
+            "note": "一回目"
+          },
+          {
+            "call": "basket.takeNext()",
+            "result": "undefined",
+            "note": "二回目"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "最初の呼び出しは、先頭の B2 を返します。",
+          "speech": "最初の呼び出しは、先頭のビーにを返します。",
+          "part": {
+            "line": 8,
+            "text": "basket.takeNext()"
+          },
+          "row": [0]
+        },
+        {
+          "say": "取り出しに使った shift で、かごの配列が空になります。",
+          "speech": "取り出しに使ったシフトで、かごの配列が空になります。",
+          "part": {
+            "line": 3,
+            "text": "shift()"
+          }
+        },
+        {
+          "say": "二回目の呼び出しは、undefined を返します。",
+          "speech": "二回目の呼び出しは、アンディファインドを返します。",
+          "part": {
+            "line": 9,
+            "text": "basket.takeNext()"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "87688621939981bfb4970b31d548bc52205b3696df5b6bc3842ef6d4afee903a"
+  }
+}

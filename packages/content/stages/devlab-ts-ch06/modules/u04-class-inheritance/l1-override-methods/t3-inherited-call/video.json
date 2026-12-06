@@ -1,0 +1,342 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`BoothUse` の `notice()` から `this.maxMinutes()` を呼び、`new QuietBooth().notice()` で `\"30 分まで\"` を表示できる。",
+    "stuck": "親に書いた notice の中では、いつも親の maxMinutes が呼ばれると思ってしまう。",
+    "points": [
+      "子の値で引き継いだメソッドを呼ぶと、その中の this は呼び出しに使った子の値を指します。"
+    ],
+    "leaveOut": ["super で親のメソッドを直接選ぶ書き方", "メソッドを取り出して別に呼び出す場合"]
+  },
+  "summary": [
+    "案内文の組み立ては親の notice に書きます。",
+    "notice の this は呼び出しに使った値を指します。",
+    "上限の数字を案内文に入れて返します。"
+  ],
+  "scenes": [
+    {
+      "id": "one-notice-format",
+      "kind": "code",
+      "role": "example",
+      "title": "通常のブースの案内",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "Note that inside a method body, it is still mandatory to access fields and other methods via this.."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "greet(name: string): string {\n    return `Hello, ${name}!`;"
+        }
+      ],
+      "code": [
+        "class BoothUse {",
+        "  maxMinutes(): number {",
+        "    return 60;",
+        "  }",
+        "  notice(): string {",
+        "    return `${this.maxMinutes()} 分まで`;",
+        "  }",
+        "}",
+        "new BoothUse().notice();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "new BoothUse().notice()",
+            "result": "60 分まで"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "図書室の受付で、利用時間の案内を作ります。",
+          "part": {
+            "line": 8,
+            "text": "notice()"
+          }
+        },
+        {
+          "say": "案内文の組み立ては親の notice に書きます。",
+          "speech": "案内文の組み立ては親のノーティスに書きます。",
+          "focus": [4, 5]
+        },
+        {
+          "say": "このメソッドは、上限の数字を案内文に入れて返します。",
+          "part": {
+            "line": 5,
+            "text": "${this.maxMinutes()}"
+          }
+        },
+        {
+          "say": "通常のブースでは、60 分までと案内します。",
+          "speech": "通常のブースでは、ろくじゅっぷんまでと案内します。",
+          "focus": [2, 8],
+          "row": [0]
+        }
+      ]
+    },
+    {
+      "id": "call-quiet-notice",
+      "kind": "code",
+      "role": "example",
+      "title": "引き継いだ案内を呼ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "A derived class has all the properties and methods of its base class, and can also define additional members."
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "Using noImplicitOverride you can ensure that the sub-classes never go out of sync, by ensuring that functions which override include the keyword override."
+        }
+      ],
+      "code": [
+        "class QuietBooth extends BoothUse {",
+        "  override maxMinutes(): number {",
+        "    return 30;",
+        "  }",
+        "}",
+        "new QuietBooth().notice();"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "QuietBooth でも親から引き継いだ notice を呼べます。",
+          "speech": "クワイエットブースでも親から引き継いだノーティスを呼べます。",
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "follow-quiet-notice",
+      "kind": "code",
+      "role": "explain",
+      "title": "子から呼ぶ案内",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "In this example, because the function was called through the obj reference, its value of this was obj rather than the class instance."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "class Derived extends Base {\n  greet(name?: string) {\n    if (name === undefined) {\n      super.greet();\n    } else {\n      console.log(`Hello, ${name.toUpperCase()}`);\n    }\n  }\n}\nconst d = new Derived();\nd.greet();\nd.greet(\"reader\");"
+        }
+      ],
+      "code": [
+        "class BoothUse {",
+        "  maxMinutes(): number {",
+        "    return 60;",
+        "  }",
+        "  notice(): string {",
+        "    return `${this.maxMinutes()} 分まで`;",
+        "  }",
+        "}",
+        "class QuietBooth extends BoothUse {",
+        "  override maxMinutes(): number {",
+        "    return 30;",
+        "  }",
+        "}",
+        "new QuietBooth().notice();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["this", "上限", "案内"]
+      },
+      "beats": [
+        {
+          "say": "notice の this は呼び出しに使った値を指します。",
+          "speech": "ノーティスのディスは呼び出しに使った値を指します。",
+          "part": {
+            "line": 5,
+            "text": "this"
+          },
+          "set": {
+            "this": "QuietBooth の値"
+          }
+        },
+        {
+          "say": "この値で maxMinutes を呼ぶと、子の処理が 30 を返します。",
+          "speech": "この値でマックスミニッツを呼ぶと、子の処理がさんじゅうを返します。",
+          "focus": [5, 10],
+          "set": {
+            "上限": "30"
+          }
+        },
+        {
+          "say": "その数字を入れた案内文は、30 分までです。",
+          "speech": "その数字を入れた案内文は、さんじゅっぷんまでです。",
+          "part": {
+            "line": 5,
+            "text": " 分まで"
+          },
+          "set": {
+            "案内": "\"30 分まで\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-quiet-notice-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "静かなブースの案内",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "A derived class has all the properties and methods of its base class, and can also define additional members."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "In this example, because the function was called through the obj reference, its value of this was obj rather than the class instance."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "class Derived extends Base {\n  greet(name?: string) {\n    if (name === undefined) {\n      super.greet();\n    } else {\n      console.log(`Hello, ${name.toUpperCase()}`);\n    }\n  }\n}\nconst d = new Derived();\nd.greet();\nd.greet(\"reader\");"
+        }
+      ],
+      "code": [
+        "new QuietBooth().notice();",
+        "// A: \"60 分まで\"",
+        "// B: notice を呼べない",
+        "// C: \"30 分まで\""
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "静かなブースでこの呼び出しをすると、結果はどうなりますか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "choose-quiet-notice-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "静かなブースの案内の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "A derived class has all the properties and methods of its base class, and can also define additional members."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "In this example, because the function was called through the obj reference, its value of this was obj rather than the class instance."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "class Derived extends Base {\n  greet(name?: string) {\n    if (name === undefined) {\n      super.greet();\n    } else {\n      console.log(`Hello, ${name.toUpperCase()}`);\n    }\n  }\n}\nconst d = new Derived();\nd.greet();\nd.greet(\"reader\");"
+        }
+      ],
+      "code": [
+        "new QuietBooth().notice();",
+        "// A: \"60 分まで\"",
+        "// B: notice を呼べない",
+        "// C: \"30 分まで\""
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [3]
+        },
+        {
+          "say": "A の 60 は、通常のブースの上限です。",
+          "speech": "エーのろくじゅうは、通常のブースの上限です。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            },
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B にある notice は、子も親から引き継いで呼べます。",
+          "speech": "ビーにあるノーティスは、子も親から引き継いで呼べます。",
+          "part": {
+            "line": 2,
+            "text": "notice"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、子が返す 30 を入れた案内です。",
+          "speech": "シーは、子が返すさんじゅうを入れた案内です。",
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "compare-notices",
+      "kind": "code",
+      "role": "apply",
+      "title": "案内文を比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "In this example, because the function was called through the obj reference, its value of this was obj rather than the class instance."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "greet(name: string): string {\n    return `Hello, ${name}!`;"
+        }
+      ],
+      "code": ["new BoothUse().notice();", "new QuietBooth().notice();"],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "new BoothUse().notice()",
+            "result": "60 分まで"
+          },
+          {
+            "call": "new QuietBooth().notice()",
+            "result": "30 分まで"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "通常のブースでは、親の上限を使った案内になります。",
+          "part": {
+            "line": 0,
+            "text": "BoothUse"
+          },
+          "row": [0]
+        },
+        {
+          "say": "静かなブースでは、子の上限を同じ書式に入れます。",
+          "part": {
+            "line": 1,
+            "text": "QuietBooth"
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "d931cb8d323b96bae1ba1dda632f6bafc54c3e31bb271bb08ed5e9911c46d025"
+  }
+}

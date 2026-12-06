@@ -1,0 +1,328 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`ShelfMarker` の `constructor(code: string)` で `this.shelfCode = code` と書き、`new ShelfMarker(\"B2\").shelfCode` を `\"B2\"` にできる。",
+    "stuck": "作るときに渡した棚番号を、どこで受け取ってどこへ入れるか分からない。",
+    "points": ["constructor で受け取った棚番号を、作成中の目印の this.shelfCode に代入します。"],
+    "leaveOut": ["引数の省略時の診断", "コンストラクタ引数とフィールドを一緒に宣言する書き方"]
+  },
+  "summary": [
+    "new のかっこの中で棚番号を渡す",
+    "constructor の引数で棚番号を受け取る",
+    "this.shelfCode に受け取った番号を入れる"
+  ],
+  "scenes": [
+    {
+      "id": "write-marker-constructor",
+      "kind": "code",
+      "role": "syntax",
+      "title": "作るときに棚番号を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-constructor",
+          "quote": "コンストラクタはクラスをnewしたときに実行される関数です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "constructor(personName: string) {\n    this.name = personName;\n  }\n}\nconst alice = new Person(\"Alice\");"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "コンストラクタに引数を持たせれば、フィールドの値を動的に指定できるようにもできます。"
+        }
+      ],
+      "code": [
+        "class ShelfMarker {",
+        "  shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "new ShelfMarker(\"B2\");"
+      ],
+      "show": [0, 1, 5],
+      "beats": [
+        {
+          "say": "今回は、目印を作るときに棚番号 B2 を指定します。",
+          "speech": "今回は、目印を作るときに棚番号ビーにを指定します。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "\"B2\""
+          }
+        },
+        {
+          "say": "渡した棚番号を、引数の code で受け取ります。",
+          "speech": "渡した棚番号を、引数のコードで受け取ります。",
+          "type": [2, 3, 4],
+          "part": {
+            "line": 2,
+            "text": "code: string"
+          }
+        },
+        {
+          "say": "new したときに動くこの処理をコンストラクタと呼びます。",
+          "speech": "ニューしたときに動くこの処理をコンストラクタと呼びます。",
+          "part": {
+            "line": 2,
+            "text": "constructor"
+          },
+          "term": {
+            "text": "コンストラクタ",
+            "note": "new したときに動く処理"
+          }
+        }
+      ]
+    },
+    {
+      "id": "assign-building-marker",
+      "kind": "code",
+      "role": "explain",
+      "title": "作成中の目印に代入",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "this で作成されるオブジェクトにアクセスしたり"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "class ShelfMarker {",
+        "  shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "new ShelfMarker(\"B2\");"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["code", "shelfCode"]
+      },
+      "beats": [
+        {
+          "say": "右辺の code には、渡された B2 が入っています。",
+          "speech": "右辺のコードには、渡されたビーにが入っています。",
+          "part": {
+            "line": 3,
+            "text": "code"
+          },
+          "set": {
+            "code": "\"B2\""
+          }
+        },
+        {
+          "say": "このコンストラクタの this は、作成中の目印を指します。",
+          "speech": "このコンストラクタのディスは、作成中の目印を指します。",
+          "part": {
+            "line": 3,
+            "text": "this"
+          },
+          "term": {
+            "text": "this",
+            "ruby": "ディス",
+            "note": "ここでは作成中の目印"
+          }
+        },
+        {
+          "say": "左辺は、その目印の棚番号を入れる場所です。",
+          "part": {
+            "line": 3,
+            "text": "this.shelfCode"
+          }
+        },
+        {
+          "say": "代入すると、目印の shelfCode に B2 が入ります。",
+          "speech": "代入すると、目印のシェルフコードにビーにが入ります。",
+          "focus": [3],
+          "set": {
+            "shelfCode": "\"B2\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-marker-assignment-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚番号の保存先",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        }
+      ],
+      "code": [
+        "constructor(code: string) {",
+        "  // A",
+        "  this.shelfCode = code;",
+        "  // B",
+        "  this.shelfCode = \"A3\";",
+        "  // C",
+        "  code = \"B2\";",
+        "}"
+      ],
+      "show": [0, 7],
+      "think": 5,
+      "beats": [
+        {
+          "say": "受け取った棚番号を目印に入れる行はどれですか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-marker-assignment-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "引数を入れる代入",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "コンストラクタに引数を持たせれば、フィールドの値を動的に指定できるようにもできます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "constructor(code: string) {",
+        "  // A",
+        "  this.shelfCode = code;",
+        "  // B",
+        "  this.shelfCode = \"A3\";",
+        "  // C",
+        "  code = \"B2\";",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "A は、引数 code の値を目印のフィールドに入れます。",
+          "speech": "エーは、引数コードの値を目印のフィールドに入れます。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 2,
+            "text": "= code"
+          }
+        },
+        {
+          "say": "B は、目印に固定の A3 を入れます。",
+          "speech": "ビーは、目印に固定のエーさんを入れます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 4,
+            "text": "\"A3\""
+          }
+        },
+        {
+          "say": "C が書き換えるのは、引数の code です。",
+          "speech": "シーが書き換えるのは、引数のコードです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 6,
+            "text": "code"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-specified-shelf-codes",
+      "kind": "code",
+      "role": "apply",
+      "title": "指定した棚番号を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "コンストラクタに引数を持たせれば、フィールドの値を動的に指定できるようにもできます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        }
+      ],
+      "code": [
+        "class ShelfMarker {",
+        "  shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "new ShelfMarker(\"B2\").shelfCode;",
+        "new ShelfMarker(\"A3\").shelfCode;"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "new ShelfMarker(\"B2\").shelfCode",
+            "result": "\"B2\""
+          },
+          {
+            "call": "new ShelfMarker(\"A3\").shelfCode",
+            "result": "\"A3\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "B2 を渡した目印からは、B2 が読めます。",
+          "speech": "ビーにを渡した目印からは、ビーにが読めます。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": ".shelfCode"
+          },
+          "row": [0]
+        },
+        {
+          "say": "A3 を渡して作ると、その目印からは A3 が読めます。",
+          "speech": "エーさんを渡して作ると、その目印からはエーさんが読めます。",
+          "type": [7],
+          "part": {
+            "line": 7,
+            "text": "\"A3\""
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "cae65ae19144b534231f6e78ee55d4e3845641e6278a6284b6ad8207227a553d"
+  }
+}

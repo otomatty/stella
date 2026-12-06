@@ -1,9 +1,151 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch06/u02-access-modifiers@4",
-  "contentHash": "6bc3d426b088e722eb77182209914b05c174572b0065f72124aab01abcc01dbb",
+  "unitId": "devlab-ts-ch06/u02-access-modifiers@6",
+  "contentHash": "570f8c7a722715f65271d8e657d21b54abec8bedd15b3ba350a8d68329190571",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-member-access/t1-readonly-field/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-typescriptbook-object-oriented-class-access-modifiers"
+      ],
+      "usedFor": "スライドと絵コンテで参照。コンストラクタでの初期化と、作成後の読み取り専用フィールドへの再代入を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-member-access/t2-private-field/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-access-modifiers",
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptlang-handbook-parameter-properties-20261206",
+        "SRC-typescriptbook-object-oriented-class-methods"
+      ],
+      "usedFor": "スライドと絵コンテで参照。アクセス修飾子の省略時の扱いと、内部のフィールドを公開メソッドで使う形を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-member-access/t3-parameter-property/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-constructor-shorthand",
+        "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+        "SRC-typescriptlang-handbook-parameter-properties-20261206",
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-typescriptbook-object-oriented-class-access-modifiers"
+      ],
+      "usedFor": "スライドと絵コンテで参照。コンストラクタ引数の位置でフィールドを宣言して初期化する形を、通常の宣言と対応させて説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-member-access/t4-copy-on-entry/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "スライドと絵コンテで参照。受け取った配列への追加と、スプレッド構文で作った保存用の配列の変化を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-member-access/t5-copy-on-exit/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-typescriptbook-object-oriented-class-access-modifiers",
+        "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "スライドと絵コンテで参照。内部の配列を直接返す場合と、コピーを返す場合で、呼び出し側の追加が記録に及ぼす違いを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-access-boundaries/t1-extend-class/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-class-inheritance",
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-mdn-js-class-constructor-20261206",
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-typescriptlang-handbook-overriding-methods-20261206",
+        "SRC-typescriptbook-object-oriented-class-access-modifiers"
+      ],
+      "usedFor": "スライドと絵コンテで参照。extends の最小形と、コンストラクタを省略した子の初期化を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-access-boundaries/t2-protected-field/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-access-modifiers",
+        "SRC-typescriptbook-object-oriented-class-class-inheritance",
+        "SRC-mdn-js-class-constructor-20261206",
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-typescriptbook-object-oriented-class-fields"
+      ],
+      "usedFor": "スライドと絵コンテで参照。protected のアクセス範囲と、子のメソッドを通じた公開を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-access-boundaries/t3-validate-initial-value/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-throw-20261201"
+      ],
+      "usedFor": "スライドと絵コンテで参照。コンストラクタで初期値を検証し、例外を投げる分岐とフィールドを初期化する分岐を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-member-access/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+        "SRC-typescriptbook-object-oriented-class-access-modifiers",
+        "SRC-typescriptbook-object-oriented-class-constructor-shorthand",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-typescriptlang-handbook-parameter-properties-20261206"
+      ],
+      "usedFor": "フィールドの再代入、公開範囲、引数でのフィールド宣言、配列を受け取る時と返す時のコピーを確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-access-boundaries/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-class-inheritance",
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-typescriptbook-object-oriented-class-access-modifiers",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-class-constructor-20261206"
+      ],
+      "usedFor": "子クラスの初期化、protected の読み取り範囲、作成時の入力検証を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q02/README.md",
       "environmentRef": "ts-test-02@1",

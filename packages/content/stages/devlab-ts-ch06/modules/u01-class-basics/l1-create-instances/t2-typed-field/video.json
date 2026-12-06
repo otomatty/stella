@@ -1,0 +1,293 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`ShelfMarker` に `shelfCode: string = \"A3\"` と書き、`new ShelfMarker().shelfCode` から `\"A3\"` を読める。",
+    "stuck": "目印を作るときに棚番号を持たせたいが、クラスのどこに名前・型・初期値を書くか分からない。",
+    "points": ["クラスに書いたフィールドの初期値は、作ったインスタンスから読めます。"],
+    "leaveOut": ["フィールドの型推論", "コンストラクタでの初期化"]
+  },
+  "summary": [
+    "クラスの中にフィールドの名前と型を書く",
+    "等号の右の値がインスタンスを作るときに入る",
+    "ドットに続けてフィールド名を書くと値を読める"
+  ],
+  "scenes": [
+    {
+      "id": "declare-shelf-code",
+      "kind": "code",
+      "role": "syntax",
+      "title": "棚の目印の宣言",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "name: string;"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "x: number = 0;"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "TypeScriptでは、初期化子(initializer)を使うとインスタンスのフィールドの初期値を指定できます。"
+        }
+      ],
+      "code": ["class ShelfMarker {", "  shelfCode: string = \"A3\";", "}"],
+      "show": [0, 2],
+      "beats": [
+        {
+          "say": "目印に持たせる棚番号に shelfCode と名前を付けます。",
+          "speech": "目印に持たせる棚番号にシェルフコードと名前を付けます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "shelfCode"
+          }
+        },
+        {
+          "say": "インスタンスが値を持つ項目をフィールドと呼びます。",
+          "focus": [1],
+          "term": {
+            "text": "フィールド",
+            "note": "インスタンスが持つ項目"
+          }
+        },
+        {
+          "say": "名前に続く string は、棚番号の型です。",
+          "speech": "名前に続くストリングは、棚番号の型です。",
+          "part": {
+            "line": 1,
+            "text": ": string"
+          }
+        },
+        {
+          "say": "等号の右の A3 が、目印を作ったときに入る値です。",
+          "speech": "等号の右のエーさんが、目印を作ったときに入る値です。",
+          "part": {
+            "line": 1,
+            "text": "= \"A3\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-field-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚番号を持たせる行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子はフィールド名の右に= 値と書きます。"
+        }
+      ],
+      "code": [
+        "// A",
+        "shelfCode: string;",
+        "// B",
+        "shelfCode: string = \"B2\";",
+        "// C",
+        "shelfCode: string = \"A3\";"
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "クラスの中のどの行に、棚番号 A3 の初期値がありますか。",
+          "speech": "クラスの中のどの行に、棚番号エーさんの初期値がありますか。",
+          "type": [0, 1, 2, 3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-field-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "初期値の読み方",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子はフィールド名の右に= 値と書きます。"
+        }
+      ],
+      "code": [
+        "// A",
+        "shelfCode: string;",
+        "// B",
+        "shelfCode: string = \"B2\";",
+        "// C",
+        "shelfCode: string = \"A3\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [4, 5]
+        },
+        {
+          "say": "A は型まで書いてあり、初期値は指定していません。",
+          "speech": "エーは型まで書いてあり、初期値は指定していません。",
+          "focus": [0, 1],
+          "part": {
+            "line": 1,
+            "text": ": string"
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            },
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、等号の右の B2 が初期値です。",
+          "speech": "ビーは、等号の右のビーにが初期値です。",
+          "focus": [2, 3],
+          "part": {
+            "line": 3,
+            "text": "\"B2\""
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、等号の右に初期値の A3 があります。",
+          "speech": "シーは、等号の右に初期値のエーさんがあります。",
+          "focus": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "\"A3\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-created-marker",
+      "kind": "code",
+      "role": "apply",
+      "title": "目印から棚番号を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "const alice = new Person();"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        }
+      ],
+      "code": [
+        "class ShelfMarker {",
+        "  shelfCode: string = \"A3\";",
+        "}",
+        "const marker = new ShelfMarker();",
+        "marker.shelfCode;"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "values",
+        "items": ["shelfCode", "読んだ値"]
+      },
+      "beats": [
+        {
+          "say": "new で、返却本を仕分ける棚の目印を作ります。",
+          "speech": "ニューで、返却本を仕分ける棚の目印を作ります。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "new ShelfMarker()"
+          }
+        },
+        {
+          "say": "作った目印の shelfCode に、初期値の A3 が入ります。",
+          "speech": "作った目印のシェルフコードに、初期値のエーさんが入ります。",
+          "part": {
+            "line": 1,
+            "text": "\"A3\""
+          },
+          "set": {
+            "shelfCode": "\"A3\""
+          }
+        },
+        {
+          "say": "目印の変数にドットとフィールド名を続けて、A3 を読みます。",
+          "speech": "目印の変数にドットとフィールド名を続けて、エーさんを読みます。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": ".shelfCode"
+          },
+          "set": {
+            "読んだ値": "\"A3\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "create-and-read-marker",
+      "kind": "code",
+      "role": "apply",
+      "title": "作成と読み出し",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        }
+      ],
+      "code": [
+        "class ShelfMarker {",
+        "  shelfCode: string = \"A3\";",
+        "}",
+        "new ShelfMarker().shelfCode;"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "new ShelfMarker().shelfCode",
+            "result": "\"A3\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "目印を作る式に続けて、フィールド名も書けます。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "new ShelfMarker()"
+          }
+        },
+        {
+          "say": "この式でも、作った目印の棚番号 A3 を読めます。",
+          "speech": "この式でも、作った目印の棚番号エーさんを読めます。",
+          "part": {
+            "line": 3,
+            "text": ".shelfCode"
+          },
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "d35f8d98ae53377a9331eeed62abd2b5b33f32571e9bcac713f31e2772ad92c1"
+  }
+}

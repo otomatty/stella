@@ -14,6 +14,8 @@
     "preview:build": "bun run --filter=@stella/web build && bun run --filter=@stella/web preview",
     "typecheck": "bun --filter '@stella/*' typecheck && bun run --cwd apps/vscode typecheck",
     "test": "vitest run",
+    "book": "bun run packages/shared/scripts/book-package-cli.ts",
+    "book:bundle": "bun run packages/shared/scripts/build-book-skill.ts",
     "test:coverage": "vitest run --coverage",
     "content:check": "bun run --filter=@stella/content check:ci",
     "content:upload:remote": "bun run --filter=@stella/content upload:remote",
@@ -39,6 +41,7 @@
     "db:seed": "bun run --filter=@stella/api db:seed",
     "db:seed:remote:content": "bun run --filter=@stella/api db:seed:remote:content",
     "skills:install": "node scripts/install-skill.mjs",
+    "skills:pack": "bun run packages/shared/scripts/pack-skill.ts",
     "tutorials": "bun run --cwd apps/web tutorials",
     "tutorials:vscode": "bun run --cwd apps/web tutorials:vscode",
     "tutorials:check": "bun run --cwd apps/web tutorials:check"

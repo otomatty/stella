@@ -24,12 +24,6 @@ export interface SourceRecord {
   language: string;
   documentVersion: { kind: "rolling" | "fixed"; revision: string | null };
   checkedAt: string;
-  review: {
-    status: "draft" | "approved";
-    reviewer: string | null;
-    reviewedAt: string | null;
-    scope: string | null;
-  };
   book?: { isbn: string; year: number; edition: string; pages: string; textChecked: boolean };
 }
 export interface SourceUse {
@@ -41,7 +35,6 @@ export interface SourceUse {
   usedFor: string;
   authorship: "original" | "original-exercise" | "summary" | "quotation" | "adapted";
   reuse: "original" | "concept-reference" | "quote" | "reprint" | "adapt-code" | "adapt-diagram";
-  reviewStatus: "draft" | "approved";
   attribution?: {
     text: string;
     creator: string;
@@ -99,11 +92,6 @@ function date(raw: unknown, at: string): string {
   if (!isCalendarDate(value)) throw new Error(`${at}: YYYY-MM-DD の日付が必要です`);
   return value;
 }
-function status(raw: unknown): "draft" | "approved" {
-  if (raw !== "draft" && raw !== "approved")
-    throw new Error("review.status: draft / approved が必要です");
-  return raw;
-}
 export function parseSourceRegistry(raw: unknown): Map<string, SourceRecord> {
   const registry = object(raw, "sources/registry.json");
   if (registry.schemaVersion !== "2.1" || !Array.isArray(registry.sources))
@@ -130,8 +118,6 @@ export function parseSourceRegistry(raw: unknown): Map<string, SourceRecord> {
       ].includes(String(row.kind))
     )
       throw new Error(`${id}: 根拠にできる資料の kind が必要です`);
-    const review = object(row.review, `${id}.review`);
-    const reviewStatus = status(review.status);
     const source: SourceRecord = {
       id,
       title: text(row.title, `${id}.title`),
@@ -150,13 +136,6 @@ export function parseSourceRegistry(raw: unknown): Map<string, SourceRecord> {
               ? null
               : text(version.revision, `${id}.revision`),
       },
-      review: {
-        status: reviewStatus,
-        reviewer: reviewStatus === "approved" ? text(review.reviewer, `${id}.reviewer`) : null,
-        reviewedAt:
-          reviewStatus === "approved" ? date(review.reviewedAt, `${id}.reviewedAt`) : null,
-        scope: reviewStatus === "approved" ? text(review.scope, `${id}.scope`) : null,
-      },
     };
     if (source.kind === "book") {
       const book = object(row.book, `${id}.book`);
@@ -173,8 +152,6 @@ export function parseSourceRegistry(raw: unknown): Map<string, SourceRecord> {
         pages: text(book.pages, "ページ"),
         textChecked: book.textChecked,
       };
-      if (reviewStatus === "approved" && !source.book.textChecked)
-        throw new Error(`${id}: 書籍本文の未確認`);
     }
     sources.set(id, source);
   }
@@ -224,7 +201,6 @@ export function parseUnitReferences(raw: unknown): UnitReferences {
       usedFor: text(use.usedFor, "usedFor"),
       authorship,
       reuse,
-      reviewStatus: status(use.reviewStatus),
     };
     if (use.environmentRef !== undefined) {
       if (

@@ -20,11 +20,13 @@
   "problems": [
     {
       "id": "q04-inheritance-drill",
-      "title": "クラスの継承（ドリル）"
+      "title": "クラスの継承（ドリル）",
+      "after": "4-2-3"
     },
     {
       "id": "q04-inheritance",
-      "title": "クラスの継承（応用問題）"
+      "title": "クラスの継承（応用問題）",
+      "after": "4-2-3"
     }
   ],
   "submit": {

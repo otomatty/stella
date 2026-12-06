@@ -119,7 +119,7 @@
           "titleJa": "アプリケーション境界とサーフェスごとの動作",
           "summaryJa": "利用する画面や API ごとに指示とデータの通り道をたどり、セッションの分け方と入出力の形式を決める。",
           "mockTarget": 3,
-          "topics": ["2-7-1", "2-7-2", "2-7-3", "2-7-4", "2-7-5"],
+          "topics": ["2-7-1", "2-7-2", "2-7-3", "2-7-4", "2-7-5", "10-1-1"],
           "problems": [
             "claude-developer-foundations/m2-messages-api/messages-api#q07-01-build-request"
           ]
@@ -297,7 +297,7 @@
           "titleJa": "プロンプトの改訂",
           "summaryJa": "期待と異なる出力を手がかりに指示の置き場所や例を見直し、以前できていたことも引き続きできるか確かめる。",
           "mockTarget": 2,
-          "topics": ["2-1-2", "3-1-1", "3-1-2", "3-1-3", "3-1-4", "7-2-2", "3-1-5"],
+          "topics": ["2-1-2", "3-1-1", "3-1-2", "3-1-3", "3-1-4", "7-2-1", "7-2-2", "3-1-5"],
           "problems": [
             "claude-developer-foundations/m3-prompt-and-output/prompt-and-output#q01-01-build-tagged-prompt",
             "claude-developer-foundations/m3-prompt-and-output/prompt-and-output#q01-02-read-tag"

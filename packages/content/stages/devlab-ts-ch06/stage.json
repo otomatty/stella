@@ -8,7 +8,7 @@
   "tenantId": "ses",
   "audience": "granted",
   "prerequisites": ["devlab-ts-ch05"],
-  "plannedHours": 8.5,
+  "plannedHours": 13.75,
   "environment": "ts-test-01",
   "canDo": "クラスを使い、テストと型の確認が通るコードを書けます。",
   "theme": "開発ラボG の選考",

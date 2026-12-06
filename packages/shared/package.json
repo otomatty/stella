@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./books/book-package": "./src/books/book-package.ts",
+    "./books/book-preview": "./src/books/book-preview.ts",
     "./progress/stage-progress": "./src/progress/stage-progress.ts",
     "./stage-grants/types": "./src/stage-grants/types.ts",
     "./cms/certificate-achievement": "./src/cms/certificate-achievement.ts",

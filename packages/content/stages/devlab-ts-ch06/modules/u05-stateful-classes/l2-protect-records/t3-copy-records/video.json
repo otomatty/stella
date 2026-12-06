@@ -1,0 +1,435 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`ShelfAudit` から `this.auditRows.map((row) => ({ ...row }))` で一覧を返し、受け取った行の `aisle` を 9 に変えても内部の値が 3 のままだと確かめられる。",
+    "stuck": "一覧の配列だけをコピーしても、中の行を変えると棚の点検記録まで変わる。",
+    "points": ["map とオブジェクトのスプレッド構文で、返す配列と中の行を新しく作ります。"],
+    "leaveOut": ["入れ子になったオブジェクトの複製方法"]
+  },
+  "summary": [
+    "配列だけをコピーすると、中の行を共有します。",
+    "map では、行ごとのコピーを新しい配列に入れます。",
+    "掲示の通路番号を 9 に変えても、点検記録は 3 のままです。"
+  ],
+  "scenes": [
+    {
+      "id": "audit-row-to-copy",
+      "kind": "code",
+      "role": "example",
+      "title": "棚の点検記録",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+        }
+      ],
+      "code": [
+        "type AuditRow = { shelf: string; aisle: number };",
+        "class ShelfAudit {",
+        "  private readonly auditRows: AuditRow[] = [",
+        "    { shelf: \"B2\", aisle: 3 },",
+        "  ];",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["点検記録の aisle"]
+      },
+      "beats": [
+        {
+          "say": "図書室で、棚 B2 の点検記録を残します。",
+          "speech": "図書室で、棚ビーツーの点検記録を残します。",
+          "part": {
+            "line": 3,
+            "text": "shelf: \"B2\""
+          }
+        },
+        {
+          "say": "点検した棚の通路番号は 3 です。",
+          "speech": "点検した棚の通路番号はさんです。",
+          "part": {
+            "line": 3,
+            "text": "aisle: 3"
+          },
+          "set": {
+            "点検記録の aisle": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "copy-array-only",
+      "kind": "code",
+      "role": "example",
+      "title": "配列だけをコピー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "浅いコピーで複製できるのは、1層目の要素だけです。配列の中に配列が入っている場合は、2層目より深くにある配列は、元の配列のものと値を共有します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "オブジェクトの中にオブジェクトが入っている場合は、2層目より深くにあるオブジェクトは、元のオブジェクトのものと値を共有します。"
+        }
+      ],
+      "code": [
+        "type AuditRow = { shelf: string; aisle: number };",
+        "class ShelfAudit {",
+        "  private readonly auditRows: AuditRow[] = [",
+        "    { shelf: \"B2\", aisle: 3 },",
+        "  ];",
+        "  list(): AuditRow[] {",
+        "    return [...this.auditRows];",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["点検記録の aisle", "掲示用の aisle"]
+      },
+      "beats": [
+        {
+          "say": "掲示に使う list で、まず配列だけをコピーします。",
+          "speech": "掲示に使うリストで、まず配列だけをコピーします。",
+          "part": {
+            "line": 6,
+            "text": "[...this.auditRows]"
+          },
+          "set": {
+            "掲示用の aisle": "3",
+            "点検記録の aisle": "3"
+          }
+        },
+        {
+          "say": "配列が別でも、この書き方では中の行を共有します。",
+          "part": {
+            "line": 6,
+            "text": "this.auditRows"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-shared-row",
+      "kind": "code",
+      "role": "example",
+      "title": "書き換えが内部にも届く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "浅いコピーで複製できるのは、1層目の要素だけです。配列の中に配列が入っている場合は、2層目より深くにある配列は、元の配列のものと値を共有します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "console.log(backup[1]); // 変更の影響あり"
+        }
+      ],
+      "code": [
+        "const audit = new ShelfAudit();",
+        "const noticeRows = audit.list();",
+        "for (const row of noticeRows) {",
+        "  row.aisle = 9;",
+        "}",
+        "noticeRows[0]?.aisle;",
+        "audit.list()[0]?.aisle;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["点検記録の aisle", "掲示用の aisle"]
+      },
+      "beats": [
+        {
+          "say": "掲示用の一覧を noticeRows に受け取ります。",
+          "speech": "掲示用の一覧をノーティスローズに受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "audit.list()"
+          },
+          "set": {
+            "点検記録の aisle": "3",
+            "掲示用の aisle": "3"
+          }
+        },
+        {
+          "say": "掲示用の通路番号を 9 に変えます。",
+          "speech": "掲示用の通路番号をきゅうに変えます。",
+          "part": {
+            "line": 3,
+            "text": "row.aisle = 9"
+          },
+          "set": {
+            "点検記録の aisle": "9",
+            "掲示用の aisle": "9"
+          }
+        },
+        {
+          "say": "一覧を取り直しても、通路番号が 9 になります。",
+          "speech": "一覧を取り直しても、通路番号がきゅうになります。",
+          "part": {
+            "line": 6,
+            "text": "audit.list()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "copy-each-row",
+      "kind": "code",
+      "role": "syntax",
+      "title": "行ごとにコピー",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文で作成されたコピーは、元のオブジェクトとは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "浅いコピーで複製できるのは、1層目のプロパティだけです。"
+        }
+      ],
+      "code": [
+        "type AuditRow = { shelf: string; aisle: number };",
+        "class ShelfAudit {",
+        "  private readonly auditRows: AuditRow[] = [",
+        "    { shelf: \"B2\", aisle: 3 },",
+        "  ];",
+        "  list(): AuditRow[] {",
+        "    return this.auditRows.map((row) => ({ ...row }));",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 7, 8],
+      "beats": [
+        {
+          "say": "list で返す式を変えます。",
+          "speech": "リストで返す式を変えます。",
+          "type": [6],
+          "focus": [6]
+        },
+        {
+          "say": "map は記録を一行ずつ row に渡します。",
+          "speech": "マップは記録をいちぎょうずつロウに渡します。",
+          "part": {
+            "line": 6,
+            "text": "(row)"
+          }
+        },
+        {
+          "say": "スプレッド構文で、その行のコピーを作ります。",
+          "part": {
+            "line": 6,
+            "text": "{ ...row }"
+          }
+        },
+        {
+          "say": "map は行のコピーを新しい配列に入れます。",
+          "speech": "マップは行のコピーを新しい配列に入れます。",
+          "part": {
+            "line": 6,
+            "text": ".map"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-list-copy-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "行も新しく作る式",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "浅いコピーで複製できるのは、1層目の要素だけです。配列の中に配列が入っている場合は、2層目より深くにある配列は、元の配列のものと値を共有します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文で作成されたコピーは、元のオブジェクトとは異なる実体を持ちます。"
+        }
+      ],
+      "code": [
+        "  list(): AuditRow[] {",
+        "    return [...this.auditRows]; // A",
+        "    return this.auditRows.map((row) => ({ ...row })); // B",
+        "    return this.auditRows; // C",
+        "  }"
+      ],
+      "show": [0, 4],
+      "think": 5,
+      "beats": [
+        {
+          "say": "配列も中の行も新しくする式はどれでしょうか。",
+          "type": [1, 2, 3],
+          "speech": "はいれつもなかのぎょうもあたらしくするしきはどれでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "choose-list-copy-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "答えと選択肢",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "浅いコピーで複製できるのは、1層目の要素だけです。配列の中に配列が入っている場合は、2層目より深くにある配列は、元の配列のものと値を共有します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文で作成されたコピーは、元のオブジェクトとは異なる実体を持ちます。"
+        }
+      ],
+      "code": [
+        "  list(): AuditRow[] {",
+        "    return [...this.auditRows]; // A",
+        "    return this.auditRows.map((row) => ({ ...row })); // B",
+        "    return this.auditRows; // C",
+        "  }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [2]
+        },
+        {
+          "say": "A は配列が新しくなっても、中の行は共有します。",
+          "speech": "エーは配列が新しくなっても、中の行は共有します。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は新しい配列に、行のコピーを入れます。",
+          "speech": "ビーは新しい配列に、行のコピーを入れます。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は点検記録の配列をそのまま返します。",
+          "speech": "シーは点検記録の配列をそのまま返します。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-copied-row",
+      "kind": "code",
+      "role": "apply",
+      "title": "掲示と点検記録を比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文で作成されたコピーは、元のオブジェクトとは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "浅いコピーで複製できるのは、1層目のプロパティだけです。"
+        }
+      ],
+      "code": [
+        "const audit = new ShelfAudit();",
+        "const noticeRows = audit.list();",
+        "for (const row of noticeRows) {",
+        "  row.aisle = 9;",
+        "}",
+        "noticeRows[0]?.aisle;",
+        "audit.list()[0]?.aisle;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["点検記録の aisle", "掲示用の aisle"]
+      },
+      "beats": [
+        {
+          "say": "通路番号が 3 の点検記録で試し直します。",
+          "part": {
+            "line": 0,
+            "text": "new ShelfAudit()"
+          },
+          "set": {
+            "点検記録の aisle": "3",
+            "掲示用の aisle": "​"
+          },
+          "speech": "通路番号がさんの点検記録で試し直します。"
+        },
+        {
+          "say": "今度は、行もコピーした一覧を受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "audit.list()"
+          },
+          "set": {
+            "掲示用の aisle": "3"
+          }
+        },
+        {
+          "say": "先ほどと同じように、掲示用の通路番号を変えます。",
+          "part": {
+            "line": 3,
+            "text": "row.aisle = 9"
+          },
+          "set": {
+            "掲示用の aisle": "9"
+          }
+        },
+        {
+          "say": "掲示用の通路番号は 9 です。",
+          "speech": "掲示用の通路番号はきゅうです。",
+          "focus": [5]
+        },
+        {
+          "say": "一覧を取り直すと、点検記録は 3 のままです。",
+          "speech": "一覧を取り直すと、点検記録はさんのままです。",
+          "part": {
+            "line": 6,
+            "text": "audit.list()"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "7528d18734c13cec6a631fd31eef70adbee77f30b6db8d4dc8c3b3a8f3ece547"
+  }
+}

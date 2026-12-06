@@ -20,11 +20,13 @@
   "problems": [
     {
       "id": "q03-interface-drill",
-      "title": "インターフェース（ドリル）"
+      "title": "インターフェース（ドリル）",
+      "after": "3-2-2"
     },
     {
       "id": "q03-interface",
-      "title": "インターフェース（応用問題）"
+      "title": "インターフェース（応用問題）",
+      "after": "3-2-3"
     }
   ],
   "submit": {
