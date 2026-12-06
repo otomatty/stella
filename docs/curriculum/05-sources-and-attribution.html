@@ -508,7 +508,7 @@
 </tr>
 <tr>
 <td>確認記録</td>
-<td>内容確認日、確認者、確認範囲、リンク確認、レビュー状態</td>
+<td>内容確認日、リンク確認</td>
 </tr>
 </tbody></table>
 </div><p>学習者の画面では、まず「何を確認する資料か」「読む場所」を見せ、詳細な管理項目は参照元の詳細に置く。WebViewでも通常のWeb画面でも同じ参照元を表示し、配布・印刷した教材にも一覧を含める。</p>
@@ -547,8 +547,7 @@
       &quot;kind&quot;: &quot;explanation&quot;,
       &quot;language&quot;: &quot;en&quot;,
       &quot;documentVersion&quot;: { &quot;kind&quot;: &quot;rolling&quot;, &quot;revision&quot;: null },
-      &quot;checkedAt&quot;: &quot;2026-10-04&quot;,
-      &quot;review&quot;: { &quot;status&quot;: &quot;draft&quot;, &quot;reviewer&quot;: null, &quot;reviewedAt&quot;: null }
+      &quot;checkedAt&quot;: &quot;2026-10-04&quot;
     }
   ]
 }</code></pre><pre><code class="language-json">{
@@ -561,13 +560,12 @@
       &quot;sourceRefs&quot;: [&quot;SRC-mdn-label-20261004&quot;],
       &quot;usedFor&quot;: &quot;ラベルと入力の関連付けという受入条件&quot;,
       &quot;authorship&quot;: &quot;original-exercise&quot;,
-      &quot;reuse&quot;: &quot;concept-reference&quot;,
-      &quot;reviewStatus&quot;: &quot;draft&quot;
+      &quot;reuse&quot;: &quot;concept-reference&quot;
     }
   ]
 }</code></pre><p>上例は資料と課題の対応を示す最小例である。Reactの状態や参考コードを説明する実単元では、その参照も追加する。environmentRefの参照先には、package.json・lockfile・Node.js・Router・OS・ブラウザ等の対象と確認環境を登録する。環境レコードのない参照は公開できない。</p>
 <p>引用、転載、改変のレコードには、対象範囲、原作者、条件のURL、確認日、必要な帰属表示と教材上の表示位置を追加する。書籍レコードにはISBN、刊行年、版、章・節、ページ、本文を確認した記録を追加する。独自の実験を根拠にする場合は実験ID、コード、入力、結果、環境、日時を記録し、結果を一般仕様と断定しない。</p>
-<p>学習者へ渡す公開データと教材の出力には、資料名、作成者、参照箇所、URL、確認日、対象環境、利用方法、必要な帰属表示を含める。講師の内部レビュー記録と、学習者に必要な出典を分ける。講師用解答や非公開の評価素材が参照元のリンクから漏れないようにする。</p>
+<p>学習者へ渡す公開データと教材の出力には、資料名、作成者、参照箇所、URL、確認日、対象環境、利用方法、必要な帰属表示を含める。講師用解答や非公開の評価素材が参照元のリンクから漏れないようにする。</p>
 <h2 id="section-11">9 公開前の確認と更新</h2><p>LXPの公開操作と教材ビルドに、次の検証を追加する。</p>
 <div class="table-scroll"><table>
 <thead>

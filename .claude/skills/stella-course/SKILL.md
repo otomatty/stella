@@ -50,7 +50,7 @@ modules/<unit>/
 
 - まとめ (`doc.md`) は廃止しました (#278)。
 - `unit.json` は `plannedHours`、`skills.uses` / `skills.assesses`、`reuses`。スキル ID は `skills.json` に `{ id, title }` で足してから指します。ログインなしで読める単元 (`public: true`) には課題を置けません。
-- `references.json` は参照元の使用箇所です。新形式は参照元の記録・整合性の検査が初回公開から必須です。台帳の作り方、`unitId` の版、`contentHash` は `SOURCE_GUIDE.md`。課題や本文を足したら、版を上げ、参照元を確かめ直し、`bun run --filter=@stella/content hash:unit -- <ステージ>/<単元>` の指紋を `contentHash` に書きます。資料の `review.status` と使用箇所の `reviewStatus` は `draft` と書きます。単元の参照元は、単元の最後のテキストレッスンの末尾に出ます。テキストレッスンが無いときは、最後のスライドの末尾に出ます。
+- `references.json` は参照元の使用箇所です。新形式は参照元の記録・整合性の検査が初回公開から必須です。台帳の作り方、`unitId` の版、`contentHash` は `SOURCE_GUIDE.md`。課題や本文を足したら、版を上げ、参照元を確かめ直し、`bun run --filter=@stella/content hash:unit -- <ステージ>/<単元>` の指紋を `contentHash` に書きます。単元の参照元は、単元の最後のテキストレッスンの末尾に出ます。テキストレッスンが無いときは、最後のスライドの末尾に出ます。
 - 参照元の ID 自体は `sources/registry.json`。技術のトップページだけを根拠にしないでください。
 - 語彙台帳 (`slides.md` の `introduces` / `requires`) は学習順に検査されます。未導入の語が要るなら、語を足すよりトピックの順を直します。
 

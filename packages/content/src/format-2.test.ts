@@ -26,15 +26,12 @@ function fixture() {
   return root;
 }
 describe("format 2 の教材", () => {
-  it("固定 fixture の承認した内容の指紋が一致し、教材パイプラインの入力には含まれない", () => {
+  it("固定 fixture の指紋が一致し、教材パイプラインの入力には含まれない", () => {
     const root = fixture();
     for (const unitId of ["m0-first-page", "u00-start"]) {
       const unit = join(root, "stages/dev-env-basics/modules", unitId);
       const refs = JSON.parse(readFileSync(join(unit, "references.json"), "utf8"));
       expect(refs.contentHash).toBe(unitContentHash(unit));
-      expect(
-        refs.uses.every((use: { reviewStatus: string }) => use.reviewStatus === "approved"),
-      ).toBe(true);
     }
     const fixturePath = "packages/content/src/__fixtures__/format2-sample";
     expect(

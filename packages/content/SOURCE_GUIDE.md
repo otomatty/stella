@@ -9,10 +9,9 @@
    版の診断の課題のように、単元の既定と異なる環境の課題を同じ単元に置く場合は、`uses` の各項目に任意の `environmentRef` (`<環境ID>@<版>`) を書けます。
    指定した使用箇所はその環境で照合し、省略時は単元の `environmentRef` を使います。
    単元の既定とステージの環境の照合は変わりません。
-3. 各 `uses` に公開ファイルの相対パス `contentId`、`sourceRefs`、何を裏付けたかを示す `usedFor`、`authorship`、`reuse`、`reviewStatus` を書きます。図は `l1-…/t1-…/assets/図.svg` のように個別に記録し、本文に埋め込んだ図の出典も近くに表示します。非公開領域は対応先にしません。
+3. 各 `uses` に公開ファイルの相対パス `contentId`、`sourceRefs`、何を裏付けたかを示す `usedFor`、`authorship`、`reuse` を書きます。図は `l1-…/t1-…/assets/図.svg` のように個別に記録し、本文に埋め込んだ図の出典も近くに表示します。非公開領域は対応先にしません。
 4. `slides.md`・`steps.md`・`knowledge.md`・旧形式の `practice.md` の冒頭に `sourceRefs: [SRC-…]` を持つ front-matter を置きます。課題は `task.json` の既存の `sources` を使います。単元の対応表とIDの集合を一致させます。
-5. 資料の `review.status` と各使用箇所の `reviewStatus` は `draft` と書きます。
-6. `bun run content:check` を実行し、学習画面・IDEの表示も確認します。
+5. `bun run content:check` を実行し、学習画面・IDEの表示も確認します。
 
 ```json
 {
@@ -25,8 +24,7 @@
     "sourceRefs": ["SRC-mdn-html-20261005"],
     "usedFor": "教材独自の課題。HTML文書と見出しの受入条件",
     "authorship": "original-exercise",
-    "reuse": "concept-reference",
-    "reviewStatus": "draft"
+    "reuse": "concept-reference"
   }]
 }
 ```
@@ -37,7 +35,7 @@
 
 ## 配信と履歴
 
-本文の出典、単元末尾の一覧、課題の `.stella/task.json` の公開出典は同じ台帳から生成します。単元の参照元は、単元の最後のテキストレッスンの末尾に出ます。テキストレッスンが無いときは、最後のスライドの末尾に出ます。新しいスライドは作りません。IDEの課題確認パネルにも表示します。講師の確認者・確認範囲など内部レビュー記録は受講者への配布manifestに載せません。課題の README には教材内の画像を埋め込めません (配布物にも LMS の課題文にも届かないため、ビルドで止めます)。図は解説・スライドに置きます。
+本文の出典、単元末尾の一覧、課題の `.stella/task.json` の公開出典は同じ台帳から生成します。単元の参照元は、単元の最後のテキストレッスンの末尾に出ます。テキストレッスンが無いときは、最後のスライドの末尾に出ます。新しいスライドは作りません。IDEの課題確認パネルにも表示します。課題の README には教材内の画像を埋め込めません (配布物にも LMS の課題文にも届かないため、ビルドで止めます)。図は解説・スライドに置きます。
 
 ステージに出典のない旧単元の本文は維持します。対応を整えた旧単元には同じ出典表示を加えます。
 
