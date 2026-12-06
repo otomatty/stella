@@ -1,9 +1,125 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch06/u03-interfaces@4",
-  "contentHash": "441f29c5abce2ad0e08ca1a0a2d6d675e2f6865224f883ca07b116b35dcd70a9",
+  "unitId": "devlab-ts-ch06/u03-interfaces@6",
+  "contentHash": "bfd85ec3c406675b1f35cd65a9161ec927133693b22148d48cd446590fc170de",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-common-shapes/t1-interface/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptlang-handbook-interfaces-20261206",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names"
+      ],
+      "usedFor": "スライドと絵コンテで参照。interface によるオブジェクト型の宣言と、必要な項目を持つ値の読み取りを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-common-shapes/t2-implements/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-interface-implementing-interfaces",
+        "SRC-typescriptlang-handbook-interfaces-20261206",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptlang-handbook-parameter-properties-20261206",
+        "SRC-typescriptbook-object-oriented-class-constructor"
+      ],
+      "usedFor": "スライドと絵コンテで参照。implements による公開フィールドの照合と、インターフェース型への代入を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-common-shapes/t3-method-signature/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-interface-implementing-interfaces",
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptlang-handbook-interfaces-20261206",
+        "SRC-typescriptlang-handbook-parameter-properties-20261206",
+        "SRC-typescriptbook-object-oriented-class-constructor"
+      ],
+      "usedFor": "スライドと絵コンテで参照。インターフェースでのメソッド宣言と、クラスでのメソッド本体の実装を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-common-shapes/t4-mixed-implementations/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptlang-handbook-interfaces-20261206",
+        "SRC-typescriptbook-object-oriented-interface-implementing-interfaces",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-typescriptlang-handbook-parameter-properties-20261206",
+        "SRC-mdn-js-array-map-20261203"
+      ],
+      "usedFor": "スライドと絵コンテで参照。共通のメソッドを備えた別々のクラスの値を配列で受け取り、共通の呼び出し方で処理する例を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-extend-shapes/t1-readonly-property/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-interface-readonly-modifier-in-interfaces",
+        "SRC-typescriptlang-handbook-interfaces-20261206"
+      ],
+      "usedFor": "スライドと絵コンテで参照。インターフェース型を通したプロパティの読み取りと代入時の型エラーを説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-extend-shapes/t2-interface-extends/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-interface-interface-inheritance",
+        "SRC-typescriptlang-handbook-interfaces-20261206"
+      ],
+      "usedFor": "スライドと絵コンテで参照。extends による部屋コードの継承と予約期限の追加を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-extend-shapes/t3-interface-or-type/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-interface-interface-vs-type-alias",
+        "SRC-typescriptlang-handbook-interfaces-20261206",
+        "SRC-typescriptbook-object-oriented-interface-implementing-interfaces"
+      ],
+      "usedFor": "スライドと絵コンテで参照。同じオブジェクト型の二つの表記、同名の宣言による項目の追加、ユニオン型の名前付け、型エイリアスへの implements を説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-common-shapes/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptlang-handbook-interfaces-20261206",
+        "SRC-typescriptbook-object-oriented-interface-implementing-interfaces"
+      ],
+      "usedFor": "共通の型に入る値、implements の照合、メソッドの型、配列での呼び出しを確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-extend-shapes/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-interface-readonly-modifier-in-interfaces",
+        "SRC-typescriptbook-object-oriented-interface-interface-inheritance",
+        "SRC-typescriptbook-object-oriented-interface-interface-vs-type-alias",
+        "SRC-typescriptlang-handbook-interfaces-20261206",
+        "SRC-typescriptbook-object-oriented-interface-implementing-interfaces"
+      ],
+      "usedFor": "読み取り専用の操作、継承後に必要な項目、ユニオン型の宣言を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q03/README.md",
       "environmentRef": "ts-test-02@1",

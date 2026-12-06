@@ -32,9 +32,9 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   page,
 }) => {
   await signInAs(page, "seed-learner");
-  // 開発ラボG 06章 u01-class-basics の課題レッスンの安定 UUID。
-  const taskListStageId = "3e1462cc-5fa7-54ca-afea-30f36143149f";
-  const taskListLessonId = "64320457-00b4-5bbd-aed7-bd839510d220";
+  // 開発ラボG 07章 u01-typeof の課題レッスンの安定 UUID。
+  const taskListStageId = "3a16661c-2214-5a84-9bac-6c10d417ab8d";
+  const taskListLessonId = "453e2775-ae54-5afa-9b2a-07a317464bd0";
   let firstSubmitted = false;
   let completedByAdmin = false;
   await page.route(`**/api/tasks/for-stage/${taskListStageId}`, async (route) => {
@@ -42,12 +42,12 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
     const response = await route.fetch();
     const { tasks } = (await response.json()) as { tasks: TaskSummary[] };
     const task = tasks.find(({ lessonId }) => lessonId === taskListLessonId);
-    expect(task?.problem_items).toHaveLength(2);
+    expect(task?.problem_items).toHaveLength(21);
     expect(task?.problems).toBeUndefined();
     if (task) {
       task.status = "not-started";
       for (const problem of task.problem_items ?? []) {
-        const first = problem.id === "q01-class-basics-drill";
+        const first = problem.id === "q01-01-default-user";
         problem.state = firstSubmitted && first ? "submitted" : "open";
         problem.resultSource =
           firstSubmitted && first ? (completedByAdmin ? "manual" : "tests") : undefined;
@@ -58,22 +58,26 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await page.goto(`/stages/${taskListStageId}/lessons/${taskListLessonId}`);
 
   const lesson = page.getByTestId("lesson-screen");
-  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText("06章 q01 クラスの基本の問題");
+  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText(
+    "07章 q01 typeof 型演算子の問題",
+  );
   await expect(lesson.getByRole("tab")).toHaveCount(0);
   await expect(lesson.getByRole("button", { name: "完了にする" })).toHaveCount(0);
   const nextAction = lesson.getByRole("region", { name: "いまやること" });
-  await expect(nextAction).toContainText("問1 クラスの基本（ドリル）");
+  await expect(nextAction).toContainText("問1 型 DefaultUser を DEFAULT_USER から作る");
   await expect(nextAction.getByRole("button", { name: "VS Code で開く" })).toBeVisible();
-  await expect(lesson.getByRole("list", { name: "2 問中 0 問完了" })).toBeVisible();
+  await expect(lesson.getByRole("list", { name: "21 問中 0 問完了" })).toBeVisible();
 
   firstSubmitted = true;
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await expect(lesson.getByRole("list", { name: "2 問中 1 問完了" })).toBeVisible();
+  await expect(lesson.getByRole("list", { name: "21 問中 1 問完了" })).toBeVisible();
   await expect(lesson.getByText("取り組み中", { exact: true })).toBeVisible();
-  await expect(nextAction).toContainText("応用 クラスの基本（応用問題）");
+  await expect(nextAction).toContainText("問2 型 Point を ORIGIN から作る");
   const problems = lesson.getByRole("region", { name: "問題の一覧" });
-  await expect(problems.getByRole("listitem")).toHaveCount(2);
-  const firstProblem = problems.getByRole("listitem").filter({ hasText: "クラスの基本（ドリル）" });
+  await expect(problems.getByRole("listitem")).toHaveCount(21);
+  const firstProblem = problems
+    .getByRole("listitem")
+    .filter({ hasText: "型 DefaultUser を DEFAULT_USER から作る" });
   await expect(firstProblem).toContainText("完了");
   await expect(firstProblem.getByRole("link")).toHaveCount(0);
   completedByAdmin = true;
@@ -88,7 +92,7 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   if (usesTocDrawer) await tocButton.click();
   await expect(
     page.locator(`[data-testid="lesson-toc-text"][data-lesson-id="${taskListLessonId}"]`),
-  ).toContainText("課題 ・ 完了 1/2");
+  ).toContainText("課題 ・ 完了 1/21");
   if (usesTocDrawer) {
     await page.getByRole("dialog").getByRole("button", { name: "閉じる" }).click();
   }
@@ -97,13 +101,10 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await expect(references.getByRole("heading", { name: "単元の参照元" })).toBeVisible();
   await expect(
     references.getByRole("link", {
-      name: "サバイバルTypeScript: クラスの基本 (constructor)",
+      name: "サバイバルTypeScript: typeof 型演算子 (typeof-type-operator)",
       exact: true,
     }),
-  ).toHaveAttribute(
-    "href",
-    "https://typescriptbook.jp/reference/object-oriented/class/constructor",
-  );
+  ).toHaveAttribute("href", "https://typescriptbook.jp/reference/type-reuse/typeof-type-operator");
 });
 
 test("問題のレッスンは手元の進捗でロックし、提出は取り直す。閲覧では完了にならない", async ({

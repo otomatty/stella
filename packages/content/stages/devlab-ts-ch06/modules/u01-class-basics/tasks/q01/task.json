@@ -20,11 +20,13 @@
   "problems": [
     {
       "id": "q01-class-basics-drill",
-      "title": "クラスの基本（ドリル）"
+      "title": "クラスの基本（ドリル）",
+      "after": "1-2-4"
     },
     {
       "id": "q01-class-basics",
-      "title": "クラスの基本（応用問題）"
+      "title": "クラスの基本（応用問題）",
+      "after": "1-2-5"
     }
   ],
   "submit": {

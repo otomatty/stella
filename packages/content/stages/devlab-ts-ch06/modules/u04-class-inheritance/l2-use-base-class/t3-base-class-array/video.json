@@ -1,0 +1,413 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`readonly DeskHours[]` に通常と週末の開館時間を入れ、各値の `closingHour()` を呼んで `[17, 18]` を得られる。",
+    "stuck": "親の型で値を並べると、週末の値でも親のメソッドが呼ばれると思ってしまう。",
+    "points": ["親の型の配列を走査し、各要素から同じ名前のメソッドを呼びます。"],
+    "leaveOut": ["週末の値だけを filter で選ぶ書き方"]
+  },
+  "summary": [
+    "通常と週末の値を同じ配列に並べます。",
+    "map で各要素の閉館時刻を集めると、17、18 の順になります。"
+  ],
+  "scenes": [
+    {
+      "id": "closing-methods",
+      "kind": "code",
+      "role": "example",
+      "title": "通常と週末のメソッド",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "You can use the super. syntax to access base class methods."
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "Using noImplicitOverride you can ensure that the sub-classes never go out of sync, by ensuring that functions which override include the keyword override."
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "console.log(0 + 1);"
+        }
+      ],
+      "code": [
+        "class DeskHours {",
+        "  closingHour(): number {",
+        "    return 17;",
+        "  }",
+        "}",
+        "class WeekendHours extends DeskHours {",
+        "  override closingHour(): number {",
+        "    return super.closingHour() + 1;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室の通常の閉館時刻は 17 時です。",
+          "speech": "図書室の通常の閉館時刻はじゅうしちじです。",
+          "part": {
+            "line": 2,
+            "text": "return 17"
+          }
+        },
+        {
+          "say": "週末は、親から受け取った値を 1 時間延ばします。",
+          "speech": "週末は、親から受け取った値をいちじかん延ばします。",
+          "part": {
+            "line": 7,
+            "text": "super.closingHour() + 1"
+          }
+        },
+        {
+          "say": "通常と週末に同じ名前のメソッドがあります。",
+          "focus": [1, 6]
+        }
+      ]
+    },
+    {
+      "id": "desk-hours-as-base-type",
+      "kind": "code",
+      "role": "syntax",
+      "title": "通常と週末を入れる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "Remember that it’s very common (and always legal!) to refer to a derived class instance through a base class reference:"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "To specify the type of an array like [1, 2, 3], you can use the syntax number[]; this syntax works for any type (e.g. string[] is an array of strings, and so on)."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ],
+      "code": [
+        "const hours: readonly DeskHours[] = [",
+        "  new DeskHours(),",
+        "  new WeekendHours(),",
+        "];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "配列の要素は DeskHours 型として扱います。",
+          "speech": "配列の要素はデスクアワーズ型として扱います。",
+          "part": {
+            "line": 0,
+            "text": "DeskHours[]"
+          }
+        },
+        {
+          "say": "最初に通常の値を入れます。",
+          "part": {
+            "line": 1,
+            "text": "new DeskHours()"
+          }
+        },
+        {
+          "say": "次に、継承したクラスの週末の値を入れます。",
+          "part": {
+            "line": 2,
+            "text": "new WeekendHours()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "map-desk-hours",
+      "kind": "code",
+      "role": "syntax",
+      "title": "親の型で閉館時刻を集める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "If we compiled this code despite the error, this sample would then crash:\nconst b: Base = new Derived();\n// Crashes because \"name\" will be undefined\nb.greet();"
+        }
+      ],
+      "code": [
+        "const hours: readonly DeskHours[] = [",
+        "  new DeskHours(),",
+        "  new WeekendHours(),",
+        "];",
+        "const closingHours = hours.map(",
+        "  (entry) => entry.closingHour(),",
+        ");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "map に、各要素で行う処理を渡します。",
+          "speech": "マップに、各要素で行う処理を渡します。",
+          "part": {
+            "line": 4,
+            "text": "hours.map"
+          }
+        },
+        {
+          "say": "渡した処理で、その要素の closingHour を呼びます。",
+          "speech": "渡した処理で、その要素のクロージングアワーを呼びます。",
+          "part": {
+            "line": 5,
+            "text": "entry.closingHour()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "order-of-closing-hours-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "閉館時刻が並ぶ順番",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "const b: Base = d;\n// No problem\nb.greet();"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "class Derived extends Base {\n  greet(name?: string) {\n    if (name === undefined) {\n      super.greet();\n    } else {\n      console.log(`Hello, ${name.toUpperCase()}`);\n    }\n  }\n}\nconst d = new Derived();"
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        }
+      ],
+      "code": [
+        "const hours: readonly DeskHours[] = [",
+        "  new DeskHours(),",
+        "  new WeekendHours(),",
+        "];",
+        "const closingHours = hours.map(",
+        "  (entry) => entry.closingHour(),",
+        ");",
+        "// A",
+        "// [17, 17]",
+        "// B",
+        "// [18, 17]",
+        "// C",
+        "// [17, 18]"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "think": 5,
+      "beats": [
+        {
+          "say": "closingHours に入る配列はどれですか。",
+          "speech": "クロージングアワーズに入る配列はどれですか。",
+          "type": [7, 8, 9, 10, 11, 12]
+        }
+      ]
+    },
+    {
+      "id": "order-of-closing-hours-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "閉館時刻が並ぶ順番の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "const b: Base = d;\n// No problem\nb.greet();"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "const d = new Derived();"
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        }
+      ],
+      "code": [
+        "const hours: readonly DeskHours[] = [",
+        "  new DeskHours(),",
+        "  new WeekendHours(),",
+        "];",
+        "const closingHours = hours.map(",
+        "  (entry) => entry.closingHour(),",
+        ");",
+        "// A",
+        "// [17, 17]",
+        "// B",
+        "// [18, 17]",
+        "// C",
+        "// [17, 18]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [12]
+        },
+        {
+          "say": "A は、二つ目も親の戻り値にしています。",
+          "speech": "エーは、ふたつめも親の戻り値にしています。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "check"
+            },
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、週末の閉館時刻が先に来ています。",
+          "speech": "ビーは、週末の閉館時刻が先に来ています。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、通常と週末の閉館時刻が入れた順に並びます。",
+          "speech": "シーは、通常と週末の閉館時刻が入れた順に並びます。",
+          "focus": [11, 12],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-each-entry",
+      "kind": "code",
+      "role": "explain",
+      "title": "要素ごとの呼び出し",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "const b: Base = d;\n// No problem\nb.greet();"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "const d = new Derived();"
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        }
+      ],
+      "code": [
+        "const hours: readonly DeskHours[] = [",
+        "  new DeskHours(),",
+        "  new WeekendHours(),",
+        "];",
+        "const closingHours = hours.map(",
+        "  (entry) => entry.closingHour(),",
+        ");"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["entry", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "最初の entry には、通常の値が入ります。",
+          "speech": "最初のエントリーには、通常の値が入ります。",
+          "part": {
+            "line": 1,
+            "text": "new DeskHours()"
+          },
+          "set": {
+            "entry": "DeskHours"
+          }
+        },
+        {
+          "say": "親のメソッドが動き、17 が返ります。",
+          "speech": "親のメソッドが動き、じゅうななが返ります。",
+          "part": {
+            "line": 5,
+            "text": "entry.closingHour()"
+          },
+          "set": {
+            "戻り値": "17"
+          }
+        },
+        {
+          "say": "次の entry には、週末の値が入ります。",
+          "speech": "次のエントリーには、週末の値が入ります。",
+          "part": {
+            "line": 2,
+            "text": "new WeekendHours()"
+          },
+          "set": {
+            "entry": "WeekendHours",
+            "戻り値": "​"
+          }
+        },
+        {
+          "say": "子が上書きしたメソッドが動き、18 が返ります。",
+          "speech": "子が上書きしたメソッドが動き、じゅうはちが返ります。",
+          "part": {
+            "line": 5,
+            "text": "entry.closingHour()"
+          },
+          "set": {
+            "戻り値": "18"
+          }
+        }
+      ]
+    },
+    {
+      "id": "collect-closing-hours",
+      "kind": "code",
+      "role": "apply",
+      "title": "閉館時刻の一覧",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        }
+      ],
+      "code": ["const closingHours = hours.map(", "  (entry) => entry.closingHour(),", ");"],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["closingHours"]
+      },
+      "beats": [
+        {
+          "say": "map は、各要素の結果を新しい配列に入れます。",
+          "speech": "マップは、各要素の結果を新しい配列に入れます。",
+          "part": {
+            "line": 0,
+            "text": "hours.map"
+          }
+        },
+        {
+          "say": "closingHours の中身は、17、18 の順です。",
+          "speech": "クロージングアワーズの中身は、じゅうなな、じゅうはちの順です。",
+          "part": {
+            "line": 0,
+            "text": "closingHours"
+          },
+          "set": {
+            "closingHours": "[17, 18]"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "aecdc8612babc5541e19388bd7dfa206ab6d1ebaf4ce0fb08a9c6429f2d0391d"
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`CatalogShelf` の `protected shelfCode: string` を `ArchiveShelf` の `location()` から読み、`\"書庫 C7\"` を返せる。",
+    "stuck": "子のメソッドには棚番号が要り、クラスの外では案内文だけを受け取りたい。",
+    "points": ["棚番号に protected を付けると、親と子のクラスの中で使えます。"],
+    "leaveOut": ["子クラスでアクセス修飾子を変更する場合"]
+  },
+  "summary": [
+    "protected の棚番号は親と子の中で読める",
+    "クラスの外から棚番号を直接読むと型エラー",
+    "外では location を呼び、案内文を受け取る"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-location",
+      "kind": "code",
+      "role": "example",
+      "title": "書庫の案内文",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "protectedアクセス修飾子は自身のクラスとサブクラスからアクセス可能です。"
+        },
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "クラスが派生クラスの場合、既定のコンストラクターが親コンストラクターを呼び出し、与えられた引数を渡します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "greet(name: string): string {\n    return `Hello, ${name}!`;"
+        }
+      ],
+      "code": [
+        "class CatalogShelf {",
+        "  protected shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "class ArchiveShelf extends CatalogShelf {",
+        "  location(): string {",
+        "    return `書庫 ${this.shelfCode}`;",
+        "  }",
+        "}",
+        "const shelf = new ArchiveShelf(\"C7\");",
+        "shelf.location();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelf.location()",
+            "result": "\"書庫 C7\"",
+            "note": "​"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "書庫の棚を作るときに、棚番号 C7 を渡します。",
+          "speech": "書庫の棚を作るときに、棚番号シーななを渡します。",
+          "part": {
+            "line": 11,
+            "text": "\"C7\""
+          }
+        },
+        {
+          "say": "location は棚番号を使って案内文を組み立てます。",
+          "speech": "ロケーションは棚番号を使って案内文を組み立てます。",
+          "part": {
+            "line": 8,
+            "text": "this.shelfCode"
+          }
+        },
+        {
+          "say": "呼び出した側は、書庫 C7 という案内文を受け取ります。",
+          "speech": "呼び出した側は、書庫シーななという案内文を受け取ります。",
+          "part": {
+            "line": 12,
+            "text": "shelf.location()"
+          },
+          "row": [0]
+        }
+      ]
+    },
+    {
+      "id": "limit-shelf-code-access",
+      "kind": "code",
+      "role": "syntax",
+      "title": "親と子で棚番号を使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "protectedアクセス修飾子は自身のクラスとサブクラスからアクセス可能です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "this.name = personName;"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "greet(name: string): string {\n    return `Hello, ${name}!`;"
+        }
+      ],
+      "code": [
+        "class CatalogShelf {",
+        "  protected shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "class ArchiveShelf extends CatalogShelf {",
+        "  location(): string {",
+        "    return `書庫 ${this.shelfCode}`;",
+        "  }",
+        "}",
+        "const shelf = new ArchiveShelf(\"C7\");"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["shelfCode"]
+      },
+      "beats": [
+        {
+          "say": "親のコンストラクタで、棚番号 C7 を保存します。",
+          "speech": "親のコンストラクタで、棚番号シーななを保存します。",
+          "part": {
+            "line": 3,
+            "text": "this.shelfCode = code"
+          },
+          "set": {
+            "shelfCode": "\"C7\""
+          }
+        },
+        {
+          "say": "子の location では、同じ棚番号を this で読みます。",
+          "speech": "子のロケーションでは、同じ棚番号をディスで読みます。",
+          "part": {
+            "line": 8,
+            "text": "this.shelfCode"
+          }
+        },
+        {
+          "say": "親のフィールドに付けた修飾子が protected です。",
+          "speech": "親のフィールドに付けた修飾子がプロテクテッドです。",
+          "part": {
+            "line": 1,
+            "text": "protected"
+          },
+          "term": {
+            "text": "protected",
+            "ruby": "プロテクテッド",
+            "note": "自身と子でアクセス可"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-code-access-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚番号を読む範囲",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "publicアクセス修飾子はどこからもアクセス可能です。アクセス修飾子を省略した場合もpublicを指定したものと同等として扱われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "protectedアクセス修飾子は自身のクラスとサブクラスからアクセス可能です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateアクセス修飾子は自身のクラスのみアクセス可能です。"
+        }
+      ],
+      "code": [
+        "class CatalogShelf {",
+        "  // 棚番号の宣言を選ぶ",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "class ArchiveShelf extends CatalogShelf {",
+        "  location(): string {",
+        "    return `書庫 ${this.shelfCode}`;",
+        "  }",
+        "}",
+        "// A  public shelfCode: string;",
+        "// B  protected shelfCode: string;",
+        "// C  private shelfCode: string;"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "think": 5,
+      "beats": [
+        {
+          "say": "親と子の中だけで棚番号を読める宣言はどれですか。",
+          "type": [11, 12, 13]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-code-access-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "棚番号を読む範囲の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "publicアクセス修飾子はどこからもアクセス可能です。アクセス修飾子を省略した場合もpublicを指定したものと同等として扱われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "protectedアクセス修飾子は自身のクラスとサブクラスからアクセス可能です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateアクセス修飾子は自身のクラスのみアクセス可能です。"
+        }
+      ],
+      "code": [
+        "class CatalogShelf {",
+        "  // 棚番号の宣言を選ぶ",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "class ArchiveShelf extends CatalogShelf {",
+        "  location(): string {",
+        "    return `書庫 ${this.shelfCode}`;",
+        "  }",
+        "}",
+        "// A  public shelfCode: string;",
+        "// B  protected shelfCode: string;",
+        "// C  private shelfCode: string;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [12]
+        },
+        {
+          "say": "A の public は、クラスの外からも読めます。",
+          "speech": "エーのパブリックは、クラスの外からも読めます。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B の protected は、親と子の中で読めます。",
+          "speech": "ビーのプロテクテッドは、親と子の中で読めます。",
+          "focus": [12],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C の private は、宣言した親の中だけで読めます。",
+          "speech": "シーのプライベートは、宣言した親の中だけで読めます。",
+          "focus": [13],
+          "mark": [
+            {
+              "line": 13,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "call-public-location",
+      "kind": "code",
+      "role": "apply",
+      "title": "外から案内文を受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "publicアクセス修飾子はどこからもアクセス可能です。アクセス修飾子を省略した場合もpublicを指定したものと同等として扱われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "インスタンスされたgorillaからはアクセスが拒否され、コンパイルエラーが発生します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "greet(name: string): string {\n    return `Hello, ${name}!`;"
+        }
+      ],
+      "code": [
+        "class CatalogShelf {",
+        "  protected shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "class ArchiveShelf extends CatalogShelf {",
+        "  location(): string {",
+        "    return `書庫 ${this.shelfCode}`;",
+        "  }",
+        "}",
+        "const shelf = new ArchiveShelf(\"C7\");",
+        "shelf.location();",
+        "shelf.shelfCode;"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "shelf.location()",
+            "result": "\"書庫 C7\"",
+            "note": "​"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "クラスの外から棚番号を直接読むと、型エラーになります。",
+          "type": [13],
+          "focus": [13],
+          "mark": [
+            {
+              "line": 13,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "location は修飾子を省略したので、外から呼べます。",
+          "speech": "ロケーションは修飾子を省略したので、外から呼べます。",
+          "part": {
+            "line": 7,
+            "text": "location(): string"
+          }
+        },
+        {
+          "say": "受け取る案内文は、書庫 C7 です。",
+          "speech": "受け取る案内文は、書庫シーななです。",
+          "clear": [13],
+          "part": {
+            "line": 12,
+            "text": "shelf.location()"
+          },
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "8a099ab4085fc076beab68c878cbdca6ea631055af5c595c9780f25ba64c81cf"
+  }
+}

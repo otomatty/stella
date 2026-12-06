@@ -1,0 +1,324 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`ReadingBooth implements SeatLocation` に `roomCode` を持たせ、`new ReadingBooth(\"R2\")` を `SeatLocation` として受け取れる。",
+    "stuck": "implements を書くと、必要な項目もクラスに用意されると思ってしまう。",
+    "points": ["implements で照合する型を書き、必要な項目はクラスに用意します。"],
+    "leaveOut": ["複数のインターフェースの指定", "メソッドの形の照合"]
+  },
+  "summary": ["implements でクラスと型を照合します。", "roomCode はクラス側に用意します。"],
+  "scenes": [
+    {
+      "id": "booth-room-shape",
+      "kind": "code",
+      "role": "example",
+      "title": "受付に必要な項目",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "To define an object type, we simply list its properties and their types."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-implementing-interfaces",
+          "quote": "インターフェースで定義されたフィールドをクラスで実装するには、クラス側にはフィールドを定義します。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        }
+      ],
+      "code": ["interface SeatLocation {", "  roomCode: string;", "}"],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室では、閲覧席に加えて閲覧ブースも案内します。",
+          "focus": [0]
+        },
+        {
+          "say": "受付が読む項目の名前は roomCode です。",
+          "speech": "受付が読む項目の名前はルームコードです。",
+          "part": {
+            "line": 1,
+            "text": "roomCode"
+          }
+        },
+        {
+          "say": "部屋コードを入れる型は string です。",
+          "speech": "部屋コードを入れる型はストリングです。",
+          "part": {
+            "line": 1,
+            "text": "string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-reading-booth",
+      "kind": "code",
+      "role": "syntax",
+      "title": "閲覧ブースの形を照合",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-implementing-interfaces",
+          "quote": "TypeScriptでは、クラスがインターフェースを実装できます。実装するにはimplementsキーワードを用います。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "You can use an implements clause to check that a class satisfies a particular interface. An error will be issued if a class fails to correctly implement it:"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "constructor(public path: string, private networked: boolean) {}"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  roomCode: string;",
+        "}",
+        "class ReadingBooth implements SeatLocation {",
+        "  constructor(public roomCode: string) {}",
+        "}"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "閲覧ブースを表すクラスは ReadingBooth です。",
+          "speech": "閲覧ブースを表すクラスはリーディングブースです。",
+          "type": [3, 4, 5],
+          "part": {
+            "line": 3,
+            "text": "ReadingBooth"
+          }
+        },
+        {
+          "say": "クラス側にも、文字列の roomCode を用意します。",
+          "speech": "クラス側にも、文字列のルームコードを用意します。",
+          "part": {
+            "line": 4,
+            "text": "public roomCode: string"
+          }
+        },
+        {
+          "say": "クラス名のあとに implements と型の名前を書きます。",
+          "speech": "クラス名のあとにインプリメンツと型の名前を書きます。",
+          "part": {
+            "line": 3,
+            "text": "implements SeatLocation"
+          }
+        },
+        {
+          "say": "implements を書くと、クラスが必要な項目を持つか確かめます。",
+          "speech": "インプリメンツを書くと、クラスが必要な項目を持つか確かめます。",
+          "focus": [1, 3, 4],
+          "term": {
+            "text": "implements",
+            "ruby": "インプリメンツ",
+            "note": "クラスの形を確認"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-booth-field-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "必要なフィールド",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "You can use an implements clause to check that a class satisfies a particular interface. An error will be issued if a class fails to correctly implement it:"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "TypeScript offers special syntax for turning a constructor parameter into a class property with the same name and value."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "constructor(public path: string, private networked: boolean) {}"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  roomCode: string;",
+        "}",
+        "class ReadingBooth implements SeatLocation {",
+        "// A",
+        "  constructor(roomCode: string) {}",
+        "// B",
+        "  constructor(public roomCode: number) {}",
+        "// C",
+        "  constructor(public roomCode: string) {}",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 10],
+      "beats": [
+        {
+          "say": "必要な roomCode を持つ書き方はどれですか。",
+          "type": [4, 5, 6, 7, 8, 9],
+          "speech": "必要なルームコードを持つ書き方はどれですか。"
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-booth-field-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "必要なフィールドの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "You can use an implements clause to check that a class satisfies a particular interface. An error will be issued if a class fails to correctly implement it:"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "TypeScript offers special syntax for turning a constructor parameter into a class property with the same name and value."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "constructor(public path: string, private networked: boolean) {}"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  roomCode: string;",
+        "}",
+        "class ReadingBooth implements SeatLocation {",
+        "// A",
+        "  constructor(roomCode: string) {}",
+        "// B",
+        "  constructor(public roomCode: number) {}",
+        "// C",
+        "  constructor(public roomCode: string) {}",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [8, 9]
+        },
+        {
+          "say": "A は、roomCode が引数だけで、フィールドがありません。",
+          "speech": "エーは、ルームコードが引数だけで、フィールドがありません。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            },
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 5,
+            "text": "roomCode"
+          }
+        },
+        {
+          "say": "B は、フィールドの型が数値です。",
+          "speech": "ビーは、フィールドの型が数値です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 7,
+            "text": "number"
+          }
+        },
+        {
+          "say": "C は、必要な文字列のフィールドを用意しています。",
+          "speech": "シーは、必要な文字列のフィールドを用意しています。",
+          "focus": [8, 9],
+          "part": {
+            "line": 9,
+            "text": "public roomCode: string"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-booth-room",
+      "kind": "code",
+      "role": "apply",
+      "title": "共通の型で受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "It’s important to understand that an implements clause is only a check that the class can be treated as the interface type."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-constructor",
+          "quote": "JavaScriptでコンストラクタに引数を渡す方法は、関数呼び出しの書き方とほぼ同じです。違いはnew演算子をつけることです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  roomCode: string;",
+        "}",
+        "class ReadingBooth implements SeatLocation {",
+        "  constructor(public roomCode: string) {}",
+        "}",
+        "const booth: SeatLocation =",
+        "  new ReadingBooth(\"R2\");",
+        "booth.roomCode;"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode"]
+      },
+      "beats": [
+        {
+          "say": "閲覧ブースを作るとき、部屋コードの R2 を渡します。",
+          "speech": "閲覧ブースを作るとき、部屋コードのアールにを渡します。",
+          "type": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "\"R2\""
+          }
+        },
+        {
+          "say": "公開フィールドの roomCode に R2 が入ります。",
+          "speech": "公開フィールドのルームコードにアールにが入ります。",
+          "part": {
+            "line": 4,
+            "text": "public roomCode"
+          },
+          "set": {
+            "roomCode": "\"R2\""
+          }
+        },
+        {
+          "say": "作った値を SeatLocation 型の変数に入れます。",
+          "speech": "作った値をシートロケーション型の変数に入れます。",
+          "part": {
+            "line": 6,
+            "text": "SeatLocation"
+          }
+        },
+        {
+          "say": "受付が booth の roomCode を読むと、R2 を取り出せます。",
+          "speech": "受付がブースのルームコードを読むと、アールにをとりだせます。",
+          "type": [8],
+          "focus": [8]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "0e1d1eb386efb6bdc1e05e8d8d53f1a4e370f9ce139af1c5da39180ed596f1c7"
+  }
+}

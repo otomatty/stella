@@ -1,0 +1,327 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`Closures` が受け取った休室曜日を `this.closedWeekdays = [...weekdays]` で保存し、元の配列に `\"水\"` を加えても休室曜日は `[\"月\"]` のままだと確かめられる。",
+    "stuck": "休室曜日を確定したあとも下書きは変わるので、どの時点で配列を分けるか迷う。",
+    "points": ["受け取った配列は、コンストラクタでコピーしてフィールドに入れます。"],
+    "leaveOut": ["要素が配列やオブジェクトの場合", "配列への追加を型で制限する書き方"]
+  },
+  "summary": [
+    "受け取った配列をスプレッド構文でコピーします。",
+    "下書きに水曜を足しても、確定した曜日は月曜です。"
+  ],
+  "scenes": [
+    {
+      "id": "draft-closed-weekdays",
+      "kind": "code",
+      "role": "example",
+      "title": "休室曜日を確定する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-constructor",
+          "quote": "コンストラクタはクラスをnewしたときに実行される関数です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "const weekdays = [\"月\"];",
+        "const closures = new Closures(weekdays);",
+        "weekdays.push(\"水\");"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["weekdays"]
+      },
+      "beats": [
+        {
+          "say": "図書室の休室曜日は、下書きでは月曜日です。",
+          "speech": "としょしつのきゅうしつようびは、したがきではげつようびです。",
+          "focus": [0],
+          "set": {
+            "weekdays": "[\"月\"]"
+          }
+        },
+        {
+          "say": "この時点の下書きを渡して、曜日を確定します。",
+          "speech": "このじてんのしたがきをわたして、ようびをかくていします。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "(weekdays)"
+          }
+        },
+        {
+          "say": "そのあとで下書きには水曜日を足します。",
+          "speech": "そのあとでしたがきにはすいようびをたします。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "push(\"水\")"
+          },
+          "set": {
+            "weekdays": "[\"月\", \"水\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "copy-in-constructor",
+      "kind": "code",
+      "role": "syntax",
+      "title": "保存する配列を作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "const backup = [...arr];"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、コンストラクタかフィールド初期化子でのみ値を代入できます。"
+        }
+      ],
+      "code": [
+        "class Closures {",
+        "  readonly closedWeekdays: string[];",
+        "  constructor(weekdays: string[]) {",
+        "    this.closedWeekdays = [...weekdays];",
+        "  }",
+        "}",
+        "const weekdays = [\"月\"];",
+        "const closures = new Closures(weekdays);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["weekdays", "closedWeekdays"]
+      },
+      "beats": [
+        {
+          "say": "下書きに月曜日だけがある時点を見ます。",
+          "speech": "したがきにげつようびだけがあるじてんをみます。",
+          "focus": [6],
+          "set": {
+            "weekdays": "[\"月\"]"
+          }
+        },
+        {
+          "say": "コンストラクタに下書きの配列を渡します。",
+          "speech": "コンストラクタにしたがきのはいれつをわたします。",
+          "focus": [2, 7]
+        },
+        {
+          "say": "スプレッド構文で、月曜日を別の配列に入れます。",
+          "speech": "スプレッドこうぶんで、げつようびをべつのはいれつにいれます。",
+          "part": {
+            "line": 3,
+            "text": "[...weekdays]"
+          }
+        },
+        {
+          "say": "そのコピーを休室曜日として保存します。",
+          "speech": "そのコピーをきゅうしつようびとしてほぞんします。",
+          "part": {
+            "line": 3,
+            "text": "this.closedWeekdays"
+          },
+          "set": {
+            "closedWeekdays": "[\"月\"]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "saved-weekdays-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "追加後の休室曜日",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "console.log(backup); // コピーには影響なし"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは変更メソッドです。これは、 this の長さとコンテンツを変更します。"
+        }
+      ],
+      "code": [
+        "class Closures {",
+        "  readonly closedWeekdays: string[];",
+        "  constructor(weekdays: string[]) {",
+        "    this.closedWeekdays = [...weekdays];",
+        "  }",
+        "}",
+        "const weekdays = [\"月\"];",
+        "const closures = new Closures(weekdays);",
+        "weekdays.push(\"水\");",
+        "closures.closedWeekdays;",
+        "// A  [\"月\", \"水\"]",
+        "// B  [\"月\"]",
+        "// C  [\"水\"]"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "think": 5,
+      "beats": [
+        {
+          "say": "水曜日を足したあと、確定した休室曜日は何ですか。",
+          "speech": "すいようびをたしたあと、かくていしたきゅうしつようびはなんですか。",
+          "type": [10, 11, 12]
+        }
+      ]
+    },
+    {
+      "id": "saved-weekdays-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "追加後の休室曜日の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "console.log(backup); // コピーには影響なし"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは変更メソッドです。これは、 this の長さとコンテンツを変更します。"
+        }
+      ],
+      "code": [
+        "class Closures {",
+        "  readonly closedWeekdays: string[];",
+        "  constructor(weekdays: string[]) {",
+        "    this.closedWeekdays = [...weekdays];",
+        "  }",
+        "}",
+        "const weekdays = [\"月\"];",
+        "const closures = new Closures(weekdays);",
+        "weekdays.push(\"水\");",
+        "closures.closedWeekdays;",
+        "// A  [\"月\", \"水\"]",
+        "// B  [\"月\"]",
+        "// C  [\"水\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "こたえはビーです。",
+          "focus": [11]
+        },
+        {
+          "say": "A は、水曜日を足した下書きの中身です。",
+          "speech": "エーは、すいようびをたしたしたがきのなかみです。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            },
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、月曜日だけをコピーした休室曜日です。",
+          "speech": "ビーは、げつようびだけをコピーしたきゅうしつようびです。",
+          "focus": [11]
+        },
+        {
+          "say": "C の水曜日は、下書きへの追加分です。",
+          "speech": "シーのすいようびは、したがきへのついかぶんです。",
+          "focus": [12],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-draft-and-saved",
+      "kind": "code",
+      "role": "apply",
+      "title": "下書きと確定した曜日",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "console.log(backup); // コピーには影響なし"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "const weekdays = [\"月\"];",
+        "const closures = new Closures(weekdays);",
+        "weekdays.push(\"水\");",
+        "weekdays;",
+        "closures.closedWeekdays;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "weekdays",
+            "result": "[\"月\", \"水\"]"
+          },
+          {
+            "call": "closures.closedWeekdays",
+            "result": "[\"月\"]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "水曜日を足す先は weekdays です。",
+          "speech": "すいようびをたすさきはウィークデイズです。",
+          "focus": [2]
+        },
+        {
+          "say": "下書きには月曜日と水曜日が入ります。",
+          "speech": "したがきにはげつようびとすいようびがはいります。",
+          "focus": [3],
+          "row": [0]
+        },
+        {
+          "say": "確定した休室曜日は月曜日のままです。",
+          "speech": "かくていしたきゅうしつようびはげつようびのままです。",
+          "focus": [4],
+          "row": [1]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "9f51fc9beb414889d19db59bd6276206b7f00fb5ac59e4d2a3ae8d84afc32549"
+  }
+}

@@ -9525,6 +9525,125 @@
       }
     },
     {
+      "id": "SRC-mdn-js-array-shift-20261206",
+      "title": "Array.prototype.shift()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/shift",
+      "section": "返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-06",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+      "title": "TypeScript Handbook: Classes",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html#parameter-properties",
+      "section": "Parameter Properties",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-06",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-class-constructor-20261206",
+      "title": "constructor",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Classes/constructor",
+      "section": "解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-06",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptlang-handbook-interfaces-20261206",
+      "title": "TypeScript Handbook: Everyday Types",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#interfaces",
+      "section": "Type Aliases / Interfaces / Differences Between Type Aliases and Interfaces",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-06",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+      "title": "TypeScript TSConfig: noImplicitOverride",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/tsconfig/noImplicitOverride.html",
+      "section": "noImplicitOverride",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-06",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+      "title": "TypeScript Handbook: Classes",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/classes.html#overriding-methods",
+      "section": "Overriding Methods",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-06",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-array-splice-20261206",
+      "title": "Array.prototype.splice()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/splice",
+      "section": "引数 / 返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-06",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-claude-docs-features-overview-20261206",
       "title": "Features overview",
       "publisher": "Anthropic",

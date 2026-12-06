@@ -1,0 +1,315 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`class ReturnDesk {}` を宣言し、`new ReturnDesk() === new ReturnDesk()` が `false` になることを確かめられる。",
+    "stuck": "同じクラス名で二度 new すると、同じ値を使い回すように見える。",
+    "points": ["new ReturnDesk を呼ぶたびに、別の窓口のインスタンスができます。"],
+    "leaveOut": ["フィールド", "コンストラクタの定義", "継承"]
+  },
+  "summary": [
+    "class のあとにクラス名を書く",
+    "new ReturnDesk を呼ぶたびに別の窓口ができる",
+    "同じ窓口を比べると true、別の窓口なら false"
+  ],
+  "scenes": [
+    {
+      "id": "declare-return-desk",
+      "kind": "code",
+      "role": "syntax",
+      "title": "返却窓口のクラス",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "class Person {}"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "You can use the new operator to create an instance of a user-defined object type or of one of the built-in object types."
+        },
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "constructor メソッドは、クラスで作成されたオブジェクトインスタンスの生成と初期化を行うための特殊なメソッドです。"
+        }
+      ],
+      "code": ["class ReturnDesk {}", "const desk = new ReturnDesk();"],
+      "beats": [
+        {
+          "say": "class に続けて、返却窓口の名前 ReturnDesk を書きます。",
+          "speech": "クラスに続けて、返却窓口の名前リターンデスクを書きます。",
+          "type": [0],
+          "part": {
+            "line": 0,
+            "text": "ReturnDesk"
+          }
+        },
+        {
+          "say": "窓口の値を作るもとになる、この定義がクラスです。",
+          "part": {
+            "line": 0,
+            "text": "class"
+          },
+          "term": {
+            "text": "クラス",
+            "note": "インスタンスを作るもと"
+          }
+        },
+        {
+          "say": "クラス名の前に new を付けて、窓口を一つ作ります。",
+          "speech": "クラス名の前にニューを付けて、窓口をひとつ作ります。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "new ReturnDesk()"
+          }
+        },
+        {
+          "say": "クラスから作った一つの値をインスタンスと呼びます。",
+          "part": {
+            "line": 1,
+            "text": "desk"
+          },
+          "term": {
+            "text": "インスタンス",
+            "note": "クラスから作った値"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-return-desks",
+      "kind": "code",
+      "role": "example",
+      "title": "二度作った窓口",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "const alice = new Person();"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-strict-equality",
+          "quote": "両方のオペランドがオブジェクトである場合、同じオブジェクトを指している場合に限り true を返します。"
+        }
+      ],
+      "code": [
+        "class ReturnDesk {}",
+        "const desk = new ReturnDesk();",
+        "new ReturnDesk() === new ReturnDesk();"
+      ],
+      "show": [0, 1],
+      "panel": {
+        "kind": "values",
+        "items": ["左の値", "右の値", "比較結果"]
+      },
+      "beats": [
+        {
+          "say": "比較の左側で、窓口を一つ作ります。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "new ReturnDesk()"
+          },
+          "set": {
+            "左の値": "窓口 1"
+          }
+        },
+        {
+          "say": "右側でも new を使って、別の窓口を作ります。",
+          "speech": "右側でもニューを使って、別の窓口を作ります。",
+          "part": {
+            "line": 2,
+            "text": "new ReturnDesk()",
+            "nth": 2
+          },
+          "set": {
+            "右の値": "窓口 2"
+          }
+        },
+        {
+          "say": "左右は別々の窓口なので、比較の結果は false です。",
+          "speech": "左右は別々の窓口なので、比較の結果はフォールスです。",
+          "part": {
+            "line": 2,
+            "text": "==="
+          },
+          "set": {
+            "比較結果": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-desk-comparison-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "新しい窓口を二つ比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "You can use the new operator to create an instance of a user-defined object type or of one of the built-in object types."
+        }
+      ],
+      "code": [
+        "class ReturnDesk {}",
+        "const desk = new ReturnDesk();",
+        "// A",
+        "desk === desk;",
+        "// B",
+        "new ReturnDesk() === new ReturnDesk();",
+        "// C",
+        "desk === new ReturnDesk();"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "左右で窓口を一つずつ作って比べる式はどれですか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-desk-comparison-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "二つの窓口を作る式",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "You can use the new operator to create an instance of a user-defined object type or of one of the built-in object types."
+        }
+      ],
+      "code": [
+        "class ReturnDesk {}",
+        "const desk = new ReturnDesk();",
+        "// A",
+        "desk === desk;",
+        "// B",
+        "new ReturnDesk() === new ReturnDesk();",
+        "// C",
+        "desk === new ReturnDesk();"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5]
+        },
+        {
+          "say": "A は、作っておいた同じ窓口を左右で使います。",
+          "speech": "エーは、作っておいた同じ窓口を左右で使います。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            },
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、左右の new で窓口を一つずつ作ります。",
+          "speech": "ビーは、左右のニューで窓口をひとつずつ作ります。",
+          "focus": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "==="
+          }
+        },
+        {
+          "say": "C は、右側だけで窓口を新しく作ります。",
+          "speech": "シーは、右側だけで窓口を新しく作ります。",
+          "focus": [6, 7],
+          "part": {
+            "line": 7,
+            "text": "new ReturnDesk()"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-saved-desk",
+      "kind": "code",
+      "role": "apply",
+      "title": "同じ窓口を比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "You can use the new operator to create an instance of a user-defined object type or of one of the built-in object types."
+        },
+        {
+          "ref": "SRC-mdn-js-strict-equality",
+          "quote": "両方のオペランドがオブジェクトである場合、同じオブジェクトを指している場合に限り true を返します。"
+        }
+      ],
+      "code": [
+        "class ReturnDesk {}",
+        "const desk = new ReturnDesk();",
+        "new ReturnDesk() === new ReturnDesk();",
+        "desk === desk;"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "values",
+        "items": ["左の値", "右の値", "比較結果"]
+      },
+      "beats": [
+        {
+          "say": "二度作った窓口を比べた結果は false でした。",
+          "speech": "二度作った窓口を比べた結果はフォールスでした。",
+          "focus": [2],
+          "set": {
+            "左の値": "窓口 1",
+            "右の値": "窓口 2",
+            "比較結果": "false"
+          }
+        },
+        {
+          "say": "今度は、作っておいた desk を左右で使います。",
+          "speech": "今度は、作っておいたデスクを左右で使います。",
+          "type": [3],
+          "focus": [1, 3],
+          "set": {
+            "左の値": "desk の窓口",
+            "右の値": "desk の窓口",
+            "比較結果": "​"
+          }
+        },
+        {
+          "say": "左右が同じ窓口なので、比較の結果は true です。",
+          "speech": "左右が同じ窓口なので、比較の結果はトゥルーです。",
+          "part": {
+            "line": 3,
+            "text": "==="
+          },
+          "calc": {
+            "on": "比較結果",
+            "expr": "desk === desk",
+            "result": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "4ffea2969e260733be13f9ce9656e143e7c067b24889e4deeb20855b51f6dcff"
+  }
+}

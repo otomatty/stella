@@ -1,0 +1,388 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`class ArchiveShelf extends CatalogShelf {}` と書き、`new ArchiveShelf(\"C7\").shelfCode` から親の初期化で入った `\"C7\"` を読める。",
+    "stuck": "書庫の棚を作るとき、棚番号をどこで受け取って保存するのか迷う。",
+    "points": [
+      "extends で親を指定すると、子にコンストラクタを書かない場合は親の初期化を使います。"
+    ],
+    "leaveOut": ["子クラスにコンストラクタを書く場合", "メソッドの上書き"]
+  },
+  "summary": [
+    "extends の後ろに親クラスの名前を書く",
+    "子にコンストラクタを書かないと、引数は親に渡る",
+    "親が保存した棚番号を子のインスタンスから読める"
+  ],
+  "scenes": [
+    {
+      "id": "store-shelf-code",
+      "kind": "code",
+      "role": "example",
+      "title": "棚番号の保存",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-constructor",
+          "quote": "コンストラクタはクラスをnewしたときに実行される関数です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "コンストラクタに引数を持たせれば、フィールドの値を動的に指定できるようにもできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "this.name = personName;"
+        }
+      ],
+      "code": [
+        "class CatalogShelf {",
+        "  shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "閲覧室の棚は、棚番号をフィールドに持ちます。",
+          "part": {
+            "line": 1,
+            "text": "shelfCode"
+          }
+        },
+        {
+          "say": "作るときに棚番号を code で受け取ります。",
+          "speech": "作るときに棚番号をコードで受け取ります。",
+          "part": {
+            "line": 2,
+            "text": "code"
+          }
+        },
+        {
+          "say": "受け取った棚番号を、この棚のフィールドに保存します。",
+          "part": {
+            "line": 3,
+            "text": "this.shelfCode = code"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extend-catalog-shelf",
+      "kind": "code",
+      "role": "syntax",
+      "title": "書庫の棚を定義する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-class-inheritance",
+          "quote": "JavaScriptのクラスも他のクラスを持つ言語と同じように、extendsキーワードで継承ができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-class-inheritance",
+          "quote": "class Child extends Parent {}"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "A derived class has all the properties and methods of its base class"
+        }
+      ],
+      "code": [
+        "class CatalogShelf {",
+        "  shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "class ArchiveShelf extends CatalogShelf {}"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "beats": [
+        {
+          "say": "書庫の棚にも、同じ棚番号のフィールドを持たせます。",
+          "type": [6],
+          "focus": [1, 6]
+        },
+        {
+          "say": "ArchiveShelf が引き継ぐ側の子クラスです。",
+          "speech": "アーカイブシェルフが引き継ぐ側の子クラスです。",
+          "part": {
+            "line": 6,
+            "text": "ArchiveShelf"
+          },
+          "term": {
+            "text": "子クラス",
+            "ruby": "こクラス",
+            "note": "引き継ぐ側のクラス"
+          }
+        },
+        {
+          "say": "extends の後ろに、親クラスの CatalogShelf を書きます。",
+          "speech": "エクステンズの後ろに、親クラスのカタログシェルフを書きます。",
+          "part": {
+            "line": 6,
+            "text": "extends CatalogShelf"
+          }
+        },
+        {
+          "say": "このようにクラスの定義を引き継ぐことを、継承と呼びます。",
+          "part": {
+            "line": 6,
+            "text": "extends"
+          },
+          "term": {
+            "text": "継承",
+            "ruby": "けいしょう",
+            "note": "親の定義を引き継ぐ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pass-shelf-code",
+      "kind": "code",
+      "role": "explain",
+      "title": "親に棚番号を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "クラスが派生クラスの場合、既定のコンストラクターが親コンストラクターを呼び出し、与えられた引数を渡します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-constructor",
+          "quote": "コンストラクタはクラスをnewしたときに実行される関数です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "this.name = personName;"
+        }
+      ],
+      "code": [
+        "class CatalogShelf {",
+        "  shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "class ArchiveShelf extends CatalogShelf {}",
+        "const shelf = new ArchiveShelf(\"C7\");"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["code", "shelfCode"]
+      },
+      "beats": [
+        {
+          "say": "書庫の棚を作るときに、棚番号 C7 を渡します。",
+          "speech": "書庫の棚を作るときに、棚番号シーななを渡します。",
+          "part": {
+            "line": 7,
+            "text": "\"C7\""
+          },
+          "type": [7]
+        },
+        {
+          "say": "ArchiveShelf の中にはコンストラクタを書いていません。",
+          "speech": "アーカイブシェルフの中にはコンストラクタを書いていません。",
+          "part": {
+            "line": 6,
+            "text": "{}"
+          }
+        },
+        {
+          "say": "この場合、渡した C7 が親の引数 code に届きます。",
+          "speech": "この場合、渡したシーななが親の引数コードに届きます。",
+          "part": {
+            "line": 2,
+            "text": "code"
+          },
+          "set": {
+            "code": "\"C7\""
+          }
+        },
+        {
+          "say": "親の代入で、作った棚の shelfCode に C7 が入ります。",
+          "speech": "親の代入で、作った棚のシェルフコードにシーななが入ります。",
+          "part": {
+            "line": 3,
+            "text": "this.shelfCode"
+          },
+          "set": {
+            "shelfCode": "\"C7\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-initializer-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚番号を保存する場所",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "クラスが派生クラスの場合、既定のコンストラクターが親コンストラクターを呼び出し、与えられた引数を渡します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "this.name = personName;"
+        }
+      ],
+      "code": [
+        "class CatalogShelf {",
+        "  shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "class ArchiveShelf extends CatalogShelf {}",
+        "const shelf = new ArchiveShelf(\"C7\");",
+        "shelf.shelfCode;",
+        "// A  子のコンストラクタ",
+        "// B  親のコンストラクタ",
+        "// C  棚番号を読む行"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "think": 5,
+      "beats": [
+        {
+          "say": "書庫の棚番号 C7 はどこで保存されますか。",
+          "speech": "書庫の棚番号シーななはどこで保存されますか。",
+          "type": [9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-shelf-initializer-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "棚番号を保存する場所の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "クラスが派生クラスの場合、既定のコンストラクターが親コンストラクターを呼び出し、与えられた引数を渡します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "this.name = personName;"
+        }
+      ],
+      "code": [
+        "class CatalogShelf {",
+        "  shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "class ArchiveShelf extends CatalogShelf {}",
+        "const shelf = new ArchiveShelf(\"C7\");",
+        "shelf.shelfCode;",
+        "// A  子のコンストラクタ",
+        "// B  親のコンストラクタ",
+        "// C  棚番号を読む行"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [10]
+        },
+        {
+          "say": "A は、子に書いていないコンストラクタを選んでいます。",
+          "speech": "エーは、こに書いていないコンストラクタを選んでいます。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、受け取った code をフィールドに代入します。",
+          "speech": "ビーは、受け取ったコードをフィールドに代入します。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、すでに保存してある棚番号を読みます。",
+          "speech": "シーは、すでに保存してある棚番号を読みます。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-inherited-code",
+      "kind": "code",
+      "role": "apply",
+      "title": "書庫の棚番号を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "A derived class has all the properties and methods of its base class"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "publicアクセス修飾子はどこからもアクセス可能です。アクセス修飾子を省略した場合もpublicを指定したものと同等として扱われます。"
+        },
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "クラスが派生クラスの場合、既定のコンストラクターが親コンストラクターを呼び出し、与えられた引数を渡します。"
+        }
+      ],
+      "code": [
+        "class CatalogShelf {",
+        "  shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "}",
+        "class ArchiveShelf extends CatalogShelf {}",
+        "new ArchiveShelf(\"C7\").shelfCode;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "new ArchiveShelf(\"C7\").shelfCode",
+            "result": "\"C7\"",
+            "note": "​"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "棚を作ると、親の初期化で C7 が入ります。",
+          "speech": "棚を作ると、親の初期化でシーななが入ります。",
+          "focus": [3, 7]
+        },
+        {
+          "say": "作った書庫の棚から shelfCode を読むと、C7 です。",
+          "speech": "作った書庫の棚からシェルフコードを読むと、シーななです。",
+          "part": {
+            "line": 7,
+            "text": "shelfCode"
+          },
+          "row": [0]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "4f061d848c3b6d07edb503fa2e7a6169e3cb24ed85be4e0a8427225abf259950"
+  }
+}

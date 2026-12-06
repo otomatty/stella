@@ -1,0 +1,375 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`readonly LoanPolicy[]` で `StandardLoan` と `ShortLoan` を受け取り、貸出日 3 に対する期日を `[17, 6]` と求められる。",
+    "stuck": "同じ型の配列に入れると、どちらのメソッドの本体で計算するのか迷う。",
+    "points": ["同じ形を持つクラスの値を一つの配列に入れ、同じ呼び出し方で扱います。"],
+    "leaveOut": ["配列の書き換え", "共通の親クラスを使う実装"]
+  },
+  "summary": [
+    "LoanPolicy 型の配列に二つの貸出ルールを入れます。",
+    "各要素の dueDay を呼び、期日を配列に並べます。"
+  ],
+  "scenes": [
+    {
+      "id": "two-loan-rules",
+      "kind": "code",
+      "role": "example",
+      "title": "通常貸出と短期貸出",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-implementing-interfaces",
+          "quote": "interface Human { think(): void; } class Developer implements Human { think(): void {"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        }
+      ],
+      "code": [
+        "interface LoanPolicy {",
+        "  dueDay(checkoutDay: number): number;",
+        "}",
+        "class StandardLoan implements LoanPolicy {",
+        "  dueDay(checkoutDay: number): number {",
+        "    return checkoutDay + 14;",
+        "  }",
+        "}",
+        "class ShortLoan implements LoanPolicy {",
+        "  dueDay(checkoutDay: number): number {",
+        "    return checkoutDay + 3;",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "図書室の貸出ルールには dueDay があります。",
+          "speech": "図書室の貸出ルールにはデューデイがあります。",
+          "part": {
+            "line": 1,
+            "text": "dueDay"
+          }
+        },
+        {
+          "say": "通常貸出の StandardLoan は、貸出日に 14 を足します。",
+          "speech": "通常貸出のスタンダードローンは、貸出日にじゅうよんを足します。",
+          "type": [3, 4, 5, 6, 7],
+          "part": {
+            "line": 5,
+            "text": "+ 14"
+          }
+        },
+        {
+          "say": "短期貸出の ShortLoan は、貸出日に 3 を足します。",
+          "speech": "短期貸出のショートローンは、貸出日にさんを足します。",
+          "type": [8, 9, 10, 11, 12],
+          "part": {
+            "line": 10,
+            "text": "+ 3"
+          }
+        },
+        {
+          "say": "どちらの dueDay も、数値を受け取って数値を返します。",
+          "speech": "どちらのデューデイも、数値を受け取って数値を返します。",
+          "focus": [1, 4, 9]
+        }
+      ]
+    },
+    {
+      "id": "collect-loan-policies",
+      "kind": "code",
+      "role": "syntax",
+      "title": "同じ要素型で並べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "To specify the type of an array like [1, 2, 3], you can use the syntax number[]; this syntax works for any type"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "It’s important to understand that an implements clause is only a check that the class can be treated as the interface type."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array and constructs a new array from the results."
+        }
+      ],
+      "code": [
+        "const policies: readonly LoanPolicy[] = [",
+        "  new StandardLoan(),",
+        "  new ShortLoan(),",
+        "];",
+        "const dueDays = policies.map(",
+        "  (policy) => policy.dueDay(3),",
+        ");"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "配列の要素の型は LoanPolicy です。",
+          "speech": "配列の要素の型はローンポリシーです。",
+          "type": [0, 3],
+          "part": {
+            "line": 0,
+            "text": "LoanPolicy[]",
+            "note": "要素の型"
+          }
+        },
+        {
+          "say": "先頭には、通常貸出の値を入れます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "new StandardLoan()"
+          }
+        },
+        {
+          "say": "次に、同じ形を持つ短期貸出の値を入れます。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "new ShortLoan()"
+          }
+        },
+        {
+          "say": "map で、各要素を一つずつ受け取ります。",
+          "speech": "マップで、各要素を一つずつ受け取ります。",
+          "type": [4, 5, 6],
+          "part": {
+            "line": 4,
+            "text": "map"
+          }
+        },
+        {
+          "say": "どちらの要素にも、同じ呼び出し方で貸出日の 3 を渡します。",
+          "speech": "どちらの要素にも、同じ呼び出し方で貸出日のさんを渡します。",
+          "part": {
+            "line": 5,
+            "text": "policy.dueDay(3)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-due-days-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "二つの期日の並び",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array and constructs a new array from the results."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "Its return value is added as a single element in the new array."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "const policies: readonly LoanPolicy[] = [",
+        "  new StandardLoan(),",
+        "  new ShortLoan(),",
+        "];",
+        "const dueDays = policies.map(",
+        "  (policy) => policy.dueDay(3),",
+        ");",
+        "// A",
+        "[17, 17]",
+        "// B",
+        "[17, 6]",
+        "// C",
+        "[6, 17]"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "beats": [
+        {
+          "say": "dueDays に入る期日の並びはどれですか。",
+          "speech": "デューデイズに入る期日の並びはどれですか。",
+          "type": [7, 8, 9, 10, 11, 12]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-due-days-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "二つの期日の並びの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array and constructs a new array from the results."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "Its return value is added as a single element in the new array."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "const policies: readonly LoanPolicy[] = [",
+        "  new StandardLoan(),",
+        "  new ShortLoan(),",
+        "];",
+        "const dueDays = policies.map(",
+        "  (policy) => policy.dueDay(3),",
+        ");",
+        "// A",
+        "[17, 17]",
+        "// B",
+        "[17, 6]",
+        "// C",
+        "[6, 17]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [9, 10]
+        },
+        {
+          "say": "A は、通常貸出の期日を両方に入れています。",
+          "speech": "エーは、通常貸出の期日を両方に入れています。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            },
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、通常貸出の次に短期貸出の期日が入ります。",
+          "speech": "ビーは、通常貸出の次に短期貸出の期日が入ります。",
+          "focus": [9, 10]
+        },
+        {
+          "say": "C は、短期貸出の期日を先に置いています。",
+          "speech": "シーは、短期貸出の期日を先に置いています。",
+          "focus": [11, 12],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-due-days",
+      "kind": "code",
+      "role": "apply",
+      "title": "要素ごとの期日を求める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "It calls a provided callbackFn function once for each element in an array and constructs a new array from the results."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "A new array with each element being the result of the callback function."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "const policies: readonly LoanPolicy[] = [",
+        "  new StandardLoan(),",
+        "  new ShortLoan(),",
+        "];",
+        "const dueDays = policies.map(",
+        "  (policy) => policy.dueDay(3),",
+        ");",
+        "dueDays;"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "StandardLoan",
+            "result": "17",
+            "note": "3 + 14"
+          },
+          {
+            "call": "ShortLoan",
+            "result": "6",
+            "note": "3 + 3"
+          },
+          {
+            "call": "dueDays",
+            "result": "[17, 6]",
+            "note": "​"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "最初の要素は、通常貸出の StandardLoan です。",
+          "speech": "最初の要素は、通常貸出のスタンダードローンです。",
+          "part": {
+            "line": 1,
+            "text": "StandardLoan"
+          }
+        },
+        {
+          "say": "通常貸出では、3 に 14 を足して 17 を返します。",
+          "speech": "通常貸出では、さんにじゅうよんを足してじゅうななを返します。",
+          "part": {
+            "line": 5,
+            "text": "policy.dueDay(3)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "次の要素は、短期貸出の ShortLoan です。",
+          "speech": "次の要素は、短期貸出のショートローンです。",
+          "part": {
+            "line": 2,
+            "text": "ShortLoan"
+          }
+        },
+        {
+          "say": "短期貸出では、3 に 3 を足して 6 を返します。",
+          "speech": "短期貸出では、さんにさんを足してろくを返します。",
+          "part": {
+            "line": 5,
+            "text": "policy.dueDay(3)"
+          },
+          "row": [1]
+        },
+        {
+          "say": "二つの戻り値が、17、6 の順に並びます。",
+          "speech": "二つの戻り値が、じゅうなな、ろくの順に並びます。",
+          "type": [7],
+          "focus": [7],
+          "row": [2]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "61912d6b5e3074fbd49e341fcef59ba91c360adb85e03196198fba3ccdbdc268"
+  }
+}

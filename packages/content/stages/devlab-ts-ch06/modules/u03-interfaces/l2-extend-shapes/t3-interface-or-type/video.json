@@ -1,0 +1,423 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "閲覧席の形 `{ roomCode: string }` を `SeatLocation` として宣言するとき、`interface` と `type` の両方が使える理由を説明し、選んだ形で `\"R2\"` を表せる。",
+    "stuck": "同じ閲覧席の形に二つの宣言が使えるとき、書き方を決める基準が分からない。",
+    "points": [
+      "オブジェクトの形には interface と type の両方が使え、必要な機能やチームの決まりで選べます。"
+    ],
+    "leaveOut": ["交差型を使った項目の追加", "implements に型エイリアスを指定する書き方"]
+  },
+  "summary": [
+    "同じ閲覧席の形を interface でも type でも表せます。",
+    "同名の宣言を足すなら interface を使います。",
+    "ユニオンに名前を付けるなら type を使います。"
+  ],
+  "scenes": [
+    {
+      "id": "interface-seat-location",
+      "kind": "code",
+      "role": "example",
+      "title": "interface で宣言",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "An interface declaration is another way to name an object type:"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "TypeScript is only concerned with the structure of the value we passed to printCoord - it only cares that it has the expected properties."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "bear.name;\nbear.honey;"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  roomCode: string;",
+        "}",
+        "const seatLocation: SeatLocation = {",
+        "  roomCode: \"R2\",",
+        "};",
+        "seatLocation.roomCode;"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode"]
+      },
+      "beats": [
+        {
+          "say": "図書室の閲覧席の形を interface で書きます。",
+          "speech": "図書室の閲覧席の形をインターフェースで書きます。",
+          "part": {
+            "line": 0,
+            "text": "interface"
+          }
+        },
+        {
+          "say": "必要な項目は文字列の部屋コードです。",
+          "part": {
+            "line": 1,
+            "text": "roomCode: string"
+          }
+        },
+        {
+          "say": "部屋コードが R2 の閲覧席を入れます。",
+          "speech": "部屋コードがアールツーの閲覧席を入れます。",
+          "type": [3, 4, 5],
+          "part": {
+            "line": 3,
+            "text": ": SeatLocation"
+          }
+        },
+        {
+          "say": "部屋コードを読むと R2 です。",
+          "speech": "部屋コードを読むとアールツーです。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "roomCode"
+          },
+          "set": {
+            "roomCode": "\"R2\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "alias-seat-location",
+      "kind": "code",
+      "role": "syntax",
+      "title": "type で同じ閲覧席を表す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-interface-vs-type-alias",
+          "quote": "型エイリアスを利用することで、インターフェースと同様の定義が行なえます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "Type aliases and interfaces are very similar, and in many cases you can choose between them freely."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "TypeScript is only concerned with the structure of the value we passed to printCoord - it only cares that it has the expected properties."
+        }
+      ],
+      "code": [
+        "type SeatLocation = {",
+        "  roomCode: string;",
+        "};",
+        "const seatLocation: SeatLocation = {",
+        "  roomCode: \"R2\",",
+        "};",
+        "seatLocation.roomCode;"
+      ],
+      "show": [1, 3, 4, 5, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode"]
+      },
+      "beats": [
+        {
+          "say": "閲覧席の型の宣言を type に替えてみます。",
+          "speech": "閲覧席の型の宣言をタイプに替えてみます。",
+          "type": [0, 2],
+          "part": {
+            "line": 0,
+            "text": "type SeatLocation ="
+          }
+        },
+        {
+          "say": "波かっこの中の項目は同じです。",
+          "part": {
+            "line": 1,
+            "text": "roomCode: string"
+          }
+        },
+        {
+          "say": "値を受け取るときは、同じ型の名前を書きます。",
+          "part": {
+            "line": 3,
+            "text": ": SeatLocation"
+          }
+        },
+        {
+          "say": "この書き方でも部屋コードの R2 を読めます。",
+          "speech": "この書き方でも部屋コードのアールツーを読めます。",
+          "part": {
+            "line": 6,
+            "text": "roomCode"
+          },
+          "set": {
+            "roomCode": "\"R2\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-seat-declaration-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "閲覧席の形を表す宣言",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "An interface declaration is another way to name an object type:"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-interface-vs-type-alias",
+          "quote": "型エイリアスを利用することで、インターフェースと同様の定義が行なえます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "Type aliases and interfaces are very similar, and in many cases you can choose between them freely."
+        }
+      ],
+      "code": [
+        "const seatLocation: SeatLocation = {",
+        "  roomCode: \"R2\",",
+        "};",
+        "seatLocation.roomCode;",
+        "// A: interface だけ",
+        "// B: type だけ",
+        "// C: interface と type のどちらでも"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "この閲覧席の型は、どの宣言で表せますか。",
+          "type": [4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-seat-declaration-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "閲覧席の形を表す宣言の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "An interface declaration is another way to name an object type:"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-interface-vs-type-alias",
+          "quote": "型エイリアスを利用することで、インターフェースと同様の定義が行なえます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "Type aliases and interfaces are very similar, and in many cases you can choose between them freely."
+        }
+      ],
+      "code": [
+        "const seatLocation: SeatLocation = {",
+        "  roomCode: \"R2\",",
+        "};",
+        "seatLocation.roomCode;",
+        "// A: interface だけ",
+        "// B: type だけ",
+        "// C: interface と type のどちらでも"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [6]
+        },
+        {
+          "say": "A のほかに、type でも同じ項目を宣言できます。",
+          "speech": "エーのほかに、タイプでも同じ項目を宣言できます。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B のほかに、interface でも同じ項目を書けます。",
+          "speech": "ビーのほかに、インターフェースでも同じ項目を書けます。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、どちらも文字列の部屋コードを持つ形を表せます。",
+          "speech": "シーは、どちらも文字列の部屋コードを持つ形を表せます。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-by-feature",
+      "kind": "code",
+      "role": "usage",
+      "title": "必要な機能で選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "Type aliases may not participate in declaration merging, but interfaces can."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "For example, a type alias can name a union type:\ntype ID = number | string;"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-interface-vs-type-alias",
+          "quote": "これらのメリット・デメリットを考慮してプロジェクト内でルールを決めてそれに遵守するようにしましょう。"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  roomCode: string;",
+        "}",
+        "interface SeatLocation {",
+        "  reservedUntil: number;",
+        "}",
+        "type ServiceKind = \"貸出\" | \"返却\";"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "この形だけが必要なら、チームの決まりで選べます。",
+          "focus": [0, 1]
+        },
+        {
+          "say": "同じ名前の宣言で項目を足すなら interface を使います。",
+          "speech": "同じ名前の宣言で項目を足すならインターフェースを使います。",
+          "type": [3, 4, 5],
+          "focus": [0, 3, 4]
+        },
+        {
+          "say": "手続きの種類のユニオンには、type で名前を付けます。",
+          "speech": "手続きの種類のユニオンには、タイプで名前を付けます。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "type ServiceKind"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-declaration-feature-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "必要な機能に合う宣言",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "Type aliases may not participate in declaration merging, but interfaces can."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "For example, a type alias can name a union type:\ntype ID = number | string;"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "Interfaces may only be used to declare the shapes of objects, not rename primitives."
+        }
+      ],
+      "code": [
+        "type ServiceKind = \"貸出\" | \"返却\";",
+        "// A: 同名で項目を追加するには type",
+        "// B: ユニオンに名前を付けるには type",
+        "// C: ユニオンに名前を付けるには interface"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "必要な機能と宣言の組み合わせは、どれが正しいですか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "choose-declaration-feature-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "必要な機能に合う宣言の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "Type aliases may not participate in declaration merging, but interfaces can."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "For example, a type alias can name a union type:\ntype ID = number | string;"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "Interfaces may only be used to declare the shapes of objects, not rename primitives."
+        }
+      ],
+      "code": [
+        "type ServiceKind = \"貸出\" | \"返却\";",
+        "// A: 同名で項目を追加するには type",
+        "// B: ユニオンに名前を付けるには type",
+        "// C: ユニオンに名前を付けるには interface"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [2]
+        },
+        {
+          "say": "A は、同名の宣言で項目を足すには interface を使います。",
+          "speech": "エーは、同名の宣言で項目を足すにはインターフェースを使います。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、貸出と返却のユニオンには type で名前を付けられます。",
+          "speech": "ビーは、かしだしとへんきゃくのユニオンにはタイプで名前を付けられます。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、interface で宣言するのはオブジェクトの形です。",
+          "speech": "シーは、インターフェースで宣言するのはオブジェクトの形です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "48a45cf9fdae28731bbe81c070ecfc149b49227919cae6a0b602794e439c55f6"
+  }
+}

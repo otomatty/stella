@@ -1,0 +1,328 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`interface SeatLocation { roomCode: string }` と書き、`const location: SeatLocation = { roomCode: \"R2\" }` から `\"R2\"` を読める。",
+    "stuck": "roomCode の名前と型を書く場所と、具体的な値を入れる場所が混ざる。",
+    "points": ["インターフェースに必要な項目の名前と型を書きます。"],
+    "leaveOut": ["任意の項目", "クラスによる実装"]
+  },
+  "summary": [
+    "SeatLocation に部屋コードの名前と型を書きます。",
+    "R2 は location のオブジェクトに入れます。"
+  ],
+  "scenes": [
+    {
+      "id": "seat-room",
+      "kind": "code",
+      "role": "example",
+      "title": "閲覧席の部屋コード",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "printCoord({ x: 100, y: 100 });"
+        }
+      ],
+      "code": ["{", "  const location = { roomCode: \"R2\" };", "  location.roomCode;", "}"],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode"]
+      },
+      "beats": [
+        {
+          "say": "図書室の受付で、閲覧席の部屋を案内します。",
+          "focus": [1]
+        },
+        {
+          "say": "部屋コードの項目名は roomCode です。",
+          "speech": "部屋コードの項目名はルームコードです。",
+          "part": {
+            "line": 1,
+            "text": "roomCode"
+          }
+        },
+        {
+          "say": "この閲覧席の部屋コードは R2 です。",
+          "speech": "この閲覧席の部屋コードはアールにです。",
+          "part": {
+            "line": 1,
+            "text": "\"R2\""
+          },
+          "set": {
+            "roomCode": "\"R2\""
+          }
+        },
+        {
+          "say": "案内には、オブジェクトから読んだ部屋コードを使います。",
+          "focus": [2]
+        }
+      ]
+    },
+    {
+      "id": "name-seat-shape",
+      "kind": "code",
+      "role": "syntax",
+      "title": "場所の形に名前を付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "An interface declaration is another way to name an object type:"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "To define an object type, we simply list its properties and their types."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "interface Point { x: number; y: number; }"
+        }
+      ],
+      "code": ["interface SeatLocation {", "  roomCode: string;", "}"],
+      "show": [],
+      "beats": [
+        {
+          "say": "閲覧席の場所を表す形に SeatLocation と名前を付けます。",
+          "speech": "閲覧席の場所を表す形にシートロケーションと名前を付けます。",
+          "type": [0, 1, 2],
+          "part": {
+            "line": 0,
+            "text": "SeatLocation"
+          }
+        },
+        {
+          "say": "波かっこの中に、必要な項目の名前を書きます。",
+          "part": {
+            "line": 1,
+            "text": "roomCode",
+            "note": "項目名"
+          }
+        },
+        {
+          "say": "コロンの後ろの string が、項目の型です。",
+          "speech": "コロンの後ろのストリングが、項目の型です。",
+          "part": {
+            "line": 1,
+            "text": "string",
+            "note": "項目の型"
+          }
+        },
+        {
+          "say": "このように名前を付けた形を、インターフェースと呼びます。",
+          "part": {
+            "line": 0,
+            "text": "interface"
+          },
+          "term": {
+            "text": "インターフェース",
+            "ruby": "インターフェース",
+            "note": "名前付きの形"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-room-field-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "部屋コードの宣言",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "To define an object type, we simply list its properties and their types."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "interface Point { x: number; y: number; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "string型 (文字列型)"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "// A",
+        "  roomCode: number;",
+        "// B",
+        "  roomCode: string;",
+        "// C",
+        "  room: string;",
+        "}"
+      ],
+      "show": [0, 7],
+      "beats": [
+        {
+          "say": "roomCode を文字列にする行はどれですか。",
+          "speech": "ルームコードを文字列にする行はどれですか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-room-field-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "部屋コードの宣言の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "To define an object type, we simply list its properties and their types."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "interface Point { x: number; y: number; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "const pikachu: Wild = { name, no, genre, height, weight };"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "// A",
+        "  roomCode: number;",
+        "// B",
+        "  roomCode: string;",
+        "// C",
+        "  room: string;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [3, 4]
+        },
+        {
+          "say": "A は、roomCode の型が数値です。",
+          "speech": "エーは、ルームコードの型が数値です。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            },
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 2,
+            "text": "number"
+          }
+        },
+        {
+          "say": "B は、roomCode の型を文字列にしています。",
+          "speech": "ビーは、ルームコードの型を文字列にしています。",
+          "focus": [3, 4],
+          "part": {
+            "line": 4,
+            "text": "string"
+          }
+        },
+        {
+          "say": "C は、項目の名前が room です。",
+          "speech": "シーは、項目の名前がルームです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 6,
+            "text": "room"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-seat-room",
+      "kind": "code",
+      "role": "apply",
+      "title": "型を指定して値を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "function printCoord(pt: Point) { console.log(\"The coordinate's x value is \" + pt.x);"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "it only cares that it has the expected properties."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        }
+      ],
+      "code": [
+        "{",
+        "  interface SeatLocation {",
+        "    roomCode: string;",
+        "  }",
+        "  const location: SeatLocation = { roomCode: \"R2\" };",
+        "  location.roomCode;",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode"]
+      },
+      "beats": [
+        {
+          "say": "変数 location の型に SeatLocation を書きます。",
+          "speech": "変数ロケーションの型にシートロケーションを書きます。",
+          "type": [4],
+          "part": {
+            "line": 4,
+            "text": "SeatLocation"
+          }
+        },
+        {
+          "say": "TypeScript は、必要な項目の型を確かめます。",
+          "speech": "タイプスクリプトは、必要な項目の型を確かめます。",
+          "focus": [2, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "具体的な値の R2 は、右側のオブジェクトに入れます。",
+          "speech": "具体的な値のアールには、右側のオブジェクトに入れます。",
+          "part": {
+            "line": 4,
+            "text": "\"R2\""
+          },
+          "set": {
+            "roomCode": "\"R2\""
+          }
+        },
+        {
+          "say": "location の roomCode を読むと、R2 が得られます。",
+          "speech": "ロケーションのルームコードを読むと、アールにが得られます。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "location.roomCode"
+          }
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "a03c7160d2b492f94990291a88708b1d9dcda355e5f32df6b2454fdc80c84746"
+  }
+}

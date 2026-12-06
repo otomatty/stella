@@ -1,0 +1,272 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`SeatLocation` に `readonly roomCode: string` を書き、`SeatLocation` として受け取った値の `\"R2\"` を別の部屋へ書き換えると型エラーになると確かめられる。",
+    "stuck": "案内端末で部屋コードを読むとき、受け取った値に別の部屋コードを代入できてしまう。",
+    "points": ["インターフェースの項目名の前に readonly を書くと、その型を通した代入を防げます。"],
+    "leaveOut": ["クラスの readonly", "入れ子のオブジェクトの変更"]
+  },
+  "summary": [
+    "項目名の前に readonly を書きます。",
+    "SeatLocation 型で受け取った部屋コードは読み取れます。",
+    "読み取り専用の項目への代入は型エラーになります。"
+  ],
+  "scenes": [
+    {
+      "id": "read-seat-room",
+      "kind": "code",
+      "role": "example",
+      "title": "案内に使う部屋コード",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "An interface declaration is another way to name an object type:"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "TypeScript is only concerned with the structure of the value we passed to printCoord - it only cares that it has the expected properties."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "bear.name;\nbear.honey;"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  roomCode: string;",
+        "}",
+        "const seatLocation: SeatLocation = {",
+        "  roomCode: \"R2\",",
+        "};",
+        "seatLocation.roomCode;"
+      ],
+      "show": [3, 4, 5],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode"]
+      },
+      "beats": [
+        {
+          "say": "図書室の閲覧席は、部屋コードが R2 です。",
+          "speech": "図書室の閲覧席は、部屋コードがアールツーです。",
+          "part": {
+            "line": 4,
+            "text": "\"R2\""
+          }
+        },
+        {
+          "say": "案内端末は SeatLocation 型で席を受け取ります。",
+          "speech": "案内端末はシートロケーションがたで席を受け取ります。",
+          "type": [0, 1, 2],
+          "part": {
+            "line": 3,
+            "text": ": SeatLocation"
+          }
+        },
+        {
+          "say": "案内に使う部屋コードを読み取ります。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "roomCode"
+          },
+          "set": {
+            "roomCode": "\"R2\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "protect-seat-room",
+      "kind": "code",
+      "role": "syntax",
+      "title": "部屋コードを読み取り専用に",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-readonly-modifier-in-interfaces",
+          "quote": "TypeScriptのインターフェースでは、フィールドにreadonly修飾子をつけることで読み取り専用のフィールドが定義できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-readonly-modifier-in-interfaces",
+          "quote": "読み取り専用のプロパティに値を代入しようとすると、TypeScriptコンパイラーが代入不可の旨を警告するようになります。"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  readonly roomCode: string;",
+        "}",
+        "const seatLocation: SeatLocation = {",
+        "  roomCode: \"R2\",",
+        "};",
+        "seatLocation.roomCode;",
+        "seatLocation.roomCode = \"R3\";"
+      ],
+      "show": [0, 2, 3, 4, 5],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode"]
+      },
+      "beats": [
+        {
+          "say": "項目名の前に readonly を書きます。",
+          "speech": "項目名の前にリードオンリーを書きます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "readonly"
+          }
+        },
+        {
+          "say": "値を作るときは、部屋コードに R2 を入れられます。",
+          "speech": "値を作るときは、部屋コードにアールツーを入れられます。",
+          "part": {
+            "line": 4,
+            "text": "\"R2\""
+          },
+          "set": {
+            "roomCode": "\"R2\""
+          }
+        },
+        {
+          "say": "読み取り専用にしても、R2 は読み取れます。",
+          "speech": "読み取り専用にしても、アールツーは読み取れます。",
+          "type": [6],
+          "part": {
+            "line": 6,
+            "text": "roomCode"
+          }
+        },
+        {
+          "say": "この項目に R3 を代入すると、型エラーになります。",
+          "speech": "この項目にアールスリーを代入すると、型エラーになります。",
+          "type": [7],
+          "part": {
+            "line": 7,
+            "text": "= \"R3\""
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-room-read-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "型検査を通る操作",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-readonly-modifier-in-interfaces",
+          "quote": "TypeScriptのインターフェースでは、フィールドにreadonly修飾子をつけることで読み取り専用のフィールドが定義できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-readonly-modifier-in-interfaces",
+          "quote": "読み取り専用のプロパティに値を代入しようとすると、TypeScriptコンパイラーが代入不可の旨を警告するようになります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "bear.name;\nbear.honey;"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  readonly roomCode: string;",
+        "}",
+        "const seatLocation: SeatLocation = {",
+        "  roomCode: \"R2\",",
+        "};",
+        "seatLocation.roomCode = \"R3\"; // A",
+        "seatLocation.roomCode; // B",
+        "seatLocation.roomCode = \"R2\"; // C"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "think": 5,
+      "beats": [
+        {
+          "say": "値を作ったあとに、型検査を通る操作はどれですか。",
+          "type": [6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-room-read-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "型検査を通る操作の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-readonly-modifier-in-interfaces",
+          "quote": "TypeScriptのインターフェースでは、フィールドにreadonly修飾子をつけることで読み取り専用のフィールドが定義できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-readonly-modifier-in-interfaces",
+          "quote": "読み取り専用のプロパティに値を代入しようとすると、TypeScriptコンパイラーが代入不可の旨を警告するようになります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "bear.name;\nbear.honey;"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  readonly roomCode: string;",
+        "}",
+        "const seatLocation: SeatLocation = {",
+        "  roomCode: \"R2\",",
+        "};",
+        "seatLocation.roomCode = \"R3\"; // A",
+        "seatLocation.roomCode; // B",
+        "seatLocation.roomCode = \"R2\"; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [7]
+        },
+        {
+          "say": "A は、読み取り専用の項目を R3 に書き換えようとします。",
+          "speech": "エーは、読み取り専用の項目をアールスリーに書き換えようとします。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、部屋コードを読むので、R2 が得られます。",
+          "speech": "ビーは、部屋コードを読むので、アールツーが得られます。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、元と同じ R2 でも、代入はできません。",
+          "speech": "シーは、元と同じアールツーでも、代入はできません。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "c791589fcf306215675eee482a0927b3e46c38e1ce28719f0ac849c80d946a09"
+  }
+}
