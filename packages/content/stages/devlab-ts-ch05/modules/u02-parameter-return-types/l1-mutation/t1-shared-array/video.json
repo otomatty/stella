@@ -16,7 +16,7 @@
       "id": "assign-does-not-stay",
       "kind": "code",
       "role": "example",
-      "title": "代入しても受付の一覧は変わらない",
+      "title": "代入で seats は変わらない",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-pass-by-value",
@@ -50,7 +50,7 @@
       },
       "beats": [
         {
-          "say": "受付の一覧 seats には、座席 5 が入っています。",
+          "say": "seats には、使用中の席の番号 5 が入っています。",
           "part": {
             "line": 3,
             "text": "[5]"
@@ -78,11 +78,11 @@
       ]
     },
     {
-      "id": "one-list-two-people",
+      "id": "one-board-two-notes",
       "kind": "motion",
       "role": "explain",
-      "title": "一覧は 1 枚、指す人は 2 人",
-      "motion": "local:shared-list-story",
+      "title": "同じ板に、付箋が 2 枚",
+      "motion": "local:seat-board-story",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-pass-by-value",
@@ -99,19 +99,19 @@
       ],
       "beats": [
         {
-          "say": "受付には、座席の一覧が 1 枚あります。"
+          "say": "受付の板に、使用中の席の札が掛かっています。"
         },
         {
-          "say": "関数を呼ぶと、もう一人が同じ一覧を指します。"
+          "say": "関数を呼ぶと、同じ板に takenSeats の付箋も付きます。"
         },
         {
-          "say": "一覧の写しは作られません。"
+          "say": "板の写しは作られません。"
         },
         {
-          "say": "新しい紙に 12 を書いても、元の一覧は 5 のままです。"
+          "say": "付箋を新しい板に貼り替えて 12 を掛けても、元の板は 5 だけです。"
         },
         {
-          "say": "同じ一覧に書き足せば、受付からも 12 が見えます。"
+          "say": "同じ板に 12 を掛ければ、受付の板に残ります。"
         }
       ]
     },
@@ -324,9 +324,5 @@
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "08e7988dcbc4a523ab4496ffa9c34145411d660a7e34a91ce1d2b2621f795652"
-  }
+  ]
 }
