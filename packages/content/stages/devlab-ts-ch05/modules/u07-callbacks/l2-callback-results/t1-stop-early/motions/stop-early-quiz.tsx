@@ -1,28 +1,32 @@
-// 0: 「この呼び出しで、canUse は何回呼ばれるでしょうか。」
-//    3 枚の席と、canUse・seatNo === 8 の 2 行の札を出したあと、選択肢を出します。
-//    考える間は同じ配置を保ちます。
-// 文末の主要矩形[x, y, 幅, 高さ]。席は[410,256,220,148]・[710,256,220,148]・
-// [1010,256,220,148]、canUse は[38,264,328,132]、seats の文字は中心[820,451]。
-// 選択肢は[398,760,244,110]・[698,760,244,110]・[998,760,244,110]。
+// 文と動きの対応 (左にコード、右に図)
+// 0 「この呼び出しで、canUse は何回呼ばれるでしょうか。」コードは全行を明るく表示する。
+//    seats の 3 箱と canUse の札を出し、続けて選択肢を出す。考える間は同じ配置を保つ。
+//
+// 文末の主な矩形 [x, y, 幅, 高さ]
+// 0: コード [24,317,976,326]、席 [1075,286,200,132]・[1360,286,200,132]・[1645,286,200,132]、
+//    canUse [1196,472,244,96]、選択肢 [1063,694,224,92]・[1348,694,224,92]・[1633,694,224,92]。
 
+import { CodePane } from "../../../../../../../remotion/lib/code-pane";
 import type { MotionProps } from "../../../../../../../remotion/motions";
 import {
   CanUseCard,
   canUseStart,
   Choices,
+  codeLines,
+  codePane,
   Diagram,
   Seats,
   useBeatProgress,
 } from "./stop-early-parts";
 
 export default function StopEarlyQuiz({ beats }: MotionProps) {
-  const progress = useBeatProgress(beats);
+  const { time, progress } = useBeatProgress(beats);
   const opening = progress(0, 0, 0.38);
 
   return (
-    <Diagram>
+    <Diagram code={<CodePane lines={codeLines} {...codePane} time={time} />}>
       <Seats show={opening} />
-      <CanUseCard x={canUseStart.x} y={canUseStart.y} show={opening} />
+      <CanUseCard {...canUseStart} show={opening} />
       <Choices show={progress(0, 0.48, 0.85)} />
     </Diagram>
   );

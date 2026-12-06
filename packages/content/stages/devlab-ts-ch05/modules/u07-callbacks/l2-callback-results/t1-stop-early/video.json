@@ -86,6 +86,44 @@
       ]
     },
     {
+      "id": "check-desks-in-order",
+      "kind": "motion",
+      "role": "example",
+      "title": "空いている席を順に探す",
+      "motion": "local:desk-row-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "beats": [
+        {
+          "say": "閲覧席が 3 つ並んでいます。"
+        },
+        {
+          "say": "空いている席を、左から順に確かめます。"
+        },
+        {
+          "say": "4 番は使用中なので、次の席へ進みます。"
+        },
+        {
+          "say": "8 番は空いています。"
+        },
+        {
+          "say": "空いている席が見つかったので、11 番は確かめません。"
+        }
+      ]
+    },
+    {
       "id": "count-calls-quiz",
       "kind": "motion",
       "role": "quiz",
@@ -233,9 +271,5 @@
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "1d9b49104067d5ae04fcf229c22004640025bc66d1d1edc5237800cdb48961eb"
-  }
+  ]
 }
