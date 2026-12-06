@@ -8,7 +8,7 @@
   },
   "summary": [
     "項目名の前に readonly を書きます。",
-    "SeatLocation 型で受けた部屋コードは読み取れます。",
+    "SeatLocation 型で受け取った部屋コードは読み取れます。",
     "読み取り専用の項目への代入は型エラーになります。"
   ],
   "scenes": [
@@ -264,5 +264,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "5c04da15585b972e655aa5dc4f57bb8e2c3a6b03152b531867fe31972671d27f"
+  }
 }

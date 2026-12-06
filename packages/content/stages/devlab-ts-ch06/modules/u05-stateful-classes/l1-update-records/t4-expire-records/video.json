@@ -154,7 +154,7 @@
           }
         },
         {
-          "say": "残った南の記録を含む配列を、フィールドに入れ直します。",
+          "say": "残った配列を、フィールドに入れ直します。",
           "part": {
             "line": 1,
             "text": "this.passes ="
@@ -303,7 +303,7 @@
       },
       "beats": [
         {
-          "say": "期限を絞り込んだあと、残った件数を読みます。",
+          "say": "期限で絞り込んだあと、残った件数を読みます。",
           "part": {
             "line": 4,
             "text": "this.passes.length"
@@ -407,5 +407,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "2bac7167ccb39e92054e648f98e85779a4cf53fddfc1fdb9166bfbf76c5b38bf"
+  }
 }

@@ -9,7 +9,7 @@
     "leaveOut": ["プロトタイプをたどる仕組み"]
   },
   "summary": [
-    "親の型で通常と週末の値を受け取ります。",
+    "親の型で通常と土日の値を受け取ります。",
     "instanceof で WeekendHours を調べ、週末枠を付けます。"
   ],
   "scenes": [
@@ -393,5 +393,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "f36324f650a440af9078711b083eb1ee637a64681d4be33b938d3ed521c8c4bf"
+  }
 }

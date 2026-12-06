@@ -19,8 +19,8 @@
       "title": "書庫の案内文",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-object-oriented-class-fields",
-          "quote": "this.name = personName;"
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "protectedアクセス修飾子は自身のクラスとサブクラスからアクセス可能です。"
         },
         {
           "ref": "SRC-mdn-js-class-constructor-20261206",

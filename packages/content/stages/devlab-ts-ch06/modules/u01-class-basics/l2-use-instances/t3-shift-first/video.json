@@ -73,8 +73,8 @@
       "title": "先頭を除いて返す",
       "sources": [
         {
-          "ref": "SRC-mdn-js-array-shift-20261206",
-          "quote": "shift() は Array インスタンスのメソッドで、配列から最初の要素を取り除き、その要素を返します。"
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
         },
         {
           "ref": "SRC-mdn-js-array-shift-20261206",
