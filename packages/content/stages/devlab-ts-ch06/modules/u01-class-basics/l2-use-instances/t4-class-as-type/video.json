@@ -1,0 +1,362 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`new OpeningHours(9, 12).endWith(new OpeningHours(13, 18))` で、2 つの開館枠から 9〜18 時の新しい `OpeningHours` を返せる。",
+    "stuck": "案内用の開館枠を作るとき、元の枠の時刻を書き換えてしまう。",
+    "points": ["二つの枠から選んだ時刻を new に渡し、案内用の別の枠を返します。"],
+    "leaveOut": ["枠が重なる場合の判定", "クラス型と構造的型付けの関係"]
+  },
+  "summary": [
+    "引数と戻り値の型に OpeningHours を書きます。",
+    "午前の開館と午後の閉館で、新しい枠を作ります。",
+    "午前と午後の枠は元の時刻のままです。"
+  ],
+  "scenes": [
+    {
+      "id": "morning-and-afternoon",
+      "kind": "code",
+      "role": "example",
+      "title": "午前と午後の開館枠",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "JavaScript classes are instantiated with the new operator."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "コンストラクタに引数を持たせれば、フィールドの値を動的に指定できるようにもできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        }
+      ],
+      "code": [
+        "const morning = new OpeningHours(9, 12);",
+        "const afternoon = new OpeningHours(13, 18);",
+        "const notice = morning.endWith(afternoon);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["morning", "afternoon"]
+      },
+      "beats": [
+        {
+          "say": "午前の開館枠は、9 時から 12 時です。",
+          "speech": "午前の開館枠は、くじからじゅうにじです。",
+          "part": {
+            "line": 0,
+            "text": "9, 12"
+          },
+          "set": {
+            "morning": "9〜12 時"
+          }
+        },
+        {
+          "say": "午後の開館枠は、13 時から 18 時です。",
+          "speech": "午後の開館枠は、じゅうさんじからじゅうはちじです。",
+          "part": {
+            "line": 1,
+            "text": "13, 18"
+          },
+          "set": {
+            "afternoon": "13〜18 時"
+          }
+        },
+        {
+          "say": "一日の案内には、最初と最後の時刻を使います。",
+          "part": {
+            "line": 2,
+            "text": "notice"
+          }
+        }
+      ]
+    },
+    {
+      "id": "construct-notice-hours",
+      "kind": "code",
+      "role": "syntax",
+      "title": "新しい枠を返すメソッド",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "public sameAs(other: A)"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "Note that inside a method body, it is still mandatory to access fields and other methods via this.."
+        }
+      ],
+      "code": [
+        "class OpeningHours {",
+        "  opens: number;",
+        "  closes: number;",
+        "  constructor(opens: number, closes: number) {",
+        "    this.opens = opens;",
+        "    this.closes = closes;",
+        "  }",
+        "  endWith(later: OpeningHours): OpeningHours {",
+        "    return new OpeningHours(this.opens, later.closes);",
+        "  }",
+        "}",
+        "const morning = new OpeningHours(9, 12);",
+        "const afternoon = new OpeningHours(13, 18);",
+        "const notice = morning.endWith(afternoon);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["開館", "閉館"]
+      },
+      "beats": [
+        {
+          "say": "午前の枠から endWith を呼び、午後の枠を渡します。",
+          "speech": "午前の枠からエンドウィズを呼び、午後の枠を渡します。",
+          "part": {
+            "line": 13,
+            "text": "morning.endWith(afternoon)"
+          }
+        },
+        {
+          "say": "引数の型には、クラス名の OpeningHours を書きます。",
+          "speech": "引数の型には、クラス名のオープニングアワーズを書きます。",
+          "part": {
+            "line": 7,
+            "text": "later: OpeningHours"
+          }
+        },
+        {
+          "say": "戻り値の型にも OpeningHours を書きます。",
+          "speech": "戻り値の型にもオープニングアワーズを書きます。",
+          "part": {
+            "line": 7,
+            "text": "): OpeningHours"
+          }
+        },
+        {
+          "say": "this.opens から午前の開館時刻を取ります。",
+          "speech": "ディス、オープンズから午前の開館時刻を取ります。",
+          "part": {
+            "line": 8,
+            "text": "this.opens"
+          },
+          "set": {
+            "開館": "9 時"
+          }
+        },
+        {
+          "say": "later.closes から午後の閉館時刻を取ります。",
+          "speech": "レイター、クローゼズから午後の閉館時刻を取ります。",
+          "part": {
+            "line": 8,
+            "text": "later.closes"
+          },
+          "set": {
+            "閉館": "18 時"
+          }
+        },
+        {
+          "say": "この二つを new に渡して作った枠を返します。",
+          "speech": "この二つをニューに渡して作った枠を返します。",
+          "part": {
+            "line": 8,
+            "text": "new OpeningHours"
+          }
+        }
+      ]
+    },
+    {
+      "id": "select-new-hours-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "案内用の枠を返す行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "constructor メソッドは、クラスで作成されたオブジェクトインスタンスの生成と初期化を行うための特殊なメソッドです。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "Constructors can’t have return type annotations - the class instance type is always what’s returned"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "コンストラクタに引数を持たせれば、フィールドの値を動的に指定できるようにもできます。"
+        }
+      ],
+      "code": [
+        "const morning = new OpeningHours(9, 12);",
+        "const afternoon = new OpeningHours(13, 18);",
+        "morning.endWith(afternoon);",
+        "  endWith(later: OpeningHours): OpeningHours {",
+        "  return this; // A",
+        "    return new OpeningHours(this.opens, later.closes); // B",
+        "  return later; // C"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "案内用に 9 時から 18 時の新しい枠を返す行はどれですか。",
+          "speech": "案内用にくじからじゅうはちじの新しい枠を返す行はどれですか。",
+          "type": [4, 5, 6]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "select-new-hours-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "案内用の枠を返す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "constructor メソッドは、クラスで作成されたオブジェクトインスタンスの生成と初期化を行うための特殊なメソッドです。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "Constructors can’t have return type annotations - the class instance type is always what’s returned"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "コンストラクタに引数を持たせれば、フィールドの値を動的に指定できるようにもできます。"
+        }
+      ],
+      "code": [
+        "const morning = new OpeningHours(9, 12);",
+        "const afternoon = new OpeningHours(13, 18);",
+        "morning.endWith(afternoon);",
+        "  endWith(later: OpeningHours): OpeningHours {",
+        "  return this; // A",
+        "    return new OpeningHours(this.opens, later.closes); // B",
+        "  return later; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5]
+        },
+        {
+          "say": "A は、午前の枠をそのまま返します。",
+          "speech": "エーは、午前の枠をそのまま返します。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、午前の開館と午後の閉館を、新しい枠に入れて返します。",
+          "speech": "ビーは、午前の開館と午後の閉館を、新しい枠に入れて返します。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、渡した午後の枠をそのまま返します。",
+          "speech": "シーは、渡した午後の枠をそのまま返します。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-opening-hours",
+      "kind": "code",
+      "role": "apply",
+      "title": "案内と元の時刻を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "JavaScript classes are instantiated with the new operator."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "コンストラクタに引数を持たせれば、フィールドの値を動的に指定できるようにもできます。"
+        }
+      ],
+      "code": [
+        "const morning = new OpeningHours(9, 12);",
+        "const afternoon = new OpeningHours(13, 18);",
+        "const notice = morning.endWith(afternoon);",
+        "notice.opens;",
+        "notice.closes;",
+        "morning.closes;",
+        "afternoon.opens;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["notice.opens", "notice.closes", "morning.closes", "afternoon.opens"]
+      },
+      "beats": [
+        {
+          "say": "案内用の枠の開館時刻は 9 時です。",
+          "speech": "案内用の枠の開館時刻は、くじです。",
+          "part": {
+            "line": 3,
+            "text": "notice.opens"
+          },
+          "set": {
+            "notice.opens": "9"
+          }
+        },
+        {
+          "say": "閉館時刻は 18 時です。",
+          "speech": "閉館時刻は、じゅうはちじです。",
+          "part": {
+            "line": 4,
+            "text": "notice.closes"
+          },
+          "set": {
+            "notice.closes": "18"
+          }
+        },
+        {
+          "say": "午前の枠の閉館時刻は 12 時のままです。",
+          "speech": "午前の枠の閉館時刻は、じゅうにじのままです。",
+          "part": {
+            "line": 5,
+            "text": "morning.closes"
+          },
+          "set": {
+            "morning.closes": "12"
+          }
+        },
+        {
+          "say": "午後の枠の開館時刻も 13 時のままです。",
+          "speech": "午後の枠の開館時刻も、じゅうさんじのままです。",
+          "part": {
+            "line": 6,
+            "text": "afternoon.opens"
+          },
+          "set": {
+            "afternoon.opens": "13"
+          }
+        }
+      ]
+    }
+  ]
+}

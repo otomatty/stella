@@ -1,0 +1,322 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`ShelfMarker` に `notice(): string` を書き、`new ShelfMarker(\"B2\").notice()` で `\"棚 B2\"` を返せる。",
+    "stuck": "メソッドから棚番号を読むとき、どの目印のフィールドを使うか分からない。",
+    "points": ["メソッド内の this.shelfCode から、メソッドを呼んだ目印の棚番号を読みます。"],
+    "leaveOut": ["メソッドを変数に取り出す呼び方", "静的メソッド"]
+  },
+  "summary": [
+    "クラスの中に notice と戻り値の型を書く",
+    "メソッドを呼んだ目印から棚番号を読む",
+    "棚番号を入れた案内を return で返す"
+  ],
+  "scenes": [
+    {
+      "id": "write-notice-method",
+      "kind": "code",
+      "role": "syntax",
+      "title": "目印の案内メソッド",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "greet(name: string): string {\n    return `Hello, ${name}!`;"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "constructor(personName: string) {\n    this.name = personName;\n  }\n}\nconst alice = new Person(\"Alice\");"
+        }
+      ],
+      "code": [
+        "class ShelfMarker {",
+        "  shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "  notice(): string {",
+        "    return `棚 ${this.shelfCode}`;",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4, 8],
+      "beats": [
+        {
+          "say": "返却本を戻す棚の案内を、目印から取り出せるようにします。",
+          "type": [5, 6, 7],
+          "part": {
+            "line": 5,
+            "text": "notice"
+          }
+        },
+        {
+          "say": "メソッドの閉じかっこのあとに、戻り値の型を書きます。",
+          "part": {
+            "line": 5,
+            "text": ": string"
+          }
+        },
+        {
+          "say": "return で、棚番号を入れた案内を返します。",
+          "speech": "リターンで、棚番号を入れた案内を返します。",
+          "part": {
+            "line": 6,
+            "text": "return"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-notice-from-marker",
+      "kind": "code",
+      "role": "explain",
+      "title": "呼び出した目印の棚番号",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "In general, when the function is attached to an object as a method, this refers to the object that the method is called on."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        }
+      ],
+      "code": [
+        "class ShelfMarker {",
+        "  shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "  notice(): string {",
+        "    return `棚 ${this.shelfCode}`;",
+        "  }",
+        "}",
+        "new ShelfMarker(\"B2\").notice();"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "panel": {
+        "kind": "values",
+        "items": ["this", "shelfCode", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "B2 の目印に続けて notice を呼びます。",
+          "speech": "ビーにの目印に続けてノーティスを呼びます。",
+          "type": [9],
+          "part": {
+            "line": 9,
+            "text": ".notice()"
+          }
+        },
+        {
+          "say": "この呼び出しでの this は、B2 の目印です。",
+          "speech": "この呼び出しでのディスは、ビーにの目印です。",
+          "part": {
+            "line": 6,
+            "text": "this"
+          },
+          "set": {
+            "this": "B2 の目印"
+          }
+        },
+        {
+          "say": "その目印の shelfCode を読むと、B2 です。",
+          "speech": "その目印のシェルフコードを読むと、ビーにです。",
+          "part": {
+            "line": 6,
+            "text": "this.shelfCode"
+          },
+          "set": {
+            "shelfCode": "\"B2\""
+          }
+        },
+        {
+          "say": "棚番号を案内の文に入れるので、棚 B2 が返ります。",
+          "speech": "棚番号を案内の文に入れるので、棚ビーにが返ります。",
+          "part": {
+            "line": 6,
+            "text": "`棚 ${this.shelfCode}`"
+          },
+          "set": {
+            "戻り値": "\"棚 B2\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-b2-notice-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚 B2 の案内を返す式",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "In general, when the function is attached to an object as a method, this refers to the object that the method is called on."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        }
+      ],
+      "code": [
+        "// A",
+        "new ShelfMarker(\"B2\").shelfCode;",
+        "// B",
+        "new ShelfMarker(\"B2\").notice();",
+        "// C",
+        "new ShelfMarker(\"A3\").notice();"
+      ],
+      "think": 5,
+      "beats": [
+        {
+          "say": "案内の文字列、棚 B2 を得られる式はどれですか。",
+          "speech": "案内の文字列、棚ビーにを得られる式はどれですか。",
+          "type": [0, 1, 2, 3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "choose-b2-notice-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "案内を返すメソッド呼び出し",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "In general, when the function is attached to an object as a method, this refers to the object that the method is called on."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        }
+      ],
+      "code": [
+        "// A",
+        "new ShelfMarker(\"B2\").shelfCode;",
+        "// B",
+        "new ShelfMarker(\"B2\").notice();",
+        "// C",
+        "new ShelfMarker(\"A3\").notice();"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [2, 3]
+        },
+        {
+          "say": "A が読むのは、フィールドに入っている B2 です。",
+          "speech": "エーが読むのは、フィールドに入っているビーにです。",
+          "focus": [0, 1],
+          "part": {
+            "line": 1,
+            "text": ".shelfCode"
+          },
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            },
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、B2 の目印の notice が棚 B2 を返します。",
+          "speech": "ビーは、ビーにの目印のノーティスが棚ビーにを返します。",
+          "focus": [2, 3],
+          "part": {
+            "line": 3,
+            "text": ".notice()"
+          }
+        },
+        {
+          "say": "C は、A3 の目印の notice が棚 A3 を返します。",
+          "speech": "シーは、エーさんの目印のノーティスが棚エーさんを返します。",
+          "focus": [4, 5],
+          "part": {
+            "line": 5,
+            "text": "\"A3\""
+          },
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-shelf-notices",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの目印の案内",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "In general, when the function is attached to an object as a method, this refers to the object that the method is called on."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "greet(name: string): string {\n    return `Hello, ${name}!`;"
+        }
+      ],
+      "code": [
+        "class ShelfMarker {",
+        "  shelfCode: string;",
+        "  constructor(code: string) {",
+        "    this.shelfCode = code;",
+        "  }",
+        "  notice(): string {",
+        "    return `棚 ${this.shelfCode}`;",
+        "  }",
+        "}",
+        "new ShelfMarker(\"B2\").notice();",
+        "new ShelfMarker(\"A3\").notice();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "new ShelfMarker(\"B2\").notice()",
+            "result": "\"棚 B2\""
+          },
+          {
+            "call": "new ShelfMarker(\"A3\").notice()",
+            "result": "\"棚 A3\""
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "B2 の目印が持つ番号で、棚 B2 を返します。",
+          "speech": "ビーにの目印が持つ番号で、棚ビーにを返します。",
+          "focus": [6, 9],
+          "part": {
+            "line": 9,
+            "text": "\"B2\""
+          },
+          "row": [0]
+        },
+        {
+          "say": "A3 の目印で同じメソッドを呼ぶと、棚 A3 を返します。",
+          "speech": "エーさんの目印で同じメソッドを呼ぶと、棚エーさんを返します。",
+          "focus": [6, 10],
+          "part": {
+            "line": 10,
+            "text": "\"A3\""
+          },
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

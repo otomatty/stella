@@ -1,0 +1,352 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`DisplaySetting` で作成時の表示 `\"返却窓口\"` を別のフィールドに保存し、`setNotice(\"閉室中\")` のあとに `restore()` で元の表示へ戻せる。",
+    "stuck": "現在の案内を上書きしたあと、どこから作成時の案内を取り出せばよいか迷う。",
+    "points": ["作成時の値を別に保存し、戻すときに現在の表示へ代入します。"],
+    "leaveOut": ["フィールドを書き換えられないようにする方法"]
+  },
+  "summary": [
+    "initialNotice に作成時の案内を残します。",
+    "setNotice で現在の案内だけを更新します。",
+    "restore で保存した案内を notice に入れ直します。"
+  ],
+  "scenes": [
+    {
+      "id": "change-desk-notice",
+      "kind": "code",
+      "role": "example",
+      "title": "閉室中の案内に切り替える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "constructor は通常のメソッド構文に従うので、デフォルト引数や残余引数などをすべて使用することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "JavaScriptの引数は省略するとundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-default-parameters",
+          "quote": "デフォルト引数は、引数がundefinedのときに、その値が変わりに代入されます。"
+        }
+      ],
+      "code": [
+        "const display = new DisplaySetting();",
+        "display.setNotice(\"閉室中\");",
+        "display.restore();"
+      ],
+      "show": [0],
+      "panel": {
+        "kind": "values",
+        "items": ["窓口の案内"]
+      },
+      "beats": [
+        {
+          "say": "返却窓口を作るとき、引数を省略します。",
+          "part": {
+            "line": 0,
+            "text": "new DisplaySetting()"
+          }
+        },
+        {
+          "say": "ふだんの案内には、既定値の「返却窓口」を使います。",
+          "part": {
+            "line": 0,
+            "text": "DisplaySetting"
+          },
+          "set": {
+            "窓口の案内": "\"返却窓口\""
+          }
+        },
+        {
+          "say": "窓口を閉める間は、案内を「閉室中」に切り替えます。",
+          "part": {
+            "line": 1,
+            "text": "\"閉室中\""
+          },
+          "type": [1],
+          "set": {
+            "窓口の案内": "\"閉室中\""
+          }
+        },
+        {
+          "say": "窓口を開け直すとき、どうやって元の案内に戻しますか。",
+          "part": {
+            "line": 2,
+            "text": "restore()"
+          },
+          "type": [2]
+        }
+      ]
+    },
+    {
+      "id": "save-original-notice",
+      "kind": "code",
+      "role": "syntax",
+      "title": "元の案内を別に保存する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "Note that inside a method body, it is still mandatory to access fields and other methods via this.."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "A field declaration creates a public writeable property on a class:"
+        }
+      ],
+      "code": [
+        "class DisplaySetting {",
+        "  initialNotice: string;",
+        "  notice: string;",
+        "  constructor(notice = \"返却窓口\") {",
+        "    this.initialNotice = notice;",
+        "    this.notice = notice;",
+        "  }",
+        "  setNotice(notice: string): void {",
+        "    this.notice = notice;",
+        "  }",
+        "  restore(): void {",
+        "    this.notice = this.initialNotice;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["initialNotice", "notice"]
+      },
+      "beats": [
+        {
+          "say": "引数を省略したので、既定値は「返却窓口」です。",
+          "part": {
+            "line": 3,
+            "text": "\"返却窓口\""
+          }
+        },
+        {
+          "say": "作成時の案内を initialNotice に保存します。",
+          "speech": "作成時の案内をイニシャルノーティスに保存します。",
+          "part": {
+            "line": 4,
+            "text": "this.initialNotice"
+          },
+          "set": {
+            "initialNotice": "\"返却窓口\""
+          }
+        },
+        {
+          "say": "同じ値を、現在の案内の notice にも入れます。",
+          "speech": "同じ値を、現在の案内のノーティスにも入れます。",
+          "part": {
+            "line": 5,
+            "text": "this.notice"
+          },
+          "set": {
+            "notice": "\"返却窓口\""
+          }
+        },
+        {
+          "say": "setNotice では、現在の案内だけを更新します。",
+          "speech": "セットノーティスでは、現在の案内だけを更新します。",
+          "part": {
+            "line": 8,
+            "text": "this.notice"
+          },
+          "set": {
+            "notice": "\"閉室中\""
+          }
+        },
+        {
+          "say": "restore では、保存した作成時の案内を読みます。",
+          "speech": "リストアでは、保存した作成時の案内を読みます。",
+          "part": {
+            "line": 11,
+            "text": "this.initialNotice"
+          }
+        },
+        {
+          "say": "読み出した値を、現在の案内に入れ直します。",
+          "part": {
+            "line": 11,
+            "text": "this.notice"
+          },
+          "set": {
+            "notice": "\"返却窓口\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-restore-assignment-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "元の案内に戻す行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "Note that inside a method body, it is still mandatory to access fields and other methods via this.."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "  initialNotice: string;",
+        "  notice: string;",
+        "  restore(): void {",
+        "    this.notice = \"閉室中\"; // A",
+        "    this.initialNotice = this.notice; // B",
+        "    this.notice = this.initialNotice; // C"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "restore の中で、案内を元に戻す行はどれですか。",
+          "speech": "リストアの中で、案内を元に戻す行はどれですか。",
+          "type": [3, 4, 5]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-restore-assignment-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "元の案内に戻す行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "Note that inside a method body, it is still mandatory to access fields and other methods via this.."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        }
+      ],
+      "code": [
+        "  initialNotice: string;",
+        "  notice: string;",
+        "  restore(): void {",
+        "    this.notice = \"閉室中\"; // A",
+        "    this.initialNotice = this.notice; // B",
+        "    this.notice = this.initialNotice; // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [5]
+        },
+        {
+          "say": "A は、現在の案内に「閉室中」を入れます。",
+          "speech": "エーは、現在の案内に「閉室中」を入れます。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、現在の案内で、作成時の案内を上書きします。",
+          "speech": "ビーは、現在の案内で、作成時の案内を上書きします。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、保存していた案内を、現在の案内に入れます。",
+          "speech": "シーは、保存していた案内を、現在の案内に入れます。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-notice-after-restore",
+      "kind": "code",
+      "role": "apply",
+      "title": "閉室前の案内に戻す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-class-constructor-20261206",
+          "quote": "constructor は通常のメソッド構文に従うので、デフォルト引数や残余引数などをすべて使用することができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "Note that inside a method body, it is still mandatory to access fields and other methods via this.."
+        }
+      ],
+      "code": [
+        "const display = new DisplaySetting();",
+        "display.setNotice(\"閉室中\");",
+        "display.notice;",
+        "display.restore();",
+        "display.notice;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["notice"]
+      },
+      "beats": [
+        {
+          "say": "閉室中の案内に切り替えます。",
+          "part": {
+            "line": 1,
+            "text": "setNotice(\"閉室中\")"
+          }
+        },
+        {
+          "say": "このとき現在の案内は「閉室中」です。",
+          "part": {
+            "line": 2,
+            "text": "display.notice"
+          },
+          "set": {
+            "notice": "\"閉室中\""
+          }
+        },
+        {
+          "say": "窓口を開け直したら、restore を呼びます。",
+          "speech": "窓口を開け直したら、リストアを呼びます。",
+          "part": {
+            "line": 3,
+            "text": "display.restore()"
+          }
+        },
+        {
+          "say": "現在の案内は、作成時の「返却窓口」に戻ります。",
+          "part": {
+            "line": 4,
+            "text": "display.notice"
+          },
+          "set": {
+            "notice": "\"返却窓口\""
+          }
+        }
+      ]
+    }
+  ]
+}
