@@ -2,17 +2,21 @@
   "schema": 2,
   "brief": {
     "goal": "`canUseDesk(seatNo)` が最初に真になった時点で返り、その後の席の判定を省ける。",
-    "stuck": "使える席が見つかったあとも、残りの席を調べる必要があるか迷う。",
+    "stuck": "候補の数だけ判定を呼ぶと思い、最初の true で呼び出しが止まることを見落とす。",
     "points": ["使える席が最初に見つかったところで true を返し、判定を止めます。"],
     "leaveOut": ["すべての席を使えるか調べる処理"]
   },
-  "summary": ["最初の true で関数から戻ります。", "使える席が無ければ false が返ります。"],
+  "summary": [
+    "最初の true で関数から戻ります。",
+    "そのあとの席では判定を呼びません。",
+    "使える席が無ければ false が返ります。"
+  ],
   "scenes": [
     {
-      "id": "desk-candidates",
+      "id": "desk-check-code",
       "kind": "code",
       "role": "example",
-      "title": "受付で確かめる閲覧席",
+      "title": "使える席があるかを調べる関数",
       "sources": [
         {
           "ref": "SRC-typescriptbook-functions-callback-functions",
@@ -21,296 +25,193 @@
         {
           "ref": "SRC-mdn-js-comparison-20261119",
           "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
         }
       ],
       "code": [
+        "function hasDesk(",
+        "  seats: readonly number[], canUseDesk: (seatNo: number) => boolean,",
+        "): boolean {",
+        "  for (const seatNo of seats) {",
+        "    if (canUseDesk(seatNo)) {",
+        "      return true;",
+        "    }",
+        "  }",
+        "  return false;",
+        "}",
         "const canUse = (seatNo: number): boolean => seatNo === 8;",
         "const seats = [4, 8, 11];",
-        "console.log(hasDesk(seats, canUse));"
+        "hasDesk(seats, canUse);"
       ],
-      "show": [],
-      "panel": {
-        "kind": "values",
-        "items": ["seats", "canUseDesk"]
-      },
+      "show": true,
       "beats": [
         {
-          "say": "閲覧席の候補は 4 番、8 番、11 番です。",
-          "speech": "閲覧席の候補はよんばん、はちばん、じゅういちばんです。",
-          "type": [1],
-          "set": {
-            "seats": "[4, 8, 11]"
+          "say": "閲覧席の候補は、4 番、8 番、11 番です。",
+          "part": {
+            "line": 11,
+            "text": "[4, 8, 11]"
           }
         },
         {
-          "say": "受付では、使える席が一つでもあるかを確かめます。",
-          "type": [2]
+          "say": "使える席が一つでもあるかを、hasDesk で調べます。",
+          "part": {
+            "line": 12,
+            "text": "hasDesk"
+          }
         },
         {
-          "say": "この日は 8 番の席が使えます。",
-          "speech": "この日ははちばんの席が使えます。",
-          "type": [0],
+          "say": "席が使えるかの判定は、受け取った canUseDesk に任せます。",
           "part": {
-            "line": 0,
+            "line": 4,
+            "text": "canUseDesk(seatNo)"
+          }
+        },
+        {
+          "say": "渡す canUse は、8 番の席だけ true を返します。",
+          "part": {
+            "line": 10,
             "text": "seatNo === 8"
           }
         },
         {
-          "say": "判定する関数として canUse を渡します。",
-          "speech": "判定する関数としてキャンユーズを渡します。",
-          "set": {
-            "canUseDesk": "canUse"
-          },
-          "part": {
-            "line": 2,
-            "text": "canUse"
-          }
-        }
-      ]
-    },
-    {
-      "id": "return-at-free-desk",
-      "kind": "code",
-      "role": "syntax",
-      "title": "使える席で判定を止める",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-functions-callback-functions",
-          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
-        },
-        {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
-        },
-        {
-          "ref": "SRC-typescriptbook-statements-for-of",
-          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
-        }
-      ],
-      "code": [
-        "function hasDesk(",
-        "  seats: readonly number[], canUseDesk: (seatNo: number) => boolean,",
-        "): boolean {",
-        "  for (const seatNo of seats) {",
-        "    if (canUseDesk(seatNo)) {",
-        "      return true;",
-        "    }",
-        "  }",
-        "  return false;",
-        "}",
-        "const canUse = (seatNo: number): boolean => seatNo === 8;",
-        "const seats = [4, 8, 11];",
-        "console.log(hasDesk(seats, canUse));"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "canUseDesk(4)",
-            "result": "false"
-          },
-          {
-            "call": "canUseDesk(8)",
-            "result": "true"
-          }
-        ]
-      },
-      "beats": [
-        {
-          "say": "席の候補が seats に入ります。",
-          "speech": "席の候補がシーツに入ります。",
-          "part": {
-            "line": 1,
-            "text": "seats"
-          }
-        },
-        {
-          "say": "canUseDesk が canUse を受け取ります。",
-          "speech": "キャンユーズデスクがキャンユーズを受け取ります。",
-          "part": {
-            "line": 1,
-            "text": "canUseDesk"
-          }
-        },
-        {
-          "say": "最初に、4 番の席を判定します。",
-          "speech": "最初に、よんばんの席を判定します。",
-          "row": [0],
-          "part": {
-            "line": 4,
-            "text": "canUseDesk(seatNo)"
-          }
-        },
-        {
-          "say": "4 番は false なので、次の席へ進みます。",
-          "speech": "よんばんはフォールスなので、次の席へ進みます。",
-          "part": {
-            "line": 3,
-            "text": "of seats"
-          }
-        },
-        {
-          "say": "次に、8 番の席を判定します。",
-          "speech": "次に、はちばんの席を判定します。",
-          "row": [1],
-          "part": {
-            "line": 4,
-            "text": "canUseDesk(seatNo)"
-          }
-        },
-        {
-          "say": "8 番は true なので、ここで関数から戻ります。",
-          "speech": "はちばんはトゥルーなので、ここで関数から戻ります。",
+          "say": "判定が true なら、その場で true を返します。",
           "part": {
             "line": 5,
             "text": "return true"
           }
-        },
-        {
-          "say": "11 番の席では、もう判定を呼びません。",
-          "speech": "じゅういちばんの席では、もう判定を呼びません。",
-          "part": {
-            "line": 11,
-            "text": "11"
-          }
         }
       ]
     },
     {
-      "id": "choose-desk-return-quiz",
-      "kind": "code",
-      "role": "quiz",
-      "title": "使える席で返す行",
+      "id": "check-desks-in-order",
+      "kind": "motion",
+      "role": "example",
+      "title": "空いている席を順に探す",
+      "motion": "local:desk-row-story",
       "sources": [
-        {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
-        },
-        {
-          "ref": "SRC-typescriptbook-functions-callback-functions",
-          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
-        },
-        {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Returns true if the operands are equal and of the same type."
-        }
-      ],
-      "code": [
-        "  for (const seatNo of seats) {",
-        "    if (canUseDesk(seatNo)) {",
-        "// A",
-        "      return false;",
-        "// B",
-        "      return true;",
-        "// C",
-        "      return canUseDesk(4);",
-        "    }",
-        "  }",
-        "  return false;"
-      ],
-      "show": [0, 1],
-      "think": 5,
-      "beats": [
-        {
-          "say": "使える席が見つかったときに書く行は、どれでしょうか。",
-          "type": [2, 3, 4, 5, 6, 7, 8, 9, 10]
-        }
-      ]
-    },
-    {
-      "id": "choose-desk-return-answer",
-      "kind": "code",
-      "role": "answer",
-      "title": "使える席で返す行の答え",
-      "sources": [
-        {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
-        },
-        {
-          "ref": "SRC-typescriptbook-functions-callback-functions",
-          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
-        },
-        {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Returns true if the operands are equal and of the same type."
-        }
-      ],
-      "code": [
-        "  for (const seatNo of seats) {",
-        "    if (canUseDesk(seatNo)) {",
-        "// A",
-        "      return false;",
-        "// B",
-        "      return true;",
-        "// C",
-        "      return canUseDesk(4);",
-        "    }",
-        "  }",
-        "  return false;"
-      ],
-      "show": true,
-      "beats": [
-        {
-          "say": "答えは B です。",
-          "speech": "答えはビーです。",
-          "focus": [5],
-          "mark": [
-            {
-              "line": 5,
-              "kind": "check"
-            }
-          ]
-        },
-        {
-          "say": "A は、席が使えるときに false を返します。",
-          "speech": "エーは、席が使えるときにフォールスを返します。",
-          "focus": [2, 3],
-          "mark": [
-            {
-              "line": 3,
-              "kind": "cross"
-            }
-          ]
-        },
-        {
-          "say": "B は、その場で true を返します。",
-          "speech": "ビーは、その場でトゥルーを返します。",
-          "focus": [4, 5],
-          "mark": [
-            {
-              "line": 5,
-              "kind": "check"
-            }
-          ]
-        },
-        {
-          "say": "C は、使えない 4 番の判定を返します。",
-          "speech": "シーは、使えないよんばんの判定を返します。",
-          "focus": [6, 7],
-          "mark": [
-            {
-              "line": 7,
-              "kind": "cross"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "desk-results",
-      "kind": "code",
-      "role": "apply",
-      "title": "候補があるときと空のとき",
-      "sources": [
-        {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
-        },
         {
           "ref": "SRC-typescriptbook-statements-for-of",
           "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "beats": [
+        {
+          "say": "閲覧席が 3 つ並んでいます。"
+        },
+        {
+          "say": "空いている席を、左から順に確かめます。"
+        },
+        {
+          "say": "4 番は使用中なので、次の席へ進みます。"
+        },
+        {
+          "say": "8 番は空いています。"
+        },
+        {
+          "say": "空いている席が見つかったので、11 番は確かめません。"
+        }
+      ]
+    },
+    {
+      "id": "count-calls-quiz",
+      "kind": "motion",
+      "role": "quiz",
+      "title": "判定が呼ばれる回数",
+      "motion": "local:stop-early-quiz",
+      "think": 5,
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "beats": [
+        {
+          "say": "この呼び出しで、canUse は何回呼ばれるでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "trace-calls",
+      "kind": "motion",
+      "role": "answer",
+      "title": "判定が呼ばれる回数の答え",
+      "motion": "local:stop-early-trace",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは B の 2 回です。"
+        },
+        {
+          "say": "A の 1 回になるのは、最初の席が使えるときです。"
+        },
+        {
+          "say": "B の 2 回を確かめます。"
+        },
+        {
+          "say": "1 回目は 4 番を判定します。"
+        },
+        {
+          "say": "4 番は false なので、次の席へ進みます。"
+        },
+        {
+          "say": "2 回目は 8 番を判定します。"
+        },
+        {
+          "say": "8 番の判定では true が返ります。"
+        },
+        {
+          "say": "true になったので、return で関数を終えます。"
+        },
+        {
+          "say": "11 番の席では、判定を呼びません。"
+        },
+        {
+          "say": "C の 3 回になるのは、途中で return しないときです。"
+        }
+      ]
+    },
+    {
+      "id": "empty-candidates",
+      "kind": "code",
+      "role": "apply",
+      "title": "候補が空のとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-of-20261205",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order. Each operation of the loop on a value is called an iteration, and the loop is said to iterate over the iterable."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
         }
       ],
       "code": [
@@ -326,48 +227,42 @@
         "}",
         "const canUse = (seatNo: number): boolean => seatNo === 8;",
         "const seats = [4, 8, 11];",
-        "console.log(hasDesk(seats, canUse));",
-        "console.log(hasDesk([], canUse));"
+        "hasDesk([], canUse);"
       ],
-      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "show": true,
       "panel": {
         "kind": "calls",
         "rows": [
           {
             "call": "hasDesk(seats, canUse)",
-            "result": "true"
+            "result": "true",
+            "note": "判定は 2 回"
           },
           {
             "call": "hasDesk([], canUse)",
-            "result": "false"
+            "result": "false",
+            "note": "判定は 0 回"
           }
         ]
       },
       "beats": [
         {
-          "say": "候補があるときの表示を確かめます。",
-          "type": [12]
+          "say": "候補があるときは、2 回の判定で true が返りました。",
+          "row": [0]
         },
         {
-          "say": "8 番が使えるので、true が表示されます。",
-          "speech": "はちばんが使えるので、トゥルーが表示されます。",
-          "row": [0],
+          "say": "候補を空にすると、取り出す席が一つもありません。",
           "part": {
-            "line": 5,
-            "text": "true"
-          }
-        },
-        {
-          "say": "候補を空にすると、判定は一度も呼ばれません。",
-          "type": [13],
-          "part": {
-            "line": 13,
+            "line": 12,
             "text": "[]"
           }
         },
         {
-          "say": "ループのあとまで進み、false が返ります。",
-          "speech": "ループのあとまで進み、フォールスが返ります。",
+          "say": "判定は一度も呼ばれません。",
+          "focus": [4]
+        },
+        {
+          "say": "ループのあとまで進むと、false が返ります。",
           "row": [1],
           "part": {
             "line": 8,
@@ -379,6 +274,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "af66408c6c11e19fca1c7cf538623fc1b2561dbf5e0d3e819a71bcc851a3faf0"
+    "sayHash": "94dbe17ae49bd61c653174f525ad9a21cc3d4269b63ddb328d5a2312a2376ce0"
   }
 }
