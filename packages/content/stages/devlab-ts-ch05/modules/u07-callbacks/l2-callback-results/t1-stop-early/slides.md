@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-mdn-js-return-20261119, SRC-mdn-js-logical-not-20261119, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-for-of]
+sourceRefs: [SRC-typescriptbook-functions-callback-functions, SRC-mdn-js-return-20261119, SRC-mdn-js-logical-not-20261119, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-for-of, SRC-mdn-js-for-of-20261205]
 id: 7-2-1
 title: 判定が決まったら呼び出しを止める
 takeaway: "一つでも閲覧席を使えるかを調べるときは、最初の true で関数から戻ります。"

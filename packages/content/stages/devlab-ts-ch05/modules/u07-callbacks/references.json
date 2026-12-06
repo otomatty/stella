@@ -68,7 +68,8 @@
         "SRC-mdn-js-return-20261119",
         "SRC-mdn-js-logical-not-20261119",
         "SRC-mdn-js-comparison-20261119",
-        "SRC-typescriptbook-statements-for-of"
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-js-for-of-20261205"
       ],
       "usedFor": "スライドと絵コンテで参照。閲覧席の判定が最初に真になった時点で戻り、残りの呼び出しを省く流れを、コード例・確認問題・呼び出し結果で説明。",
       "authorship": "original",

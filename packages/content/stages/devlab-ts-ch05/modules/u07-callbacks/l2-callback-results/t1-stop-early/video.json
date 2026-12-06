@@ -168,8 +168,8 @@
       "title": "候補が空のとき",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-statements-for-of",
-          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+          "ref": "SRC-mdn-js-for-of-20261205",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order. Each operation of the loop on a value is called an iteration, and the loop is said to iterate over the iterable."
         },
         {
           "ref": "SRC-mdn-js-return-20261119",
@@ -213,7 +213,7 @@
           "row": [0]
         },
         {
-          "say": "候補を空にすると、ループの中に一度も入りません。",
+          "say": "候補を空にすると、取り出す席が一つもありません。",
           "part": {
             "line": 12,
             "text": "[]"
@@ -233,5 +233,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "1d9b49104067d5ae04fcf229c22004640025bc66d1d1edc5237800cdb48961eb"
+  }
 }
