@@ -351,7 +351,7 @@ CSS のアニメーションはコマ単位の書き出し時刻に合わせら�
 | --- | --- |
 | `lit` | 最初の `at` までは全行を明るく表示します。`at` 秒から、`lines` の行 (0 始まり) に背景とピンクの線を出し、ほかの行を薄くします |
 | `underlines` | `line` 行の `text` に、`from` 秒から色つきの下線を引きます。同じ文字列が複数あれば `nth` で選びます |
-| `swaps` | `at` 秒に、`line` 行を `to` の文へ書き換えます |
+| `swaps` | `at` 秒に、`line` 行を `to` の文へ書き換えます。1 つの行に書ける入れ替えは 1 つです (2 つ目は描かれません) |
 | `fontSize` | 文字の大きさです。省くと 30px |
 
 **イラストの部品を動かす:** 部品の画像はトピックの `assets/art/<名前>.png` に置き、相対パスで import して Remotion の `<Img>` で描きます。値や名前の札は SVG や HTML の文字で重ねます。見本は `stages/devlab-ts-ch05/modules/u02-parameter-return-types/l1-mutation/t1-shared-array/motions/` の `seat-board-story.tsx` (たとえ) と `shared-array-assign.tsx` (コードと図) です。たとえの見本は、同じステージの 7-2-1 `desk-row-story.tsx` (途中で止まる) と 8-1-3 `ticket-machine-story.tsx` (値を覚えている) にもあります。
