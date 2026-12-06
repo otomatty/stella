@@ -111,6 +111,32 @@ async function readText(path: string): Promise<BookParseResult<string>> {
   }
 }
 
+// 上限 + 1 バイトまでしか読まない。stat のあとに大きくなったファイルや、大きさが 0 と報告されるパイプでも上限を超えて読まない。
+export async function readTextUpTo(
+  path: string,
+  maxBytes: number,
+): Promise<BookParseResult<string>> {
+  try {
+    const handle = await open(path, "r");
+    try {
+      const limit = maxBytes + 1;
+      const buffer = Buffer.alloc(limit);
+      let length = 0;
+      while (length < limit) {
+        const { bytesRead } = await handle.read(buffer, length, limit - length, null);
+        if (bytesRead === 0) break;
+        length += bytesRead;
+      }
+      if (length > maxBytes) return fileError(path, `UTF-8 で ${maxBytes} バイトまでです`);
+      return { ok: true, value: buffer.toString("utf8", 0, length) };
+    } finally {
+      await handle.close();
+    }
+  } catch (error) {
+    return fileError(path, isMissing(error) ? "ファイルがありません" : "ファイルを読めません");
+  }
+}
+
 async function readJson(path: string): Promise<BookParseResult<unknown>> {
   const result = await readText(path);
   if (!result.ok) return result;
@@ -310,11 +336,15 @@ export async function packBookFolder(
   if (errors.length) return { ok: false, errors };
 
   // 整形した JSON が上限を超えるときは、check を通る詰めた JSON で書く。
+  // 改行つきの詰めた JSON も超えるときは、改行なし (parseBookPackage が通す大きさ) で書く。
   let packed = jsonText(parsed.value);
   if (Buffer.byteLength(packed, "utf8") > BOOK_PACKAGE_LIMITS.maxBytes) {
     packed = `${JSON.stringify(parsed.value)}\n`;
     if (Buffer.byteLength(packed, "utf8") > BOOK_PACKAGE_LIMITS.maxBytes) {
-      return fileError(output, sizeMessage);
+      packed = JSON.stringify(parsed.value);
+      if (Buffer.byteLength(packed, "utf8") > BOOK_PACKAGE_LIMITS.maxBytes) {
+        return fileError(output, sizeMessage);
+      }
     }
   }
   const written = await writeText(output, packed);
@@ -327,7 +357,7 @@ export async function checkBookFile(path: string): Promise<BookParseResult<BookP
   if (info && info.size > BOOK_PACKAGE_LIMITS.maxBytes) {
     return fileError(path, `UTF-8 で ${BOOK_PACKAGE_LIMITS.maxBytes} バイトまでです`);
   }
-  const text = await readText(path);
+  const text = await readTextUpTo(path, BOOK_PACKAGE_LIMITS.maxBytes);
   if (!text.ok) return text;
   const result = parseBookPackageText(text.value);
   if (result.ok) return result;

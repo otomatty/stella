@@ -25,6 +25,7 @@ import {
   newBookFolder,
   packBookFolder,
   previewBookFile,
+  readTextUpTo,
   repositoryWriteError,
   unpackBookFile,
 } from "./book-package-files";
@@ -477,6 +478,65 @@ it("整形した JSON が上限を超える本は、詰めた JSON で書き、c
   expect(Buffer.byteLength(text, "utf8")).toBeLessThanOrEqual(BOOK_PACKAGE_LIMITS.maxBytes);
   expect(parseBookPackageText(text)).toMatchObject({ ok: true });
   expect(unwrap(await checkBookFile(output))).toEqual(result.book);
+});
+
+it("詰めた JSON が改行なしでちょうど上限の本は、check を通り、unpack のあと pack でも改行なしで書ける", async () => {
+  const ids = Array.from({ length: 100 }, (_, index) => `ch${String(index + 1).padStart(3, "0")}`);
+  await createBook(ids);
+  const base = chapterWithId("ch001");
+  const build = async (length: number, extra: number) => {
+    for (const id of ids) {
+      const questions = Array.from({ length: 20 }, (_, index) => ({
+        ...base.questions[0],
+        id: `${id}-q${String(index + 1).padStart(2, "0")}`,
+        explanation: "ab ".repeat(length).slice(0, length),
+      }));
+      // 端数は最後の章の最後の問題の説明を伸ばして合わせる。
+      if (id === ids[ids.length - 1]) {
+        questions[19].explanation = "ab ".repeat(length + extra).slice(0, length + extra);
+      }
+      await writeFile(
+        join(folder, "chapters", `${id}.json`),
+        JSON.stringify({ ...base, id, questions }),
+      );
+    }
+  };
+  await build(100, 0);
+  const probe = unwrap(await packBookFolder(folder, join(root, "probe.json")));
+  const compact = Buffer.byteLength(JSON.stringify(probe.book), "utf8");
+  // 説明 1 文字ぶんで本全体が 2000 バイト増える。まず上限の少し下まで伸ばし、残りを 1 問の説明で 1 バイト単位に合わせる。
+  const length = 100 + Math.floor((BOOK_PACKAGE_LIMITS.maxBytes - compact) / 2000);
+  const rest = BOOK_PACKAGE_LIMITS.maxBytes - compact - (length - 100) * 2000;
+  expect(length + rest).toBeLessThanOrEqual(BOOK_PACKAGE_LIMITS.maxExplanationLength);
+  await build(length, rest);
+  const exact = join(root, "exact.stellabook.json");
+  const first = unwrap(await packBookFolder(folder, exact));
+  // 改行つきの詰めた JSON は上限を 1 バイト超えるので、改行なしで書かれる。
+  expect(Buffer.byteLength(JSON.stringify(first.book), "utf8")).toBe(BOOK_PACKAGE_LIMITS.maxBytes);
+  expect((await stat(exact)).size).toBe(BOOK_PACKAGE_LIMITS.maxBytes);
+  expect(unwrap(await checkBookFile(exact))).toEqual(first.book);
+
+  const unpacked = join(root, "unpacked");
+  unwrap(await unpackBookFile(exact, unpacked));
+  const repacked = join(root, "repacked.stellabook.json");
+  unwrap(await packBookFolder(unpacked, repacked));
+  expect((await stat(repacked)).size).toBe(BOOK_PACKAGE_LIMITS.maxBytes);
+  expect(unwrap(await checkBookFile(repacked))).toEqual(first.book);
+});
+
+it("readTextUpTo は上限ちょうどまで読み、上限 + 1 バイトは断る", async () => {
+  const path = join(root, "limit.txt");
+  await writeFile(path, "あa".repeat(3));
+  const size = Buffer.byteLength("あa".repeat(3), "utf8");
+  expect(await readTextUpTo(path, size)).toEqual({ ok: true, value: "あa".repeat(3) });
+  expect(await readTextUpTo(path, size - 1)).toEqual({
+    ok: false,
+    errors: [`${path}: UTF-8 で ${size - 1} バイトまでです`],
+  });
+  expect(await readTextUpTo(join(root, "none.txt"), 10)).toEqual({
+    ok: false,
+    errors: [`${join(root, "none.txt")}: ファイルがありません`],
+  });
 });
 
 it("check は大きすぎるファイルを読まずに断る", async () => {
