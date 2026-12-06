@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-typescriptbook-object-oriented-class-access-modifiers, SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-typescriptbook-object-oriented-class-access-modifiers, SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes, SRC-typescriptbook-object-oriented-class-methods, SRC-mdn-js-array-push]
 id: 2-1-5
 title: 配列をコピーして返す
 takeaway: "内部の配列をコピーして返すと、戻り値への追加が内部の記録に影響しません。"

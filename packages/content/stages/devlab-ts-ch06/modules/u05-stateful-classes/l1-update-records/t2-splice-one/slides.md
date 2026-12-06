@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-splice-20261206]
+sourceRefs: [SRC-mdn-js-array-splice-20261206, SRC-typescriptbook-object-oriented-class-field-initializers, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-statements-exception]
 id: 5-1-2
 title: 選んだ位置から取り出す
 takeaway: "splice に開始位置と個数 1 を渡すと、その位置から 1 件を取り除けます。"

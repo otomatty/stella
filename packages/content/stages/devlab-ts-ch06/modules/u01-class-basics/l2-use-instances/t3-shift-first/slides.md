@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-shift-20261206, SRC-typescriptbook-object-oriented-class-methods]
+sourceRefs: [SRC-mdn-js-array-shift-20261206, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptlang-handbook-overriding-methods-20261206, SRC-typescriptbook-object-oriented-class-field-initializers, SRC-mdn-js-array-push, SRC-typescriptbook-values-types-variables-union]
 id: 1-2-3
 title: 配列の先頭を取り出す
 takeaway: "shift() は配列から先頭の要素を除いて返し、空の配列では undefined を返します。"

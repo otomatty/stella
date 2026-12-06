@@ -1,16 +1,18 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch06/u04-class-inheritance@5",
-  "contentHash": "d7a445f87aee285708af1eede8aeb473b0bc6234c6ed37bf590458ed81e395a0",
+  "unitId": "devlab-ts-ch06/u04-class-inheritance@6",
+  "contentHash": "98c2db8a59027484d7cfe48bac850574d046eefe5dd6c428bf3274df0abcd637",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-override-methods/t1-override/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-object-oriented-class-class-inheritance",
-        "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206"
+        "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-typescriptlang-handbook-overriding-methods-20261206"
       ],
-      "usedFor": "親のメソッドの上書きと、noImplicitOverride が有効なときの宣言を説明する。",
+      "usedFor": "スライドと絵コンテで参照。親のメソッドの上書きと、noImplicitOverride が有効なときの宣言を説明する。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -19,9 +21,12 @@
       "contentId": "l1-override-methods/t2-super-constructor/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-object-oriented-class-class-inheritance",
-        "SRC-mdn-js-class-constructor-20261206"
+        "SRC-mdn-js-class-constructor-20261206",
+        "SRC-typescriptlang-handbook-parameter-properties-20261206",
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-typescriptlang-handbook-overriding-methods-20261206"
       ],
-      "usedFor": "親のコンストラクタに値を渡し、super のあとに子のフィールドを設定する順序を示す。",
+      "usedFor": "スライドと絵コンテで参照。親のコンストラクタに値を渡し、super のあとに子のフィールドを設定する順序を示す。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -30,9 +35,11 @@
       "contentId": "l1-override-methods/t3-inherited-call/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-object-oriented-class-class-inheritance",
-        "SRC-typescriptlang-handbook-overriding-methods-20261206"
+        "SRC-typescriptlang-handbook-overriding-methods-20261206",
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206"
       ],
-      "usedFor": "親から引き継いだ案内の処理で、子が上書きしたメソッドの結果を使う例を示す。",
+      "usedFor": "スライドと絵コンテで参照。親から引き継いだ案内の処理で、子が上書きしたメソッドの結果を使う例を示す。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -54,17 +61,24 @@
       "contentId": "l2-use-base-class/t1-super-method/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-object-oriented-class-class-inheritance",
-        "SRC-typescriptlang-handbook-overriding-methods-20261206"
+        "SRC-typescriptlang-handbook-overriding-methods-20261206",
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206"
       ],
-      "usedFor": "super で親のメソッドを選び、親が返す閉館時刻を使って週末の閉館時刻を計算する。",
+      "usedFor": "スライドと絵コンテで参照。super で親のメソッドを選び、親が返す閉館時刻を使って週末の閉館時刻を計算する。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-use-base-class/t2-custom-instanceof/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-object-oriented-class-instanceof-operator"],
-      "usedFor": "instanceof で子クラスの値を見分け、親クラスでの判定も真になることを示す。",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+        "SRC-typescriptlang-handbook-overriding-methods-20261206",
+        "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+        "SRC-typescriptlang-handbook-interfaces-20261206"
+      ],
+      "usedFor": "スライドと絵コンテで参照。instanceof で子クラスの値を見分け、親クラスでの判定も真になることを示す。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -73,9 +87,13 @@
       "contentId": "l2-use-base-class/t3-base-class-array/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-object-oriented-class-class-inheritance",
-        "SRC-typescriptlang-handbook-overriding-methods-20261206"
+        "SRC-typescriptlang-handbook-overriding-methods-20261206",
+        "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+        "SRC-typescriptlang-handbook-interfaces-20261206",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-mdn-js-array-map-20261203"
       ],
-      "usedFor": "親の型の配列で親と子の値を扱い、同じメソッドを各要素から呼んだ結果を比べる。",
+      "usedFor": "スライドと絵コンテで参照。親の型の配列で親と子の値を扱い、同じメソッドを各要素から呼んだ結果を比べる。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

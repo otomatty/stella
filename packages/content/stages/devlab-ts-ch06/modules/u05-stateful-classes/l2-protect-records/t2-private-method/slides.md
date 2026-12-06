@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-access-modifiers, SRC-mdn-js-array-find-20261205, SRC-mdn-js-throw-20261201]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-access-modifiers, SRC-mdn-js-array-find-20261205, SRC-mdn-js-throw-20261201, SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptbook-object-oriented-class-field-initializers, SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptlang-handbook-overriding-methods-20261206]
 id: 5-2-2
 title: 内部の検索処理を共用する
 takeaway: "検索と見つからない場合の処理を private メソッドにまとめ、公開メソッドから呼びます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-access-modifiers]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-access-modifiers, SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-fields, SRC-mdn-js-comparison-20261119, SRC-typescriptlang-handbook-parameter-properties-20261206, SRC-typescriptbook-object-oriented-class-methods]
 id: 2-1-2
 title: 外から触る範囲を決める
 takeaway: "private のフィールドはクラスの中で使い、public のメソッドで外に必要な結果を返します。"

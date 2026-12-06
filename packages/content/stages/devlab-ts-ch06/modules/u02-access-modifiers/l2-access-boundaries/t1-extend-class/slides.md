@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-typescriptbook-object-oriented-class-constructor, SRC-mdn-js-class-constructor-20261206]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-typescriptbook-object-oriented-class-constructor, SRC-mdn-js-class-constructor-20261206, SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptlang-handbook-overriding-methods-20261206, SRC-typescriptbook-object-oriented-class-access-modifiers]
 id: 2-2-1
 title: 親クラスの値を引き継ぐ
 takeaway: "extends で子クラスを作ると、子にコンストラクタを書かなくても、親クラスの初期化を使えます。"

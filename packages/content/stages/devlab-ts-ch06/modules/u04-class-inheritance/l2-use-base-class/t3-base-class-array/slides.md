@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-typescriptlang-handbook-overriding-methods-20261206]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-typescriptlang-handbook-overriding-methods-20261206, SRC-typescriptlang-tsconfig-noimplicitoverride-20261206, SRC-typescriptlang-handbook-interfaces-20261206, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-mdn-js-array-map-20261203]
 id: 4-2-3
 title: 親の型でまとめて呼び出す
 takeaway: "親の型の配列に親と子の値を入れ、共通のメソッドを各要素から呼べます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-access-modifiers, SRC-typescriptbook-object-oriented-class-class-inheritance]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-access-modifiers, SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-mdn-js-class-constructor-20261206, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptbook-object-oriented-class-fields]
 id: 2-2-2
 title: 子クラスから値を読む
 takeaway: "親クラスのフィールドに protected を付けると、親と子のクラスの中でその値を読めます。"

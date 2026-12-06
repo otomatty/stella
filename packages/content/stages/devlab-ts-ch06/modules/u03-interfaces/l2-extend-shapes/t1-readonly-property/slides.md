@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-interface-readonly-modifier-in-interfaces]
+sourceRefs: [SRC-typescriptbook-object-oriented-interface-readonly-modifier-in-interfaces, SRC-typescriptlang-handbook-interfaces-20261206]
 id: 3-2-1
 title: 読み取り専用の項目を書く
 takeaway: "インターフェースの項目に readonly を付けると、その型を通した書き換えを防げます。"

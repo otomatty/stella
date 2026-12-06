@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-filter, SRC-typescriptbook-object-oriented-class-fields]
+sourceRefs: [SRC-mdn-js-array-filter, SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptbook-object-oriented-class-field-initializers, SRC-mdn-js-comparison-20261119, SRC-mdn-js-array-length-20261204, SRC-mdn-js-array-push]
 id: 5-1-4
 title: 期限切れの記録を除く
 takeaway: "期限が現在時刻より後の記録を filter で残し、その件数で空きを判定します。"

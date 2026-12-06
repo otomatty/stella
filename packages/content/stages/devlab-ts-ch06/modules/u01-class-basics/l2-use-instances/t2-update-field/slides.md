@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptbook-object-oriented-class-field-initializers]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptbook-object-oriented-class-field-initializers, SRC-typescriptlang-handbook-overriding-methods-20261206, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119]
 id: 1-2-2
 title: 更新した値を次に使う
 takeaway: "メソッドでフィールドを更新すると、同じインスタンスの次の呼び出しでその値を使えます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptbook-object-oriented-class-field-initializers]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptbook-object-oriented-class-field-initializers, SRC-mdn-js-comparison-20261119]
 id: 1-1-2
 title: フィールドに値を持たせる
 takeaway: "クラスの中でフィールドに初期値を書くと、作ったインスタンスからその値を読めます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-field-initializers, SRC-typescriptbook-object-oriented-class-methods]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-field-initializers, SRC-typescriptbook-object-oriented-class-methods, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes, SRC-typescriptlang-handbook-parameter-properties-20261206]
 id: 5-2-1
 title: 別のクラスに処理を任せる
 takeaway: "別のクラスのインスタンスをフィールドに置くと、同じ相手に処理を繰り返し頼めます。"

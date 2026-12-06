@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor, SRC-mdn-js-comparison-20261119]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-object-oriented-class-fields, SRC-mdn-js-class-constructor-20261206, SRC-mdn-js-strict-equality]
 id: 1-1-1
 title: クラスから値を作る
 takeaway: "クラス名の前に new を書いて呼ぶと、呼ぶたびに別のインスタンスができます。"

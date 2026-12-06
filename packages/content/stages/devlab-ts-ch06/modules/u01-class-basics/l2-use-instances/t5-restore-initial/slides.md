@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptbook-functions-default-parameters]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptbook-functions-default-parameters, SRC-mdn-js-class-constructor-20261206, SRC-typescriptlang-handbook-overriding-methods-20261206, SRC-mdn-js-comparison-20261119]
 id: 1-2-5
 title: 作成時の値を覚えて戻す
 takeaway: "作成時の値を別のフィールドに残しておくと、更新したフィールドを元の値に戻せます。"

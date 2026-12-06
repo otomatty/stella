@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes, SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptbook-object-oriented-class-access-modifiers]
 id: 2-1-1
 title: フィールドの再代入を防ぐ
 takeaway: "フィールドに readonly を付けると、作成時に入れた値を読み取れますが、あとから再代入すると型エラーになります。"

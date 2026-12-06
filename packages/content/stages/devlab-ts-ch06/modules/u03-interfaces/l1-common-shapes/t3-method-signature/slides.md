@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-interface-implementing-interfaces]
+sourceRefs: [SRC-typescriptbook-object-oriented-interface-implementing-interfaces, SRC-typescriptbook-object-oriented-class-methods, SRC-mdn-js-comparison-20261119, SRC-typescriptlang-handbook-interfaces-20261206, SRC-typescriptlang-handbook-parameter-properties-20261206, SRC-typescriptbook-object-oriented-class-constructor]
 id: 3-1-3
 title: メソッドの形を書く
 takeaway: "インターフェースにメソッド名と引数・戻り値の型を書くと、呼び出しに必要な形を決められます。"

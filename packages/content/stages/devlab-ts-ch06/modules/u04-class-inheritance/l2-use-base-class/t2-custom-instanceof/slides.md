@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-instanceof-operator]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-instanceof-operator, SRC-typescriptlang-handbook-overriding-methods-20261206, SRC-typescriptlang-tsconfig-noimplicitoverride-20261206, SRC-typescriptlang-handbook-interfaces-20261206]
 id: 4-2-2
 title: 子クラスの値を見分ける
 takeaway: "親の型で受け取った値を、instanceof と子クラス名で見分けられます。"

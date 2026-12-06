@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-typescriptlang-tsconfig-noimplicitoverride-20261206]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-typescriptlang-tsconfig-noimplicitoverride-20261206, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptlang-handbook-overriding-methods-20261206]
 id: 4-1-1
 title: 親のメソッドを上書きする
 takeaway: "子クラスで親のメソッドを上書きするときは、メソッド名の前に override を書きます。"

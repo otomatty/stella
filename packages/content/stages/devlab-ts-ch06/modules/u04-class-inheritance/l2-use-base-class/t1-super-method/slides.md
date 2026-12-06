@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-typescriptlang-handbook-overriding-methods-20261206]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-typescriptlang-handbook-overriding-methods-20261206, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptlang-tsconfig-noimplicitoverride-20261206]
 id: 4-2-1
 title: 親の計算を再利用する
 takeaway: "子クラスのメソッドから super.メソッド名() で親の処理を呼べます。"

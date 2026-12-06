@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptbook-object-oriented-class-fields]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptbook-object-oriented-class-fields, SRC-mdn-js-comparison-20261119]
 id: 1-1-4
 title: メソッドで値を読む
 takeaway: "クラスの中のメソッドで this を使うと、呼び出したインスタンスのフィールドを読めます。"

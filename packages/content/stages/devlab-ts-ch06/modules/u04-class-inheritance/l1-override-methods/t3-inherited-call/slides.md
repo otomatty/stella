@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-typescriptlang-handbook-overriding-methods-20261206]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-typescriptlang-handbook-overriding-methods-20261206, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptlang-tsconfig-noimplicitoverride-20261206]
 id: 4-1-3
 title: 親の処理から子の動きを呼ぶ
 takeaway: "子の値で親から引き継いだ処理を呼ぶと、その中の this は子の値を指します。"

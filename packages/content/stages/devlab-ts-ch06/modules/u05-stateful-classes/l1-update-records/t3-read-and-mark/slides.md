@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-find-20261205, SRC-typescriptbook-object-oriented-class-fields]
+sourceRefs: [SRC-mdn-js-array-find-20261205, SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptbook-object-oriented-class-field-initializers, SRC-mdn-js-comparison-20261119]
 id: 5-1-3
 title: 読み出した記録に印を残す
 takeaway: "見つけた記録のプロパティを変えると、配列に入っている記録にも変更が残ります。"

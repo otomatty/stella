@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-field-initializers, SRC-mdn-js-array-push]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-field-initializers, SRC-mdn-js-array-push, SRC-typescriptlang-handbook-overriding-methods-20261206]
 id: 1-2-1
 title: 作るたびに配列を用意する
 takeaway: "フィールドに空配列を初期値として書くと、インスタンスごとに別の配列を持てます。"

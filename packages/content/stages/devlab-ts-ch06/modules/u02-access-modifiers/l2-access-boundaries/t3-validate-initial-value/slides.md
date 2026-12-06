@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-statements-exception, SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-statements-exception, SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes, SRC-mdn-js-comparison-20261119, SRC-mdn-js-throw-20261201]
 id: 2-2-3
 title: 作る前に初期値を確かめる
 takeaway: "コンストラクタで初期値を確かめ、条件から外れる値はフィールドに保存する前に例外にします。"

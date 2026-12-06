@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-interface-interface-inheritance]
+sourceRefs: [SRC-typescriptbook-object-oriented-interface-interface-inheritance, SRC-typescriptlang-handbook-interfaces-20261206]
 id: 3-2-2
 title: 必要な項目を足す
 takeaway: "インターフェースを extends で継承すると、元の項目を引き継いで必要な項目を足せます。"

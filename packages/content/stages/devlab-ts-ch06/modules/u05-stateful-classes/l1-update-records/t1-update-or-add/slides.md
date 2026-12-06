@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-field-initializers, SRC-mdn-js-array-find-20261205]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-field-initializers, SRC-mdn-js-array-find-20261205, SRC-mdn-js-array-push, SRC-mdn-js-comparison-20261119, SRC-mdn-js-array-length-20261204]
 id: 5-1-1
 title: 記録を更新するか追加する
 takeaway: "同じ棚の記録があれば冊数を足し、無ければ棚の記録を追加します。"

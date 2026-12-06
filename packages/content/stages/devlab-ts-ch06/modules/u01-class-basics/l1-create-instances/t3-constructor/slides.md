@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-fields]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-fields, SRC-mdn-js-class-constructor-20261206, SRC-mdn-js-comparison-20261119]
 id: 1-1-3
 title: 作るときに値を渡す
 takeaway: "作るときに受け取った引数は、constructor の中で this を使ってフィールドに入れます。"

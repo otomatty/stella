@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor-shorthand, SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes, SRC-typescriptlang-handbook-parameter-properties-20261206]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor-shorthand, SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes, SRC-typescriptlang-handbook-parameter-properties-20261206, SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-access-modifiers]
 id: 2-1-3
 title: 引数からフィールドを作る
 takeaway: "コンストラクタの引数に readonly を付けると、同じ名前のフィールドを作って値を入れられます。"

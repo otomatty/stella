@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptbook-object-oriented-class-fields]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptlang-handbook-overriding-methods-20261206, SRC-mdn-js-class-constructor-20261206]
 id: 1-2-4
 title: 新しいインスタンスを返す
 takeaway: "二つのインスタンスの値を組み合わせて new に渡すと、元の値を保ったまま新しいインスタンスを返せます。"

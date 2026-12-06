@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-interface-implementing-interfaces]
+sourceRefs: [SRC-typescriptbook-object-oriented-interface-implementing-interfaces, SRC-typescriptlang-handbook-interfaces-20261206, SRC-mdn-js-comparison-20261119, SRC-typescriptlang-handbook-parameter-properties-20261206, SRC-typescriptbook-object-oriented-class-constructor]
 id: 3-1-2
 title: クラスの形を確かめる
 takeaway: "クラス名のあとに implements と型の名前を書くと、そのクラスが必要な項目を持つか確かめられます。"

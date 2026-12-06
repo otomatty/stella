@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptlang-handbook-interfaces-20261206]
+sourceRefs: [SRC-typescriptlang-handbook-interfaces-20261206, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-values-types-variables-string, SRC-typescriptbook-values-types-variables-object-shorthand-property-names]
 id: 3-1-1
 title: 必要な項目に名前を付ける
 takeaway: "インターフェースでは、オブジェクトに必要な項目の名前と型を決めます。"

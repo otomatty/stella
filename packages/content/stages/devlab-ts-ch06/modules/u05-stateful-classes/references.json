@@ -1,24 +1,33 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch06/u05-stateful-classes@5",
-  "contentHash": "1f60db5eb04dcb232f37fb1f570015811c7c2d3a8334499f9391b35f3e834b6e",
+  "unitId": "devlab-ts-ch06/u05-stateful-classes@6",
+  "contentHash": "3b3f2b7da9c404f76dc40eb1dc81f38d2b6c54fbd66d4675e12116dbb781dbb2",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-update-records/t1-update-or-add/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-object-oriented-class-field-initializers",
-        "SRC-mdn-js-array-find-20261205"
+        "SRC-mdn-js-array-find-20261205",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-array-length-20261204"
       ],
-      "usedFor": "インスタンスが持つ記録を棚番号で探し、見つかれば更新し、無ければ追加する説明。",
+      "usedFor": "スライドと絵コンテで参照。インスタンスが持つ記録を棚番号で探し、見つかれば更新し、無ければ追加する説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-update-records/t2-splice-one/slides.md",
-      "sourceRefs": ["SRC-mdn-js-array-splice-20261206"],
-      "usedFor": "開始位置と削除件数を指定する splice の引数、元の配列の変更、戻り値の配列の説明。",
+      "sourceRefs": [
+        "SRC-mdn-js-array-splice-20261206",
+        "SRC-typescriptbook-object-oriented-class-field-initializers",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-statements-exception"
+      ],
+      "usedFor": "スライドと絵コンテで参照。開始位置と削除件数を指定する splice の引数、元の配列の変更、戻り値の配列の説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -27,17 +36,26 @@
       "contentId": "l1-update-records/t3-read-and-mark/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-array-find-20261205",
-        "SRC-typescriptbook-object-oriented-class-fields"
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-typescriptbook-object-oriented-class-field-initializers",
+        "SRC-mdn-js-comparison-20261119"
       ],
-      "usedFor": "検索結果の有無を確認し、見つけた配列要素のプロパティを変更してから棚を返す説明。",
+      "usedFor": "スライドと絵コンテで参照。検索結果の有無を確認し、見つけた配列要素のプロパティを変更してから棚を返す説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l1-update-records/t4-expire-records/slides.md",
-      "sourceRefs": ["SRC-mdn-js-array-filter", "SRC-typescriptbook-object-oriented-class-fields"],
-      "usedFor": "filter の結果をフィールドに戻し、期限の境界を含めて記録を除いた後に定員と比べる説明。",
+      "sourceRefs": [
+        "SRC-mdn-js-array-filter",
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-typescriptbook-object-oriented-class-field-initializers",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "スライドと絵コンテで参照。filter の結果をフィールドに戻し、期限の境界を含めて記録を除いた後に定員と比べる説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -47,9 +65,12 @@
       "sourceRefs": [
         "SRC-typescriptbook-object-oriented-class-constructor",
         "SRC-typescriptbook-object-oriented-class-field-initializers",
-        "SRC-typescriptbook-object-oriented-class-methods"
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+        "SRC-typescriptlang-handbook-parameter-properties-20261206"
       ],
-      "usedFor": "クラスのフィールドに番号発行役のインスタンスを作り、複数の呼び出しでその状態を使う説明。",
+      "usedFor": "スライドと絵コンテで参照。クラスのフィールドに番号発行役のインスタンスを作り、複数の呼び出しでその状態を使う説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -59,9 +80,14 @@
       "sourceRefs": [
         "SRC-typescriptbook-object-oriented-class-access-modifiers",
         "SRC-mdn-js-array-find-20261205",
-        "SRC-mdn-js-throw-20261201"
+        "SRC-mdn-js-throw-20261201",
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-typescriptbook-object-oriented-class-field-initializers",
+        "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-typescriptlang-handbook-overriding-methods-20261206"
       ],
-      "usedFor": "二つの公開操作が private メソッドで検索と例外を共用し、外からの直接呼び出しは型検査で止まる説明。",
+      "usedFor": "スライドと絵コンテで参照。二つの公開操作が private メソッドで検索と例外を共用し、外からの直接呼び出しは型検査で止まる説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -70,9 +96,11 @@
       "contentId": "l2-protect-records/t3-copy-records/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
-        "SRC-mdn-js-array-map-20261203"
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-typescriptbook-object-oriented-class-field-initializers",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"
       ],
-      "usedFor": "map とオブジェクトのスプレッド構文で配列と各行を作り直し、公開した値の変更が内部へ及ばない例の説明。",
+      "usedFor": "スライドと絵コンテで参照。map とオブジェクトのスプレッド構文で配列と各行を作り直し、公開した値の変更が内部へ及ばない例の説明。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

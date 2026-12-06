@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-mdn-js-array-map-20261203]
+sourceRefs: [SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-mdn-js-array-map-20261203, SRC-typescriptbook-object-oriented-class-field-initializers, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array]
 id: 5-2-3
 title: 配列の中の記録もコピーする
 takeaway: "記録の一覧を返すときは、map で配列の中のオブジェクトも一つずつコピーします。"

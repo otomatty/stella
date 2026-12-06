@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptlang-handbook-interfaces-20261206, SRC-typescriptbook-object-oriented-interface-implementing-interfaces]
+sourceRefs: [SRC-typescriptlang-handbook-interfaces-20261206, SRC-typescriptbook-object-oriented-interface-implementing-interfaces, SRC-mdn-js-comparison-20261119, SRC-typescriptbook-object-oriented-class-methods, SRC-typescriptlang-handbook-parameter-properties-20261206, SRC-mdn-js-array-map-20261203]
 id: 3-1-4
 title: 同じ型で別の実装を扱う
 takeaway: "共通のインターフェース型の配列に、同じメソッドを持つ別々のクラスの値を入れて扱えます。"

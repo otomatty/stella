@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-mdn-js-class-constructor-20261206]
+sourceRefs: [SRC-typescriptbook-object-oriented-class-class-inheritance, SRC-mdn-js-class-constructor-20261206, SRC-typescriptlang-handbook-parameter-properties-20261206, SRC-typescriptbook-object-oriented-class-fields, SRC-typescriptlang-handbook-overriding-methods-20261206]
 id: 4-1-2
 title: 親の初期化を呼ぶ
 takeaway: "子クラスのコンストラクタでは、this を使う前に super で親のコンストラクタを呼びます。"

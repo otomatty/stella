@@ -1,6 +1,6 @@
 # 開発ラボG 第1部 06章 クラス — カリキュラム
 
-通常の 5 単元と発展問題の 1 単元で、10 レッスン・37 トピックです。提出する問題は、q01〜q05 のドリルと応用問題または総合問題が各 1 件、発展問題が 2 件の計 12 件です。各ドリルには問1〜問20があり、小問を個別に数えると章全体で 107 問です。動画 37 本はすべて未着手です。
+通常の 5 単元と発展問題の 1 単元で、10 レッスン・37 トピックです。提出する問題は、q01〜q05 のドリルと応用問題または総合問題が各 1 件、発展問題が 2 件の計 12 件です。各ドリルには問1〜問20があり、小問を個別に数えると章全体で 107 問です。動画 37 本はすべて新方式です。
 
 ## 作り方の方針
 
@@ -63,7 +63,7 @@
 
 ID は単元・レッスン・トピックの順です。パスは各単元の `modules/<単元>/` からの相対パスです。「導入する語」は `slides.md` の `introduces` に書きます。「あとに出す問題」は、その行の ID を `task.json` の `after` に書く問題です。「—」の行は次のトピックへ進みます。
 
-予定時間は既存の課題時間 1.25 時間に、動画とスライドを合わせて 1 トピック約 10 分を足します。単元ごとに 0.25 時間刻みで切り上げます。発展問題は既存の 1 時間で見積もります。単元とステージの予定時間は教材を置くときに反映します。
+予定時間は既存の課題時間 1.25 時間に、動画とスライドを合わせて 1 トピック約 10 分を足します。単元ごとに 0.25 時間刻みで切り上げます。発展問題は既存の 1 時間で見積もります。単元とステージの予定時間はそれぞれ `unit.json` と `stage.json` に記録しています。
 
 ## 第 1 単元 q01 クラスの基本
 
@@ -75,10 +75,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1-1-1 | `l1-create-instances/t1-class-new` | クラスから値を作る | `class ReturnDesk {}` を宣言し、`new ReturnDesk() === new ReturnDesk()` が `false` になることを確かめられる。 | クラス、インスタンス | — | 未着手 |
-| 1-1-2 | `l1-create-instances/t2-typed-field` | フィールドに値を持たせる | `ShelfMarker` に `shelfCode: string = "A3"` と書き、`new ShelfMarker().shelfCode` から `"A3"` を読める。 | フィールド | — | 未着手 |
-| 1-1-3 | `l1-create-instances/t3-constructor` | 作るときに値を渡す | `ShelfMarker` の `constructor(code: string)` で `this.shelfCode = code` と書き、`new ShelfMarker("B2").shelfCode` を `"B2"` にできる。 | コンストラクタ、this | — | 未着手 |
-| 1-1-4 | `l1-create-instances/t4-class-method` | メソッドで値を読む | `ShelfMarker` に `notice(): string` を書き、`new ShelfMarker("B2").notice()` で `"棚 B2"` を返せる。 | — | — | 未着手 |
+| 1-1-1 | `l1-create-instances/t1-class-new` | クラスから値を作る | `class ReturnDesk {}` を宣言し、`new ReturnDesk() === new ReturnDesk()` が `false` になることを確かめられる。 | クラス、インスタンス | — | 新方式 |
+| 1-1-2 | `l1-create-instances/t2-typed-field` | フィールドに値を持たせる | `ShelfMarker` に `shelfCode: string = "A3"` と書き、`new ShelfMarker().shelfCode` から `"A3"` を読める。 | フィールド | — | 新方式 |
+| 1-1-3 | `l1-create-instances/t3-constructor` | 作るときに値を渡す | `ShelfMarker` の `constructor(code: string)` で `this.shelfCode = code` と書き、`new ShelfMarker("B2").shelfCode` を `"B2"` にできる。 | コンストラクタ、this | — | 新方式 |
+| 1-1-4 | `l1-create-instances/t4-class-method` | メソッドで値を読む | `ShelfMarker` に `notice(): string` を書き、`new ShelfMarker("B2").notice()` で `"棚 B2"` を返せる。 | — | — | 新方式 |
 
 1-1-2 の固定値は問4で初めて要ります。1-1-3 では固定値の代わりに引数を使い、`strict` の下で宣言したフィールドを作成時に初期化します。問1のメソッドは 1-1-4 の形で書けます。
 
@@ -86,11 +86,11 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1-2-1 | `l2-use-instances/t1-own-array` | 作るたびに配列を用意する | `ReturnBasket` の `shelfCodes: string[] = []` を使い、2 個のかごの片方に `"B2"` を足しても、もう片方は空のままだと確かめられる。 | — | — | 未着手 |
-| 1-2-2 | `l2-use-instances/t2-update-field` | 更新した値を次に使う | `ReadingSession` の `useMinutes(15)` と `useMinutes(10)` で `this.usedMinutes` を順に更新し、`minutesLeft()` が 60 分枠の残り 35 分を返すようにできる。 | — | — | 未着手 |
-| 1-2-3 | `l2-use-instances/t3-shift-first` | 配列の先頭を取り出す | `ReturnBasket` の `takeNext(): string \| undefined` で `this.shelfCodes.shift()` を使い、`["B2"]` から `"B2"`、次の呼び出しで `undefined` を返せる。 | shift | — | 未着手 |
-| 1-2-4 | `l2-use-instances/t4-class-as-type` | 新しいインスタンスを返す | `new OpeningHours(9, 12).endWith(new OpeningHours(13, 18))` で、2 つの開館枠から 9〜18 時の新しい `OpeningHours` を返せる。 | — | ドリル | 未着手 |
-| 1-2-5 | `l2-use-instances/t5-restore-initial` | 作成時の値を覚えて戻す | `DisplaySetting` で作成時の表示 `"返却窓口"` を別のフィールドに保存し、`setNotice("閉室中")` のあとに `restore()` で元の表示へ戻せる。 | — | 応用問題 | 未着手 |
+| 1-2-1 | `l2-use-instances/t1-own-array` | 作るたびに配列を用意する | `ReturnBasket` の `shelfCodes: string[] = []` を使い、2 個のかごの片方に `"B2"` を足しても、もう片方は空のままだと確かめられる。 | — | — | 新方式 |
+| 1-2-2 | `l2-use-instances/t2-update-field` | 更新した値を次に使う | `ReadingSession` の `useMinutes(15)` と `useMinutes(10)` で `this.usedMinutes` を順に更新し、`minutesLeft()` が 60 分枠の残り 35 分を返すようにできる。 | — | — | 新方式 |
+| 1-2-3 | `l2-use-instances/t3-shift-first` | 配列の先頭を取り出す | `ReturnBasket` の `takeNext(): string \| undefined` で `this.shelfCodes.shift()` を使い、`["B2"]` から `"B2"`、次の呼び出しで `undefined` を返せる。 | shift | — | 新方式 |
+| 1-2-4 | `l2-use-instances/t4-class-as-type` | 新しいインスタンスを返す | `new OpeningHours(9, 12).endWith(new OpeningHours(13, 18))` で、2 つの開館枠から 9〜18 時の新しい `OpeningHours` を返せる。 | — | ドリル | 新方式 |
+| 1-2-5 | `l2-use-instances/t5-restore-initial` | 作成時の値を覚えて戻す | `DisplaySetting` で作成時の表示 `"返却窓口"` を別のフィールドに保存し、`setNotice("閉室中")` のあとに `restore()` で元の表示へ戻せる。 | — | 応用問題 | 新方式 |
 
 中身を持つ配列は問9で、同じインスタンスに更新を残す処理は問4で初めて要ります。問17では計算結果を新しい値に入れ、元の値を保ちます。応用問題では 05章の既定値のある引数を `constructor` に使います。
 
@@ -104,11 +104,11 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2-1-1 | `l1-member-access/t1-readonly-field` | フィールドの再代入を防ぐ | `ShelfLabel` の `readonly aisle: number` をコンストラクタで 3 に設定し、外から読めても `label.aisle = 4` は型エラーになると確かめられる。 | — | — | 未着手 |
-| 2-1-2 | `l1-member-access/t2-private-field` | 外から触る範囲を決める | `OverdueNotice` の `private overdueDays: number` に 3 日を入れ、外からは `public needsReminder()` の `true` を読めるようにできる。 | アクセス修飾子、public、private | — | 未着手 |
-| 2-1-3 | `l1-member-access/t3-parameter-property` | 引数からフィールドを作る | `ShelfLabel` を `constructor(readonly aisle: number) {}` で書き、`new ShelfLabel(3).aisle` から 3 を読める。 | パラメータープロパティ | — | 未着手 |
-| 2-1-4 | `l1-member-access/t4-copy-on-entry` | 受け取った配列をコピーする | `Closures` が受け取った休室曜日を `this.closedWeekdays = [...weekdays]` で保存し、元の配列に `"水"` を加えても休室曜日は `["月"]` のままだと確かめられる。 | — | — | 未着手 |
-| 2-1-5 | `l1-member-access/t5-copy-on-exit` | 配列をコピーして返す | `DeskCheckLog` の `checkedDesks()` で点検済みの座席番号 `[12]` のコピーを返し、戻り値に 13 を足しても内部の記録は `[12]` のままだと確かめられる。 | — | — | 未着手 |
+| 2-1-1 | `l1-member-access/t1-readonly-field` | フィールドの再代入を防ぐ | `ShelfLabel` の `readonly aisle: number` をコンストラクタで 3 に設定し、外から読めても `label.aisle = 4` は型エラーになると確かめられる。 | — | — | 新方式 |
+| 2-1-2 | `l1-member-access/t2-private-field` | 外から触る範囲を決める | `OverdueNotice` の `private overdueDays: number` に 3 日を入れ、外からは `public needsReminder()` の `true` を読めるようにできる。 | アクセス修飾子、public、private | — | 新方式 |
+| 2-1-3 | `l1-member-access/t3-parameter-property` | 引数からフィールドを作る | `ShelfLabel` を `constructor(readonly aisle: number) {}` で書き、`new ShelfLabel(3).aisle` から 3 を読める。 | パラメータープロパティ | — | 新方式 |
+| 2-1-4 | `l1-member-access/t4-copy-on-entry` | 受け取った配列をコピーする | `Closures` が受け取った休室曜日を `this.closedWeekdays = [...weekdays]` で保存し、元の配列に `"水"` を加えても休室曜日は `["月"]` のままだと確かめられる。 | — | — | 新方式 |
+| 2-1-5 | `l1-member-access/t5-copy-on-exit` | 配列をコピーして返す | `DeskCheckLog` の `checkedDesks()` で点検済みの座席番号 `[12]` のコピーを返し、戻り値に 13 を足しても内部の記録は `[12]` のままだと確かめられる。 | — | — | 新方式 |
 
 問1のフィールドは通常の宣言でも書けます。解答例はコンストラクタ引数の位置でフィールドを宣言します。問5のように `private readonly` を組み合わせる場合は、公開範囲と再代入を別々に確かめます。問12・問15の配列コピーでは、配列のフィールドを `readonly` にしても、配列の中身を指す参照を渡せば変更できることを確かめます。
 
@@ -116,9 +116,9 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2-2-1 | `l2-access-boundaries/t1-extend-class` | 親クラスの値を引き継ぐ | `class ArchiveShelf extends CatalogShelf {}` と書き、`new ArchiveShelf("C7").shelfCode` から親の初期化で入った `"C7"` を読める。 | 継承、親クラス、子クラス、extends | — | 未着手 |
-| 2-2-2 | `l2-access-boundaries/t2-protected-field` | 子クラスから値を読む | `CatalogShelf` の `protected shelfCode: string` を `ArchiveShelf` の `location()` から読み、`"書庫 C7"` を返せる。 | protected | ドリル | 未着手 |
-| 2-2-3 | `l2-access-boundaries/t3-validate-initial-value` | 作る前に初期値を確かめる | `LoanRules` に `new LoanRules(14)` で貸出日数を保存し、`new LoanRules(0)` では保存前に `Error` を投げられる。 | — | 応用問題 | 未着手 |
+| 2-2-1 | `l2-access-boundaries/t1-extend-class` | 親クラスの値を引き継ぐ | `class ArchiveShelf extends CatalogShelf {}` と書き、`new ArchiveShelf("C7").shelfCode` から親の初期化で入った `"C7"` を読める。 | 継承、親クラス、子クラス、extends | — | 新方式 |
+| 2-2-2 | `l2-access-boundaries/t2-protected-field` | 子クラスから値を読む | `CatalogShelf` の `protected shelfCode: string` を `ArchiveShelf` の `location()` から読み、`"書庫 C7"` を返せる。 | protected | ドリル | 新方式 |
+| 2-2-3 | `l2-access-boundaries/t3-validate-initial-value` | 作る前に初期値を確かめる | `LoanRules` に `new LoanRules(14)` で貸出日数を保存し、`new LoanRules(0)` では保存前に `Error` を投げられる。 | — | 応用問題 | 新方式 |
 
 `extends` と `protected` は問20で初めて要ります。ここでは子にコンストラクタを書かない形を使います。応用問題の金額の検証には、04章の `throw new Error` を使います。
 
@@ -132,10 +132,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3-1-1 | `l1-common-shapes/t1-interface` | 必要な項目に名前を付ける | `interface SeatLocation { roomCode: string }` と書き、`const location: SeatLocation = { roomCode: "R2" }` から `"R2"` を読める。 | インターフェース、interface | — | 未着手 |
-| 3-1-2 | `l1-common-shapes/t2-implements` | クラスの形を確かめる | `ReadingBooth implements SeatLocation` に `roomCode` を持たせ、`new ReadingBooth("R2")` を `SeatLocation` として受け取れる。 | implements | — | 未着手 |
-| 3-1-3 | `l1-common-shapes/t3-method-signature` | メソッドの形を書く | `LoanPolicy` に `dueDay(checkoutDay: number): number` を宣言し、`StandardLoan` の `dueDay(3)` が 14 日後の 17 を返す形を確かめられる。 | — | — | 未着手 |
-| 3-1-4 | `l1-common-shapes/t4-mixed-implementations` | 同じ型で別の実装を扱う | `readonly LoanPolicy[]` で `StandardLoan` と `ShortLoan` を受け取り、貸出日 3 に対する期日を `[17, 6]` と求められる。 | — | — | 未着手 |
+| 3-1-1 | `l1-common-shapes/t1-interface` | 必要な項目に名前を付ける | `interface SeatLocation { roomCode: string }` と書き、`const location: SeatLocation = { roomCode: "R2" }` から `"R2"` を読める。 | インターフェース、interface | — | 新方式 |
+| 3-1-2 | `l1-common-shapes/t2-implements` | クラスの形を確かめる | `ReadingBooth implements SeatLocation` に `roomCode` を持たせ、`new ReadingBooth("R2")` を `SeatLocation` として受け取れる。 | implements | — | 新方式 |
+| 3-1-3 | `l1-common-shapes/t3-method-signature` | メソッドの形を書く | `LoanPolicy` に `dueDay(checkoutDay: number): number` を宣言し、`StandardLoan` の `dueDay(3)` が 14 日後の 17 を返す形を確かめられる。 | — | — | 新方式 |
+| 3-1-4 | `l1-common-shapes/t4-mixed-implementations` | 同じ型で別の実装を扱う | `readonly LoanPolicy[]` で `StandardLoan` と `ShortLoan` を受け取り、貸出日 3 に対する期日を `[17, 6]` と求められる。 | — | — | 新方式 |
 
 問1では公開フィールドを照合し、問2でメソッドの形も照合します。`implements` は型を検査します。問4のように必要な項目を持つオブジェクトリテラルも同じ型に渡せます。問6で異なるクラスの値を 1 つのインターフェース型の配列に入れます。問15のオブジェクトのメソッドは、既習のアロー関数のプロパティでも表せます。
 
@@ -143,9 +143,9 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3-2-1 | `l2-extend-shapes/t1-readonly-property` | 読み取り専用の項目を書く | `SeatLocation` に `readonly roomCode: string` を書き、`SeatLocation` として受け取った値の `"R2"` を別の部屋へ書き換えると型エラーになると確かめられる。 | — | — | 未着手 |
-| 3-2-2 | `l2-extend-shapes/t2-interface-extends` | 必要な項目を足す | `ReservedLocation extends SeatLocation` に `reservedUntil: number` を足し、部屋 `"R2"` と期限の 18 時を持つ値を受け取れる。 | — | ドリル | 未着手 |
-| 3-2-3 | `l2-extend-shapes/t3-interface-or-type` | 型の宣言を選ぶ | 閲覧席の形 `{ roomCode: string }` を `SeatLocation` として宣言するとき、`interface` と `type` の両方が使える理由を説明し、選んだ形で `"R2"` を表せる。 | — | 応用問題 | 未着手 |
+| 3-2-1 | `l2-extend-shapes/t1-readonly-property` | 読み取り専用の項目を書く | `SeatLocation` に `readonly roomCode: string` を書き、`SeatLocation` として受け取った値の `"R2"` を別の部屋へ書き換えると型エラーになると確かめられる。 | — | — | 新方式 |
+| 3-2-2 | `l2-extend-shapes/t2-interface-extends` | 必要な項目を足す | `ReservedLocation extends SeatLocation` に `reservedUntil: number` を足し、部屋 `"R2"` と期限の 18 時を持つ値を受け取れる。 | — | ドリル | 新方式 |
+| 3-2-3 | `l2-extend-shapes/t3-interface-or-type` | 型の宣言を選ぶ | 閲覧席の形 `{ roomCode: string }` を `SeatLocation` として宣言するとき、`interface` と `type` の両方が使える理由を説明し、選んだ形で `"R2"` を表せる。 | — | 応用問題 | 新方式 |
 
 問7で読み取り専用を宣言し、問8で既存のインターフェースに項目を足します。問16も同じ形です。応用問題では、どちらで表せる場合もチームでそろえられます。型の形を分ける必要がある場合は、同名の宣言を足せる `interface` と、`type ServiceKind = "貸出" \| "返却"` のようなユニオンに名前を付けられる `type` を判断材料にします。`implements` はオブジェクトの形を表す型エイリアスにも使えます。
 
@@ -159,9 +159,9 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 4-1-1 | `l1-override-methods/t1-override` | 親のメソッドを上書きする | `QuietBooth` の `override maxMinutes(): number` で、`BoothUse` の 60 分を 30 分に上書きできる。 | override | — | 未着手 |
-| 4-1-2 | `l1-override-methods/t2-super-constructor` | 親の初期化を呼ぶ | `GroupBooth` のコンストラクタで先に `super("R2")` を呼び、そのあと `this.maxReaders = 4` を設定できる。 | super | — | 未着手 |
-| 4-1-3 | `l1-override-methods/t3-inherited-call` | 親の処理から子の動きを呼ぶ | `BoothUse` の `notice()` から `this.maxMinutes()` を呼び、`new QuietBooth().notice()` で `"30 分まで"` を表示できる。 | — | — | 未着手 |
+| 4-1-1 | `l1-override-methods/t1-override` | 親のメソッドを上書きする | `QuietBooth` の `override maxMinutes(): number` で、`BoothUse` の 60 分を 30 分に上書きできる。 | override | — | 新方式 |
+| 4-1-2 | `l1-override-methods/t2-super-constructor` | 親の初期化を呼ぶ | `GroupBooth` のコンストラクタで先に `super("R2")` を呼び、そのあと `this.maxReaders = 4` を設定できる。 | super | — | 新方式 |
+| 4-1-3 | `l1-override-methods/t3-inherited-call` | 親の処理から子の動きを呼ぶ | `BoothUse` の `notice()` から `this.maxMinutes()` を呼び、`new QuietBooth().notice()` で `"30 分まで"` を表示できる。 | — | — | 新方式 |
 
 `override` は問1で初めて要ります。`noImplicitOverride` を有効にした課題では、親の具体的なメソッドを上書きするときに明示します。子が独自のコンストラクタを持つのは問2からです。親が引数を取らなくても `super()` を呼び、`this` を使う前に親を初期化します。問6で、引き継いだ処理の中から上書きしたメソッドが呼ばれます。
 
@@ -169,9 +169,9 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 4-2-1 | `l2-use-base-class/t1-super-method` | 親の計算を再利用する | `WeekendHours` の `override closingHour()` で `super.closingHour() + 1` と書き、親の `DeskHours` が返す閉館時刻 17 時を 18 時に延ばせる。 | — | — | 未着手 |
-| 4-2-2 | `l2-use-base-class/t2-custom-instanceof` | 子クラスの値を見分ける | `hours instanceof WeekendHours` で土日の開館時間を見分け、土日の値を渡した場合に `"週末枠"` を返せる。 | — | — | 未着手 |
-| 4-2-3 | `l2-use-base-class/t3-base-class-array` | 親の型でまとめて呼び出す | `readonly DeskHours[]` に通常と週末の開館時間を入れ、各値の `closingHour()` を呼んで `[17, 18]` を得られる。 | — | ドリル・応用問題 | 未着手 |
+| 4-2-1 | `l2-use-base-class/t1-super-method` | 親の計算を再利用する | `WeekendHours` の `override closingHour()` で `super.closingHour() + 1` と書き、親の `DeskHours` が返す閉館時刻 17 時を 18 時に延ばせる。 | — | — | 新方式 |
+| 4-2-2 | `l2-use-base-class/t2-custom-instanceof` | 子クラスの値を見分ける | `hours instanceof WeekendHours` で土日の開館時間を見分け、土日の値を渡した場合に `"週末枠"` を返せる。 | — | — | 新方式 |
+| 4-2-3 | `l2-use-base-class/t3-base-class-array` | 親の型でまとめて呼び出す | `readonly DeskHours[]` に通常と週末の開館時間を入れ、各値の `closingHour()` を呼んで `[17, 18]` を得られる。 | — | ドリル・応用問題 | 新方式 |
 
 親のメソッドを選んで呼ぶ形は問7で初めて要ります。問11の `instanceof` は04章の `instanceof Error` と同じ演算子を使います。子の値に対して親クラスの判定も真になることは、問1のテストで確かめています。応用問題では親の型でメソッドを呼び、子だけを数えるときは既習の `filter` に判定を渡します。
 
@@ -185,10 +185,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5-1-1 | `l1-update-records/t1-update-or-add` | 記録を更新するか追加する | `ReturnBatch` の `record("A3", 2)` に続けて `record("A3", 3)` を呼び、棚 `"A3"` の 1 件に返却 5 冊を記録できる。 | — | — | 未着手 |
-| 5-1-2 | `l1-update-records/t2-splice-one` | 選んだ位置から取り出す | `HoldSlipTray` で `this.slipCodes.splice(1, 1)` を使い、`["R4", "R2", "R7"]` から `"R2"` を返して残りを `["R4", "R7"]` にできる。 | splice | — | 未着手 |
-| 5-1-3 | `l1-update-records/t3-read-and-mark` | 読み出した記録に印を残す | `ReturnSlipDesk` の `collectSlip(12)` で控え番号 12 があることを確かめ、`collected` を `true` にして控えの棚番号 `"B2"` を返せる。 | — | — | 未着手 |
-| 5-1-4 | `l1-update-records/t4-expire-records` | 期限切れの記録を除く | `DeskPasses` の `acceptAt(30)` で期限が 30 分以下の利用記録を `filter` で除き、残った 1 件を定員 2 件と比べて受付できる。 | — | ドリル | 未着手 |
+| 5-1-1 | `l1-update-records/t1-update-or-add` | 記録を更新するか追加する | `ReturnBatch` の `record("A3", 2)` に続けて `record("A3", 3)` を呼び、棚 `"A3"` の 1 件に返却 5 冊を記録できる。 | — | — | 新方式 |
+| 5-1-2 | `l1-update-records/t2-splice-one` | 選んだ位置から取り出す | `HoldSlipTray` で `this.slipCodes.splice(1, 1)` を使い、`["R4", "R2", "R7"]` から `"R2"` を返して残りを `["R4", "R7"]` にできる。 | splice | — | 新方式 |
+| 5-1-3 | `l1-update-records/t3-read-and-mark` | 読み出した記録に印を残す | `ReturnSlipDesk` の `collectSlip(12)` で控え番号 12 があることを確かめ、`collected` を `true` にして控えの棚番号 `"B2"` を返せる。 | — | — | 新方式 |
+| 5-1-4 | `l1-update-records/t4-expire-records` | 期限切れの記録を除く | `DeskPasses` の `acceptAt(30)` で期限が 30 分以下の利用記録を `filter` で除き、残った 1 件を定員 2 件と比べて受付できる。 | — | ドリル | 新方式 |
 
 問3で記録があれば更新し、無ければ新規に足す判断が初めて要ります。問8では既習の走査で位置を選び、同点なら先の記録を残します。`splice` が返すのは取り除いた要素の配列です。対象が無ければ `undefined` を返します。問9では範囲を確かめてから読んだ要素を更新し、その変更を残します。問18では仕様どおりに境界時刻と同じ記録も除きます。
 
@@ -196,9 +196,9 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5-2-1 | `l2-protect-records/t1-class-as-field` | 別のクラスに処理を任せる | `HoldNoticeDesk` に `private readonly stamp = new NoticeStamp()` を持たせ、`this.stamp.nextCode()` で `"R-01"`、`"R-02"` の順に控えを発行できる。 | — | — | 未着手 |
-| 5-2-2 | `l2-protect-records/t2-private-method` | 内部の検索処理を共用する | `ReturnSlipDesk` の `private requireSlip(code: number)` を `collectSlip` と `checkShelf` から呼び、控え番号 99 が無ければどちらも同じ `Error` を投げられる。 | — | — | 未着手 |
-| 5-2-3 | `l2-protect-records/t3-copy-records` | 配列の中の記録もコピーする | `ShelfAudit` から `this.auditRows.map((row) => ({ ...row }))` で一覧を返し、受け取った行の `aisle` を 9 に変えても内部の値が 3 のままだと確かめられる。 | — | 総合問題 | 未着手 |
+| 5-2-1 | `l2-protect-records/t1-class-as-field` | 別のクラスに処理を任せる | `HoldNoticeDesk` に `private readonly stamp = new NoticeStamp()` を持たせ、`this.stamp.nextCode()` で `"R-01"`、`"R-02"` の順に控えを発行できる。 | — | — | 新方式 |
+| 5-2-2 | `l2-protect-records/t2-private-method` | 内部の検索処理を共用する | `ReturnSlipDesk` の `private requireSlip(code: number)` を `collectSlip` と `checkShelf` から呼び、控え番号 99 が無ければどちらも同じ `Error` を投げられる。 | — | — | 新方式 |
+| 5-2-3 | `l2-protect-records/t3-copy-records` | 配列の中の記録もコピーする | `ShelfAudit` から `this.auditRows.map((row) => ({ ...row }))` で一覧を返し、受け取った行の `aisle` を 9 に変えても内部の値が 3 のままだと確かめられる。 | — | 総合問題 | 新方式 |
 
 総合問題では内部に番号発行の役割を持たせます。解答例の内部検索は失敗の処理も引き受けるため、完了と削除で同じエラーを返せます。一覧で配列だけをコピーしても、要素のオブジェクトは共有されます。総合問題の要素はプリミティブ値を持つため、各要素の展開で十分です。追加結果の 1 件にも同じ考え方を使います。
 
@@ -218,13 +218,10 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 - q05 問8の位置指定による削除と、取り除いた要素を含む戻り値。 [MDN Array.prototype.splice()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/splice)
 - 発展2のプロパティの読み書きに対応する `get`・`set`。 [TypeScript Handbook Getters / Setters](https://www.typescriptlang.org/docs/handbook/2/classes.html#getters--setters)
 
-## 動画を作るとき
+## 動画の絵コンテ
 
-- 絵コンテを 1 本ずつ作り、`video:verify-sources`、静止画、動画の順に確認してからアップロードします。
-- 絵コンテの `brief.goal` に表のゴールを写します。冒頭の自動タイトルで題を伝え、同じ図書室の例をコードと出力で追います。
-- 3 択の確認問題は新しい用語や考え方を見せた直後に置きます。場面の `sources` には資料の該当箇所で確認した引用を書きます。
-- スライドの参考リンクの近くに「説明とコード例は教材用に作成しています。」と書きます。
-- 作った動画の列を「新方式」に直します。
+- 37 本の絵コンテを各トピックの `video.json` に収録しています。`brief.goal` は表のゴールに対応し、同じ図書室の例をコードと出力で追います。
+- 場面の `sources` に根拠となる引用を記録しています。絵コンテを更新したときは `video:verify-sources` で引用を確かめ、生成した静止画と動画を確認してからアップロードします。
 
 ## 章全体の予定時間
 
