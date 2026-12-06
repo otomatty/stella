@@ -51,3 +51,5 @@ apps/web/playwright-report/
 # Packaged VS Code extensions
 *.vsix
 
+# 本 (docs/books.md): 手元で作った書籍のファイルをコミットしない
+*.stellabook.json
