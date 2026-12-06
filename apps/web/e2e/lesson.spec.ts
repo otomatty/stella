@@ -70,7 +70,7 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await expect(lesson.getByRole("list", { name: "2 問中 1 問完了" })).toBeVisible();
   await expect(lesson.getByText("取り組み中", { exact: true })).toBeVisible();
-  await expect(nextAction).toContainText("問2 クラスの基本（応用問題）");
+  await expect(nextAction).toContainText("応用 クラスの基本（応用問題）");
   const problems = lesson.getByRole("region", { name: "問題の一覧" });
   await expect(problems.getByRole("listitem")).toHaveCount(2);
   const firstProblem = problems.getByRole("listitem").filter({ hasText: "クラスの基本（ドリル）" });
