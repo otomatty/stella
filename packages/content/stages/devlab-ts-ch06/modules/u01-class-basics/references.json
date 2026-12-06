@@ -1,9 +1,141 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch06/u01-class-basics@4",
-  "contentHash": "b020ee0e33f11f77d0c8609d14e5e1359719c41fb4d2fd07459b7a5d1c0a0c79",
+  "unitId": "devlab-ts-ch06/u01-class-basics@5",
+  "contentHash": "6ef8576c1cfc749b65768664f692e82ec132ceee41f1dbc9e6296799a9d1ca07",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-create-instances/t1-class-new/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-mdn-js-comparison-20261119"
+      ],
+      "usedFor": "クラスから値を作る構文と、作った値を厳密等価で比較する結果の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-create-instances/t2-typed-field/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-typescriptbook-object-oriented-class-field-initializers"
+      ],
+      "usedFor": "フィールドの型注釈と宣言時の初期化、インスタンスからの読み取りの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-create-instances/t3-constructor/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-typescriptbook-object-oriented-class-fields"
+      ],
+      "usedFor": "生成時の引数、this を使ったフィールドへの代入、strict での初期化の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-create-instances/t4-class-method/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-typescriptbook-object-oriented-class-fields"
+      ],
+      "usedFor": "クラス内でのメソッドの定義と呼び出し、this を通じたフィールドの読み取りの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-create-instances/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-typescriptbook-object-oriented-class-field-initializers",
+        "SRC-typescriptbook-object-oriented-class-methods"
+      ],
+      "usedFor": "インスタンスの比較、フィールドの初期値、引数の代入、呼び出した値からの読み取りを確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-use-instances/t1-own-array/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-field-initializers",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "インスタンスごとのフィールドの初期化と、push による追加の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-use-instances/t2-update-field/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-typescriptbook-object-oriented-class-field-initializers"
+      ],
+      "usedFor": "メソッドによるフィールドの更新と、同じインスタンスからの再読み取りの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-use-instances/t3-shift-first/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-shift-20261206",
+        "SRC-typescriptbook-object-oriented-class-methods"
+      ],
+      "usedFor": "shift の呼び出し方、対象の配列から先頭を除く動作、空の場合の戻り値の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-use-instances/t4-class-as-type/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-typescriptbook-object-oriented-class-fields"
+      ],
+      "usedFor": "生成したインスタンスを戻り値にする例と、同じクラスの引数からフィールドを読む例の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-use-instances/t5-restore-initial/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-typescriptbook-functions-default-parameters"
+      ],
+      "usedFor": "初期表示の保存と現在の表示の更新、引数を省略したときの初期表示の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-use-instances/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-field-initializers",
+        "SRC-typescriptbook-object-oriented-class-fields",
+        "SRC-typescriptbook-object-oriented-class-methods",
+        "SRC-mdn-js-array-shift-20261206",
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-typescriptbook-functions-default-parameters"
+      ],
+      "usedFor": "配列の独立、更新値の保持、先頭の取り出し、新しい値の生成、作成時の値への復元を確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q01/README.md",
       "environmentRef": "ts-test-02@1",
