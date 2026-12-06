@@ -9523,6 +9523,57 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "SRC-claude-docs-features-overview-20261206",
+      "title": "Features overview",
+      "publisher": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/overview",
+      "section": "Platform features / Messages API features / Managed Agents features",
+      "kind": "explanation",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-06",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-claude-docs-bedrock-20261206",
+      "title": "Claude on Amazon Bedrock (bedrock-runtime)",
+      "publisher": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock",
+      "section": "Feature support / Supported feature highlights / Features not supported / Accessing Bedrock",
+      "kind": "explanation",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-06",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-claude-docs-vertex-20261206",
+      "title": "Claude Models on Google Cloud (Google managed)",
+      "publisher": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/claude-on-vertex-ai",
+      "section": "Feature support / Features not supported / API model IDs",
+      "kind": "explanation",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-06",
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }
