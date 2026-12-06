@@ -82,7 +82,7 @@
 | 図はコードから出て、コードに戻る | 場面の最初の文でコードの行を示し、最後の文で、結果を読む行を示します |
 
 - コードを直すときは、同じ枠の中で行を書き換えます。図もその場で動かします。別のコードの場面へ切り替えません。
-- コードは 8 行まで、1 行は半角 51 字までです (文字 30px・枠の幅 976px のとき)。入らないコードは、要点の行だけに絞ります。
+- コードは 8 行まで、1 行は半角 51 字までです (文字 30px・枠の幅 976px のとき)。9〜10 行のときは `fontSize` を 26 に下げます (1 行は半角 59 字まで)。それより長いコードは、要点の行だけに絞ります。
 - 直前の `code` の場面と同じコード・同じ値を使います。
 - 書き方は [コードで書くアニメーション (`motion`)](#コードで書くアニメーション-motion) の「コードを並べる」を参照します。
 
@@ -354,7 +354,7 @@ CSS のアニメーションはコマ単位の書き出し時刻に合わせら�
 | `swaps` | `at` 秒に、`line` 行を `to` の文へ書き換えます |
 | `fontSize` | 文字の大きさです。省くと 30px |
 
-**イラストの部品を動かす:** 部品の画像はトピックの `assets/art/<名前>.png` に置き、相対パスで import して Remotion の `<Img>` で描きます。値や名前の札は SVG や HTML の文字で重ねます。見本は `stages/devlab-ts-ch05/modules/u02-parameter-return-types/l1-mutation/t1-shared-array/motions/` の `seat-board-story.tsx` (たとえ) と `shared-array-assign.tsx` (コードと図) です。
+**イラストの部品を動かす:** 部品の画像はトピックの `assets/art/<名前>.png` に置き、相対パスで import して Remotion の `<Img>` で描きます。値や名前の札は SVG や HTML の文字で重ねます。見本は `stages/devlab-ts-ch05/modules/u02-parameter-return-types/l1-mutation/t1-shared-array/motions/` の `seat-board-story.tsx` (たとえ) と `shared-array-assign.tsx` (コードと図) です。たとえの見本は、同じステージの 7-2-1 `desk-row-story.tsx` (途中で止まる) と 8-1-3 `ticket-machine-story.tsx` (値を覚えている) にもあります。
 
 見本は `packages/content/templates/video-motion/` です。部品と `video.json` をトピックへ写し、共通ライブラリへの相対パスを直してください。`bun run --filter=@stella/content video:check` は見本も検査します。`bun run --filter=@stella/content video:scenes -- <トピック> --stills --tts fake` で描画を確かめます。見本は `<トピック>` に `templates/video-motion` を指定します。描画には Node.js が必要です。
 

@@ -1,27 +1,77 @@
+// 場面 3〜5 の共通部品。文と動きの対応は各場面の先頭を参照。
+// 文末の主な矩形 [x, y, 幅, 高さ]
+// コード [24,257,976,446]、枠 [1044,188,832,330]、nextSeat [1080,290,270,172]、
+// 内側の関数 [1530,316,310,120]、issue [1575,552,220,80]、結果 [1080,546,350,254]。
+// 選択肢 A [1044,822,260,92]、B [1330,822,260,92]、C [1616,822,260,92]。
+
 import type { ReactNode } from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { beatElapsed } from "../../../../../../../remotion/lib/beat-clock";
+import { beatClock } from "../../../../../../../remotion/lib/beat-clock";
+import {
+  type CodeLit,
+  CodePane,
+  type CodeSwap,
+  type CodeUnderline,
+} from "../../../../../../../remotion/lib/code-pane";
 import type { MotionProps } from "../../../../../../../remotion/motions";
 
-const blue = "#2563EB";
-const violet = "#8330C7";
-const pink = "#E62F9A";
+export const blue = "#2563EB";
+export const violet = "#8330C7";
+export const pink = "#E62F9A";
 const grey = "#DDDDE2";
 const ink = "#0E0E10";
 const white = "#FFFFFF";
-const green = "#15803D";
-const red = "#B91C1C";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-export function useBeatProgress(beats: MotionProps["beats"]) {
+export function useMotionTime(beats: MotionProps["beats"], seconds: readonly number[]) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const elapsed = beatElapsed(beats, frame, fps);
-  return (index: number, from = 0, to = 0.35) => {
-    const beat = beats[index];
-    const pace = beat ? Math.min(1, Math.max(0.1, beat.end - beat.start) / 1.4) : 1;
-    return interpolate(elapsed(index), [from * pace, to * pace], [0, 1], clamp);
-  };
+  const time = frame / fps;
+  const at = beatClock(beats, seconds);
+  const progress = (beat: number, from = 0, to = 0.35) =>
+    interpolate(time, [at(beat, from), at(beat, to)], [0, 1], clamp);
+  return { time, progress };
+}
+
+const definition = [
+  "function makeSeatIssuer(): () => number {",
+  "  let nextSeat = 10;",
+  "  return () => {",
+  "    nextSeat += 1;",
+  "    return nextSeat;",
+  "  };",
+  "}",
+  "const issue = makeSeatIssuer();",
+];
+const call = "issue();";
+
+export function IssuerCode({
+  time,
+  callsShown = 2,
+  lit,
+  underlines,
+  swaps,
+}: {
+  time: number;
+  callsShown?: 0 | 1 | 2;
+  lit: readonly CodeLit[];
+  underlines?: readonly CodeUnderline[];
+  swaps?: readonly Omit<CodeSwap, "to">[];
+}) {
+  // 場面では 1 始まりの行番号を書き、CodePane に渡すときだけ 0 始まりにする。
+  return (
+    <CodePane
+      x={24}
+      y={257}
+      width={976}
+      fontSize={26}
+      lines={[...definition, callsShown >= 1 ? call : "", callsShown === 2 ? call : ""]}
+      time={time}
+      lit={lit.map(({ at, lines }) => ({ at, lines: lines.map((line) => line - 1) }))}
+      underlines={underlines?.map((underline) => ({ ...underline, line: underline.line - 1 }))}
+      swaps={swaps?.map(({ line, at }) => ({ line: line - 1, at, to: call }))}
+    />
+  );
 }
 
 export function IssuerCanvas({ children }: { children: ReactNode }) {
@@ -39,30 +89,11 @@ export function IssuerCanvas({ children }: { children: ReactNode }) {
   );
 }
 
-function Reveal({
-  x,
-  y,
-  progress,
-  children,
-}: {
-  x: number;
-  y: number;
-  progress: number;
-  children: ReactNode;
-}) {
-  const scale = 0.94 + 0.06 * progress;
-  return (
-    <g opacity={progress} transform={`translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})`}>
-      {children}
-    </g>
-  );
-}
-
 function CodeText({
   x,
   y,
   fill = ink,
-  fontSize = 48,
+  fontSize = 36,
   children,
 }: {
   x: number;
@@ -88,219 +119,156 @@ function CodeText({
   );
 }
 
-function FocusFrame({
-  x,
-  y,
-  width,
-  height,
-  opacity,
-}: {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  opacity: number;
-}) {
-  return (
-    <rect
-      x={x}
-      y={y}
-      width={width}
-      height={height}
-      rx={18}
-      fill="none"
-      stroke={pink}
-      strokeWidth={5}
-      opacity={opacity}
-    />
-  );
-}
+const seatLink = "M1530 376 H1360 M1374 366 L1360 376 L1374 386";
 
-function Arrow({
-  x,
-  y,
-  angle,
-  length,
-  progress,
-  color,
-}: {
-  x: number;
-  y: number;
-  angle: number;
-  length: number;
-  progress: number;
-  color: string;
-}) {
-  const tip = length * progress;
+function ResultToken({ value, y, progress }: { value: 11 | 12; y: number; progress: number }) {
   return (
-    <g
-      opacity={progress}
-      transform={`translate(${x} ${y}) rotate(${angle})`}
-      fill="none"
-      stroke={color}
-      strokeWidth={5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={`M0 0 H${tip} M${tip - 14} -10 L${tip} 0 L${tip - 14} 10`} />
-    </g>
-  );
-}
-
-type Seat = 10 | 11 | 12;
-type Result = 11 | 12;
-
-function ResultToken({ value, progress }: { value: Result; progress: number }) {
-  // 箱の下から空いている横の帯を通り、結果の列に着いてから所定の段へ入ります。
-  const x = interpolate(progress, [0, 0.82], [462, 1616], clamp);
-  const goalY = value === 11 ? 403 : 541;
-  const y = interpolate(progress, [0.82, 1], [541, goalY], clamp);
-  return (
-    <Reveal x={x} y={y} progress={Math.min(1, progress / 0.14)}>
-      <rect x={x - 72} y={y - 38} width={144} height={76} rx={16} fill={blue} />
-      <CodeText x={x} y={y} fill={white} fontSize={52}>
+    <g opacity={progress} transform={`translate(0 ${12 * (1 - progress)})`}>
+      <rect x={1191} y={y - 36} width={128} height={72} rx={16} fill={blue} />
+      <CodeText x={1255} y={y} fill={white} fontSize={48}>
         {value}
       </CodeText>
-    </Reveal>
+    </g>
   );
 }
 
 export function IssuerDiagram({
   seat,
-  incomingSeat,
-  outgoingOpacity = 1,
-  incomingReveal = 0,
-  scopeOpacity = 0.25,
+  change = 0,
   boxReveal = 1,
   functionReveal = 1,
   linkDraw = 1,
   issueReveal = 1,
-  issueLinkDraw = 1,
   linkFocus = 0,
-  functionFocus = 0,
-  resultsReveal = 1,
+  issueFocus = 0,
   firstResult = 1,
-  firstResultFocus = 0,
   secondResult = 0,
 }: {
-  seat: Seat;
-  incomingSeat?: Seat;
-  outgoingOpacity?: number;
-  incomingReveal?: number;
-  scopeOpacity?: number;
+  seat: 10 | 11;
+  change?: number;
   boxReveal?: number;
   functionReveal?: number;
   linkDraw?: number;
   issueReveal?: number;
-  issueLinkDraw?: number;
   linkFocus?: number;
-  functionFocus?: number;
-  resultsReveal?: number;
+  issueFocus?: number;
   firstResult?: number;
-  firstResultFocus?: number;
   secondResult?: number;
 }) {
   return (
     <>
-      <Reveal x={766} y={358} progress={boxReveal}>
-        <g opacity={scopeOpacity}>
-          <rect
-            x={206}
-            y={142}
-            width={1120}
-            height={432}
-            rx={28}
-            fill="none"
-            stroke={ink}
-            strokeWidth={4}
-            strokeDasharray="12 12"
-          />
-          <text x={258} y={216} fontSize={44}>
-            <tspan fontFamily="JetBrains Mono" fontSize={48} fontWeight={700}>
-              makeSeatIssuer
-            </tspan>
-            {" の中"}
-          </text>
-        </g>
-      </Reveal>
+      <g opacity={boxReveal * (1 - 0.75 * issueReveal)}>
+        <rect
+          x={1044}
+          y={188}
+          width={832}
+          height={330}
+          rx={24}
+          fill="none"
+          stroke={ink}
+          strokeWidth={4}
+          strokeDasharray="12 12"
+        />
+        <text x={1080} y={247} fontSize={32}>
+          <tspan fontFamily="JetBrains Mono" fontWeight={700}>
+            makeSeatIssuer
+          </tspan>
+          {" の中"}
+        </text>
+      </g>
 
-      <Arrow x={844} y={384} angle={180} length={214} progress={linkDraw} color={blue} />
-      <Arrow x={1037} y={624} angle={-90} length={166} progress={issueLinkDraw} color={violet} />
-
-      <Reveal x={462} y={384} progress={boxReveal}>
-        <rect x={304} y={276} width={316} height={216} rx={22} fill={blue} />
-        <CodeText x={462} y={325} fill={white}>
+      <g opacity={boxReveal}>
+        <rect x={1080} y={290} width={270} height={172} rx={22} fill={blue} />
+        <CodeText x={1215} y={327} fill={white}>
           nextSeat
         </CodeText>
-        <rect x={328} y={366} width={268} height={102} rx={15} fill={white} />
-        <g opacity={outgoingOpacity}>
-          <CodeText x={462} y={417} fontSize={68}>
+        <rect x={1100} y={360} width={230} height={82} rx={15} fill={white} />
+        <g opacity={Math.max(0, 1 - change * 2)}>
+          <CodeText x={1215} y={401} fontSize={64}>
             {seat}
           </CodeText>
         </g>
-        {incomingSeat !== undefined && (
-          <Reveal x={462} y={417} progress={incomingReveal}>
-            <CodeText x={462} y={417} fontSize={68}>
-              {incomingSeat}
-            </CodeText>
-          </Reveal>
-        )}
-      </Reveal>
+        <g opacity={Math.max(0, change * 2 - 1)}>
+          <CodeText x={1215} y={401} fontSize={64}>
+            {seat + 1}
+          </CodeText>
+        </g>
+      </g>
 
-      <Reveal x={1037} y={384} progress={functionReveal}>
-        <rect x={844} y={320} width={386} height={128} rx={22} fill={violet} />
-        <CodeText x={1037} y={384} fill={white}>
+      <g opacity={linkDraw} fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d={seatLink} stroke={pink} strokeWidth={14} opacity={linkFocus} />
+        <path d={seatLink} stroke={blue} strokeWidth={5} />
+      </g>
+      <g opacity={functionReveal}>
+        <rect x={1530} y={316} width={310} height={120} rx={22} fill={violet} />
+        <CodeText x={1685} y={376} fill={white}>
           {"() => { … }"}
         </CodeText>
-      </Reveal>
-      <FocusFrame x={624} y={359} width={218} height={50} opacity={linkFocus} />
-      <FocusFrame x={834} y={310} width={406} height={148} opacity={functionFocus} />
+      </g>
 
-      <Reveal x={1037} y={672} progress={issueReveal}>
+      <g opacity={issueReveal}>
+        <path
+          d="M1685 552 V446 M1675 460 L1685 446 L1695 460"
+          fill="none"
+          stroke={violet}
+          strokeWidth={5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
         <rect
-          x={927}
-          y={624}
-          width={220}
+          x={1567}
+          y={544}
+          width={236}
           height={96}
+          rx={24}
+          fill="none"
+          stroke={pink}
+          strokeWidth={5}
+          opacity={issueFocus}
+        />
+        <rect
+          x={1575}
+          y={552}
+          width={220}
+          height={80}
           rx={18}
           fill={white}
           stroke={violet}
           strokeWidth={4}
         />
-        <CodeText x={1037} y={672} fill={violet}>
+        <CodeText x={1685} y={592} fill={violet}>
           issue
         </CodeText>
-      </Reveal>
+      </g>
 
-      <Reveal x={1616} y={439} progress={resultsReveal}>
+      <g opacity={Math.min(1, firstResult * 4)}>
         <rect
-          x={1436}
-          y={274}
-          width={360}
-          height={330}
+          x={1080}
+          y={546}
+          width={350}
+          height={254}
           rx={22}
           fill={white}
           stroke={grey}
           strokeWidth={4}
         />
-        <text x={1616} y={324} fontSize={38} textAnchor="middle" dominantBaseline="central">
-          <tspan fontFamily="JetBrains Mono" fontSize={48} fontWeight={700}>
+        <text x={1255} y={586} fontSize={32} textAnchor="middle" dominantBaseline="central">
+          <tspan fontFamily="JetBrains Mono" fontWeight={700}>
             issue()
           </tspan>
           {" の結果"}
         </text>
-      </Reveal>
-      <ResultToken value={11} progress={firstResult} />
-      <ResultToken value={12} progress={secondResult} />
-      <FocusFrame x={1536} y={357} width={160} height={92} opacity={firstResultFocus} />
+      </g>
+      <ResultToken value={11} y={653} progress={firstResult} />
+      <ResultToken value={12} y={747} progress={secondResult} />
     </>
   );
 }
 
 const choices = [
-  { letter: "A", value: 10, x: 448 },
-  { letter: "B", value: 11, x: 960 },
-  { letter: "C", value: 12, x: 1472 },
+  { letter: "A", value: 10, x: 1044 },
+  { letter: "B", value: 11, x: 1330 },
+  { letter: "C", value: 12, x: 1616 },
 ] as const;
 
 export function IssuerChoices({
@@ -316,37 +284,27 @@ export function IssuerChoices({
 }) {
   const marks = { A: markA, B: markB, C: markC };
   return (
-    <Reveal x={960} y={854} progress={reveal}>
+    <g opacity={reveal}>
       {choices.map(({ letter, value, x }) => (
-        <g key={letter} transform={`translate(${x} 854)`}>
-          <rect
-            x={-174}
-            y={-60}
-            width={348}
-            height={120}
-            rx={20}
-            fill={white}
-            stroke={grey}
-            strokeWidth={4}
-          />
-          <CodeText x={-110} y={0} fill={violet}>
+        <g key={letter} transform={`translate(${x} 822)`}>
+          <rect width={260} height={92} rx={20} fill={white} stroke={grey} strokeWidth={4} />
+          <CodeText x={50} y={46} fill={violet}>
             {letter}
           </CodeText>
-          <CodeText x={0} y={0} fontSize={56}>
+          <CodeText x={130} y={46} fontSize={52}>
             {value}
           </CodeText>
-          <Reveal x={106} y={0} progress={marks[letter]}>
-            <path
-              d={letter === "C" ? "M90 0 L101 11 L123 -12" : "M94 -12 L118 12 M118 -12 L94 12"}
-              fill="none"
-              stroke={letter === "C" ? green : red}
-              strokeWidth={7}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </Reveal>
+          <path
+            d={letter === "C" ? "M193 46 L204 57 L226 34" : "M197 34 L221 58 M221 34 L197 58"}
+            opacity={marks[letter]}
+            fill="none"
+            stroke={letter === "C" ? "#15803D" : "#B91C1C"}
+            strokeWidth={7}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </g>
       ))}
-    </Reveal>
+    </g>
   );
 }

@@ -72,6 +72,41 @@
       ]
     },
     {
+      "id": "ticket-machine-keeps-number",
+      "kind": "motion",
+      "role": "example",
+      "title": "発券機は番号を覚えている",
+      "motion": "local:ticket-machine-story",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "A closure is the combination of a function and the lexical environment within which that function was declared."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "The instance of displayName maintains a reference to its lexical environment, within which the variable name exists."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Each time one of the counters is called, its lexical environment changes by changing the value of this variable."
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付に、席の番号札を出す発券機があります。"
+        },
+        {
+          "say": "発券機の中には、番号が入っています。"
+        },
+        {
+          "say": "ボタンを押すと、番号を一つ進めて、11 の札を出します。"
+        },
+        {
+          "say": "札を出したあとも、発券機の中の番号は 11 のままです。"
+        }
+      ]
+    },
+    {
       "id": "issuer-keeps-seat",
       "kind": "motion",
       "role": "explain",
@@ -93,7 +128,7 @@
       ],
       "beats": [
         {
-          "say": "makeSeatIssuer を呼ぶと、nextSeat の箱ができます。"
+          "say": "コードでは、makeSeatIssuerを呼ぶとnextSeatの箱ができます。"
         },
         {
           "say": "続けて、内側の関数ができます。"
@@ -166,84 +201,11 @@
         },
         {
           "say": "進めた 12 が、二度目の結果です。"
-        }
-      ]
-    },
-    {
-      "id": "seat-issue-results",
-      "kind": "code",
-      "role": "apply",
-      "title": "同じ発行関数の二つの結果",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-functions-function-is-a-value",
-          "quote": "const helloWorld = hello; // 関数を変数に代入\nhelloWorld(); // 関数呼び出しも問題なくできる"
         },
         {
-          "ref": "SRC-mdn-js-closures-20261205",
-          "quote": "Each time one of the counters is called, its lexical environment changes by changing the value of this variable."
-        },
-        {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "In a plain function, the call to that function evaluates to the return value."
-        }
-      ],
-      "code": [
-        "function makeSeatIssuer(): () => number {",
-        "  let nextSeat = 10;",
-        "  return () => {",
-        "    nextSeat += 1;",
-        "    return nextSeat;",
-        "  };",
-        "}",
-        "const issue = makeSeatIssuer();",
-        "issue();",
-        "issue();"
-      ],
-      "show": [0, 1, 2, 3, 4, 5, 6, 7],
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "issue()",
-            "result": "11",
-            "note": "一度目"
-          },
-          {
-            "call": "issue()",
-            "result": "12",
-            "note": "二度目"
-          }
-        ]
-      },
-      "beats": [
-        {
-          "say": "コードに戻って、二度の呼び出しを確かめます。",
-          "type": [8, 9],
-          "focus": [8, 9]
-        },
-        {
-          "say": "一度目は 11 が返ります。",
-          "row": [0],
-          "focus": [8]
-        },
-        {
-          "say": "二度目は、続きの 12 が返ります。",
-          "row": [1],
-          "focus": [9]
-        },
-        {
-          "say": "nextSeat は、issue を作るときに一度だけ 10 にします。",
-          "part": {
-            "line": 1,
-            "text": "let nextSeat = 10"
-          }
+          "say": "nextSeat を 10 にするのは、issue を作るときの一度だけです。"
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "588904b7b946ac16c6e0f2e076c144756fb4a24bfe05246dfdee152a2694d861"
-  }
+  ]
 }
