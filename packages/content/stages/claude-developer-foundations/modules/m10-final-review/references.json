@@ -1,9 +1,33 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m10-final-review@4",
-  "contentHash": "1bf09d9fa5584165ff252e815412047971b903f0cc8d5b9b279a91e933bce250",
+  "unitId": "claude-developer-foundations/m10-final-review@5",
+  "contentHash": "edc3bcb5a9a9991063de38470016a2e9ac36490807767dbf7cdf2c06e5a44cf0",
   "environmentRef": "node-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-finish-support/knowledge.md",
+      "sourceRefs": [
+        "SRC-claude-docs-features-overview-20261206",
+        "SRC-claude-docs-bedrock-20261206",
+        "SRC-claude-docs-vertex-20261206"
+      ],
+      "usedFor": "教材独自の知識問題。移行先の機能に合わせて分類処理を組み直し、モデル ID・認証・廃止日の確認先を選ぶ問題の正答と解説。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-finish-support/t1-choose-platform/slides.md",
+      "sourceRefs": [
+        "SRC-claude-docs-features-overview-20261206",
+        "SRC-claude-docs-bedrock-20261206",
+        "SRC-claude-docs-vertex-20261206"
+      ],
+      "usedFor": "機能と基盤の公式ページを照合して移行先を選ぶ手順と、対応機能・モデル ID・認証・廃止日の参照先の比較",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q01-support-assistant/README.md",
       "environmentRef": "node-test-02@1",
