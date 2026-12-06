@@ -50,14 +50,29 @@ export function fadeAt(time: number, at: number, seconds: number = CODE_PANE.fad
   return clamp01((time - at) / seconds);
 }
 
-/** 行の明るさ (CODE_PANE.dim 〜 1)。強調の指定が無ければ全行 1。切り替わりは 0.3 秒の補間。 */
-export function lineLevel(line: number, lit: readonly CodeLit[] | undefined, time: number) {
-  let level = 1;
+function interpolateLine(
+  line: number,
+  lit: readonly CodeLit[] | undefined,
+  time: number,
+  initial: number,
+  unlit: number,
+) {
+  let level = initial;
   for (const segment of [...(lit ?? [])].sort((a, b) => a.at - b.at)) {
-    const target = segment.lines.includes(line) ? 1 : CODE_PANE.dim;
+    const target = segment.lines.includes(line) ? 1 : unlit;
     level += (target - level) * fadeAt(time, segment.at);
   }
   return level;
+}
+
+/** 行の明るさ (CODE_PANE.dim 〜 1)。強調の指定が無ければ全行 1。切り替わりは 0.3 秒の補間。 */
+export function lineLevel(line: number, lit: readonly CodeLit[] | undefined, time: number) {
+  return interpolateLine(line, lit, time, 1, CODE_PANE.dim);
+}
+
+/** 行の背景とアクセント線の強調量 (0 〜 1)。最初の強調が始まるまでは全行 0。 */
+export function lineGlow(line: number, lit: readonly CodeLit[] | undefined, time: number) {
+  return interpolateLine(line, lit, time, 0, 0);
 }
 
 /** 行の入れ替え。置き換え前の文と後の文の不透明度。 */
@@ -193,7 +208,7 @@ export function CodePane({
       />
       {lines.map((text, i) => {
         const level = lineLevel(i, lit, time);
-        const glow = lit ? (level - CODE_PANE.dim) / (1 - CODE_PANE.dim) : 0;
+        const glow = lineGlow(i, lit, time);
         const swap = swaps.find((s) => s.line === i);
         const { previous, next } = swapOpacity(swap, time);
         const centerY = rowTop(i) + lineHeight / 2;

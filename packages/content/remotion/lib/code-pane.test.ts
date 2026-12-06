@@ -4,6 +4,7 @@ import {
   codeLineHeight,
   codePaneWidth,
   fadeAt,
+  lineGlow,
   lineLevel,
   swapOpacity,
   tokenize,
@@ -29,6 +30,27 @@ describe("code-pane", () => {
     expect(lineLevel(3, lit, 2)).toBe(1);
     expect(lineLevel(3, lit, 4)).toBeCloseTo(CODE_PANE.dim);
     expect(lineLevel(0, lit, 4)).toBe(1);
+  });
+  it("背景とアクセント線は指定した時刻までどの行にも出ない", () => {
+    const lit = [{ at: 1, lines: [1] }];
+    expect([0, 1].map((line) => lineGlow(line, lit, 0.5))).toEqual([0, 0]);
+    expect([0, 1].map((line) => lineGlow(line, lit, 1))).toEqual([0, 0]);
+    expect(lineGlow(1, lit, 1.15)).toBeCloseTo(0.5);
+    expect([0, 1].map((line) => lineGlow(line, lit, 2))).toEqual([0, 1]);
+  });
+  it("次の強調では背景とアクセント線が指定行へ切り替わる", () => {
+    const lit = [
+      { at: 1, lines: [1] },
+      { at: 3, lines: [0] },
+    ];
+    expect([0, 1].map((line) => lineGlow(line, lit, 2))).toEqual([0, 1]);
+    expect(lineGlow(0, lit, 3.15)).toBeCloseTo(0.5);
+    expect(lineGlow(1, lit, 3.15)).toBeCloseTo(0.5);
+    expect([0, 1].map((line) => lineGlow(line, lit, 4))).toEqual([1, 0]);
+  });
+  it("強調の指定が無ければ背景とアクセント線は出ない", () => {
+    expect(lineGlow(0, undefined, 5)).toBe(0);
+    expect(lineGlow(0, [], 5)).toBe(0);
   });
   it("行の入れ替えは古い行が消え、新しい行が出る", () => {
     expect(swapOpacity({ at: 2 }, 1)).toEqual({ previous: 1, next: 0 });
