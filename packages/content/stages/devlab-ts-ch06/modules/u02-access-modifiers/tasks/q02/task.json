@@ -20,11 +20,13 @@
   "problems": [
     {
       "id": "q02-access-modifiers-drill",
-      "title": "アクセス修飾子と readonly（ドリル）"
+      "title": "アクセス修飾子と readonly（ドリル）",
+      "after": "2-2-2"
     },
     {
       "id": "q02-access-modifiers",
-      "title": "アクセス修飾子と readonly（応用問題）"
+      "title": "アクセス修飾子と readonly（応用問題）",
+      "after": "2-2-3"
     }
   ],
   "submit": {

@@ -1,9 +1,107 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch06/u05-stateful-classes@4",
-  "contentHash": "2cc2e6276c16ba4d279080fb21820e6333c37437669a519ad5d2cc00bd74c567",
+  "unitId": "devlab-ts-ch06/u05-stateful-classes@5",
+  "contentHash": "1f60db5eb04dcb232f37fb1f570015811c7c2d3a8334499f9391b35f3e834b6e",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-update-records/t1-update-or-add/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-field-initializers",
+        "SRC-mdn-js-array-find-20261205"
+      ],
+      "usedFor": "インスタンスが持つ記録を棚番号で探し、見つかれば更新し、無ければ追加する説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-update-records/t2-splice-one/slides.md",
+      "sourceRefs": ["SRC-mdn-js-array-splice-20261206"],
+      "usedFor": "開始位置と削除件数を指定する splice の引数、元の配列の変更、戻り値の配列の説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-update-records/t3-read-and-mark/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-find-20261205",
+        "SRC-typescriptbook-object-oriented-class-fields"
+      ],
+      "usedFor": "検索結果の有無を確認し、見つけた配列要素のプロパティを変更してから棚を返す説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-update-records/t4-expire-records/slides.md",
+      "sourceRefs": ["SRC-mdn-js-array-filter", "SRC-typescriptbook-object-oriented-class-fields"],
+      "usedFor": "filter の結果をフィールドに戻し、期限の境界を含めて記録を除いた後に定員と比べる説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-protect-records/t1-class-as-field/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-constructor",
+        "SRC-typescriptbook-object-oriented-class-field-initializers",
+        "SRC-typescriptbook-object-oriented-class-methods"
+      ],
+      "usedFor": "クラスのフィールドに番号発行役のインスタンスを作り、複数の呼び出しでその状態を使う説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-protect-records/t2-private-method/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-access-modifiers",
+        "SRC-mdn-js-array-find-20261205",
+        "SRC-mdn-js-throw-20261201"
+      ],
+      "usedFor": "二つの公開操作が private メソッドで検索と例外を共用し、外からの直接呼び出しは型検査で止まる説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-protect-records/t3-copy-records/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-mdn-js-array-map-20261203"
+      ],
+      "usedFor": "map とオブジェクトのスプレッド構文で配列と各行を作り直し、公開した値の変更が内部へ及ばない例の説明。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-update-records/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-find-20261205",
+        "SRC-mdn-js-array-splice-20261206",
+        "SRC-mdn-js-array-filter"
+      ],
+      "usedFor": "棚ごとの更新・位置を指定した取り出し・検索した行の変更・期限の除外を確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-protect-records/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-object-oriented-class-field-initializers",
+        "SRC-typescriptbook-object-oriented-class-access-modifiers",
+        "SRC-mdn-js-array-find-20261205",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object"
+      ],
+      "usedFor": "番号発行役の使い回し、検索の失敗処理の共用、記録の行ごとのコピーを確かめる教材独自の問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q05/README.md",
       "environmentRef": "ts-test-02@1",

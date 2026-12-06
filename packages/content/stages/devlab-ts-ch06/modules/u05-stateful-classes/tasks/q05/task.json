@@ -20,11 +20,13 @@
   "problems": [
     {
       "id": "q05-todo-list-drill",
-      "title": "状態を持つクラス（ドリル）"
+      "title": "状態を持つクラス（ドリル）",
+      "after": "5-1-4"
     },
     {
       "id": "q05-todo-list",
-      "title": "ToDoリスト（総合問題）"
+      "title": "ToDoリスト（総合問題）",
+      "after": "5-2-3"
     }
   ],
   "submit": {
