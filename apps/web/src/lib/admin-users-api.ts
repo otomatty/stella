@@ -87,6 +87,8 @@ export type AdminUserCardData = AdminProfileRow & AdminUserOverview;
 
 export interface AdminUserDetailData {
   profile: Omit<AdminProfileRow, "initials" | "avatar_url"> & {
+    /** 旧 API では省略される。 */
+    booksEnabled?: boolean;
     groups: { id: string; name: string }[];
     vscode_connected_at: string | null;
     last_login_at: string | null;

@@ -72,3 +72,11 @@ export function enforceIntegrationRateLimit(
 ) {
   return enforce(c, c.env.INTEGRATION_RATE_LIMITER, clientId);
 }
+
+/** 本の取り込みは利用者ごとに制限する。 */
+export function enforceBookImportRateLimit(
+  c: Pick<Context<{ Bindings: Env }>, "env" | "req" | "json">,
+  userId: string,
+) {
+  return enforce(c, c.env.BOOK_IMPORT_RATE_LIMITER, userId);
+}

@@ -26,6 +26,7 @@ const LABELS = {
   // ユーザー管理 (#22)
   user_invite: "ユーザー招待",
   user_role_change: "ロール変更",
+  user_books_toggle: "本の利用設定を変更",
   user_disable: "ユーザー無効化",
   user_enable: "ユーザー復帰",
   user_delete: "ユーザーの削除",

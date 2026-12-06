@@ -429,6 +429,7 @@ export async function loadAdminUserDetail(db: Db, user: Profile, now = new Date(
       email: user.email,
       role: user.role,
       disabled: user.disabled,
+      booksEnabled: user.booksEnabled,
       created_at: user.createdAt.toISOString(),
       groups: memberships,
       vscode_connected_at: vscode?.date?.toISOString() ?? null,

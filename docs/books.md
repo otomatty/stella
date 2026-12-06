@@ -1,6 +1,6 @@
 # 本 (手元の書籍から作る要約とクイズ)
 
-作成日 2026-12-06 / 状態: 段階 1 (形式とスキル) を実装済み。段階 2 以降は未実装
+作成日 2026-12-06 / 状態: 段階 1 (形式とスキル) と段階 2 の D1・API を実装済み。段階 2 の画面と段階 3 以降は未実装
 
 自分で買った書籍の PDF を、手元の Claude で章ごとの要約と知識問題にし、STELLA に取り込んで読む・解く・復習する機能です。STELLA は PDF を受け取らず、要約と問題の文字だけを本人の領域に保管します。
 
@@ -165,54 +165,40 @@ STELLA のチェックアウトで `bun run skills:pack stella-book` を実行�
 ## 5. データ
 
 ```text
-profiles ──< books ──< book_chapters ──1 quizzes ──< quiz_questions ──< quiz_options
- (本人)     owner_id        │                              │
-                            └─1 book_chapter_progress      └──< review_cards (既存。本人のカード)
+profiles ──< books ──< book_chapters (要点・設問・選択肢は JSON)
+  本人                    ├──1 book_chapter_progress
+                          └──< book_quiz_attempts
 ```
 
 | 表 | 内容 |
 | --- | --- |
-| `books` | 本。`owner_id` (本人。削除で CASCADE)・ファイルの `id` (`package_id`)・題・著者・ISBN・版・色・復習に入れるか (`review_enabled`、既定は 1)・更新の回数。`UNIQUE(owner_id, package_id)` |
-| `book_chapters` | 章。本の中の `id` (`key`)・順番・題・ページ・要点 (JSON)・要約 (Markdown)。`UNIQUE(book_id, key)` |
-| `book_chapter_progress` | 章を開いた日時・クイズに合格した日時・最高点 |
-| `quizzes` (既存を拡張) | `book_chapter_id` (NULL 可、章の削除で CASCADE) を足し、`lesson_id` を NULL 可にします。どちらか一方だけに値があることを CHECK で保ちます。`source` に `book` を足します |
-| `quiz_questions` (既存を拡張) | ページ番号の列 `source_note` (NULL 可) を足します。問題の ID は「本の ID と問題の `id`」から決まる固定の UUID にします |
-| `profiles` (既存を拡張) | `books_enabled` (既定は 0) |
+| `profiles` | 本を使えるか (`books_enabled`、既定は 0) |
+| `books` | 本人の ID (`owner_id`)・ファイルの ID (`package_id`)・題・著者 (JSON)・ISBN・版・復習に入れるか (`review_enabled`、既定は 1)・取り込み回数 (`revision`)・日時。本人とファイルの ID の組は一意 |
+| `book_chapters` | 本・ファイルの章 ID (`key`)・順番・題・ページ・要点 (JSON)・要約 (Markdown)・問題と選択肢 (正規化済み JSON)・要点と要約と問題のハッシュ・更新日時。本と章キーの組は一意 |
+| `book_chapter_progress` | 章と本人の組ごとに、初めて開いた日時・初めて合格した日時・最高点 |
+| `book_quiz_attempts` | 章・本人・点数・合否・各問の選択と正誤 (JSON)・受験日時 |
 
-### 5.1 既存の設問の表を使う理由
+2026-12-06 のオーナー決定で、本は専用の表に置きます。上限の 100 章 × 20 問 × 6 択を個別の行にすると、1 冊の取り込みで 1 万行を超えます。章の行に問題と選択肢をまとめることで、取り込む本と章の行は最大 101 行になり、D1 の書き込み行数と呼び出しごとのクエリ数を抑えられます。取り込み直すときは同じ章キーの行を更新し、進み具合と受験記録を保ちます。ファイルから消えた章は、その章の進み具合と受験記録も CASCADE で消えます。
 
-復習の仕組み (出題の順、朝と夜の枠、特訓、1 日 1 回の制限、ミッションの集計) は、`review_cards` → `quiz_questions` → `quizzes` の結合に載っています。本の問題を同じ表に入れると、出題と採点で変えるのは次の 2 か所です。
+### 5.1 段階 3 で復習に混ぜる
 
-| 変える場所 | 変更 |
-| --- | --- |
-| `apps/api/src/lib/srs-access.ts` の `selectAccessibleCards` | 「受講中の公開ステージの設問」に、「本人の本 (`books.owner_id` が本人、`review_enabled = 1`) の設問」を足す |
-| `apps/api/src/lib/srs-cards.ts` の `applyOutcomesToCards` | カードにできる設問の判定に、同じ条件を足す |
-
-見直しの教材と出どころの表示には、次の変更も要ります。
+段階 3 で、本の復習カードの表を作ります。設問は本の ID、章の `key`、問題の `id` の組で特定します。
 
 | 変える場所 | 変更 |
 | --- | --- |
-| `apps/api/src/lib/srs-queries.ts` の `loadMaterials` | 本の問題では、章 (本の ID・章の ID・章の題) とページ番号 (`quiz_questions.source_note`) を返す。本人の本だけを返す |
-| 教材の応答の型 `SrsMaterialLink` (`@stella/shared` の `srs/types.ts`) | レッスンと本の章を `kind` で区別する。古い画面が知らない `kind` を受け取っても壊れないよう、本の章は別の項目で返すか、画面の版を申告させる (段階 3 で決める) |
-| `apps/web/src/components/learner/training/TrainingSession.tsx` の `MaterialLinks` と今日の復習の画面 | 本の章は `/books/$bookId/$chapterId` へのリンクとページ番号を出す |
-| 出題の出どころ (ステージ名を返している箇所。特訓では `apps/api/src/routes/srs-training.ts` の `stage_title`) | 本の問題では「本: 〈書名〉 第 n 章」を返す |
+| `apps/api/src/lib/srs-access.ts` の `selectAccessibleCards` | 出題 SQL に、有効な本人の本で `review_enabled = 1` のカードを足す。章の JSON から問題を引く |
+| `apps/api/src/lib/srs-cards.ts` の `applyOutcomesToCards` | 採点 SQL に本のカードを足し、本人・利用設定・復習設定を確かめてから更新する |
+| `apps/api/src/lib/srs-queries.ts` の `loadMaterials` | 本の問題では、本と章の ID・章の題・ページ番号を本人に返す |
+| `SrsMaterialLink` と復習・特訓の画面 | 本の章へのリンク `/books/$bookId/$chapterId` とページ番号を返して表示する。古い画面への応答方法は段階 3 で決める |
+| 復習・特訓の出題元の表示 | 本の問題では「本: 〈書名〉 第 n 章」を返す |
 
-別の表 (`book_questions`・`book_review_cards`) を作る案は採りません。復習の出題・採点・特訓・ポイントの集計をすべて二重に書くことになるためです。
+### 5.2 本人の範囲
 
-### 5.2 他人の本が見えないことの確かめ方
+本の API は `books.owner_id` を呼び出した本人の ID で絞ります。管理者のユーザー詳細は利用設定だけを返します。API テストでは、別の利用者や管理者が本を取得・変更できないこと、ユーザー詳細に本の中身が出ないことを確かめます。
 
-`quizzes` と `quiz_questions` を読むコードは、ほかに 9 ファイルあります (`routes/quiz.ts`・`cms.ts`・`analytics.ts`・`reports.ts`・`certificates.ts`、`lib/admin-users.ts`・`stage-content-summary.ts`・`stage-auto-complete.ts`・`skill-profile.ts`)。
+### 5.3 migration
 
-- これらが `lessons` と内部結合していれば、`lesson_id` が NULL の本の行は結果から落ちます。実装の PR で 9 ファイルを 1 つずつ確かめます。
-- 管理者の API が本の題・要約・問題文を返さないことを、テストで固定します (本を持つ利用者を用意し、管理者の一覧・集計・レポートの応答に本の文字列が無いことを確かめる)。
-- seed の削除は、ステージとレッスンの ID で絞っています (`packages/shared/scripts/export-seed-sql.ts`)。本の行には触れません。これもテストで固定します。
-
-### 5.3 migration の注意
-
-`quizzes.lesson_id` を NULL 可にするには、表の作り直しが要ります。`quizzes` は `quiz_questions`・`quiz_attempts` の親で、子は `ON DELETE CASCADE` です。SQLite は `DROP TABLE` のときに行の削除として外部キーの動作を起こすことがあり、手順を誤ると全員の設問・受験・復習カードが消えます。
-
-- 既存の `migrations-00NN-upgrade.test.ts` と同じ形で、実際の行を入れた DB に migration を当て、設問・選択肢・受験・復習カード・復習ログの件数が変わらないことを確かめます。
-- 作り直しを安全に書けない場合は、5.1 の「別の表」の案に切り替えます ([14 節](#14-未決の点) の 2)。
+D1 は外部キーを常に有効にします。`quizzes.lesson_id` を NULL 可にするために表を作り直すと、`DROP TABLE quizzes` で CASCADE が走ります。`defer_foreign_keys` を付けても既存の設問・受験・復習カードが消えるため、migration 0118 は本の専用表と `profiles.books_enabled` を追加します。移行前からあるクイズ・設問・復習カードの行がそのまま残ることは upgrade テストで確かめます。
 
 ## 6. 復習に混ぜる
 
@@ -257,21 +243,25 @@ profiles ──< books ──< book_chapters ──1 quizzes ──< quiz_questi
 
 ## 8. API
 
-すべて `/api/books/*` で、ログインした本人の行だけを扱います。管理者も他人の本は 404 です。`books_enabled` がオフの利用者には `capabilities` 以外を 404 で返します。
+`/api/books/*` はログインした本人の本だけを扱います。管理者も他人の本には 404 が返ります。`books_enabled` がオフの利用者には `capabilities` 以外を 404 で返します。
 
-| API | 用途 |
+| API | 応答と動き |
 | --- | --- |
-| `GET /api/books/capabilities` | 使えるか (`{ enabled }`) |
-| `GET /api/books/mine` | 本の一覧 (題・著者・章の数・合格した章の数・次の章) |
-| `POST /api/books/import` | ファイルの JSON を送り、登録または更新する。`?dryRun=1` は書き込まず、変更の要約 (増える章・変わる問題・作り直すカードの数) を返す |
-| `GET /api/books/:id` | 本と章の一覧、章ごとの進み具合 |
-| `GET /api/books/:id/chapters/:chapterId` | 要点・要約・問題 (正解は含めない) |
-| `POST /api/books/:id/chapters/:chapterId/quiz` | 解答を採点し、受験を記録し、カードを作る。合格は 70 点以上 (既存の小テストの既定と同じ) |
-| `PATCH /api/books/:id` | `{ reviewEnabled }` |
-| `DELETE /api/books/:id` | 本を削除する |
+| `GET /api/books/capabilities` | `{ enabled }`。オフでも 200 |
+| `GET /api/books/mine` | `BookSummary[]`。更新の新しい順に、題・著者・合計と合格済みの章数・次の章・復習設定・更新日時を返す |
+| `POST /api/books/import` | 本文にファイルの JSON を送る。登録は 201、更新は 200 で `{ id, mode }`。更新のたびに `revision` が 1 増える |
+| `POST /api/books/import?dryRun=1` | 書き込まず `BookImportPreview` を返す。登録か更新か、題、章数、問題数、警告を返す。更新では追加・削除・変更・不変の章数と、同じ章キーで問題文や選択肢や正解が変わったか追加された問題数を返す |
+| `GET /api/books/:id` | `BookDetail`。本の情報と取り込み回数、章ごとの問題数・進み具合・最高点、次の章 ID |
+| `GET /api/books/:id/chapters/:chapterId` | `BookChapterView`。初めて開いた日時を記録し、章の要点・要約・問題・前と次の章 ID・進み具合を返す。正解と解説は送らない |
+| `POST /api/books/:id/chapters/:chapterId/quiz` | `{ answers: [{ questionId, selected }] }` を送り、受験と進み具合を記録する。`BookQuizResult` に得点・合否・正解の選択肢・解説・ページ・今回が初合格か・全章に合格したか・次の章 ID を返す |
+| `PATCH /api/books/:id` | `{ reviewEnabled }` を送り、更新した `{ reviewEnabled }` を返す |
+| `DELETE /api/books/:id` | 本と関連する章・進み具合・受験を削除し、204 を返す |
+| `POST /api/admin/users/books` | 管理者が `{ userId, enabled }` を送り、利用設定を切り替える。応答は `{ ok: true }`。監査ログの追加情報には `{ enabled }` を残す |
+| `GET /api/admin/users/:userId` | 既存の `profile` に `booksEnabled` を返す |
 
-- 書き込みは D1 の 1 文 100 バインドの制限に合わせ、`rowsPerInsert` と `chunk` で分けます。
-- 取り込みは 1 人 1 分に 5 回までにします。
+- 次の章は、章順で最初にある未合格の章です。全章に合格していれば `null` を返します。前の章は、開いている章のひとつ前です。
+- 取り込みは 1 人 1 分に 5 回までです。確認だけの取り込みも数えます。本文の上限は 2,000,000 バイトで、超過は 413、形式の誤りは 400 で `{ error, errors }` を返します。書き込みは 1 回の D1 バッチにまとめ、各文を 100 バインド以内に収めます。
+- 採点には全問への回答が必要です。選択肢は 0 始まりの番号で送ります。1 問 1 点を 0〜100 点に換算して四捨五入し、70 点以上を合格にします。復習カードを作るのは段階 3 です。
 
 ## 9. 画面
 
@@ -298,8 +288,8 @@ profiles ──< books ──< book_chapters ──1 quizzes ──< quiz_questi
 | 段階 | 内容 | D1 |
 | --- | --- | --- |
 | 1 | 形式 (`parseBookPackage`) とスキル `stella-book`。手元でファイルを作って検査できる | 変更なし |
-| 2 | 取り込み・本の一覧・章の画面・章のクイズ・有効にする印 | `books`・`book_chapters`・`book_chapter_progress`、`quizzes` の拡張 |
-| 3 | 復習に混ぜる (出題・出どころの表示・見直しのリンク・本ごとの切り替え) | 変更なし |
+| 2 | 取り込み・本の一覧・章の画面・章のクイズ・有効にする印 | `profiles.books_enabled`・`books`・`book_chapters`・`book_chapter_progress`・`book_quiz_attempts` |
+| 3 | 復習に混ぜる (出題・出どころの表示・見直しのリンク・本ごとの切り替え) | 本の復習カードの表 |
 | 4 | ミッション・連続学習・ホームのガイド | 変更なし (読了のポイントを入れる場合は台帳の作り直し) |
 | 5 | 輪読会 (12 節から選んだもの。別の設計書に書く) | 未定 |
 
@@ -372,10 +362,10 @@ A → B → D の順に作り、C と E は使ってみてから決めます。A
 ## 14. 未決の点
 
 1. 機能の名前。案は「本」(`/books`)。
-2. `quizzes` を作り直すか、別の表にするか (5.3)。作り直しのテストを書いてから決めます。
+2. 決定 (2026-12-06)。本の専用表を追加し、問題と選択肢を章の JSON に持ちます (5 節)。
 3. 章のクイズの合格点。案は 70 点。
 4. 本の問題が「今日の復習」の枠を占めすぎる場合の上限 (例: 各回 5 問まで)。まず上限なしで使い、様子を見て決めます。
-5. 有効にする印の操作方法。案は、管理者の「ユーザー」画面に切り替えを置く。
+5. 決定 (2026-12-06)。管理者の「ユーザー」画面に利用設定の切り替えを置きます。API は 8 節。
 
 ## 15. 参照
 

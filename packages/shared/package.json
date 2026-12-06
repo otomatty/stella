@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./books/book-api": "./src/books/book-api.ts",
     "./books/book-package": "./src/books/book-package.ts",
     "./books/book-preview": "./src/books/book-preview.ts",
     "./progress/stage-progress": "./src/progress/stage-progress.ts",

@@ -94,3 +94,10 @@ name = "INTEGRATION_RATE_LIMITER"
 type = "ratelimit"
 namespace_id = "1005"
 simple = { limit = 120, period = 60 }
+
+# 本の取り込み: 利用者 ID ごとに 1 分に 5 回まで。確認だけの取り込みも数える。
+[[unsafe.bindings]]
+name = "BOOK_IMPORT_RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1006"
+simple = { limit = 5, period = 60 }
