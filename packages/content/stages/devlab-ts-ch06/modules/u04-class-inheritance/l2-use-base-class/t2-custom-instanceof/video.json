@@ -22,28 +22,9 @@
         {
           "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
           "quote": "Remember that it’s very common (and always legal!) to refer to a derived class instance through a base class reference:"
-        },
-        {
-          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
-          "quote": "class Child extends Parent {}\nconst child = new Child();\nconsole.log(child instanceof Parent);\ntrue"
-        },
-        {
-          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
-          "quote": "You can use the super. syntax to access base class methods."
         }
       ],
-      "code": [
-        "class DeskHours {",
-        "  closingHour(): number {",
-        "    return 17;",
-        "  }",
-        "}",
-        "class WeekendHours extends DeskHours {",
-        "  override closingHour(): number {",
-        "    return super.closingHour() + 1;",
-        "  }",
-        "}"
-      ],
+      "code": ["class DeskHours {", "  closingHour(): number {", "    return 17;", "  }", "}"],
       "show": true,
       "beats": [
         {
@@ -53,12 +34,42 @@
             "line": 0,
             "text": "DeskHours"
           }
+        }
+      ]
+    },
+    {
+      "id": "define-weekend-hours",
+      "kind": "code",
+      "role": "example",
+      "title": "土日の開館時間",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "class Child extends Parent {}\nconst child = new Child();\nconsole.log(child instanceof Parent);\ntrue"
         },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "You can use the super. syntax to access base class methods."
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "Using noImplicitOverride you can ensure that the sub-classes never go out of sync, by ensuring that functions which override include the keyword override."
+        }
+      ],
+      "code": [
+        "class WeekendHours extends DeskHours {",
+        "  override closingHour(): number {",
+        "    return super.closingHour() + 1;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
         {
           "say": "土日の WeekendHours は DeskHours を継承します。",
           "speech": "土日のウィークエンドアワーズはデスクアワーズを継承します。",
           "part": {
-            "line": 5,
+            "line": 0,
             "text": "extends DeskHours"
           }
         }
@@ -396,6 +407,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "f36324f650a440af9078711b083eb1ee637a64681d4be33b938d3ed521c8c4bf"
+    "sayHash": "638ac8db534708215fe6721f8db8df4be241ad97f36d226ef6d159c24c0fa65f"
   }
 }

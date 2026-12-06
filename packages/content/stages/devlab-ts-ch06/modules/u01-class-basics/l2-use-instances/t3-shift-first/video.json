@@ -12,15 +12,34 @@
   ],
   "scenes": [
     {
+      "id": "create-return-basket",
+      "kind": "code",
+      "role": "example",
+      "title": "返却かごを作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "JavaScript classes are instantiated with the new operator."
+        }
+      ],
+      "code": ["const basket = new ReturnBasket();"],
+      "show": true,
+      "beats": [
+        {
+          "say": "返却かごを一つ作ります。",
+          "part": {
+            "line": 0,
+            "text": "new ReturnBasket()"
+          }
+        }
+      ]
+    },
+    {
       "id": "queued-shelf-code",
       "kind": "code",
       "role": "example",
       "title": "残った一件の返却先",
       "sources": [
-        {
-          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
-          "quote": "JavaScript classes are instantiated with the new operator."
-        },
         {
           "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
           "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
@@ -28,6 +47,10 @@
         {
           "ref": "SRC-mdn-js-array-push",
           "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "shift() は Array インスタンスのメソッドで、配列から最初の要素を取り除き、その要素を返します。"
         }
       ],
       "code": [
@@ -351,6 +374,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "c4f3b3a4ebf23311bdf8a9e379d7e6844f1b32edd0064128bd03404f53934785"
+    "sayHash": "87688621939981bfb4970b31d548bc52205b3696df5b6bc3842ef6d4afee903a"
   }
 }

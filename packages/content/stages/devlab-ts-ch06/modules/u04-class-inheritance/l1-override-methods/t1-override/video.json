@@ -223,8 +223,8 @@
           ]
         },
         {
-          "say": "B は override がないため、型エラーになります。",
-          "speech": "ビーはオーバーライドがないため、かたエラーになります。",
+          "say": "B は override がないので、型エラーになります。",
+          "speech": "ビーはオーバーライドがないので、かたエラーになります。",
           "focus": [3],
           "mark": [
             {
@@ -306,6 +306,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "3954697d67579584d0e65e56906158c0c1a8ff786d611e64f4b32128b0015188"
+    "sayHash": "66dcca461cb7bb56eb9ec4aac8dcdf16501c6b850c03dd15a490931cdba00eee"
   }
 }

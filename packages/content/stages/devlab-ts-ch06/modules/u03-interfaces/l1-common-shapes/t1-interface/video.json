@@ -137,6 +137,10 @@
         {
           "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
           "quote": "interface Point { x: number; y: number; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "string型 (文字列型)"
         }
       ],
       "code": [
@@ -172,6 +176,10 @@
         {
           "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
           "quote": "interface Point { x: number; y: number; }"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "const pikachu: Wild = { name, no, genre, height, weight };"
         }
       ],
       "code": [

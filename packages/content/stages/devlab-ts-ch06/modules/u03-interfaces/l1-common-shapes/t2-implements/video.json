@@ -309,8 +309,8 @@
           }
         },
         {
-          "say": "受付が booth の roomCode を読むと、R2 が得られます。",
-          "speech": "受付がブースのルームコードを読むと、アールにが得られます。",
+          "say": "受付が booth の roomCode を読むと、R2 を取り出せます。",
+          "speech": "受付がブースのルームコードを読むと、アールにをとりだせます。",
           "type": [8],
           "focus": [8]
         }
@@ -319,6 +319,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "416cc5db81952d07f58a9bc7a341c580890ceae338238e5cbbf17d9cd5cd4ef6"
+    "sayHash": "0e1d1eb386efb6bdc1e05e8d8d53f1a4e370f9ce139af1c5da39180ed596f1c7"
   }
 }

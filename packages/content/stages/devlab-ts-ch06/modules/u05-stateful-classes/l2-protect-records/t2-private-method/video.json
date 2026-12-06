@@ -300,8 +300,8 @@
           "focus": [1]
         },
         {
-          "say": "A は渡された番号を共通の検索に回します。",
-          "speech": "エーは渡された番号を共通の検索に回します。",
+          "say": "A は渡された番号を共通の検索に渡します。",
+          "speech": "エーは渡された番号を共通の検索にわたします。",
           "focus": [1],
           "mark": [
             {
@@ -359,8 +359,7 @@
         "desk.collectSlip(99);",
         "desk.checkShelf(99);",
         "// requireSlip の中",
-        "  throw new Error(`控えがありません ${code}`);",
-        "desk.requireSlip(12);"
+        "  throw new Error(`控えがありません ${code}`);"
       ],
       "show": [0, 1, 2],
       "panel": {
@@ -384,8 +383,8 @@
       },
       "beats": [
         {
-          "say": "番号 12 の棚を尋ねると B2 が返ります。",
-          "speech": "番号じゅうにの棚を尋ねるとビーツーが返ります。",
+          "say": "番号 12 の棚を確認すると、B2 が返ります。",
+          "speech": "番号じゅうにの棚をかくにんすると、ビーツーが返ります。",
           "part": {
             "line": 1,
             "text": "checkShelf(12)"
@@ -420,18 +419,42 @@
             "text": "throw new Error"
           },
           "type": [5, 6]
+        }
+      ]
+    },
+    {
+      "id": "private-slip-lookup",
+      "kind": "code",
+      "role": "note",
+      "title": "クラスの外からの呼び出し",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateアクセス修飾子は自身のクラスのみアクセス可能です。"
         },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "つまりインスタンスされたgorillaからはアクセスが拒否され、コンパイルエラーが発生します。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "// Can't access from outside the class\nconsole.log(b.x);\nProperty 'x' is private and only accessible within class 'Base'."
+        }
+      ],
+      "code": ["const desk = new ReturnSlipDesk();", "desk.requireSlip(12);"],
+      "show": [0],
+      "beats": [
         {
           "say": "外から requireSlip を呼ぶとコンパイルエラーになります。",
           "speech": "外からリクワイアスリップを呼ぶとコンパイルエラーになります。",
           "part": {
-            "line": 7,
+            "line": 1,
             "text": "requireSlip"
           },
-          "type": [7],
+          "type": [1],
           "mark": [
             {
-              "line": 7,
+              "line": 1,
               "kind": "cross"
             }
           ]
@@ -441,6 +464,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "320360882a08a909e82ee92f902a020aec530d07e2ce91e1f024c62c4e81825b"
+    "sayHash": "3c4f9e3c32583852e8f59da89cf237bfe92f381b4a7d45944d40845a01766c8e"
   }
 }

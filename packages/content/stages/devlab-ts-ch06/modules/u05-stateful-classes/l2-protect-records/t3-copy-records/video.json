@@ -13,22 +13,14 @@
   ],
   "scenes": [
     {
-      "id": "copy-array-only",
+      "id": "audit-row-to-copy",
       "kind": "code",
       "role": "example",
-      "title": "配列だけをコピー",
+      "title": "棚の点検記録",
       "sources": [
         {
           "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
           "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
-          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
-          "quote": "浅いコピーで複製できるのは、1層目の要素だけです。配列の中に配列が入っている場合は、2層目より深くにある配列は、元の配列のものと値を共有します。"
         }
       ],
       "code": [
@@ -37,15 +29,12 @@
         "  private readonly auditRows: AuditRow[] = [",
         "    { shelf: \"B2\", aisle: 3 },",
         "  ];",
-        "  list(): AuditRow[] {",
-        "    return [...this.auditRows];",
-        "  }",
         "}"
       ],
       "show": true,
       "panel": {
         "kind": "values",
-        "items": ["点検記録の aisle", "掲示用の aisle"]
+        "items": ["点検記録の aisle"]
       },
       "beats": [
         {
@@ -66,7 +55,45 @@
           "set": {
             "点検記録の aisle": "3"
           }
+        }
+      ]
+    },
+    {
+      "id": "copy-array-only",
+      "kind": "code",
+      "role": "example",
+      "title": "配列だけをコピー",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
         },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "浅いコピーで複製できるのは、1層目の要素だけです。配列の中に配列が入っている場合は、2層目より深くにある配列は、元の配列のものと値を共有します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "オブジェクトの中にオブジェクトが入っている場合は、2層目より深くにあるオブジェクトは、元のオブジェクトのものと値を共有します。"
+        }
+      ],
+      "code": [
+        "type AuditRow = { shelf: string; aisle: number };",
+        "class ShelfAudit {",
+        "  private readonly auditRows: AuditRow[] = [",
+        "    { shelf: \"B2\", aisle: 3 },",
+        "  ];",
+        "  list(): AuditRow[] {",
+        "    return [...this.auditRows];",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["点検記録の aisle", "掲示用の aisle"]
+      },
+      "beats": [
         {
           "say": "掲示に使う list で、まず配列だけをコピーします。",
           "speech": "掲示に使うリストで、まず配列だけをコピーします。",
@@ -75,7 +102,8 @@
             "text": "[...this.auditRows]"
           },
           "set": {
-            "掲示用の aisle": "3"
+            "掲示用の aisle": "3",
+            "点検記録の aisle": "3"
           }
         },
         {
@@ -244,8 +272,9 @@
       "think": 5,
       "beats": [
         {
-          "say": "配列も中の行も新しくする行はどれでしょうか。",
-          "type": [1, 2, 3]
+          "say": "配列も中の行も新しくする式はどれでしょうか。",
+          "type": [1, 2, 3],
+          "speech": "はいれつもなかのぎょうもあたらしくするしきはどれでしょうか。"
         }
       ]
     },
@@ -401,6 +430,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "a5d05c26411f9f96f6a6ff7e1514422be4a87f61c580ae70f4a9238cec29ef56"
+    "sayHash": "7528d18734c13cec6a631fd31eef70adbee77f30b6db8d4dc8c3b3a8f3ece547"
   }
 }

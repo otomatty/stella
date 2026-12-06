@@ -25,6 +25,10 @@
         {
           "ref": "SRC-mdn-js-comparison-20261119",
           "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Greater than or equal (>=)\tReturns true if the left operand is greater than or equal to the right operand."
         }
       ],
       "code": [
@@ -270,6 +274,36 @@
       ]
     },
     {
+      "id": "count-active-passes",
+      "kind": "code",
+      "role": "apply",
+      "title": "残った件数を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": ["    return this.passes.length < this.capacity;"],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["件数"]
+      },
+      "beats": [
+        {
+          "say": "期限で絞り込んだあと、残った件数を読みます。",
+          "part": {
+            "line": 0,
+            "text": "this.passes.length"
+          },
+          "set": {
+            "件数": "1"
+          }
+        }
+      ]
+    },
+    {
       "id": "compare-capacity",
       "kind": "code",
       "role": "apply",
@@ -303,16 +337,6 @@
       },
       "beats": [
         {
-          "say": "期限で絞り込んだあと、残った件数を読みます。",
-          "part": {
-            "line": 4,
-            "text": "this.passes.length"
-          },
-          "set": {
-            "件数": "1"
-          }
-        },
-        {
           "say": "定員は 2 件です。",
           "speech": "定員はにけんです。",
           "part": {
@@ -320,7 +344,8 @@
             "text": "this.capacity"
           },
           "set": {
-            "定員": "2"
+            "定員": "2",
+            "件数": "1"
           }
         },
         {
@@ -410,6 +435,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "2bac7167ccb39e92054e648f98e85779a4cf53fddfc1fdb9166bfbf76c5b38bf"
+    "sayHash": "33e858f61069335585b363f06cf94313694bbe361a0df6c8e6455eeab3a4c97e"
   }
 }

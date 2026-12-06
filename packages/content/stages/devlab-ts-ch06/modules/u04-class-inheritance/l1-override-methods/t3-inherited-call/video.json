@@ -83,15 +83,43 @@
       ]
     },
     {
-      "id": "follow-quiet-notice",
+      "id": "call-quiet-notice",
       "kind": "code",
-      "role": "explain",
-      "title": "子から呼ぶ案内",
+      "role": "example",
+      "title": "引き継いだ案内を呼ぶ",
       "sources": [
         {
           "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
           "quote": "A derived class has all the properties and methods of its base class, and can also define additional members."
         },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "Using noImplicitOverride you can ensure that the sub-classes never go out of sync, by ensuring that functions which override include the keyword override."
+        }
+      ],
+      "code": [
+        "class QuietBooth extends BoothUse {",
+        "  override maxMinutes(): number {",
+        "    return 30;",
+        "  }",
+        "}",
+        "new QuietBooth().notice();"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "QuietBooth でも親から引き継いだ notice を呼べます。",
+          "speech": "クワイエットブースでも親から引き継いだノーティスを呼べます。",
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "follow-quiet-notice",
+      "kind": "code",
+      "role": "explain",
+      "title": "子から呼ぶ案内",
+      "sources": [
         {
           "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
           "quote": "In this example, because the function was called through the obj reference, its value of this was obj rather than the class instance."
@@ -124,11 +152,6 @@
       },
       "beats": [
         {
-          "say": "QuietBooth でも親から引き継いだ notice を呼べます。",
-          "speech": "クワイエットブースでも親から引き継いだノーティスを呼べます。",
-          "focus": [4, 13]
-        },
-        {
           "say": "notice の this は呼び出しに使った値を指します。",
           "speech": "ノーティスのディスは呼び出しに使った値を指します。",
           "part": {
@@ -148,8 +171,8 @@
           }
         },
         {
-          "say": "その分数を入れた案内文は、30 分までです。",
-          "speech": "その分数を入れた案内文は、さんじゅっぷんまでです。",
+          "say": "その数字を入れた案内文は、30 分までです。",
+          "speech": "その数字を入れた案内文は、さんじゅっぷんまでです。",
           "part": {
             "line": 5,
             "text": " 分まで"
@@ -314,6 +337,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "7a90ba7837f0a813fb682abd9f2879f2c90c34f4066cb81c02a4aa6e593a296e"
+    "sayHash": "d931cb8d323b96bae1ba1dda632f6bafc54c3e31bb271bb08ed5e9911c46d025"
   }
 }

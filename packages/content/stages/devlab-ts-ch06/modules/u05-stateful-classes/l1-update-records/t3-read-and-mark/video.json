@@ -239,8 +239,8 @@
           ]
         },
         {
-          "say": "B は、collected を未回収の false にします。",
-          "speech": "ビーは、コレクテッドを未回収のフォルスにします。",
+          "say": "B は、collected を受け取り前の false にします。",
+          "speech": "ビーは、コレクテッドをうけとりまえのフォルスにします。",
           "focus": [2],
           "mark": [
             {
@@ -373,8 +373,8 @@
       },
       "beats": [
         {
-          "say": "控え番号 99 で照合します。",
-          "speech": "控え番号きゅうじゅうきゅうで照合します。",
+          "say": "控え番号 99 で探します。",
+          "speech": "控え番号きゅうじゅうきゅうでさがします。",
           "part": {
             "line": 0,
             "text": "99"
@@ -407,6 +407,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "d4f0f8b5a9aa02ca210354bd6d151f272d7a76a613fdd46eaf211d9965c98d60"
+    "sayHash": "487ba5888c35af32b1b6ad4f934800d70c474d8587c50cdd21254c8c3834739a"
   }
 }

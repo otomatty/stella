@@ -67,10 +67,10 @@
       ]
     },
     {
-      "id": "map-desk-hours",
+      "id": "desk-hours-as-base-type",
       "kind": "code",
       "role": "syntax",
-      "title": "親の型で閉館時刻を集める",
+      "title": "通常と週末を入れる",
       "sources": [
         {
           "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
@@ -81,18 +81,15 @@
           "quote": "To specify the type of an array like [1, 2, 3], you can use the syntax number[]; this syntax works for any type (e.g. string[] is an array of strings, and so on)."
         },
         {
-          "ref": "SRC-mdn-js-array-map-20261203",
-          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
         }
       ],
       "code": [
         "const hours: readonly DeskHours[] = [",
         "  new DeskHours(),",
         "  new WeekendHours(),",
-        "];",
-        "const closingHours = hours.map(",
-        "  (entry) => entry.closingHour(),",
-        ");"
+        "];"
       ],
       "show": true,
       "beats": [
@@ -117,7 +114,35 @@
             "line": 2,
             "text": "new WeekendHours()"
           }
+        }
+      ]
+    },
+    {
+      "id": "map-desk-hours",
+      "kind": "code",
+      "role": "syntax",
+      "title": "親の型で閉館時刻を集める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
         },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "If we compiled this code despite the error, this sample would then crash:\nconst b: Base = new Derived();\n// Crashes because \"name\" will be undefined\nb.greet();"
+        }
+      ],
+      "code": [
+        "const hours: readonly DeskHours[] = [",
+        "  new DeskHours(),",
+        "  new WeekendHours(),",
+        "];",
+        "const closingHours = hours.map(",
+        "  (entry) => entry.closingHour(),",
+        ");"
+      ],
+      "show": true,
+      "beats": [
         {
           "say": "map に、各要素で行う処理を渡します。",
           "speech": "マップに、各要素で行う処理を渡します。",
@@ -148,7 +173,7 @@
         },
         {
           "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
-          "quote": "const d = new Derived();"
+          "quote": "class Derived extends Base {\n  greet(name?: string) {\n    if (name === undefined) {\n      super.greet();\n    } else {\n      console.log(`Hello, ${name.toUpperCase()}`);\n    }\n  }\n}\nconst d = new Derived();"
         },
         {
           "ref": "SRC-mdn-js-array-map-20261203",
@@ -248,8 +273,8 @@
           ]
         },
         {
-          "say": "C は、通常と週末の閉館時刻が入力順に並びます。",
-          "speech": "シーは、通常と週末の閉館時刻が入力順に並びます。",
+          "say": "C は、通常と週末の閉館時刻が入れた順に並びます。",
+          "speech": "シーは、通常と週末の閉館時刻が入れた順に並びます。",
           "focus": [11, 12],
           "mark": [
             {
@@ -329,8 +354,8 @@
           }
         },
         {
-          "say": "子の上書きしたメソッドが動き、18 が返ります。",
-          "speech": "子の上書きしたメソッドが動き、じゅうはちが返ります。",
+          "say": "子が上書きしたメソッドが動き、18 が返ります。",
+          "speech": "子が上書きしたメソッドが動き、じゅうはちが返ります。",
           "part": {
             "line": 5,
             "text": "entry.closingHour()"
@@ -383,6 +408,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "db445dfeb355a74a5be8a7063ef87cc0dc3056914770597596b76a08f9851dac"
+    "sayHash": "aecdc8612babc5541e19388bd7dfa206ab6d1ebaf4ce0fb08a9c6429f2d0391d"
   }
 }
