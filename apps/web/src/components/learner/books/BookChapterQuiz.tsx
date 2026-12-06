@@ -48,7 +48,7 @@ export function BookChapterQuiz({
     setSaving(true);
     setError(null);
     try {
-      const graded = await submitBookQuiz(book.id, chapter.id, next);
+      const graded = await submitBookQuiz(book.id, chapter.id, chapter.contentHash, next);
       setAnswers(next);
       setResult(graded);
     } catch (error) {

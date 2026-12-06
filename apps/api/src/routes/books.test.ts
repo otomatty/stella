@@ -108,6 +108,11 @@ describe("本 API", () => {
     return { id, path: `${PATH}/${id}`, chapters: detail.chapters };
   }
 
+  async function chapterContentHash(chapterPath: string) {
+    const { chapter } = await json<BookChapterView>(await send(chapterPath));
+    return chapter.contentHash;
+  }
+
   function count(table: string) {
     return database.sqlite.prepare(`SELECT count(*) AS n FROM ${table}`).get()?.n;
   }
@@ -195,8 +200,10 @@ describe("本 API", () => {
       chapters: [{ key: "ch-1" }, { key: "ch-2" }],
     });
 
+    const removedChapterPath = `${path}/chapters/${chapters[1].id}`;
+    const contentHash = await chapterContentHash(removedChapterPath);
     expect(
-      (await send(`${path}/chapters/${chapters[1].id}/quiz`, "POST", { answers: answers(1, 10) }))
+      (await send(`${removedChapterPath}/quiz`, "POST", { contentHash, answers: answers(1, 10) }))
         .status,
     ).toBe(200);
     expect((await send(`${PATH}/import`, "POST", edited)).status).toBe(200);
@@ -263,12 +270,16 @@ describe("本 API", () => {
   it("他人の本と別の本の章は、管理者にも返さない", async () => {
     const { path, chapters } = await createBook();
     const chapterPath = `${path}/chapters/${chapters[0].id}`;
+    const contentHash = database.sqlite
+      .prepare("SELECT content_hash FROM book_chapters WHERE id = ?")
+      .get(chapters[0].id)?.content_hash;
+    const submission = { contentHash, answers: answers(0, 10) };
     for (const user of ["other", "admin"]) {
       expect(await json(await send(`${PATH}/mine`, "GET", undefined, user))).toEqual([]);
       for (const [url, method, body] of [
         [path, "GET", undefined],
         [chapterPath, "GET", undefined],
-        [`${chapterPath}/quiz`, "POST", { answers: answers(0, 10) }],
+        [`${chapterPath}/quiz`, "POST", submission],
         [path, "PATCH", { reviewEnabled: false }],
         [path, "DELETE", undefined],
       ] as const) {
@@ -280,7 +291,7 @@ describe("本 API", () => {
     const additional = await json<{ id: string }>(await send(`${PATH}/import`, "POST", another));
     const wrong = `${PATH}/${additional.id}/chapters/${chapters[0].id}`;
     expect((await send(wrong)).status).toBe(404);
-    expect((await send(`${wrong}/quiz`, "POST", { answers: answers(0, 10) })).status).toBe(404);
+    expect((await send(`${wrong}/quiz`, "POST", submission)).status).toBe(404);
     expect(count("book_chapter_progress")).toBe(0);
     expect(count("book_quiz_attempts")).toBe(0);
   });
@@ -293,7 +304,7 @@ describe("本 API", () => {
     expect(response.headers.get("Cache-Control")).toBe("no-store");
     const view = await json<BookChapterView>(response);
     expect(view).toMatchObject({
-      chapter: { summary: SUMMARY },
+      chapter: { summary: SUMMARY, contentHash: expect.stringMatching(/^[a-f0-9]{64}$/) },
       prevChapterId: chapters[0].id,
       nextChapterId: null,
       progress: { status: "opened", bestScore: null },
@@ -331,18 +342,25 @@ describe("本 API", () => {
 
   it("全問を採点し、初回合格と最高点を保って全章合格を返す", async () => {
     const { path, chapters } = await createBook();
-    const quiz = (chapter: number) => `${path}/chapters/${chapters[chapter].id}/quiz`;
+    const chapterPaths = chapters.map(({ id }) => `${path}/chapters/${id}`);
+    const hashes = await Promise.all(chapterPaths.map(chapterContentHash));
+    const quiz = (chapter: number) => `${chapterPaths[chapter]}/quiz`;
     const incomplete = answers(0, 7).slice(0, -1);
     const duplicate = [...incomplete, incomplete[0]];
     const badOption = answers(0, 7);
     badOption[0].selected = [99];
     for (const invalid of [incomplete, duplicate, badOption]) {
-      expect((await send(quiz(0), "POST", { answers: invalid })).status).toBe(400);
+      expect(
+        (await send(quiz(0), "POST", { contentHash: hashes[0], answers: invalid })).status,
+      ).toBe(400);
     }
     expect(count("book_quiz_attempts")).toBe(0);
     const submit = async (chapter: number, correct: number) =>
       json<BookQuizResult>(
-        await send(quiz(chapter), "POST", { answers: answers(chapter, correct) }),
+        await send(quiz(chapter), "POST", {
+          contentHash: hashes[chapter],
+          answers: answers(chapter, correct),
+        }),
       );
     expect(await submit(0, 6)).toMatchObject({
       score: 60,
@@ -389,6 +407,39 @@ describe("本 API", () => {
     expect(count("review_cards")).toBe(0);
   });
 
+  it("選択肢の並びが変わった章に古い版で送ると 409 を返し、受験と進捗を記録しない", async () => {
+    const { path, chapters } = await createBook();
+    const chapterPath = `${path}/chapters/${chapters[0].id}`;
+    const contentHash = await chapterContentHash(chapterPath);
+    const edited = sample();
+    edited.chapters[0].questions[1].options.reverse();
+    expect((await send(`${PATH}/import`, "POST", edited)).status).toBe(200);
+    expect(await chapterContentHash(chapterPath)).not.toBe(contentHash);
+
+    const progress = database.sqlite.prepare("SELECT * FROM book_chapter_progress");
+    const before = progress.all();
+    const response = await send(`${chapterPath}/quiz`, "POST", {
+      contentHash,
+      answers: answers(0, 10),
+    });
+    expect(response.status).toBe(409);
+    expect(await json(response)).toMatchObject({ error: "章が更新されました。開き直してください" });
+    expect(count("book_quiz_attempts")).toBe(0);
+    expect(progress.all()).toEqual(before);
+  });
+
+  it("章の版がない、または文字列でない解答は 400 を返す", async () => {
+    const { path, chapters } = await createBook();
+    const quiz = `${path}/chapters/${chapters[0].id}/quiz`;
+    for (const contentHash of [undefined, 123]) {
+      const response = await send(quiz, "POST", { contentHash, answers: answers(0, 10) });
+      expect(response.status).toBe(400);
+      expect(await json(response)).toMatchObject({ error: "クイズの回答を確認してください" });
+    }
+    expect(count("book_quiz_attempts")).toBe(0);
+    expect(count("book_chapter_progress")).toBe(0);
+  });
+
   it("復習設定の PATCH と本の削除で関連する章・進捗・受験を扱う", async () => {
     const { path, chapters } = await createBook();
     expect((await send(path, "PATCH", { reviewEnabled: "false" })).status).toBe(400);
@@ -396,9 +447,10 @@ describe("本 API", () => {
       reviewEnabled: false,
     });
     expect(await json(await send(path))).toMatchObject({ reviewEnabled: false, revision: 1 });
+    const chapterPath = `${path}/chapters/${chapters[0].id}`;
+    const contentHash = await chapterContentHash(chapterPath);
     expect(
-      (await send(`${path}/chapters/${chapters[0].id}/quiz`, "POST", { answers: answers(0, 10) }))
-        .status,
+      (await send(`${chapterPath}/quiz`, "POST", { contentHash, answers: answers(0, 10) })).status,
     ).toBe(200);
     expect((await send(path, "DELETE")).status).toBe(204);
     expect((await send(path)).status).toBe(404);
@@ -447,9 +499,10 @@ describe("本 API", () => {
 
   it("管理者の受講者削除で本・章・進捗・受験も消す", async () => {
     const { path, chapters } = await createBook();
+    const chapterPath = `${path}/chapters/${chapters[0].id}`;
+    const contentHash = await chapterContentHash(chapterPath);
     expect(
-      (await send(`${path}/chapters/${chapters[0].id}/quiz`, "POST", { answers: answers(0, 10) }))
-        .status,
+      (await send(`${chapterPath}/quiz`, "POST", { contentHash, answers: answers(0, 10) })).status,
     ).toBe(200);
     const deleted = await send(
       "/api/admin/users/delete",

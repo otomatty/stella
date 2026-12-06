@@ -62,9 +62,13 @@ export function fetchBookChapter(
 export function submitBookQuiz(
   bookId: string,
   chapterId: string,
+  contentHash: string,
   answers: BookAnswer[],
 ): Promise<BookQuizResult> {
-  return apiFetch(`${chapterPath(bookId, chapterId)}/quiz`, { method: "POST", body: { answers } });
+  return apiFetch(`${chapterPath(bookId, chapterId)}/quiz`, {
+    method: "POST",
+    body: { contentHash, answers },
+  });
 }
 
 export function setBookReviewEnabled(

@@ -281,7 +281,7 @@ upgrade テストでは `node:sqlite` で直前の migration まで適用し、�
 | `POST /api/books/import?dryRun=1` | 書き込まず `BookImportPreview` を返す。登録か更新か、題、章数、問題数、警告を返す。更新では追加・削除・変更・不変の章数と、同じ章キーで問題文や選択肢や正解が変わったか追加された問題数を返す |
 | `GET /api/books/:id` | `BookDetail`。本の情報と取り込み回数、章ごとの問題数・進み具合・最高点、次の章 ID |
 | `GET /api/books/:id/chapters/:chapterId` | `BookChapterView`。初めて開いた日時を記録し、章の要点・要約・問題・前と次の章 ID・進み具合を返す。正解と解説は送らない |
-| `POST /api/books/:id/chapters/:chapterId/quiz` | `{ answers: [{ questionId, selected }] }` を送り、受験と進み具合を記録する。`BookQuizResult` に得点・合否・正解の選択肢・解説・ページ・今回が初合格か・全章に合格したか・次の章 ID を返す |
+| `POST /api/books/:id/chapters/:chapterId/quiz` | `{ contentHash, answers: [{ questionId, selected }] }` を送り、受験と進み具合を記録する。画面に出した章の `contentHash` を送り、章を開いたあとに更新されていれば 409 を返す。`BookQuizResult` に得点・合否・正解の選択肢・解説・ページ・今回が初合格か・全章に合格したか・次の章 ID を返す |
 | `PATCH /api/books/:id` | `{ reviewEnabled }` を送り、更新した `{ reviewEnabled }` を返す |
 | `DELETE /api/books/:id` | 本と関連する章・進み具合・受験を削除し、204 を返す |
 | `POST /api/admin/users/books` | 管理者が `{ userId, enabled }` を送り、利用設定を切り替える。応答は `{ ok: true }`。監査ログの追加情報には `{ enabled }` を残す |

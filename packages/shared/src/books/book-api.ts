@@ -34,7 +34,12 @@ export interface BookDetail {
 
 export interface BookChapterView {
   book: { id: string; title: string };
-  chapter: ChapterHeading & { keyPoints: string[]; summary: string };
+  chapter: ChapterHeading & {
+    keyPoints: string[];
+    summary: string;
+    /** 画面に出した章の版。クイズの送信で返す。 */
+    contentHash: string;
+  };
   questions: (Pick<BookQuestion, "id" | "kind" | "prompt" | "page"> & {
     options: { label: string }[];
   })[];

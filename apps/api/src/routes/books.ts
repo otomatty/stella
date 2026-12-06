@@ -430,6 +430,7 @@ booksRoute.get(CHAPTER_PATH, async (c) => {
           ...chapterHeading,
           keyPoints: bookChapters.keyPoints,
           summary: bookChapters.summary,
+          contentHash: bookChapters.contentHash,
         },
         questions: bookChapters.questions,
         ...progressColumns,
@@ -524,7 +525,16 @@ booksRoute.post(`${CHAPTER_PATH}/quiz`, async (c) => {
     .where(scope);
   if (!chapter) throw chapterNotFound();
 
-  const graded = gradeAnswers(await c.req.json<unknown>().catch(() => null), chapter.questions);
+  const body = await c.req.json<{ contentHash?: unknown } | null>().catch(() => null);
+  const contentHash = body?.contentHash;
+  if (typeof contentHash !== "string") {
+    throw new ApiError("クイズの回答を確認してください", 400);
+  }
+  if (contentHash !== chapter.contentHash) {
+    throw new ApiError("章が更新されました。開き直してください", 409);
+  }
+
+  const graded = gradeAnswers(body, chapter.questions);
   const score = Math.round((100 * graded.filter(({ correct }) => correct).length) / graded.length);
   const passed = score >= PASS_SCORE;
   const attemptId = crypto.randomUUID();
@@ -548,7 +558,7 @@ booksRoute.post(`${CHAPTER_PATH}/quiz`, async (c) => {
       select ${attemptId}, ${bookChapters.id}, ${userId}, ${score}, ${Number(passed)},
         ${JSON.stringify(answers)}, ${now}
       from ${bookChapters} inner join ${books} on ${books.id} = ${bookChapters.bookId}
-      where ${scope} and ${eq(bookChapters.contentHash, chapter.contentHash)}
+      where ${scope} and ${eq(bookChapters.contentHash, contentHash)}
     `)
       .returning({ id: bookQuizAttempts.id }),
     db
