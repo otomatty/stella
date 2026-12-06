@@ -348,5 +348,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "af079fc1af1e47be425e4f6444248ea6831e8b880cf0680642037c569715a396"
+  }
 }

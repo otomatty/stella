@@ -1,0 +1,337 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`DeskCheckLog` の `checkedDesks()` で点検済みの座席番号 `[12]` のコピーを返し、戻り値に 13 を足しても内部の記録は `[12]` のままだと確かめられる。",
+    "stuck": "画面用の一覧に座席番号を足すとき、内部の点検記録まで変更されない返し方が必要になる。",
+    "points": ["内部の配列からコピーを作り、呼び出した側にそのコピーを返します。"],
+    "leaveOut": ["要素が配列やオブジェクトの場合", "戻り値の変更を型で制限する書き方"]
+  },
+  "summary": [
+    "checkedDesks は記録のコピーを返します。",
+    "画面用の一覧に足しても、点検記録は変わりません。"
+  ],
+  "scenes": [
+    {
+      "id": "desk-record",
+      "kind": "code",
+      "role": "example",
+      "title": "点検済みの座席と画面の一覧",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateアクセス修飾子は自身のクラスのみアクセス可能です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、コンストラクタかフィールド初期化子でのみ値を代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        }
+      ],
+      "code": [
+        "class DeskCheckLog {",
+        "  private readonly desks: number[] = [12];",
+        "  checkedDesks(): number[] {",
+        "    return [...this.desks];",
+        "  }",
+        "}",
+        "const log = new DeskCheckLog();",
+        "const displayedDesks = log.checkedDesks();"
+      ],
+      "show": [0, 1, 5, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["desks"]
+      },
+      "beats": [
+        {
+          "say": "図書室で点検済みなのは 12 番の席です。",
+          "speech": "としょしつでてんけんずみなのはじゅうにばんのせきです。",
+          "part": {
+            "line": 1,
+            "text": "[12]"
+          },
+          "set": {
+            "desks": "[12]"
+          }
+        },
+        {
+          "say": "点検の記録はクラスの中に持ちます。",
+          "speech": "てんけんのきろくはクラスのなかにもちます。",
+          "part": {
+            "line": 1,
+            "text": "private"
+          }
+        },
+        {
+          "say": "画面にはメソッドから受け取った配列を使います。",
+          "speech": "がめんにはメソッドからうけとったはいれつをつかいます。",
+          "type": [7],
+          "focus": [7]
+        }
+      ]
+    },
+    {
+      "id": "return-desk-copy",
+      "kind": "code",
+      "role": "syntax",
+      "title": "戻り値の配列を作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "const backup = [...arr];"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        }
+      ],
+      "code": [
+        "class DeskCheckLog {",
+        "  private readonly desks: number[] = [12];",
+        "  checkedDesks(): number[] {",
+        "    return [...this.desks];",
+        "  }",
+        "}",
+        "const log = new DeskCheckLog();",
+        "const displayedDesks = log.checkedDesks();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["desks", "displayedDesks"]
+      },
+      "beats": [
+        {
+          "say": "画面側から checkedDesks を呼びます。",
+          "speech": "がめんがわからチェックトデスクスをよびます。",
+          "focus": [7]
+        },
+        {
+          "say": "コピーする元は、点検記録の 12 番です。",
+          "speech": "コピーするもとは、てんけんきろくのじゅうにばんです。",
+          "part": {
+            "line": 1,
+            "text": "[12]"
+          },
+          "set": {
+            "desks": "[12]"
+          }
+        },
+        {
+          "say": "スプレッド構文で別の配列を作って返します。",
+          "speech": "スプレッドこうぶんでべつのはいれつをつくってかえします。",
+          "part": {
+            "line": 3,
+            "text": "[...this.desks]"
+          }
+        },
+        {
+          "say": "画面用の配列にも 12 が一つ入っています。",
+          "speech": "がめんようのはいれつにもじゅうにがひとつはいっています。",
+          "part": {
+            "line": 7,
+            "text": "displayedDesks"
+          },
+          "set": {
+            "displayedDesks": "[12]"
+          }
+        }
+      ]
+    },
+    {
+      "id": "read-desk-record-again-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "追加後の二回目の戻り値",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "console.log(backup); // コピーには影響なし"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは変更メソッドです。これは、 this の長さとコンテンツを変更します。"
+        }
+      ],
+      "code": [
+        "class DeskCheckLog {",
+        "  private readonly desks: number[] = [12];",
+        "  checkedDesks(): number[] {",
+        "    return [...this.desks];",
+        "  }",
+        "}",
+        "const log = new DeskCheckLog();",
+        "const displayedDesks = log.checkedDesks();",
+        "displayedDesks.push(13);",
+        "log.checkedDesks();",
+        "// A  [12]",
+        "// B  [12, 13]",
+        "// C  [13]"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "think": 5,
+      "beats": [
+        {
+          "say": "13 を追加したあと、もう一度呼ぶと何が返りますか。",
+          "speech": "じゅうさんをついかしたあと、もういちどよぶとなにがかえりますか。",
+          "type": [10, 11, 12]
+        }
+      ]
+    },
+    {
+      "id": "read-desk-record-again-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "追加後の二回目の戻り値の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "console.log(backup); // コピーには影響なし"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは変更メソッドです。これは、 this の長さとコンテンツを変更します。"
+        }
+      ],
+      "code": [
+        "class DeskCheckLog {",
+        "  private readonly desks: number[] = [12];",
+        "  checkedDesks(): number[] {",
+        "    return [...this.desks];",
+        "  }",
+        "}",
+        "const log = new DeskCheckLog();",
+        "const displayedDesks = log.checkedDesks();",
+        "displayedDesks.push(13);",
+        "log.checkedDesks();",
+        "// A  [12]",
+        "// B  [12, 13]",
+        "// C  [13]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "こたえはエーです。",
+          "focus": [10]
+        },
+        {
+          "say": "A は、点検記録の 12 だけをもう一度コピーします。",
+          "speech": "エーは、てんけんきろくのじゅうにだけをもういちどコピーします。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、13 を足した画面用の配列です。",
+          "speech": "ビーは、じゅうさんをたしたがめんようのはいれつです。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、13 は画面用の配列に足した番号です。",
+          "speech": "シーは、じゅうさんはがめんようのはいれつにたしたばんごうです。",
+          "focus": [12],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-screen-and-record",
+      "kind": "code",
+      "role": "apply",
+      "title": "画面用と点検記録の番号",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "console.log(backup); // コピーには影響なし"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "const log = new DeskCheckLog();",
+        "const displayedDesks = log.checkedDesks();",
+        "displayedDesks.push(13);",
+        "displayedDesks;",
+        "log.checkedDesks();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "displayedDesks",
+            "result": "[12, 13]"
+          },
+          {
+            "call": "log.checkedDesks()",
+            "result": "[12]"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "13 を足す先は、最初に受け取った配列です。",
+          "speech": "じゅうさんをたすさきは、さいしょにうけとったはいれつです。",
+          "focus": [2]
+        },
+        {
+          "say": "画面用の配列には 12 と 13 が入ります。",
+          "speech": "がめんようのはいれつにはじゅうにとじゅうさんがはいります。",
+          "focus": [3],
+          "row": [0]
+        },
+        {
+          "say": "もう一度呼ぶと、点検記録のコピーが返ります。",
+          "speech": "もういちどよぶと、てんけんきろくのコピーがかえります。",
+          "part": {
+            "line": 4,
+            "text": "checkedDesks"
+          }
+        },
+        {
+          "say": "そのコピーに入っているのは 12 だけです。",
+          "speech": "そのコピーにはいっているのはじゅうにだけです。",
+          "focus": [4],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

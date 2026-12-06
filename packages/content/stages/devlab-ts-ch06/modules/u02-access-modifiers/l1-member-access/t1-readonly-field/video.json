@@ -1,0 +1,334 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`ShelfLabel` の `readonly aisle: number` をコンストラクタで 3 に設定し、外から読めても `label.aisle = 4` は型エラーになると確かめられる。",
+    "stuck": "棚ラベルを作るときの代入と、作ったあとの再代入を同じように考えてしまう。",
+    "points": ["readonly のフィールドはコンストラクタで値を入れてから、読み取りに使います。"],
+    "leaveOut": ["配列の中身の変更", "実行時の書き換え防止"]
+  },
+  "summary": [
+    "readonly をフィールド名の前に書きます。",
+    "作るときに通路番号を入れます。",
+    "作ったあとは読めます。再代入は型エラーです。"
+  ],
+  "scenes": [
+    {
+      "id": "make-shelf-label",
+      "kind": "code",
+      "role": "example",
+      "title": "通路番号を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-constructor",
+          "quote": "コンストラクタはクラスをnewしたときに実行される関数です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "publicアクセス修飾子はどこからもアクセス可能です。アクセス修飾子を省略した場合もpublicを指定したものと同等として扱われます。"
+        }
+      ],
+      "code": [
+        "class ShelfLabel {",
+        "  readonly aisle: number;",
+        "  constructor(aisle: number) {",
+        "    this.aisle = aisle;",
+        "  }",
+        "}",
+        "const label = new ShelfLabel(3);",
+        "label.aisle;"
+      ],
+      "show": [0, 6, 7],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "label.aisle",
+            "result": "3"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "図書室の棚ラベルに通路番号を持たせます。",
+          "speech": "としょしつのたなラベルにつうろばんごうをもたせます。",
+          "focus": [0]
+        },
+        {
+          "say": "ラベルを作るときに 3 を渡します。",
+          "speech": "ラベルをつくるときにさんをわたします。",
+          "part": {
+            "line": 6,
+            "text": "3"
+          }
+        },
+        {
+          "say": "案内には label.aisle の値を使います。",
+          "speech": "あんないにはラベル ドット アイルのあたいをつかいます。",
+          "focus": [7],
+          "row": [0]
+        }
+      ]
+    },
+    {
+      "id": "initialize-readonly",
+      "kind": "code",
+      "role": "syntax",
+      "title": "作るときに代入",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "TypeScriptでは、フィールドにreadonly修飾子をつけると、そのフィールドを読み取り専用にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、コンストラクタかフィールド初期化子でのみ値を代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、再代入しようとするとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "class ShelfLabel {",
+        "  readonly aisle: number;",
+        "  constructor(aisle: number) {",
+        "    this.aisle = aisle;",
+        "  }",
+        "}",
+        "const label = new ShelfLabel(3);",
+        "label.aisle = 4;"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["label.aisle"]
+      },
+      "beats": [
+        {
+          "say": "フィールド名の前に readonly を書きます。",
+          "speech": "フィールドめいのまえにリードオンリーをかきます。",
+          "part": {
+            "line": 1,
+            "text": "readonly"
+          }
+        },
+        {
+          "say": "コンストラクタで受け取った 3 を入れます。",
+          "speech": "コンストラクタでうけとったさんをいれます。",
+          "focus": [3],
+          "set": {
+            "label.aisle": "3"
+          }
+        },
+        {
+          "say": "作ったあとの再代入は型エラーになります。",
+          "speech": "つくったあとのさいだいにゅうはかたエラーになります。",
+          "type": [7],
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find-reassignment-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "型エラーになる操作",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、コンストラクタかフィールド初期化子でのみ値を代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "TypeScriptでは、フィールドにreadonly修飾子をつけると、そのフィールドを読み取り専用にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、再代入しようとするとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "class ShelfLabel {",
+        "  readonly aisle: number;",
+        "  constructor(aisle: number) {",
+        "    this.aisle = aisle;",
+        "  }",
+        "}",
+        "const label = new ShelfLabel(3);",
+        "// A  コンストラクタ内の this.aisle = aisle",
+        "// B  作成後に label.aisle を読む",
+        "// C  作成後に label.aisle = 4"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "think": 5,
+      "beats": [
+        {
+          "say": "型エラーになる操作はどれですか。",
+          "speech": "かたエラーになるそうさはどれですか。",
+          "type": [7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "find-reassignment-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "型エラーになる操作の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、コンストラクタかフィールド初期化子でのみ値を代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "TypeScriptでは、フィールドにreadonly修飾子をつけると、そのフィールドを読み取り専用にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、再代入しようとするとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "class ShelfLabel {",
+        "  readonly aisle: number;",
+        "  constructor(aisle: number) {",
+        "    this.aisle = aisle;",
+        "  }",
+        "}",
+        "const label = new ShelfLabel(3);",
+        "// A  コンストラクタ内の this.aisle = aisle",
+        "// B  作成後に label.aisle を読む",
+        "// C  作成後に label.aisle = 4"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "こたえはシーです。",
+          "focus": [9]
+        },
+        {
+          "say": "A は、作るときの代入なので書けます。",
+          "speech": "エーは、つくるときのだいにゅうなのでかけます。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            },
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、値を読む操作なので書けます。",
+          "speech": "ビーは、あたいをよむそうさなのでかけます。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、作ったあとに再代入しているので型エラーです。",
+          "speech": "シーは、つくったあとにさいだいにゅうしているのでかたエラーです。",
+          "focus": [9]
+        }
+      ]
+    },
+    {
+      "id": "read-label",
+      "kind": "code",
+      "role": "apply",
+      "title": "案内に番号を使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "TypeScriptでは、フィールドにreadonly修飾子をつけると、そのフィールドを読み取り専用にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、再代入しようとするとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "publicアクセス修飾子はどこからもアクセス可能です。アクセス修飾子を省略した場合もpublicを指定したものと同等として扱われます。"
+        }
+      ],
+      "code": [
+        "class ShelfLabel {",
+        "  readonly aisle: number;",
+        "  constructor(aisle: number) {",
+        "    this.aisle = aisle;",
+        "  }",
+        "}",
+        "const label = new ShelfLabel(3);",
+        "label.aisle;",
+        "// label.aisle = 4;  型エラー"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "label.aisle",
+            "result": "3"
+          },
+          {
+            "call": "label.aisle = 4",
+            "result": "型エラー"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "作ったラベルの通路番号を読みます。",
+          "speech": "つくったらべるのつうろばんごうをよみます。",
+          "focus": [7],
+          "row": [0]
+        },
+        {
+          "say": "読み取りで得られる値は 3 です。",
+          "speech": "よみとりでえられるあたいはさんです。",
+          "part": {
+            "line": 7,
+            "text": "aisle"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "4 を代入する行のコメントを外すと型エラーです。",
+          "speech": "よんをだいにゅうするぎょうのコメントをはずすとかたエラーです。",
+          "type": [8],
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

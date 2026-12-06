@@ -43,7 +43,7 @@
       },
       "beats": [
         {
-          "say": "返却窓口を作るとき、引数を省略します。",
+          "say": "DisplaySetting を作るとき、引数を省略します。",
           "part": {
             "line": 0,
             "text": "new DisplaySetting()"
@@ -348,5 +348,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "706e840cb56beb7e4c523875cc3d0973c383f87ffb4183d04584f8d81ba8152b"
+  }
 }

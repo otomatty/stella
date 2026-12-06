@@ -1,0 +1,421 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`OverdueNotice` の `private overdueDays: number` に 3 日を入れ、外からは `public needsReminder()` の `true` を読めるようにできる。",
+    "stuck": "受付で使いたいのは連絡の要否だが、延滞日数までクラスの外から読もうとしてしまう。",
+    "points": ["日数は private のフィールドに持たせ、外には public のメソッドで判定を返します。"],
+    "leaveOut": ["protected", "JavaScript のプライベートフィールド"]
+  },
+  "summary": [
+    "private の日数はクラスの中で使います。",
+    "public のメソッドはクラスの外から呼べます。",
+    "修飾子を省いた場合も public です。"
+  ],
+  "scenes": [
+    {
+      "id": "notice-for-desk",
+      "kind": "code",
+      "role": "example",
+      "title": "受付で連絡の要否を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-constructor",
+          "quote": "コンストラクタはクラスをnewしたときに実行される関数です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        }
+      ],
+      "code": [
+        "class OverdueNotice {",
+        "  private overdueDays: number;",
+        "  constructor(days: number) {",
+        "    this.overdueDays = days;",
+        "  }",
+        "  public needsReminder(): boolean {",
+        "    return this.overdueDays >= 3;",
+        "  }",
+        "}",
+        "const notice = new OverdueNotice(3);",
+        "notice.needsReminder();"
+      ],
+      "show": [0, 8, 9],
+      "beats": [
+        {
+          "say": "返却が 3 日遅れた人への案内を作ります。",
+          "speech": "へんきゃくがみっかおくれたひとへのあんないをつくります。",
+          "part": {
+            "line": 9,
+            "text": "3"
+          }
+        },
+        {
+          "say": "受け取った日数をクラスの中に入れます。",
+          "speech": "うけとったにっすうをクラスのなかにいれます。",
+          "type": [1, 2, 3, 4],
+          "focus": [3]
+        },
+        {
+          "say": "受付では連絡が必要かをメソッドに聞きます。",
+          "speech": "うけつけではれんらくがひつようかをメソッドにききます。",
+          "type": [10],
+          "focus": [10]
+        }
+      ]
+    },
+    {
+      "id": "choose-public-boundary",
+      "kind": "code",
+      "role": "syntax",
+      "title": "内側の日数と外への判定",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateアクセス修飾子は自身のクラスのみアクセス可能です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "publicアクセス修飾子はどこからもアクセス可能です。アクセス修飾子を省略した場合もpublicを指定したものと同等として扱われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "アクセス修飾子は、フィールド、コンストラクタ、メソッドに宣言することができます。"
+        }
+      ],
+      "code": [
+        "class OverdueNotice {",
+        "  private overdueDays: number;",
+        "  constructor(days: number) {",
+        "    this.overdueDays = days;",
+        "  }",
+        "  public needsReminder(): boolean {",
+        "    return this.overdueDays >= 3;",
+        "  }",
+        "}",
+        "const notice = new OverdueNotice(3);",
+        "notice.needsReminder();"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "日数を読む処理はクラスの中にあります。",
+          "speech": "にっすうをよむしょりはクラスのなかにあります。",
+          "part": {
+            "line": 6,
+            "text": "this.overdueDays"
+          }
+        },
+        {
+          "say": "private の日数は、このクラスの中で使います。",
+          "speech": "プライベートのにっすうは、このクラスのなかでつかいます。",
+          "part": {
+            "line": 1,
+            "text": "private"
+          },
+          "term": {
+            "text": "private",
+            "ruby": "プライベート",
+            "note": "自身のクラスだけで使える"
+          }
+        },
+        {
+          "say": "public のメソッドは、外からも呼べます。",
+          "speech": "パブリックのメソッドは、そとからもよべます。",
+          "part": {
+            "line": 5,
+            "text": "public"
+          }
+        },
+        {
+          "say": "使える範囲を指定する語をアクセス修飾子と呼びます。",
+          "speech": "つかえるはんいをしていするごをアクセスしゅうしょくしとよびます。",
+          "focus": [1, 5],
+          "term": {
+            "text": "アクセス修飾子",
+            "ruby": "アクセスしゅうしょくし",
+            "note": "使える範囲を指定する語"
+          }
+        }
+      ]
+    },
+    {
+      "id": "outside-notice-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "外から判定を受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateアクセス修飾子は自身のクラスのみアクセス可能です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "publicアクセス修飾子はどこからもアクセス可能です。アクセス修飾子を省略した場合もpublicを指定したものと同等として扱われます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "A function property on a class is called a method."
+        }
+      ],
+      "code": [
+        "class OverdueNotice {",
+        "  private overdueDays: number;",
+        "  constructor(days: number) {",
+        "    this.overdueDays = days;",
+        "  }",
+        "  public needsReminder(): boolean {",
+        "    return this.overdueDays >= 3;",
+        "  }",
+        "}",
+        "const notice = new OverdueNotice(3);",
+        "notice.overdueDays;      // A",
+        "notice.needsReminder();  // B",
+        "notice.needsReminder;    // C"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "think": 5,
+      "beats": [
+        {
+          "say": "クラスの外で連絡の要否を受け取る行はどれですか。",
+          "speech": "クラスのそとでれんらくのようひをうけとるぎょうはどれですか。",
+          "type": [10, 11, 12]
+        }
+      ]
+    },
+    {
+      "id": "outside-notice-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "外から判定を受け取るの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateアクセス修飾子は自身のクラスのみアクセス可能です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "publicアクセス修飾子はどこからもアクセス可能です。アクセス修飾子を省略した場合もpublicを指定したものと同等として扱われます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "A function property on a class is called a method."
+        }
+      ],
+      "code": [
+        "class OverdueNotice {",
+        "  private overdueDays: number;",
+        "  constructor(days: number) {",
+        "    this.overdueDays = days;",
+        "  }",
+        "  public needsReminder(): boolean {",
+        "    return this.overdueDays >= 3;",
+        "  }",
+        "}",
+        "const notice = new OverdueNotice(3);",
+        "notice.overdueDays;      // A",
+        "notice.needsReminder();  // B",
+        "notice.needsReminder;    // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "こたえはビーです。",
+          "focus": [11]
+        },
+        {
+          "say": "A は、外から日数を読もうとするので型エラーです。",
+          "speech": "エーは、そとからにっすうをよもうとするのでかたエラーです。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            },
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、公開したメソッドを呼んで判定を受け取ります。",
+          "speech": "ビーは、こうかいしたメソッドをよんではんていをうけとります。",
+          "focus": [11]
+        },
+        {
+          "say": "C は、メソッドを読むだけで、呼び出していません。",
+          "speech": "シーは、メソッドをよむだけで、よびだしていません。",
+          "focus": [12],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calculate-reminder",
+      "kind": "code",
+      "role": "explain",
+      "title": "延滞日数から判定する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        }
+      ],
+      "code": [
+        "class OverdueNotice {",
+        "  private overdueDays: number;",
+        "  constructor(days: number) {",
+        "    this.overdueDays = days;",
+        "  }",
+        "  public needsReminder(): boolean {",
+        "    return this.overdueDays >= 3;",
+        "  }",
+        "}",
+        "const notice = new OverdueNotice(3);",
+        "notice.needsReminder();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["overdueDays", "判定"]
+      },
+      "beats": [
+        {
+          "say": "作るときに渡した 3 が日数に入ります。",
+          "speech": "つくるときにわたしたさんがにっすうにはいります。",
+          "focus": [3, 9],
+          "set": {
+            "overdueDays": "3"
+          }
+        },
+        {
+          "say": "連絡が要るのは日数が 3 以上のときです。",
+          "speech": "れんらくがいるのはにっすうがさんいじょうのときです。",
+          "part": {
+            "line": 6,
+            "text": ">= 3"
+          }
+        },
+        {
+          "say": "今回は 3 日なので、比較の結果は true です。",
+          "speech": "こんかいはみっかなので、ひかくのけっかはトゥルーです。",
+          "focus": [6],
+          "calc": {
+            "on": "判定",
+            "expr": "3 >= 3",
+            "result": "true"
+          }
+        },
+        {
+          "say": "受付はメソッドから true を受け取ります。",
+          "speech": "うけつけはメソッドからトゥルーをうけとります。",
+          "focus": [10]
+        }
+      ]
+    },
+    {
+      "id": "default-public-method",
+      "kind": "code",
+      "role": "note",
+      "title": "修飾子を省いたメソッド",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "publicアクセス修飾子はどこからもアクセス可能です。アクセス修飾子を省略した場合もpublicを指定したものと同等として扱われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateアクセス修飾子は自身のクラスのみアクセス可能です。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the left operand is greater than or equal to the right operand."
+        }
+      ],
+      "code": [
+        "class OverdueNotice {",
+        "  private overdueDays: number;",
+        "  constructor(days: number) {",
+        "    this.overdueDays = days;",
+        "  }",
+        "  public needsReminder(): boolean {",
+        "  needsReminder(): boolean {",
+        "    return this.overdueDays >= 3;",
+        "  }",
+        "}",
+        "const notice = new OverdueNotice(3);",
+        "notice.needsReminder();",
+        "// notice.overdueDays;  型エラー"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "notice.needsReminder()",
+            "result": "true"
+          },
+          {
+            "call": "notice.overdueDays",
+            "result": "型エラー"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "このメソッドの public を省いてみます。",
+          "speech": "このメソッドのパブリックをはぶいてみます。",
+          "clear": [5],
+          "type": [6],
+          "focus": [6]
+        },
+        {
+          "say": "省略したメソッドも外から呼べます。",
+          "speech": "しょうりゃくしたメソッドもそとからよべます。",
+          "focus": [11],
+          "row": [0]
+        },
+        {
+          "say": "フィールドの private はそのままです。",
+          "speech": "フィールドのプライベートはそのままです。",
+          "part": {
+            "line": 1,
+            "text": "private"
+          }
+        },
+        {
+          "say": "外で日数を直接読むと型エラーになります。",
+          "speech": "そとでにっすうをちょくせつよむとかたエラーになります。",
+          "type": [12],
+          "focus": [12],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "cross"
+            }
+          ],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

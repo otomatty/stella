@@ -1,0 +1,317 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`ShelfLabel` を `constructor(readonly aisle: number) {}` で書き、`new ShelfLabel(3).aisle` から 3 を読める。",
+    "stuck": "引数の名前とフィールドが同じとき、フィールドの宣言と代入をどこまでまとめられるか迷う。",
+    "points": [
+      "コンストラクタの引数に readonly を付けると、同じ名前のフィールドを作り、渡された値を入れます。"
+    ],
+    "leaveOut": ["継承での初期化", "引数の値を加工して保存する場合"]
+  },
+  "summary": [
+    "引数の名前の前に readonly を書きます。",
+    "同じ名前のフィールドに受け取った値が入ります。"
+  ],
+  "scenes": [
+    {
+      "id": "store-aisle-explicitly",
+      "kind": "code",
+      "role": "example",
+      "title": "フィールドを別に書く形",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "TypeScriptでは、フィールドにreadonly修飾子をつけると、そのフィールドを読み取り専用にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-constructor",
+          "quote": "コンストラクタはクラスをnewしたときに実行される関数です。"
+        }
+      ],
+      "code": [
+        "class ShelfLabel {",
+        "  readonly aisle: number;",
+        "  constructor(aisle: number) {",
+        "    this.aisle = aisle;",
+        "  }",
+        "}",
+        "new ShelfLabel(3).aisle;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["aisle"]
+      },
+      "beats": [
+        {
+          "say": "図書室の棚ラベルに通路番号を残します。",
+          "speech": "としょしつのたなラベルにつうろばんごうをのこします。",
+          "focus": [0]
+        },
+        {
+          "say": "フィールドは aisle という名前です。",
+          "speech": "フィールドはアイルというなまえです。",
+          "part": {
+            "line": 1,
+            "text": "aisle"
+          }
+        },
+        {
+          "say": "コンストラクタの引数も同じ名前です。",
+          "speech": "コンストラクタのひきすうもおなじなまえです。",
+          "part": {
+            "line": 2,
+            "text": "aisle"
+          }
+        },
+        {
+          "say": "受け取った 3 をフィールドに入れます。",
+          "speech": "うけとったさんをフィールドにいれます。",
+          "focus": [3, 6],
+          "set": {
+            "aisle": "3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "declare-aisle-in-argument",
+      "kind": "code",
+      "role": "syntax",
+      "title": "引数でフィールドを作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "TypeScript offers special syntax for turning a constructor parameter into a class property with the same name and value."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "These are called parameter properties and are created by prefixing a constructor argument with one of the visibility modifiers public, private, protected, or readonly. The resulting field gets those modifier(s):"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "// No body necessary"
+        }
+      ],
+      "code": [
+        "class ShelfLabel {",
+        "  constructor(readonly aisle: number) {}",
+        "}",
+        "new ShelfLabel(3).aisle;"
+      ],
+      "show": [0, 2, 3],
+      "panel": {
+        "kind": "values",
+        "items": ["aisle"]
+      },
+      "beats": [
+        {
+          "say": "今度は引数の名前の前に readonly を書きます。",
+          "speech": "こんどはひきすうのなまえのまえにリードオンリーをかきます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "readonly"
+          }
+        },
+        {
+          "say": "この一行で、同じ名前のフィールドができます。",
+          "speech": "このいちぎょうで、おなじなまえのフィールドができます。",
+          "part": {
+            "line": 1,
+            "text": "aisle"
+          }
+        },
+        {
+          "say": "本体が空でも、受け取った値が入ります。",
+          "speech": "ほんたいがからでも、うけとったあたいがはいります。",
+          "part": {
+            "line": 1,
+            "text": "{}"
+          },
+          "set": {
+            "aisle": "3"
+          }
+        },
+        {
+          "say": "この書き方をパラメータープロパティと呼びます。",
+          "speech": "このかきかたをパラメータープロパティとよびます。",
+          "focus": [1],
+          "term": {
+            "text": "パラメータープロパティ",
+            "note": "引数でフィールドも宣言"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-aisle-parameter-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "読み取り専用にする引数",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "These are called parameter properties and are created by prefixing a constructor argument with one of the visibility modifiers public, private, protected, or readonly. The resulting field gets those modifier(s):"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-constructor-shorthand",
+          "quote": "(宣言なし)\tconstructorメソッド内のみアクセス可能"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "TypeScriptでは、フィールドにreadonly修飾子をつけると、そのフィールドを読み取り専用にできます。"
+        }
+      ],
+      "code": [
+        "// ShelfLabel のコンストラクタを選ぶ",
+        "// 作るときに渡す通路番号は 3",
+        "constructor(aisle: number) {}           // A",
+        "constructor(public aisle: number) {}    // B",
+        "constructor(readonly aisle: number) {}  // C"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "読み取り専用のフィールドも作る行はどれですか。",
+          "speech": "よみとりせんようのフィールドもつくるぎょうはどれですか。",
+          "type": [2, 3, 4]
+        }
+      ]
+    },
+    {
+      "id": "choose-aisle-parameter-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "読み取り専用にする引数の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "These are called parameter properties and are created by prefixing a constructor argument with one of the visibility modifiers public, private, protected, or readonly. The resulting field gets those modifier(s):"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-constructor-shorthand",
+          "quote": "(宣言なし)\tconstructorメソッド内のみアクセス可能"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "TypeScriptでは、フィールドにreadonly修飾子をつけると、そのフィールドを読み取り専用にできます。"
+        }
+      ],
+      "code": [
+        "// ShelfLabel のコンストラクタを選ぶ",
+        "// 作るときに渡す通路番号は 3",
+        "constructor(aisle: number) {}           // A",
+        "constructor(public aisle: number) {}    // B",
+        "constructor(readonly aisle: number) {}  // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "こたえはシーです。",
+          "focus": [4]
+        },
+        {
+          "say": "A は、引数だけを宣言しています。",
+          "speech": "エーは、ひきすうだけをせんげんしています。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            },
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、公開のフィールドを作ります。",
+          "speech": "ビーは、こうかいのフィールドをつくります。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、読み取り専用のフィールドを作ります。",
+          "speech": "シーは、よみとりせんようのフィールドをつくります。",
+          "focus": [4]
+        }
+      ]
+    },
+    {
+      "id": "read-parameter-property",
+      "kind": "code",
+      "role": "apply",
+      "title": "短い定義から番号を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "TypeScript offers special syntax for turning a constructor parameter into a class property with the same name and value."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "// No body necessary"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "publicアクセス修飾子はどこからもアクセス可能です。アクセス修飾子を省略した場合もpublicを指定したものと同等として扱われます。"
+        }
+      ],
+      "code": [
+        "class ShelfLabel {",
+        "  constructor(readonly aisle: number) {}",
+        "}",
+        "new ShelfLabel(3).aisle;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "new ShelfLabel(3).aisle",
+            "result": "3"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "ラベルを作るときに 3 を渡します。",
+          "speech": "ラベルをつくるときにさんをわたします。",
+          "part": {
+            "line": 3,
+            "text": "3"
+          }
+        },
+        {
+          "say": "渡した値は aisle に入ります。",
+          "speech": "わたしたあたいはアイルにはいります。",
+          "part": {
+            "line": 1,
+            "text": "aisle"
+          }
+        },
+        {
+          "say": "作ったラベルから通路番号の 3 を読めます。",
+          "speech": "つくったラベルからつうろばんごうのさんをよめます。",
+          "part": {
+            "line": 3,
+            "text": ".aisle"
+          },
+          "row": [0]
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@
   },
   "summary": [
     "class のあとにクラス名を書く",
-    "new ReturnDesk で呼ぶたびに別の窓口ができる",
+    "new ReturnDesk を呼ぶたびに別の窓口ができる",
     "同じ窓口を比べると true、別の窓口なら false"
   ],
   "scenes": [
@@ -18,7 +18,10 @@
       "role": "syntax",
       "title": "返却窓口のクラス",
       "sources": [
-        { "ref": "SRC-typescriptbook-object-oriented-class-fields", "quote": "class Person {}" },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "class Person {}"
+        },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
           "quote": "You can use the new operator to create an instance of a user-defined object type or of one of the built-in object types."
@@ -34,23 +37,41 @@
           "say": "class に続けて、返却窓口の名前 ReturnDesk を書きます。",
           "speech": "クラスに続けて、返却窓口の名前リターンデスクを書きます。",
           "type": [0],
-          "part": { "line": 0, "text": "ReturnDesk" }
+          "part": {
+            "line": 0,
+            "text": "ReturnDesk"
+          }
         },
         {
           "say": "窓口の値を作るもとになる、この定義がクラスです。",
-          "part": { "line": 0, "text": "class" },
-          "term": { "text": "クラス", "note": "インスタンスを作るもと" }
+          "part": {
+            "line": 0,
+            "text": "class"
+          },
+          "term": {
+            "text": "クラス",
+            "note": "インスタンスを作るもと"
+          }
         },
         {
           "say": "クラス名の前に new を付けて、窓口を一つ作ります。",
           "speech": "クラス名の前にニューを付けて、窓口をひとつ作ります。",
           "type": [1],
-          "part": { "line": 1, "text": "new ReturnDesk()" }
+          "part": {
+            "line": 1,
+            "text": "new ReturnDesk()"
+          }
         },
         {
           "say": "クラスから作った一つの値をインスタンスと呼びます。",
-          "part": { "line": 1, "text": "desk" },
-          "term": { "text": "インスタンス", "note": "クラスから作った値" }
+          "part": {
+            "line": 1,
+            "text": "desk"
+          },
+          "term": {
+            "text": "インスタンス",
+            "note": "クラスから作った値"
+          }
         }
       ]
     },
@@ -75,25 +96,44 @@
         "new ReturnDesk() === new ReturnDesk();"
       ],
       "show": [0, 1],
-      "panel": { "kind": "values", "items": ["左の値", "右の値", "比較結果"] },
+      "panel": {
+        "kind": "values",
+        "items": ["左の値", "右の値", "比較結果"]
+      },
       "beats": [
         {
           "say": "比較の左側で、窓口を一つ作ります。",
           "type": [2],
-          "part": { "line": 2, "text": "new ReturnDesk()" },
-          "set": { "左の値": "窓口 1" }
+          "part": {
+            "line": 2,
+            "text": "new ReturnDesk()"
+          },
+          "set": {
+            "左の値": "窓口 1"
+          }
         },
         {
           "say": "右側でも new を使って、別の窓口を作ります。",
           "speech": "右側でもニューを使って、別の窓口を作ります。",
-          "part": { "line": 2, "text": "new ReturnDesk()", "nth": 2 },
-          "set": { "右の値": "窓口 2" }
+          "part": {
+            "line": 2,
+            "text": "new ReturnDesk()",
+            "nth": 2
+          },
+          "set": {
+            "右の値": "窓口 2"
+          }
         },
         {
           "say": "左右は別々の窓口なので、比較の結果は false です。",
           "speech": "左右は別々の窓口なので、比較の結果はフォールスです。",
-          "part": { "line": 2, "text": "===" },
-          "set": { "比較結果": "false" }
+          "part": {
+            "line": 2,
+            "text": "==="
+          },
+          "set": {
+            "比較結果": "false"
+          }
         }
       ]
     },
@@ -121,7 +161,10 @@
       "show": [0, 1],
       "think": 5,
       "beats": [
-        { "say": "左右で窓口を一つずつ作って比べる式はどれですか。", "type": [2, 3, 4, 5, 6, 7] }
+        {
+          "say": "左右で窓口を一つずつ作って比べる式はどれですか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
       ]
     },
     {
@@ -147,25 +190,49 @@
       ],
       "show": true,
       "beats": [
-        { "say": "答えは B です。", "speech": "答えはビーです。", "focus": [4, 5] },
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4, 5]
+        },
         {
           "say": "A は、作っておいた同じ窓口を左右で読みます。",
           "speech": "エーは、作っておいた同じ窓口を左右で読みます。",
           "focus": [2, 3],
-          "mark": [{ "line": 5, "kind": "check" }, { "line": 3, "kind": "cross" }]
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            },
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
         },
         {
           "say": "B は、左右の new で窓口を一つずつ作ります。",
           "speech": "ビーは、左右のニューで窓口をひとつずつ作ります。",
           "focus": [4, 5],
-          "part": { "line": 5, "text": "===" }
+          "part": {
+            "line": 5,
+            "text": "==="
+          }
         },
         {
           "say": "C は、右側だけで窓口を新しく作ります。",
           "speech": "シーは、右側だけで窓口を新しく作ります。",
           "focus": [6, 7],
-          "part": { "line": 7, "text": "new ReturnDesk()" },
-          "mark": [{ "line": 7, "kind": "cross" }]
+          "part": {
+            "line": 7,
+            "text": "new ReturnDesk()"
+          },
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
         }
       ]
     },
@@ -191,28 +258,50 @@
         "desk === desk;"
       ],
       "show": [0, 1, 2],
-      "panel": { "kind": "values", "items": ["左の値", "右の値", "比較結果"] },
+      "panel": {
+        "kind": "values",
+        "items": ["左の値", "右の値", "比較結果"]
+      },
       "beats": [
         {
           "say": "二度作った窓口を比べた結果は false でした。",
           "speech": "二度作った窓口を比べた結果はフォールスでした。",
           "focus": [2],
-          "set": { "左の値": "窓口 1", "右の値": "窓口 2", "比較結果": "false" }
+          "set": {
+            "左の値": "窓口 1",
+            "右の値": "窓口 2",
+            "比較結果": "false"
+          }
         },
         {
           "say": "今度は、作っておいた desk を左右で使います。",
           "speech": "今度は、作っておいたデスクを左右で使います。",
           "type": [3],
           "focus": [1, 3],
-          "set": { "左の値": "desk の窓口", "右の値": "desk の窓口", "比較結果": "​" }
+          "set": {
+            "左の値": "desk の窓口",
+            "右の値": "desk の窓口",
+            "比較結果": "​"
+          }
         },
         {
           "say": "左右が同じ窓口なので、比較の結果は true です。",
           "speech": "左右が同じ窓口なので、比較の結果はトゥルーです。",
-          "part": { "line": 3, "text": "===" },
-          "calc": { "on": "比較結果", "expr": "desk === desk", "result": "true" }
+          "part": {
+            "line": 3,
+            "text": "==="
+          },
+          "calc": {
+            "on": "比較結果",
+            "expr": "desk === desk",
+            "result": "true"
+          }
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "e612de7f53b03d32f292963eace6b227791a92082311b207bdf0ef6efe55a798"
+  }
 }

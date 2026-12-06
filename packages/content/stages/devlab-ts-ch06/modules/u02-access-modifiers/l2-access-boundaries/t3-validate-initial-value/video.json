@@ -1,0 +1,378 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`LoanRules` に `new LoanRules(14)` で貸出日数を保存し、`new LoanRules(0)` では保存前に `Error` を投げられる。",
+    "stuck": "設定を作るとき、受け取った日数をそのままフィールドに入れてしまう。",
+    "points": ["コンストラクタで日数を調べ、0 以下なら保存の行より前で例外を投げます。"],
+    "leaveOut": ["例外を捕まえて案内する処理", "値を変更するときの検証"]
+  },
+  "summary": [
+    "日数をフィールドに入れる前に条件を調べる",
+    "14 日は代入まで進む",
+    "0 日は例外を投げ、代入に進まない"
+  ],
+  "scenes": [
+    {
+      "id": "check-and-store-fourteen",
+      "kind": "code",
+      "role": "example",
+      "title": "貸出日数に十四を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "throw new Error(\"network error!\");"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、コンストラクタかフィールド初期化子でのみ値を代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than or equal (<=)\tReturns true if the left operand is less than or equal to the right operand."
+        }
+      ],
+      "code": [
+        "class LoanRules {",
+        "  readonly loanDays: number;",
+        "  constructor(days: number) {",
+        "    if (days <= 0) {",
+        "      throw new Error(",
+        "        \"貸出日数は 0 より大きくしてください\",",
+        "      );",
+        "    }",
+        "    this.loanDays = days;",
+        "  }",
+        "}",
+        "const rules = new LoanRules(14);",
+        "rules.loanDays;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["days", "判定", "loanDays"]
+      },
+      "beats": [
+        {
+          "say": "貸出日数の設定を作るときに、14 を渡します。",
+          "speech": "貸出日数の設定を作るときに、じゅうよんを渡します。",
+          "part": {
+            "line": 11,
+            "text": "14"
+          }
+        },
+        {
+          "say": "コンストラクタは日数を days で受け取ります。",
+          "speech": "コンストラクタは日数をデイズで受け取ります。",
+          "part": {
+            "line": 2,
+            "text": "days"
+          },
+          "set": {
+            "days": "14"
+          }
+        },
+        {
+          "say": "保存の前に、日数が 0 以下かを調べます。",
+          "speech": "保存の前に、日数がゼロ以下かを調べます。",
+          "part": {
+            "line": 3,
+            "text": "days <= 0"
+          },
+          "calc": {
+            "on": "判定",
+            "expr": "14 <= 0",
+            "result": "false"
+          }
+        },
+        {
+          "say": "14 はこの条件に当てはまらず、代入まで進みます。",
+          "speech": "じゅうよんはこの条件に当てはまらず、代入まで進みます。",
+          "part": {
+            "line": 8,
+            "text": "this.loanDays = days"
+          },
+          "set": {
+            "loanDays": "14"
+          },
+          "focus": [3, 8]
+        },
+        {
+          "say": "できあがった設定の貸出日数は 14 日です。",
+          "speech": "できあがった設定の貸出日数はじゅうよっかです。",
+          "part": {
+            "line": 12,
+            "text": "loanDays"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reject-zero",
+      "kind": "code",
+      "role": "syntax",
+      "title": "零は保存前に止める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Because obj is a Map object, the statements inside the if block execute."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "throw new Error(\"network error!\");"
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "現在の関数の実行を停止し（throw の後の文は実行されません）、コールスタック内の最初の catch ブロックに制御を移します。"
+        }
+      ],
+      "code": [
+        "class LoanRules {",
+        "  readonly loanDays: number;",
+        "  constructor(days: number) {",
+        "    if (days <= 0) {",
+        "      throw new Error(",
+        "        \"貸出日数は 0 より大きくしてください\",",
+        "      );",
+        "    }",
+        "    this.loanDays = days;",
+        "  }",
+        "}",
+        "new LoanRules(0);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["days", "判定", "結果"]
+      },
+      "beats": [
+        {
+          "say": "今度は、日数に 0 を渡します。",
+          "speech": "今度は、日数にゼロを渡します。",
+          "part": {
+            "line": 11,
+            "text": "0"
+          },
+          "set": {
+            "days": "0"
+          }
+        },
+        {
+          "say": "0 は 0 以下なので、条件が成り立ちます。",
+          "speech": "ゼロはゼロ以下なので、条件が成り立ちます。",
+          "part": {
+            "line": 3,
+            "text": "days <= 0"
+          },
+          "calc": {
+            "on": "判定",
+            "expr": "0 <= 0",
+            "result": "true"
+          }
+        },
+        {
+          "say": "条件の中に入り、throw で Error を投げます。",
+          "speech": "条件の中に入り、スローでエラーを投げます。",
+          "part": {
+            "line": 4,
+            "text": "throw new Error"
+          },
+          "set": {
+            "結果": "Error"
+          }
+        },
+        {
+          "say": "ここで処理が止まり、そのあとの代入には進みません。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-validation-order-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "零を渡したときの順序",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than or equal (<=)\tReturns true if the left operand is less than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "現在の関数の実行を停止し（throw の後の文は実行されません）、コールスタック内の最初の catch ブロックに制御を移します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "throw new Error(\"network error!\");"
+        }
+      ],
+      "code": [
+        "  constructor(days: number) {",
+        "    if (days <= 0) {",
+        "      throw new Error(",
+        "        \"貸出日数は 0 より大きくしてください\",",
+        "      );",
+        "    }",
+        "    this.loanDays = days;",
+        "new LoanRules(0);",
+        "// A  保存してから例外",
+        "// B  保存して設定を返す",
+        "// C  保存する前に例外"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
+      "think": 5,
+      "beats": [
+        {
+          "say": "0 を渡すと、保存と例外はどの順で起こりますか。",
+          "speech": "ゼロを渡すと、保存と例外はどの順で起こりますか。",
+          "type": [8, 9, 10]
+        }
+      ]
+    },
+    {
+      "id": "choose-validation-order-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "零を渡したときの順序の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than or equal (<=)\tReturns true if the left operand is less than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "現在の関数の実行を停止し（throw の後の文は実行されません）、コールスタック内の最初の catch ブロックに制御を移します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "throw new Error(\"network error!\");"
+        }
+      ],
+      "code": [
+        "  constructor(days: number) {",
+        "    if (days <= 0) {",
+        "      throw new Error(",
+        "        \"貸出日数は 0 より大きくしてください\",",
+        "      );",
+        "    }",
+        "    this.loanDays = days;",
+        "new LoanRules(0);",
+        "// A  保存してから例外",
+        "// B  保存して設定を返す",
+        "// C  保存する前に例外"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [10]
+        },
+        {
+          "say": "A は、例外より先に代入する場合の説明です。",
+          "speech": "エーは、例外より先に代入する場合の説明です。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、条件を通り抜けて保存できた場合の説明です。",
+          "speech": "ビーは、条件を通り抜けて保存できた場合の説明です。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、代入に進む前に例外を投げるので正解です。",
+          "speech": "シーは、代入に進む前に例外を投げるので正解です。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-loan-rule-calls",
+      "kind": "code",
+      "role": "apply",
+      "title": "保存と例外を見比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Less than or equal (<=)\tReturns true if the left operand is less than or equal to the right operand."
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "現在の関数の実行を停止し（throw の後の文は実行されません）、コールスタック内の最初の catch ブロックに制御を移します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、コンストラクタかフィールド初期化子でのみ値を代入できます。"
+        }
+      ],
+      "code": [
+        "class LoanRules {",
+        "  readonly loanDays: number;",
+        "  constructor(days: number) {",
+        "    if (days <= 0) {",
+        "      throw new Error(",
+        "        \"貸出日数は 0 より大きくしてください\",",
+        "      );",
+        "    }",
+        "    this.loanDays = days;",
+        "  }",
+        "}",
+        "const rules = new LoanRules(14);",
+        "rules.loanDays;",
+        "new LoanRules(0);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "new LoanRules(14)",
+            "result": "loanDays は 14",
+            "note": "代入まで進む"
+          },
+          {
+            "call": "new LoanRules(0)",
+            "result": "例外",
+            "note": "保存前に Error"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "14 を渡した呼び出しでは、設定に 14 が入ります。",
+          "speech": "じゅうよんを渡した呼び出しでは、設定にじゅうよんが入ります。",
+          "focus": [8, 11, 12],
+          "row": [0]
+        },
+        {
+          "say": "0 を渡した呼び出しでは、保存の前に例外を投げます。",
+          "speech": "ゼロを渡した呼び出しでは、保存の前に例外を投げます。",
+          "focus": [3, 4, 13],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}
