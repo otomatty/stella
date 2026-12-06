@@ -1,0 +1,442 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`ReturnSlipDesk` の `private requireSlip(code: number)` を `collectSlip` と `checkShelf` から呼び、控え番号 99 が無ければどちらも同じ `Error` を投げられる。",
+    "stuck": "別々の操作に同じ検索を書くと、控えが見つからないときの処理も重複する。",
+    "points": ["控えの検索から例外を投げる処理までを一つの private メソッドにまとめます。"],
+    "leaveOut": ["例外を受け取る側の処理", "継承時のアクセス修飾子"]
+  },
+  "summary": [
+    "requireSlip は番号が合う控えを探します。",
+    "控えが見つからなければ、同じ行で例外を投げます。",
+    "回収と棚の確認は、どちらも requireSlip を呼びます。"
+  ],
+  "scenes": [
+    {
+      "id": "registered-slip",
+      "kind": "code",
+      "role": "example",
+      "title": "控え番号と棚",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "JavaScriptでインスタンスにフィールドを持たせるには、インスタンス化したオブジェクトのプロパティに値を代入します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、コンストラクタかフィールド初期化子でのみ値を代入できます。"
+        }
+      ],
+      "code": [
+        "type ReturnSlip = {",
+        "  code: number; shelf: string; collected: boolean;",
+        "};",
+        "class ReturnSlipDesk {",
+        "  private readonly slips: ReturnSlip[] = [",
+        "    { code: 12, shelf: \"B2\", collected: false },",
+        "  ];",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["code", "shelf"]
+      },
+      "beats": [
+        {
+          "say": "返却窓口では、控え番号から棚を調べます。",
+          "focus": [0, 1, 2]
+        },
+        {
+          "say": "登録済みの控え番号は 12 です。",
+          "speech": "登録済みの控え番号はじゅうにです。",
+          "part": {
+            "line": 5,
+            "text": "code: 12"
+          },
+          "set": {
+            "code": "12"
+          }
+        },
+        {
+          "say": "この控えの棚は B2 です。",
+          "speech": "この控えの棚はビーツーです。",
+          "part": {
+            "line": 5,
+            "text": "shelf: \"B2\""
+          },
+          "set": {
+            "shelf": "\"B2\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "require-a-slip",
+      "kind": "code",
+      "role": "syntax",
+      "title": "検索と例外をまとめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "The first element in the array that satisfies the provided testing function. Otherwise, undefined is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "throw 文は、文が使用できるすべてのコンテキストで有効です。その実行により例外が生成され、コールスタックを遡って伝播します。"
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "実際には、投げられる例外は常に Error オブジェクト、または RangeError のような Error のサブクラスのインスタンスであるべきです。"
+        }
+      ],
+      "code": [
+        "  private requireSlip(code: number): ReturnSlip {",
+        "    const slip = this.slips.find(",
+        "      (entry) => entry.code === code,",
+        "    );",
+        "    if (slip === undefined) {",
+        "      throw new Error(`控えがありません ${code}`);",
+        "    }",
+        "    return slip;",
+        "  }"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["code", "slip"]
+      },
+      "beats": [
+        {
+          "say": "番号で控えを探す処理を requireSlip にまとめます。",
+          "speech": "番号で控えを探す処理をリクワイアスリップにまとめます。",
+          "part": {
+            "line": 1,
+            "text": "this.slips.find"
+          }
+        },
+        {
+          "say": "find は番号が一致する控えを返します。",
+          "speech": "ファインドは番号が一致する控えを返します。",
+          "part": {
+            "line": 2,
+            "text": "entry.code === code"
+          }
+        },
+        {
+          "say": "番号 99 の控えはなく、検索結果は undefined です。",
+          "speech": "番号きゅうじゅうきゅうの控えはなく、検索結果はアンディファインドです。",
+          "part": {
+            "line": 4,
+            "text": "slip === undefined"
+          },
+          "set": {
+            "code": "99",
+            "slip": "undefined"
+          }
+        },
+        {
+          "say": "控えが見つからなければ、ここで例外を投げます。",
+          "part": {
+            "line": 5,
+            "text": "throw new Error"
+          }
+        },
+        {
+          "say": "見つかった場合は、控えを返します。",
+          "part": {
+            "line": 7,
+            "text": "return slip"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reuse-slip-search",
+      "kind": "code",
+      "role": "syntax",
+      "title": "二つの操作から呼ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateアクセス修飾子は自身のクラスのみアクセス可能です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateメソッドの多くの使い方としては、自身のクラス内の長いコードを機能別に分ける時に利用します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        }
+      ],
+      "code": [
+        "  private requireSlip(code: number): ReturnSlip { /* … */ }",
+        "  collectSlip(code: number): string {",
+        "    const slip = this.requireSlip(code);",
+        "    slip.collected = true;",
+        "    return slip.shelf;",
+        "  }",
+        "  checkShelf(code: number): string {",
+        "    return this.requireSlip(code).shelf;",
+        "  }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "private を付けると、クラスの中から呼べます。",
+          "speech": "プライベートを付けると、クラスの中から呼べます。",
+          "part": {
+            "line": 0,
+            "text": "private"
+          }
+        },
+        {
+          "say": "回収では、受け取った番号をそのまま渡します。",
+          "part": {
+            "line": 2,
+            "text": "this.requireSlip(code)"
+          }
+        },
+        {
+          "say": "見つけた控えに、回収済みの印を付けます。",
+          "part": {
+            "line": 3,
+            "text": "slip.collected = true"
+          }
+        },
+        {
+          "say": "棚の確認も、同じ requireSlip を呼びます。",
+          "speech": "棚の確認も、同じリクワイアスリップを呼びます。",
+          "part": {
+            "line": 7,
+            "text": "this.requireSlip(code)"
+          }
+        },
+        {
+          "say": "棚の確認で返すのは、見つけた控えの shelf です。",
+          "speech": "棚の確認で返すのは、見つけた控えのシェルフです。",
+          "part": {
+            "line": 7,
+            "text": ".shelf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-lookup-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "回収でも同じ検索を使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateメソッドの多くの使い方としては、自身のクラス内の長いコードを機能別に分ける時に利用します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "The first element in the array that satisfies the provided testing function. Otherwise, undefined is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "throw 文は、文が使用できるすべてのコンテキストで有効です。その実行により例外が生成され、コールスタックを遡って伝播します。"
+        }
+      ],
+      "code": [
+        "  collectSlip(code: number): string {",
+        "    const slip = this.requireSlip(code); // A",
+        "    const slip = this.requireSlip(12); // B",
+        "    const slip = this.slips.find((row) => row.code === code); // C",
+        "    slip.collected = true;",
+        "    return slip.shelf;",
+        "  }"
+      ],
+      "show": [0, 4, 5, 6],
+      "think": 5,
+      "beats": [
+        {
+          "say": "回収でも渡された番号で検索する行はどれですか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "choose-lookup-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "答えと選択肢",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateメソッドの多くの使い方としては、自身のクラス内の長いコードを機能別に分ける時に利用します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "The first element in the array that satisfies the provided testing function. Otherwise, undefined is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "throw 文は、文が使用できるすべてのコンテキストで有効です。その実行により例外が生成され、コールスタックを遡って伝播します。"
+        }
+      ],
+      "code": [
+        "  collectSlip(code: number): string {",
+        "    const slip = this.requireSlip(code); // A",
+        "    const slip = this.requireSlip(12); // B",
+        "    const slip = this.slips.find((row) => row.code === code); // C",
+        "    slip.collected = true;",
+        "    return slip.shelf;",
+        "  }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [1]
+        },
+        {
+          "say": "A は渡された番号を共通の検索に回します。",
+          "speech": "エーは渡された番号を共通の検索に回します。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B はいつも番号 12 の控えを探します。",
+          "speech": "ビーはいつも番号じゅうにの控えを探します。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は見つからないときの処理をせず、検索するだけです。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-slip-results",
+      "kind": "code",
+      "role": "apply",
+      "title": "同じ箇所で例外",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "The first element in the array that satisfies the provided testing function. Otherwise, undefined is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "throw 文は、文が使用できるすべてのコンテキストで有効です。その実行により例外が生成され、コールスタックを遡って伝播します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
+          "quote": "privateアクセス修飾子は自身のクラスのみアクセス可能です。"
+        }
+      ],
+      "code": [
+        "const desk = new ReturnSlipDesk();",
+        "desk.checkShelf(12);",
+        "// それぞれ別に呼ぶ",
+        "desk.collectSlip(99);",
+        "desk.checkShelf(99);",
+        "// requireSlip の中",
+        "  throw new Error(`控えがありません ${code}`);",
+        "desk.requireSlip(12);"
+      ],
+      "show": [0, 1, 2],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "desk.checkShelf(12)",
+            "result": "\"B2\""
+          },
+          {
+            "call": "desk.collectSlip(99)",
+            "result": "Error",
+            "note": "控えがありません 99"
+          },
+          {
+            "call": "desk.checkShelf(99)",
+            "result": "Error",
+            "note": "控えがありません 99"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "番号 12 の棚を尋ねると B2 が返ります。",
+          "speech": "番号じゅうにの棚を尋ねるとビーツーが返ります。",
+          "part": {
+            "line": 1,
+            "text": "checkShelf(12)"
+          },
+          "row": [0]
+        },
+        {
+          "say": "番号 99 を回収しようとすると、例外になります。",
+          "speech": "番号きゅうじゅうきゅうを回収しようとすると、例外になります。",
+          "part": {
+            "line": 3,
+            "text": "collectSlip(99)"
+          },
+          "type": [3],
+          "row": [1]
+        },
+        {
+          "say": "棚の確認に 99 を渡しても、同じ例外になります。",
+          "speech": "棚の確認にきゅうじゅうきゅうを渡しても、同じ例外になります。",
+          "part": {
+            "line": 4,
+            "text": "checkShelf(99)"
+          },
+          "type": [4],
+          "row": [2]
+        },
+        {
+          "say": "どちらも requireSlip のこの行で例外を投げます。",
+          "speech": "どちらもリクワイアスリップのこの行で例外を投げます。",
+          "part": {
+            "line": 6,
+            "text": "throw new Error"
+          },
+          "type": [5, 6]
+        },
+        {
+          "say": "外から requireSlip を呼ぶとコンパイルエラーになります。",
+          "speech": "外からリクワイアスリップを呼ぶとコンパイルエラーになります。",
+          "part": {
+            "line": 7,
+            "text": "requireSlip"
+          },
+          "type": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

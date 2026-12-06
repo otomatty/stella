@@ -172,8 +172,8 @@
       "think": 5,
       "beats": [
         {
-          "say": "案内の文字列、棚 B2 を得られる式はどれですか。",
-          "speech": "案内の文字列、棚ビーにを得られる式はどれですか。",
+          "say": "案内の文字列、棚 B2 を返す式はどれですか。",
+          "speech": "案内の文字列、棚ビーにを返す式はどれですか。",
           "type": [0, 1, 2, 3, 4, 5]
         }
       ]
@@ -321,6 +321,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "cc5f66ec8dd583073bcc85b137f8dc21e96899ade450ff7524264bff56ad69e8"
+    "sayHash": "0e8b2c918cc9a35213eac01b5caed98f369242c3233c2b6774aeb9aee0692a6c"
   }
 }

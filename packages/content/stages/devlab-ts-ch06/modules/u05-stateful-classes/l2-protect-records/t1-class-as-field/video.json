@@ -1,0 +1,399 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`HoldNoticeDesk` に `private readonly stamp = new NoticeStamp()` を持たせ、`this.stamp.nextCode()` で `\"R-01\"`、`\"R-02\"` の順に控えを発行できる。",
+    "stuck": "発行のたびに番号発行役を作ると、前回の番号を引き継げない。",
+    "points": ["フィールドに置いた同じ番号発行役に、発行のたびに処理を任せます。"],
+    "leaveOut": ["控え番号の文字列を整える手順", "複数の窓口を作る場合"]
+  },
+  "summary": [
+    "窓口を作るときに、番号発行役を用意します。",
+    "issue は stamp に発行を任せます。",
+    "同じ発行役で serial が 0 から 1、2 と進みます。"
+  ],
+  "scenes": [
+    {
+      "id": "number-stamp",
+      "kind": "code",
+      "role": "example",
+      "title": "控えの番号発行役",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "This statement assigns the value \"adult\" to the variable status if age is eighteen or more. Otherwise, it assigns the value \"minor\" to status."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "return `Hello, ${name}!`;"
+        }
+      ],
+      "code": [
+        "class NoticeStamp {",
+        "  private serial = 0;",
+        "  nextCode(): string {",
+        "    this.serial += 1;",
+        "    const prefix = this.serial < 10 ? \"R-0\" : \"R-\";",
+        "    return `${prefix}${this.serial}`;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["serial"]
+      },
+      "beats": [
+        {
+          "say": "図書室の控えに、発行する順に番号を振ります。",
+          "focus": [0]
+        },
+        {
+          "say": "番号発行役の serial は 0 から始まります。",
+          "speech": "番号発行役のシリアルはゼロから始まります。",
+          "part": {
+            "line": 1,
+            "text": "serial = 0"
+          },
+          "set": {
+            "serial": "0"
+          }
+        },
+        {
+          "say": "nextCode は発行するたびに呼び出すメソッドです。",
+          "speech": "ネクストコードは発行するたびに呼び出すメソッドです。",
+          "part": {
+            "line": 2,
+            "text": "nextCode"
+          }
+        },
+        {
+          "say": "進めた番号を使って、控えのコードを返します。",
+          "part": {
+            "line": 5,
+            "text": "return"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stamp-in-field",
+      "kind": "code",
+      "role": "syntax",
+      "title": "窓口に発行役を置く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
+          "quote": "読み取り専用フィールドは、コンストラクタかフィールド初期化子でのみ値を代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "Note that inside a method body, it is still mandatory to access fields and other methods via this.."
+        }
+      ],
+      "code": [
+        "class HoldNoticeDesk {",
+        "  private readonly stamp = new NoticeStamp();",
+        "  issue(): string {",
+        "    return this.stamp.nextCode();",
+        "  }",
+        "}",
+        "const desk = new HoldNoticeDesk();"
+      ],
+      "show": [0, 2, 4, 5],
+      "panel": {
+        "kind": "values",
+        "items": ["stamp"]
+      },
+      "beats": [
+        {
+          "say": "まず、予約窓口の desk を作ります。",
+          "speech": "まず、予約窓口のデスクを作ります。",
+          "part": {
+            "line": 6,
+            "text": "new HoldNoticeDesk()"
+          },
+          "type": [6]
+        },
+        {
+          "say": "窓口を作るときに、番号発行役を用意します。",
+          "part": {
+            "line": 1,
+            "text": "new NoticeStamp()"
+          },
+          "type": [1]
+        },
+        {
+          "say": "作った発行役は stamp に入ります。",
+          "speech": "作った発行役はスタンプに入ります。",
+          "part": {
+            "line": 1,
+            "text": "stamp"
+          },
+          "set": {
+            "stamp": "番号発行役"
+          }
+        },
+        {
+          "say": "issue は stamp に発行を任せます。",
+          "speech": "イシューはスタンプに発行を任せます。",
+          "part": {
+            "line": 3,
+            "text": "this.stamp.nextCode()"
+          },
+          "type": [3]
+        }
+      ]
+    },
+    {
+      "id": "choose-stamp-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "同じ発行役に頼む行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "Note that inside a method body, it is still mandatory to access fields and other methods via this.."
+        }
+      ],
+      "code": [
+        "class HoldNoticeDesk {",
+        "  private readonly stamp = new NoticeStamp();",
+        "  issue(): string {",
+        "    return new NoticeStamp().nextCode(); // A",
+        "    return this.stamp.nextCode(); // B",
+        "    return \"R-01\"; // C",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 6, 7],
+      "think": 5,
+      "beats": [
+        {
+          "say": "同じ発行役に毎回頼む行はどれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "choose-stamp-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "答えと選択肢",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "Note that inside a method body, it is still mandatory to access fields and other methods via this.."
+        }
+      ],
+      "code": [
+        "class HoldNoticeDesk {",
+        "  private readonly stamp = new NoticeStamp();",
+        "  issue(): string {",
+        "    return new NoticeStamp().nextCode(); // A",
+        "    return this.stamp.nextCode(); // B",
+        "    return \"R-01\"; // C",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [4]
+        },
+        {
+          "say": "A は呼ぶたびに発行役を作ります。",
+          "speech": "エーは呼ぶたびに発行役を作ります。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は stamp に入っている発行役を使います。",
+          "speech": "ビーはスタンプに入っている発行役を使います。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は毎回 R-01 を返す行です。",
+          "speech": "シーは毎回アールゼロイチを返す行です。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-serial",
+      "kind": "code",
+      "role": "explain",
+      "title": "発行のたびに進む番号",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Addition assignment\tx += f()\tx = x + f()"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "Note that inside a method body, it is still mandatory to access fields and other methods via this.."
+        }
+      ],
+      "code": [
+        "class NoticeStamp {",
+        "  private serial = 0;",
+        "  nextCode(): string {",
+        "    this.serial += 1;",
+        "    const prefix = this.serial < 10 ? \"R-0\" : \"R-\";",
+        "    return `${prefix}${this.serial}`;",
+        "  }",
+        "}",
+        "const desk = new HoldNoticeDesk();",
+        "desk.issue();",
+        "desk.issue();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["serial"]
+      },
+      "beats": [
+        {
+          "say": "発行の前は、serial が 0 です。",
+          "speech": "発行の前は、シリアルがゼロです。",
+          "part": {
+            "line": 1,
+            "text": "serial = 0"
+          },
+          "set": {
+            "serial": "0"
+          }
+        },
+        {
+          "say": "一回目は、desk に発行を頼みます。",
+          "speech": "いっかいめは、デスクに発行を頼みます。",
+          "focus": [9]
+        },
+        {
+          "say": "発行役の番号が 0 から 1 に進みます。",
+          "speech": "発行役の番号がゼロからいちに進みます。",
+          "part": {
+            "line": 3,
+            "text": "+= 1"
+          },
+          "calc": {
+            "on": "serial",
+            "expr": "0 + 1",
+            "result": "1"
+          }
+        },
+        {
+          "say": "二回目も、同じ desk に頼みます。",
+          "speech": "にかいめも、同じデスクに頼みます。",
+          "focus": [10]
+        },
+        {
+          "say": "前の呼び出しで残った 1 から、2 に進みます。",
+          "speech": "前の呼び出しで残ったいちから、にに進みます。",
+          "part": {
+            "line": 3,
+            "text": "+= 1"
+          },
+          "calc": {
+            "on": "serial",
+            "expr": "1 + 1",
+            "result": "2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "issued-notices",
+      "kind": "code",
+      "role": "apply",
+      "title": "二枚の控え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        }
+      ],
+      "code": ["const desk = new HoldNoticeDesk();", "desk.issue();", "desk.issue();"],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "desk.issue()",
+            "result": "R-01",
+            "note": "一回目"
+          },
+          {
+            "call": "desk.issue()",
+            "result": "R-02",
+            "note": "二回目"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "一回目の戻り値は R-01 です。",
+          "speech": "いっかいめの戻り値はアールゼロイチです。",
+          "focus": [1],
+          "row": [0]
+        },
+        {
+          "say": "二回目の戻り値は R-02 です。",
+          "speech": "にかいめの戻り値はアールゼロニです。",
+          "focus": [2],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`WeekendHours` の `override closingHour()` で `super.closingHour() + 1` と書き、親の `DeskHours` が返す閉館時刻 17 時を 18 時に延ばせる。",
+    "stuck": "週末の閉館時刻を決めるとき、通常の閉館時刻を子クラスにも書いてしまう。",
+    "points": ["子クラスのメソッドで super.メソッド名() を呼び、親の戻り値を計算に使います。"],
+    "leaveOut": ["子クラスのコンストラクタから super() を呼ぶ書き方"]
+  },
+  "summary": [
+    "子のメソッドから super で親の処理を呼びます。",
+    "通常は 17 時、週末は親の戻り値に 1 を足して 18 時です。"
+  ],
+  "scenes": [
+    {
+      "id": "weekday-closing",
+      "kind": "code",
+      "role": "example",
+      "title": "通常の閉館時刻",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        }
+      ],
+      "code": ["class DeskHours {", "  closingHour(): number {", "    return 17;", "  }", "}"],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["通常"]
+      },
+      "beats": [
+        {
+          "say": "町の図書室では、閉館時刻を closingHour で返します。",
+          "speech": "町の図書室では、閉館時刻をクロージングアワーで返します。",
+          "part": {
+            "line": 1,
+            "text": "closingHour"
+          }
+        },
+        {
+          "say": "通常の閉館時刻は 17 時です。",
+          "speech": "通常の閉館時刻はじゅうしちじです。",
+          "part": {
+            "line": 2,
+            "text": "17"
+          },
+          "set": {
+            "通常": "17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reuse-weekday",
+      "kind": "code",
+      "role": "syntax",
+      "title": "週末に親の処理を呼ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "You can use the super. syntax to access base class methods."
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "Using noImplicitOverride you can ensure that the sub-classes never go out of sync, by ensuring that functions which override include the keyword override."
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "console.log(0 + 1);"
+        }
+      ],
+      "code": [
+        "class DeskHours {",
+        "  closingHour(): number {",
+        "    return 17;",
+        "  }",
+        "}",
+        "class WeekendHours extends DeskHours {",
+        "  override closingHour(): number {",
+        "    return super.closingHour() + 1;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "週末の開館時間は WeekendHours で扱います。",
+          "speech": "週末の開館時間はウィークエンドアワーズで扱います。",
+          "part": {
+            "line": 5,
+            "text": "WeekendHours"
+          }
+        },
+        {
+          "say": "週末用に closingHour を上書きします。",
+          "speech": "週末用にクロージングアワーを上書きします。",
+          "part": {
+            "line": 6,
+            "text": "override closingHour"
+          }
+        },
+        {
+          "say": "super に続けて、呼びたいメソッドを書きます。",
+          "speech": "スーパーに続けて、呼びたいメソッドを書きます。",
+          "part": {
+            "line": 7,
+            "text": "super.closingHour()"
+          }
+        },
+        {
+          "say": "親から受け取った時刻に 1 を足します。",
+          "speech": "親から受け取った時刻にいちを足します。",
+          "part": {
+            "line": 7,
+            "text": "+ 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extend-closing-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "親を呼んで延長する行",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "You can use the super. syntax to access base class methods."
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "console.log(0 + 1);"
+        }
+      ],
+      "code": [
+        "class WeekendHours extends DeskHours {",
+        "  override closingHour(): number {",
+        "    // A",
+        "    return super.closingHour();",
+        "    // B",
+        "    return super.closingHour() + 1;",
+        "    // C",
+        "    return 17 + 1;",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 8, 9],
+      "think": 5,
+      "beats": [
+        {
+          "say": "親の処理を使って閉館を 1 時間延ばす行はどれですか。",
+          "speech": "親の処理を使って閉館をいちじかん延ばす行はどれですか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "extend-closing-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "親を呼んで延長する行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "You can use the super. syntax to access base class methods."
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "console.log(0 + 1);"
+        }
+      ],
+      "code": [
+        "class WeekendHours extends DeskHours {",
+        "  override closingHour(): number {",
+        "    // A",
+        "    return super.closingHour();",
+        "    // B",
+        "    return super.closingHour() + 1;",
+        "    // C",
+        "    return 17 + 1;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [5]
+        },
+        {
+          "say": "A は、親の戻り値をそのまま返します。",
+          "speech": "エーは、親の戻り値をそのまま返します。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            },
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、親の戻り値に 1 を足して返します。",
+          "speech": "ビーは、親の戻り値にいちを足して返します。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C の 17 は、ここで直接指定した値です。",
+          "speech": "シーのじゅうななは、ここで直接指定した値です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "follow-super-call",
+      "kind": "code",
+      "role": "explain",
+      "title": "親の値から週末の時刻へ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "You can use the super. syntax to access base class methods."
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "console.log(0 + 1);"
+        }
+      ],
+      "code": [
+        "class DeskHours {",
+        "  closingHour(): number {",
+        "    return 17;",
+        "  }",
+        "}",
+        "class WeekendHours extends DeskHours {",
+        "  override closingHour(): number {",
+        "    return super.closingHour() + 1;",
+        "  }",
+        "}",
+        "new WeekendHours().closingHour();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["親の戻り値", "週末の戻り値"]
+      },
+      "beats": [
+        {
+          "say": "週末の値で closingHour を呼びます。",
+          "speech": "週末の値でクロージングアワーを呼びます。",
+          "part": {
+            "line": 10,
+            "text": "closingHour()"
+          }
+        },
+        {
+          "say": "super の呼び出しは、親のメソッドに進みます。",
+          "speech": "スーパーの呼び出しは、親のメソッドに進みます。",
+          "part": {
+            "line": 7,
+            "text": "super.closingHour()"
+          },
+          "focus": [1, 7]
+        },
+        {
+          "say": "親のメソッドは 17 を返します。",
+          "speech": "親のメソッドはじゅうななを返します。",
+          "part": {
+            "line": 2,
+            "text": "return 17"
+          },
+          "set": {
+            "親の戻り値": "17"
+          }
+        },
+        {
+          "say": "週末は、そこに 1 を足した 18 を返します。",
+          "speech": "週末は、そこにいちを足したじゅうはちを返します。",
+          "part": {
+            "line": 7,
+            "text": "+ 1"
+          },
+          "calc": {
+            "on": "週末の戻り値",
+            "expr": "17 + 1",
+            "result": "18"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-closing-hours",
+      "kind": "code",
+      "role": "apply",
+      "title": "通常と週末の閉館時刻",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "You can use the super. syntax to access base class methods."
+        }
+      ],
+      "code": ["new DeskHours().closingHour();", "new WeekendHours().closingHour();"],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "new DeskHours().closingHour()",
+            "result": "17"
+          },
+          {
+            "call": "new WeekendHours().closingHour()",
+            "result": "18"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "通常の値では、親の処理で 17 時になります。",
+          "speech": "通常の値では、親の処理でじゅうしちじになります。",
+          "focus": [0],
+          "row": [0]
+        },
+        {
+          "say": "週末の値では、延長した 18 時になります。",
+          "speech": "週末の値では、延長したじゅうはちじになります。",
+          "focus": [1],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

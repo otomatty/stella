@@ -1,0 +1,408 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`ReturnSlipDesk` の `collectSlip(12)` で控え番号 12 があることを確かめ、`collected` を `true` にして控えの棚番号 `\"B2\"` を返せる。",
+    "stuck": "棚番号を返すときに受け取り済みの印を付け忘れる。",
+    "points": ["find で見つけた控えの collected を変えると、配列の控えに印が残ります。"],
+    "leaveOut": ["控えをコピーして返す実装"]
+  },
+  "summary": [
+    "find で控え番号が一致する要素を探します。",
+    "控えがあれば collected を true にします。",
+    "同じ控えを読み直すと、付けた印が残っています。"
+  ],
+  "scenes": [
+    {
+      "id": "desk-slip",
+      "kind": "code",
+      "role": "example",
+      "title": "控えの棚と印",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
+          "quote": "初期化子はフィールド名の右に= 値と書きます。初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        }
+      ],
+      "code": [
+        "class ReturnSlipDesk {",
+        "  private readonly slips: ReturnSlip[] = [",
+        "    { code: 12, shelf: \"B2\", collected: false },",
+        "  ];",
+        "}",
+        "const desk = new ReturnSlipDesk();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["棚", "collected"]
+      },
+      "beats": [
+        {
+          "say": "控え番号 12 の棚は B2 です。",
+          "speech": "控え番号じゅうにの棚はビーにです。",
+          "part": {
+            "line": 2,
+            "text": "shelf: \"B2\""
+          },
+          "set": {
+            "棚": "\"B2\""
+          }
+        },
+        {
+          "say": "まだ受け取っていないので、印は false です。",
+          "speech": "まだ受け取っていないので、印はフォルスです。",
+          "part": {
+            "line": 2,
+            "text": "collected: false"
+          },
+          "set": {
+            "collected": "false"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mark-found-slip",
+      "kind": "code",
+      "role": "syntax",
+      "title": "見つけた控えに印",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "The first element in the array that satisfies the provided testing function. Otherwise, undefined is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If an expression evaluates to an object, then the left-hand side of an assignment expression may make assignments to properties of that expression."
+        }
+      ],
+      "code": [
+        "  collectSlip(code: number): string | undefined {",
+        "    const slip = this.slips.find(",
+        "      (entry) => entry.code === code,",
+        "    );",
+        "    if (slip === undefined) return undefined;",
+        "    slip.collected = true;",
+        "    return slip.shelf;",
+        "  }"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["slip", "collected", "配列の印", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "find で、控え番号が一致する要素を探します。",
+          "speech": "ファインドで、控え番号が一致する要素を探します。",
+          "part": {
+            "line": 2,
+            "text": "entry.code === code"
+          }
+        },
+        {
+          "say": "番号 12 が見つかると、slip にその控えが入ります。",
+          "speech": "番号じゅうにが見つかると、スリップにその控えが入ります。",
+          "part": {
+            "line": 1,
+            "text": "const slip"
+          },
+          "set": {
+            "slip": "12 の控え"
+          }
+        },
+        {
+          "say": "控えが無いときは、ここで undefined を返します。",
+          "speech": "控えが無いときは、ここでアンディファインドを返します。",
+          "part": {
+            "line": 4,
+            "text": "return undefined"
+          }
+        },
+        {
+          "say": "見つけた控えの collected を true にします。",
+          "speech": "見つけた控えのコレクテッドをトゥルーにします。",
+          "part": {
+            "line": 5,
+            "text": "slip.collected = true"
+          },
+          "set": {
+            "collected": "true"
+          }
+        },
+        {
+          "say": "配列の中の同じ控えにも、受け取り済みの印が残ります。",
+          "part": {
+            "line": 5,
+            "text": "slip.collected"
+          },
+          "set": {
+            "配列の印": "true"
+          }
+        },
+        {
+          "say": "最後に、控えに記録された棚 B2 を返します。",
+          "speech": "最後に、控えに記録された棚ビーにを返します。",
+          "part": {
+            "line": 6,
+            "text": "slip.shelf"
+          },
+          "set": {
+            "戻り値": "\"B2\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-collected-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "受け取り済みにする行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "The first element in the array that satisfies the provided testing function. Otherwise, undefined is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If an expression evaluates to an object, then the left-hand side of an assignment expression may make assignments to properties of that expression."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        }
+      ],
+      "code": [
+        "if (slip === undefined) return undefined;",
+        "// A  slip.collected = true;",
+        "// B  slip.collected = false;",
+        "// C  slip.shelf;"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "控えに受け取り済みの印を付ける行はどれですか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "choose-collected-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "受け取り済みにする行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "The first element in the array that satisfies the provided testing function. Otherwise, undefined is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If an expression evaluates to an object, then the left-hand side of an assignment expression may make assignments to properties of that expression."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
+        }
+      ],
+      "code": [
+        "if (slip === undefined) return undefined;",
+        "// A  slip.collected = true;",
+        "// B  slip.collected = false;",
+        "// C  slip.shelf;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [1]
+        },
+        {
+          "say": "A は、見つけた控えの印を true にします。",
+          "speech": "エーは、見つけた控えの印をトゥルーにします。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、collected を未回収の false にします。",
+          "speech": "ビーは、コレクテッドを未回収のフォルスにします。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は棚番号を読む式です。",
+          "speech": "シーは棚番号を読む式です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-current-mark",
+      "kind": "code",
+      "role": "apply",
+      "title": "印を読み直す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "The first element in the array that satisfies the provided testing function. Otherwise, undefined is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The optional chaining syntax (?.) performs the chained operation on an object if it is defined and non-null, and otherwise short-circuits the operation and returns undefined."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns expr1 if it is neither null nor undefined; otherwise, returns expr2."
+        }
+      ],
+      "code": [
+        "const desk = new ReturnSlipDesk();",
+        "const before = desk.isCollected(12);",
+        "const shelf = desk.collectSlip(12);",
+        "const after = desk.isCollected(12);",
+        "  isCollected(code: number): boolean {",
+        "    return this.slips.find(",
+        "      (entry) => entry.code === code,",
+        "    )?.collected ?? false;",
+        "  }"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "isCollected(12)",
+            "result": "false"
+          },
+          {
+            "call": "collectSlip(12)",
+            "result": "\"B2\""
+          },
+          {
+            "call": "isCollected(12)",
+            "result": "true"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "受け取り前に読むと、まだ false です。",
+          "speech": "受け取り前に読むと、まだフォルスです。",
+          "focus": [1],
+          "row": [0]
+        },
+        {
+          "say": "受け取りを記録すると、棚 B2 を返します。",
+          "speech": "受け取りを記録すると、棚ビーにを返します。",
+          "focus": [2],
+          "row": [1]
+        },
+        {
+          "say": "確認するメソッドも、控え番号で探し直します。",
+          "part": {
+            "line": 6,
+            "text": "entry.code === code"
+          }
+        },
+        {
+          "say": "同じ控えの印を読むと、今度は true です。",
+          "speech": "同じ控えの印を読むと、今度はトゥルーです。",
+          "focus": [3],
+          "row": [2]
+        }
+      ]
+    },
+    {
+      "id": "missing-slip",
+      "kind": "code",
+      "role": "apply",
+      "title": "控えが見つからないとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-find-20261205",
+          "quote": "The first element in the array that satisfies the provided testing function. Otherwise, undefined is returned."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "If an expression evaluates to an object, then the left-hand side of an assignment expression may make assignments to properties of that expression."
+        }
+      ],
+      "code": [
+        "const missing = desk.collectSlip(99);",
+        "    const slip = this.slips.find(",
+        "      (entry) => entry.code === code,",
+        "    );",
+        "    if (slip === undefined) return undefined;",
+        "    slip.collected = true;",
+        "    return slip.shelf;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["slip", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "控え番号 99 で照合します。",
+          "speech": "控え番号きゅうじゅうきゅうで照合します。",
+          "part": {
+            "line": 0,
+            "text": "99"
+          }
+        },
+        {
+          "say": "一致する控えが無いので、find は undefined を返します。",
+          "speech": "一致する控えが無いので、ファインドはアンディファインドを返します。",
+          "part": {
+            "line": 1,
+            "text": "find"
+          },
+          "set": {
+            "slip": "undefined"
+          }
+        },
+        {
+          "say": "collectSlip の戻り値も undefined です。",
+          "speech": "コレクトスリップの戻り値もアンディファインドです。",
+          "part": {
+            "line": 4,
+            "text": "return undefined"
+          },
+          "set": {
+            "戻り値": "undefined"
+          }
+        }
+      ]
+    }
+  ]
+}

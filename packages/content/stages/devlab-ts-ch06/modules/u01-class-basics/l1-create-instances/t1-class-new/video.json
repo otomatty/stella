@@ -88,6 +88,10 @@
         {
           "ref": "SRC-mdn-js-comparison-20261119",
           "quote": "Returns true if the operands are equal and of the same type."
+        },
+        {
+          "ref": "SRC-mdn-js-strict-equality",
+          "quote": "両方のオペランドがオブジェクトである場合、同じオブジェクトを指している場合に限り true を返します。"
         }
       ],
       "code": [
@@ -196,8 +200,8 @@
           "focus": [4, 5]
         },
         {
-          "say": "A は、作っておいた同じ窓口を左右で読みます。",
-          "speech": "エーは、作っておいた同じ窓口を左右で読みます。",
+          "say": "A は、作っておいた同じ窓口を左右で使います。",
+          "speech": "エーは、作っておいた同じ窓口を左右で使います。",
           "focus": [2, 3],
           "mark": [
             {
@@ -249,6 +253,10 @@
         {
           "ref": "SRC-mdn-js-comparison-20261119",
           "quote": "You can use the new operator to create an instance of a user-defined object type or of one of the built-in object types."
+        },
+        {
+          "ref": "SRC-mdn-js-strict-equality",
+          "quote": "両方のオペランドがオブジェクトである場合、同じオブジェクトを指している場合に限り true を返します。"
         }
       ],
       "code": [
@@ -302,6 +310,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "e612de7f53b03d32f292963eace6b227791a92082311b207bdf0ef6efe55a798"
+    "sayHash": "4ffea2969e260733be13f9ce9656e143e7c067b24889e4deeb20855b51f6dcff"
   }
 }

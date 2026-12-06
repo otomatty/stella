@@ -1,0 +1,397 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`hours instanceof WeekendHours` で土日の開館時間を見分け、土日の値を渡した場合に `\"週末枠\"` を返せる。",
+    "stuck": "親の型で受け取った値のうち、土日の開館時間だけに週末枠を付けたい。",
+    "points": [
+      "instanceof の右に子クラス名を書き、受け取った値がそのクラスのインスタンスかを調べます。"
+    ],
+    "leaveOut": ["プロトタイプをたどる仕組み"]
+  },
+  "summary": [
+    "親の型で通常と週末の値を受け取ります。",
+    "instanceof で WeekendHours を調べ、週末枠を付けます。"
+  ],
+  "scenes": [
+    {
+      "id": "receive-desk-hours",
+      "kind": "code",
+      "role": "example",
+      "title": "受付が受け取る開館時間",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "Remember that it’s very common (and always legal!) to refer to a derived class instance through a base class reference:"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "class Child extends Parent {}\nconst child = new Child();\nconsole.log(child instanceof Parent);\ntrue"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "You can use the super. syntax to access base class methods."
+        }
+      ],
+      "code": [
+        "class DeskHours {",
+        "  closingHour(): number {",
+        "    return 17;",
+        "  }",
+        "}",
+        "class WeekendHours extends DeskHours {",
+        "  override closingHour(): number {",
+        "    return super.closingHour() + 1;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "受付では、通常の開館時間を DeskHours で扱います。",
+          "speech": "受付では、通常の開館時間をデスクアワーズで扱います。",
+          "part": {
+            "line": 0,
+            "text": "DeskHours"
+          }
+        },
+        {
+          "say": "土日の WeekendHours は DeskHours を継承します。",
+          "speech": "土日のウィークエンドアワーズはデスクアワーズを継承します。",
+          "part": {
+            "line": 5,
+            "text": "extends DeskHours"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-weekend-class",
+      "kind": "code",
+      "role": "syntax",
+      "title": "土日の値を調べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "instanceof演算子は、特定のオブジェクトがクラスのインスタンスかをチェックするJavaScriptの演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "console.log(a instanceof ClassA);\ntrue\nconsole.log(a instanceof ClassB);\nfalse"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "return a === b ? 0 : a > b ? 1 : -1;"
+        }
+      ],
+      "code": [
+        "function slotLabel(hours: DeskHours): string {",
+        "  return hours instanceof WeekendHours",
+        "    ? \"週末枠\"",
+        "    : \"通常枠\";",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "どちらも同じ引数 hours で受け取れます。",
+          "speech": "どちらも同じ引数アワーズで受け取れます。",
+          "part": {
+            "line": 0,
+            "text": "hours: DeskHours"
+          }
+        },
+        {
+          "say": "instanceof の左には、調べたい値 hours を置きます。",
+          "speech": "インスタンスオブの左には、調べたい値アワーズを置きます。",
+          "part": {
+            "line": 1,
+            "text": "hours"
+          }
+        },
+        {
+          "say": "右には、自分で定義した WeekendHours を置きます。",
+          "speech": "右には、自分で定義したウィークエンドアワーズを置きます。",
+          "part": {
+            "line": 1,
+            "text": "WeekendHours"
+          }
+        },
+        {
+          "say": "判定が true なら「週末枠」を返します。",
+          "speech": "判定がトゥルーなら、週末枠を返します。",
+          "part": {
+            "line": 2,
+            "text": "\"週末枠\""
+          }
+        },
+        {
+          "say": "判定が false なら「通常枠」を返します。",
+          "speech": "判定がフォールスなら、通常枠を返します。",
+          "part": {
+            "line": 3,
+            "text": "\"通常枠\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-weekend-test-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "週末枠を付ける条件",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "console.log(a instanceof ClassA);\ntrue\nconsole.log(a instanceof ClassB);\nfalse"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "class Child extends Parent {}\nconst child = new Child();\nconsole.log(child instanceof Parent);\ntrue"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "instanceof演算子の結果を反転させる場合は、値 instanceof クラス名の句全体をカッコで囲った上で、否定演算子!を先頭につける必要があります。"
+        }
+      ],
+      "code": [
+        "// slotLabel の引数は hours: DeskHours",
+        "// A",
+        "hours instanceof WeekendHours",
+        "// B",
+        "hours instanceof DeskHours",
+        "// C",
+        "!(hours instanceof WeekendHours)"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "土日の値を見分ける条件はどれですか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-weekend-test-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "週末枠を付ける条件の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "console.log(a instanceof ClassA);\ntrue\nconsole.log(a instanceof ClassB);\nfalse"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "class Child extends Parent {}\nconst child = new Child();\nconsole.log(child instanceof Parent);\ntrue"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "instanceof演算子の結果を反転させる場合は、値 instanceof クラス名の句全体をカッコで囲った上で、否定演算子!を先頭につける必要があります。"
+        }
+      ],
+      "code": [
+        "// slotLabel の引数は hours: DeskHours",
+        "// A",
+        "hours instanceof WeekendHours",
+        "// B",
+        "hours instanceof DeskHours",
+        "// C",
+        "!(hours instanceof WeekendHours)"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [2]
+        },
+        {
+          "say": "A は、土日の値で true になります。",
+          "speech": "エーは、土日の値でトゥルーになります。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、通常の値も土日の値も true になります。",
+          "speech": "ビーは、通常の値も土日の値もトゥルーになります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、判定を反転するので通常の値で true になります。",
+          "speech": "シーは、判定を反転するので通常の値でトゥルーになります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trace-slot-label",
+      "kind": "code",
+      "role": "explain",
+      "title": "二つの値で条件を追う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "console.log(a instanceof ClassA);\ntrue\nconsole.log(a instanceof ClassB);\nfalse"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "return a === b ? 0 : a > b ? 1 : -1;"
+        }
+      ],
+      "code": [
+        "function slotLabel(hours: DeskHours): string {",
+        "  return hours instanceof WeekendHours",
+        "    ? \"週末枠\"",
+        "    : \"通常枠\";",
+        "}",
+        "slotLabel(new DeskHours());",
+        "const weekend = new WeekendHours();",
+        "slotLabel(weekend);"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["hours", "判定", "戻り値"]
+      },
+      "beats": [
+        {
+          "say": "通常の値を渡します。",
+          "part": {
+            "line": 5,
+            "text": "new DeskHours()"
+          },
+          "set": {
+            "hours": "DeskHours",
+            "判定": "​",
+            "戻り値": "​"
+          }
+        },
+        {
+          "say": "通常の値では判定は false です。",
+          "speech": "通常の値では判定はフォールスです。",
+          "part": {
+            "line": 1,
+            "text": "instanceof WeekendHours"
+          },
+          "set": {
+            "判定": "false"
+          }
+        },
+        {
+          "say": "この呼び出しは「通常枠」を返します。",
+          "part": {
+            "line": 3,
+            "text": "\"通常枠\""
+          },
+          "set": {
+            "戻り値": "通常枠"
+          }
+        },
+        {
+          "say": "今度は土日の値を渡します。",
+          "part": {
+            "line": 7,
+            "text": "weekend"
+          },
+          "set": {
+            "hours": "WeekendHours",
+            "判定": "​",
+            "戻り値": "​"
+          }
+        },
+        {
+          "say": "土日の値では判定は true です。",
+          "speech": "土日の値では判定はトゥルーです。",
+          "part": {
+            "line": 1,
+            "text": "instanceof WeekendHours"
+          },
+          "set": {
+            "判定": "true"
+          }
+        },
+        {
+          "say": "この呼び出しは「週末枠」を返します。",
+          "part": {
+            "line": 2,
+            "text": "\"週末枠\""
+          },
+          "set": {
+            "戻り値": "週末枠"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weekend-is-also-desk-hours",
+      "kind": "code",
+      "role": "apply",
+      "title": "土日の値で親も調べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "class Child extends Parent {}\nconst child = new Child();\nconsole.log(child instanceof Parent);\ntrue"
+        }
+      ],
+      "code": [
+        "const weekend = new WeekendHours();",
+        "weekend instanceof WeekendHours;",
+        "weekend instanceof DeskHours;"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "weekend instanceof WeekendHours",
+            "result": "true"
+          },
+          {
+            "call": "weekend instanceof DeskHours",
+            "result": "true"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "土日の値を weekend に入れます。",
+          "speech": "土日の値をウィークエンドに入れます。",
+          "part": {
+            "line": 0,
+            "text": "new WeekendHours()"
+          }
+        },
+        {
+          "say": "子クラスで調べると true です。",
+          "speech": "子クラスで調べるとトゥルーです。",
+          "focus": [1],
+          "row": [0]
+        },
+        {
+          "say": "親クラスでも true です。",
+          "speech": "親クラスでもトゥルーです。",
+          "focus": [2],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

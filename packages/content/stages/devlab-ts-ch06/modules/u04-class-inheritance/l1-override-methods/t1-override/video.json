@@ -1,0 +1,307 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`QuietBooth` の `override maxMinutes(): number` で、`BoothUse` の 60 分を 30 分に上書きできる。",
+    "stuck": "静かなブースだけ利用時間を変えるとき、親と同じ名前で子の処理をどう書くか迷う。",
+    "points": ["親と同じメソッド名の前に override を書き、子の値で呼んだときの処理を変えます。"],
+    "leaveOut": ["親のメソッドを子から明示的に呼ぶ書き方", "上書きできる型の詳しい条件"]
+  },
+  "summary": [
+    "親と同じメソッド名の前に override を書きます。",
+    "呼び出したブースに応じて、上限が変わります。"
+  ],
+  "scenes": [
+    {
+      "id": "regular-booth",
+      "kind": "code",
+      "role": "example",
+      "title": "通常のブースは60分",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        }
+      ],
+      "code": [
+        "class BoothUse {",
+        "  maxMinutes(): number {",
+        "    return 60;",
+        "  }",
+        "}",
+        "new BoothUse().maxMinutes();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["上限"]
+      },
+      "beats": [
+        {
+          "say": "図書室の受付では、ブースの利用時間を調べます。",
+          "focus": [0]
+        },
+        {
+          "say": "上限を調べるメソッドは maxMinutes です。",
+          "speech": "上限を調べるメソッドはマックスミニッツです。",
+          "part": {
+            "line": 1,
+            "text": "maxMinutes"
+          }
+        },
+        {
+          "say": "通常のブースの上限は 60 分です。",
+          "speech": "通常のブースの上限はろくじゅっぷんです。",
+          "part": {
+            "line": 2,
+            "text": "60"
+          },
+          "set": {
+            "上限": "60 分"
+          }
+        },
+        {
+          "say": "静かなブースだけ、上限を 30 分にするにはどう書きますか。",
+          "speech": "静かなブースだけ、上限をさんじゅっぷんにするにはどう書きますか。",
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "write-quiet-booth",
+      "kind": "code",
+      "role": "syntax",
+      "title": "子で上限を変える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-class-inheritance",
+          "quote": "JavaScriptのクラスも他のクラスを持つ言語と同じように、extendsキーワードで継承ができます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "class Derived extends Base {\n  greet(name?: string) {\n    if (name === undefined) {\n      super.greet();\n    } else {\n      console.log(`Hello, ${name.toUpperCase()}`);\n    }\n  }\n}"
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "Using noImplicitOverride you can ensure that the sub-classes never go out of sync, by ensuring that functions which override include the keyword override."
+        }
+      ],
+      "code": [
+        "class BoothUse {",
+        "  maxMinutes(): number {",
+        "    return 60;",
+        "  }",
+        "}",
+        "class QuietBooth extends BoothUse {",
+        "  override maxMinutes(): number {",
+        "    return 30;",
+        "  }",
+        "}"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "QuietBooth は BoothUse を継承します。",
+          "speech": "クワイエットブースはブースユースを継承します。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "extends BoothUse"
+          }
+        },
+        {
+          "say": "子にも同じ名前の maxMinutes を書きます。",
+          "speech": "子にも同じ名前のマックスミニッツを書きます。",
+          "type": [6, 7, 8, 9],
+          "focus": [1, 6]
+        },
+        {
+          "say": "子のメソッドは 30 を返します。",
+          "speech": "子のメソッドはさんじゅうを返します。",
+          "part": {
+            "line": 7,
+            "text": "30"
+          }
+        },
+        {
+          "say": "子の処理で上書きする印が override です。",
+          "speech": "子の処理で上書きする印がオーバーライドです。",
+          "part": {
+            "line": 6,
+            "text": "override"
+          },
+          "term": {
+            "text": "override",
+            "ruby": "オーバーライド",
+            "note": "親のメソッドを上書き"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-override-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "上限を変える宣言",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "Using noImplicitOverride you can ensure that the sub-classes never go out of sync, by ensuring that functions which override include the keyword override."
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "The following example has noImplicitOverride enabled, and you can see the error received when override is missing:"
+        }
+      ],
+      "code": [
+        "class QuietBooth extends BoothUse {",
+        "  // noImplicitOverride: true",
+        "  override maxMinutes(): number { return 30; } // A",
+        "  maxMinutes(): number { return 30; } // B",
+        "  override maxMinutes(): number { return 60; } // C",
+        "}"
+      ],
+      "show": [0, 1, 5],
+      "think": 5,
+      "beats": [
+        {
+          "say": "課題では noImplicitOverride が有効です。",
+          "speech": "課題ではノーインプリシットオーバーライドが有効です。",
+          "part": {
+            "line": 1,
+            "text": "noImplicitOverride: true"
+          }
+        },
+        {
+          "say": "この設定で、子の上限を 30 分にする行はどれですか。",
+          "speech": "この設定で、子の上限をさんじゅっぷんにする行はどれですか。",
+          "type": [2, 3, 4]
+        }
+      ]
+    },
+    {
+      "id": "choose-override-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "上限を変える宣言の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "Using noImplicitOverride you can ensure that the sub-classes never go out of sync, by ensuring that functions which override include the keyword override."
+        },
+        {
+          "ref": "SRC-typescriptlang-tsconfig-noimplicitoverride-20261206",
+          "quote": "The following example has noImplicitOverride enabled, and you can see the error received when override is missing:"
+        }
+      ],
+      "code": [
+        "class QuietBooth extends BoothUse {",
+        "  // noImplicitOverride: true",
+        "  override maxMinutes(): number { return 30; } // A",
+        "  maxMinutes(): number { return 30; } // B",
+        "  override maxMinutes(): number { return 60; } // C",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "speech": "答えはエーです。",
+          "focus": [2]
+        },
+        {
+          "say": "A は override を付けて、30 を返します。",
+          "speech": "エーはオーバーライドを付けて、さんじゅうを返します。",
+          "part": {
+            "line": 2,
+            "text": "return 30"
+          },
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は override がないため、型エラーになります。",
+          "speech": "ビーはオーバーライドがないため、かたエラーになります。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は上書きしますが、上限は 60 分のままです。",
+          "speech": "シーは上書きしますが、上限はろくじゅっぷんのままです。",
+          "part": {
+            "line": 4,
+            "text": "return 60"
+          },
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-booth-limits",
+      "kind": "code",
+      "role": "apply",
+      "title": "二つの上限を比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "class Derived extends Base {\n  greet(name?: string) {\n    if (name === undefined) {\n      super.greet();\n    } else {\n      console.log(`Hello, ${name.toUpperCase()}`);\n    }\n  }\n}\nconst d = new Derived();\nd.greet();\nd.greet(\"reader\");"
+        }
+      ],
+      "code": [
+        "class BoothUse {",
+        "  maxMinutes(): number {",
+        "    return 60;",
+        "  }",
+        "}",
+        "class QuietBooth extends BoothUse {",
+        "  override maxMinutes(): number {",
+        "    return 30;",
+        "  }",
+        "}",
+        "new BoothUse().maxMinutes();",
+        "new QuietBooth().maxMinutes();"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "new BoothUse().maxMinutes()",
+            "result": "60"
+          },
+          {
+            "call": "new QuietBooth().maxMinutes()",
+            "result": "30"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "say": "通常のブースで呼び出すと、親の処理が 60 を返します。",
+          "speech": "通常のブースで呼び出すと、親の処理がろくじゅうを返します。",
+          "focus": [2, 10],
+          "row": [0]
+        },
+        {
+          "say": "静かなブースで呼び出すと、子の処理が 30 を返します。",
+          "speech": "静かなブースで呼び出すと、子の処理がさんじゅうを返します。",
+          "focus": [7, 11],
+          "row": [1]
+        }
+      ]
+    }
+  ]
+}

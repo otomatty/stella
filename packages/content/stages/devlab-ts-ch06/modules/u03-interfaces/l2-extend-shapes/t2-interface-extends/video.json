@@ -1,0 +1,335 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`ReservedLocation extends SeatLocation` に `reservedUntil: number` を足し、部屋 `\"R2\"` と期限の 18 時を持つ値を受け取れる。",
+    "stuck": "予約席に期限を足すとき、元の部屋コードをどこに書くか迷う。",
+    "points": ["extends で元の項目を引き継ぎ、新しいインターフェースに必要な項目を足します。"],
+    "leaveOut": ["継承した項目の型の変更", "複数のインターフェースの継承"]
+  },
+  "summary": [
+    "extends の後ろに元の型の名前を書きます。",
+    "元の項目を引き継いで、新しい項目を足します。",
+    "予約席の値には部屋コードと期限が入ります。"
+  ],
+  "scenes": [
+    {
+      "id": "room-for-reservation",
+      "kind": "code",
+      "role": "example",
+      "title": "通常の席と予約席",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "An interface declaration is another way to name an object type:"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "TypeScript is only concerned with the structure of the value we passed to printCoord - it only cares that it has the expected properties."
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  roomCode: string;",
+        "}",
+        "const seatLocation: SeatLocation = {",
+        "  roomCode: \"R2\",",
+        "};"
+      ],
+      "show": true,
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode"]
+      },
+      "beats": [
+        {
+          "say": "通常の閲覧席は SeatLocation 型で表せます。",
+          "speech": "通常の閲覧席はシートロケーションがたで表せます。",
+          "part": {
+            "line": 0,
+            "text": "SeatLocation"
+          }
+        },
+        {
+          "say": "部屋コードの型は文字列です。",
+          "part": {
+            "line": 1,
+            "text": "string"
+          }
+        },
+        {
+          "say": "この閲覧席の部屋コードは R2 です。",
+          "speech": "この閲覧席の部屋コードはアールツーです。",
+          "part": {
+            "line": 4,
+            "text": "\"R2\""
+          },
+          "set": {
+            "roomCode": "\"R2\""
+          }
+        },
+        {
+          "say": "予約席には、部屋コードに期限も足します。",
+          "focus": [1, 4]
+        }
+      ]
+    },
+    {
+      "id": "extend-room-shape",
+      "kind": "code",
+      "role": "syntax",
+      "title": "予約席に期限を足す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-interface-inheritance",
+          "quote": "TypeScriptでは、extendsキーワードを利用して定義済みのインターフェースを継承して、新たにインターフェースを定義することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-interface-inheritance",
+          "quote": "インターフェースを継承した場合、継承元のプロパティの型情報はすべて引き継がれます。新しくプロパティを追加することもできます"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  roomCode: string;",
+        "}",
+        "interface ReservedLocation",
+        "  extends SeatLocation {",
+        "  reservedUntil: number;",
+        "}"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "予約席の型を ReservedLocation と名付けます。",
+          "speech": "予約席の型をリザーブドロケーションと名付けます。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "ReservedLocation"
+          }
+        },
+        {
+          "say": "新しい型の名前のあとに extends を書きます。",
+          "speech": "新しい型の名前のあとにエクステンズを書きます。",
+          "type": [4, 6],
+          "part": {
+            "line": 4,
+            "text": "extends"
+          }
+        },
+        {
+          "say": "extends の後ろには元の型の名前を書きます。",
+          "speech": "エクステンズの後ろには元の型の名前を書きます。",
+          "part": {
+            "line": 4,
+            "text": "SeatLocation"
+          }
+        },
+        {
+          "say": "元の型から roomCode を引き継ぎます。",
+          "speech": "元の型からルームコードを引き継ぎます。",
+          "part": {
+            "line": 1,
+            "text": "roomCode: string"
+          }
+        },
+        {
+          "say": "波かっこの中に、数値の予約期限を足します。",
+          "type": [5],
+          "part": {
+            "line": 5,
+            "text": "reservedUntil: number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-reservation-fields-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "予約席に必要な項目",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-interface-inheritance",
+          "quote": "インターフェースを継承した場合、継承元のプロパティの型情報はすべて引き継がれます。新しくプロパティを追加することもできます"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-interface-inheritance",
+          "quote": "const studentA: Student = {\n  name: \"花子\",\n  age: 10,\n  grade: 3,\n};"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "TypeScript is only concerned with the structure of the value we passed to printCoord - it only cares that it has the expected properties."
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  roomCode: string;",
+        "}",
+        "interface ReservedLocation",
+        "  extends SeatLocation {",
+        "  reservedUntil: number;",
+        "}",
+        "{ reservedUntil: 18 } // A",
+        "{ roomCode: \"R2\" } // B",
+        "{ roomCode: \"R2\", reservedUntil: 18 } // C"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "think": 5,
+      "beats": [
+        {
+          "say": "予約席の型に渡せる値はどれですか。",
+          "type": [7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-reservation-fields-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "予約席に必要な項目の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-interface-inheritance",
+          "quote": "インターフェースを継承した場合、継承元のプロパティの型情報はすべて引き継がれます。新しくプロパティを追加することもできます"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-interface-inheritance",
+          "quote": "const studentA: Student = {\n  name: \"花子\",\n  age: 10,\n  grade: 3,\n};"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "TypeScript is only concerned with the structure of the value we passed to printCoord - it only cares that it has the expected properties."
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  roomCode: string;",
+        "}",
+        "interface ReservedLocation",
+        "  extends SeatLocation {",
+        "  reservedUntil: number;",
+        "}",
+        "{ reservedUntil: 18 } // A",
+        "{ roomCode: \"R2\" } // B",
+        "{ roomCode: \"R2\", reservedUntil: 18 } // C"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [9]
+        },
+        {
+          "say": "A は、引き継いだ部屋コードがありません。",
+          "speech": "エーは、引き継いだ部屋コードがありません。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、追加した予約期限がありません。",
+          "speech": "ビーは、追加した予約期限がありません。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、部屋コードと予約期限がそろっています。",
+          "speech": "シーは、部屋コードと予約期限がそろっています。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-reservation-fields",
+      "kind": "code",
+      "role": "apply",
+      "title": "部屋コードと期限を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-interface-inheritance",
+          "quote": "インターフェースを継承した場合、継承元のプロパティの型情報はすべて引き継がれます。新しくプロパティを追加することもできます"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-interface-inheritance",
+          "quote": "const studentA: Student = {\n  name: \"花子\",\n  age: 10,\n  grade: 3,\n};"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "bear.name;\nbear.honey;"
+        }
+      ],
+      "code": [
+        "interface SeatLocation {",
+        "  roomCode: string;",
+        "}",
+        "interface ReservedLocation",
+        "  extends SeatLocation {",
+        "  reservedUntil: number;",
+        "}",
+        "const reservation: ReservedLocation = {",
+        "  roomCode: \"R2\",",
+        "  reservedUntil: 18,",
+        "};",
+        "reservation.roomCode;",
+        "reservation.reservedUntil;"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "panel": {
+        "kind": "values",
+        "items": ["roomCode", "reservedUntil"]
+      },
+      "beats": [
+        {
+          "say": "予約席の値を ReservedLocation 型で受け取ります。",
+          "speech": "予約席の値をリザーブドロケーションがたで受け取ります。",
+          "type": [7, 8, 9, 10],
+          "part": {
+            "line": 7,
+            "text": ": ReservedLocation"
+          }
+        },
+        {
+          "say": "元の項目から、部屋コードの R2 を読み取れます。",
+          "speech": "元の項目から、部屋コードのアールツーを読み取れます。",
+          "type": [11],
+          "part": {
+            "line": 11,
+            "text": "roomCode"
+          },
+          "set": {
+            "roomCode": "\"R2\""
+          }
+        },
+        {
+          "say": "足した項目から、予約期限の 18 時を読み取れます。",
+          "speech": "足した項目から、予約期限のじゅうはちじを読み取れます。",
+          "type": [12],
+          "part": {
+            "line": 12,
+            "text": "reservedUntil"
+          },
+          "set": {
+            "reservedUntil": "18"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -175,6 +175,10 @@
       "title": "目印から棚番号を読む",
       "sources": [
         {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "const alice = new Person();"
+        },
+        {
           "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
           "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
         },

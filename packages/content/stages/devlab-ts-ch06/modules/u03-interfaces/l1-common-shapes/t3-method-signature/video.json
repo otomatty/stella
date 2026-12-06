@@ -1,0 +1,340 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`LoanPolicy` に `dueDay(checkoutDay: number): number` を宣言し、`StandardLoan` の `dueDay(3)` が 14 日後の 17 を返す形を確かめられる。",
+    "stuck": "メソッドの本体と、呼び出す側が読む型の宣言が混ざる。",
+    "points": ["インターフェースにメソッド名と引数・戻り値の型を書きます。"],
+    "leaveOut": ["異なる貸出ルールの配列", "日付の計算"]
+  },
+  "summary": [
+    "LoanPolicy に引数と戻り値の型を書きます。",
+    "StandardLoan の本体で貸出日に 14 を足します。"
+  ],
+  "scenes": [
+    {
+      "id": "standard-due-day",
+      "kind": "code",
+      "role": "example",
+      "title": "通常貸出の計算",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "greet(name: string): string { return `Hello, ${name}!`; }"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "class StandardLoan {",
+        "  dueDay(checkoutDay: number): number {",
+        "    return checkoutDay + 14;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室では、貸出日から返却期日を求めます。",
+          "part": {
+            "line": 1,
+            "text": "dueDay"
+          }
+        },
+        {
+          "say": "この例では、貸出日を数値で受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "checkoutDay: number"
+          }
+        },
+        {
+          "say": "通常貸出の計算では、貸出日に 14 を足します。",
+          "speech": "通常貸出の計算では、貸出日にじゅうよんを足します。",
+          "part": {
+            "line": 2,
+            "text": "+ 14"
+          }
+        },
+        {
+          "say": "受付側は、計算した期日を数値で受け取ります。",
+          "part": {
+            "line": 1,
+            "text": "): number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "declare-loan-method",
+      "kind": "code",
+      "role": "syntax",
+      "title": "呼び出しの形を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
+          "quote": "An interface declaration is another way to name an object type:"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-implementing-interfaces",
+          "quote": "interface Human { think(): void; } class Developer implements Human { think(): void {"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        }
+      ],
+      "code": ["interface LoanPolicy {", "  dueDay(checkoutDay: number): number;", "}"],
+      "show": [],
+      "beats": [
+        {
+          "say": "貸出ルールの形に LoanPolicy と名前を付けます。",
+          "speech": "貸出ルールの形にローンポリシーと名前を付けます。",
+          "type": [0, 2],
+          "part": {
+            "line": 0,
+            "text": "LoanPolicy"
+          }
+        },
+        {
+          "say": "波かっこの中に、呼び出すメソッド名を書きます。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "dueDay",
+            "note": "メソッド名"
+          }
+        },
+        {
+          "say": "引数の checkoutDay は、かっこの中で数値と指定します。",
+          "speech": "引数のチェックアウトデイは、かっこの中で数値と指定します。",
+          "part": {
+            "line": 1,
+            "text": "checkoutDay: number",
+            "note": "引数の型"
+          }
+        },
+        {
+          "say": "閉じかっこのあとに、戻り値の型を書きます。",
+          "part": {
+            "line": 1,
+            "text": "): number",
+            "note": "戻り値の型"
+          }
+        },
+        {
+          "say": "宣言は、セミコロンで終えます。",
+          "part": {
+            "line": 1,
+            "text": ";"
+          }
+        }
+      ]
+    },
+    {
+      "id": "choose-due-day-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "引数と戻り値の型",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-implementing-interfaces",
+          "quote": "interface Human { think(): void; } class Developer implements Human { think(): void {"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        }
+      ],
+      "code": [
+        "interface LoanPolicy {",
+        "// A",
+        "  dueDay(checkoutDay: string): number;",
+        "// B",
+        "  dueDay(checkoutDay: number): string;",
+        "// C",
+        "  dueDay(checkoutDay: number): number;",
+        "}"
+      ],
+      "show": [0, 7],
+      "beats": [
+        {
+          "say": "貸出日も期日も数値になる宣言はどれですか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "think": 5
+    },
+    {
+      "id": "choose-due-day-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "引数と戻り値の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-implementing-interfaces",
+          "quote": "interface Human { think(): void; } class Developer implements Human { think(): void {"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+        }
+      ],
+      "code": [
+        "interface LoanPolicy {",
+        "// A",
+        "  dueDay(checkoutDay: string): number;",
+        "// B",
+        "  dueDay(checkoutDay: number): string;",
+        "// C",
+        "  dueDay(checkoutDay: number): number;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [5, 6]
+        },
+        {
+          "say": "A は、貸出日を文字列で受け取ります。",
+          "speech": "エーは、貸出日を文字列で受け取ります。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            },
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ],
+          "part": {
+            "line": 2,
+            "text": "checkoutDay: string"
+          }
+        },
+        {
+          "say": "B は、期日を文字列で返す宣言です。",
+          "speech": "ビーは、期日を文字列で返す宣言です。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ],
+          "part": {
+            "line": 4,
+            "text": "): string"
+          }
+        },
+        {
+          "say": "C は、数値を受け取って数値を返す宣言です。",
+          "speech": "シーは、数値を受け取って数値を返す宣言です。",
+          "focus": [5, 6],
+          "part": {
+            "line": 6,
+            "text": "(checkoutDay: number): number"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calculate-standard-due",
+      "kind": "code",
+      "role": "apply",
+      "title": "貸出日から期日へ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
+          "quote": "You can use an implements clause to check that a class satisfies a particular interface. An error will be issued if a class fails to correctly implement it:"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-constructor",
+          "quote": "JavaScriptでコンストラクタに引数を渡す方法は、関数呼び出しの書き方とほぼ同じです。違いはnew演算子をつけることです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "code": [
+        "interface LoanPolicy {",
+        "  dueDay(checkoutDay: number): number;",
+        "}",
+        "class StandardLoan implements LoanPolicy {",
+        "  dueDay(checkoutDay: number): number {",
+        "    return checkoutDay + 14;",
+        "  }",
+        "}",
+        "const policy: LoanPolicy = new StandardLoan();",
+        "policy.dueDay(3);"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
+      "panel": {
+        "kind": "values",
+        "items": ["checkoutDay", "返却期日"]
+      },
+      "beats": [
+        {
+          "say": "StandardLoan が LoanPolicy の形を満たすか確かめます。",
+          "speech": "スタンダードローンがローンポリシーの形を満たすか確かめます。",
+          "part": {
+            "line": 3,
+            "text": "implements LoanPolicy"
+          }
+        },
+        {
+          "say": "通常貸出の値を LoanPolicy 型で受け取ります。",
+          "speech": "通常貸出の値をローンポリシー型で受け取ります。",
+          "type": [8],
+          "part": {
+            "line": 8,
+            "text": "policy: LoanPolicy"
+          }
+        },
+        {
+          "say": "受付から dueDay に貸出日の 3 を渡します。",
+          "speech": "受付からデューデイに貸出日のさんを渡します。",
+          "type": [9],
+          "part": {
+            "line": 9,
+            "text": "dueDay(3)"
+          }
+        },
+        {
+          "say": "渡した 3 が checkoutDay に入ります。",
+          "speech": "渡したさんがチェックアウトデイに入ります。",
+          "part": {
+            "line": 4,
+            "text": "checkoutDay"
+          },
+          "set": {
+            "checkoutDay": "3"
+          }
+        },
+        {
+          "say": "本体で 14 を足して、返却期日の 17 を返します。",
+          "speech": "本体でじゅうよんを足して、返却期日のじゅうななを返します。",
+          "part": {
+            "line": 5,
+            "text": "checkoutDay + 14"
+          },
+          "calc": {
+            "on": "返却期日",
+            "expr": "3 + 14",
+            "result": "17"
+          }
+        }
+      ]
+    }
+  ]
+}

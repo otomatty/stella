@@ -284,6 +284,10 @@
         {
           "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
           "quote": "Note that inside a method body, it is still mandatory to access fields and other methods via this.."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "In a plain function, the call to that function evaluates to the return value."
         }
       ],
       "code": [
@@ -332,8 +336,8 @@
           }
         },
         {
-          "say": "この値を minutesLeft の呼び出しに返します。",
-          "speech": "この値をミニッツレフトの呼び出しに返します。",
+          "say": "この値を minutesLeft の呼び出し元に返します。",
+          "speech": "この値をミニッツレフトの呼び出し元に返します。",
           "part": {
             "line": 12,
             "text": "minutesLeft()"
@@ -344,6 +348,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "554451c30d47a3300d7b68ca11bd826d1b8de91a0fa7cf3407eb1add70d2b295"
+    "sayHash": "f10898155dc974380c3d2962a1fe7436867f632592e0f494970768fe52b78b08"
   }
 }

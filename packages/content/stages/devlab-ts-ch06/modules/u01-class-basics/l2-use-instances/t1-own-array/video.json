@@ -123,8 +123,8 @@
           }
         },
         {
-          "say": "B2 は、一つ目のかごの配列に足します。",
-          "speech": "ビーにを、一つ目のかごの配列に足します。",
+          "say": "B2 を、一つ目のかごの配列に足します。",
+          "speech": "ビーにを、ひとつめのかごの配列に足します。",
           "part": {
             "line": 5,
             "text": "first.shelfCodes"
@@ -302,6 +302,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "c75ca9109629813563e41ba1a18939967cd05b8239d425ff6585a46a740911f4"
+    "sayHash": "12b2a7f993a6b486929f87d40c6f86749e7aaefba92e3ff4a672556704e2ed05"
   }
 }
