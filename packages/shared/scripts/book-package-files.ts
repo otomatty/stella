@@ -1,0 +1,293 @@
+import { randomUUID } from "node:crypto";
+import { lstat, mkdir, readFile, readdir, readlink, realpath, writeFile } from "node:fs/promises";
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import {
+  BOOK_PACKAGE_EXTENSION,
+  BOOK_PACKAGE_FORMAT,
+  BOOK_PACKAGE_LIMITS,
+  BOOK_PACKAGE_VERSION,
+  type BookPackage,
+  type BookParseResult,
+  isBookEntryId,
+  parseBookChapter,
+  parseBookPackage,
+  parseBookPackageText,
+} from "../src/books/book-package";
+import { renderBookPreview } from "../src/books/book-preview";
+
+function fileError(field: string, message: string): BookParseResult<never> {
+  return { ok: false, errors: [`${field}: ${message}`] };
+}
+
+function isMissing(error: unknown): boolean {
+  return error instanceof Error && "code" in error && error.code === "ENOENT";
+}
+
+export function isInside(parent: string, child: string): boolean {
+  const path = relative(parent, child);
+  return path !== ".." && !path.startsWith(`..${sep}`) && !isAbsolute(path);
+}
+
+async function resolvedWritePath(input: string): Promise<string> {
+  const path = resolve(input);
+  try {
+    return await realpath(path);
+  } catch (error) {
+    if (!isMissing(error)) return path;
+  }
+  const parent = dirname(path);
+  if (parent === path) return path;
+  // A dangling link can still redirect creation of a new file.
+  const target = await readlink(path).catch(() => null);
+  if (target !== null) return resolvedWritePath(resolve(parent, target));
+  return join(await resolvedWritePath(parent), basename(path));
+}
+
+export async function repositoryWriteError(repo: string, path: string): Promise<string | null> {
+  if (
+    isInside(repo, path) ||
+    isInside(await resolvedWritePath(repo), await resolvedWritePath(path))
+  ) {
+    return `${path}: STELLA のリポジトリの中には書き出せません。作業フォルダーはリポジトリの外に置いてください`;
+  }
+  return null;
+}
+
+export function bookPackageOutputPath(folder: string): string {
+  return join(folder, `${basename(folder)}${BOOK_PACKAGE_EXTENSION}`);
+}
+
+export function bookPreviewOutputPath(path: string): string {
+  const base = path.endsWith(BOOK_PACKAGE_EXTENSION)
+    ? path.slice(0, -BOOK_PACKAGE_EXTENSION.length)
+    : path;
+  return `${base}.stellabook.preview.md`;
+}
+
+function jsonText(input: unknown): string {
+  return `${JSON.stringify(input, null, 2)}\n`;
+}
+
+async function readText(path: string): Promise<BookParseResult<string>> {
+  try {
+    return { ok: true, value: await readFile(path, "utf8") };
+  } catch (error) {
+    return fileError(path, isMissing(error) ? "ファイルがありません" : "ファイルを読めません");
+  }
+}
+
+async function readJson(path: string): Promise<BookParseResult<unknown>> {
+  const result = await readText(path);
+  if (!result.ok) return result;
+  try {
+    return { ok: true, value: JSON.parse(result.value) };
+  } catch {
+    return fileError(path, "JSON として読めません");
+  }
+}
+
+async function writeText(path: string, text: string): Promise<BookParseResult<string>> {
+  try {
+    await writeFile(path, text);
+    return { ok: true, value: path };
+  } catch {
+    return fileError(path, "ファイルを書き出せません");
+  }
+}
+
+export async function newBookFolder(
+  folder: string,
+  title: string,
+): Promise<BookParseResult<string>> {
+  const path = join(folder, "book.json");
+  const { minTextLength, maxTitleLength } = BOOK_PACKAGE_LIMITS;
+  const trimmedTitle = title.trim();
+  if (trimmedTitle.length < minTextLength || trimmedTitle.length > maxTitleLength) {
+    return fileError(`${path}.title`, `${minTextLength}〜${maxTitleLength} 文字で指定してください`);
+  }
+  try {
+    await lstat(path);
+    return fileError(path, "すでにあります");
+  } catch (error) {
+    if (!isMissing(error)) return fileError(path, "ファイルを確認できません");
+  }
+  try {
+    await mkdir(join(folder, "chapters"), { recursive: true });
+    const metadata = {
+      format: BOOK_PACKAGE_FORMAT,
+      version: BOOK_PACKAGE_VERSION,
+      id: randomUUID(),
+      title: trimmedTitle,
+      chapters: [],
+    };
+    await writeFile(path, jsonText(metadata), { flag: "wx" });
+    return { ok: true, value: path };
+  } catch (error) {
+    const exists =
+      error instanceof Error &&
+      "code" in error &&
+      error.code === "EEXIST" &&
+      "path" in error &&
+      error.path === path;
+    return fileError(path, exists ? "すでにあります" : "作業フォルダーを準備できません");
+  }
+}
+
+export async function packBookFolder(
+  folder: string,
+  output = bookPackageOutputPath(folder),
+): Promise<BookParseResult<{ path: string; book: BookPackage }>> {
+  const bookPath = join(folder, "book.json");
+  const chapterDir = join(folder, "chapters");
+  const destination = await resolvedWritePath(output);
+  if (
+    relative(bookPath, output) === "" ||
+    isInside(chapterDir, output) ||
+    relative(await resolvedWritePath(bookPath), destination) === "" ||
+    isInside(await resolvedWritePath(chapterDir), destination)
+  ) {
+    return fileError(output, "作業フォルダーの book.json と chapters には書き出せません");
+  }
+  const metadata = await readJson(bookPath);
+  if (!metadata.ok) return metadata;
+  if (
+    typeof metadata.value !== "object" ||
+    metadata.value === null ||
+    Array.isArray(metadata.value)
+  ) {
+    return fileError(bookPath, "オブジェクトにしてください");
+  }
+  const book: Record<string, unknown> = { ...metadata.value };
+  const order = Object.hasOwn(book, "chapters") ? book.chapters : undefined;
+  const errors: string[] = [];
+  const chapterFiles = new Map<number, string>();
+  const listedFiles = new Set<string>();
+  const unavailable = new Set<number>();
+  const { minIdLength, maxIdLength } = BOOK_PACKAGE_LIMITS;
+  if (Array.isArray(order)) {
+    const chapters: unknown[] = [];
+    for (const [index, rawId] of order.entries()) {
+      const id = typeof rawId === "string" ? rawId.trim() : rawId;
+      const field = `${bookPath}.chapters[${index}]`;
+      chapters.push(null);
+      if (!isBookEntryId(id)) {
+        errors.push(
+          `${field}: 英小文字・数字・-・_ の ${minIdLength}〜${maxIdLength} 文字の章 ID を指定してください`,
+        );
+        unavailable.add(index);
+        continue;
+      }
+      const name = `${id}.json`;
+      const path = join(chapterDir, name);
+      if (listedFiles.has(name)) {
+        errors.push(`${field}: ${JSON.stringify(id)} が重複しています`);
+        unavailable.add(index);
+        continue;
+      }
+      listedFiles.add(name);
+      chapterFiles.set(index, path);
+      const chapter = await readJson(path);
+      if (!chapter.ok) {
+        errors.push(...chapter.errors);
+        unavailable.add(index);
+        continue;
+      }
+      const parsed = parseBookChapter(chapter.value, path);
+      const raw = chapter.value;
+      const chapterId = parsed.ok
+        ? parsed.value.id
+        : typeof raw === "object" &&
+            raw !== null &&
+            Object.hasOwn(raw, "id") &&
+            "id" in raw &&
+            typeof raw.id === "string"
+          ? raw.id.trim()
+          : undefined;
+      if (chapterId !== undefined && chapterId !== id) {
+        errors.push(`${path}.id: ファイル名と同じ ${JSON.stringify(id)} を指定してください`);
+      }
+      chapters[index] = parsed.ok ? parsed.value : raw;
+    }
+    book.chapters = chapters;
+  }
+
+  try {
+    const entries = await readdir(chapterDir, { withFileTypes: true });
+    for (const name of entries
+      .filter((entry) => !entry.isDirectory())
+      .map((entry) => entry.name)
+      .sort()) {
+      if (name.endsWith(".json") && !listedFiles.has(name) && Array.isArray(order)) {
+        errors.push(`${join(chapterDir, name)}: book.json の chapters にありません`);
+      }
+    }
+  } catch (error) {
+    if (!isMissing(error)) errors.push(`${chapterDir}: フォルダーを読めません`);
+  }
+
+  const sizeMessage = `UTF-8 で ${BOOK_PACKAGE_LIMITS.maxBytes} バイトまでです`;
+  const parsed = parseBookPackage(book);
+  if (!parsed.ok) {
+    for (const error of parsed.errors) {
+      if (error === `book: ${sizeMessage}`) {
+        errors.push(`${output}: ${sizeMessage}`);
+        continue;
+      }
+      if (error.startsWith("chapters:") && Array.isArray(order) && order.length === 0) {
+        errors.push(
+          `${bookPath}.chapters: 章の id を並べてください (例 ["ch01"])。章のファイルは chapters/<id>.json に置きます`,
+        );
+        continue;
+      }
+      const chapter = /^chapters\[(\d+)\]/.exec(error);
+      if (chapter) {
+        const index = Number(chapter[1]);
+        if (unavailable.has(index)) continue;
+        const path = chapterFiles.get(index);
+        if (path) {
+          errors.push(`${path}${error.slice(chapter[0].length)}`);
+          continue;
+        }
+      }
+      errors.push(`${bookPath}.${error}`);
+    }
+    return { ok: false, errors };
+  }
+  if (errors.length) return { ok: false, errors };
+
+  const packed = jsonText(parsed.value);
+  if (Buffer.byteLength(packed, "utf8") > BOOK_PACKAGE_LIMITS.maxBytes) {
+    return fileError(output, sizeMessage);
+  }
+  const written = await writeText(output, packed);
+  if (!written.ok) return written;
+  return { ok: true, value: { path: written.value, book: parsed.value } };
+}
+
+export async function checkBookFile(path: string): Promise<BookParseResult<BookPackage>> {
+  const text = await readText(path);
+  if (!text.ok) return text;
+  const result = parseBookPackageText(text.value);
+  if (result.ok) return result;
+  return {
+    ok: false,
+    errors: result.errors.map((error) =>
+      error.startsWith("book:") ? `${path}${error.slice("book".length)}` : `${path}.${error}`,
+    ),
+  };
+}
+
+export async function previewBookFile(
+  path: string,
+  output = bookPreviewOutputPath(path),
+): Promise<BookParseResult<string>> {
+  if (
+    relative(path, output) === "" ||
+    relative(await resolvedWritePath(path), await resolvedWritePath(output)) === ""
+  ) {
+    return fileError(output, "入力ファイルと同じ場所には書き出せません");
+  }
+  const result = await checkBookFile(path);
+  if (!result.ok) return result;
+  return writeText(output, renderBookPreview(result.value));
+}
