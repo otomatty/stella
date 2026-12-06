@@ -829,7 +829,7 @@
       "ref": "SRC-mdn-js-addition-assignment-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition_assignment",
       "quoteHash": "1c1b80a7de28caef4af4f039533b59bdf7a62a0594a3ee71b58bdbfdd28c8994",
-      "checkedAt": "2026-12-06T16:44:44.101Z",
+      "checkedAt": "2026-12-06T16:57:17.525Z",
       "method": "browser",
       "result": "found"
     },
@@ -1725,7 +1725,7 @@
       "ref": "SRC-mdn-js-closures-20261205",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
       "quoteHash": "2f827f93ac5ad3e6db375bf9fb9a37a7c04ca1202f902c97ae0f88ca9f126d4f",
-      "checkedAt": "2026-12-06T16:44:44.152Z",
+      "checkedAt": "2026-12-06T16:57:17.406Z",
       "method": "browser",
       "result": "found"
     },
@@ -1749,7 +1749,7 @@
       "ref": "SRC-mdn-js-closures-20261205",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
       "quoteHash": "45162b7634c17dfa657fe7173ff3230dd049879e0ca0dd768e3483e4bbe61fbc",
-      "checkedAt": "2026-12-06T16:44:44.153Z",
+      "checkedAt": "2026-12-06T16:57:17.408Z",
       "method": "browser",
       "result": "found"
     },
@@ -1757,7 +1757,7 @@
       "ref": "SRC-mdn-js-closures-20261205",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
       "quoteHash": "4ddde8e17546116599bd54695d2ab0b80a01af77354b9ea7b60f8d06a7454e08",
-      "checkedAt": "2026-12-06T16:44:44.153Z",
+      "checkedAt": "2026-12-06T16:57:17.409Z",
       "method": "browser",
       "result": "found"
     },
@@ -1797,7 +1797,7 @@
       "ref": "SRC-mdn-js-closures-20261205",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures",
       "quoteHash": "c926a723650a4f9789749fa4fbe3596af381cbd2be725363f11518abaa256094",
-      "checkedAt": "2026-12-06T16:44:44.152Z",
+      "checkedAt": "2026-12-06T16:57:17.408Z",
       "method": "browser",
       "result": "found"
     },
@@ -3589,7 +3589,7 @@
       "ref": "SRC-mdn-js-return-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return#description",
       "quoteHash": "b1d17062cb2371efdb70198c5114115500bca6c43f12b0ae3b008c734738d874",
-      "checkedAt": "2026-12-06T16:44:44.080Z",
+      "checkedAt": "2026-12-06T16:57:17.478Z",
       "method": "browser",
       "result": "found"
     },
@@ -22558,8 +22558,8 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u08-return-functions/l1-returned-functions/t3-keep-state/video.json",
       "scene": "second-call-trace",
-      "contentHash": "9e3a77e52831f6a1c465563632cd5ad90381d6833ef344c100ce08e025cbadbe",
-      "checkedAt": "2026-12-06T16:45:06.475Z",
+      "contentHash": "3e5be67b8eac238e3642a1b4d6249b4c6be3ed91e570ce94f41d289f30924155",
+      "checkedAt": "2026-12-06T16:57:17.607Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

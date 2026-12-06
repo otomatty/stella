@@ -203,13 +203,13 @@
           "say": "進めた 12 が、二度目の結果です。"
         },
         {
-          "say": "nextSeat を 10 にするのは、issue を作るときの一度だけです。"
+          "say": "nextSeat に 10 を入れるのは、issue を作るときの一度だけです。"
         }
       ]
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "bd2d4ccd88cda15ca12ddbb24f0a42c9702cc7199c7777182f2797a6c5143cb1"
+    "sayHash": "77f713865f9bbfd7e02965f66aa56f4ae0b900eaac9cf540c147404e09a0e330"
   }
 }
