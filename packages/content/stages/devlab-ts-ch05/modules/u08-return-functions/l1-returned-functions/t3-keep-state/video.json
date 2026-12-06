@@ -128,7 +128,7 @@
       ],
       "beats": [
         {
-          "say": "コードでは、makeSeatIssuerを呼ぶとnextSeatの箱ができます。"
+          "say": "コードでは、makeSeatIssuer が nextSeat の箱を作ります。"
         },
         {
           "say": "続けて、内側の関数ができます。"
