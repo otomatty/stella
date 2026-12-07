@@ -13,10 +13,39 @@
   ],
   "scenes": [
     {
-      "id": "return-batch",
-      "kind": "code",
+      "id": "one-row-per-shelf-wish",
+      "kind": "motion",
       "role": "example",
-      "title": "棚の返却表",
+      "title": "同じ棚は一行にまとめたい",
+      "motion": "local:batch-wish-story",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "返却表に、棚ごとの返却冊数を記録します。"
+        },
+        {
+          "say": "棚 A3 の本が、先に 2 冊、あとで 3 冊返ってきます。",
+          "speech": "棚エーさんの本が、先ににさつ、あとでさんさつ返ってきます。"
+        },
+        {
+          "say": "同じ棚の分は、一行にまとめたいと思います。"
+        },
+        {
+          "say": "記録するメソッドは、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "push-every-time",
+      "kind": "motion",
+      "role": "example",
+      "title": "毎回行を足すと",
+      "motion": "local:batch-push-only",
       "sources": [
         {
           "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
@@ -27,53 +56,31 @@
           "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
         }
       ],
-      "code": [
-        "class ReturnBatch {",
-        "  private readonly rows: ReturnRow[] = [];",
-        "}",
-        "const batch = new ReturnBatch();",
-        "const first = batch.record(\"A3\", 2);",
-        "const second = batch.record(\"A3\", 3);"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["rows"]
-      },
       "beats": [
         {
-          "say": "返却表は、はじめは空です。",
-          "part": {
-            "line": 1,
-            "text": "[]"
-          },
-          "set": {
-            "rows": "[]"
-          }
+          "say": "コードでは、返却表は配列 rows です。",
+          "speech": "コードでは、返却表は配列ロウズです。"
         },
         {
-          "say": "棚 A3 の本が、先に 2 冊返ってきます。",
-          "speech": "棚エーさんの本が、先ににさつ返ってきます。",
-          "part": {
-            "line": 4,
-            "text": "\"A3\", 2"
-          }
+          "say": "まず、呼ばれるたびに push で行を足してみます。",
+          "speech": "まず、呼ばれるたびにプッシュで行を足してみます。"
         },
         {
-          "say": "同じ棚の本が、あとで 3 冊返ってきます。",
-          "speech": "同じ棚の本が、あとでさんさつ返ってきます。",
-          "part": {
-            "line": 5,
-            "text": "\"A3\", 3"
-          }
+          "say": "一度目で、棚 A3 の行ができます。",
+          "speech": "一度目で、棚エーさんの行ができます。"
+        },
+        {
+          "say": "二度目でも、棚 A3 の行がもう一つできてしまいます。",
+          "speech": "二度目でも、棚エーさんの行がもうひとつできてしまいます。"
         }
       ]
     },
     {
       "id": "record-by-shelf",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "棚番号で分ける",
+      "motion": "local:batch-find-row",
       "sources": [
         {
           "ref": "SRC-mdn-js-array-find-20261205",
@@ -88,75 +95,29 @@
           "quote": "Addition assignment\tx += f()\tx = x + f()"
         }
       ],
-      "code": [
-        "  record(shelf: string, books: number): number {",
-        "    const row = this.rows.find(",
-        "      (entry) => entry.shelf === shelf,",
-        "    );",
-        "    if (row !== undefined) {",
-        "      row.books += books;",
-        "      return row.books;",
-        "    }",
-        "    this.rows.push({ shelf, books });",
-        "    return books;",
-        "  }"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["row", "rows"]
-      },
       "beats": [
         {
-          "say": "find で、棚番号が同じ行を探します。",
-          "speech": "ファインドで、棚番号が同じ行を探します。",
-          "part": {
-            "line": 2,
-            "text": "entry.shelf === shelf"
-          },
-          "set": {
-            "rows": "[]"
-          }
+          "say": "そこで、足す前に、棚番号が同じ行を find で探します。",
+          "speech": "そこで、足す前に、棚番号が同じ行をファインドで探します。"
         },
         {
-          "say": "空の返却表から探すと、結果は undefined です。",
-          "speech": "空の返却表から探すと、結果はアンディファインドです。",
-          "part": {
-            "line": 1,
-            "text": "find"
-          },
-          "set": {
-            "row": "undefined"
-          }
+          "say": "一度目は、空の返却表なので、結果は undefined です。",
+          "speech": "一度目は、空の返却表なので、結果はアンディファインドです。"
         },
         {
           "say": "行が無ければ、push で棚の行を追加します。",
-          "speech": "行が無ければ、プッシュで棚の行を追加します。",
-          "part": {
-            "line": 8,
-            "text": "push"
-          },
-          "set": {
-            "rows": "A3 は 2 冊"
-          }
+          "speech": "行が無ければ、プッシュで棚の行を追加します。"
         },
         {
           "say": "二度目の検索では、棚 A3 の行が見つかります。",
-          "speech": "二度目の検索では、棚エーさんの行が見つかります。",
-          "part": {
-            "line": 2,
-            "text": "entry.shelf === shelf"
-          },
-          "set": {
-            "row": "A3 は 2 冊"
-          }
+          "speech": "二度目の検索では、棚エーさんの行が見つかります。"
         },
         {
-          "say": "行があれば、その行の冊数に足します。",
-          "part": {
-            "line": 5,
-            "text": "row.books += books"
-          }
+          "say": "行があれば、その行の冊数に足します。"
+        },
+        {
+          "say": "返却表は、棚 A3 の一行のままです。",
+          "speech": "返却表は、棚エーさんの一行のままです。"
         }
       ]
     },
@@ -264,88 +225,6 @@
       ]
     },
     {
-      "id": "update-books",
-      "kind": "code",
-      "role": "apply",
-      "title": "同じ行に足す",
-      "sources": [
-        {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "If an expression evaluates to an object, then the left-hand side of an assignment expression may make assignments to properties of that expression."
-        },
-        {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Returns true if the operands are of the same type but not equal, or are of different type."
-        },
-        {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
-        }
-      ],
-      "code": [
-        "  record(shelf: string, books: number): number {",
-        "    const row = this.rows.find(",
-        "      (entry) => entry.shelf === shelf,",
-        "    );",
-        "    if (row !== undefined) {",
-        "      row.books += books;",
-        "      return row.books;",
-        "    }",
-        "    this.rows.push({ shelf, books });",
-        "    return books;",
-        "  }"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["row.books", "戻り値"]
-      },
-      "beats": [
-        {
-          "say": "二度目は A3 の行に 2 冊入っています。",
-          "speech": "二度目はエーさんの行ににさつ入っています。",
-          "part": {
-            "line": 2,
-            "text": "entry.shelf === shelf"
-          },
-          "set": {
-            "row.books": "2",
-            "戻り値": "​"
-          }
-        },
-        {
-          "say": "行が見つかったので、この分岐に入ります。",
-          "part": {
-            "line": 4,
-            "text": "row !== undefined"
-          }
-        },
-        {
-          "say": "2 冊に 3 冊を足して、5 冊になります。",
-          "speech": "にさつにさんさつを足して、ごさつになります。",
-          "part": {
-            "line": 5,
-            "text": "row.books += books"
-          },
-          "calc": {
-            "on": "row.books",
-            "expr": "2 + 3",
-            "result": "5"
-          }
-        },
-        {
-          "say": "更新した冊数を、この分岐から返します。",
-          "part": {
-            "line": 6,
-            "text": "return row.books"
-          },
-          "set": {
-            "戻り値": "5"
-          }
-        }
-      ]
-    },
-    {
       "id": "check-batch",
       "kind": "code",
       "role": "apply",
@@ -419,9 +298,5 @@
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "859ad9c4999343315aabcec23d281cab14eebb05f148c3b306182eed7a63b617"
-  }
+  ]
 }
