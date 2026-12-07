@@ -1,0 +1,285 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const GENRES: readonly Genre[]` を用意し、`Object.keys(plan)` の要素は `string` なので `plan[key]` が読めないことを確かめて、ジャンルの順に `plan[genre].length` を並べられる。",
+    "stuck": "`Object.keys(plan)` で取り出したキーを、そのまま `Record<Genre, …>` のキーとして読めると思い込む。",
+    "points": [
+      "Object.keys の要素は文字列なので、ジャンルの順は Genre の配列 GENRES に自分で書きます。"
+    ],
+    "leaveOut": [
+      "型アサーション (as) で string を Genre に直す書き方",
+      "for-in 文",
+      "Object.entries"
+    ]
+  },
+  "summary": [
+    "Object.keys が返すのは、文字列の配列です。",
+    "ジャンルの順は、GENRES に自分で書きます。",
+    "GENRES の要素は、Genre の型になります。"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-plan",
+      "kind": "motion",
+      "role": "example",
+      "title": "配架予定を順に見たい",
+      "motion": "local:shelf-plan-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "配架予定に、絵本と小説と案内書の三つの棚があります。",
+          "speech": "はいか予定に、絵本と小説と案内書の三つの棚があります。"
+        },
+        {
+          "say": "棚ごとに、並べる本の題名が入っています。"
+        },
+        {
+          "say": "この予定を、ジャンルの決まった順に 1 つずつ見ていきたいと思います。",
+          "speech": "この予定を、ジャンルの決まった順に、ひとつずつ見ていきたいと思います。"
+        },
+        {
+          "say": "記録のキーを、ジャンルの型のまま順に取り出すには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "keys-are-strings",
+      "kind": "motion",
+      "role": "example",
+      "title": "キーは文字列",
+      "motion": "local:keys-are-strings",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-keys-20261203",
+          "quote": "Object.keys() returns an array whose elements are strings corresponding to the enumerable string-keyed property names found directly upon object."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "プロパティのキーだけを反復処理する場合は、Object.keyの戻り値をfor-of文でループする方法があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "キーが限定されているため、存在しないキーへのアクセスはコンパイルエラーになるからです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "Object.keys で、plan のキーを取り出して順に回します。",
+          "speech": "オブジェクトキーズで、プランのキーを取り出して順に回します。"
+        },
+        {
+          "say": "Object.keys が返すのは、文字列の配列です。",
+          "speech": "オブジェクトキーズが返すのは、文字列の配列です。"
+        },
+        {
+          "say": "plan のキーは、三つのジャンルだけです。",
+          "speech": "プランのキーは、三つのジャンルだけです。"
+        },
+        {
+          "say": "文字列の key は、plan にないキーかもしれません。",
+          "speech": "文字列のキーは、プランにないキーかもしれません。"
+        },
+        {
+          "say": "存在しないキーを読む書き方は、コンパイルエラーになります。"
+        }
+      ]
+    },
+    {
+      "id": "own-genres",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "ジャンルの配列を自分で用意する",
+      "motion": "local:own-genres",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "TypeScriptでは、Type[]型の配列から要素を取り出したとき、その値の型はTypeになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "JavaScriptで配列をループするのに使えるのがfor-of構文です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、配架予定は plan です。",
+          "speech": "コードでは、はいか予定はプランです。"
+        },
+        {
+          "say": "ジャンルの順を、配列 GENRES に自分で書きます。",
+          "speech": "ジャンルの順を、配列ジャンルズに自分で書きます。"
+        },
+        {
+          "say": "配列の型は、Genre の読み取り専用の配列にします。",
+          "speech": "配列の型は、ジャンルの型の、読み取り専用の配列にします。"
+        },
+        {
+          "say": "for-of 文で、GENRES から 1 つずつ取り出します。",
+          "speech": "フォーオブ文で、ジャンルズからひとつずつ取り出します。"
+        },
+        {
+          "say": "取り出した genre は、三つのジャンルのどれかです。",
+          "speech": "取り出したジャンルは、三つのジャンルのどれかです。"
+        },
+        {
+          "say": "plan を genre で読むと、その棚の題名の配列が出ます。",
+          "speech": "プランをジャンルで読むと、その棚の題名の配列が出ます。"
+        }
+      ]
+    },
+    {
+      "id": "check-lengths",
+      "kind": "motion",
+      "role": "apply",
+      "title": "ジャンルの順に題名の数が並ぶ",
+      "motion": "local:check-lengths",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for (let i = 0; i < arr.length; i++) {"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+          "quote": "for-of文は、配列の要素をひとつひとつ処理する場合、for文よりもシンプルに書けるのが特徴です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "実行すると、題名の数が、2、1、3 の順に出ます。",
+          "speech": "実行すると、題名の数が、に、いち、さんの順に出ます。"
+        },
+        {
+          "say": "ジャンルの順は、GENRES が決めています。",
+          "speech": "ジャンルの順は、ジャンルズが決めています。"
+        }
+      ]
+    },
+    {
+      "id": "choose-order-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "ジャンルの順に読める書き方",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-keys-20261203",
+          "quote": "Object.keys() returns an array whose elements are strings corresponding to the enumerable string-keyed property names found directly upon object."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "TypeScriptでは、Type[]型の配列から要素を取り出したとき、その値の型はTypeになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "readonly number[]と書くと、その変数の型はnumberの読み取り専用配列型になります。"
+        }
+      ],
+      "code": [
+        "const GENRES: readonly Genre[] = [\"picture\", \"novel\", \"guide\"];",
+        "// A",
+        "for (const key of Object.keys(plan)) console.log(plan[key].length);",
+        "// B",
+        "for (const genre of GENRES) console.log(plan[genre].length);",
+        "// C",
+        "const names: readonly string[] = [\"picture\", \"novel\", \"guide\"];",
+        "for (const genre of names) console.log(plan[genre].length);"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "ジャンルの順に、題名の数を読める書き方は、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-order-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "ジャンルの順に読める書き方の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "TypeScriptでは、Type[]型の配列から要素を取り出したとき、その値の型はTypeになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "readonly number[]と書くと、その変数の型はnumberの読み取り専用配列型になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "キーが限定されているため、存在しないキーへのアクセスはコンパイルエラーになるからです。"
+        }
+      ],
+      "code": [
+        "const GENRES: readonly Genre[] = [\"picture\", \"novel\", \"guide\"];",
+        "// A",
+        "for (const key of Object.keys(plan)) console.log(plan[key].length);",
+        "// B",
+        "for (const genre of GENRES) console.log(plan[genre].length);",
+        "// C",
+        "const names: readonly string[] = [\"picture\", \"novel\", \"guide\"];",
+        "for (const genre of names) console.log(plan[genre].length);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、key が文字列なので、plan にないキーかもしれません。",
+          "speech": "A は、キーが文字列なので、プランにないキーかもしれません。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、GENRES の要素が Genre の型なので、plan を読めます。",
+          "speech": "B は、ジャンルズの要素がジャンルの型なので、プランを読めます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、names の要素が文字列なので、A と同じです。",
+          "speech": "C は、ネームズの要素が文字列なので、A と同じです。",
+          "focus": [5, 6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
