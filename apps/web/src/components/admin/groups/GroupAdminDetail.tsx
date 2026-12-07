@@ -21,6 +21,7 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
   const [attempt, setAttempt] = useState(0);
   const [tab, setTab] = useState("overview");
   const [progressVersion, setProgressVersion] = useState(0);
+  const [weeklyGoalRefreshKey, setWeeklyGoalRefreshKey] = useState(0);
   const [stagesOpened, setStagesOpened] = useState(false);
   const [membersOpened, setMembersOpened] = useState(false);
   const [reflectionsOpened, setReflectionsOpened] = useState(false);
@@ -112,6 +113,7 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
           <GroupOverview
             group={group}
             request={request}
+            weeklyGoalRefreshKey={weeklyGoalRefreshKey}
             onChange={(changes) =>
               setDetail(
                 (current) =>
@@ -150,7 +152,7 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
                     },
                 )
               }
-              onHiddenChanged={(id, hidden) =>
+              onHiddenChanged={(id, hidden) => {
                 setDetail(
                   (current) =>
                     current && {
@@ -159,8 +161,9 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
                         member.id === id ? { ...member, hidden } : member,
                       ),
                     },
-                )
-              }
+                );
+                setWeeklyGoalRefreshKey((key) => key + 1);
+              }}
             />
           )}
         </TabsContent>

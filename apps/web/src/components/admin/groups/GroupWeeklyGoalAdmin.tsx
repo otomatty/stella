@@ -31,39 +31,77 @@ import {
 } from "@/lib/admin-groups-api";
 import { formatGoalWeek, isWeeklyGoalTarget } from "@/lib/group-weekly-goal";
 
-export function GroupWeeklyGoalAdmin({ request }: { request: GroupRequest }) {
+export function GroupWeeklyGoalAdmin({
+  request,
+  refreshKey = 0,
+}: {
+  request: GroupRequest;
+  refreshKey?: number;
+}) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [goal, setGoal] = useState<AdminGroupWeeklyGoal | null>();
   const [value, setValue] = useState("");
   const [saving, setSaving] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const latest = useRef(0);
+  const valueSynced = useRef(false);
+  const mountedKey = useRef(refreshKey);
   const target = Number(value);
   const valid = isWeeklyGoalTarget(target);
 
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
+    const seq = ++latest.current;
     void getAdminGroupWeeklyGoal(request, signal).then(
       (data) => {
-        if (signal.aborted) return;
+        if (signal.aborted || seq !== latest.current) return;
         setGoal(data);
         setValue(data.target === null ? "" : String(data.target));
+        valueSynced.current = true;
       },
       () => {
-        if (!signal.aborted) setGoal(null);
+        if (!signal.aborted && seq === latest.current) setGoal(null);
       },
     );
     return () => controller.abort();
   }, [request]);
 
+  // 外から件数の取り直しを頼まれたとき。入力欄には触れず、失敗しても今の表示を残す。
+  useEffect(() => {
+    if (mountedKey.current === refreshKey) return;
+    mountedKey.current = refreshKey;
+    const controller = new AbortController();
+    const { signal } = controller;
+    const seq = ++latest.current;
+    void getAdminGroupWeeklyGoal(request, signal).then(
+      (data) => {
+        if (signal.aborted || seq !== latest.current) return;
+        setGoal(data);
+        if (!valueSynced.current) {
+          setValue(data.target === null ? "" : String(data.target));
+          valueSynced.current = true;
+        }
+      },
+      () => {
+        // 失敗しても今の表示を残す。
+      },
+    );
+    return () => controller.abort();
+  }, [refreshKey, request]);
+
   async function save(target: number | null) {
     if (saving || (target !== null && !isWeeklyGoalTarget(target))) return;
     setSaving(true);
+    const seq = ++latest.current;
     try {
       const data = await setAdminGroupWeeklyGoal(request, target);
-      setGoal(data);
-      setValue(data.target === null ? "" : String(data.target));
+      if (seq === latest.current) {
+        setGoal(data);
+        setValue(data.target === null ? "" : String(data.target));
+        valueSynced.current = true;
+      }
       setConfirmOpen(false);
       toast.success(target === null ? "週次目標を解除しました" : "週次目標を保存しました");
     } catch (error) {
