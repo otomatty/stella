@@ -733,7 +733,7 @@
       "ref": "SRC-claude-agent-skills-20261118",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
       "quoteHash": "c45559b5e9a1cefa4146fc50e1138447e03ad73b5daeb5043ea9cf320a10edcc",
-      "checkedAt": "2026-12-07T15:42:31.814Z",
+      "checkedAt": "2026-12-07T15:59:52.675Z",
       "method": "browser",
       "result": "found"
     },
@@ -741,7 +741,7 @@
       "ref": "SRC-claude-agent-skills-20261118",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
       "quoteHash": "d830160d156770f13ec7a351f65896375c7692cd415b8e7904006798e43494a7",
-      "checkedAt": "2026-12-07T15:42:31.813Z",
+      "checkedAt": "2026-12-07T15:59:52.675Z",
       "method": "browser",
       "result": "found"
     },
@@ -749,7 +749,7 @@
       "ref": "SRC-claude-agent-skills-20261118",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
       "quoteHash": "ed12a04554c35d602646df94ff8248e9bc97ed2e2681ae1a6108a54c46c86a33",
-      "checkedAt": "2026-12-07T15:42:31.813Z",
+      "checkedAt": "2026-12-07T15:59:52.675Z",
       "method": "browser",
       "result": "found"
     },
@@ -1573,7 +1573,15 @@
       "ref": "SRC-claude-code-mcp-20261126",
       "url": "https://code.claude.com/docs/en/mcp",
       "quoteHash": "808806b72822438f1fcc6152012d472a60e4ec9ca98f1889d20c8888a6574fba",
-      "checkedAt": "2026-12-07T15:47:58.058Z",
+      "checkedAt": "2026-12-07T16:00:34.961Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-mcp-20261126",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "quoteHash": "9b78ca48d49a6292a348e5da1bf78ff566f2a0359f4ae6a69fc704e368138967",
+      "checkedAt": "2026-12-07T16:00:34.956Z",
       "method": "browser",
       "result": "found"
     },
@@ -1589,7 +1597,7 @@
       "ref": "SRC-claude-code-mcp-20261126",
       "url": "https://code.claude.com/docs/en/mcp",
       "quoteHash": "b67ec46de5908fefc72af0383b3a0fb26c329e4b5356dd2d048248b7b1776fb1",
-      "checkedAt": "2026-12-07T15:47:58.046Z",
+      "checkedAt": "2026-12-07T16:00:34.954Z",
       "method": "browser",
       "result": "found"
     },
@@ -3197,7 +3205,7 @@
       "ref": "SRC-claude-code-skills-20261118",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "0ae57fdcb21efe0e799dbf45d84416d9cb1688216c96ef8fa29ce5b3e99172b3",
-      "checkedAt": "2026-12-07T15:47:57.521Z",
+      "checkedAt": "2026-12-07T16:00:34.048Z",
       "method": "browser",
       "result": "found"
     },
@@ -3237,7 +3245,7 @@
       "ref": "SRC-claude-code-skills-20261118",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "602d0f2e02a9fd741253050dc6896ea87628d61c83c33bcc9ce2e8e6367d669d",
-      "checkedAt": "2026-12-07T15:47:57.520Z",
+      "checkedAt": "2026-12-07T16:00:34.046Z",
       "method": "browser",
       "result": "found"
     },
@@ -3253,7 +3261,7 @@
       "ref": "SRC-claude-code-skills-20261118",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "6afc30189029dcf243491e640a9713d771916e3624bb633127d77448d292a97c",
-      "checkedAt": "2026-12-07T15:47:57.526Z",
+      "checkedAt": "2026-12-07T16:00:34.054Z",
       "method": "browser",
       "result": "found"
     },
@@ -3261,7 +3269,7 @@
       "ref": "SRC-claude-code-skills-20261118",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "75946496de072982b7e9be0c9fd79a45fe22be30080a7e958953a1073c19a915",
-      "checkedAt": "2026-12-07T15:47:57.524Z",
+      "checkedAt": "2026-12-07T16:00:34.051Z",
       "method": "browser",
       "result": "found"
     },
@@ -3309,7 +3317,7 @@
       "ref": "SRC-claude-code-skills-20261118",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "fce08a084013e5e1ac708b034a30e6a341d9e93aecad6c66ceafe0a9265ca535",
-      "checkedAt": "2026-12-07T15:47:57.525Z",
+      "checkedAt": "2026-12-07T16:00:34.052Z",
       "method": "browser",
       "result": "found"
     },
@@ -7405,7 +7413,7 @@
       "ref": "SRC-claude-docs-tool-use-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
       "quoteHash": "4c66463d50318628f36663cb17dea89b44338747de879267491c4dfd293e8352",
-      "checkedAt": "2026-12-07T15:47:56.866Z",
+      "checkedAt": "2026-12-07T16:00:33.397Z",
       "method": "browser",
       "result": "found"
     },
@@ -7437,7 +7445,7 @@
       "ref": "SRC-claude-docs-tool-use-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
       "quoteHash": "66d5eb3f0546f5fc69564ee2f6f346afa4687e9cd5a0837d2ea7d051e788c9b1",
-      "checkedAt": "2026-12-07T15:47:56.864Z",
+      "checkedAt": "2026-12-07T16:00:33.395Z",
       "method": "browser",
       "result": "found"
     },
@@ -7453,7 +7461,7 @@
       "ref": "SRC-claude-docs-tool-use-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
       "quoteHash": "941134fa81afd18718730e79d74ebda8170098d7f2fc7ff583e869ddac022f08",
-      "checkedAt": "2026-12-07T15:47:56.867Z",
+      "checkedAt": "2026-12-07T16:00:33.400Z",
       "method": "browser",
       "result": "found"
     },
@@ -7477,7 +7485,7 @@
       "ref": "SRC-claude-docs-tool-use-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
       "quoteHash": "bd6b30c3556c5cc459f35d5faf59f8f8e4e4f25c63ab6847496741efab97fbb0",
-      "checkedAt": "2026-12-07T15:47:56.866Z",
+      "checkedAt": "2026-12-07T16:00:33.399Z",
       "method": "browser",
       "result": "found"
     },
@@ -23255,6 +23263,15 @@
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l6-build-mcp-server/t3-protect-remote-server/video.json",
+      "scene": "answer",
+      "contentHash": "05049bb42f0490006147989805759cf5398c8bdabed2362d7ddd48f3a5b8150f",
+      "checkedAt": "2026-12-07T15:59:38.171Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l6-build-mcp-server/t3-protect-remote-server/video.json",
       "scene": "fix",
       "contentHash": "7f43823fa87d206e9a8c1cdbe8e851a999aede420306129caa3c862a07462c81",
       "checkedAt": "2026-12-07T15:59:20.459Z",
@@ -23292,8 +23309,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t1-skill-or-mcp/video.json",
       "scene": "answer",
-      "contentHash": "6b0139a3d8cb4c81e350eb055449aa46e5d5cf6388563f85631ad83d758bb3f6",
-      "checkedAt": "2026-12-07T15:43:03.581Z",
+      "contentHash": "6d34557605955a00ec36e5d762c8a3414c26fc4785d9bb93de580fd77163b063",
+      "checkedAt": "2026-12-07T16:00:23.260Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -23310,22 +23327,17 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t1-skill-or-mcp/video.json",
       "scene": "fix",
-      "contentHash": "611debdc6c73ed739d030ac8e34910ec4809036033485da98fd2a2201bd531c6",
-      "checkedAt": "2026-12-07T15:42:45.879Z",
+      "contentHash": "cd016634b1c24e441a7b76bf28c6eff3a69a3d6e856d74d212c17d87f14de80d",
+      "checkedAt": "2026-12-07T15:59:53.893Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "type は http（コード中の \"type\": \"http\"）",
-          "reason": "sources および previousSources の引用には、MCP サーバーの接続設定に type フィールドや http を指定する記述が含まれていません。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t1-skill-or-mcp/video.json",
       "scene": "quiz",
-      "contentHash": "4d2eccf97d237f808a0ef0bbf5e7c14012e17f8ede73b1598098eee753fe89d3",
-      "checkedAt": "2026-12-07T15:42:57.097Z",
+      "contentHash": "1eb0c7bb73d1fcdfc6e936c624b02a4b6181c62d6b438d43462051efb9fd3e20",
+      "checkedAt": "2026-12-07T16:00:16.155Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -23360,8 +23372,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t2-where-it-lives/video.json",
       "scene": "place-mine",
-      "contentHash": "215e44b523eb4fc2de0b805e8ec9ee1c12592dcae973a0eb14f8eb153c72e509",
-      "checkedAt": "2026-12-07T15:48:44.741Z",
+      "contentHash": "e608ed987254333490297e7149aaf2bc3d19fecda42eceec83b0f0f44b01964e",
+      "checkedAt": "2026-12-07T16:00:51.695Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -23369,8 +23381,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t2-where-it-lives/video.json",
       "scene": "place-wide",
-      "contentHash": "24cddbcd03886dd5712bc7da9c629581d8984da02c99d75f13b287cafa175336",
-      "checkedAt": "2026-12-07T15:48:51.876Z",
+      "contentHash": "50461afc5fcd21ec50203c0036bc939e34aa6f1302192b149f01b571650489a5",
+      "checkedAt": "2026-12-07T16:01:09.317Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -23387,16 +23399,11 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t2-where-it-lives/video.json",
       "scene": "shared",
-      "contentHash": "d570e697a533a9ee515506610f9e163db6f6d15758ee5601a654a8a50cab0903",
-      "checkedAt": "2026-12-07T15:48:28.521Z",
+      "contentHash": "12cdc5c2aecc8c9ec558424971abf87323fcfd42bf3e305480766b2ca233b54e",
+      "checkedAt": "2026-12-07T16:00:35.056Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "コード表示の .mcp.json 内に \"type\": \"http\" が含まれている",
-          "reason": "sources および previousSources の引用には mcpServers、.mcp.json、\"url\": \"https://example.com/mcp\" の記載はあるが、\"type\": \"http\" という設定項目・値の根拠が示されていない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t2-where-it-lives/video.json",
