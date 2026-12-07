@@ -24,17 +24,17 @@ header: "開発ラボG 課題 第1部"
 
 ---
 
-# 文字列のままでは読めない
+# string は広すぎる型
 
 ```ts
 type Book = { id: number; title: string; author: string; pages: number };
 const book: Book = { id: 3, title: "月の本", author: "山田", pages: 320 };
 function readField(text: string) {
-  return book[text]; // コンパイルエラー
+  return book[text]; // text は項目名とは限らない
 }
 ```
 
-<!-- ノート: text は string 型で、isbn のような本にない項目名も入ります。 -->
+<!-- ノート: text は string 型で、isbn のような本にない文字列も入ります。 -->
 
 ---
 
