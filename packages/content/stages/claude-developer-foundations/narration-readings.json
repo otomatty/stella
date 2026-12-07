@@ -1,0 +1,15 @@
+{
+  "A": "エー",
+  "B": "ビー",
+  "C": "シー",
+  "Claude": "クロード",
+  "max_tokens": "マックストークンズ",
+  "stop_reason": "ストップリーズン",
+  "end_turn": "エンドターン",
+  "refusal": "リフューザル",
+  "stop_details": "ストップディテールズ",
+  "explanation": "イクスプラネーション",
+  "content": "コンテント",
+  "thinking": "シンキング",
+  "overloaded_error": "オーバーロードエラー"
+}
