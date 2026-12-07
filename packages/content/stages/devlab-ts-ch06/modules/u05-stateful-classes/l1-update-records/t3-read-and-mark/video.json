@@ -13,63 +13,40 @@
   ],
   "scenes": [
     {
-      "id": "desk-slip",
-      "kind": "code",
+      "id": "mark-collected-wish",
+      "kind": "motion",
       "role": "example",
-      "title": "控えの棚と印",
+      "title": "受け取り済みの印を残したい",
+      "motion": "local:slip-wish-story",
       "sources": [
         {
           "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
           "quote": "初期化子はフィールド名の右に= 値と書きます。初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
-        },
-        {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
         }
       ],
-      "code": [
-        "class ReturnSlipDesk {",
-        "  private readonly slips: ReturnSlip[] = [",
-        "    { code: 12, shelf: \"B2\", collected: false },",
-        "  ];",
-        "}",
-        "const desk = new ReturnSlipDesk();"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["棚", "collected"]
-      },
       "beats": [
         {
-          "say": "控え番号 12 の棚は B2 です。",
-          "speech": "控え番号じゅうにの棚はビーにです。",
-          "part": {
-            "line": 2,
-            "text": "shelf: \"B2\""
-          },
-          "set": {
-            "棚": "\"B2\""
-          }
+          "say": "返却窓口に、控え番号 12 の控えがあります。",
+          "speech": "返却窓口に、控え番号じゅうにの控えがあります。"
         },
         {
-          "say": "まだ受け取っていないので、印は false です。",
-          "speech": "まだ受け取っていないので、印はフォルスです。",
-          "part": {
-            "line": 2,
-            "text": "collected: false"
-          },
-          "set": {
-            "collected": "false"
-          }
+          "say": "控えを持って来た人に、棚 B2 を案内します。",
+          "speech": "控えを持って来た人に、棚ビーにを案内します。"
+        },
+        {
+          "say": "案内したら、控えに受け取り済みの印を残したいと思います。"
+        },
+        {
+          "say": "どう書けばよいでしょうか。"
         }
       ]
     },
     {
       "id": "mark-found-slip",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "見つけた控えに印",
+      "motion": "local:slip-mark-found",
       "sources": [
         {
           "ref": "SRC-mdn-js-array-find-20261205",
@@ -84,80 +61,33 @@
           "quote": "If an expression evaluates to an object, then the left-hand side of an assignment expression may make assignments to properties of that expression."
         }
       ],
-      "code": [
-        "  collectSlip(code: number): string | undefined {",
-        "    const slip = this.slips.find(",
-        "      (entry) => entry.code === code,",
-        "    );",
-        "    if (slip === undefined) return undefined;",
-        "    slip.collected = true;",
-        "    return slip.shelf;",
-        "  }"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["slip", "collected", "配列の印", "戻り値"]
-      },
       "beats": [
         {
+          "say": "コードでは、控えは配列 slips に入っています。",
+          "speech": "コードでは、控えは配列スリップスに入っています。"
+        },
+        {
           "say": "find で、控え番号が一致する要素を探します。",
-          "speech": "ファインドで、控え番号が一致する要素を探します。",
-          "part": {
-            "line": 2,
-            "text": "entry.code === code"
-          }
+          "speech": "ファインドで、控え番号が一致する要素を探します。"
         },
         {
           "say": "番号 12 が見つかると、slip にその控えが入ります。",
-          "speech": "番号じゅうにが見つかると、スリップにその控えが入ります。",
-          "part": {
-            "line": 1,
-            "text": "const slip"
-          },
-          "set": {
-            "slip": "12 の控え"
-          }
+          "speech": "番号じゅうにが見つかると、スリップにその控えが入ります。"
         },
         {
           "say": "控えが無いときは、ここで undefined を返します。",
-          "speech": "控えが無いときは、ここでアンディファインドを返します。",
-          "part": {
-            "line": 4,
-            "text": "return undefined"
-          }
+          "speech": "控えが無いときは、ここでアンディファインドを返します。"
         },
         {
           "say": "見つけた控えの collected を true にします。",
-          "speech": "見つけた控えのコレクテッドをトゥルーにします。",
-          "part": {
-            "line": 5,
-            "text": "slip.collected = true"
-          },
-          "set": {
-            "collected": "true"
-          }
+          "speech": "見つけた控えのコレクテッドをトゥルーにします。"
         },
         {
-          "say": "配列の中の同じ控えにも、受け取り済みの印が残ります。",
-          "part": {
-            "line": 5,
-            "text": "slip.collected"
-          },
-          "set": {
-            "配列の印": "true"
-          }
+          "say": "配列の中の同じ控えにも、受け取り済みの印が残ります。"
         },
         {
           "say": "最後に、控えに記録された棚 B2 を返します。",
-          "speech": "最後に、控えに記録された棚ビーにを返します。",
-          "part": {
-            "line": 6,
-            "text": "slip.shelf"
-          },
-          "set": {
-            "戻り値": "\"B2\""
-          }
+          "speech": "最後に、控えに記録された棚ビーにを返します。"
         }
       ]
     },
@@ -404,9 +334,5 @@
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "487ba5888c35af32b1b6ad4f934800d70c474d8587c50cdd21254c8c3834739a"
-  }
+  ]
 }
