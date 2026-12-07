@@ -1,0 +1,283 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "setField<T, K extends keyof T>(item: T, key: K, value: T[K]): T で、setField(book, \"pages\", 400) が通り、setField(book, \"pages\", \"多い\") はエラーになる。",
+    "stuck": "value を unknown で受けても動くので、項目に合わない値が入っても型検査が止めないことに気づきにくい。",
+    "points": ["value の型を T[K] と書くと、key で選んだ項目に合う型の値だけを受け取れます。"],
+    "leaveOut": [
+      "T[K] を戻り値に使う書き方",
+      "extends object",
+      "Partial<T> で一部を入れ替える書き方"
+    ]
+  },
+  "summary": [
+    "unknown で受けると、どんな値も入ります。",
+    "値の型を、選んだ項目の型にそろえます。",
+    "項目の型に合わない値は、入りません。"
+  ],
+  "scenes": [
+    {
+      "id": "card-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "ページ数だけを入れ替えたい",
+      "motion": "local:card-intro-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "というコンパイルエラーが発生するようになり、string型を入れなければならないところに0を代入しているバグに気づくことができるようになりました。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、本の情報カードがあります。",
+          "speech": "受付の机に、本のじょうほうカードがあります。"
+        },
+        {
+          "say": "ページ数だけを入れ替えた新しいカードを、作りたいと思います。"
+        },
+        {
+          "say": "ただし、ページ数の欄に、文字を書いてしまう間違いは、起こらないようにします。"
+        },
+        {
+          "say": "項目に合った型の値だけを受け取るには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "unknown-wrong",
+      "kind": "motion",
+      "role": "note",
+      "title": "unknown で受ける",
+      "motion": "local:unknown-wrong",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型にはどのような値も代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "項目の値を受け取る引数 value は、unknown で書きます。",
+          "speech": "こうもくの値を受け取るひきすうバリューは、アンノウンで書きます。"
+        },
+        {
+          "say": "pages に、文字列を渡してみます。",
+          "speech": "ページズに、もじれつを渡してみます。"
+        },
+        {
+          "say": "unknown には、どんな値でも入ります。"
+        },
+        {
+          "say": "表示すると、pages は文字列になっています。",
+          "speech": "ひょうじすると、ページズはもじれつになっています。"
+        },
+        {
+          "say": "value の型が、項目の型とつながっていないからです。",
+          "speech": "バリューの型が、こうもくの型とつながっていないからです。"
+        }
+      ]
+    },
+    {
+      "id": "value-type-key",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "値の型を変える",
+      "motion": "local:value-type-key",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "TypeScriptのインデックスアクセス型(indexed access type)は、プロパティの型や配列要素の型を参照する方法を提供します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "インデックスアクセス型は、型に対してブラケット表記法を使います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、ページ数の欄に入れる値は、引数 value です。",
+          "speech": "コードでは、ページ数の欄に入れる値は、ひきすうバリューです。"
+        },
+        {
+          "say": "unknown をやめて、型は T の角かっこに K を入れて書きます。",
+          "speech": "アンノウンをやめて、型はティーのかくかっこにケーを入れて書きます。"
+        },
+        {
+          "say": "これは、T の中の K の項目の値の型です。",
+          "speech": "これは、ティーの中のケーの項目の値の型です。"
+        },
+        {
+          "say": "K が pages のとき、value の型は number になります。",
+          "speech": "ケーがページズのとき、バリューの型はナンバーになります。"
+        },
+        {
+          "say": "K が title のときは、value の型は string になります。",
+          "speech": "ケーがタイトルのときは、バリューの型はストリングになります。"
+        }
+      ]
+    },
+    {
+      "id": "value-check",
+      "kind": "motion",
+      "role": "apply",
+      "title": "項目に合う値だけが入る",
+      "motion": "local:value-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "というコンパイルエラーが発生するようになり、string型を入れなければならないところに0を代入しているバグに気づくことができるようになりました。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "TypeScriptのインデックスアクセス型(indexed access type)は、プロパティの型や配列要素の型を参照する方法を提供します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "ページ数に 400 を渡すと、value の型の number に入ります。",
+          "speech": "ページ数によんひゃくを渡すと、バリューの型のナンバーに入ります。"
+        },
+        {
+          "say": "新しい本の pages は、400 になります。",
+          "speech": "新しい本のページズは、よんひゃくになります。"
+        },
+        {
+          "say": "pages の欄の型は number なので、文字列は合いません。",
+          "speech": "ページズの欄の型はナンバーなので、もじれつは合いません。"
+        }
+      ]
+    },
+    {
+      "id": "choose-value-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "項目に合う値の型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型にはどのような値も代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "TypeScriptのインデックスアクセス型(indexed access type)は、プロパティの型や配列要素の型を参照する方法を提供します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+        }
+      ],
+      "code": [
+        "// item: T と key: K に続く、value の型です",
+        "// A",
+        "value: unknown",
+        "// B",
+        "value: T",
+        "// C",
+        "value: T[K]"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "項目に合う値だけを受け取る value の型は、どれでしょうか。",
+          "speech": "項目に合う値だけを受け取るバリューの型は、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-value-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "項目に合う値の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型にはどのような値も代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "TypeScriptのインデックスアクセス型(indexed access type)は、プロパティの型や配列要素の型を参照する方法を提供します。"
+        }
+      ],
+      "code": [
+        "// item: T と key: K に続く、value の型です",
+        "// A",
+        "value: unknown",
+        "// B",
+        "value: T",
+        "// C",
+        "value: T[K]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、unknown なので、どんな値でも入ります。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、T が本の型なので、数を渡しても入りません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、pages なら number の値だけが入ります。",
+          "speech": "シーは、ページズならナンバーの値だけが入ります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
