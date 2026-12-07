@@ -733,7 +733,7 @@
       "ref": "SRC-mdn-api-console-log-20261205",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/log_static",
       "quoteHash": "42f6d574160d6fdd4c88b6c7e7d9d9598df9f80f84b7d74d96628d434c186fd1",
-      "checkedAt": "2026-12-07T17:14:25.994Z",
+      "checkedAt": "2026-12-07T18:10:22.704Z",
       "method": "browser",
       "result": "found"
     },
@@ -2693,7 +2693,7 @@
       "ref": "SRC-mdn-js-for-20261204",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for",
       "quoteHash": "f6e89bb9853e0925f61facac8babb76800cf116f1d2d747099deda3afd83180b",
-      "checkedAt": "2026-12-07T17:14:23.909Z",
+      "checkedAt": "2026-12-07T18:10:20.628Z",
       "method": "browser",
       "result": "found"
     },
@@ -2765,7 +2765,7 @@
       "ref": "SRC-mdn-js-increment-20261207",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Increment",
       "quoteHash": "14f3d1bd9f68bdbc5f4f02ccb2368872bb0250f6d14ca0cc1fde1554e0f408ba",
-      "checkedAt": "2026-12-07T17:14:26.393Z",
+      "checkedAt": "2026-12-07T18:10:22.381Z",
       "method": "browser",
       "result": "found"
     },
@@ -3101,7 +3101,7 @@
       "ref": "SRC-mdn-js-nullish-coalescing-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
       "quoteHash": "dc217dc90e4eb9845e68819d91c84712e6fefd91d2cc23cc9e062c7484dc165c",
-      "checkedAt": "2026-12-07T17:14:26.290Z",
+      "checkedAt": "2026-12-07T18:10:22.844Z",
       "method": "browser",
       "result": "found"
     },
@@ -3413,7 +3413,7 @@
       "ref": "SRC-mdn-js-property-accessors",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors",
       "quoteHash": "0b52ff126c401c6db975c59ac8e95ae22ce8547e2f173a7f522b0ee3aeea47ee",
-      "checkedAt": "2026-12-07T17:14:27.579Z",
+      "checkedAt": "2026-12-07T18:10:24.276Z",
       "method": "browser",
       "result": "found"
     },
@@ -3453,7 +3453,7 @@
       "ref": "SRC-mdn-js-property-accessors",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Property_accessors",
       "quoteHash": "d4a5384e5e568eba348b2a384c3f841503aaffc5b8356ad771a9c14205e2a29a",
-      "checkedAt": "2026-12-07T17:14:27.580Z",
+      "checkedAt": "2026-12-07T18:10:24.277Z",
       "method": "browser",
       "result": "found"
     },
@@ -6309,7 +6309,7 @@
       "ref": "SRC-typescriptbook-statements-for-of",
       "url": "https://typescriptbook.jp/reference/statements/for-of",
       "quoteHash": "6d7c0b5b52f4ba98f57923acc3ea79dbd4b6f3f7811d064d17a52e0f029120e0",
-      "checkedAt": "2026-12-07T17:14:23.792Z",
+      "checkedAt": "2026-12-07T18:10:20.956Z",
       "method": "browser",
       "result": "found"
     },
@@ -7029,7 +7029,7 @@
       "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
       "quoteHash": "0f19b11f12468eac4d4ca28109325ca74a528a517f12937d3e8d4a3b4c7ff63a",
-      "checkedAt": "2026-12-07T17:14:30.746Z",
+      "checkedAt": "2026-12-07T18:10:21.062Z",
       "method": "browser",
       "result": "found"
     },
@@ -7093,7 +7093,7 @@
       "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
       "quoteHash": "aa9575c5a28c733fb86cfc7087662bf19980574cb1371272d4b3566d2fb7aecd",
-      "checkedAt": "2026-12-07T17:14:23.743Z",
+      "checkedAt": "2026-12-07T18:10:21.062Z",
       "method": "browser",
       "result": "found"
     },
@@ -8157,7 +8157,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
       "url": "https://typescriptbook.jp/reference/values-types-variables/let-and-const",
       "quoteHash": "ba90b536f9b68b7c69d5eed56d2325498ed9ac03814708de894b0b7860ecb826",
-      "checkedAt": "2026-12-07T17:14:26.136Z",
+      "checkedAt": "2026-12-07T18:10:22.663Z",
       "method": "browser",
       "result": "found"
     },
@@ -9517,7 +9517,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-union",
       "url": "https://typescriptbook.jp/reference/values-types-variables/union",
       "quoteHash": "f4bcf76b21504ec2ce54dd2aefc5c25c2eae0a2daac1b9f0707dbdc812bcf2dc",
-      "checkedAt": "2026-12-07T17:14:23.676Z",
+      "checkedAt": "2026-12-07T18:10:20.996Z",
       "method": "browser",
       "result": "found"
     },
