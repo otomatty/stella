@@ -354,5 +354,16 @@
   "ttl": "ティーティーエル",
   "count_tokens": "カウント トークンズ",
   "TTFT": "ティーティーエフティー",
-  "medium": "ミディアム"
+  "medium": "ミディアム",
+  "ANTHROPIC_BASE_URL": "アンスロピック ベース ユーアールエル",
+  "anthropic-workspace-id": "アンスロピック ワークスペース アイディー",
+  "permissionMode": "パーミッション モード",
+  "bypassPermissions": "バイパス パーミッションズ",
+  "Grep": "グレップ",
+  "Glob": "グロブ",
+  "Admin": "アドミン",
+  "allowed_domains": "アラウド ドメインズ",
+  "example.com": "イグザンプル ドット コム",
+  "docs.example.com": "ドックス ドット イグザンプル ドット コム",
+  "URL": "ユーアールエル"
 }

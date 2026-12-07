@@ -2860,6 +2860,30 @@
     {
       "ref": "SRC-claude-code-sdk-permissions-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "quoteHash": "2b3d594076b0c454631808f5c2ea1b32bc89f37b5e078eddf13e1437b5320610",
+      "checkedAt": "2026-12-07T17:56:43.808Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-permissions-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "quoteHash": "3f6e9ba78b0f2fd5db722a059858858164eb24e63d6e4739b6dac8a00cd029b0",
+      "checkedAt": "2026-12-07T17:56:43.805Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-permissions-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "quoteHash": "5368f9956195b47ce2a01992623aa2d74b1d45b422bd80c5e097416356a49c4f",
+      "checkedAt": "2026-12-07T17:56:43.806Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-permissions-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
       "quoteHash": "5737f0bc12255eddce78a00fb815e351f4fd49236756d9a860c10052f9afdb8c",
       "checkedAt": "2026-12-07T14:13:41.745Z",
       "method": "browser",
@@ -2948,6 +2972,22 @@
     {
       "ref": "SRC-claude-code-sdk-permissions-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "quoteHash": "adcac7659e21a3e53d10a18695f83bc4ab35569c2cea93b7febe479834de0ffe",
+      "checkedAt": "2026-12-07T17:56:43.807Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-permissions-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "quoteHash": "b7e2d0c7543468be655d250e3a3fef1dcb2fba4550585bbbc5ad041ebcc15be0",
+      "checkedAt": "2026-12-07T17:56:43.809Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-permissions-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
       "quoteHash": "bb75e3fe9606ca957ecd1cb2f2ce390d85d2c3d5f1fbbce678b5775d36420438",
       "checkedAt": "2026-12-07T14:13:41.754Z",
       "method": "browser",
@@ -2982,6 +3022,30 @@
       "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
       "quoteHash": "e5b4e4799e3ee914c1ff2a890f584e21441f7e7a589eee34a7e6c8514c237983",
       "checkedAt": "2026-12-07T14:13:41.749Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-permissions-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "quoteHash": "e702584c00967a64710c983d1ac5bdcfb3a18e47fd6c584687b30a262f79de4f",
+      "checkedAt": "2026-12-07T17:56:43.807Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-permissions-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "quoteHash": "e8056baa92b74ce2ee16a49a93926e245728ddcd2db3c683535a7f052908d5d4",
+      "checkedAt": "2026-12-07T17:56:43.808Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-permissions-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+      "quoteHash": "f3c8f7c7f8586ed685858d73b81ab051e9c2cf14729739da0326bfa44cd695ee",
+      "checkedAt": "2026-12-07T17:56:43.808Z",
       "method": "browser",
       "result": "found"
     },
@@ -3053,7 +3117,7 @@
       "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
       "quoteHash": "1e86872a61b9ecc499829cc3636a3f7b20e574e41e513fc92868909c4d0ad4bc",
-      "checkedAt": "2026-12-07T17:47:00.506Z",
+      "checkedAt": "2026-12-07T18:08:46.546Z",
       "method": "browser",
       "result": "found"
     },
@@ -3061,7 +3125,23 @@
       "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
       "quoteHash": "40092eeccde3bf5a5742e2ea539da89ea2fd1addb6ba0d335ac5cb5c7b24b2e8",
-      "checkedAt": "2026-12-07T17:47:00.505Z",
+      "checkedAt": "2026-12-07T18:08:46.545Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+      "quoteHash": "431aedc17149138ad1b0697763681a99407179ed5bfebea3f32ff32961ff7f95",
+      "checkedAt": "2026-12-07T18:08:26.087Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+      "quoteHash": "48ec73441ff391d90573b1056b099c10ac9dbb41024ce5958ab0b0b6a668f430",
+      "checkedAt": "2026-12-07T18:02:56.002Z",
       "method": "browser",
       "result": "found"
     },
@@ -3069,7 +3149,7 @@
       "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
       "quoteHash": "6a1a5800203e0430c912b5f396a131b1bb4a69acd3bae37bd0dfc43b56de3667",
-      "checkedAt": "2026-12-07T17:47:00.507Z",
+      "checkedAt": "2026-12-07T18:08:46.548Z",
       "method": "browser",
       "result": "found"
     },
@@ -3077,7 +3157,7 @@
       "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
       "quoteHash": "95c1e21287b5f13ca760230d2d13c1ab12678ceefb5bddbfc030ad6c696b4527",
-      "checkedAt": "2026-12-07T17:47:00.505Z",
+      "checkedAt": "2026-12-07T18:08:46.545Z",
       "method": "browser",
       "result": "found"
     },
@@ -3085,7 +3165,7 @@
       "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
       "quoteHash": "b649d50d0a9671d8c007aea266edc773f2e5b9cdd7d4a6defb3b5b317b3e146b",
-      "checkedAt": "2026-12-07T17:47:00.508Z",
+      "checkedAt": "2026-12-07T18:08:46.548Z",
       "method": "browser",
       "result": "found"
     },
@@ -3093,7 +3173,15 @@
       "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
       "quoteHash": "d50130fb455ee74875de80ecefc423a945ba310ccf8a77bcd5f93226253a8008",
-      "checkedAt": "2026-12-07T17:47:00.506Z",
+      "checkedAt": "2026-12-07T18:08:46.547Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
+      "quoteHash": "d97be1d4305c37b25c0a67e2f02887fc3f1462b0f8c97fd160c62fcc3710d334",
+      "checkedAt": "2026-12-07T18:08:26.087Z",
       "method": "browser",
       "result": "found"
     },
@@ -3109,7 +3197,7 @@
       "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
       "quoteHash": "e3340808cf51a76391975cb42c4ad38ff03b639099d05752098ac06bf16d3ac9",
-      "checkedAt": "2026-12-07T17:47:00.506Z",
+      "checkedAt": "2026-12-07T18:08:46.546Z",
       "method": "browser",
       "result": "found"
     },
@@ -4066,6 +4154,46 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-docs-admin-api-keys-management-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api",
+      "quoteHash": "1eff7a2a0a06b4fd6e45f8ae0f8d33c3148649c1e1321c34ab1ccbbc29773494",
+      "checkedAt": "2026-12-07T18:01:22.788Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-admin-api-keys-management-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api",
+      "quoteHash": "26c051834b0167c8345101b6ab853f43a998b0214f4dc8bc7a4a9b55fd7661af",
+      "checkedAt": "2026-12-07T18:01:22.787Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-admin-api-keys-management-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api",
+      "quoteHash": "53bfe5c979ae327caeeed7e6c890764934c02170e4ae1e13ad9b84f5c908a7b2",
+      "checkedAt": "2026-12-07T18:01:22.788Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-admin-api-keys-management-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api",
+      "quoteHash": "6a5a6e8e5f52fb6f8a243c4547d871a2be3481f380ea537e6a40fc44e0e98380",
+      "checkedAt": "2026-12-07T18:05:53.595Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-admin-api-keys-management-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api",
+      "quoteHash": "fcbb9a88183641c8b2965e40c55216f14e5859f9c5afcc37fdf455c46c42ff5b",
+      "checkedAt": "2026-12-07T18:01:22.788Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-docs-api-key-20261031",
       "url": "https://platform.claude.com/docs/en/get-api-key",
       "quoteHash": "103133c39756cf327637db33ad1e75e1710f02ca31f67488cce17e563e935da7",
@@ -4085,7 +4213,7 @@
       "ref": "SRC-claude-docs-api-key-20261031",
       "url": "https://platform.claude.com/docs/en/get-api-key",
       "quoteHash": "47a4d9ea1559d90cbf6d5f5983be2312040b8910eb0b0b7476861756310d03cf",
-      "checkedAt": "2026-12-07T17:47:00.109Z",
+      "checkedAt": "2026-12-07T18:09:52.977Z",
       "method": "browser",
       "result": "found"
     },
@@ -4093,7 +4221,7 @@
       "ref": "SRC-claude-docs-api-key-20261031",
       "url": "https://platform.claude.com/docs/en/get-api-key",
       "quoteHash": "93bd00ba6915cc2c903d28ed0c55c25d2f2eb9d8c7ff0a4d212dc813a107ff59",
-      "checkedAt": "2026-12-07T17:42:32.469Z",
+      "checkedAt": "2026-12-07T18:09:52.977Z",
       "method": "browser",
       "result": "found"
     },
@@ -4229,7 +4357,7 @@
       "ref": "SRC-claude-docs-authentication-keys-20261126",
       "url": "https://platform.claude.com/docs/en/manage-claude/authentication",
       "quoteHash": "4bc813d39198c17bb960474e8fd6a4e48a29e63b6f44dd47ac494c2455ce3b06",
-      "checkedAt": "2026-12-07T17:42:31.997Z",
+      "checkedAt": "2026-12-07T18:09:53.055Z",
       "method": "browser",
       "result": "found"
     },
@@ -4237,7 +4365,7 @@
       "ref": "SRC-claude-docs-authentication-keys-20261126",
       "url": "https://platform.claude.com/docs/en/manage-claude/authentication",
       "quoteHash": "8e4649902fa2360fb82a12d1102a95c34159383bc738a7686a9ad1f3ec8ede1c",
-      "checkedAt": "2026-12-07T17:42:32.001Z",
+      "checkedAt": "2026-12-07T18:09:53.055Z",
       "method": "browser",
       "result": "found"
     },
@@ -4245,7 +4373,7 @@
       "ref": "SRC-claude-docs-authentication-keys-20261126",
       "url": "https://platform.claude.com/docs/en/manage-claude/authentication",
       "quoteHash": "ac21f53db32d2577a68dde03c451c5824a299b31257660b1fcc81890baa357d8",
-      "checkedAt": "2026-12-07T17:42:31.994Z",
+      "checkedAt": "2026-12-07T18:09:53.047Z",
       "method": "browser",
       "result": "found"
     },
@@ -5778,6 +5906,46 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-docs-create-admin-key-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api-keys",
+      "quoteHash": "039bb1e91d403cdfb29607fc5bdb696db41909df80d611944deeaa7207689507",
+      "checkedAt": "2026-12-07T18:01:22.395Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-create-admin-key-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api-keys",
+      "quoteHash": "7b1f8e166e632f583dfbe53ffa158ce995cfd16db1e86aca3d725d560aee8021",
+      "checkedAt": "2026-12-07T18:01:22.396Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-create-admin-key-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api-keys",
+      "quoteHash": "875a85f19e4a2da02e56e31aca092c0c39bd60b85d077207faf3c4e15f898934",
+      "checkedAt": "2026-12-07T18:01:22.384Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-create-admin-key-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api-keys",
+      "quoteHash": "8f012d37ca796a4c422c18552f892c9a17d94b830cf1622ddf156db836eb2100",
+      "checkedAt": "2026-12-07T18:01:22.388Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-create-admin-key-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api-keys",
+      "quoteHash": "f55e9140d6ef2a9d7681028a9a8c7114434b366d7ce44684eeede1aafbc714d0",
+      "checkedAt": "2026-12-07T18:01:22.390Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-docs-define-tools-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "000be1f1b20abc1cbf8841b30e8168ae20523dceebf0cdcf6191d0bd4164e2d5",
@@ -6677,7 +6845,7 @@
       "ref": "SRC-claude-docs-handle-tool-calls-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
       "quoteHash": "44ba35ed57d04c923b2710ae8bb2590ced34fca3de2e4606ff77f2cbc481b310",
-      "checkedAt": "2026-12-07T17:44:43.034Z",
+      "checkedAt": "2026-12-07T18:07:14.259Z",
       "method": "browser",
       "result": "found"
     },
@@ -6757,7 +6925,7 @@
       "ref": "SRC-claude-docs-handle-tool-calls-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
       "quoteHash": "9ea9a5f0e417cb8162e21892542a94b26bf583878091868e6302d8401d13d025",
-      "checkedAt": "2026-12-07T17:44:43.034Z",
+      "checkedAt": "2026-12-07T18:07:14.259Z",
       "method": "browser",
       "result": "found"
     },
@@ -6821,7 +6989,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "05a56952655af3ff31cc7a6bb0048139bf9f2289d35df166b026ca8d3efda7cd",
-      "checkedAt": "2026-12-07T17:47:38.230Z",
+      "checkedAt": "2026-12-07T18:08:25.770Z",
       "method": "browser",
       "result": "found"
     },
@@ -6829,7 +6997,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "0b63e5dc7d4297a85a999f51aedbf6bec37649b2372c1069039484190d8df2cb",
-      "checkedAt": "2026-12-07T17:47:38.227Z",
+      "checkedAt": "2026-12-07T18:07:14.180Z",
       "method": "browser",
       "result": "found"
     },
@@ -6837,7 +7005,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "2bf7c13a9d1abc717e26fb1b9abba10df2455d988c5f1630cda07784c84474ca",
-      "checkedAt": "2026-12-07T17:44:42.713Z",
+      "checkedAt": "2026-12-07T18:07:14.181Z",
       "method": "browser",
       "result": "found"
     },
@@ -6845,7 +7013,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "2fe96d12edadb8df60583aa42a7592c205a0a41f64dd5c29f555671b4d15926f",
-      "checkedAt": "2026-12-07T17:44:42.709Z",
+      "checkedAt": "2026-12-07T18:08:25.769Z",
       "method": "browser",
       "result": "found"
     },
@@ -6861,7 +7029,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "4bcffd9e662b0fa03c2de73e9764af94a35201234135b8279c62c8dd900934d8",
-      "checkedAt": "2026-12-07T17:44:42.717Z",
+      "checkedAt": "2026-12-07T18:07:14.182Z",
       "method": "browser",
       "result": "found"
     },
@@ -6869,7 +7037,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "601a6bc30577a0013a47adbea83d7ab94b1d9ead99f745180bb925d4b2690b4b",
-      "checkedAt": "2026-12-07T17:44:42.717Z",
+      "checkedAt": "2026-12-07T18:07:14.181Z",
       "method": "browser",
       "result": "found"
     },
@@ -6885,7 +7053,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "71d514cbf6286677e08c33ce04af3f074682c2777100c79657498dd81fb882c8",
-      "checkedAt": "2026-12-07T17:44:42.717Z",
+      "checkedAt": "2026-12-07T18:08:25.770Z",
       "method": "browser",
       "result": "found"
     },
@@ -6900,8 +7068,24 @@
     {
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "quoteHash": "9e12623b23cee13d2f095f7d701e0c9bc49df3503c04eef69cdfc12ffe79b681",
+      "checkedAt": "2026-12-07T18:08:25.770Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-jailbreaks-20261031",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "quoteHash": "a86856331c05f06b4a49f820e0efe1ec1ec6227442df630c3e43b18dc1a662ec",
+      "checkedAt": "2026-12-07T18:08:25.770Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-jailbreaks-20261031",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "b3101915c94240986f0a39180e0eadd3bfce9baeab92649c52046515fb255a5e",
-      "checkedAt": "2026-12-07T17:44:42.712Z",
+      "checkedAt": "2026-12-07T18:07:14.180Z",
       "method": "browser",
       "result": "found"
     },
@@ -6917,7 +7101,15 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "e02f25fcea069fa5505c99d07238a9cdf5ea1b402582b3857c20da199986cf4f",
-      "checkedAt": "2026-12-07T17:44:42.717Z",
+      "checkedAt": "2026-12-07T18:07:14.187Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-jailbreaks-20261031",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "quoteHash": "f0d59c151ce3435c17a791baf74247b1198477ac8495e62b090a0459925f9751",
+      "checkedAt": "2026-12-07T18:08:25.770Z",
       "method": "browser",
       "result": "found"
     },
@@ -7197,7 +7389,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "0f6d1e7fdfee4dd82acfeafc77b4a286f7ece015d6be509be0558985481a6e63",
-      "checkedAt": "2026-12-07T17:44:43.407Z",
+      "checkedAt": "2026-12-07T18:07:14.352Z",
       "method": "browser",
       "result": "found"
     },
@@ -10093,7 +10285,7 @@
       "ref": "SRC-claude-docs-ts-sdk-20261031",
       "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
       "quoteHash": "63d2e4b0a350f420c179d3b99f47327337ea72877a3a1e1fe426d5413c1f6050",
-      "checkedAt": "2026-12-07T17:42:32.569Z",
+      "checkedAt": "2026-12-07T18:09:53.341Z",
       "method": "browser",
       "result": "found"
     },
@@ -10197,7 +10389,31 @@
       "ref": "SRC-claude-docs-ts-sdk-20261031",
       "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
       "quoteHash": "ea1027b7c921405f4f7ccfe90c73f316ecdbbc8347e29647bcbc03085051c717",
-      "checkedAt": "2026-12-07T17:42:32.569Z",
+      "checkedAt": "2026-12-07T18:09:53.342Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-usage-cost-analytics-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api",
+      "quoteHash": "1b442987770d1c455344db8bca96c8fc5c7802980ca101ee905a3abdaeeed900",
+      "checkedAt": "2026-12-07T18:05:53.451Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-usage-cost-analytics-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api",
+      "quoteHash": "472ab60bf0ce1092e3c1a761be4b7ca36c32e95329a9735d40a5010748479633",
+      "checkedAt": "2026-12-07T18:05:53.450Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-usage-cost-analytics-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api",
+      "quoteHash": "7f67e1e0061ba6e483b0e5453a9a4c0d020b8e90b514842b527fbdd282c835a0",
+      "checkedAt": "2026-12-07T18:05:53.449Z",
       "method": "browser",
       "result": "found"
     },
@@ -10330,6 +10546,126 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-docs-web-fetch-security-20261203",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool",
+      "quoteHash": "01e3697cd73538efcd32bac5fa4b5c16e375cd8dda0860c0cb43abe3f79c3b96",
+      "checkedAt": "2026-12-07T18:02:55.842Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-web-fetch-security-20261203",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool",
+      "quoteHash": "4152579a33228a2a51b2529e2a4bd0031f47aaeefdd818ca5d9c28509ba2b9b6",
+      "checkedAt": "2026-12-07T18:02:55.846Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-web-fetch-security-20261203",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool",
+      "quoteHash": "8367350b8e8157ad9da095049dde8e9e4a3725fc443f20c13ae50f58633d4f44",
+      "checkedAt": "2026-12-07T18:02:55.842Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-web-fetch-security-20261203",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool",
+      "quoteHash": "db5c7d00444e57a9d2a6d08235c7668d74823ef5236719b984c013426c0146ec",
+      "checkedAt": "2026-12-07T18:02:55.845Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-web-fetch-security-20261203",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool",
+      "quoteHash": "e7ad95f7f54f0f0bbf9c9915ca0aaa58962fe36c8bbc30fc08e9bee506acf566",
+      "checkedAt": "2026-12-07T18:02:55.843Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-workspaces-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "quoteHash": "1c3dbce0b908b41be0c94e5c033f38a8185ba59173602fd7c5ff996d2bf2dd81",
+      "checkedAt": "2026-12-07T17:57:02.585Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-workspaces-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "quoteHash": "494e07911d0bf26e3eb67752e5378830e12fe78eb63ed2bf47b7711888cc5e67",
+      "checkedAt": "2026-12-07T17:57:02.585Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-workspaces-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "quoteHash": "5674c5b27bb4c1b231147347853ef7cd9c90d624488f109614962d01ab32f424",
+      "checkedAt": "2026-12-07T17:57:02.583Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-workspaces-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "quoteHash": "69bdff21db4c32b295a350475fdcdf1ca50a37dc9384093761467689dc94734f",
+      "checkedAt": "2026-12-07T17:57:02.584Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-workspaces-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "quoteHash": "8e9176c1f5f53d3063994183e94900143028c03135f0409865effad46bb09860",
+      "checkedAt": "2026-12-07T17:57:02.578Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-workspaces-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "quoteHash": "9ec934f5bce871605833cbba7fa6e73df0b4752680a0ed07d4bfd081925c9f8b",
+      "checkedAt": "2026-12-07T17:57:02.584Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-workspaces-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "quoteHash": "abcabfd8bca9691d35f5e0d622a68da961b9fd1a401cbc901177f13d6a2643d9",
+      "checkedAt": "2026-12-07T17:57:02.583Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-workspaces-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "quoteHash": "b6c835fa7a8f21cb19a5d3abc9b055725d1bf1c2c17314e312d3b60073bd41ef",
+      "checkedAt": "2026-12-07T17:57:02.578Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-workspaces-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "quoteHash": "c3e04ee83ba04486c83046a3aa9461d7676d1832131b3764ace311daf3a1b8e1",
+      "checkedAt": "2026-12-07T17:54:35.772Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-workspaces-20261126",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workspaces",
+      "quoteHash": "f2ec588336ebfeb8fc8127f2f5f1d543d0044c5f070eb18f923bd699080060c5",
+      "checkedAt": "2026-12-07T17:57:02.587Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-four-certs-20261031",
       "url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
       "quoteHash": "12ec72935dc0d489165b5328b26faa5d83773f43d150d4a132073fa85ba97cdb",
@@ -10420,6 +10756,14 @@
     {
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "3036f73dc59bc5dfe6230e73df67c33cd095398802fc73901abced58577a4b91",
+      "checkedAt": "2026-12-07T18:05:54.004Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "4adb4c77e256886ada872c9d7213f06f747b2b0eb0b729bb479bed938ec90733",
       "checkedAt": "2026-11-29T17:01:37.907Z",
       "method": "browser",
@@ -10429,7 +10773,15 @@
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "525ecd48c68073e1b00748083cb47447c7828d8f754977ba0da5d84822050c31",
-      "checkedAt": "2026-12-07T17:42:33.067Z",
+      "checkedAt": "2026-12-07T18:09:53.848Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "57290952dc8312ad0a9a419fecf0805f4f08273a1f5d9749405a60f31614b4a1",
+      "checkedAt": "2026-12-07T18:05:54.004Z",
       "method": "browser",
       "result": "found"
     },
@@ -10453,7 +10805,7 @@
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "787eace3d514bc586afee4d90554c99e110980fa84bf0cf0b8fb41010b23c840",
-      "checkedAt": "2026-11-29T17:01:37.908Z",
+      "checkedAt": "2026-12-07T18:05:54.004Z",
       "method": "browser",
       "result": "found"
     },
@@ -10476,6 +10828,14 @@
     {
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "cb07e15893de58691b45905bb3ad3d47ec7440929f2e5a7d347d119ee329a8b8",
+      "checkedAt": "2026-12-07T18:05:54.003Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "d84e29df72b7d4d29da71f82e995025cfa2ed5f3f0f74bf9612eb1ca6d3c5773",
       "checkedAt": "2026-11-29T17:01:37.906Z",
       "method": "browser",
@@ -10486,6 +10846,14 @@
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "e1f6710923634b041c514fabaea28ad57815b1b0b6595313e9035cb3b4c2b137",
       "checkedAt": "2026-11-29T17:01:37.906Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-help-api-key-best-practices-20261130",
+      "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
+      "quoteHash": "eff1c9b6516ed8ab289e8544424b7d9afc8d51063a22301ff33e8221d168df1e",
+      "checkedAt": "2026-12-07T17:57:02.846Z",
       "method": "browser",
       "result": "found"
     },
@@ -27560,8 +27928,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t1-untrusted-as-data/video.json",
       "scene": "mixed-in",
-      "contentHash": "2185ef3725e2ac643191a7b170e900659df9c24b72000fc3c29eaf328f9ae378",
-      "checkedAt": "2026-12-07T17:38:20.684Z",
+      "contentHash": "519534f872bcc870b16699371457f67d3ad704288b9549fd19e3f57af9928d60",
+      "checkedAt": "2026-12-07T18:07:14.441Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27639,10 +28007,190 @@
       "unsupported": []
     },
     {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t3-least-privilege/video.json",
+      "scene": "allow",
+      "contentHash": "6a2b89dcf3e18b13688f6ea2a41ba240120f7110b754779948b54986fcabd62d",
+      "checkedAt": "2026-12-07T17:56:43.901Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t3-least-privilege/video.json",
+      "scene": "answer",
+      "contentHash": "8933e913ced1aa84cd1d1066358b4d423b5c1b438697b7a39d98d894168484bd",
+      "checkedAt": "2026-12-07T17:52:27.755Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t3-least-privilege/video.json",
+      "scene": "bypass",
+      "contentHash": "5c279994dfb1852e2d6e5be6abf6bb85245e75c8882a64d34f7cf1b242c50ead",
+      "checkedAt": "2026-12-07T17:52:13.212Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t3-least-privilege/video.json",
+      "scene": "dont-ask",
+      "contentHash": "f78d06da59165421bed6e60ae1f16dd842c2b9776346c4fb816aea6623331b24",
+      "checkedAt": "2026-12-07T17:51:50.159Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t3-least-privilege/video.json",
+      "scene": "hide",
+      "contentHash": "0dda5614d17e33fae50164e456cf1dc3011be5fe696f545ffea8656467a70d9f",
+      "checkedAt": "2026-12-07T17:52:02.713Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t3-least-privilege/video.json",
+      "scene": "quiz",
+      "contentHash": "31ddfddff7ed25d105d9faab376cc9e99715747509547ed23181c9efe18a70c7",
+      "checkedAt": "2026-12-07T17:52:19.989Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t3-least-privilege/video.json",
+      "scene": "situation",
+      "contentHash": "b670e2d09246be801e5e5935c5e58d55becfc0f485ff1bc46d0d2b863f8c79a4",
+      "checkedAt": "2026-12-07T17:51:29.710Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t4-block-exfiltration/video.json",
+      "scene": "allowlist",
+      "contentHash": "c5df93e9b39adb66fda07d9c56fdcdc76d15adfe85062dae1cbf2ece13055065",
+      "checkedAt": "2026-12-07T17:58:40.138Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t4-block-exfiltration/video.json",
+      "scene": "answer",
+      "contentHash": "ff2cc5fbff5866047d238ca477a6239d84355253402cc41f02f452b4c4cc56f2",
+      "checkedAt": "2026-12-07T17:59:11.862Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t4-block-exfiltration/video.json",
+      "scene": "domains",
+      "contentHash": "dce0026b4ee6cceb7404b3f1fe4835ca766f5e37173231ec91136da95207ede6",
+      "checkedAt": "2026-12-07T17:58:46.836Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t4-block-exfiltration/video.json",
+      "scene": "link-check",
+      "contentHash": "714093e8d7331d6822c8e72009bc078e4af1ab678b75cdc53020b1ea71e49b5f",
+      "checkedAt": "2026-12-07T17:58:55.400Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t4-block-exfiltration/video.json",
+      "scene": "quiz",
+      "contentHash": "737f8e44922f30fc30de67a4b4bbc91ceea6ad47ab30c57764f064fd47b94558",
+      "checkedAt": "2026-12-07T18:03:02.104Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t4-block-exfiltration/video.json",
+      "scene": "situation",
+      "contentHash": "bd26bd5992a36e7108d9cd9ae8bc728b8f5c68f9ab93c945ffd301072b768cc9",
+      "checkedAt": "2026-12-07T17:58:24.651Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t4-block-exfiltration/video.json",
+      "scene": "trace",
+      "contentHash": "23d9ce0d171c98014abbf0c3f9ba5ba59308ab6f66355af229775dd6e0e5807a",
+      "checkedAt": "2026-12-07T18:02:56.083Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t5-layer-defenses/video.json",
+      "scene": "answer",
+      "contentHash": "e86a0f688ea3d1f5ab727dd667130073fe234c1522c486292edad4385ec0f05b",
+      "checkedAt": "2026-12-07T18:03:52.943Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t5-layer-defenses/video.json",
+      "scene": "build",
+      "contentHash": "000bc937b3839d3d029e4924a47730403bf7ee471d6cdcfcc3c63b11ad7c0269",
+      "checkedAt": "2026-12-07T18:07:21.713Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t5-layer-defenses/video.json",
+      "scene": "exit",
+      "contentHash": "7de6676af496003705d9ae21050d9fff92a3cfd6e8298261a4d4ebec97d60749",
+      "checkedAt": "2026-12-07T18:08:26.170Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t5-layer-defenses/video.json",
+      "scene": "quiz",
+      "contentHash": "5bf03d5fbe7cabc8c6eb599c1882056a0f1436f641964bd1bab2f4b5a999aa3a",
+      "checkedAt": "2026-12-07T18:03:45.211Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t5-layer-defenses/video.json",
+      "scene": "situation",
+      "contentHash": "1b9a88f171a7208da895ffe962e5e184c797067cb3320ab17249883cefe631d1",
+      "checkedAt": "2026-12-07T18:03:10.516Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t5-layer-defenses/video.json",
+      "scene": "test",
+      "contentHash": "6dddb6af5dfa739ed732b32d8fa87f2176016331e28b11604dcd277260e0281c",
+      "checkedAt": "2026-12-07T18:03:37.710Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t1-server-side-key/video.json",
       "scene": "answer",
-      "contentHash": "3884c5c9623d8a6a86298f00f4831c6319dfd7917359c407433dfcc558cba191",
-      "checkedAt": "2026-12-07T17:43:06.813Z",
+      "contentHash": "7153ea649b8513903a4493992f7b26304083897f177d1d08b7a9f00c7362bbcc",
+      "checkedAt": "2026-12-07T18:09:53.952Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27650,8 +28198,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t1-server-side-key/video.json",
       "scene": "fail",
-      "contentHash": "6b75335beb016c24913fc6747f2d76067b1ee37d6795224170cb87dbf6bc0619",
-      "checkedAt": "2026-12-07T17:42:40.990Z",
+      "contentHash": "f5ede9e83fed604124da21efb4bb0664923f237e26a9f32de59116c23d4d3c75",
+      "checkedAt": "2026-12-07T18:07:42.864Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27659,8 +28207,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t1-server-side-key/video.json",
       "scene": "fix",
-      "contentHash": "23012882853fa0e27b3ee8fc33a5a2054e4263a028fce28bb229bd0b55b0b091",
-      "checkedAt": "2026-12-07T17:42:48.683Z",
+      "contentHash": "0ef896fee504885cf5532c3b74c678c43d9106813087c66888772008a5cce00e",
+      "checkedAt": "2026-12-07T18:07:51.419Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27668,8 +28216,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t1-server-side-key/video.json",
       "scene": "quiz",
-      "contentHash": "b62019491fd62690f2f372f1e241c47685cb44b770dd7f8e2af5b73571c0d20c",
-      "checkedAt": "2026-12-07T17:42:59.400Z",
+      "contentHash": "f62c1afa61d1d732d9d6ffe2857d52eb143af92558a4deba0b192ad750894d9c",
+      "checkedAt": "2026-12-07T18:08:09.439Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27677,8 +28225,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t1-server-side-key/video.json",
       "scene": "situation",
-      "contentHash": "4b6195301e5ce3de0bf877e4be47b080e026b09d88cec3a4e080f507892881e3",
-      "checkedAt": "2026-12-07T17:42:33.170Z",
+      "contentHash": "821df03280757094eb5e05e92e290be872ef67cecd15d169ce5bdb3bef8ca680",
+      "checkedAt": "2026-12-07T18:07:35.332Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27686,8 +28234,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t2-hide-secrets/video.json",
       "scene": "answer",
-      "contentHash": "3c90fc9f248cb30b4545bf515f805815acb3c4b34939f32caa68c34fa29467ec",
-      "checkedAt": "2026-12-07T17:47:29.521Z",
+      "contentHash": "45f8bccbd258f42d352ad29bbd86673d9766bd5bc733054c5932b0310e931767",
+      "checkedAt": "2026-12-07T18:09:19.000Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27695,8 +28243,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t2-hide-secrets/video.json",
       "scene": "compare",
-      "contentHash": "d9826f9989c747acebd52e8a87da022418a43e5fce683d6233c658794af8c3d4",
-      "checkedAt": "2026-12-07T17:47:05.963Z",
+      "contentHash": "4d5d1c2aab41ef67e6213644f9c9708ee698d129db8a006de30ce61b1f70b714",
+      "checkedAt": "2026-12-07T18:08:53.219Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27704,8 +28252,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t2-hide-secrets/video.json",
       "scene": "proxy",
-      "contentHash": "9320e44d5c78c432a1cb8365013fc26e5f0007ea2378f44421e55dcfd32beaea",
-      "checkedAt": "2026-12-07T17:47:13.660Z",
+      "contentHash": "650ae5b5c4bc5759b1ef9245875c17aca4ae66486a1f8e148c559458dc4b818d",
+      "checkedAt": "2026-12-07T18:09:02.311Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27713,8 +28261,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t2-hide-secrets/video.json",
       "scene": "quiz",
-      "contentHash": "4ec502b599a6b65388217aeba4d5c254bcd9fc838f0658db49ba23c59450ceb6",
-      "checkedAt": "2026-12-07T17:47:22.560Z",
+      "contentHash": "45157f2fd1c4cee057c1e02f989116c971b7d825da36fd8d774a7aaa6b777be4",
+      "checkedAt": "2026-12-07T18:09:12.373Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27722,8 +28270,143 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t2-hide-secrets/video.json",
       "scene": "situation",
-      "contentHash": "288bc3373864c686b691ef1b2b5ced7f0677a458d9d87de4415768a8647ae4dc",
-      "checkedAt": "2026-12-07T17:47:00.605Z",
+      "contentHash": "3da6ef129abd1f02d6acba46cb6fa578c2708d6516bbf6e48a262e2cc3d1a961",
+      "checkedAt": "2026-12-07T18:08:46.630Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t3-workspace-per-env/video.json",
+      "scene": "answer",
+      "contentHash": "d43a15f5718c6ed262f6d3ffd1028a32ec9d52a81a4d99fb2ee40d77cefda908",
+      "checkedAt": "2026-12-07T17:57:24.746Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t3-workspace-per-env/video.json",
+      "scene": "predict",
+      "contentHash": "3425cd1771a4f900be0e4899836c36d3b8ba0b3cf63467a31578400539652bb8",
+      "checkedAt": "2026-12-07T17:57:02.925Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t3-workspace-per-env/video.json",
+      "scene": "quiz",
+      "contentHash": "d1636123a75d59ff3b0a9df9029450aa67d13048fcdc74b4e01f41b3a0e3deb2",
+      "checkedAt": "2026-12-07T17:57:13.060Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t3-workspace-per-env/video.json",
+      "scene": "setup",
+      "contentHash": "15cc52048127a5b3c2300b7138c19966b42b080c3ef2ab6e57d82ccd6c1a4d3b",
+      "checkedAt": "2026-12-07T17:56:20.918Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t3-workspace-per-env/video.json",
+      "scene": "situation",
+      "contentHash": "adf9342da3498fa1dcac15343e9388c163eb6dbf7c76295c9278d73f7e8e00a8",
+      "checkedAt": "2026-12-07T17:54:36.639Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t4-admin-key/video.json",
+      "scene": "answer",
+      "contentHash": "aa5b451f2330f42eba8f52d85fd08976683d1d533d0dea0382eea89ae96152cf",
+      "checkedAt": "2026-12-07T18:02:04.307Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t4-admin-key/video.json",
+      "scene": "quiz",
+      "contentHash": "825d62e13015133b5c526ec2930b2c0f85669234b34eaef93a2cb582a6adddda",
+      "checkedAt": "2026-12-07T18:01:50.393Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t4-admin-key/video.json",
+      "scene": "reach",
+      "contentHash": "ae3f223db0ca740097bf29fdd9a6f8a636ec1ce4ef32959847b37f9e3f1f0d10",
+      "checkedAt": "2026-12-07T18:01:43.380Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t4-admin-key/video.json",
+      "scene": "situation",
+      "contentHash": "0cb7baa873d760e059a0fd293befbb89d08f8edb0aeec15b5a2540c48f792475",
+      "checkedAt": "2026-12-07T18:01:22.926Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t4-admin-key/video.json",
+      "scene": "trace",
+      "contentHash": "c79a7d65f2a6d680125bbfe0d5dbb38820898465c1d0591933db124e9ce46c61",
+      "checkedAt": "2026-12-07T18:01:29.501Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t5-rotate-and-watch/video.json",
+      "scene": "answer",
+      "contentHash": "7eed86f2171f37ecad0eb0e1eefa639c58b494219f8710aae7c348dbc9bff43d",
+      "checkedAt": "2026-12-07T18:06:28.096Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t5-rotate-and-watch/video.json",
+      "scene": "assemble",
+      "contentHash": "353c4e3f8897c079e05b01938695cf3edebd1c6472cca4ed45c11570ec7e36cb",
+      "checkedAt": "2026-12-07T18:06:03.376Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t5-rotate-and-watch/video.json",
+      "scene": "quiz",
+      "contentHash": "9e8e5005ebe0e87e9bd62b4c95df55e9247bc54df849cb9208b029bc7804f936",
+      "checkedAt": "2026-12-07T18:06:20.499Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t5-rotate-and-watch/video.json",
+      "scene": "situation",
+      "contentHash": "d28cf6df252b9f7d81806de49e49efdc2e48a34994895dec3afef73003e45c31",
+      "checkedAt": "2026-12-07T18:05:54.128Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l2-api-keys/t5-rotate-and-watch/video.json",
+      "scene": "watch",
+      "contentHash": "1de81698fee19f3c98e8c49d417adf7678d882dbc1d310f07e85246cc3610f2b",
+      "checkedAt": "2026-12-07T18:06:14.559Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

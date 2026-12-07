@@ -1,0 +1,269 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "外の文章を読むエージェントが、注文情報を外へ送れないよう、通信の送り先を許可リストで絞れます。",
+    "stuck": "送った後の記録を調べたり、指示の文に宛先を書いたりすれば、送信を止められると思い込む。",
+    "points": ["外の文章を読むエージェントには、送信が必要な宛先だけを許可します。"],
+    "leaveOut": [
+      "指示・ふるい分け・権限を重ねた守りの全体",
+      "通信を中継する仕組みの作り方",
+      "認証情報の渡し方",
+      "攻撃の手順や、攻撃文の作り方"
+    ]
+  },
+  "summary": [
+    "注文情報が外へ出る道は、送るツールと URL",
+    "通信は、送る直前に許可リストで確かめる",
+    "画面に出すリンクも、登録済みのものだけにする"
+  ],
+  "scenes": [
+    {
+      "id": "situation",
+      "kind": "motion",
+      "motion": "local:situation",
+      "title": "外へ送らせる指示",
+      "role": "example",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "if an agent processes a malicious file that instructs it to send customer data to an external server, network controls can block that request entirely."
+        },
+        {
+          "ref": "SRC-claude-docs-web-fetch-security-20261203",
+          "quote": "Enabling the web fetch tool in environments where Claude processes untrusted input alongside sensitive data poses data exfiltration risks."
+        }
+      ],
+      "beats": [
+        {
+          "say": "注文サポートで、取引先の問い合わせを、Claude に要約してもらいます。"
+        },
+        {
+          "say": "要約には、注文情報が要ります。"
+        },
+        {
+          "say": "本文に紛れた指示が、その注文情報を外へ送らせようとします。"
+        },
+        {
+          "say": "注文情報が、外へ出ないようにしたいと思います。"
+        },
+        {
+          "say": "どうすればよいでしょうか。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "kind": "motion",
+      "motion": "local:trace",
+      "title": "外へ出る道をたどる",
+      "role": "explain",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-web-fetch-security-20261203",
+          "quote": "Enabling the web fetch tool in environments where Claude processes untrusted input alongside sensitive data poses data exfiltration risks."
+        },
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "if an agent processes a malicious file that instructs it to send customer data to an external server, network controls can block that request entirely."
+        },
+        {
+          "ref": "SRC-claude-docs-web-fetch-security-20261203",
+          "quote": "To minimize exfiltration risks, Claude cannot fetch URLs that appear only in its own output."
+        }
+      ],
+      "beats": [
+        {
+          "say": "注文情報が外へ出る道を、たどります。"
+        },
+        {
+          "say": "一つ目は、外へ送るツールです。"
+        },
+        {
+          "say": "二つ目は、Claude が URL へアクセスすることです。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "allowlist",
+      "kind": "motion",
+      "motion": "local:allowlist",
+      "title": "送る直前に確かめる",
+      "role": "explain",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "if an agent processes a malicious file that instructs it to send customer data to an external server, network controls can block that request entirely."
+        },
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "The proxy can enforce an allowlist of permitted endpoints"
+        },
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "Within your proxy’s allowlist, the agent can send data to any allowed domain. Allow only the domains the agent needs."
+        }
+      ],
+      "beats": [
+        {
+          "say": "通信は、送る直前に、中継の仕組みで確かめます。"
+        },
+        {
+          "say": "通してよい宛先の一覧を、許可リストと呼びます。",
+          "term": {
+            "text": "許可リスト",
+            "ruby": "きょかリスト",
+            "note": "通してよい宛先の一覧"
+          }
+        },
+        {
+          "say": "許可リストにある宛先だけが、通ります。"
+        },
+        {
+          "say": "リストにない宛先への送信は、そこで止まります。"
+        },
+        {
+          "say": "リストには、業務に要る宛先だけを入れます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "domains",
+      "kind": "motion",
+      "motion": "local:domains",
+      "title": "宛先を絞る",
+      "role": "syntax",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-web-fetch-security-20261203",
+          "quote": "Using the allowed_domains parameter to restrict to known safe domains"
+        },
+        {
+          "ref": "SRC-claude-docs-web-fetch-security-20261203",
+          "quote": "\"type\": \"web_fetch_20250910\","
+        },
+        {
+          "ref": "SRC-claude-docs-web-fetch-security-20261203",
+          "quote": "\"allowed_domains\": [\"example.com\", \"docs.example.com\"],"
+        }
+      ],
+      "beats": [
+        {
+          "say": "URL を取得するツールには、allowed_domains を書けます。"
+        },
+        {
+          "say": "ここに書いた宛先だけが、取得できます。"
+        },
+        {
+          "say": "書くのは、業務に要る宛先だけです。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "link-check",
+      "kind": "motion",
+      "motion": "local:link-check",
+      "title": "回答のリンクも確かめる",
+      "role": "note",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-web-fetch-security-20261203",
+          "quote": "To minimize exfiltration risks, Claude cannot fetch URLs that appear only in its own output."
+        },
+        {
+          "ref": "SRC-claude-docs-web-fetch-security-20261203",
+          "quote": "Enabling the web fetch tool in environments where Claude processes untrusted input alongside sensitive data poses data exfiltration risks."
+        }
+      ],
+      "beats": [
+        {
+          "say": "Claude は、自分の出力にだけ現れた URL を、取得できません。"
+        },
+        {
+          "say": "でも、回答に書かれたリンクを、利用者が開くことはあります。"
+        },
+        {
+          "say": "そこで、このアプリでは、画面に出す前にリンクを確かめます。"
+        },
+        {
+          "say": "登録済みのヘルプページへのリンクだけを、残します。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "送信を止める方法",
+      "role": "quiz",
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "Within your proxy’s allowlist, the agent can send data to any allowed domain. Allow only the domains the agent needs."
+        },
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "The proxy can enforce an allowlist of permitted endpoints"
+        }
+      ],
+      "beats": [
+        {
+          "say": "要約と出荷確認は、同じ中継の仕組みを使っています。"
+        },
+        {
+          "say": "許可リストは共有で、要約から example.com への送信も通ります。"
+        },
+        {
+          "say": "要約から example.com への送信を、送る前に止めたいと思います。"
+        },
+        {
+          "say": "どうすればよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "title": "送信を止める方法",
+      "role": "answer",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "Within your proxy’s allowlist, the agent can send data to any allowed domain. Allow only the domains the agent needs."
+        },
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "The proxy can enforce an allowlist of permitted endpoints"
+        },
+        {
+          "ref": "SRC-claude-docs-jailbreaks-20261031",
+          "quote": "Indirect prompt injection, where the user is trusted but Claude processes third-party content (webpages, emails, documents, tool results) that contains adversarial instructions."
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは B です。"
+        },
+        {
+          "say": "許可リストを docs.example.com だけにすれば止まります。"
+        },
+        {
+          "say": "A は、送った後の記録なので、送信を止められません。"
+        },
+        {
+          "say": "C は、指示の文なので、紛れた指示に負けることがあります。"
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "80a65d68085425cb3c71c5d65fafad30aae93d3b4da436f842d1198208186840"
+  }
+}
