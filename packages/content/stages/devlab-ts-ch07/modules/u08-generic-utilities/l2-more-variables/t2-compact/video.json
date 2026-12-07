@@ -68,8 +68,8 @@
           "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
         },
         {
-          "ref": "SRC-mdn-js-array-filter",
-          "quote": "filter() は Array インスタンスのメソッドで、指定された配列の中から指定された関数で実装されているテストに合格した要素だけを抽出したシャローコピーを作成します。"
+          "ref": "SRC-mdn-js-boolean-20261207",
+          "quote": "論理値でない値を論理値に変換するには、Boolean を関数として使用するか、二重否定演算子を使用します。"
         }
       ],
       "beats": [
@@ -78,7 +78,8 @@
           "speech": "本の一覧にフィルターを使い、判定にブーリアンを渡してみます。"
         },
         {
-          "say": "値から空欄を除いても、結果の型には null が残ります。"
+          "say": "Boolean は、真か偽を返すだけなので、型には null が残ります。",
+          "speech": "ブーリアンは、真か偽を返すだけなので、型には null が残ります。"
         },
         {
           "say": "null が入りうる配列は、T の配列として返せません。"
@@ -215,8 +216,8 @@
           "quote": "You may use the type guard isFish to filter an array of Fish | Bird and obtain an array of Fish:"
         },
         {
-          "ref": "SRC-typescriptbook-functions-type-guard-functions",
-          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+          "ref": "SRC-mdn-js-boolean-20261207",
+          "quote": "論理値でない値を論理値に変換するには、Boolean を関数として使用するか、二重否定演算子を使用します。"
         }
       ],
       "beats": [
@@ -231,8 +232,7 @@
           ]
         },
         {
-          "say": "A は、Boolean を渡しても、型に null が残ります。",
-          "speech": "A は、ブーリアンを渡しても、型に null が残ります。",
+          "say": "A は、真か偽を返すだけなので、型は絞れません。",
           "focus": [1, 2],
           "mark": [
             {

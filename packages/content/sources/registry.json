@@ -7808,6 +7808,23 @@
       }
     },
     {
+      "id": "SRC-mdn-js-boolean-20261207",
+      "title": "Boolean",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean",
+      "section": "Boolean の説明 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-07",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-array-join",
       "title": "Array.prototype.join()",
       "publisher": "MDN Web Docs contributors",
