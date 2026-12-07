@@ -1,0 +1,245 @@
+{
+  "schema": 2,
+  "summary": [
+    "空っぽの Partial の箱から始める",
+    "違う項目だけを 1 つずつ足す",
+    "足さない項目は、空いたままになる"
+  ],
+  "brief": {
+    "goal": "const result: Partial<SeatPlan> = {} から始め、hours が違うときだけ result.hours = 3 と足して { hours: 3 } を作れる。",
+    "stuck": "result の型を SeatPlan にすると、空のオブジェクトから始められない。",
+    "points": [
+      "空の Partial<T> の箱から始め、条件に合う項目だけを 1 つずつ足すと、その項目だけを持つ値を作れます。"
+    ],
+    "leaveOut": ["Required と Readonly", "Partial の実装 (マップ型)", "項目名の配列を使う一般化"]
+  },
+  "scenes": [
+    {
+      "id": "compare-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "違う項目だけを集めたい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "const size: Size = {}; // OK"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "閲覧席の予約が、二つあります。"
+        },
+        {
+          "say": "二つを比べると、利用時間だけが違います。"
+        },
+        {
+          "say": "違う項目だけを集めた値を、作りたいと思います。"
+        },
+        {
+          "say": "ただし、集める箱は、はじめは空っぽです。"
+        },
+        {
+          "say": "条件に合う項目だけを足すには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:compare-story"
+    },
+    {
+      "id": "build-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "空の箱に足していく",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Strict not equal (!==)\tReturns true if the operands are of the same type but not equal, or are of different type."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-if-else",
+          "quote": "JavaScriptの条件分岐はJavaやPHPと同じようにif-else構文を用います。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、二つの予約は first と second です。",
+          "speech": "コードでは、二つの予約は、ファーストとセカンドです。"
+        },
+        {
+          "say": "集める箱は、変数 result です。",
+          "speech": "集める箱は、変数リザルトです。"
+        },
+        {
+          "say": "型は Partial で、最初は空っぽのオブジェクトです。"
+        },
+        {
+          "say": "seat は同じなので、足しません。",
+          "speech": "シートは同じなので、足しません。"
+        },
+        {
+          "say": "lamp も同じなので、足しません。",
+          "speech": "ランプも同じなので、足しません。"
+        },
+        {
+          "say": "hours は違うので、second の値を足します。",
+          "speech": "アワーズは違うので、セカンドの値を足します。"
+        }
+      ],
+      "motion": "local:build-how"
+    },
+    {
+      "id": "build-check",
+      "kind": "motion",
+      "role": "explain",
+      "title": "返して確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261119",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "メソッドにnullを代入することで、フィールドに変えてしまうこともできます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "最後に、result を返します。",
+          "speech": "最後に、リザルトを返します。"
+        },
+        {
+          "say": "表示すると、hours だけの値が出ます。",
+          "speech": "表示すると、アワーズだけの値が出ます。"
+        }
+      ],
+      "motion": "local:build-check"
+    },
+    {
+      "id": "choose-box-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "空から足せる宣言を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        }
+      ],
+      "code": [
+        "type SeatPlan = { seat: number; lamp: boolean; hours: number };",
+        "// このあと result.hours = 3; と書く",
+        "// A",
+        "const result: SeatPlan = {};",
+        "// B",
+        "const result: Partial<SeatPlan> = {};",
+        "// C",
+        "const result: Partial = {};"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "空っぽの箱から始めて、あとで hours を足せる宣言は、どれでしょうか。",
+          "speech": "空っぽの箱から始めて、あとでアワーズを足せる宣言は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-box-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "空から足せる宣言の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "型引数Tにはオブジェクトの型を渡します。"
+        }
+      ],
+      "code": [
+        "type SeatPlan = { seat: number; lamp: boolean; hours: number };",
+        "// このあと result.hours = 3; と書く",
+        "// A",
+        "const result: SeatPlan = {};",
+        "// B",
+        "const result: Partial<SeatPlan> = {};",
+        "// C",
+        "const result: Partial = {};"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、三つの項目が必須なので、空っぽの値を入れるとコンパイルエラーになります。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、すべての項目を省略できるので、空っぽの値を入れられます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、Partial に型を渡していません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
