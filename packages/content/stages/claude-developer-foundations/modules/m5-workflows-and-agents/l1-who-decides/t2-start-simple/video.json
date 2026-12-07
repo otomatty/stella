@@ -1,639 +1,291 @@
 {
   "schema": 2,
   "brief": {
-    "goal": "評価の結果を根拠に、単純な作りを保つか複雑な仕組みを足すかを選べる。",
-    "stuck": "エージェントや便利な道具を増やせば、必ず正確でよい仕組みになると思ってしまう。",
+    "goal": "複雑な構成の案に対し、先に試す単純な作りと、複雑にしてよい条件を言える。",
+    "stuck": "最初から複数の Claude を組み合わせると良い仕組みになると思い込み、遅く高くなるだけで正確さが上がらないことに気づかない。",
     "points": ["まず単純な作りで試し、効果が確かめられたときだけ複雑にします。"],
     "leaveOut": [
-      "ワークフローの個別の型と実装",
-      "エージェントのループやツールの細かな設計",
-      "評価の指標や評価セットの詳しい作り方",
-      "具体的なフレームワークの選び方と使い方",
-      "長時間の調査を動かす実行環境やサービスの比較"
+      "ワークフローとエージェントの見分け方 (5-1-1・5-1-3)",
+      "評価のセットの作り方 (第 7 章)",
+      "個別のフレームワークの比較",
+      "複数のエージェントを組み合わせる設計"
     ]
   },
-  "art": {
-    "rental-equipment": {
-      "prompt": "Two blue badminton rackets and a white shuttlecock beside a light grey equipment bag, representing sports equipment available to borrow at a community center. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "rental-staff": {
-      "prompt": "A friendly staff member in a plain blue shirt with short dark hair and simple facial features, holding one blue badminton racket and gesturing toward a visitor with an open hand. No counter. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "rental-guide": {
-      "prompt": "An open white paper booklet with a small blue badminton racket pictogram on one page and a small violet clock pictogram on the other, representing instructions for borrowing sports equipment. No writing or numbers. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "claude-call": {
-      "prompt": "A friendly small robot with a rounded white body, blue accents and a dark screen face with a simple smile, holding a blank white request sheet in one hand and a blank white reply sheet in the other. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "evaluation-set": {
-      "prompt": "A violet clipboard holding several white paper question sheets with small blank answer spaces, beside a blue pencil and a simple stopwatch with no numbers. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "fixed-steps": {
-      "prompt": "Three separate shallow light grey document trays arranged in a clear row, each holding one white paper sheet, representing a predetermined sequence of work. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "framework-kit": {
-      "prompt": "An open light grey toolbox containing a blue wrench and several violet connectors, with a removable light grey lid placed beside it so the contents are visible. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "museum-guide": {
-      "prompt": "A white folded museum admission leaflet with a blue pictogram of an ancient ceramic vase, beside two blank white admission tickets with blue perforated ends. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "multiple-agents": {
-      "prompt": "Three friendly small robots with rounded white bodies, blue accents and dark screen faces with simple smiles, passing blank white request and reply sheets between them. Each robot uses the same design. No furniture. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    }
-  },
-  "boards": {
-    "rental": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "equipment",
-          "label": "道具の貸出",
-          "art": "rental-equipment",
-          "at": [1, 1]
-        },
-        {
-          "id": "staff",
-          "label": "担当者",
-          "art": "rental-staff",
-          "at": [3, 1]
-        },
-        {
-          "id": "guide",
-          "label": "貸出の案内",
-          "art": "rental-guide",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "single": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "guide",
-          "label": "資料と例",
-          "art": "rental-guide",
-          "at": [1, 1]
-        },
-        {
-          "id": "call",
-          "label": "一回の呼出し",
-          "art": "claude-call",
-          "at": [3, 1]
-        },
-        {
-          "id": "evaluation",
-          "label": "評価のセット",
-          "art": "evaluation-set",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "send",
-          "from": "guide",
-          "to": "call",
-          "label": "添える"
-        },
-        {
-          "id": "test",
-          "from": "call",
-          "to": "evaluation",
-          "label": "確かめる"
-        }
-      ]
-    },
-    "evaluation": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "set",
-          "label": "評価のセット",
-          "art": "evaluation-set",
-          "at": [1, 1]
-        },
-        {
-          "id": "single",
-          "label": "単純な作り",
-          "art": "claude-call",
-          "at": [3, 1]
-        },
-        {
-          "id": "complex",
-          "label": "複雑な作り",
-          "art": "multiple-agents",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "choices": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "single",
-          "label": "一回の呼出し",
-          "art": "claude-call",
-          "at": [1, 1]
-        },
-        {
-          "id": "workflow",
-          "label": "ワークフロー",
-          "art": "fixed-steps",
-          "at": [3, 1]
-        },
-        {
-          "id": "agent",
-          "label": "エージェント",
-          "art": "claude-call",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "add-steps",
-          "from": "single",
-          "to": "workflow",
-          "label": "足りなければ"
-        },
-        {
-          "id": "add-judgment",
-          "from": "workflow",
-          "to": "agent",
-          "label": "柔軟さが必要"
-        }
-      ]
-    },
-    "framework": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "kit",
-          "label": "フレームワーク",
-          "art": "framework-kit",
-          "at": [1, 1]
-        },
-        {
-          "id": "call",
-          "label": "呼出しの中身",
-          "art": "claude-call",
-          "at": [3, 1]
-        },
-        {
-          "id": "guide",
-          "label": "渡す資料と例",
-          "art": "rental-guide",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "museum": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "guide",
-          "label": "美術館の入場",
-          "art": "museum-guide",
-          "at": [1, 1]
-        },
-        {
-          "id": "single",
-          "label": "一回の呼出し",
-          "art": "claude-call",
-          "at": [3, 1]
-        },
-        {
-          "id": "complex",
-          "label": "複数の担当",
-          "art": "multiple-agents",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "usage": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "rental",
-          "label": "貸出の案内",
-          "art": "rental-guide",
-          "at": [1, 1]
-        },
-        {
-          "id": "museum",
-          "label": "入場の案内",
-          "art": "museum-guide",
-          "at": [3, 1]
-        },
-        {
-          "id": "evaluation",
-          "label": "効果を確かめる",
-          "art": "evaluation-set",
-          "at": [5, 1]
-        }
-      ]
-    }
-  },
+  "summary": [
+    "まず、1 回の呼び出しから試す",
+    "複雑にするのは、評価で足りないと分かったとき",
+    "フレームワークは、中の動きを理解して使う"
+  ],
   "scenes": [
     {
-      "id": "goal",
-      "kind": "board",
-      "role": "goal",
-      "title": "単純な作りを選ぶ",
-      "board": "rental",
-      "beats": [
-        {
-          "say": "公民館で、ラケットの貸出を案内する場面を考えます。",
-          "show": ["equipment"]
-        },
-        {
-          "say": "窓口の担当者は、一人です。",
-          "show": ["staff"]
-        },
-        {
-          "say": "貸出の案内を読めば、質問に答えられました。",
-          "show": ["guide"]
-        },
-        {
-          "say": "まず単純な作りで試し、効果が確かめられたときだけ複雑にします。",
-          "pulse": ["staff", "guide"]
-        }
-      ]
-    },
-    {
-      "id": "rental-desk",
-      "kind": "board",
+      "id": "ask",
+      "kind": "motion",
+      "motion": "local:ask",
       "role": "example",
-      "title": "窓口を増やす前に",
-      "board": "rental",
+      "title": "返品の質問に答える",
+      "sources": [
+        {
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "For many applications, however, optimizing single LLM calls with retrieval and in-context examples is usually enough."
+        }
+      ],
       "beats": [
         {
-          "say": "利用者は、ラケットをいつ返すか尋ねました。",
-          "pulse": ["equipment"]
+          "say": "注文サポートに、返品についての質問が届きました。"
         },
         {
-          "say": "案内を持つ担当者なら、その場で答えられます。",
-          "pulse": ["staff", "guide"]
+          "say": "返品の規約は、手元の資料にあります。"
         },
         {
-          "say": "何人もの担当者に回す必要はありません。",
-          "tag": {
-            "staff": "一人で足りる"
-          }
+          "say": "この質問に、規約に沿って答えたいと思います。"
         },
         {
-          "say": "まず今の窓口で、必要な案内ができるか確かめましょう。",
-          "mark": [
-            {
-              "on": "staff",
-              "kind": "check"
-            }
-          ],
-          "pulse": ["staff"]
+          "say": "どんな作りにすればよいでしょうか。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "single-call",
-      "kind": "board",
-      "role": "syntax",
-      "title": "一回の呼び出しから",
-      "board": "single",
+      "id": "big",
+      "kind": "motion",
+      "motion": "local:big",
+      "role": "example",
+      "title": "最初から大きく作る",
+      "sources": [
+        {
+          "ref": "SRC-anthropic-effective-agents-defs-20261031",
+          "quote": "you should consider adding complexity only when it demonstrably improves outcomes."
+        },
+        {
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "Agentic systems often trade latency and cost for better task performance, and you should consider when this tradeoff makes sense."
+        },
+        {
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "Prompt chaining decomposes a task into a sequence of steps, where each LLM call processes the output of the previous one."
+        }
+      ],
       "beats": [
         {
-          "say": "まずは、一回の呼び出しで試します。",
+          "say": "試しに、Claude を 3 つ組み合わせた作りにしました。"
+        },
+        {
+          "say": "最初の Claude が、質問を整理します。"
+        },
+        {
+          "say": "次の Claude が、規約を探します。"
+        },
+        {
+          "say": "最後の Claude が、返信を書きます。"
+        },
+        {
+          "say": "呼び出しが 3 回になり、待ち時間と費用が増えます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "kind": "motion",
+      "motion": "local:measure",
+      "role": "explain",
+      "title": "評価で比べる",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-choosing-start-20261031",
+          "quote": "Evaluate if performance meets your requirements."
+        },
+        {
+          "ref": "SRC-claude-docs-choosing-start-20261031",
+          "quote": "Having a good evaluation set is the most important step in the process."
+        },
+        {
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "Agentic systems often trade latency and cost for better task performance, and you should consider when this tradeoff makes sense."
+        }
+      ],
+      "beats": [
+        {
+          "say": "例えば、返品の質問を 5 つ用意して、2 つの作りで比べます。"
+        },
+        {
+          "say": "このように、答えの正しさを確かめることを、評価と呼びます。",
           "term": {
-            "text": "一回の呼び出し",
-            "ruby": "いっかいのよびだし",
-            "note": "一度依頼して応答を受け取る"
-          },
-          "show": ["call"]
-        },
-        {
-          "say": "図の中央が、依頼を受けて答える Claude です。",
-          "speech": "図の中央が、依頼を受けて答えるクロードです。",
-          "pulse": ["call"]
-        },
-        {
-          "say": "依頼には、必要な資料や回答の例を添えましょう。",
-          "show": ["guide", "send"],
-          "travel": {
-            "along": ["send"],
-            "icon": "file"
+            "text": "評価",
+            "ruby": "ひょうか",
+            "note": "答えの正しさや質を確かめる"
           }
         },
         {
-          "say": "多くの場合は、この呼び出しを磨くだけで足ります。",
-          "show": ["evaluation", "test"],
-          "travel": {
-            "along": ["test"]
-          },
+          "say": "1 回の呼び出しは、5 つのうち 4 つに正しく答えました。"
+        },
+        {
+          "say": "3 つの Claude の作りも、同じ 4 つに答えました。"
+        },
+        {
+          "say": "正しさが同じなら、増えたのは待ち時間と費用だけです。"
+        },
+        {
+          "say": "この結果では、複雑にする理由がありません。",
           "pause": 1
         }
       ]
     },
     {
-      "id": "measure-effect",
-      "kind": "board",
+      "id": "single",
+      "kind": "motion",
+      "motion": "local:single",
       "role": "syntax",
-      "title": "効果を確かめる",
-      "board": "evaluation",
-      "beats": [
+      "title": "1 回の呼び出しから",
+      "sources": [
         {
-          "say": "効果を確かめる問題の集まりが、評価のセットです。",
-          "term": {
-            "text": "評価のセット",
-            "ruby": "ひょうかのせっと",
-            "note": "効果を確かめる問題の集まり"
-          },
-          "show": ["set"]
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "For many applications, however, optimizing single LLM calls with retrieval and in-context examples is usually enough."
         },
         {
-          "say": "用意した問題で、単純な作りの答えを確かめます。",
-          "show": ["single"],
-          "pulse": ["set", "single"]
+          "ref": "SRC-anthropic-effective-agents-defs-20261031",
+          "quote": "When more complexity is warranted, workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale."
         },
         {
-          "say": "作りを変えたら、同じ問題で結果を比べましょう。",
-          "show": ["complex"],
-          "pulse": ["set", "complex"]
-        },
-        {
-          "say": "複雑にするなら、待ち時間や費用に見合う効果が必要です。",
-          "tag": {
-            "complex": "効果を比べる"
-          },
-          "pulse": ["single", "complex"],
-          "pause": 1
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Describe the format in the system prompt, which is the request’s system field"
         }
-      ]
-    },
-    {
-      "id": "choose-structure",
-      "kind": "board",
-      "role": "syntax",
-      "title": "足りないときの選択",
-      "board": "choices",
+      ],
       "beats": [
         {
-          "say": "一回の呼び出しで足りるなら、そこで止めます。",
-          "show": ["single"],
-          "tag": {
-            "single": "まず試す"
-          }
+          "say": "まずは、1 回の呼び出しから始めます。"
         },
         {
-          "say": "決まった手順を足すなら、ワークフローが候補です。",
-          "show": ["workflow", "add-steps"],
-          "tag": {
-            "workflow": "手順が決まる"
-          }
+          "say": "コードでは、規約の資料は system に入れます。"
         },
         {
-          "say": "柔軟な判断が必要なら、エージェントを検討しましょう。",
-          "show": ["agent", "add-judgment"],
-          "tag": {
-            "agent": "判断を任せる"
-          }
+          "say": "答え方の例も、一緒に入れます。"
         },
         {
-          "say": "どの段階でも、評価で効果を確かめます。",
-          "pulse": ["single", "workflow", "agent"],
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "apply-rental",
-      "kind": "board",
-      "role": "apply",
-      "title": "貸出案内を試す",
-      "board": "single",
-      "reset": true,
-      "beats": [
-        {
-          "say": "貸出の質問に答える仕組みも、小さく作り始めましょう。",
-          "show": ["call"]
+          "say": "評価のセットで、答えが足りているかを確かめます。"
         },
         {
-          "say": "まず渡すのは、貸出の案内と回答の例です。",
-          "show": ["guide", "send"],
-          "travel": {
-            "along": ["send"],
-            "icon": "file"
-          }
+          "say": "足りないと分かったときだけ、複雑な作りに進みます。"
         },
         {
-          "say": "その資料を使い、返却時刻を答えるよう頼みます。",
-          "pulse": ["call"],
-          "tag": {
-            "call": "返却時刻"
-          }
-        },
-        {
-          "say": "答えを確かめずに、仕組みを増やす理由はありません。",
-          "show": ["evaluation", "test"],
-          "mark": [
-            {
-              "on": "evaluation",
-              "kind": "question"
-            }
-          ]
-        },
-        {
-          "say": "案内や例を磨きながら、評価で足りない点を確かめましょう。",
-          "pulse": ["guide", "evaluation"],
-          "unmark": ["evaluation"],
-          "tag": {
-            "evaluation": "足りるか確認"
-          },
+          "say": "多くの用途は、この 1 回の呼び出しを磨けば足ります。",
           "pause": 1
         }
       ]
     },
     {
       "id": "framework",
-      "kind": "board",
-      "role": "note",
-      "title": "道具の中も理解する",
-      "board": "framework",
+      "kind": "motion",
+      "motion": "local:framework",
+      "role": "explain",
+      "title": "フレームワークの注意",
+      "sources": [
+        {
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "These frameworks make it easy to get started by simplifying standard low-level tasks like calling LLMs, defining and parsing tools, and chaining calls together."
+        },
+        {
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "they often create extra layers of abstraction that can obscure the underlying prompts ​​and responses, making them harder to debug"
+        },
+        {
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "We suggest that developers start by using LLM APIs directly: many patterns can be implemented in a few lines of code. If you do use a framework, ensure you understand the underlying code."
+        }
+      ],
       "beats": [
         {
-          "say": "組み立てを助ける道具を、フレームワークと呼びます。",
+          "say": "呼び出しやツールの連携を、道具に任せる作りもあります。"
+        },
+        {
+          "say": "このような道具を、フレームワークと呼びます。",
           "term": {
             "text": "フレームワーク",
-            "note": "呼び出しやツールを組み立てる"
-          },
-          "show": ["kit"]
-        },
-        {
-          "say": "呼び出しやツールを、手軽につなげられる道具です。",
-          "show": ["call"],
-          "pulse": ["kit", "call"]
-        },
-        {
-          "say": "ただし、中のプロンプトと応答が見えにくくなる場合もあります。",
-          "tag": {
-            "call": "中身に注意"
-          },
-          "pulse": ["call"]
-        },
-        {
-          "say": "まずは、API を直接使って試しましょう。",
-          "speech": "まずは、エーピーアイを直接使って試しましょう。",
-          "show": ["guide"],
-          "pulse": ["guide", "call"]
-        },
-        {
-          "say": "道具を使うときも、中の動きを理解しておきます。",
-          "pulse": ["kit", "call"],
-          "untag": ["call"],
-          "tag": {
-            "kit": "中身を理解"
+            "note": "組み立てを助ける道具"
           }
+        },
+        {
+          "say": "コードは 1 行で済み、始めやすい作りです。"
+        },
+        {
+          "say": "ただし、中で作るプロンプトと応答は、コードに見えません。"
+        },
+        {
+          "say": "うまく動かないときに、原因を探しにくくなります。"
+        },
+        {
+          "say": "まず API を直接使えば、リクエストと応答を自分で読めます。"
+        },
+        {
+          "say": "フレームワークを使うときも、中の動きを理解しておきます。",
+          "pause": 1
         }
       ]
     },
     {
       "id": "quiz",
-      "kind": "board",
+      "kind": "motion",
+      "motion": "local:quiz",
       "role": "quiz",
-      "title": "美術館の入場案内",
-      "board": "museum",
-      "think": 8,
+      "title": "評価の結果で選ぶ",
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-anthropic-effective-agents-defs-20261031",
+          "quote": "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short."
+        },
+        {
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "Agentic systems often trade latency and cost for better task performance, and you should consider when this tradeoff makes sense."
+        }
+      ],
       "beats": [
         {
-          "say": "美術館の入場の質問に答える仕組みを比べます。",
-          "show": ["guide"]
+          "say": "返品の質問を、評価のセットで確かめました。"
         },
         {
-          "say": "資料を渡す一回の呼び出しで、必要な正確さを満たしました。",
-          "show": ["single"],
-          "tag": {
-            "single": "必要を満たす"
-          }
+          "say": "1 回の呼び出しで、必要な正確さを満たしました。"
         },
         {
-          "say": "複数のエージェントでも、正確さは同じです。",
-          "show": ["complex"],
-          "tag": {
-            "complex": "正確さは同じ"
-          }
+          "say": "3 つの Claude の作りは、正確さが同じで、待ち時間と費用が増えました。"
         },
         {
-          "say": "ただし、待ち時間と費用は増えています。",
-          "tag": {
-            "complex": "遅く高くなる"
-          },
-          "pulse": ["complex"]
-        },
-        {
-          "say": "この結果なら、どちらの作りを選ぶべきでしょうか。",
-          "pulse": ["single", "complex"],
-          "mark": [
-            {
-              "on": "single",
-              "kind": "question"
-            },
-            {
-              "on": "complex",
-              "kind": "question"
-            }
-          ]
+          "say": "どちらの作りを選ぶのが、最も適切でしょうか。"
         }
       ]
     },
     {
       "id": "answer",
-      "kind": "board",
+      "kind": "motion",
+      "motion": "local:answer",
       "role": "answer",
-      "title": "一回の呼び出しを選ぶ",
-      "board": "museum",
-      "beats": [
+      "title": "足りているなら単純に",
+      "sources": [
         {
-          "say": "答えは、資料を渡す一回の呼び出しです。",
-          "mark": [
-            {
-              "on": "single",
-              "kind": "check"
-            },
-            {
-              "on": "complex",
-              "kind": "cross"
-            }
-          ],
-          "pulse": ["single"]
+          "ref": "SRC-anthropic-effective-agents-defs-20261031",
+          "quote": "Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short."
         },
         {
-          "say": "必要な正確さを満たす、単純な作りを選びます。",
-          "tag": {
-            "single": "採用する"
-          },
-          "pause": 1
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "Agentic systems often trade latency and cost for better task performance, and you should consider when this tradeoff makes sense."
+        },
+        {
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "If you do use a framework, ensure you understand the underlying code."
         }
-      ]
-    },
-    {
-      "id": "why-simple",
-      "kind": "board",
-      "role": "explain",
-      "title": "増やす効果がない",
-      "board": "museum",
+      ],
       "beats": [
         {
-          "say": "一回の呼び出しで、入場の質問には答えられました。",
-          "pulse": ["guide", "single"]
+          "say": "答えは A です。"
         },
         {
-          "say": "担当を増やしても、正確さは上がりません。",
-          "pulse": ["complex"],
-          "tag": {
-            "complex": "改善なし"
-          }
+          "say": "正確さが足りているので、単純な作りを選びます。"
         },
         {
-          "say": "増えたのは、待ち時間と費用です。",
-          "tag": {
-            "complex": "遅く高くなる"
-          }
+          "say": "3 つの作りは、待ち時間と費用だけ増えるので、B は違います。"
         },
         {
-          "say": "その負担に見合う効果がないので、複雑にするのは見送ります。",
-          "pulse": ["single"],
-          "tag": {
-            "single": "単純なまま"
-          },
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "usage",
-      "kind": "board",
-      "role": "usage",
-      "title": "作る前に小さく試す",
-      "board": "usage",
-      "beats": [
-        {
-          "say": "貸出案内の仕組みなら、案内と例を渡して試します。",
-          "show": ["rental"]
-        },
-        {
-          "say": "美術館の入場案内も、単純な作りから試す場面です。",
-          "show": ["museum"]
-        },
-        {
-          "say": "仕組みを増やす前に、評価の結果を確かめましょう。",
-          "show": ["evaluation"]
-        },
-        {
-          "say": "まず単純な作りで試し、効果が確かめられたときだけ複雑にします。",
-          "pulse": ["rental", "museum", "evaluation"],
+          "say": "中の動きを見ないまま複雑にしても、効果は確かめられないので、C は違います。",
           "pause": 1
         }
       ]
@@ -641,6 +293,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "714c25926b4a7514b0a0eb6d5a8c12d0d78623f8c5498a4df656ce585f03f194"
+    "sayHash": "4bd255bb7d126a0c2cc2b9306f0bc289de62d1477359ec88f6d683d68d79b214"
   }
 }
