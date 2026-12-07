@@ -32,9 +32,9 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   page,
 }) => {
   await signInAs(page, "seed-learner");
-  // 開発ラボG 07章 u01-typeof の課題レッスンの安定 UUID。
-  const taskListStageId = "3a16661c-2214-5a84-9bac-6c10d417ab8d";
-  const taskListLessonId = "453e2775-ae54-5afa-9b2a-07a317464bd0";
+  // 開発ラボG 08章 u01-promise の課題レッスンの安定 UUID。
+  const taskListStageId = "9b1ef6ec-bcc2-56d8-8cdc-2a1283d68911";
+  const taskListLessonId = "7c3308bf-aa77-50c9-9ef8-c4266eeada18";
   let firstSubmitted = false;
   let completedByAdmin = false;
   await page.route(`**/api/tasks/for-stage/${taskListStageId}`, async (route) => {
@@ -47,7 +47,7 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
     if (task) {
       task.status = "not-started";
       for (const problem of task.problem_items ?? []) {
-        const first = problem.id === "q01-01-default-user";
+        const first = problem.id === "q01-01-resolve-with";
         problem.state = firstSubmitted && first ? "submitted" : "open";
         problem.resultSource =
           firstSubmitted && first ? (completedByAdmin ? "manual" : "tests") : undefined;
@@ -58,13 +58,11 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await page.goto(`/stages/${taskListStageId}/lessons/${taskListLessonId}`);
 
   const lesson = page.getByTestId("lesson-screen");
-  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText(
-    "07章 q01 typeof 型演算子の問題",
-  );
+  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText("08章 q01 Promiseの問題");
   await expect(lesson.getByRole("tab")).toHaveCount(0);
   await expect(lesson.getByRole("button", { name: "完了にする" })).toHaveCount(0);
   const nextAction = lesson.getByRole("region", { name: "いまやること" });
-  await expect(nextAction).toContainText("問1 型 DefaultUser を DEFAULT_USER から作る");
+  await expect(nextAction).toContainText("問1 value ですぐに解決する Promise を返す");
   await expect(nextAction.getByRole("button", { name: "VS Code で開く" })).toBeVisible();
   await expect(lesson.getByRole("list", { name: "21 問中 0 問完了" })).toBeVisible();
 
@@ -72,12 +70,12 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
   await expect(lesson.getByRole("list", { name: "21 問中 1 問完了" })).toBeVisible();
   await expect(lesson.getByText("取り組み中", { exact: true })).toBeVisible();
-  await expect(nextAction).toContainText("問2 型 Point を ORIGIN から作る");
+  await expect(nextAction).toContainText("問2 message を持つ Error で失敗する Promise を返す");
   const problems = lesson.getByRole("region", { name: "問題の一覧" });
   await expect(problems.getByRole("listitem")).toHaveCount(21);
   const firstProblem = problems
     .getByRole("listitem")
-    .filter({ hasText: "型 DefaultUser を DEFAULT_USER から作る" });
+    .filter({ hasText: "value ですぐに解決する Promise を返す" });
   await expect(firstProblem).toContainText("完了");
   await expect(firstProblem.getByRole("link")).toHaveCount(0);
   completedByAdmin = true;
@@ -101,10 +99,10 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await expect(references.getByRole("heading", { name: "単元の参照元" })).toBeVisible();
   await expect(
     references.getByRole("link", {
-      name: "サバイバルTypeScript: typeof 型演算子 (typeof-type-operator)",
+      name: "サバイバルTypeScript: Promise (asynchronous)",
       exact: true,
     }),
-  ).toHaveAttribute("href", "https://typescriptbook.jp/reference/type-reuse/typeof-type-operator");
+  ).toHaveAttribute("href", "https://typescriptbook.jp/reference/asynchronous");
 });
 
 test("問題のレッスンは手元の進捗でロックし、提出は取り直す。閲覧では完了にならない", async ({
