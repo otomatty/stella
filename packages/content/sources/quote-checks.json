@@ -1469,7 +1469,7 @@
       "ref": "SRC-mdn-js-array-sort-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
       "quoteHash": "4f3aaacaa3137e768e941f73b2255d633c5a08786d0394c1c3ab8d17593c4ae0",
-      "checkedAt": "2026-12-07T15:29:23.568Z",
+      "checkedAt": "2026-12-07T15:52:44.175Z",
       "method": "browser",
       "result": "found"
     },
@@ -1485,7 +1485,15 @@
       "ref": "SRC-mdn-js-array-sort-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
       "quoteHash": "5cda066e8d23ea6694a52b498f0414bec16a2cdcd9094a99b7bb96c554e2e692",
-      "checkedAt": "2026-12-07T15:29:23.568Z",
+      "checkedAt": "2026-12-07T15:52:44.175Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-array-sort-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "quoteHash": "6034562d517530b51cf1c423a4a28b4e04f34814387042082b66de6a718ef1bb",
+      "checkedAt": "2026-12-07T15:52:44.174Z",
       "method": "browser",
       "result": "found"
     },
@@ -1517,7 +1525,7 @@
       "ref": "SRC-mdn-js-array-sort-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
       "quoteHash": "961328ff1378818c1edff77547e8276ce628d3ac0af0c164d55c1ce0a0f348a8",
-      "checkedAt": "2026-12-07T15:29:23.561Z",
+      "checkedAt": "2026-12-07T15:52:44.173Z",
       "method": "browser",
       "result": "found"
     },
@@ -3797,7 +3805,7 @@
       "ref": "SRC-mdn-js-string-localecompare-20261207",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare",
       "quoteHash": "faf82bc0cfc0aaaeef2a710090113330ef3f030aca977616fbc24ced93251365",
-      "checkedAt": "2026-12-07T15:29:23.635Z",
+      "checkedAt": "2026-12-07T15:52:44.587Z",
       "method": "browser",
       "result": "found"
     },
@@ -5933,7 +5941,7 @@
       "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
       "url": "https://typescriptbook.jp/reference/statements/control-flow-analysis-and-type-guard",
       "quoteHash": "4a8c0c0f57945ce7677695d642c550e2af2b5e2f9e41fbc0d63aceebb1e00247",
-      "checkedAt": "2026-12-07T15:29:23.209Z",
+      "checkedAt": "2026-12-07T15:52:44.491Z",
       "method": "browser",
       "result": "found"
     },
@@ -9029,7 +9037,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-union",
       "url": "https://typescriptbook.jp/reference/values-types-variables/union",
       "quoteHash": "f4bcf76b21504ec2ce54dd2aefc5c25c2eae0a2daac1b9f0707dbdc812bcf2dc",
-      "checkedAt": "2026-12-07T15:32:17.134Z",
+      "checkedAt": "2026-12-07T15:52:44.120Z",
       "method": "browser",
       "result": "found"
     },
@@ -27231,8 +27239,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u02-keyof/l2-key-functions/t2-key-guard/video.json",
       "scene": "choose-guard-answer",
-      "contentHash": "77dba5eece2d9b72ada04c36ef8ae05888d1d2576c8a75ea2403e742f2f3b5b7",
-      "checkedAt": "2026-12-07T15:20:27.955Z",
+      "contentHash": "0ff0104f557e31942ea5377508521277b3872cfcf56be1c4a8c50ac7d767324b",
+      "checkedAt": "2026-12-07T15:52:29.396Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27240,8 +27248,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u02-keyof/l2-key-functions/t2-key-guard/video.json",
       "scene": "choose-guard-quiz",
-      "contentHash": "a8144ce6933e7a21e7f9c8b43d474856af2c89f1a6c67f20e146bcaebd85e405",
-      "checkedAt": "2026-12-07T15:20:13.824Z",
+      "contentHash": "0ea26aac92ef8457eb139bf3a4d78172033c3b3b3069350f9cdf3793371fa611",
+      "checkedAt": "2026-12-07T15:52:22.817Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27249,8 +27257,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u02-keyof/l2-key-functions/t2-key-guard/video.json",
       "scene": "read-checked",
-      "contentHash": "cf9c13844dd4dcd1297a615410d4d64234c6a4849d1c148547f6b4df9cb69476",
-      "checkedAt": "2026-12-07T15:20:01.183Z",
+      "contentHash": "cbb70f38c5cf636acbeccb6bc94af98f622e5bf9aa411cc34ff9810f830f8e2f",
+      "checkedAt": "2026-12-07T15:52:11.940Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27403,8 +27411,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u02-keyof/l3-key-maps/t2-locale-compare/video.json",
       "scene": "choose-compare-quiz",
-      "contentHash": "4d7b1869cb4b4a75b93db8175895b4ddaf7a1e535b6ed9c7a8e3809c800caa16",
-      "checkedAt": "2026-12-07T15:30:04.164Z",
+      "contentHash": "8fa317088d5c0d48c0fcae01cd37bc55e5ed72844fdd7ba8b8aff2133086cf5a",
+      "checkedAt": "2026-12-07T15:53:31.284Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -27412,22 +27420,17 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u02-keyof/l3-key-maps/t2-locale-compare/video.json",
       "scene": "locale-how",
-      "contentHash": "5f3a2109cd151a1ae0b441ab66d42165148850e1ab41afca53a75ad0f4015c78",
-      "checkedAt": "2026-12-07T15:29:34.097Z",
+      "contentHash": "8a2cbb5721c79f48f6feb89ca3e17fa0b480e03de2ead4305b3d63e82d8cfdee",
+      "checkedAt": "2026-12-07T15:52:44.738Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "負の数は、Atlas を先に並べる合図です。（図の「先に並ぶ」を含む）",
-          "reason": "sources には localeCompare が負の数を返す条件と、sort が比較関数の戻り値に従って並び替えることは示されているが、比較関数が負の数を返したときに第1引数側を先に並べるという仕様の裏付けが sources および previousSources に含まれていない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u02-keyof/l3-key-maps/t2-locale-compare/video.json",
       "scene": "two-roads",
-      "contentHash": "dbaa1ca1ba61f7bc373e044c0107f0582c576322c18423fce4a03bd981880221",
-      "checkedAt": "2026-12-07T15:29:56.709Z",
+      "contentHash": "6f0fe25314e1d52b437bec4fbfa4a3d0a81fbb610a6925cfa433af7a3626382a",
+      "checkedAt": "2026-12-07T15:53:21.757Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
