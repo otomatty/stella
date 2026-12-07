@@ -7,7 +7,7 @@
     "leaveOut": ["項目名の引数で 1 つだけ読む関数", "文字列が項目名かの確認", "as const"]
   },
   "summary": [
-    "項目名の並びは、keyof Book の配列です",
+    "SHOWN の型は、keyof Book の並びです",
     "並びを一つずつ読み、値を取り出します",
     "値は、項目名と同じ順に並びます"
   ],
@@ -223,5 +223,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "a5cdb79f6040c1547387f3ddb714dddec8d33520ecb97324b56edb02359e306d"
+  }
 }

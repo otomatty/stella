@@ -52,7 +52,7 @@
           "say": "渡される紙は、四つの項目のどれかです。"
         },
         {
-          "say": "どの項目か分からない読み方の戻り値には、どんな型を書けばよいでしょうか。"
+          "say": "どの項目か分からないとき、戻り値にはどんな型を書けばよいでしょうか。"
         }
       ],
       "motion": "local:reader-story"
@@ -252,5 +252,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "f2c95952caf09e2e88d138be96f883bacc6bd1e9dae7aadfe86bf7afb31a1f69"
+  }
 }

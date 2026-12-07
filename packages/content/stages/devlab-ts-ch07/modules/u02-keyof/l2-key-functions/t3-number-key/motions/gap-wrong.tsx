@@ -1,12 +1,12 @@
 // 文と動きの対応 (左にコード、右に型の札)。コードは 6 行で、前の場面の問いのあとに間違う書き方を見せる。
 // 0 「引数 key の型は、keyof Book にしてみます。」4 行目を明るくし、keyof Book にすみれ色の下線。すみれ色の型のパネルと札 4 つが出る。
 // 1 「本体では、a と b の key の値を、引き算します。」5 行目を明るくし、a[key] - b[key] に青の下線。
-// 2 「ところが、このコードはコンパイルエラーになります。」下線がピンクに変わる。下のパネル (number と string の札) とピンクの札「コンパイルエラー」が出る。
+// 2 「ところが、key には文字列の項目名も入ります。」下線がピンクに変わる。下のパネル (number と string の札) とピンクの札「文字列も入る」が出る。
 // 3 「key が title なら、値は文字列になるからです。」4 行目を明るくする。title と author の札と、下の string の札がピンクになる。
 //
 // 文末の主な矩形 [x, y, 幅, 高さ] (コードの枠は [24,260,976,290]、1 行 39px)
 // 0: 上のパネル [1044,200,832,220]、札 4 つ (id [1118,262,330,60]、title [1472,262,330,60]、author [1118,338,330,60]、pages [1472,338,330,60])。
-// 2: 下のパネル [1044,490,832,220]、札 2 つ ([1118,552,330,60]、[1472,552,330,60])、札「コンパイルエラー」 [1204,430,512,52]。
+// 2: 下のパネル [1044,490,832,220]、札 2 つ ([1118,552,330,60]、[1472,552,330,60])、札「文字列も入る」 [1204,430,512,52]。
 // 3: title と author の札、下の string の札 [1472,552,330,60] がピンク。
 
 import { CodePane } from "../../../../../../../remotion/lib/code-pane";
@@ -87,7 +87,7 @@ export default function GapWrong({ beats }: MotionProps) {
       <Panel top={bottomY} title="a[key] の値の型" color={violet} opacity={bottom} />
       <TypeChip text="number" slot={0} top={bottomY} opacity={bottom} />
       <TypeChip text="string" slot={1} top={bottomY} opacity={bottom} hot={hot} />
-      <Banner text="コンパイルエラー" color={pink} opacity={error} />
+      <Banner text="文字列も入る" color={pink} opacity={error} />
     </Canvas>
   );
 }
