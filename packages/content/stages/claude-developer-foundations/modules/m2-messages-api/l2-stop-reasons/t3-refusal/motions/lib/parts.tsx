@@ -42,7 +42,14 @@ export function Learner({ ask = 0, notice = 0 }: { ask?: number; notice?: number
   return (
     <g>
       <Art src={customer} x={customerX} y={customerY} size={ART * SCALE} />
-      <text x={CX} y={SCREEN.y + 30} textAnchor="middle" fontSize={20} fontWeight={600} fill={colors.ink}>
+      <text
+        x={CX}
+        y={SCREEN.y + 30}
+        textAnchor="middle"
+        fontSize={20}
+        fontWeight={600}
+        fill={colors.ink}
+      >
         注文サポート
       </text>
       <Appear x={CX + 6} y={SCREEN.y + 80} amount={ask}>
@@ -138,7 +145,8 @@ export function Chip({
   amount?: number;
   opacity?: number;
 }) {
-  const w = Array.from(text).reduce((s, c) => s + (/[\x20-\x7e]/u.test(c) ? 0.6 : 1), 0) * font + 44;
+  const w =
+    Array.from(text).reduce((s, c) => s + (/[\x20-\x7e]/u.test(c) ? 0.6 : 1), 0) * font + 44;
   return (
     <Appear x={x} y={y} amount={amount} opacity={opacity}>
       <rect
@@ -151,7 +159,13 @@ export function Chip({
         stroke={color}
         strokeWidth={4}
       />
-      <text y={font * 0.35} textAnchor="middle" fontSize={font} fontWeight={600} fill={solid ? "white" : colors.ink}>
+      <text
+        y={font * 0.35}
+        textAnchor="middle"
+        fontSize={font}
+        fontWeight={600}
+        fill={solid ? "white" : colors.ink}
+      >
         {text}
       </text>
     </Appear>

@@ -70,11 +70,7 @@ export default function Fix({ beats }: MotionProps) {
           {JOINED}
         </text>
       </g>
-      <StaffScreen
-        y={700}
-        h={250}
-        lines={[{ text: JOINED, show: shown, color: blue }]}
-      />
+      <StaffScreen y={700} h={250} lines={[{ text: JOINED, show: shown, color: blue }]} />
     </Diagram>
   );
 }

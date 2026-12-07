@@ -43,13 +43,26 @@ export default function Ask({ beats }: MotionProps) {
           </Appear>
         </g>
       ) : null}
-      <Chip x={1180} y={170} text="応答できなかった" color={colors.accent} amount={progress(at(3), 0, 0.4)} />
+      <Chip
+        x={1180}
+        y={170}
+        text="応答できなかった"
+        color={colors.accent}
+        amount={progress(at(3), 0, 0.4)}
+      />
       <Appear x={1420} y={170} amount={progress(at(3), 0.4, 0.3)}>
         <text textAnchor="middle" y={22} fontSize={64} fontWeight={700} fill={colors.ink}>
           ≠
         </text>
       </Appear>
-      <Chip x={1620} y={170} text="エラー" color={colors.error} solid amount={progress(at(3), 0.7, 0.4)} />
+      <Chip
+        x={1620}
+        y={170}
+        text="エラー"
+        color={colors.error}
+        solid
+        amount={progress(at(3), 0.7, 0.4)}
+      />
       <QuestionMark x={830} y={420} amount={progress(at(4), 0, 0.4)} />
     </Stage>
   );

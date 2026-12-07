@@ -60,7 +60,14 @@ export function Choices({
         >
           <rect x={1100} y={230 + i * 230} width={760} height={180} rx={20} fill={gray} />
           <circle cx={1152} cy={320 + i * 230} r={28} fill="#8330C7" />
-          <text x={1152} y={331 + i * 230} textAnchor="middle" fontSize={34} fontWeight={600} fill="#FFFFFF">
+          <text
+            x={1152}
+            y={331 + i * 230}
+            textAnchor="middle"
+            fontSize={34}
+            fontWeight={600}
+            fill="#FFFFFF"
+          >
             {c.id}
           </text>
           {c.lines.map((l, r) => (
@@ -69,7 +76,15 @@ export function Choices({
             </text>
           ))}
           {i === 0 ? (
-            <circle cx={1816} cy={320} r={22} fill="none" stroke={GREEN} strokeWidth={6} opacity={answer} />
+            <circle
+              cx={1816}
+              cy={320}
+              r={22}
+              fill="none"
+              stroke={GREEN}
+              strokeWidth={6}
+              opacity={answer}
+            />
           ) : (
             <path
               d={`M 1794 ${298 + i * 230} l 44 44 M 1838 ${298 + i * 230} l -44 44`}

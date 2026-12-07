@@ -27,7 +27,16 @@ export function ResponseSheet({
       <text y={-96} textAnchor="middle" fontSize={30} fill={colors.ink}>
         届いた応答
       </text>
-      <rect x={-290} y={-70} width={580} height={150} rx={18} fill="white" stroke={colors.gray} strokeWidth={5} />
+      <rect
+        x={-290}
+        y={-70}
+        width={580}
+        height={150}
+        rx={18}
+        fill="white"
+        stroke={colors.gray}
+        strokeWidth={5}
+      />
       <g opacity={reason}>
         <text x={-262} y={rowY.reason + 10} fontFamily={MONO} fontSize={30} fill={colors.assistant}>
           {'stop_reason: "refusal"'}
@@ -74,36 +83,52 @@ export function ScreenBox({
   return (
     <Appear x={x} y={y} amount={amount}>
       <g transform={`scale(${s})`}>
-      <text y={-96} textAnchor="middle" fontSize={30} fill={colors.ink}>
-        利用者の画面
-      </text>
-      <rect x={-170} y={-72} width={340} height={150} rx={18} fill="white" stroke={colors.ink} strokeWidth={5} />
-      <rect
-        x={-140}
-        y={-42}
-        width={280}
-        height={90}
-        rx={10}
-        fill="none"
-        stroke={colors.gray}
-        strokeWidth={4}
-        strokeDasharray="8 8"
-        opacity={empty}
-      />
-      <text y={14} textAnchor="middle" fontSize={26} fontWeight={600} fill={colors.ink} opacity={text ? 1 : 0}>
-        {text}
-      </text>
-      <rect
-        x={-180}
-        y={-82}
-        width={360}
-        height={170}
-        rx={22}
-        fill="none"
-        stroke={colors.accent}
-        strokeWidth={4}
-        opacity={frame}
-      />
+        <text y={-96} textAnchor="middle" fontSize={30} fill={colors.ink}>
+          利用者の画面
+        </text>
+        <rect
+          x={-170}
+          y={-72}
+          width={340}
+          height={150}
+          rx={18}
+          fill="white"
+          stroke={colors.ink}
+          strokeWidth={5}
+        />
+        <rect
+          x={-140}
+          y={-42}
+          width={280}
+          height={90}
+          rx={10}
+          fill="none"
+          stroke={colors.gray}
+          strokeWidth={4}
+          strokeDasharray="8 8"
+          opacity={empty}
+        />
+        <text
+          y={14}
+          textAnchor="middle"
+          fontSize={26}
+          fontWeight={600}
+          fill={colors.ink}
+          opacity={text ? 1 : 0}
+        >
+          {text}
+        </text>
+        <rect
+          x={-180}
+          y={-82}
+          width={360}
+          height={170}
+          rx={22}
+          fill="none"
+          stroke={colors.accent}
+          strokeWidth={4}
+          opacity={frame}
+        />
       </g>
     </Appear>
   );
@@ -127,24 +152,39 @@ export function ErrorBox({
   return (
     <Appear x={x} y={y} amount={amount}>
       <g transform={`scale(${s})`}>
-      <text y={-96} textAnchor="middle" fontSize={30} fill={colors.ink}>
-        エラーの処理
-      </text>
-      <rect x={-170} y={-72} width={340} height={150} rx={18} fill={colors.error} opacity={1 - idle * 0.7} />
-      <text y={12} textAnchor="middle" fontFamily={MONO} fontSize={30} fontWeight={600} fill="white">
-        showError
-      </text>
-      <rect
-        x={-180}
-        y={-82}
-        width={360}
-        height={170}
-        rx={22}
-        fill="none"
-        stroke={colors.accent}
-        strokeWidth={4}
-        opacity={frame}
-      />
+        <text y={-96} textAnchor="middle" fontSize={30} fill={colors.ink}>
+          エラーの処理
+        </text>
+        <rect
+          x={-170}
+          y={-72}
+          width={340}
+          height={150}
+          rx={18}
+          fill={colors.error}
+          opacity={1 - idle * 0.7}
+        />
+        <text
+          y={12}
+          textAnchor="middle"
+          fontFamily={MONO}
+          fontSize={30}
+          fontWeight={600}
+          fill="white"
+        >
+          showError
+        </text>
+        <rect
+          x={-180}
+          y={-82}
+          width={360}
+          height={170}
+          rx={22}
+          fill="none"
+          stroke={colors.accent}
+          strokeWidth={4}
+          opacity={frame}
+        />
       </g>
     </Appear>
   );
@@ -167,7 +207,14 @@ export function Arrow({
   const d = `M ${from.x} ${from.y} C ${from.x} ${bend}, ${to.x} ${bend}, ${to.x} ${to.y - 14}`;
   const tip = `M ${to.x - 16} ${to.y - 30} L ${to.x} ${to.y - 8} L ${to.x + 16} ${to.y - 30}`;
   return (
-    <g opacity={draw} fill="none" strokeLinecap="round" strokeLinejoin="round" stroke={color} strokeWidth={width}>
+    <g
+      opacity={draw}
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      stroke={color}
+      strokeWidth={width}
+    >
       <path d={d} />
       <path d={tip} />
     </g>

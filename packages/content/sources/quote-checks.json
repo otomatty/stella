@@ -605,7 +605,7 @@
       "ref": "SRC-claude-docs-refusals-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
       "quoteHash": "1902940a71076d243b3857e27143b1e0c5080ae4f94062ad8813c254b4dc76da",
-      "checkedAt": "2026-12-07T06:10:07.368Z",
+      "checkedAt": "2026-12-07T06:13:09.564Z",
       "method": "browser",
       "result": "found"
     },
@@ -613,7 +613,7 @@
       "ref": "SRC-claude-docs-refusals-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
       "quoteHash": "19ce3109d3cf9ac10c9496eee0550da836c0f9662d7673b5f7b394396f422008",
-      "checkedAt": "2026-12-07T06:10:07.369Z",
+      "checkedAt": "2026-12-07T06:13:09.565Z",
       "method": "browser",
       "result": "found"
     },
@@ -621,7 +621,7 @@
       "ref": "SRC-claude-docs-refusals-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
       "quoteHash": "2a9de1b61ce62ba567eeaf5bf6f09a6b5a2f6e026d00e2cfb48e650ed305b835",
-      "checkedAt": "2026-12-07T06:10:07.366Z",
+      "checkedAt": "2026-12-07T06:13:09.563Z",
       "method": "browser",
       "result": "found"
     },
@@ -629,7 +629,7 @@
       "ref": "SRC-claude-docs-refusals-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
       "quoteHash": "5a7b35ed36d0230b42f17d1b334db9e39331ad17b0b0f389011a73a0f04048e4",
-      "checkedAt": "2026-12-07T06:10:07.364Z",
+      "checkedAt": "2026-12-07T06:13:09.557Z",
       "method": "browser",
       "result": "found"
     },
@@ -637,7 +637,7 @@
       "ref": "SRC-claude-docs-refusals-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
       "quoteHash": "72b9faf834bb838950f4136e6bf8ff89e715736133853e47981ba3951550ef82",
-      "checkedAt": "2026-12-07T06:10:07.370Z",
+      "checkedAt": "2026-12-07T06:13:09.568Z",
       "method": "browser",
       "result": "found"
     },
@@ -645,7 +645,7 @@
       "ref": "SRC-claude-docs-refusals-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
       "quoteHash": "85cad3967a837156be3b90e919ad624a77c9d2f9d62e60aea77a76a76b7148cb",
-      "checkedAt": "2026-12-07T06:10:07.365Z",
+      "checkedAt": "2026-12-07T06:13:09.560Z",
       "method": "browser",
       "result": "found"
     },
@@ -653,7 +653,7 @@
       "ref": "SRC-claude-docs-refusals-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
       "quoteHash": "9894fb9b19e8a6d86a7101c9f6a466966dc2916f65979c8c9e78cfe30e1c5606",
-      "checkedAt": "2026-12-07T06:10:07.368Z",
+      "checkedAt": "2026-12-07T06:13:09.564Z",
       "method": "browser",
       "result": "found"
     },
@@ -661,7 +661,7 @@
       "ref": "SRC-claude-docs-refusals-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
       "quoteHash": "bee686c3b3160983a24d0ed66bd2a2aca4d2eb1ac492914174a7bfc7039dde6b",
-      "checkedAt": "2026-12-07T06:10:07.367Z",
+      "checkedAt": "2026-12-07T06:13:09.564Z",
       "method": "browser",
       "result": "found"
     },
@@ -685,7 +685,7 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "6c8638ecedf7d7c68eab16ee5a962870d0c431969a3492b911344fc544914003",
-      "checkedAt": "2026-12-07T06:10:07.291Z",
+      "checkedAt": "2026-12-07T06:13:09.664Z",
       "method": "browser",
       "result": "found"
     },
@@ -773,7 +773,7 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "d221eb2fcdbdd45e065479a16615c8519985e5d837dd69b9026f575f05df4423",
-      "checkedAt": "2026-12-07T06:10:07.293Z",
+      "checkedAt": "2026-12-07T06:13:09.666Z",
       "method": "browser",
       "result": "found"
     },
@@ -797,7 +797,7 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "fa0484c4ec3d6162770781d0b3414b96773781b9a93fa730cf30243e3f33cb91",
-      "checkedAt": "2026-12-07T06:10:07.292Z",
+      "checkedAt": "2026-12-07T06:13:09.665Z",
       "method": "browser",
       "result": "found"
     },
@@ -837,7 +837,7 @@
       "ref": "SRC-claude-docs-stop-vs-errors-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "d9865601b5d35e44bddd0d7cb950d2d38ca2eb4e9b4c05ca84888e6cfd8e30e3",
-      "checkedAt": "2026-12-07T06:10:07.298Z",
+      "checkedAt": "2026-12-07T06:13:09.666Z",
       "method": "browser",
       "result": "found"
     },
@@ -10218,6 +10218,29 @@
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t2-max-tokens-stop/video.json",
+      "scene": "answer",
+      "contentHash": "31dd85afacea9c762776c7090aeace02ed2c981b78c5ef2aaf2c3c12ace854a5",
+      "checkedAt": "2026-12-07T06:12:34.295Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "stop_reason",
+          "reason": "画面の ReasonRecord に API のフィールド名として stop_reason が表示されていますが、sources と previousSources の引用には「field that tells you why Claude stopped generating.」とあるだけで、stop_reason というフィールド名自体は記載されていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t2-max-tokens-stop/video.json",
+      "scene": "next-step",
+      "contentHash": "44323f1e7f05ea6e2ab7009e994cc1b94093fed33e2b388bc7e721d3298ebaea",
+      "checkedAt": "2026-12-07T06:12:45.629Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t2-max-tokens-stop/video.json",
       "scene": "quiz",
       "contentHash": "47a0c5c6c6aa383656cac9f604dacbb56d788b01fadf1480c4e5198e8b53001c",
       "checkedAt": "2026-12-07T06:12:23.358Z",
@@ -10256,6 +10279,114 @@
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t3-refusal/video.json",
+      "scene": "answer",
+      "contentHash": "86041823a8f6346fa5e6b467ce291f9c064b10067f2923abac7f17b626b94fe7",
+      "checkedAt": "2026-12-07T06:13:10.159Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t3-refusal/video.json",
+      "scene": "ask",
+      "contentHash": "492ac9a19837cdaa7df11b2543b90a36d745d04276f90f570263c3e6b930cf07",
+      "checkedAt": "2026-12-07T06:13:09.757Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t3-refusal/video.json",
+      "scene": "catch-only",
+      "contentHash": "7ce25a20216e474683f6b57ae4192bb17dc17838703c612a9084976de314de69",
+      "checkedAt": "2026-12-07T06:13:09.850Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t3-refusal/video.json",
+      "scene": "check",
+      "contentHash": "094dc28e1ef886ec97603234799b872ed59d771a07c0f80603e93265ec308294",
+      "checkedAt": "2026-12-07T06:13:09.925Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t3-refusal/video.json",
+      "scene": "quiz",
+      "contentHash": "642e64fea888c8210b34f654060ccd5a74ff100ad3874d5fd446a50b63b807f6",
+      "checkedAt": "2026-12-07T06:13:10.079Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t3-refusal/video.json",
+      "scene": "shape",
+      "contentHash": "26f4393c34646fba07362df28987f0288c6a42a57f0a8a2781a575fb6793dd60",
+      "checkedAt": "2026-12-07T06:13:10.002Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t4-stop-reason-or-error/video.json",
+      "scene": "answer",
+      "contentHash": "c91fa1aa3ab8c046a1745d1d28e39f84df377ee05c0624b8a6ead4370d62f014",
+      "checkedAt": "2026-12-07T06:12:58.150Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t4-stop-reason-or-error/video.json",
+      "scene": "quiz",
+      "contentHash": "60119764d3b73dc340f01fe7c45720dec2f345688637942836a57af3c8cad46d",
+      "checkedAt": "2026-12-07T06:12:51.914Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t4-stop-reason-or-error/video.json",
+      "scene": "read-200",
+      "contentHash": "b978f1b68ae11edc8607ed831754eee5b500f0867b3918f69b2bd74ccebace80",
+      "checkedAt": "2026-12-07T06:12:51.692Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t4-stop-reason-or-error/video.json",
+      "scene": "read-529",
+      "contentHash": "ff0c513395baa34898ee8cf0fe8783f57f0455fd5b77f25baec779f9bc1d4bdc",
+      "checkedAt": "2026-12-07T06:12:51.759Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t4-stop-reason-or-error/video.json",
+      "scene": "split",
+      "contentHash": "9bf08f22509800e3746075b61d4c0f4925aaa175ab743efe3268e71c906687ee",
+      "checkedAt": "2026-12-07T06:12:51.834Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t4-stop-reason-or-error/video.json",
+      "scene": "two-orders",
+      "contentHash": "3b18aa627a9f072eb5dc3a9f225590a95974f40d4d2ebdbbfc3d4ffdab62e6a6",
+      "checkedAt": "2026-12-07T06:12:51.621Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
     },
     {
       "storyboard": "stages/devlab-ts-ch01/modules/u02-type-annotation/l1-type-annotation/t1-param-types/video.json",

@@ -41,7 +41,12 @@ export default function CatchOnly({ beats }: MotionProps) {
         amount={progress(at(2), 0, 0.5)}
         frame={progress(at(3), 0.2, 0.3)}
       />
-      <ScreenBox x={1250} y={740} amount={progress(at(1), 0, 0.4)} empty={progress(at(3), 0.4, 0.3)} />
+      <ScreenBox
+        x={1250}
+        y={740}
+        amount={progress(at(1), 0, 0.4)}
+        empty={progress(at(3), 0.4, 0.3)}
+      />
       <ErrorBox x={1700} y={740} amount={progress(at(0), 0, 0.4)} idle={progress(at(4), 0, 0.4)} />
       <Arrow
         from={{ x: 1420, y: 420 }}

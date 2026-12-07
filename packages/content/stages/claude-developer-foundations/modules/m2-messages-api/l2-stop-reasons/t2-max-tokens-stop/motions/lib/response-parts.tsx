@@ -13,7 +13,17 @@ export const SCREEN_CHIP = { x: 1110, y: 660, w: 520, h: 92 };
 export const SCREEN_PILL = { x: 1742, y: 706 };
 
 /** 紫の札。返事の文字 (応答の content、画面に出す文字) を 2 行で見せる。 */
-export function TextChip({ x, y, w = CHIP.w, h = CHIP.h }: { x: number; y: number; w?: number; h?: number }) {
+export function TextChip({
+  x,
+  y,
+  w = CHIP.w,
+  h = CHIP.h,
+}: {
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+}) {
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx={14} fill={colors.text} />
@@ -54,7 +64,16 @@ export function SmallTag({
   const width = widthOf(text, 24) + 32;
   return (
     <Appear x={x} y={y} amount={amount}>
-      <rect x={-width / 2} y={-20} width={width} height={40} rx={10} fill={fill} stroke={stroke} strokeWidth={3} />
+      <rect
+        x={-width / 2}
+        y={-20}
+        width={width}
+        height={40}
+        rx={10}
+        fill={fill}
+        stroke={stroke}
+        strokeWidth={3}
+      />
       <text y={8} textAnchor="middle" fontSize={24} fill={color}>
         {text}
       </text>
@@ -87,8 +106,24 @@ export function ResponseCard({
   return (
     <Appear x={CARD.x + CARD.w / 2} y={CARD.y + CARD.h / 2} amount={amount}>
       <g transform={`translate(${-(CARD.x + CARD.w / 2)} ${-(CARD.y + CARD.h / 2)})`}>
-        <rect x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} rx={22} fill="white" stroke={colors.gray} strokeWidth={5} />
-        <text x={CARD.x + 30} y={CARD.y + 50} fontFamily={MONO} fontSize={30} fontWeight={600} fill={colors.ink}>
+        <rect
+          x={CARD.x}
+          y={CARD.y}
+          width={CARD.w}
+          height={CARD.h}
+          rx={22}
+          fill="white"
+          stroke={colors.gray}
+          strokeWidth={5}
+        />
+        <text
+          x={CARD.x + 30}
+          y={CARD.y + 50}
+          fontFamily={MONO}
+          fontSize={30}
+          fontWeight={600}
+          fill={colors.ink}
+        >
           response
         </text>
         <SmallTag
@@ -108,12 +143,24 @@ export function ResponseCard({
         <Appear x={CHIP.x + CHIP.w / 2} y={contentY} amount={content}>
           <g transform={`translate(${-(CHIP.x + CHIP.w / 2)} ${-contentY})`}>
             <TextChip x={CHIP.x} y={contentY - CHIP.h / 2} />
-            <Focus x={CHIP.x} y={contentY - CHIP.h / 2} width={CHIP.w} height={CHIP.h} amount={contentFocus} />
+            <Focus
+              x={CHIP.x}
+              y={contentY - CHIP.h / 2}
+              width={CHIP.w}
+              height={CHIP.h}
+              amount={contentFocus}
+            />
           </g>
         </Appear>
         <g opacity={1 - 0.55 * reasonDim}>
           <Appear x={CARD.x + 30} y={reasonY} amount={reasonKey}>
-            <text fontFamily={MONO} fontSize={28} fill={colors.reason} fontWeight={600} dominantBaseline="central">
+            <text
+              fontFamily={MONO}
+              fontSize={28}
+              fill={colors.reason}
+              fontWeight={600}
+              dominantBaseline="central"
+            >
               stop_reason
             </text>
           </Appear>
@@ -130,8 +177,22 @@ export function ResponseCard({
             opacity={reasonKey * (1 - reasonValue)}
           />
           <Appear x={REASON_CHIP.x + REASON_CHIP.w / 2} y={reasonY} amount={reasonValue}>
-            <rect x={-REASON_CHIP.w / 2} y={-REASON_CHIP.h / 2} width={REASON_CHIP.w} height={REASON_CHIP.h} rx={12} fill={colors.reason} />
-            <text y={10} textAnchor="middle" fontFamily={MONO} fontSize={28} fontWeight={600} fill="white">
+            <rect
+              x={-REASON_CHIP.w / 2}
+              y={-REASON_CHIP.h / 2}
+              width={REASON_CHIP.w}
+              height={REASON_CHIP.h}
+              rx={12}
+              fill={colors.reason}
+            />
+            <text
+              y={10}
+              textAnchor="middle"
+              fontFamily={MONO}
+              fontSize={28}
+              fontWeight={600}
+              fill="white"
+            >
               max_tokens
             </text>
           </Appear>
@@ -164,17 +225,48 @@ export function ScreenCard({
   focus?: number;
 }) {
   return (
-    <Appear x={SCREEN_CARD.x + SCREEN_CARD.w / 2} y={SCREEN_CARD.y + SCREEN_CARD.h / 2} amount={amount}>
-      <g transform={`translate(${-(SCREEN_CARD.x + SCREEN_CARD.w / 2)} ${-(SCREEN_CARD.y + SCREEN_CARD.h / 2)})`}>
-        <rect x={SCREEN_CARD.x} y={SCREEN_CARD.y} width={SCREEN_CARD.w} height={SCREEN_CARD.h} rx={22} fill="white" stroke={colors.gray} strokeWidth={5} />
+    <Appear
+      x={SCREEN_CARD.x + SCREEN_CARD.w / 2}
+      y={SCREEN_CARD.y + SCREEN_CARD.h / 2}
+      amount={amount}
+    >
+      <g
+        transform={`translate(${-(SCREEN_CARD.x + SCREEN_CARD.w / 2)} ${-(SCREEN_CARD.y + SCREEN_CARD.h / 2)})`}
+      >
+        <rect
+          x={SCREEN_CARD.x}
+          y={SCREEN_CARD.y}
+          width={SCREEN_CARD.w}
+          height={SCREEN_CARD.h}
+          rx={22}
+          fill="white"
+          stroke={colors.gray}
+          strokeWidth={5}
+        />
         <text x={SCREEN_CARD.x + 30} y={SCREEN_CARD.y + 38} fontSize={26} fill={colors.ink}>
           画面
         </text>
         <g opacity={chip}>
           <TextChip x={SCREEN_CHIP.x} y={SCREEN_CHIP.y} />
         </g>
-        <StatusPill text="完了" fill={GREEN} mark="check" x={SCREEN_PILL.x} y={SCREEN_PILL.y} amount={done} opacity={1 - cut} focus={focus * (1 - cut)} />
-        <StatusPill text="途中まで" fill={colors.accent} x={SCREEN_PILL.x} y={SCREEN_PILL.y} amount={cut} focus={focus * cut} />
+        <StatusPill
+          text="完了"
+          fill={GREEN}
+          mark="check"
+          x={SCREEN_PILL.x}
+          y={SCREEN_PILL.y}
+          amount={done}
+          opacity={1 - cut}
+          focus={focus * (1 - cut)}
+        />
+        <StatusPill
+          text="途中まで"
+          fill={colors.accent}
+          x={SCREEN_PILL.x}
+          y={SCREEN_PILL.y}
+          amount={cut}
+          focus={focus * cut}
+        />
       </g>
     </Appear>
   );

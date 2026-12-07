@@ -14,7 +14,11 @@ export default function Answer({ beats }: MotionProps) {
         error={progress(at(2), 0, 0.4)}
         idle={progress(at(2), 0.3, 0.4)}
       />
-      <Choices answer={progress(at(0))} rejectB={progress(at(2), 1.2, 0.3)} rejectC={progress(at(3), 1.2, 0.3)} />
+      <Choices
+        answer={progress(at(0))}
+        rejectB={progress(at(2), 1.2, 0.3)}
+        rejectC={progress(at(3), 1.2, 0.3)}
+      />
     </Stage>
   );
 }

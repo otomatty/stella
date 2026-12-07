@@ -26,13 +26,7 @@ export default function ShownAsAnswer({ beats }: MotionProps) {
             amount={progress(at(2), 0, 0.4)}
             opacity={1 - swap}
           />
-          <StatusPill
-            {...cutPill}
-            x={STATUS_AT.x + 8}
-            y={STATUS_AT.y}
-            amount={swap}
-            focus={ask}
-          />
+          <StatusPill {...cutPill} x={STATUS_AT.x + 8} y={STATUS_AT.y} amount={swap} focus={ask} />
           <Appear x={STATUS_AT.x + 180} y={STATUS_AT.y} amount={ask}>
             <circle r={26} fill="white" stroke={colors.accent} strokeWidth={5} />
             <text y={11} textAnchor="middle" fontSize={34} fontWeight={700} fill={colors.accent}>

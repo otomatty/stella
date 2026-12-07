@@ -19,7 +19,12 @@ const CARD_X = 1000;
 const PHONE = { x: 1440, y: 190, width: 360, height: 660 };
 
 function Phone({ amounts }: { amounts: readonly number[] }) {
-  const inner = { x: PHONE.x + 16, y: PHONE.y + 16, width: PHONE.width - 32, height: PHONE.height - 32 };
+  const inner = {
+    x: PHONE.x + 16,
+    y: PHONE.y + 16,
+    width: PHONE.width - 32,
+    height: PHONE.height - 32,
+  };
   return (
     <g>
       <rect {...PHONE} rx={44} fill="#1A1A1E" />
@@ -65,7 +70,12 @@ export default function Situation({ beats }: MotionProps) {
         <Desk />
       </Appear>
       {replies.map((reply, i) => (
-        <Appear key={reply.reason} x={CARD_X} y={ROWS[i]} amount={progress(at(0), 0.5 + i * 0.4, 0.4)}>
+        <Appear
+          key={reply.reason}
+          x={CARD_X}
+          y={ROWS[i]}
+          amount={progress(at(0), 0.5 + i * 0.4, 0.4)}
+        >
           <ReplyCard
             lines={reply.lines}
             tab={`stop_reason: ${reply.reason}`}
@@ -77,7 +87,13 @@ export default function Situation({ beats }: MotionProps) {
       <g opacity={phone}>
         <Phone amounts={[0, 1, 2].map((i) => progress(at(2), 0.3 + i * 0.35, 0.4))} />
         {ROWS.map((y, i) => (
-          <Arrow key={y} x1={CARD_X + 210} x2={PHONE.x - 20} y={y} amount={progress(at(2), 0.1 + i * 0.35, 0.4)} />
+          <Arrow
+            key={y}
+            x1={CARD_X + 210}
+            x2={PHONE.x - 20}
+            y={y}
+            amount={progress(at(2), 0.1 + i * 0.35, 0.4)}
+          />
         ))}
       </g>
       {ROWS.map((y, i) => (

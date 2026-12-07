@@ -69,12 +69,28 @@ export function ReasonRecord({ amount, focus = 0 }: { amount: number; focus?: nu
   const cy = 520;
   return (
     <Appear x={cx} y={cy} amount={amount}>
-      <rect x={-200} y={-100} width={400} height={200} rx={20} fill="white" stroke={colors.gray} strokeWidth={5} />
+      <rect
+        x={-200}
+        y={-100}
+        width={400}
+        height={200}
+        rx={20}
+        fill="white"
+        stroke={colors.gray}
+        strokeWidth={5}
+      />
       <text x={-166} y={-38} fontFamily={MONO} fontSize={28} fontWeight={600} fill={colors.reason}>
         stop_reason
       </text>
       <rect x={-135} y={-6} width={270} height={64} rx={12} fill={colors.reason} />
-      <text y={38} textAnchor="middle" fontFamily={MONO} fontSize={28} fontWeight={600} fill="white">
+      <text
+        y={38}
+        textAnchor="middle"
+        fontFamily={MONO}
+        fontSize={28}
+        fontWeight={600}
+        fill="white"
+      >
         max_tokens
       </text>
       <rect

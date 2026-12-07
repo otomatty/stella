@@ -78,7 +78,14 @@ export function ReplyCard({
         </g>
       ) : null}
       {body ? (
-        <rect x={-width / 2} y={-height / 2} width={width} height={height} rx={14} fill={colors.gray} />
+        <rect
+          x={-width / 2}
+          y={-height / 2}
+          width={width}
+          height={height}
+          rx={14}
+          fill={colors.gray}
+        />
       ) : null}
       {lines.map((line, row) => (
         <text
@@ -141,13 +148,7 @@ export function Desk({ width = 640 }: { width?: number }) {
       </foreignObject>
       <rect x={-width / 2 + 24} y={20} width={width - 48} height={122} rx={16} fill={colors.gray} />
       <rect x={-width / 2} width={width} height={30} rx={15} fill={colors.gray} />
-      <text
-        y={94}
-        textAnchor="middle"
-        fontSize={32}
-        fontWeight={600}
-        fill={colors.muted}
-      >
+      <text y={94} textAnchor="middle" fontSize={32} fontWeight={600} fill={colors.muted}>
         Claude
       </text>
     </g>

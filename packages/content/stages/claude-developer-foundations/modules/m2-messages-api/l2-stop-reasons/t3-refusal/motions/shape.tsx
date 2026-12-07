@@ -42,28 +42,53 @@ export default function Shape({ beats }: MotionProps) {
         </g>
       </Appear>
       <Appear x={1450} y={250} amount={progress(at(2), 0.1, 0.4)}>
-        <text y={-52} textAnchor="middle" fontFamily={MONO} fontSize={30} fill={amber} fontWeight={600}>
+        <text
+          y={-52}
+          textAnchor="middle"
+          fontFamily={MONO}
+          fontSize={30}
+          fill={amber}
+          fontWeight={600}
+        >
           stop_details
         </text>
-        <rect x={-210} y={-30} width={420} height={96} rx={18} fill="white" stroke={amber} strokeWidth={5} />
+        <rect
+          x={-210}
+          y={-30}
+          width={420}
+          height={96}
+          rx={18}
+          fill="white"
+          stroke={amber}
+          strokeWidth={5}
+        />
         <text y={32} textAnchor="middle" fontSize={34} fontWeight={600} fill={colors.ink}>
           拒否の理由
         </text>
       </Appear>
-      <ScreenBox
-        x={1450}
-        y={600}
-        amount={progress(at(3), 0, 0.4)}
-        text="説明の文"
-      />
+      <ScreenBox x={1450} y={600} amount={progress(at(3), 0, 0.4)} text="説明の文" />
       <Arrow
         from={{ x: 1450, y: 330 }}
         to={{ x: 1450, y: 468 }}
         color={amber}
         draw={progress(at(3), 0.3, 0.5)}
       />
-      <Appear x={1450} y={820} amount={progress(at(4), 0, 0.4)} opacity={1 - progress(at(5), 0, 0.3) * 0.7}>
-        <rect x={-280} y={-34} width={560} height={68} rx={14} fill="white" stroke={colors.gray} strokeWidth={4} />
+      <Appear
+        x={1450}
+        y={820}
+        amount={progress(at(4), 0, 0.4)}
+        opacity={1 - progress(at(5), 0, 0.3) * 0.7}
+      >
+        <rect
+          x={-280}
+          y={-34}
+          width={560}
+          height={68}
+          rx={14}
+          fill="white"
+          stroke={colors.gray}
+          strokeWidth={4}
+        />
         <text y={10} textAnchor="middle" fontFamily={MONO} fontSize={28} fill={colors.ink}>
           {'if (explanation === "…")'}
         </text>

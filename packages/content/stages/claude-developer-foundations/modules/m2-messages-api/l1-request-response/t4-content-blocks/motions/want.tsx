@@ -7,7 +7,17 @@ import { Img } from "remotion";
 import type { MotionProps } from "../../../../../../../remotion/motions";
 import customer from "../assets/art/customer.png";
 import robot from "../assets/art/robot.png";
-import { appear, BLOCKS, Diagram, gray, ink, kindColor, pink, StaffScreen, useBeatProgress } from "./lib/parts";
+import {
+  appear,
+  BLOCKS,
+  Diagram,
+  gray,
+  ink,
+  kindColor,
+  pink,
+  StaffScreen,
+  useBeatProgress,
+} from "./lib/parts";
 
 function Art({ src, x, y, size }: { src: string; x: number; y: number; size: number }) {
   return (
@@ -45,8 +55,23 @@ export default function Want({ beats }: MotionProps) {
         <rect x={1150} y={350} width={180} height={260} rx={20} fill={gray} />
         {BLOCKS.map((b, i) => (
           <g key={b.kind + b.body}>
-            <rect x={1170} y={370 + i * 76} width={140} height={60} rx={12} fill={kindColor(b.kind)} />
-            <rect x={1190} y={392 + i * 76} width={70} height={14} rx={7} fill="#FFFFFF" opacity={0.85} />
+            <rect
+              x={1170}
+              y={370 + i * 76}
+              width={140}
+              height={60}
+              rx={12}
+              fill={kindColor(b.kind)}
+            />
+            <rect
+              x={1190}
+              y={392 + i * 76}
+              width={70}
+              height={14}
+              rx={7}
+              fill="#FFFFFF"
+              opacity={0.85}
+            />
           </g>
         ))}
         <text x={1240} y={650} textAnchor="middle" fontSize={30} fill={ink}>

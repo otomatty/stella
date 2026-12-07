@@ -42,7 +42,11 @@ export default function Branch({ beats }: MotionProps) {
   const at = useBeats(beats, [2.2, 2.0, 2.2, 2.0, 2.2, 2.0, 2.2, 1.6]);
   // 行き先の枠が色づく文 (2・4・6)、カードが入る動き、カードが元の位置に出る文 (0・3・5)
   const activate = [progress(at(2), 0, 0.3), progress(at(4), 0, 0.3), progress(at(6), 0, 0.3)];
-  const enter = [progress(at(2), 0.15, 1.0), progress(at(4), 0.15, 1.0), progress(at(6), 0.15, 1.0)];
+  const enter = [
+    progress(at(2), 0.15, 1.0),
+    progress(at(4), 0.15, 1.0),
+    progress(at(6), 0.15, 1.0),
+  ];
   const appear = [progress(at(0), 0.3, 0.4), progress(at(3), 0, 0.4), progress(at(5), 0, 0.4)];
   const tab = [progress(at(1), 0, 0.3), progress(at(3), 0, 0.3), progress(at(5), 0, 0.3)];
   const check = progress(at(7), 0, 0.4);
@@ -72,7 +76,11 @@ export default function Branch({ beats }: MotionProps) {
         const color = activate[i] > 0 ? colorOf[i] : colors.faint;
         return (
           <g key={label}>
-            <Appear x={BOX.x + BOX.width / 2} y={BOX_Y[i] + BOX.height / 2} amount={progress(at(0), 0, 0.4)}>
+            <Appear
+              x={BOX.x + BOX.width / 2}
+              y={BOX_Y[i] + BOX.height / 2}
+              amount={progress(at(0), 0, 0.4)}
+            >
               <rect
                 x={-BOX.width / 2}
                 y={-BOX.height / 2}

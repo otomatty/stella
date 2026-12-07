@@ -16,8 +16,19 @@ function Arrow({ toY, amount }: { toY: number; amount: number }) {
   const path = `M ${PILL.x + 130} ${PILL.y} C 760 ${PILL.y}, 700 ${toY}, 850 ${toY}`;
   return (
     <g fill="none" strokeLinecap="round" opacity={amount}>
-      <path d={path} stroke={colors.ink} strokeWidth={6} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - amount} />
-      <path d={`M 826 ${toY - 16} L 852 ${toY} L 826 ${toY + 16}`} stroke={colors.ink} strokeWidth={6} />
+      <path
+        d={path}
+        stroke={colors.ink}
+        strokeWidth={6}
+        pathLength={1}
+        strokeDasharray="1 1"
+        strokeDashoffset={1 - amount}
+      />
+      <path
+        d={`M 826 ${toY - 16} L 852 ${toY} L 826 ${toY + 16}`}
+        stroke={colors.ink}
+        strokeWidth={6}
+      />
     </g>
   );
 }

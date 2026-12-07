@@ -77,7 +77,14 @@ export function StatusPill({
   const height = font + 22;
   return (
     <Appear x={x} y={y} amount={amount} opacity={opacity}>
-      <rect x={-width / 2} y={-height / 2} width={width} height={height} rx={height / 2} fill={fill} />
+      <rect
+        x={-width / 2}
+        y={-height / 2}
+        width={width}
+        height={height}
+        rx={height / 2}
+        fill={fill}
+      />
       {mark === "check" ? (
         <path
           d={`M ${-width / 2 + 24} 0 l 7 8 l 13 -15`}
@@ -188,7 +195,14 @@ export function PhoneScreen({
         </text>
         <rect x={PHONE.x} y={PHONE.y} width={PHONE.w} height={PHONE.h} rx={44} fill="#1A1A1E" />
         <rect x={SCREEN.x} y={SCREEN.y} width={SCREEN.w} height={SCREEN.h} rx={28} fill="white" />
-        <rect x={PHONE.x + PHONE.w / 2 - 42} y={PHONE.y + 12} width={84} height={8} rx={4} fill="#3A3A42" />
+        <rect
+          x={PHONE.x + PHONE.w / 2 - 42}
+          y={PHONE.y + 12}
+          width={84}
+          height={8}
+          rx={4}
+          fill="#3A3A42"
+        />
         <Bubble
           x={SCREEN.x + SCREEN.w - 30 - 300}
           y={SCREEN.y + 40}

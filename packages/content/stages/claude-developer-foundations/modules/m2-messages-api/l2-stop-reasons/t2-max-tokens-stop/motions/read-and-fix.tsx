@@ -26,7 +26,7 @@ import {
   SmallTag,
   TextChip,
 } from "./lib/response-parts";
-import { Appear, flight, progress, Stage, useBeats } from "./lib/shared";
+import { flight, progress, Stage, useBeats } from "./lib/shared";
 import { useSeconds } from "./lib/time";
 
 const LINES = ["const text = textOf(response);", "showAnswer(text);", "", ""];
@@ -39,8 +39,7 @@ export default function ReadAndFix({ beats }: MotionProps) {
   const chipTo = { x: SCREEN_CHIP.x, y: SCREEN_CHIP.y };
   const arc = flight(chipFrom, chipTo, fly, 40);
   const landed = fly >= 1;
-  const reasonFocus =
-    progress(at(7), 0.3, 0.3) * (1 - progress(at(8), 0, 0.3));
+  const reasonFocus = progress(at(7), 0.3, 0.3) * (1 - progress(at(8), 0, 0.3));
   const reasonDim = progress(at(5), 0, 0.4) * (1 - progress(at(7), 0, 0.4));
   const unused = progress(at(5), 0, 0.4) * (1 - progress(at(7), 0, 0.3));
   const cutNow = progress(at(8), 0.2, 0.45);
@@ -69,7 +68,13 @@ export default function ReadAndFix({ beats }: MotionProps) {
         underlines={[
           { line: 0, text: "text", color: colors.text, from: beats[0].start, to: beats[1].start },
           { line: 1, text: "text", color: colors.text, from: beats[1].start, to: beats[2].start },
-          { line: 1, text: "response.stop_reason", color: colors.reason, from: beats[7].start, to: beats[8].start },
+          {
+            line: 1,
+            text: "response.stop_reason",
+            color: colors.reason,
+            from: beats[7].start,
+            to: beats[8].start,
+          },
           { line: 2, text: "text", color: colors.text, from: beats[8].start, to: beats[9].start },
           { line: 3, text: "text", color: colors.text, from: beats[9].start, to: beats[10].start },
         ]}
@@ -85,7 +90,10 @@ export default function ReadAndFix({ beats }: MotionProps) {
         reasonKey={progress(at(2), 0, 0.4)}
         reasonValue={progress(at(3), 0, 0.4)}
         reasonDim={reasonDim}
-        reasonFocus={Math.max(progress(at(3), 0.2, 0.3) * (1 - progress(at(4), 0, 0.3)), reasonFocus)}
+        reasonFocus={Math.max(
+          progress(at(3), 0.2, 0.3) * (1 - progress(at(4), 0, 0.3)),
+          reasonFocus,
+        )}
         header={progress(at(4), beats[4].end - beats[4].start + 0.3, 0.4)}
       />
       <SmallTag x={1445} y={472} text="出力の上限に届いた" amount={progress(at(4), 0, 0.4)} />
@@ -113,4 +121,3 @@ export default function ReadAndFix({ beats }: MotionProps) {
     </Stage>
   );
 }
-

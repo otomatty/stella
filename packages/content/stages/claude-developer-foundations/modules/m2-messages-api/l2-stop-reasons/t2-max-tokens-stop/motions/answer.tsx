@@ -9,7 +9,12 @@ export default function Answer({ beats }: MotionProps) {
   return (
     <Stage>
       <PhoneScreen cut={reason}>
-        <StatusPill {...cutPill} x={STATUS_AT.x + 8} y={STATUS_AT.y} amount={progress(at(0), 0.1, 0.4)} />
+        <StatusPill
+          {...cutPill}
+          x={STATUS_AT.x + 8}
+          y={STATUS_AT.y}
+          amount={progress(at(0), 0.1, 0.4)}
+        />
       </PhoneScreen>
       <ReasonRecord amount={1} focus={reason} />
       <Choices
