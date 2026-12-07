@@ -5,6 +5,135 @@
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
+      "contentId": "l1-key-types/t1-keyof/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-values-types-variables-literal-types"
+      ],
+      "usedFor": "スライドと絵コンテで参照。型に keyof を付けて項目名のユニオン型を作る書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-key-types/t2-read-by-key/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-values-types-variables-union"
+      ],
+      "usedFor": "スライドと絵コンテで参照。項目名で値を読む関数の戻り値に Book[keyof Book] を使う書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-key-types/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-values-types-variables-union"
+      ],
+      "usedFor": "項目名の型と、項目名で読んだ値のユニオン型を確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-key-functions/t1-key-array/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-values-types-variables-array-array-operations"
+      ],
+      "usedFor": "スライドと絵コンテで参照。keyof の読み取り専用の配列と map で、値を項目名の順に並べる書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-key-functions/t2-key-guard/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-functions-type-guard-functions",
+        "SRC-mdn-js-array-some",
+        "SRC-mdn-js-in-operator-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。文字列が項目名か確かめる型述語と、some・in 演算子の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-key-functions/t3-number-key/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
+      ],
+      "usedFor": "スライドと絵コンテで参照。引き算できる項目名だけに引数の型を絞る書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-key-functions/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-functions-type-guard-functions",
+        "SRC-mdn-js-array-some",
+        "SRC-mdn-js-in-operator-20261204",
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
+      ],
+      "usedFor": "項目名の並び、項目名の型述語、数値の項目名への絞り込みを確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-key-maps/t1-record-keyof/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-record",
+        "SRC-typescriptbook-type-reuse-keyof-type-operator"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Record<keyof 型, 値の型> で項目ごとに値を持つ型を作る書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-key-maps/t2-locale-compare/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-sort-20261203",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+      ],
+      "usedFor": "スライドと絵コンテで参照。文字列を localeCompare で比べ、typeof で数値と分ける書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-key-maps/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-record",
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-mdn-js-array-sort-20261203",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+      ],
+      "usedFor": "Record による項目ごとの型と、localeCompare の比べ方を確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
       "contentId": "tasks/q02/README.md",
       "environmentRef": "ts-test-02@1",
       "sourceRefs": ["SRC-typescriptbook-type-reuse-keyof-type-operator"],
