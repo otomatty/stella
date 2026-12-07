@@ -1,12 +1,17 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ASSIGNABLE_PROFILE_ROLES, type AssignableProfileRole } from "@stella/shared/admin/types";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { toast } from "sonner";
 import { Notice } from "@/components/common/Notice";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { type AdminUserDetailData, setUserDisabled, setUserRole } from "@/lib/admin-users-api";
+import {
+  type AdminUserDetailData,
+  setUserBooksEnabled,
+  setUserDisabled,
+  setUserRole,
+} from "@/lib/admin-users-api";
 import { DeleteUserDialog } from "./DeleteUserDialog";
 import { formatUserDate, ROLE_LABEL, RoleBadge } from "./shared";
 
@@ -19,15 +24,22 @@ export function UserAccount({
   profile: AdminUserDetailData["profile"];
   currentStageId: string | null;
   currentUserId: string | null;
-  onChanged: (fields: Pick<AdminUserDetailData["profile"], "role" | "disabled">) => Promise<void>;
+  onChanged: (
+    fields: Partial<Pick<AdminUserDetailData["profile"], "role" | "disabled" | "booksEnabled">>,
+  ) => Promise<void>;
 }) {
   const navigate = useNavigate();
   const [roleOpen, setRoleOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [booksDraft, setBooksDraft] = useState<boolean>();
+  const booksDescriptionId = useId();
+  const booksEnabled = booksDraft ?? profile.booksEnabled ?? false;
 
-  const update = async (change: { role: AssignableProfileRole } | { disabled: boolean }) => {
+  const update = async (
+    change: { role: AssignableProfileRole } | { disabled: boolean } | { booksEnabled: boolean },
+  ) => {
     setRoleOpen(false);
     if (busy || ("role" in change && change.role === profile.role)) return;
     setBusy(true);
@@ -36,14 +48,18 @@ export function UserAccount({
       if ("role" in change) {
         await setUserRole(profile.id, change.role);
         toast.success(`${profile.display_name} を「${ROLE_LABEL[change.role]}」に変更しました`);
-      } else {
+      } else if ("disabled" in change) {
         await setUserDisabled(profile.id, change.disabled);
         toast.success(`${profile.display_name} を${change.disabled ? "無効化" : "有効化"}しました`);
+      } else {
+        setBooksDraft(change.booksEnabled);
+        await setUserBooksEnabled(profile.id, change.booksEnabled);
       }
-      await onChanged({ role: profile.role, disabled: profile.disabled, ...change });
+      await onChanged(change);
     } catch (err) {
       setError(err instanceof Error ? err.message : "アカウントの更新に失敗しました");
     } finally {
+      setBooksDraft(undefined);
       setBusy(false);
     }
   };
@@ -140,6 +156,24 @@ export function UserAccount({
           )}
         </div>
       )}
+      <div className="mt-4 space-y-1 border-t border-border pt-3">
+        <label className="flex items-center gap-2 text-sm font-medium">
+          <input
+            type="checkbox"
+            role="switch"
+            checked={booksEnabled}
+            aria-checked={booksEnabled}
+            aria-describedby={booksDescriptionId}
+            disabled={busy}
+            onChange={(event) => void update({ booksEnabled: event.currentTarget.checked })}
+            className="size-4 accent-primary"
+          />
+          本の機能
+        </label>
+        <p id={booksDescriptionId} className="text-sm text-ink-3">
+          書籍から作った要約とクイズを取り込めるようにします。本の中身は管理者には見えません。
+        </p>
+      </div>
       {error && (
         <Notice role="alert" className="mt-3">
           {error}

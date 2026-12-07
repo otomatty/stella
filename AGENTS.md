@@ -45,6 +45,10 @@ bun run dev        # Vite on :5173 — requires apps/web/.env.local with VITE_SE
 
 **本棚 (廃止、2026-11):** 本棚の画面・API・スキル `stella-book` は削除した。D1 の `library_*` 表は migration 0081 で落とす。R2 `stella-library-private` はデプロイの step (`retire-library-storage.ts`) がライフサイクルで空にしてから消す。旧 URL `/library` はホームへ送る。
 
+**本 (段階 2):** `profiles.books_enabled` (既定オフ) がオンの本人だけが `/api/books/*` で取り込み・章の閲覧・採点を行う。オフでも `capabilities` は返す。
+migration 0119 は `books`・`book_chapters` (問題と選択肢は JSON)・`book_chapter_progress`・`book_quiz_attempts` を追加する。復習カードは段階 3。
+管理者は `POST /api/admin/users/books` で利用設定を切り替える。ユーザー詳細には利用設定だけを返し、本の中身や冊数は出さない。仕様は `docs/books.md`。
+
 **発見教材 (Discovery、廃止、2026-12):** 画面 (`/discovery`、受講者ホームの「発見教材」)・API (`/api/discovery`・`/api/cms/discovery`・`POST /api/review-desk/task-board/discovery`)・XP の加算 (1 件 30 XP) は削除した。D1 の `discovery_requests`・`discovery_materials`・`discovery_attempts` は migration 0113 で落とす。本番の計測 (2026-12-04、読み取りのみ) では `discovery_requests` 7 行・`discovery_materials` 0 行・`discovery_attempts` 0 行だった。旧 URL `/discovery` はホームへ送る。監査ログの旧 action (`discovery_generate`・`discovery_material_edit`・`discovery_review`) のラベルは `DEPRECATED_LABELS` に残す。
 
 **Default local loop:** copy env from examples → `bun run db:migrate && bun run db:seed && bun run smoke:d1` → `dev:api` + `dev` → Google login → D1-backed UI. See `README.md` setup section for role promotion (`admin`) and the manual verification checklist.

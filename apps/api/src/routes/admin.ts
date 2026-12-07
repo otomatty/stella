@@ -86,7 +86,7 @@ export async function updateProfileAsAdmin(
   db: Db,
   callerId: string,
   targetId: string,
-  changes: { role: AssignableProfileRole } | { disabled: boolean },
+  changes: { role: AssignableProfileRole } | { disabled: boolean } | { booksEnabled: boolean },
 ): Promise<boolean> {
   const callerProfile = alias(profiles, "caller_profile");
   const [updated] = await db
@@ -258,6 +258,35 @@ adminRoute.post("/api/admin/users/role", async (c) => {
       targetId: userId,
       ip: clientIp(c),
       metadata: { new_role: body.role },
+    });
+    return c.json({ ok: true });
+  } catch (err) {
+    return errorResponse(c, err);
+  }
+});
+
+adminRoute.post("/api/admin/users/books", async (c) => {
+  try {
+    const { caller, db } = await requireAdminCtx(c);
+    const body = await c.req
+      .json<{ userId?: unknown; enabled?: unknown } | null>()
+      .catch(() => null);
+    const userId = typeof body?.userId === "string" ? body.userId : "";
+    if (!userId) return c.json({ error: "userId は必須です" }, 400);
+    if (typeof body?.enabled !== "boolean") {
+      return c.json({ error: "enabled は真偽値である必要があります" }, 400);
+    }
+    const { enabled } = body;
+    await requireTarget(db, userId);
+    if (!(await updateProfileAsAdmin(db, caller.id, userId, { booksEnabled: enabled }))) {
+      return c.json({ error: ADMIN_ACCESS_CHANGED }, 409);
+    }
+    await recordAudit(db, caller, {
+      action: "user_books_toggle",
+      targetType: "user",
+      targetId: userId,
+      ip: clientIp(c),
+      metadata: { enabled },
     });
     return c.json({ ok: true });
   } catch (err) {

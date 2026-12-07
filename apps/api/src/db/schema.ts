@@ -21,6 +21,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 import type { AnySQLiteColumn } from "drizzle-orm/sqlite-core";
+import type { BookQuestion } from "@stella/shared/books/book-package";
 import type { VideoScene } from "@stella/shared/lessons/comments";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { POINT_LEDGER_KINDS } from "@stella/shared/points";
@@ -211,6 +212,7 @@ export const profiles = sqliteTable(
     avatarUrl: text("avatar_url"),
     email: text("email"),
     disabled: integer("disabled", { mode: "boolean" }).notNull().default(false),
+    booksEnabled: integer("books_enabled", { mode: "boolean" }).notNull().default(false),
     hideGroupActivity: integer("hide_group_activity", { mode: "boolean" }).notNull().default(false),
     /** 教材の OS 別ブロック (07 §11) で既定に開く OS。null は端末から推定する。 */
     osPreference: text("os_preference", { enum: ["windows", "macos"] }),
@@ -2085,6 +2087,10 @@ export const APP_TABLES = [
   "quiz_questions",
   "quiz_options",
   "quiz_attempts",
+  "books",
+  "book_chapters",
+  "book_chapter_progress",
+  "book_quiz_attempts",
   "review_cards",
   "review_logs",
   "enrollments",
@@ -2379,3 +2385,93 @@ export const effectiveStageAccess = sqliteView("effective_stage_access", {
   profileId: text("profile_id").notNull(),
   source: text("source", { enum: ["grant", "group", "purchase", "auto"] }).notNull(),
 }).existing();
+
+// ---------------------------------------------------------------
+// 本
+// ---------------------------------------------------------------
+
+export const books = sqliteTable(
+  "books",
+  {
+    id: uuid(),
+    ownerId: text("owner_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    packageId: text("package_id").notNull(),
+    title: text("title").notNull(),
+    authors: json<string[]>("authors", []),
+    isbn: text("isbn"),
+    edition: text("edition"),
+    reviewEnabled: integer("review_enabled", { mode: "boolean" }).notNull().default(true),
+    revision: integer("revision").notNull().default(1),
+    createdAt: tsNow("created_at"),
+    updatedAt: tsNowUpd("updated_at"),
+  },
+  (t) => [
+    uniqueIndex("books_owner_package_uq").on(t.ownerId, t.packageId),
+    check("books_review_enabled_check", sql`${t.reviewEnabled} in (0, 1)`),
+  ],
+);
+
+export const bookChapters = sqliteTable(
+  "book_chapters",
+  {
+    id: uuid(),
+    bookId: text("book_id")
+      .notNull()
+      .references(() => books.id, { onDelete: "cascade" }),
+    key: text("key").notNull(),
+    order: integer("order").notNull(),
+    title: text("title").notNull(),
+    pages: text("pages"),
+    keyPoints: text("key_points", { mode: "json" }).$type<string[]>().notNull(),
+    summary: text("summary").notNull(),
+    questions: text("questions", { mode: "json" }).$type<BookQuestion[]>().notNull(),
+    contentHash: text("content_hash").notNull(),
+    updatedAt: tsNowUpd("updated_at"),
+  },
+  (t) => [uniqueIndex("book_chapters_book_key_uq").on(t.bookId, t.key)],
+);
+
+export const bookChapterProgress = sqliteTable(
+  "book_chapter_progress",
+  {
+    chapterId: text("chapter_id")
+      .notNull()
+      .references(() => bookChapters.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    openedAt: ts("opened_at"),
+    passedAt: ts("passed_at"),
+    bestScore: integer("best_score"),
+  },
+  (t) => [
+    primaryKey({ columns: [t.chapterId, t.userId] }),
+    index("book_chapter_progress_user_idx").on(t.userId),
+  ],
+);
+
+export const bookQuizAttempts = sqliteTable(
+  "book_quiz_attempts",
+  {
+    id: uuid(),
+    chapterId: text("chapter_id")
+      .notNull()
+      .references(() => bookChapters.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    score: integer("score").notNull(),
+    passed: integer("passed", { mode: "boolean" }).notNull(),
+    answers: text("answers", { mode: "json" })
+      .$type<{ questionId: string; selected: number[]; correct: boolean }[]>()
+      .notNull(),
+    submittedAt: tsNow("submitted_at"),
+  },
+  (t) => [
+    index("book_quiz_attempts_user_idx").on(t.userId, t.submittedAt),
+    index("book_quiz_attempts_chapter_idx").on(t.chapterId),
+    check("book_quiz_attempts_passed_check", sql`${t.passed} in (0, 1)`),
+  ],
+);

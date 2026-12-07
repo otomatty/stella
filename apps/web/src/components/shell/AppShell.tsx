@@ -29,6 +29,7 @@ import { usePendingReviewCount, useSubmissionsAutoRefresh } from "@/hooks/useSub
 import { useTrainingCount } from "@/hooks/useTrainingCount";
 import { useStageOffers } from "@/hooks/useStageOffers";
 import { useMyGroups } from "@/hooks/useMyGroups";
+import { useBookCapabilities } from "@/hooks/useBookCapabilities";
 import { useMyCertificates } from "@/hooks/useMyCertificates";
 import { useNotifications } from "@/hooks/useNotifications";
 
@@ -103,6 +104,7 @@ const PATH_BY_PAGE: Record<string, string> = {
   // 衝突し、 共通パディングが外れてしまう。
   "daily-review": "/review",
   training: "/training",
+  books: "/books",
   gradebook: "/gradebook",
   // 管理者専用ページは `/admin/*` 配下 (ガードは `_app/admin.tsx` に集約)。
   users: "/admin/users",
@@ -120,6 +122,7 @@ function pageKeyFromPath(path: string): string {
     return path.includes("/lessons/") ? "lesson" : "stage-detail";
   }
   if (path.startsWith("/groups/")) return "learner-groups";
+  if (path.startsWith("/books/")) return "books";
   if (path.startsWith("/admin/groups/")) return "groups";
   if (path.startsWith("/admin/users/")) return "users";
   if (path.startsWith("/reviews/")) return "review";
@@ -254,6 +257,9 @@ export function AppShell() {
   // サイドバーのバッジ件数は固定モック値ではなく実データで出す。
   const myCertificates = useMyCertificates(session?.user.id ?? null, effectiveRole === "learner");
   const myGroups = useMyGroups(
+    effectiveRole === "learner" && profile?.role === "student" ? (session?.user.id ?? null) : null,
+  );
+  const bookCapabilities = useBookCapabilities(
     effectiveRole === "learner" && profile?.role === "student" ? (session?.user.id ?? null) : null,
   );
   const stageOffers = useStageOffers(
@@ -587,6 +593,7 @@ export function AppShell() {
     currentUserId: session?.user.id ?? null,
     backendEnabled,
     myGroups,
+    bookCapabilities,
     stageOffers,
     trainingCount,
     refetchTrainingCount,
@@ -622,6 +629,7 @@ export function AppShell() {
             user={effectiveUser}
             counts={sidebarCounts}
             hasLearnerGroups={myGroups.status === "ready" && myGroups.groups.length > 0}
+            hasBooks={bookCapabilities.enabled}
             hasStageOffers={hasStageOffers}
             hasTraining={Boolean(
               trainingCount && trainingCount.training_total + trainingCount.mastered_total > 0,
@@ -658,9 +666,11 @@ export function AppShell() {
               className={
                 isFlush
                   ? "flex-1 min-w-0"
-                  : pathname.startsWith("/groups/")
-                    ? "p-4 sm:p-7 flex-1 min-w-0 overflow-x-clip"
-                    : "p-4 sm:p-7 flex-1 min-w-0 overflow-x-hidden"
+                  : page === "books"
+                    ? "grid p-4 sm:p-7 flex-1 min-w-0 overflow-x-clip"
+                    : pathname.startsWith("/groups/")
+                      ? "p-4 sm:p-7 flex-1 min-w-0 overflow-x-clip"
+                      : "p-4 sm:p-7 flex-1 min-w-0 overflow-x-hidden"
               }
             >
               <AppShellContext.Provider value={shellValue}>

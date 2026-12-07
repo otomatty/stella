@@ -40,6 +40,7 @@ interface AppSidebarProps {
   hasLearnerGroups?: boolean;
   hasStageOffers?: boolean;
   hasTraining?: boolean;
+  hasBooks?: boolean;
   /** profiles.role — 受講者シェルへの切り替え表示に使う */
   profileRole?: ProfileRole;
   canSwitchToLearner?: boolean;
@@ -56,6 +57,7 @@ export const AppSidebar = ({
   hasLearnerGroups,
   hasStageOffers,
   hasTraining,
+  hasBooks,
   profileRole,
   canSwitchToLearner,
   onSwitchToLearner,
@@ -88,26 +90,28 @@ export const AppSidebar = ({
         <SidebarGroup className="p-0">
           <SidebarGroupLabel>Menu</SidebarGroupLabel>
           <SidebarMenu>
-            {navForRole(role, hasLearnerGroups, hasStageOffers, hasTraining).map((link) => {
-              const count = counts?.[link.id];
-              const showBadge = typeof count === "number" && count > 0;
-              const Icon = link.icon;
-              return (
-                <SidebarMenuItem key={link.id}>
-                  <SidebarMenuButton
-                    isActive={page === link.id}
-                    tooltip={link.label}
-                    onClick={() => go(link.id)}
-                    // バッジはボタンに重ねて置くので、 長いラベルが潜り込まないよう余白を足す。
-                    className={showBadge ? "pr-10" : undefined}
-                  >
-                    <Icon size={15} />
-                    <span className="flex-1 truncate">{link.label}</span>
-                  </SidebarMenuButton>
-                  {showBadge ? <SidebarMenuBadge>{count}</SidebarMenuBadge> : null}
-                </SidebarMenuItem>
-              );
-            })}
+            {navForRole(role, hasLearnerGroups, hasStageOffers, hasTraining, hasBooks).map(
+              (link) => {
+                const count = counts?.[link.id];
+                const showBadge = typeof count === "number" && count > 0;
+                const Icon = link.icon;
+                return (
+                  <SidebarMenuItem key={link.id}>
+                    <SidebarMenuButton
+                      isActive={page === link.id}
+                      tooltip={link.label}
+                      onClick={() => go(link.id)}
+                      // バッジはボタンに重ねて置くので、 長いラベルが潜り込まないよう余白を足す。
+                      className={showBadge ? "pr-10" : undefined}
+                    >
+                      <Icon size={15} />
+                      <span className="flex-1 truncate">{link.label}</span>
+                    </SidebarMenuButton>
+                    {showBadge ? <SidebarMenuBadge>{count}</SidebarMenuBadge> : null}
+                  </SidebarMenuItem>
+                );
+              },
+            )}
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
