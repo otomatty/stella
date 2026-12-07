@@ -266,5 +266,9 @@
       ],
       "motion": "local:rooms-array"
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "2203b12e8ae29c7406c8027354aaba9c036fa962a3ff71ba499321b1cfa03a51"
+  }
 }
