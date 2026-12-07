@@ -733,7 +733,7 @@
       "ref": "SRC-mdn-api-console-log-20261205",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/log_static",
       "quoteHash": "42f6d574160d6fdd4c88b6c7e7d9d9598df9f80f84b7d74d96628d434c186fd1",
-      "checkedAt": "2026-12-07T16:10:30.762Z",
+      "checkedAt": "2026-12-07T16:12:02.557Z",
       "method": "browser",
       "result": "found"
     },
@@ -5557,7 +5557,7 @@
       "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
       "url": "https://typescriptbook.jp/reference/generics/type-parameter-constraint",
       "quoteHash": "a4ca184b5ce7ee9ae99189c383f409458f3cc9d57d45954a02c3e2d94271259e",
-      "checkedAt": "2026-12-07T16:10:29.313Z",
+      "checkedAt": "2026-12-07T16:11:58.044Z",
       "method": "browser",
       "result": "found"
     },
@@ -5565,7 +5565,7 @@
       "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
       "url": "https://typescriptbook.jp/reference/generics/type-parameter-constraint",
       "quoteHash": "d64e37571f7c53fcf4d4ed0fec0631ca900398b8a536772a7706fc9d424a77da",
-      "checkedAt": "2026-12-07T16:10:29.313Z",
+      "checkedAt": "2026-12-07T16:11:58.043Z",
       "method": "browser",
       "result": "found"
     },
@@ -5645,7 +5645,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "df602fea361f2fbe2c75308ecedf6c7a967037800fc5ed81c143008bcd787336",
-      "checkedAt": "2026-12-07T16:10:30.870Z",
+      "checkedAt": "2026-12-07T16:12:02.620Z",
       "method": "browser",
       "result": "found"
     },
@@ -7869,7 +7869,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-intersection",
       "url": "https://typescriptbook.jp/reference/values-types-variables/intersection",
       "quoteHash": "8b9ad9d8f77358b70e224650f64dba0766cdcfe704677087fea1c4b9f6448ad0",
-      "checkedAt": "2026-12-07T16:10:30.910Z",
+      "checkedAt": "2026-12-07T16:12:02.281Z",
       "method": "browser",
       "result": "found"
     },
@@ -7877,7 +7877,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-intersection",
       "url": "https://typescriptbook.jp/reference/values-types-variables/intersection",
       "quoteHash": "8e83cc2816fee24562bd025822ed193e69b2c6d4a0a08b0e8497ad0bec5bbd2a",
-      "checkedAt": "2026-12-07T16:10:30.910Z",
+      "checkedAt": "2026-12-07T16:12:02.280Z",
       "method": "browser",
       "result": "found"
     },
@@ -7885,7 +7885,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-intersection",
       "url": "https://typescriptbook.jp/reference/values-types-variables/intersection",
       "quoteHash": "96eb1437e6638eb9947833983a23686034d570deab65ac7bda81ff4e081343c4",
-      "checkedAt": "2026-12-07T16:10:30.910Z",
+      "checkedAt": "2026-12-07T16:12:02.280Z",
       "method": "browser",
       "result": "found"
     },
@@ -8146,6 +8146,14 @@
       "result": "found"
     },
     {
+      "ref": "SRC-typescriptbook-values-types-variables-object-difference-among-object-and-object",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/difference-among-object-and-object",
+      "quoteHash": "2d3966d2d149a1042b22275a37ada6ea0b1056202a563478540836b241a3ca8e",
+      "checkedAt": "2026-12-07T16:11:58.951Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-typescriptbook-values-types-variables-object-excess-property-checking",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/excess-property-checking",
       "quoteHash": "517a203df9e2db847a33d4cf8809c3efc1dc06edee615ae2197889f731671aec",
@@ -8397,7 +8405,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/properties-of-objects",
       "quoteHash": "d340028e5e32963eeff2ed2b2014c64d3a56590d67b5374e346dd273c274a3e1",
-      "checkedAt": "2026-12-07T16:10:28.919Z",
+      "checkedAt": "2026-12-07T16:11:59.035Z",
       "method": "browser",
       "result": "found"
     },
@@ -8557,7 +8565,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
       "quoteHash": "47aaf908082b2988aad1f161ce57764b15dde1b7ee2ea18da32648e416bbd8ff",
-      "checkedAt": "2026-12-07T16:10:29.242Z",
+      "checkedAt": "2026-12-07T16:11:59.053Z",
       "method": "browser",
       "result": "found"
     },
@@ -28158,8 +28166,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t2-or-none/video.json",
       "scene": "choose-or-none-answer",
-      "contentHash": "ebdc8c7a35458502319abc828e7afe90f3cd23278d0726bc7d6a013ad6cb2ada",
-      "checkedAt": "2026-12-07T16:04:33.168Z",
+      "contentHash": "90ab3e2c43433a8b99f89dbeb69d2a1ea65fdd38bf61687fb405c89e44371385",
+      "checkedAt": "2026-12-07T16:11:46.129Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -28167,8 +28175,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t2-or-none/video.json",
       "scene": "choose-or-none-quiz",
-      "contentHash": "79e5c9fee46133f7964d4b398019cfbd204c293a2a687e3b826c49a2b10183ce",
-      "checkedAt": "2026-12-07T16:04:15.348Z",
+      "contentHash": "57e83431709c37b64819ae5525cf15f9b3ec3ed55831c1381543b68ddf3e2b8b",
+      "checkedAt": "2026-12-07T16:11:20.686Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -28176,26 +28184,22 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t2-or-none/video.json",
       "scene": "or-none-type",
-      "contentHash": "7e14eed696901ed343d32510f8b623ed064d286b7a08e7de0b429f0193d13dbf",
-      "checkedAt": "2026-12-07T16:03:26.020Z",
+      "contentHash": "888a91be358f21bde6c8d8806a02a533c96547bd17c10dd1fe075edb65b541bf",
+      "checkedAt": "2026-12-07T16:10:55.626Z",
       "model": "gemini-4-neon",
       "result": "failed",
       "unsupported": [
         {
-          "claim": "type OrNone<T> = T | null; のように名前の後ろに <T> と書き、その T が型変数であること",
-          "reason": "引用には型エイリアスもジェネリックにできることや型引数が型変数に代入した型であることは書かれているが、名前の後ろに <T> と書く構文やその位置の T が型変数であることの裏付けがない。"
-        },
-        {
-          "claim": "OrNone<number> や OrNone<string> のように <> で型引数を渡す構文",
-          "reason": "引用には型引数の定義や型エイリアスの例はあるが、<> を使って型引数を渡す書き方の裏付けがない。"
+          "claim": "名前の後ろの T が、型変数です。",
+          "reason": "引用では型エイリアスがジェネリックにできること（type OrNull<Type> = Type | null;）や、参照時に Type の代わりに型引数（type argument）を渡すことは示されているが、名前の後ろの T（Type）を「型変数」と呼ぶことの根拠がない。"
         }
       ]
     },
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t2-or-none/video.json",
       "scene": "or-none-use",
-      "contentHash": "bcba89c9ce1ba31ec7f6c580065818b404038f83744e4498be57a3e491efe03c",
-      "checkedAt": "2026-12-07T16:03:42.453Z",
+      "contentHash": "868cc4b87f01e0bc22c98790feb1f7ddcf1597ea7cac674bf113beffd29674c5",
+      "checkedAt": "2026-12-07T16:11:13.465Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -28329,16 +28333,11 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u07-type-constraints/l1-constrain-variables/t3-object-constraint/video.json",
       "scene": "object-limit",
-      "contentHash": "3f33406f3320088606b6ba5111eff1a8a9de13e43cec97b1c8786443b02d59bd",
-      "checkedAt": "2026-12-07T16:10:30.989Z",
+      "contentHash": "7c10865233e5939c3e67e38f015bec3229398385913d354efe10671389c4d7fb",
+      "checkedAt": "2026-12-07T16:12:02.760Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "型変数 T の後ろに extends object と書くことで、T はオブジェクトに限られる",
-          "reason": "引用には extends キーワードを用いて型 T を特定の型に限定できることしか書かれておらず、object 型を指定することでオブジェクトに限られることの裏付けがない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u07-type-constraints/l1-constrain-variables/t3-object-constraint/video.json",
@@ -28361,8 +28360,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u07-type-constraints/l1-constrain-variables/t3-object-constraint/video.json",
       "scene": "shelf-return",
-      "contentHash": "8611bbe18edd9fa8e4bb920870a45c0aca9c6825eb8b49cc00d3dc7a97f68a13",
-      "checkedAt": "2026-12-07T16:01:12.166Z",
+      "contentHash": "3fcda64d4548eb434b773c829b7769cb95409d8c9b7e8fe65d75c7e7bcb60842",
+      "checkedAt": "2026-12-07T16:12:14.175Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

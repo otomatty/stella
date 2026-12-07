@@ -59,8 +59,8 @@
       "title": "型変数つきの型に名前を付ける",
       "sources": [
         {
-          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
-          "quote": "It is worth noting that type aliases can also be generic."
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型変数(type variables)は、もうひとつの便利な入れ物です。ただし、入れられるのは「値」ではなく「型」という違いがあります。"
         },
         {
           "ref": "SRC-typescriptlang-handbook-object-types-20261205",
