@@ -10,7 +10,7 @@
   },
   "summary": [
     "forPrint は記録から新しい配列を作ります。",
-    "控えを追加したあとも、今日の記録は C3 だけです。"
+    "控えを追加したあとも、今日の記録は変わりません。"
   ],
   "scenes": [
     {
@@ -440,6 +440,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "81786cfab018f6b40a80dd9c13cfc666ce521a00faafc6f5adde1ff569b7f463"
+    "sayHash": "d11b217897d6dd114d385d71c9edf2e08c64f78de2bc2d7d980b7555f4769d1a"
   }
 }
