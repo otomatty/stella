@@ -614,6 +614,8 @@ bun run --filter=@stella/content video:polish -- <トピックのパス> --apply
 - 案を取得すると現在の文で、反映すると反映後の文で、`video.json` の `polish` に記録が残ります。そのあと文を直すと `video:check` が警告するので、もう一度通します
 - 考える量の既定は `low` です。`VIDEO_POLISH_THINKING` または `--thinking <minimal|low|medium|high>` で変更でき、引数が優先されます。`minimal` を使う場合は、対応するモデルを選びます。Gemini 4 Neon でこのコマンドから選べる値は `low`・`medium`・`high` です。Gemini 3 より前のモデルには考える量を送らず、明示的に指定するとエラーになります。
 - 取得に使うモデルは `VIDEO_POLISH_MODEL` で変更できます。`--model` を指定すると環境変数より優先されます。`--dry-run` はモデルと考える量、送信する system と user を表示します。API の呼び出しやファイルの更新は行いません
+- `video:verify-sources` も Gemini を呼びます。場面ごとに 1 回で、内容が変わった場面だけを判定し直します。判定を呼んだときは、最後に回数・トークン数・目安の金額を 1 行で表示します
+- 引用の検証と `video:polish` は、文を直すたびではなく、台本が固まってから動画ごとに 1 回通します。絵と構成は `--tts fake` か Open JTalk の音声で確かめ、Gemini の音声 (`--tts gemini`) は台本が確定してから作ります。Gemini は動画 1 本を 1 回で読むので、1 文を直すだけで音声をまるごと作り直すことになります
 
 ## 確かめ方
 
