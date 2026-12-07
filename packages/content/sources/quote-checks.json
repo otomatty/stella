@@ -3133,7 +3133,7 @@
       "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
       "quoteHash": "431aedc17149138ad1b0697763681a99407179ed5bfebea3f32ff32961ff7f95",
-      "checkedAt": "2026-12-07T18:08:26.087Z",
+      "checkedAt": "2026-12-07T18:13:39.854Z",
       "method": "browser",
       "result": "found"
     },
@@ -3181,7 +3181,7 @@
       "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
       "quoteHash": "d97be1d4305c37b25c0a67e2f02887fc3f1462b0f8c97fd160c62fcc3710d334",
-      "checkedAt": "2026-12-07T18:08:26.087Z",
+      "checkedAt": "2026-12-07T18:13:39.853Z",
       "method": "browser",
       "result": "found"
     },
@@ -6989,7 +6989,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "05a56952655af3ff31cc7a6bb0048139bf9f2289d35df166b026ca8d3efda7cd",
-      "checkedAt": "2026-12-07T18:08:25.770Z",
+      "checkedAt": "2026-12-07T18:13:39.468Z",
       "method": "browser",
       "result": "found"
     },
@@ -7013,7 +7013,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "2fe96d12edadb8df60583aa42a7592c205a0a41f64dd5c29f555671b4d15926f",
-      "checkedAt": "2026-12-07T18:08:25.769Z",
+      "checkedAt": "2026-12-07T18:13:39.467Z",
       "method": "browser",
       "result": "found"
     },
@@ -7053,7 +7053,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "71d514cbf6286677e08c33ce04af3f074682c2777100c79657498dd81fb882c8",
-      "checkedAt": "2026-12-07T18:08:25.770Z",
+      "checkedAt": "2026-12-07T18:13:39.470Z",
       "method": "browser",
       "result": "found"
     },
@@ -7069,7 +7069,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "9e12623b23cee13d2f095f7d701e0c9bc49df3503c04eef69cdfc12ffe79b681",
-      "checkedAt": "2026-12-07T18:08:25.770Z",
+      "checkedAt": "2026-12-07T18:13:39.468Z",
       "method": "browser",
       "result": "found"
     },
@@ -7077,7 +7077,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "a86856331c05f06b4a49f820e0efe1ec1ec6227442df630c3e43b18dc1a662ec",
-      "checkedAt": "2026-12-07T18:08:25.770Z",
+      "checkedAt": "2026-12-07T18:13:39.469Z",
       "method": "browser",
       "result": "found"
     },
@@ -7109,7 +7109,7 @@
       "ref": "SRC-claude-docs-jailbreaks-20261031",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
       "quoteHash": "f0d59c151ce3435c17a791baf74247b1198477ac8495e62b090a0459925f9751",
-      "checkedAt": "2026-12-07T18:08:25.770Z",
+      "checkedAt": "2026-12-07T18:13:39.469Z",
       "method": "browser",
       "result": "found"
     },
@@ -28180,8 +28180,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t5-layer-defenses/video.json",
       "scene": "test",
-      "contentHash": "6dddb6af5dfa739ed732b32d8fa87f2176016331e28b11604dcd277260e0281c",
-      "checkedAt": "2026-12-07T18:03:37.710Z",
+      "contentHash": "875efecfa0190c2929aaf9b477224446b39a0424fc90665a8bd1a6cb4317d5c5",
+      "checkedAt": "2026-12-07T18:13:39.963Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
