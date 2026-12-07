@@ -14,6 +14,42 @@
   ],
   "scenes": [
     {
+      "id": "keep-todays-record",
+      "kind": "motion",
+      "role": "example",
+      "title": "記録は C3 だけにしたい",
+      "motion": "local:board-wish-story",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Those three public functions form closures that share the same lexical environment. Thanks to JavaScript's lexical scoping, they each have access to the privateCounter variable and the changeBy function."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "push\t配列の末尾に要素を追加する"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の板に、今日整理した棚の札が掛かっています。"
+        },
+        {
+          "say": "印刷用の一覧には、控えの札も足します。"
+        },
+        {
+          "say": "それでも、今日の記録は C3 だけのまま残したいと思います。",
+          "speech": "それでも、今日の記録はシースリーだけのまま残したいと思います。"
+        },
+        {
+          "say": "一覧を渡す関数は、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
       "id": "change-shared-shelf-list",
       "kind": "code",
       "role": "example",
@@ -118,10 +154,7 @@
       ],
       "beats": [
         {
-          "say": "受付の板に、今日整理した棚の札が掛かっています。"
-        },
-        {
-          "say": "この板をそのまま渡すと、足した札が記録に残ります。"
+          "say": "板をそのまま渡すと、足した札が記録に残ります。"
         },
         {
           "say": "そこで、渡す前に板の写しを作ります。"
@@ -407,6 +440,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "859c57329c48d299404ee234439b8333ea558bf72dd100b934e6bfb01ab4ad0a"
+    "sayHash": "81786cfab018f6b40a80dd9c13cfc666ce521a00faafc6f5adde1ff569b7f463"
   }
 }

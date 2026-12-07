@@ -1,18 +1,18 @@
 // 文と動きの対応 (背景 1920×960 は上端にそろえ、下 120px は字幕の領域)
-// 0 「受付の板に、今日整理した棚の札が掛かっています。」札「C3」が降りてから、青の付箋 todayShelfCodes が左上に貼られる。
-// 1 「この板をそのまま渡すと、足した札が記録に残ります。」紫の付箋 sheet が同じ板の右上に貼られ、札「控え」が 2 つ目のフックに掛かる。
+// 場面の最初から、板に札「C3」が掛かり、青の付箋 todayShelfCodes が左上に貼られている。
+// 0 「板をそのまま渡すと、足した札が記録に残ります。」紫の付箋 sheet が同じ板の右上に貼られ、札「控え」が 2 つ目のフックに掛かる。
 //   2 枚の札をピンクの枠で囲む。
-// 2 「そこで、渡す前に板の写しを作ります。」札「控え」と紫の付箋が消える。元の板が左に寄り、
+// 1 「そこで、渡す前に板の写しを作ります。」札「控え」と紫の付箋が消える。元の板が左に寄り、
 //   右に少し小さい板が元の板から分かれて出る。写しの板にも札「C3」。
-// 3 「写しに札を足しても、元の板は C3 だけです。」紫の付箋が写しの板に貼られ、札「控え」が写しの 2 つ目のフックに掛かる。
+// 2 「写しに札を足しても、元の板は C3 だけです。」紫の付箋が写しの板に貼られ、札「控え」が写しの 2 つ目のフックに掛かる。
 //   元の板の札「C3」をピンクの枠で囲む。
 //
 // 文末の主な矩形 [x, y, 幅, 高さ] (付箋は回転前)
-// 0: 板 [660,210,600,430]、札「C3」 [722,357,110,170]、青の付箋 [614,168,368,68]。
-// 1: 0 に紫の付箋 [1100,168,180,68]、札「控え」 [844,357,110,170]、2 枚の札の枠 [714,349,248,186]。
-// 2: 元の板 [410,210,600,430]、札「C3」 [472,357,110,170]、青の付箋 [364,168,368,68]、
+// 開始時: 板 [660,210,600,430]、札「C3」 [722,357,110,170]、青の付箋 [614,168,368,68]。
+// 0: 開始時に紫の付箋 [1100,168,180,68]、札「控え」 [844,357,110,170]、2 枚の札の枠 [714,349,248,186]。
+// 1: 元の板 [410,210,600,430]、札「C3」 [472,357,110,170]、青の付箋 [364,168,368,68]、
 //    写しの板 [1110,296,480,344]、札「C3」 [1148,433,88,136]。
-// 3: 2 に紫の付箋 [1446,254,180,68]、札「控え」 [1244,433,88,136]、元の札「C3」の枠 [464,349,126,186]。
+// 2: 1 に紫の付箋 [1446,254,180,68]、札「控え」 [1244,433,88,136]、元の札「C3」の枠 [464,349,126,186]。
 
 import { Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { beatClock, beatElapsed } from "../../../../../../../remotion/lib/beat-clock";
@@ -181,7 +181,7 @@ export default function BoardCopyStory({ beats }: MotionProps) {
   const { fps } = useVideoConfig();
   const elapsed = beatElapsed(beats, frame, fps);
   // 短い音声でも動きが終わるように、文内の時刻をまとめて縮める。
-  const time = beatClock(beats, [1.5, 1.5, 2.0, 2.1]);
+  const time = beatClock(beats, [1.5, 2.0, 2.1]);
   const progress = (beat: number, start: number, duration: number) =>
     interpolate(frame / fps, [time(beat, start), time(beat, start + duration)], [0, 1], clamp);
   const nearEnd = (beat: number) => {
@@ -190,42 +190,40 @@ export default function BoardCopyStory({ beats }: MotionProps) {
     return interpolate(elapsed(beat), [length * 0.84, length * 0.94], [0, 1], clamp);
   };
 
-  const split = easeInOut(progress(2, 0.3, 0.5));
+  const split = easeInOut(progress(1, 0.3, 0.5));
   const board = { ...original, x: original.x - 250 * split };
   // 写しの板は、元の板から分かれるように右へ出る。
-  const out = easeInOut(progress(2, 0.6, 0.8));
+  const out = easeInOut(progress(1, 0.6, 0.8));
   const copy = {
     x: lerp(410 + 60, copyAt.x, out),
     y: lerp(210 + 40, copyAt.y, out),
     scale: lerp(0.7, copyAt.scale, out),
   };
-  const copyOpacity = progress(2, 0.6, 0.3);
-  const leave = 1 - progress(2, 0, 0.3);
+  const copyOpacity = progress(1, 0.6, 0.3);
+  const leave = 1 - progress(1, 0, 0.3);
   const first = tagRect(board, 0);
   const second = tagRect(board, 1);
 
-  const blueDrop = progress(0, 0.8, 0.4);
-  const bluePress = progress(0, 1.2, 0.18);
-  const violetIn = easeOut(progress(1, 0, 0.5));
-  const violetOnCopy = easeOut(progress(3, 0, 0.5));
-  const bothFrame = nearEnd(1) * (1 - progress(2, 0, 0.15));
-  const firstFrame = nearEnd(3);
+  const violetIn = easeOut(progress(0, 0, 0.5));
+  const violetOnCopy = easeOut(progress(2, 0, 0.5));
+  const bothFrame = nearEnd(0) * (1 - progress(1, 0, 0.15));
+  const firstFrame = nearEnd(2);
 
   return (
     <div style={{ position: "relative", width: 1920, height: 1080, background: "#fff" }}>
       <Img src={desk} alt="" style={position({ x: 0, y: 0, width: 1920, height: 960 })} />
       <Board board={copy} title="写し" opacity={copyOpacity} />
       <Board board={board} title="今日の棚" />
-      <Tag rect={first} label="C3" drop={progress(0, 0, 0.4)} distance={78} />
-      <Tag rect={second} label="控え" drop={progress(1, 0.5, 0.4)} distance={54} opacity={leave} />
+      <Tag rect={first} label="C3" drop={1} distance={78} />
+      <Tag rect={second} label="控え" drop={progress(0, 0.5, 0.4)} distance={54} opacity={leave} />
       <Tag
         rect={tagRect(copy, 0)}
         label="C3"
-        drop={progress(2, 1.3, 0.4)}
+        drop={progress(1, 1.3, 0.4)}
         distance={38}
         opacity={copyOpacity}
       />
-      <Tag rect={tagRect(copyAt, 1)} label="控え" drop={progress(3, 0.7, 0.4)} distance={38} />
+      <Tag rect={tagRect(copyAt, 1)} label="控え" drop={progress(2, 0.7, 0.4)} distance={38} />
       <PinkFrame
         rect={{ ...first, width: second.x + second.width - first.x }}
         padding={8}
@@ -236,13 +234,12 @@ export default function BoardCopyStory({ beats }: MotionProps) {
         name="todayShelfCodes"
         rect={{
           x: board.x - 46,
-          y: board.y - 42 - 102 * (1 - easeOut(blueDrop)),
+          y: board.y - 42,
           width: 368,
           height: noteHeight,
         }}
         rotation={-3}
-        opacity={Math.min(1, blueDrop * 4)}
-        scale={1 - 0.06 * Math.sin(Math.PI * bluePress)}
+        opacity={1}
       />
       <Note
         name="sheet"
