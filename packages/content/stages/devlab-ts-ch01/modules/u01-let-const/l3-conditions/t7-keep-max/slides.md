@@ -5,7 +5,7 @@ title: 大きいほうを残す
 takeaway: "比べて大きいほうを変数に残していくと、最大値が求まります。"
 introduces: []
 requires: ["let", "if", ">", "再代入", "変数", "number"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

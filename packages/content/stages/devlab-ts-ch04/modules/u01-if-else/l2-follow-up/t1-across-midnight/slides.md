@@ -5,7 +5,7 @@ title: 日付をまたぐ時間帯を判定する
 takeaway: "夜間の返却時間は、20 時以降と翌朝 7 時より前に分けて、どちらかに入るかを調べます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

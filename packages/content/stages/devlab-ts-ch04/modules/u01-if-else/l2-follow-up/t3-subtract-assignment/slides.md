@@ -5,7 +5,7 @@ title: 引いた値を同じ変数へ入れる
 takeaway: "返却した冊数を差し引き、残った冊数を同じ変数に入れるときは -= を使います。"
 introduces: ["-="]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 割り算の書き方
 takeaway: "割り算は、スラッシュという記号で書きます。"
 introduces: ["割り算", "スラッシュ"]
 requires: ["const", "変数", "式", "小数"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

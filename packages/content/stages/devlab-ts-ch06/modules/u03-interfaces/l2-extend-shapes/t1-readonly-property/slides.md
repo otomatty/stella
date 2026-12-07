@@ -5,7 +5,7 @@ title: 読み取り専用の項目を書く
 takeaway: "インターフェースの項目に readonly を付けると、その型を通した書き換えを防げます。"
 introduces: []
 requires: [インターフェース]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 最初に異なる番号で順序を決める
 takeaway: "分類番号を数値に変え、先頭から比べて値が初めて違う欄で順序を決めます。"
 introduces: []
 requires: ["entries"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

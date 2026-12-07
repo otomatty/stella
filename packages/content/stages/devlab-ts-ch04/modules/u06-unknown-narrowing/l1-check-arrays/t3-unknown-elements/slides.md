@@ -5,7 +5,7 @@ title: 要素ごとに型を確認する
 takeaway: "readonly unknown[] の要素は、一つずつ型を確かめてから使います。"
 introduces: []
 requires: [unknown, void, in 演算子]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

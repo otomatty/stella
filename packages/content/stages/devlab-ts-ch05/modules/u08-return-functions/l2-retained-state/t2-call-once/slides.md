@@ -5,7 +5,7 @@ title: 初回だけ実行した結果を覚える
 takeaway: "処理を終えたかと結果を別々に覚えると、初回の結果を次の呼び出しでも返せます。"
 introduces: []
 requires: [クロージャ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

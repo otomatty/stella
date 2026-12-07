@@ -5,7 +5,7 @@ title: コピーの要素を入れ替える
 takeaway: "コピーした配列なら、角かっこの番号に代入して要素を書き換えられます。"
 introduces: []
 requires: ["読み取り専用の配列","要素"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

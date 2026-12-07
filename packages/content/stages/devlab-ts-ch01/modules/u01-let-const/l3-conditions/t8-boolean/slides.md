@@ -5,7 +5,7 @@ title: はいかいいえの値
 takeaway: "true と false の 2 つだけをとる種類が boolean です。"
 introduces: ["boolean"]
 requires: ["true", "false", "型", "型注釈", "const", "if", ">", "引数"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

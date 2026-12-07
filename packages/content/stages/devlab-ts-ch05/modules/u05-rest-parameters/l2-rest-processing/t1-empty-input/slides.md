@@ -5,7 +5,7 @@ title: 引数が 0 個のときの結果を決める
 takeaway: "冊数の記録が空なら先に 0 を返し、記録があるときだけ合計を件数で割ります。"
 introduces: []
 requires: [残余引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

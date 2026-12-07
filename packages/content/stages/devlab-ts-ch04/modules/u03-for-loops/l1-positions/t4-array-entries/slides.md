@@ -5,7 +5,7 @@ title: 配列から位置と値を一緒に受け取る
 takeaway: "返却順と書名を一緒に使うときは、配列の entries() を for-of で読みます。"
 introduces: [entries]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

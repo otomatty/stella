@@ -5,7 +5,7 @@ title: 親クラスの値を引き継ぐ
 takeaway: "extends で子クラスを作ると、子にコンストラクタを書かなくても、親クラスの初期化を使えます。"
 introduces: [継承, 親クラス, 子クラス, extends]
 requires: [クラス, フィールド, コンストラクタ, this]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 小数点以下を切り捨てる
 takeaway: "Math.floor を使うと、小数点以下を切り捨てた整数になります。"
 introduces: ["Math.floor", "切り捨て", "整数", "小数"]
 requires: ["関数", "変数", "掛け算"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

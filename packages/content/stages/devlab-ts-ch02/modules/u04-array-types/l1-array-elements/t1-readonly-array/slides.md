@@ -5,7 +5,7 @@ title: 書き換えない配列の型
 takeaway: "受け取るだけの配列の引数には、readonly を付けた配列の型を書きます。"
 introduces: ["読み取り専用の配列", "string[]"]
 requires: ["readonly"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

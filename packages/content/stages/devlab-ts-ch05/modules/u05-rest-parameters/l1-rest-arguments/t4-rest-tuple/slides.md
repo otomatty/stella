@@ -5,7 +5,7 @@ title: タプル型で残りの要素を表す
 takeaway: "タプル型の末尾に `...number[]` を置くと、その位置から数値が 0 個以上並ぶ形を表せます。"
 introduces: []
 requires: [残余引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

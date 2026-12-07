@@ -5,7 +5,7 @@ title: 呼び出し元の配列に書き足す
 takeaway: "呼び出し元の配列を更新するときは、引数で受け取った配列に要素を書き足します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

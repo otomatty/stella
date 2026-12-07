@@ -5,7 +5,7 @@ title: 文字列から数を取り出す
 takeaway: "Number.parseInt(文字列, 10) で先頭の整数を取り出します。取り出せないと NaN です。"
 introduces: ["Number.parseInt", "NaN", "Number.isNaN"]
 requires: ["const", "文字列", "string", "整数", "number", "===", "false", "true"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

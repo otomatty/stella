@@ -5,7 +5,7 @@ title: 処理が空の関数を書く
 takeaway: "呼び出しても何も行わない関数は、引数と本体を空にして戻り値の型を void にします。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

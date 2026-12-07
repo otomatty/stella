@@ -5,7 +5,7 @@ title: 型が分からない値を受け取る
 takeaway: "外部の通知は unknown で受け、文字列だと確かめてから文字列の操作を使います。"
 introduces: [unknown]
 requires: [try・catch]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

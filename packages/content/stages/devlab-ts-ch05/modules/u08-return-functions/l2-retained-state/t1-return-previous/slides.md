@@ -5,7 +5,7 @@ title: 更新前の値を返す
 takeaway: "今回使う番号を別の変数に取っておくと、次の番号に更新してから今回の番号を返せます。"
 introduces: []
 requires: [クロージャ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

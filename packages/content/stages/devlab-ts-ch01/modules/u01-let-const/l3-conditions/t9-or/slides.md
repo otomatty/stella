@@ -5,7 +5,7 @@ title: どちらかが合えば
 takeaway: "|| は、どちらかの条件が true なら true になります。"
 introduces: ["||"]
 requires: ["boolean", "true", "false", "if", "const", ">="]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

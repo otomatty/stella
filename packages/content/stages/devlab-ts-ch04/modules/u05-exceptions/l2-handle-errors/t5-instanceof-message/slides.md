@@ -5,7 +5,7 @@ title: Error と確かめて理由を読む
 takeaway: "貸出端末の通知は instanceof Error で確かめ、Error と分かった側で message を読みます。"
 introduces: [instanceof・Error.message]
 requires: [unknown, try・catch]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 読み取る引数を readonly にする
 takeaway: "書き足す配列は書き込み可能な型で受け取り、読むだけの配列には readonly を付けます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

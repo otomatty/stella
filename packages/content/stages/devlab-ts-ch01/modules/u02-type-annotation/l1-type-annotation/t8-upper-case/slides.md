@@ -5,7 +5,7 @@ title: 大文字にする
 takeaway: ".toUpperCase() で、英字を大文字にできます。"
 introduces: ["toUpperCase"]
 requires: ["const", "文字列", "メソッド", "呼び出す"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

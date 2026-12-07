@@ -5,7 +5,7 @@ title: 文字列をくり返す
 takeaway: ".repeat(回数) で、同じ文字列を回数だけ並べられます。"
 introduces: ["repeat"]
 requires: ["const", "文字列", "メソッド", "呼び出す", "number", "関数", "引数", "戻り値", "型注釈", "string"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

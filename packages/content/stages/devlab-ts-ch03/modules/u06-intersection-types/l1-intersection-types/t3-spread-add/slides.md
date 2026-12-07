@@ -5,7 +5,7 @@ title: スプレッドでプロパティを足して返す
 takeaway: "{ ...book, shelf } は、元の本の情報に棚を足した新しい値になります。"
 introduces: []
 requires: ["インターセクション型","&"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

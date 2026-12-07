@@ -5,7 +5,7 @@ title: 文字数を調べる
 takeaway: "文字列.length で、文字数が分かります。かっこは付けません。"
 introduces: ["length"]
 requires: ["const", "文字列", "number", "メソッド", "関数"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

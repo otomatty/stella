@@ -5,7 +5,7 @@ title: 最初の一致を結果にする
 takeaway: "最初に判定が true になったときは要素を返し、一致がなければ undefined を返します。"
 introduces: []
 requires: [コールバック関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

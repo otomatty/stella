@@ -5,7 +5,7 @@ title: 記録に添える値を JSON 文字列にする
 takeaway: "文字列の棚コードを JSON.stringify に渡すと、引用符を含む JSON 文字列になります。"
 introduces: [JSON.stringify]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

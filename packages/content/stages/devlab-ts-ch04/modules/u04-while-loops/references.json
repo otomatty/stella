@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u04-while-loops@7",
-  "contentHash": "f652b52a814bfc46fc587d93598ba1a1601eba764a2a39c71ef0177ad8a80e80",
+  "unitId": "devlab-ts-ch04/u04-while-loops@8",
+  "contentHash": "389c75fa1af0a31a1be01f2bc21a0b1473508373c0af7be1a3ebc6deb3911f49",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

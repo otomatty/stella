@@ -5,7 +5,7 @@ title: 追加後の長さを受け取る
 takeaway: "`push(...newSeats)` で席番号を末尾に追加すると、その呼び出しから追加後の人数を受け取れます。"
 introduces: []
 requires: [残余引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

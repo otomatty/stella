@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch04/u05-exceptions@9",
-  "contentHash": "4e4455feb2ef56135aa318e0ed17a4db0fd562bdf6f7763fece6e40ef49ef6f2",
+  "unitId": "devlab-ts-ch04/u05-exceptions@10",
+  "contentHash": "5ef020850d49d234e05ddaa34a5fd1dabed0cf8a354d37f33a5dbc951a278dd5",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

@@ -5,7 +5,7 @@ title: 条件に合う位置を覚える
 takeaway: "空きが少ない棚を見つけるたびに、空きの数と棚の添字を覚え直します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

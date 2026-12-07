@@ -5,7 +5,7 @@ title: 残りの候補が無いことを確かめる
 takeaway: "switch の default で残った値を never 型の引数に渡すと、case の書き忘れを型検査で見つけられます。"
 introduces: [網羅性のチェック]
 requires: [never, JSON.stringify, switch, case, default]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 終わりを確かめる
 takeaway: "文字列.endsWith(文字) は、その文字で終わっていれば true です。"
 introduces: ["endsWith"]
 requires: ["const", "文字列", "メソッド", "引数", "boolean", "toLowerCase"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 親の初期化を呼ぶ
 takeaway: "子クラスのコンストラクタでは、this を使う前に super で親のコンストラクタを呼びます。"
 introduces: [super]
 requires: [子クラス, 親クラス, extends, コンストラクタ, this, パラメータープロパティ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

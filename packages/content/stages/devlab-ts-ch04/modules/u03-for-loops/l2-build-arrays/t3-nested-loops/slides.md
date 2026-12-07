@@ -5,7 +5,7 @@ title: 外側の要素ごとに中を走査する
 takeaway: "部屋を一つ選ぶたびに、その部屋の棚を内側のループで一つずつ一覧へ足します。"
 introduces: [二重ループ]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

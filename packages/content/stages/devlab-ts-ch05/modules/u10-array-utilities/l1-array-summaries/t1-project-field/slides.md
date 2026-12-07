@@ -5,7 +5,7 @@ title: 必要な欄だけ取り出す
 takeaway: "返却記録から棚札だけの配列を作るには、map の中で各記録の棚札を返します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

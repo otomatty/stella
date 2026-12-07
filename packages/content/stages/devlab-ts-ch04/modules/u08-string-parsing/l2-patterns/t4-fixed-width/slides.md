@@ -5,7 +5,7 @@ title: 桁数を決めて照合する
 takeaway: "数字の直後に {n} を付け、決めた桁数に一致するかを調べます。"
 introduces: []
 requires: ["アンカー", "量指定子"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 次の更新が上限内かを調べる
 takeaway: "本を 1 冊載せたあとの重さが棚の耐荷重以下の間だけ、冊数を増やします。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

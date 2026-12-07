@@ -5,7 +5,7 @@ title: 数を文字列にする
 takeaway: "String() で、数を文字列に変えられます。"
 introduces: ["String()"]
 requires: ["文字列", "string", "number", "呼び出す", "戻り値", "引数", "const", "文字列の連結"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

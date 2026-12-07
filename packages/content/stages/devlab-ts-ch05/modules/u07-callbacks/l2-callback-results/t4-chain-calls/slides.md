@@ -5,7 +5,7 @@ title: 関数の結果を次の関数に渡す
 takeaway: "最初の関数の戻り値を次の関数の引数に入れると、二つの処理を順につなげられます。"
 introduces: []
 requires: [コールバック関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

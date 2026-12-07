@@ -5,7 +5,7 @@ title: キーと値を組で取り出す
 takeaway: "Object.entries は、キーと値の組を並べた配列を返します。"
 introduces: ["Object.entries"]
 requires: ["インデックスシグネチャ", "タプル", "分割代入"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

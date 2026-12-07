@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "any を具体的な型に直すと、名前の間違いを型の確認で見つけられます。"
 introduces: ["any","プロパティ"]
 requires: ["型注釈","number","string","boolean","length","メソッド","toFixed","return"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

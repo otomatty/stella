@@ -5,7 +5,7 @@ title: 必要な項目を足す
 takeaway: "インターフェースを extends で継承すると、元の項目を引き継いで必要な項目を足せます。"
 introduces: []
 requires: [インターフェース, extends]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

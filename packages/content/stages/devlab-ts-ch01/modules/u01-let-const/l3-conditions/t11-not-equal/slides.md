@@ -5,7 +5,7 @@ title: 等しくない間くり返す
 takeaway: "!== は等しくないとき true です。while と組み合わせて、目標になるまでくり返します。"
 introduces: ["!=="]
 requires: ["while", "===", "%", "true", "false", "let", "再代入", "割り算", "++", "if", "else"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

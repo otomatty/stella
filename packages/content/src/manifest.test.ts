@@ -1694,7 +1694,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
     }
   });
 
-  it("開発ラボGの研修は前提なしで、課題5つの合格で修了する", () => {
+  it("開発ラボGの研修は 09章のクリアが前提で、課題5つの合格で修了する", () => {
     const training = stages.find((stage) => stage.id === "devlab-training");
     expect(training).toMatchObject({
       parent: "devlab-ts-ch09",
@@ -1702,7 +1702,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
       completion: "tasks",
       duration: 30,
     });
-    expect(training?.prerequisites ?? []).toEqual([]);
+    expect(training?.prerequisites ?? []).toEqual(["devlab-ts-ch09"]);
     expect(training?.sections).toHaveLength(5);
     const trainingTasks = tasks.filter(({ stageId }) => stageId === training?.id);
     expect(trainingTasks).toHaveLength(5);

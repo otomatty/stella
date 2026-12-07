@@ -5,7 +5,7 @@ title: 戻り値の型を書かずにリテラル型を返す
 takeaway: "as const の定数から値を返すと、戻り値の型注釈がなくてもリテラル型の候補が推論されます。"
 introduces: []
 requires: ["as const","keyof","typeof 型演算子","リテラル型","ユニオン型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

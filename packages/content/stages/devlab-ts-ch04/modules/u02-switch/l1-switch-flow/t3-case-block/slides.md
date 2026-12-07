@@ -5,7 +5,7 @@ title: case の中だけで変数を使う
 takeaway: "case の中だけで使う変数は、波かっこで囲んだブロックの中に宣言します。"
 introduces: []
 requires: [switch, case]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

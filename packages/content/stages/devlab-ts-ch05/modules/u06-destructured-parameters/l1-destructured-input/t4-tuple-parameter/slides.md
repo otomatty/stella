@@ -5,7 +5,7 @@ title: 位置が決まった組を引数で受ける
 takeaway: "タプル型を引数に書くと、各位置の値をそこに決めた型で取り出せます。"
 introduces: []
 requires: [分割代入引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

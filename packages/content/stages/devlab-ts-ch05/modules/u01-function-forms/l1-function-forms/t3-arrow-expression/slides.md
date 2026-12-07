@@ -5,7 +5,7 @@ title: 式を返すアロー関数に型を書く
 takeaway: "式を返すアロー関数では、引数の閉じかっこと => の間に戻り値の型を書きます。"
 introduces: []
 requires: [関数式]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

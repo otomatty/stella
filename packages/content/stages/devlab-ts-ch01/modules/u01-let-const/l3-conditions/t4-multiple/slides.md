@@ -5,7 +5,7 @@ title: 割り切れるかを調べる
 takeaway: "余りが 0 なら割り切れます。&& で 2 つの条件を両方確かめます。"
 introduces: ["&&"]
 requires: ["%", "余り", "===", "true", "false", "const", "if"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 1文字ずつ取り出す
 takeaway: "for-of は、文字列から 1 文字ずつ取り出してくり返します。"
 introduces: ["for-of"]
 requires: ["const", "変数", "文字列", "let", "++"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

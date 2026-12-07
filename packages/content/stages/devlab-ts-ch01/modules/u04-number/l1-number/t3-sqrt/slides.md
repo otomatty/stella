@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "Math.sqrt(数) で、2回掛けるとその数になる数 (平方根) になります。"
 introduces: ["平方根", "Math.sqrt"]
 requires: ["累乗", "掛け算", "const", "小数", "関数"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

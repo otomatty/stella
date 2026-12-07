@@ -5,7 +5,7 @@ title: かつの右側で成功した値を読む
 takeaway: "&& の右側は左側が真のときだけ評価されるので、ok の確認後に成功時の値を読めます。"
 introduces: []
 requires: ["Result 型","型の絞り込み"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

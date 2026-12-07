@@ -5,7 +5,7 @@ title: & でつないだ型に名前を付ける
 takeaway: "type で交差した型に名前を付けると、同じ条件を引数や戻り値に使えます。"
 introduces: []
 requires: ["インターセクション型","&"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

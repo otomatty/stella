@@ -5,7 +5,7 @@ title: 配列を呼び出しの引数に広げる
 takeaway: "呼び出すときに配列の名前の前に `...` を付けると、配列の要素を順に一つずつ渡せます。"
 introduces: []
 requires: [残余引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

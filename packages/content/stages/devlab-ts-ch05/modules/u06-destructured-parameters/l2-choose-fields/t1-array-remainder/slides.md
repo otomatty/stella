@@ -5,7 +5,7 @@ title: 残りを配列で受ける
 takeaway: "仮引数を [先頭, ...残り] の形で書くと、先頭の値とそれ以降の配列を取り出せます。"
 introduces: []
 requires: [分割代入引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

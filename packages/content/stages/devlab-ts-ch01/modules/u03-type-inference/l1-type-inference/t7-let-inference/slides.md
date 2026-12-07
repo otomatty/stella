@@ -5,7 +5,7 @@ title: let の型は広くなる
 takeaway: "let に型を書かないと、あとで入れ直せるよう string や number の型になります。"
 introduces: []
 requires: ["型推論", "リテラル型", "let", "再代入", "string", "number"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

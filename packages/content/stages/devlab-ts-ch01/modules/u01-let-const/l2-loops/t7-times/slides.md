@@ -5,7 +5,7 @@ title: 回数を決めてくり返す
 takeaway: "0 から始めて < n まで進めると、ちょうど n 回くり返せます。"
 introduces: ["<"]
 requires: ["let", "for", "++", "+=", "true", "false", "文字列", "*=", "関数", "引数", "export", "number", "return"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

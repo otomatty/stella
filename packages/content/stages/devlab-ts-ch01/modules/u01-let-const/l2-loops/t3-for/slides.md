@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "for は、始め・続ける条件・進め方を決めて、同じ処理をくり返します。"
 introduces: ["for", "<=", "true", "false"]
 requires: ["let", "+=", "++", "変数", "足し算", "整数", "引数", "関数", "export", "number", "return"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

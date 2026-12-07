@@ -5,7 +5,7 @@ title: 欄の数を確かめる
 takeaway: "分割した欄の数と値を確かめ、必要な欄がそろったときに組にします。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

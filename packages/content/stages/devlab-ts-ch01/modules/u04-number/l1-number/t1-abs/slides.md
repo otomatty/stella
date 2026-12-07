@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "Math.abs(数) で、マイナスを外した大きさになります。"
 introduces: ["Math.abs", "絶対値"]
 requires: ["const", "関数", "戻り値", "number", "Math.round", "Math.floor", "Math.ceil"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

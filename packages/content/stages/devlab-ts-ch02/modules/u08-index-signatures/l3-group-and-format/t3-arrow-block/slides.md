@@ -5,7 +5,7 @@ title: アロー関数の中で場合を分ける
 takeaway: "アロー関数の本体を波かっこで書くと、if と return で返す値を分けられます。"
 introduces: []
 requires: ["アロー関数", "map", "Object.entries"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

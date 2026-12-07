@@ -5,7 +5,7 @@ title: メソッドで値を読む
 takeaway: "クラスの中のメソッドで this を使うと、呼び出したインスタンスのフィールドを読めます。"
 introduces: []
 requires: [クラス, インスタンス, フィールド, コンストラクタ, this]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

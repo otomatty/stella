@@ -5,7 +5,7 @@ title: 空白のまとまりを区切りにする
 takeaway: "前後の空白を trim で除き、split(/\\s+/) で空白のまとまりを一つの区切りとして扱います。"
 introduces: []
 requires: ["量指定子"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

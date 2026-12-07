@@ -5,7 +5,7 @@ title: 戻り値の型に関数を書く
 takeaway: "関数を返すときは、外側の関数の戻り値に、返す関数の引数と戻り値の型を書きます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 値を返さない検証を書く
 takeaway: "通ったときに値を使わない棚札の確認は、戻り値の型を void と書きます。"
 introduces: [void]
 requires: [try・catch]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

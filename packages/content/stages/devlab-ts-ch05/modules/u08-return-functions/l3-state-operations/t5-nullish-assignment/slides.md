@@ -5,7 +5,7 @@ title: 値が無いときだけ代入する
 takeaway: "??= は左の値が undefined か null のときだけ、右の式を実行して代入します。"
 introduces: [??=]
 requires: [クロージャ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

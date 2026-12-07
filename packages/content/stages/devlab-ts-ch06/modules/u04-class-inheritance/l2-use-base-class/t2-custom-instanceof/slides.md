@@ -5,7 +5,7 @@ title: 子クラスの値を見分ける
 takeaway: "親の型で受け取った値を、instanceof と子クラス名で見分けられます。"
 introduces: []
 requires: [クラス, インスタンス, 親クラス, 子クラス, extends, override, super]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

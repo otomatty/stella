@@ -5,7 +5,7 @@ title: 両端を確かめる
 takeaway: "閲覧席の利用時間は、開始時刻を含み、終了時刻を含まないように両端を比べます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->
