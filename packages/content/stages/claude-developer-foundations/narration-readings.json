@@ -302,5 +302,10 @@
   "url": "ユーアールエル",
   ".mcp.json": "ドット エムシーピー ドット ジェイソン",
   "tools/list": "ツールズ リスト",
-  "inputSchema": "インプット スキーマ"
+  "inputSchema": "インプット スキーマ",
+  "opus": "オーパス",
+  "claude-opus-5-5": "クロード オーパス ご の ご",
+  "claude-sonnet-5": "クロード ソネット ご",
+  "ANTHROPIC_MODEL": "アンスロピック モデル",
+  "--model": "モデル オプション"
 }

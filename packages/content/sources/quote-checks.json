@@ -717,7 +717,7 @@
       "ref": "SRC-claude-agent-skills-20261118",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
       "quoteHash": "9b808e58a9e5baf88ca51535b92d735ab03430f96c8dd23ef57181c86eab139b",
-      "checkedAt": "2026-12-07T15:51:07.731Z",
+      "checkedAt": "2026-12-07T16:02:01.541Z",
       "method": "browser",
       "result": "found"
     },
@@ -725,7 +725,7 @@
       "ref": "SRC-claude-agent-skills-20261118",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
       "quoteHash": "9c42cb3f038386dc05d3b8d5660f15bd9f06fd2ef07caa2ae920d1f09b77ce2e",
-      "checkedAt": "2026-12-07T15:51:07.733Z",
+      "checkedAt": "2026-12-07T16:02:01.547Z",
       "method": "browser",
       "result": "found"
     },
@@ -757,7 +757,7 @@
       "ref": "SRC-claude-agent-skills-20261118",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
       "quoteHash": "fb9eee4d4eaa21449fa9c41d6810f9686e69a734f48ff53e80a7bd0dcc312cb7",
-      "checkedAt": "2026-12-07T15:51:07.732Z",
+      "checkedAt": "2026-12-07T16:02:01.546Z",
       "method": "browser",
       "result": "found"
     },
@@ -2229,7 +2229,7 @@
       "ref": "SRC-claude-code-plugin-create-20261126",
       "url": "https://code.claude.com/docs/en/plugins/create",
       "quoteHash": "599db72a15db53340505dd4b22c8a0fde0d50cc35229455d5dba851c60ad7876",
-      "checkedAt": "2026-12-07T15:57:40.910Z",
+      "checkedAt": "2026-12-07T16:03:26.480Z",
       "method": "browser",
       "result": "found"
     },
@@ -2237,7 +2237,7 @@
       "ref": "SRC-claude-code-plugin-create-20261126",
       "url": "https://code.claude.com/docs/en/plugins/create",
       "quoteHash": "5c626ea4e25c32e4f8e0914590689cd10ba0bfee69e78291142083778687aa89",
-      "checkedAt": "2026-12-07T15:45:10.913Z",
+      "checkedAt": "2026-12-07T16:03:26.479Z",
       "method": "browser",
       "result": "found"
     },
@@ -2269,7 +2269,7 @@
       "ref": "SRC-claude-code-plugin-dependencies-20261126",
       "url": "https://code.claude.com/docs/en/plugins/dependencies",
       "quoteHash": "19b83882c8321d44813ea784b08f011367fa241a909a97f158bb6b2f477fcc14",
-      "checkedAt": "2026-12-07T15:57:40.581Z",
+      "checkedAt": "2026-12-07T16:03:26.303Z",
       "method": "browser",
       "result": "found"
     },
@@ -2277,7 +2277,7 @@
       "ref": "SRC-claude-code-plugin-dependencies-20261126",
       "url": "https://code.claude.com/docs/en/plugins/dependencies",
       "quoteHash": "254e3559365afaecbd04d1d75da9529752577b09ba01df3108bca701aed378fa",
-      "checkedAt": "2026-12-07T15:57:40.582Z",
+      "checkedAt": "2026-12-07T16:03:26.305Z",
       "method": "browser",
       "result": "found"
     },
@@ -2285,7 +2285,7 @@
       "ref": "SRC-claude-code-plugin-dependencies-20261126",
       "url": "https://code.claude.com/docs/en/plugins/dependencies",
       "quoteHash": "53e94a0cff6bddabfa9d04801ae1639e3debebf1913615d5f3d5931a1c2bfdb1",
-      "checkedAt": "2026-12-07T15:57:40.581Z",
+      "checkedAt": "2026-12-07T16:03:26.304Z",
       "method": "browser",
       "result": "found"
     },
@@ -2293,7 +2293,7 @@
       "ref": "SRC-claude-code-plugin-dependencies-20261126",
       "url": "https://code.claude.com/docs/en/plugins/dependencies",
       "quoteHash": "c0478229a775dd3c18d3f2dcf6ca40760cc9e59a821fc89b866c029b29bdf414",
-      "checkedAt": "2026-12-07T15:57:40.582Z",
+      "checkedAt": "2026-12-07T16:03:26.304Z",
       "method": "browser",
       "result": "found"
     },
@@ -2301,7 +2301,7 @@
       "ref": "SRC-claude-code-plugin-dependencies-20261126",
       "url": "https://code.claude.com/docs/en/plugins/dependencies",
       "quoteHash": "c726d908f0b2b33093ac830a0cad0e4a447e60fdcc0827c989941af6f06f83a4",
-      "checkedAt": "2026-12-07T15:57:40.583Z",
+      "checkedAt": "2026-12-07T16:03:26.306Z",
       "method": "browser",
       "result": "found"
     },
@@ -2309,7 +2309,7 @@
       "ref": "SRC-claude-code-plugin-manifest-20261126",
       "url": "https://code.claude.com/docs/en/plugins/manifest-reference",
       "quoteHash": "4296c668bf34de88300a24bb28ad4d64d67a308942a84d09b059e0e105cabd49",
-      "checkedAt": "2026-12-07T15:57:41.075Z",
+      "checkedAt": "2026-12-07T16:03:26.632Z",
       "method": "browser",
       "result": "found"
     },
@@ -2317,7 +2317,7 @@
       "ref": "SRC-claude-code-plugins-20261118",
       "url": "https://code.claude.com/docs/en/plugins",
       "quoteHash": "4ba4f5ebd7432f1eea1267eb110bf62c55d34ca14a4e9af242cc85a3ad677ea5",
-      "checkedAt": "2026-12-07T15:57:40.824Z",
+      "checkedAt": "2026-12-07T16:03:26.694Z",
       "method": "browser",
       "result": "found"
     },
@@ -2325,7 +2325,7 @@
       "ref": "SRC-claude-code-plugins-20261118",
       "url": "https://code.claude.com/docs/en/plugins",
       "quoteHash": "b36d87eba1a29244890e68cbb8dba0878ec86c0122c9d166877cdbffd16adea3",
-      "checkedAt": "2026-12-07T15:57:40.824Z",
+      "checkedAt": "2026-12-07T16:03:26.694Z",
       "method": "browser",
       "result": "found"
     },
@@ -3285,7 +3285,7 @@
       "ref": "SRC-claude-code-skills-20261118",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "9175fb1482eaf9c0b8193af36c0edabdc4d8a2942862c893b368d0455fd385c5",
-      "checkedAt": "2026-12-07T15:51:09.910Z",
+      "checkedAt": "2026-12-07T16:02:05.262Z",
       "method": "browser",
       "result": "found"
     },
@@ -4533,7 +4533,7 @@
       "ref": "SRC-claude-docs-define-tools-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "19ccc152fac961e62b8ec12b77ab25824951a6adfd772a2202279b51a74f7ba5",
-      "checkedAt": "2026-12-07T15:51:07.538Z",
+      "checkedAt": "2026-12-07T16:02:02.009Z",
       "method": "browser",
       "result": "found"
     },
@@ -4573,7 +4573,7 @@
       "ref": "SRC-claude-docs-define-tools-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "eafad0fdb48d3b5bc225d9210d4f64f3f1dea8ec724785bcf06d205f3a8d2bd0",
-      "checkedAt": "2026-12-07T15:51:07.537Z",
+      "checkedAt": "2026-12-07T16:02:02.009Z",
       "method": "browser",
       "result": "found"
     },
@@ -7293,7 +7293,7 @@
       "ref": "SRC-claude-docs-tool-search-20261126",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
       "quoteHash": "ae068cd156970c55e6692b97c36dce3b1a23bebfe3f391999bf20408bd62b7d9",
-      "checkedAt": "2026-12-07T15:51:09.598Z",
+      "checkedAt": "2026-12-07T16:02:04.524Z",
       "method": "browser",
       "result": "found"
     },
@@ -7301,7 +7301,7 @@
       "ref": "SRC-claude-docs-tool-search-20261126",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
       "quoteHash": "b55d0e9d2435c9ce6daf29f9f079d495da8382670973d7539e7817bc03c252e6",
-      "checkedAt": "2026-12-07T15:51:09.598Z",
+      "checkedAt": "2026-12-07T16:02:04.523Z",
       "method": "browser",
       "result": "found"
     },
@@ -7453,7 +7453,7 @@
       "ref": "SRC-claude-docs-tool-use-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
       "quoteHash": "7cb2bfdf6f8bf5c4d0b886fca4a9f4eb5a70846275a40714122cbe84b1af9789",
-      "checkedAt": "2026-12-07T15:51:07.681Z",
+      "checkedAt": "2026-12-07T16:02:01.560Z",
       "method": "browser",
       "result": "found"
     },
@@ -8540,8 +8540,16 @@
     {
       "ref": "SRC-mcp-tools-spec-20260728",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+      "quoteHash": "70c666237df3c39b372b17431456d516329a8e64d11f6ae9200fe577b26a7309",
+      "checkedAt": "2026-12-07T16:02:02.492Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mcp-tools-spec-20260728",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
       "quoteHash": "a6367a7381d3230f2f312c5a9acbf622be8cabb6cad375743d3135550fe3fc9d",
-      "checkedAt": "2026-12-07T15:51:08.364Z",
+      "checkedAt": "2026-12-07T16:02:02.492Z",
       "method": "browser",
       "result": "found"
     },
@@ -8549,7 +8557,7 @@
       "ref": "SRC-mcp-tools-spec-20260728",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
       "quoteHash": "edad26bca0f28b7260fb98182cc7dfcb3544960b83ef9393022c8fed47f2586b",
-      "checkedAt": "2026-12-07T15:51:08.364Z",
+      "checkedAt": "2026-12-07T16:02:02.493Z",
       "method": "browser",
       "result": "found"
     },
@@ -8557,7 +8565,7 @@
       "ref": "SRC-mcp-tools-spec-20260728",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
       "quoteHash": "f48fecb2596c67a353b5f09c8743e9b2060426631d048e24af179881e28546bf",
-      "checkedAt": "2026-12-07T15:51:08.364Z",
+      "checkedAt": "2026-12-07T16:02:02.491Z",
       "method": "browser",
       "result": "found"
     },
@@ -22908,22 +22916,22 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l4-extensions/t3-plugins/video.json",
       "scene": "layout",
-      "contentHash": "ec26ea8bbbfb9acca75481984777135cfd374a617ec964edd3e34053df838171",
-      "checkedAt": "2026-12-07T15:57:41.176Z",
+      "contentHash": "a4424d7d1094653ad8aa2e863a714c4ecb2137743c192b71a32e36204f7befdf",
+      "checkedAt": "2026-12-07T16:03:26.802Z",
       "model": "gemini-4-neon",
       "result": "failed",
       "unsupported": [
         {
-          "claim": "hooks/hooks.json",
-          "reason": "hooks/ ディレクトリをプラグインの直下に置くことは引用にありますが、その中に置くファイル名が hooks.json であることは引用や前の場面の根拠に記載されていません。"
+          "claim": "マニフェストは「プラグインの名前の設定」である",
+          "reason": "引用にはマニフェストを .claude-plugin/plugin.json に保存するとはあるが、プラグインの名前を設定するものであるという記述はない。"
         }
       ]
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l4-extensions/t3-plugins/video.json",
       "scene": "manifest",
-      "contentHash": "090f507c5d2b65bd4594521b19b556ab0dc4c3c3c9590ee7a3201eb2b2987ffe",
-      "checkedAt": "2026-12-07T15:57:54.388Z",
+      "contentHash": "23afa609fa0b60ff9c2643b90ed726de0aae705c43397bf91ae9e8f049b58bda",
+      "checkedAt": "2026-12-07T16:03:39.121Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -22931,8 +22939,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l4-extensions/t3-plugins/video.json",
       "scene": "quiz",
-      "contentHash": "a97c5681ca80af14a564f57a2603b608579d7da94d1fb74ee26224f2942be6c3",
-      "checkedAt": "2026-12-07T15:58:02.534Z",
+      "contentHash": "eb93caa09d43710946f20b43a491eacec0cd827039f89ce11bf01e7884c8e677",
+      "checkedAt": "2026-12-07T16:04:16.325Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -23354,8 +23362,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t2-where-it-lives/video.json",
       "scene": "answer",
-      "contentHash": "4a317f17e0b194f685af361800d1c4cb41ff869910704605baca9a9d32eae2eb",
-      "checkedAt": "2026-12-07T15:49:10.928Z",
+      "contentHash": "7ff1d0ba2fbf02de8a8bdcd3528a6de648e4215ea93a132333657a5663397cbe",
+      "checkedAt": "2026-12-07T16:01:21.865Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -23390,8 +23398,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t2-where-it-lives/video.json",
       "scene": "quiz",
-      "contentHash": "2015e3a4dae8bf18b2c574439fb5346663286a9a36dbee8fd9d48e15d08baea5",
-      "checkedAt": "2026-12-07T15:48:59.084Z",
+      "contentHash": "876fbc29892cc6b1a8435bfc40387049b17d8a0ec6eb0153183e86f5f5579bc4",
+      "checkedAt": "2026-12-07T16:01:15.375Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -23417,8 +23425,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t3-how-claude-finds-it/video.json",
       "scene": "answer",
-      "contentHash": "b357684e93bf3c24c47ddf9055bfa976e595c61220dff6f3f8d31d219e418ab8",
-      "checkedAt": "2026-12-07T15:53:36.052Z",
+      "contentHash": "b39bec23521d1e79040bf177ba8158b263cfb7621567e11b013b1a414008f583",
+      "checkedAt": "2026-12-07T16:03:14.523Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -23435,22 +23443,17 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t3-how-claude-finds-it/video.json",
       "scene": "mcp",
-      "contentHash": "12e8a43fe00d1c6846eaaa3ceadc85089258db6e6be4c55bac66a8d457b61786",
-      "checkedAt": "2026-12-07T15:52:13.251Z",
+      "contentHash": "2462fb68677665ef2b78d4bc6de86fb850d717d9f11ab45b520397149c43a274",
+      "checkedAt": "2026-12-07T16:02:50.853Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "一覧には、名前と説明と、入力の形があります。（画面のコード中の \"name\"）",
-          "reason": "提示された引用には \"description\" と \"inputSchema\" の記載はあるが、MCP の tools/list の応答に「名前」（\"name\"）が含まれることの裏付けがない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t3-how-claude-finds-it/video.json",
       "scene": "quiz",
-      "contentHash": "2904f6640b1ca66421f37d22e434bf3f48888b421640f8b6eb20d120c9b18803",
-      "checkedAt": "2026-12-07T15:53:22.082Z",
+      "contentHash": "14d3ca9eb375c0dbf5307c44a26def7d986f8b768e8827f03238bbe7391c423d",
+      "checkedAt": "2026-12-07T16:03:02.108Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -23468,17 +23471,17 @@
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l7-choose-integration/t3-how-claude-finds-it/video.json",
       "scene": "tool",
       "contentHash": "f644c8408171755fe603e3ce162c399b652333c1b5b15a534493ab62f221552f",
-      "checkedAt": "2026-12-07T15:51:21.101Z",
+      "checkedAt": "2026-12-07T16:02:05.370Z",
       "model": "gemini-4-neon",
       "result": "failed",
       "unsupported": [
         {
-          "claim": "ツール定義はリクエストの tools に入れる（tools=[{...}]）",
-          "reason": "引用には、ツール定義をリクエストの tools パラメータに入れることや、tools=[{...}] という形式についての記述がない。"
+          "claim": "リクエストの tools に定義を入れます（tools=[{...}]）",
+          "reason": "引用には、ツール定義をリクエストの tools パラメータに入れるという記述がない。"
         },
         {
-          "claim": "ツール定義には名前（name）がある",
-          "reason": "引用には description と input_schema の記述はあるが、name（名前）フィールドについての記述がない。"
+          "claim": "定義には名前（\"name\"）がある",
+          "reason": "引用には description と input_schema の記述はあるが、name（名前）についての記述がない。"
         }
       ]
     },
