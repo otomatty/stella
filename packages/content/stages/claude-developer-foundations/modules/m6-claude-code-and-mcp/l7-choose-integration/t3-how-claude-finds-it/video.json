@@ -1,0 +1,273 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "ツールはリクエストの定義、Skill は先に読む説明、MCP はサーバーの一覧から見つかる、と分けて機能を選べます。",
+    "stuck": "機能を足すだけで、Claude が何を手がかりに使うかを考えず、Skill の本文にだけ使う場面を書いて使われない。",
+    "points": [
+      "ツールはリクエストの定義、Skill は先に読む説明、MCP はサーバーの一覧から見つかるので、使う場面に合う方法を選びます。"
+    ],
+    "leaveOut": [
+      "Skill や MCP サーバーの作り方",
+      "置き場所と持ち主",
+      "ツール検索ツールそのものの設定",
+      "認証情報の設定方法"
+    ]
+  },
+  "summary": [
+    "ツールは、リクエストの定義で見つかる",
+    "Skill は、先に読む説明で見つかる",
+    "MCP は、サーバーの一覧で見つかる"
+  ],
+  "scenes": [
+    {
+      "id": "want",
+      "kind": "motion",
+      "motion": "local:want",
+      "title": "三つの機能を足した",
+      "role": "example",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-tool-use-20261031",
+          "quote": "Claude determines when to call a tool based on the user’s request and the tool’s description."
+        },
+        {
+          "ref": "SRC-claude-agent-skills-20261118",
+          "quote": "Custom Skills: Create Skills as directories with SKILL.md files. Claude discovers and uses them automatically."
+        },
+        {
+          "ref": "SRC-mcp-tools-spec-20260728",
+          "quote": "To discover available tools, clients send a tools/list request."
+        }
+      ],
+      "beats": [
+        {
+          "say": "注文サポートには、注文番号の照会ツールがあります。"
+        },
+        {
+          "say": "月に一度の返品集計は、Skill の手順です。"
+        },
+        {
+          "say": "共有の在庫検索は、MCP サーバーのツールです。"
+        },
+        {
+          "say": "必要なときに、Claude に正しく使ってほしいと思います。"
+        },
+        {
+          "say": "Claude は、何を手がかりに見つけるのでしょうか。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "tool",
+      "kind": "motion",
+      "motion": "local:tool",
+      "title": "ツールはリクエストの定義",
+      "role": "syntax",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-tool-use-20261031",
+          "quote": "tools=[{\"type\": \"web_search_20260209\", \"name\": \"web_search\"}],"
+        },
+        {
+          "ref": "SRC-claude-docs-define-tools-20261031",
+          "quote": "input_schema A JSON Schema object defining the expected parameters for the tool."
+        },
+        {
+          "ref": "SRC-claude-docs-tool-use-20261031",
+          "quote": "Claude determines when to call a tool based on the user’s request and the tool’s description."
+        }
+      ],
+      "beats": [
+        {
+          "say": "注文番号の照会は、リクエストの tools に定義を入れます。"
+        },
+        {
+          "say": "定義には、名前と説明と、入力の形があります。"
+        },
+        {
+          "say": "Claude は、依頼と説明を見比べて、使うか決めます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "defer",
+      "kind": "motion",
+      "motion": "local:defer",
+      "title": "定義を後から読み込む",
+      "role": "usage",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-tool-search-20261126",
+          "quote": "You provide every tool definition in the tools array and set defer_loading: true on the tools that shouldn’t load up front."
+        },
+        {
+          "ref": "SRC-claude-docs-tool-search-20261126",
+          "quote": "Tools with defer_loading: true load only when Claude discovers them through search."
+        }
+      ],
+      "beats": [
+        {
+          "say": "ツールが増えたら、defer_loading で後から読み込めます。"
+        },
+        {
+          "say": "true にすると、探されるまで読み込まれません。"
+        },
+        {
+          "say": "アプリは、それでもリクエストに定義を入れます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "kind": "motion",
+      "motion": "local:skill",
+      "title": "Skill は先に読む説明",
+      "role": "syntax",
+      "sources": [
+        {
+          "ref": "SRC-claude-agent-skills-20261118",
+          "quote": "Level 1: Metadata Always (at startup) ~100 tokens per Skill name and description from YAML frontmatter"
+        },
+        {
+          "ref": "SRC-claude-agent-skills-20261118",
+          "quote": "Claude reads SKILL.md from the filesystem using bash. Only then does this content enter the context window."
+        },
+        {
+          "ref": "SRC-claude-code-skills-20261118",
+          "quote": "What the skill does and when to use it. Claude uses this to decide when to apply the skill."
+        }
+      ],
+      "beats": [
+        {
+          "say": "Skill は、起動時に、名前と説明だけが読み込まれます。"
+        },
+        {
+          "say": "本文は、まだ文脈に入っていません。"
+        },
+        {
+          "say": "利用者が、月次の返品集計を頼みました。"
+        },
+        {
+          "say": "依頼が説明に当てはまると、使うことが決まります。"
+        },
+        {
+          "say": "当てはまると、本文が文脈に入ります。"
+        },
+        {
+          "say": "説明には、何をするかと、いつ使うかを書きます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "kind": "motion",
+      "motion": "local:mcp",
+      "title": "MCP はサーバーの一覧",
+      "role": "syntax",
+      "sources": [
+        {
+          "ref": "SRC-mcp-tools-spec-20260728",
+          "quote": "\"name\": \"get_weather\", \"title\": \"Weather Information Provider\", \"description\": \"Get current weather information"
+        },
+        {
+          "ref": "SRC-mcp-tools-spec-20260728",
+          "quote": "MUST respond to tools/list requests with the set of tools currently available to the requesting client."
+        },
+        {
+          "ref": "SRC-mcp-tools-spec-20260728",
+          "quote": "\"description\": \"Get current weather information for a location\", \"inputSchema\": {"
+        }
+      ],
+      "beats": [
+        {
+          "say": "共有の在庫検索は、MCP サーバーが持っています。"
+        },
+        {
+          "say": "MCP クライアントは、ツールの一覧を求めます。"
+        },
+        {
+          "say": "サーバーは、使えるツールの一覧を返します。"
+        },
+        {
+          "say": "一覧には、名前と説明と、入力の形があります。"
+        },
+        {
+          "say": "クライアントは、この一覧からツールを見つけます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "使われない Skill",
+      "role": "quiz",
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-code-skills-20261118",
+          "quote": "What the skill does and when to use it. Claude uses this to decide when to apply the skill."
+        },
+        {
+          "ref": "SRC-claude-agent-skills-20261118",
+          "quote": "until a Skill is triggered, only its name and description occupy context"
+        }
+      ],
+      "beats": [
+        {
+          "say": "月次の返品集計を頼んでも、Skill が使われません。"
+        },
+        {
+          "say": "説明は短く、本文の手順は正しく書けています。"
+        },
+        {
+          "say": "直す場所は、どれでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "title": "説明に、いつ使うかを書く",
+      "role": "answer",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-skills-20261118",
+          "quote": "What the skill does and when to use it. Claude uses this to decide when to apply the skill."
+        },
+        {
+          "ref": "SRC-claude-agent-skills-20261118",
+          "quote": "Claude reads SKILL.md from the filesystem using bash. Only then does this content enter the context window."
+        },
+        {
+          "ref": "SRC-claude-docs-define-tools-20261031",
+          "quote": "description A detailed plain text description of what the tool does, when it should be used, and how it behaves."
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは A です。"
+        },
+        {
+          "say": "使うかどうかは、説明をもとに決まります。"
+        },
+        {
+          "say": "B は、使うと決まってから本文が読まれるので違います。"
+        },
+        {
+          "say": "C は、Skill の見つけ方とは別なので違います。"
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "eb5e1100cac65d088e296a941e95b35d0cb030e91d41b68a9fd3c62efaa6762e"
+  }
+}
