@@ -1,0 +1,264 @@
+{
+  "schema": 2,
+  "summary": [
+    "見た著者を、配列 seen に覚えます。",
+    "seen に無い著者の本だけを、結果に足します。",
+    "同じ著者の本は、最初の 1 冊だけ残ります。"
+  ],
+  "brief": {
+    "goal": "firstOfEach<T>(items, keyFn: (item: T) => string | number): T[] で seen に見た著者を覚え、同じ著者の本は最初の 1 冊だけ残して 3 冊を 2 冊にできる。",
+    "stuck": "seen に著者を足し忘れても型は合うので、同じ著者の本が何冊でも通ってしまうことに気づきにくい。",
+    "points": ["見た著者を配列 seen に覚え、seen に無い著者の本だけを結果に足します。"],
+    "leaveOut": [
+      "Set や Map を使う書き方",
+      "filter と indexOf を使う書き方",
+      "型変数を 2 つ使う書き方"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "shelf-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "同じ著者の本を 1 冊だけ残す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-includes-20261204",
+          "quote": "The includes() method of Array instances determines whether an array includes a certain value among its entries, returning true or false as appropriate."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "Returns false if its single operand can be converted to true; otherwise, returns true."
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室の棚に、本が三冊あります。"
+        },
+        {
+          "say": "星の庭と月の船は、同じ著者の本です。"
+        },
+        {
+          "say": "著者ごとに、最初の一冊だけを一覧に残したいと思います。"
+        },
+        {
+          "say": "すでに見たものを覚えながら、重複を除くには、どう書けばよいでしょうか。",
+          "speech": "すでに見たものを覚えながら、ちょうふくを除くには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:shelf-intro"
+    },
+    {
+      "id": "seen-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "seen に覚えながら本を残す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "<T>が型変数名を決めている部分でvalueの型に使われているTと戻り値に書かれているTは変数を利用している部分、つまり、参照している部分です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "JavaScriptで配列をループするのに使えるのがfor-of構文です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、棚の本は、T の配列 items で受け取ります。"
+        },
+        {
+          "say": "見た著者は、配列 seen に覚えます。",
+          "speech": "見た著者は、配列シーンに覚えます。"
+        },
+        {
+          "say": "残す本は、配列 result に入れます。",
+          "speech": "残す本は、配列リザルトに入れます。"
+        },
+        {
+          "say": "本を一冊ずつ取り出し、keyFn で著者を調べます。",
+          "speech": "本を一冊ずつ取り出し、キーエフエヌで著者を調べます。"
+        },
+        {
+          "say": "seen に無い著者のときだけ、足す処理に進みます。",
+          "speech": "シーンに無い著者のときだけ、足す処理に進みます。"
+        },
+        {
+          "say": "著者を、seen に足します。",
+          "speech": "著者を、シーンに足します。"
+        },
+        {
+          "say": "本を、result に足します。",
+          "speech": "本を、リザルトに足します。"
+        }
+      ],
+      "motion": "local:seen-how"
+    },
+    {
+      "id": "seen-apply",
+      "kind": "motion",
+      "role": "apply",
+      "title": "三冊に当てはめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "一冊目の星の庭は、森田が seen に無いので残します。",
+          "speech": "一冊目の星の庭は、もりたがシーンに無いので残します。"
+        },
+        {
+          "say": "二冊目の月の船は、森田が seen にあるので通りません。",
+          "speech": "二冊目の月の船は、もりたがシーンにあるので通りません。"
+        },
+        {
+          "say": "三冊目の海の地図は、岡本が seen に無いので残します。",
+          "speech": "三冊目の海の地図は、おかもとがシーンに無いので残します。"
+        },
+        {
+          "say": "星の庭と海の地図の二冊が、result に残りました。",
+          "speech": "星の庭と海の地図の二冊が、リザルトに残りました。"
+        },
+        {
+          "say": "T は Book なので、戻り値も Book の配列です。"
+        }
+      ],
+      "motion": "local:seen-apply"
+    },
+    {
+      "id": "choose-unique-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "最初の一冊だけ残す書き方を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-includes-20261204",
+          "quote": "The includes() method of Array instances determines whether an array includes a certain value among its entries, returning true or false as appropriate."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "// key は本の著者、seen と result は配列",
+        "// A",
+        "if (seen.includes(key)) result.push(item);",
+        "// B",
+        "if (!seen.includes(key)) {",
+        "  seen.push(key);",
+        "  result.push(item);",
+        "}",
+        "// C",
+        "if (!seen.includes(key)) result.push(item);"
+      ],
+      "show": [],
+      "think": 5,
+      "beats": [
+        {
+          "say": "key は本の著者で、seen と result は配列とします。",
+          "speech": "キーは本の著者で、シーンとリザルトは配列とします。",
+          "type": [0]
+        },
+        {
+          "say": "同じ著者の本を、最初の一冊だけ result に残すのは、どれでしょうか。",
+          "speech": "同じ著者の本を、最初の一冊だけリザルトに残すのは、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-unique-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "最初の一冊だけ残す書き方の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-includes-20261204",
+          "quote": "The includes() method of Array instances determines whether an array includes a certain value among its entries, returning true or false as appropriate."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-not-20261119",
+          "quote": "Returns false if its single operand can be converted to true; otherwise, returns true."
+        }
+      ],
+      "code": [
+        "// key は本の著者、seen と result は配列",
+        "// A",
+        "if (seen.includes(key)) result.push(item);",
+        "// B",
+        "if (!seen.includes(key)) {",
+        "  seen.push(key);",
+        "  result.push(item);",
+        "}",
+        "// C",
+        "if (!seen.includes(key)) result.push(item);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [3, 4, 5, 6, 7],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、seen に何も足さないので、結果は空のままです。",
+          "speech": "A は、シーンに何も足さないので、結果は空のままです。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、著者を seen に足すので、次の同じ著者は通りません。",
+          "speech": "B は、著者をシーンに足すので、次の同じ著者は通りません。",
+          "focus": [3, 4, 5, 6, 7],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、seen に著者を足さないので、同じ著者の本も残ります。",
+          "speech": "C は、シーンに著者を足さないので、同じ著者の本も残ります。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
