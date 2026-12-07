@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-anthropic-writing-tools-20261031]
+sourceRefs: [SRC-anthropic-writing-tools-20261031, SRC-claude-docs-handle-tool-calls-20261031]
 id: 4-3-1
 title: 結果を絞って返す
 takeaway: "ツールの結果は、次の判断に要る項目だけに絞って返します。"

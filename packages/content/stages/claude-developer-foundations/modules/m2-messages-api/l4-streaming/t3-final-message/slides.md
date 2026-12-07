@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-streaming-deltas-20261031]
+sourceRefs: [SRC-claude-docs-streaming-deltas-20261031, SRC-claude-docs-streaming-20261031, SRC-claude-docs-ts-sdk-20261031, SRC-claude-docs-errors-long-requests-20261031]
 id: 2-4-3
 title: まとめた応答を受け取る
 takeaway: "イベントを1つずつ扱わなくても、SDK で最後にまとめた応答を受け取れます。"

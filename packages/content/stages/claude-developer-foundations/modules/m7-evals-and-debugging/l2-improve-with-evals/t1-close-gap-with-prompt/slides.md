@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-claude-docs-evals-20261031]
+sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-claude-docs-evals-20261031, SRC-anthropic-agent-evals-20261118, SRC-claude-docs-structured-outputs-20261031]
 id: 7-2-1
 title: 評価で見つかった差をプロンプトで埋める
 takeaway: "評価で落ちたケースの原因に合う場所を一つずつ直し、同じ評価で確かめます。"

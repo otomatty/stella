@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-extensions-20261118, SRC-claude-code-memory-load-20261126, SRC-claude-code-memory-rules-20261126, SRC-claude-code-best-practices-extension-20261126, SRC-claude-code-hooks-guide-20261031, SRC-claude-code-hook-types-20261126]
+sourceRefs: [SRC-claude-code-extensions-20261118, SRC-claude-code-memory-load-20261126, SRC-claude-code-memory-rules-20261126, SRC-claude-code-best-practices-extension-20261126, SRC-claude-code-hooks-guide-20261031, SRC-claude-code-hook-types-20261126, SRC-claude-code-skills-20261118]
 id: 6-4-2
 title: 仕組みを選ぶ
 takeaway: "常に効かせるなら CLAUDE.md、繰り返すなら Skill、必ず実行するならフックを選びます。"

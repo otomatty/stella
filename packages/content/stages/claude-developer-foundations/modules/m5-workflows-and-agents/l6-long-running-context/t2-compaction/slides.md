@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-compaction-20261031, SRC-anthropic-context-engineering-20261031]
+sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-compaction-20261031, SRC-anthropic-context-engineering-20261031, SRC-claude-docs-compaction-on-demand-20261126]
 id: 5-6-2
 title: 長い会話を縮める
 takeaway: "長い会話は、圧縮で古いやり取りを要約に置き換えて続けます。"

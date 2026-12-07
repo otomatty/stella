@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m3-prompt-and-output@8",
-  "contentHash": "66e81d1e0cf2a77be72eb206e41bc9a58b37fc79ccf728899e3322372ffd39ea",
+  "unitId": "claude-developer-foundations/m3-prompt-and-output@9",
+  "contentHash": "8f66a798be8561e1c707db333f5f7f0b44b135d2f29f791eeeca92de90b824a1",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -29,7 +29,10 @@
     },
     {
       "contentId": "l1-prompting/t2-examples/slides.md",
-      "sourceRefs": ["SRC-claude-docs-prompting-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-prompting-20261031",
+        "SRC-claude-docs-messages-system-20261031"
+      ],
       "usedFor": "few-shot の例を、実際の用途に近く種類の違う 3〜5 個にし、タグで包んで指示と区別すること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -72,7 +75,8 @@
       "sourceRefs": [
         "SRC-claude-docs-structured-outputs-20261031",
         "SRC-claude-docs-structured-considerations-20261031",
-        "SRC-claude-docs-effort-set-20261031"
+        "SRC-claude-docs-effort-set-20261031",
+        "SRC-claude-docs-stop-reasons-20261031"
       ],
       "usedFor": "構造化出力で output_config.format に JSON スキーマを渡すこと、JSON が text ブロックで返ること、additionalProperties: false と使えない制限",
       "authorship": "summary",
@@ -81,7 +85,11 @@
     },
     {
       "contentId": "l2-output-format/t2-check-before-parse/slides.md",
-      "sourceRefs": ["SRC-claude-docs-structured-considerations-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-structured-considerations-20261031",
+        "SRC-claude-docs-structured-outputs-20261031",
+        "SRC-claude-docs-stop-reasons-20261031"
+      ],
       "usedFor": "refusal と max_tokens で止まった応答はスキーマどおりとは限らないので、stop_reason を確かめてから読むこと",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -144,7 +152,8 @@
       "sourceRefs": [
         "SRC-claude-docs-citations-20261126",
         "SRC-claude-docs-hallucination-advanced-20261031",
-        "SRC-claude-docs-choosing-start-20261031"
+        "SRC-claude-docs-choosing-start-20261031",
+        "SRC-claude-docs-hallucinations-20261031"
       ],
       "usedFor": "裏付けがない主張の取り下げと、応答の引用を使った表示の判断",
       "authorship": "summary",
@@ -193,7 +202,10 @@
     },
     {
       "contentId": "l2-output-format/t4-validate-values/slides.md",
-      "sourceRefs": ["SRC-claude-docs-structured-considerations-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-structured-considerations-20261031",
+        "SRC-claude-docs-structured-outputs-20261031"
+      ],
       "usedFor": "構造化出力のスキーマで指定できない数や文字数の上下限と、受け取った値を業務の決まりに照らして検証する例",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -203,7 +215,8 @@
       "contentId": "l2-output-format/t5-parse-free-text-safely/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-prompting-20261031",
-        "SRC-claude-developer-guide-v11-20261118"
+        "SRC-claude-developer-guide-v11-20261118",
+        "SRC-claude-developer-guide-v11-ja-20261126"
       ],
       "usedFor": "タグで出力形式を指定する方法と、自由文から取り出した値を検証し、不正な応答を転送処理から外す例",
       "authorship": "summary",

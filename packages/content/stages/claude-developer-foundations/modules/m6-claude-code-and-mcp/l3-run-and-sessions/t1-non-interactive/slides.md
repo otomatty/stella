@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-headless-20261118, SRC-claude-code-headless-unattended-20261126, SRC-claude-code-cli-reference-20261126, SRC-claude-code-sdk-permissions-20261031, SRC-claude-code-sdk-mcp-20261031]
+sourceRefs: [SRC-claude-code-headless-20261118, SRC-claude-code-headless-unattended-20261126, SRC-claude-code-cli-reference-20261126, SRC-claude-code-sdk-permissions-20261031, SRC-claude-code-sdk-mcp-20261031, SRC-claude-code-permission-modes-20261126]
 id: 6-3-1
 title: 対話なしで実行する
 takeaway: "スクリプトや CI からは -p で対話なしに実行し、許可するツールを指定します。"

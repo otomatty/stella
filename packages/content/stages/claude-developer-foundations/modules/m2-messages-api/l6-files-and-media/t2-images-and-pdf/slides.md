@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-vision-20261031, SRC-claude-docs-pdf-20261031]
+sourceRefs: [SRC-claude-docs-vision-20261031, SRC-claude-docs-pdf-20261031, SRC-claude-docs-files-20261031]
 id: 2-6-2
 title: 画像と PDF を渡す
 takeaway: "画像と PDF は、content のブロックとして渡します。"

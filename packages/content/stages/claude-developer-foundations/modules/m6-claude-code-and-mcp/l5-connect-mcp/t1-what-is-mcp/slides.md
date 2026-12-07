@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-sdk-mcp-20261031, SRC-claude-docs-mcp-connector-20261031]
+sourceRefs: [SRC-claude-code-sdk-mcp-20261031, SRC-claude-docs-mcp-connector-20261031, SRC-mcp-server-concepts-20261118]
 id: 6-5-1
 title: 共通の約束でつなぐ
 takeaway: "MCP は、ツールやデータを AI のアプリにつなぐための、公開された共通の規格です。"

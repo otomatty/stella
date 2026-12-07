@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-result-troubleshooting-20261126, SRC-claude-docs-parallel-tool-use-20261126, SRC-claude-docs-manage-tool-context-20261126]
+sourceRefs: [SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-result-troubleshooting-20261126, SRC-claude-docs-parallel-tool-use-20261126, SRC-claude-docs-manage-tool-context-20261126, SRC-claude-docs-stop-reasons-20261031, SRC-claude-code-sdk-sessions-20261031]
 id: 5-7-1
 title: トレースで原因を探す
 takeaway: "エージェントの不具合は、実行の記録を順に読み、どの設計が欠けているかで分けます。"

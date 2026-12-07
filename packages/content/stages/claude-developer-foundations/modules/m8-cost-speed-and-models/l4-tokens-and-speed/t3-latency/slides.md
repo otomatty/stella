@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-latency-20261031]
+sourceRefs: [SRC-claude-docs-latency-20261031, SRC-claude-docs-streaming-20261031]
 id: 8-4-3
 title: 応答を速くする
 takeaway: "応答を速くするには、モデル・トークンの量・ストリーミングの 3 つを見直します。"

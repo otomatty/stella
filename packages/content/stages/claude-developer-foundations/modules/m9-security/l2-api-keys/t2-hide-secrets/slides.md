@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-sdk-secure-deployment-20261031, SRC-claude-docs-jailbreaks-20261031]
+sourceRefs: [SRC-claude-code-sdk-secure-deployment-20261031, SRC-claude-docs-jailbreaks-20261031, SRC-claude-docs-api-key-20261031]
 id: 9-2-2
 title: 秘密を見せない
 takeaway: "API キーなどの秘密はエージェントに渡さず、外側のプロキシで付け足します。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-evals-20261031]
+sourceRefs: [SRC-claude-docs-evals-20261031, SRC-anthropic-agent-evals-20261118]
 id: 7-1-1
 title: 成功の基準を先に決める
 takeaway: "作る前に、具体的で測れる成功の基準を決めます。"

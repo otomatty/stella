@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-github-actions-20261126, SRC-claude-code-headless-unattended-20261126]
+sourceRefs: [SRC-claude-code-github-actions-20261126, SRC-claude-code-headless-unattended-20261126, SRC-claude-code-model-config-20261126]
 id: 6-8-2
 title: CI で動かす
 takeaway: "CI では、秘密の値をシークレットに置き、許可するツールを絞って実行します。"

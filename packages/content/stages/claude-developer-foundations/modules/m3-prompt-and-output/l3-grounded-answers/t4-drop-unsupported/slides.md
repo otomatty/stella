@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-citations-20261126, SRC-claude-docs-hallucination-advanced-20261031, SRC-claude-docs-choosing-start-20261031]
+sourceRefs: [SRC-claude-docs-citations-20261126, SRC-claude-docs-hallucination-advanced-20261031, SRC-claude-docs-choosing-start-20261031, SRC-claude-docs-hallucinations-20261031]
 id: 3-3-4
 title: 引用のない主張を外す
 takeaway: "資料の引用が付かない主張は、答えから外すか「資料にない」と返します。"

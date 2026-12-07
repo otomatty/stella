@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-four-certs-20261031, SRC-claude-developer-guide-v11-20261118]
+sourceRefs: [SRC-claude-four-certs-20261031, SRC-claude-developer-guide-v11-20261118, SRC-claude-developer-guide-v11-ja-20261126, SRC-claude-docs-handle-tool-calls-20261031]
 id: 10-3-1
 title: 弱い範囲を繰り返す
 takeaway: "分野名を手がかりに解き、判断に迷った条件を一つ控えます。"

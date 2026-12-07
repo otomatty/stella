@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-features-overview-20261206, SRC-claude-docs-bedrock-20261206, SRC-claude-docs-vertex-20261206]
+sourceRefs: [SRC-claude-docs-features-overview-20261206, SRC-claude-docs-bedrock-20261206, SRC-claude-docs-vertex-20261206, SRC-claude-docs-files-20261031, SRC-claude-docs-vision-20261031, SRC-claude-docs-pdf-20261031]
 id: 10-1-1
 title: どこで動かすかを選ぶ
 takeaway: "使う機能がその基盤で使えるかを公式のページで確かめてから、動かす場所を選びます。"

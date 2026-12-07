@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-agent-loop-20261031, SRC-claude-code-agent-loop-control-20261031, SRC-claude-code-agent-sdk-overview-20261031]
+sourceRefs: [SRC-claude-code-agent-loop-20261031, SRC-claude-code-agent-loop-control-20261031, SRC-claude-code-agent-sdk-overview-20261031, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-code-sdk-sessions-20261031]
 id: 5-3-1
 title: エージェントのループ
 takeaway: "Agent SDK は、ツールの実行と結果の受け渡しを繰り返すループを持っています。"

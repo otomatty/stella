@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-anthropic-agent-evals-20261118]
+sourceRefs: [SRC-anthropic-agent-evals-20261118, SRC-claude-docs-evals-20261031]
 id: 7-1-4
 title: 採点器の見逃しを調べる
 takeaway: "人の判定と採点器の判定を同じ回答で照合し、誤って通した回答を特定します。"

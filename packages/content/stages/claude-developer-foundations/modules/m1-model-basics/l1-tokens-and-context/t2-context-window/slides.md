@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-context-overflow-20261031, SRC-claude-docs-messages-20261031, SRC-claude-api-messages-create-20261031, SRC-claude-docs-messages-system-20261031, SRC-claude-docs-stop-reasons-20261031]
+sourceRefs: [SRC-claude-docs-context-windows-20261031, SRC-claude-docs-context-overflow-20261031, SRC-claude-docs-messages-20261031, SRC-claude-api-messages-create-20261031, SRC-claude-docs-messages-system-20261031, SRC-claude-docs-stop-reasons-20261031, SRC-claude-academy-working-memory-20261129]
 id: 1-1-2
 title: 枠に収める
 takeaway: "入力と出力は、合わせてコンテキストウィンドウに収めます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mcp-authorization-20261126, SRC-claude-sdk-mcp-oauth-20261126]
+sourceRefs: [SRC-mcp-authorization-20261126, SRC-claude-sdk-mcp-oauth-20261126, SRC-mcp-streamable-http-20261126]
 id: 6-6-3
 title: 離れたサーバーを守る
 takeaway: "HTTP の MCP サーバーは、トークンをヘッダーで受け取り、自分あてのものかを確かめます。"

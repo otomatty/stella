@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m0-exam-and-app@5",
-  "contentHash": "9e580627a0dc4c771e28f95504359e0b33cc414d2b48d4399847351ac7a9db4f",
+  "unitId": "claude-developer-foundations/m0-exam-and-app@6",
+  "contentHash": "62d472e4f35e9c6da846018469ae5f4d38f41e93f27bf9b09a62b9a935c6d1a4",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -26,7 +26,8 @@
       "sourceRefs": [
         "SRC-claude-four-certs-20261031",
         "SRC-claude-docs-prompting-20261031",
-        "SRC-claude-docs-messages-20261031"
+        "SRC-claude-docs-messages-20261031",
+        "SRC-claude-code-agent-sdk-overview-20261031"
       ],
       "usedFor": "4つの資格の対象と、Developer: Foundations が Claude API・ツール使用・エージェント開発を扱うことの説明。Claude と Claude API の導入説明",
       "authorship": "summary",
@@ -55,7 +56,9 @@
         "SRC-claude-developer-guide-v11-20261118",
         "SRC-claude-docs-features-20261031",
         "SRC-claude-docs-messages-20261031",
-        "SRC-claude-code-agent-sdk-overview-20261031"
+        "SRC-claude-code-agent-sdk-overview-20261031",
+        "SRC-claude-developer-guide-v11-ja-20261126",
+        "SRC-claude-four-certs-20261031"
       ],
       "usedFor": "試験範囲・API・Agent SDK と Claude Code の仕様を確かめる公式資料の使い分け",
       "authorship": "summary",

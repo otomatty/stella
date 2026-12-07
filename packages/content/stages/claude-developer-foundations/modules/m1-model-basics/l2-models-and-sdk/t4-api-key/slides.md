@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-api-key-20261031, SRC-claude-docs-ts-sdk-20261031]
+sourceRefs: [SRC-claude-docs-api-key-20261031, SRC-claude-docs-ts-sdk-20261031, SRC-claude-docs-api-overview-20261129, SRC-claude-help-api-key-best-practices-20261130]
 id: 1-2-4
 title: API キーをコードに書かない
 takeaway: "API キーはコードに書かず、環境変数 ANTHROPIC_API_KEY から SDK に読ませます。"

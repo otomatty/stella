@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m9-security@6",
-  "contentHash": "163935270589a8366628d49e8ec82154e1c56e85d8d33e4c1ddf0a841cc421f2",
+  "unitId": "claude-developer-foundations/m9-security@7",
+  "contentHash": "f31eebb630baf1aae81d25d62e38a65c1ac3673456528d5a003dcb0f1c7437e3",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -38,7 +38,8 @@
       "contentId": "l1-prompt-injection/t1-untrusted-as-data/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-jailbreaks-20261031",
-        "SRC-claude-docs-handle-tool-calls-20261031"
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-messages-20261031"
       ],
       "usedFor": "間接のプロンプトインジェクション、外の文章を tool_result の中だけに入れること、JSON にして包むこと、system に方針を書き自分の指示を tool_result に書かないこと",
       "authorship": "summary",
@@ -69,7 +70,10 @@
       "contentId": "l2-api-keys/t1-server-side-key/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-authentication-keys-20261126",
-        "SRC-claude-docs-api-key-20261031"
+        "SRC-claude-docs-api-key-20261031",
+        "SRC-claude-help-api-key-best-practices-20261130",
+        "SRC-claude-code-sdk-secure-deployment-20261031",
+        "SRC-claude-docs-ts-sdk-20261031"
       ],
       "usedFor": "ブラウザーとサーバーの認証情報の境界、SDK のブラウザー設定",
       "authorship": "summary",
@@ -80,7 +84,8 @@
       "contentId": "l2-api-keys/t2-hide-secrets/slides.md",
       "sourceRefs": [
         "SRC-claude-code-sdk-secure-deployment-20261031",
-        "SRC-claude-docs-jailbreaks-20261031"
+        "SRC-claude-docs-jailbreaks-20261031",
+        "SRC-claude-docs-api-key-20261031"
       ],
       "usedFor": "秘密をエージェントに渡さず外側のプロキシで付け足すこと、プロキシの利点、要らない秘密を渡さないこと",
       "authorship": "summary",
@@ -91,7 +96,8 @@
       "contentId": "l2-api-keys/t3-workspace-per-env/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-workspaces-20261126",
-        "SRC-claude-docs-authentication-keys-20261126"
+        "SRC-claude-docs-authentication-keys-20261126",
+        "SRC-claude-help-api-key-best-practices-20261130"
       ],
       "usedFor": "環境の分離、資源と上限の範囲、個人キーとサービスアカウントキーの使い分け",
       "authorship": "summary",
@@ -114,7 +120,8 @@
       "sourceRefs": [
         "SRC-claude-docs-authentication-keys-20261126",
         "SRC-claude-docs-admin-api-keys-management-20261126",
-        "SRC-claude-docs-usage-cost-analytics-20261126"
+        "SRC-claude-docs-usage-cost-analytics-20261126",
+        "SRC-claude-help-api-key-best-practices-20261130"
       ],
       "usedFor": "期限と期限切れの応答、切り替え確認、無効化・削除、キー別の監視",
       "authorship": "summary",

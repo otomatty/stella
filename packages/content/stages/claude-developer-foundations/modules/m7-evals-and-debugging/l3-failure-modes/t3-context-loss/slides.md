@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-compaction-on-demand-20261126, SRC-claude-docs-context-editing-20261126]
+sourceRefs: [SRC-claude-docs-compaction-on-demand-20261126, SRC-claude-docs-context-editing-20261126, SRC-claude-docs-handle-tool-calls-20261031]
 id: 7-3-3
 title: 前の指示を忘れる
 takeaway: "途中の指示が消えたら、圧縮や削除で外れていないかを履歴で確かめます。"

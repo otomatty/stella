@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-cache-prefix-checking-20261126, SRC-claude-docs-cache-automatic-20261126]
+sourceRefs: [SRC-claude-docs-cache-prefix-checking-20261126, SRC-claude-docs-cache-automatic-20261126, SRC-claude-docs-cache-invalidation-20261126]
 id: 8-3-2
 title: 伸びる会話を追いかける
 takeaway: "伸びていく会話では、最後のブロックに区切りを置いて、前のターンまでを読み込みます。"

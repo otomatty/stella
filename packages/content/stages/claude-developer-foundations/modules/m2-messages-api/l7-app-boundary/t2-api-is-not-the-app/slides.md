@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-app-system-prompts-20261126, SRC-claude-docs-messages-20261031]
+sourceRefs: [SRC-claude-docs-app-system-prompts-20261126, SRC-claude-docs-messages-20261031, SRC-claude-docs-messages-system-20261031]
 id: 2-7-2
 title: API にアプリの前提はない
 takeaway: "claude.ai のアプリが持つ指示や機能は、API のリクエストには付きません。"

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m2-messages-api@11",
-  "contentHash": "eb0127b440a85c0315b9bd0772d86bc96a752daa53b3a5aa2e62bb72a19fd5eb",
+  "contentHash": "d0542922408d4fc3d35da32eb072d3ae7dda786b4fa038898e06e233d09bd764",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -53,7 +53,8 @@
       "contentId": "l1-request-response/t4-content-blocks/slides.md",
       "sourceRefs": [
         "SRC-claude-api-messages-create-20261031",
-        "SRC-claude-docs-messages-20261031"
+        "SRC-claude-docs-messages-20261031",
+        "SRC-claude-docs-refusals-20261031"
       ],
       "usedFor": "応答の content が type で形の決まるブロックの配列で、テキストを type で選んでつなぐこと",
       "authorship": "summary",
@@ -91,7 +92,11 @@
     },
     {
       "contentId": "l2-stop-reasons/t3-refusal/slides.md",
-      "sourceRefs": ["SRC-claude-docs-refusals-20261031", "SRC-claude-docs-stop-reasons-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-refusals-20261031",
+        "SRC-claude-docs-stop-reasons-20261031",
+        "SRC-claude-docs-stop-vs-errors-20261031"
+      ],
       "usedFor": "拒否が HTTP 200 の応答で stop_reason が refusal になり、stop_details に理由が入ること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -99,7 +104,11 @@
     },
     {
       "contentId": "l2-stop-reasons/t4-stop-reason-or-error/slides.md",
-      "sourceRefs": ["SRC-claude-docs-stop-vs-errors-20261031", "SRC-claude-docs-errors-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-stop-vs-errors-20261031",
+        "SRC-claude-docs-errors-20261031",
+        "SRC-claude-docs-stop-reasons-20261031"
+      ],
       "usedFor": "stop_reason は成功した応答の値で HTTP のエラーと別に扱うこと、届くもの・例・扱いの違い、refusal と max_tokens のよくある取り違え",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -140,7 +149,7 @@
     },
     {
       "contentId": "l3-errors-and-retries/t3-request-id/slides.md",
-      "sourceRefs": ["SRC-claude-docs-errors-20261031"],
+      "sourceRefs": ["SRC-claude-docs-errors-20261031", "SRC-claude-docs-ts-sdk-20261031"],
       "usedFor": "request-id ヘッダーと SDK の _request_id、問い合わせに request ID を添えること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -148,7 +157,7 @@
     },
     {
       "contentId": "l3-errors-and-retries/t4-rate-limit-headers/slides.md",
-      "sourceRefs": ["SRC-claude-docs-rate-limits-20261031"],
+      "sourceRefs": ["SRC-claude-docs-rate-limits-20261031", "SRC-claude-docs-ts-sdk-20261031"],
       "usedFor": "レート制限の決まり方と、残りを示すレスポンスヘッダー",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -184,7 +193,8 @@
       "contentId": "l4-streaming/t1-show-as-it-arrives/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-streaming-20261031",
-        "SRC-claude-docs-errors-long-requests-20261031"
+        "SRC-claude-docs-errors-long-requests-20261031",
+        "SRC-claude-docs-ts-sdk-20261031"
       ],
       "usedFor": "SDK の stream で届いた文字を表示すること、max_tokens の大きいリクエストでストリーミングかバッチを使うこと",
       "authorship": "summary",
@@ -195,7 +205,8 @@
       "contentId": "l4-streaming/t2-delta-events/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-streaming-20261031",
-        "SRC-claude-docs-streaming-deltas-20261031"
+        "SRC-claude-docs-streaming-deltas-20261031",
+        "SRC-claude-docs-ts-sdk-20261031"
       ],
       "usedFor": "イベントの流れと text_delta の差分、知らないイベントを読み飛ばすこと",
       "authorship": "summary",
@@ -204,7 +215,12 @@
     },
     {
       "contentId": "l4-streaming/t3-final-message/slides.md",
-      "sourceRefs": ["SRC-claude-docs-streaming-deltas-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-streaming-deltas-20261031",
+        "SRC-claude-docs-streaming-20261031",
+        "SRC-claude-docs-ts-sdk-20261031",
+        "SRC-claude-docs-errors-long-requests-20261031"
+      ],
       "usedFor": "SDK の finalMessage で messages.create と同じ形の応答を受け取ること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -222,7 +238,8 @@
       "contentId": "l4-streaming/t5-stream-error/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-streaming-20261031",
-        "SRC-claude-docs-handle-stream-errors-20261126"
+        "SRC-claude-docs-handle-stream-errors-20261126",
+        "SRC-claude-docs-errors-long-requests-20261031"
       ],
       "usedFor": "HTTP 200 の後に届く error イベント、SDK の扱いと接続切断の切り分け",
       "authorship": "summary",
@@ -292,7 +309,7 @@
     },
     {
       "contentId": "l6-files-and-media/t1-files-api/slides.md",
-      "sourceRefs": ["SRC-claude-docs-files-20261031"],
+      "sourceRefs": ["SRC-claude-docs-files-20261031", "SRC-claude-docs-pdf-20261031"],
       "usedFor": "Files API にファイルを上げて file_id で指すこと、file_id を利用者から受け取らないこと",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -300,7 +317,11 @@
     },
     {
       "contentId": "l6-files-and-media/t2-images-and-pdf/slides.md",
-      "sourceRefs": ["SRC-claude-docs-vision-20261031", "SRC-claude-docs-pdf-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-vision-20261031",
+        "SRC-claude-docs-pdf-20261031",
+        "SRC-claude-docs-files-20261031"
+      ],
       "usedFor": "画像を image ブロック、PDF を document ブロックで渡すことと、source の 3 つの渡し方",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -324,7 +345,11 @@
     },
     {
       "contentId": "l7-app-boundary/t1-operator-and-user/slides.md",
-      "sourceRefs": ["SRC-claude-docs-mid-conversation-system-20261126"],
+      "sourceRefs": [
+        "SRC-claude-docs-mid-conversation-system-20261126",
+        "SRC-claude-docs-messages-system-20261031",
+        "SRC-claude-docs-messages-20261031"
+      ],
       "usedFor": "運用者の指示と利用者の発言の優先順",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -334,7 +359,8 @@
       "contentId": "l7-app-boundary/t2-api-is-not-the-app/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-app-system-prompts-20261126",
-        "SRC-claude-docs-messages-20261031"
+        "SRC-claude-docs-messages-20261031",
+        "SRC-claude-docs-messages-system-20261031"
       ],
       "usedFor": "Claude のアプリから自作アプリへ移したときの指示と機能の確認",
       "authorship": "summary",
@@ -343,7 +369,11 @@
     },
     {
       "contentId": "l7-app-boundary/t3-append-only-history/slides.md",
-      "sourceRefs": ["SRC-claude-docs-messages-20261031", "SRC-claude-docs-files-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-messages-20261031",
+        "SRC-claude-docs-files-20261031",
+        "SRC-claude-docs-mid-conversation-system-20261126"
+      ],
       "usedFor": "会話を追記で保存することと、利用者の履歴とファイルを対応付けること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -385,7 +415,8 @@
       "sourceRefs": [
         "SRC-claude-docs-app-system-prompts-20261126",
         "SRC-claude-docs-messages-system-20261031",
-        "SRC-claude-code-memory-20261031"
+        "SRC-claude-code-memory-20261031",
+        "SRC-claude-docs-messages-20261031"
       ],
       "usedFor": "claude.ai・Messages API・Claude Code の指示の出どころと、API への移植時に渡す指示",
       "authorship": "summary",

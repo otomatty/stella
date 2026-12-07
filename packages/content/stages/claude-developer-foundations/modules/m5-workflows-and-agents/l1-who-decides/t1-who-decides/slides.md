@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-effective-agents-20261031]
+sourceRefs: [SRC-anthropic-effective-agents-defs-20261031, SRC-anthropic-effective-agents-20261031, SRC-claude-docs-tool-use-20261031, SRC-claude-docs-define-tools-20261031, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-stop-reasons-20261031]
 id: 5-1-1
 title: 手順を決めるのは誰か
 takeaway: "手順をコードで決める仕組みがワークフローで、手順を Claude に任せる仕組みがエージェントです。"

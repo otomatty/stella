@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-anthropic-effective-agents-defs-20261031, SRC-claude-docs-choosing-start-20261031]
+sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-anthropic-effective-agents-defs-20261031, SRC-claude-docs-choosing-start-20261031, SRC-claude-docs-messages-system-20261031]
 id: 5-1-2
 title: 単純な作りから始める
 takeaway: "まず単純な作りで試し、効果が確かめられたときだけ複雑にします。"

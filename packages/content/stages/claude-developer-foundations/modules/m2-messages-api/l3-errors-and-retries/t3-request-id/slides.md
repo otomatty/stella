@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-errors-20261031]
+sourceRefs: [SRC-claude-docs-errors-20261031, SRC-claude-docs-ts-sdk-20261031]
 id: 2-3-3
 title: request ID を控える
 takeaway: "調査と問い合わせのために、応答の request ID を記録します。"

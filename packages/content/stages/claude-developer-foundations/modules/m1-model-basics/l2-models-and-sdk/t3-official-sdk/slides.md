@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-ts-sdk-20261031]
+sourceRefs: [SRC-claude-docs-ts-sdk-20261031, SRC-claude-docs-api-overview-20261129]
 id: 1-2-3
 title: SDK で呼ぶ
 takeaway: "API は公式の SDK から呼び、一時的なエラーの送り直しを SDK に任せます。"

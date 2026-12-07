@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-tool-use-20261031, SRC-claude-docs-tool-choice-20261031, SRC-mcp-tools-spec-20260728, SRC-claude-docs-tool-search-20261126, SRC-claude-agent-skills-20261118, SRC-claude-code-skills-20261118]
+sourceRefs: [SRC-claude-docs-tool-use-20261031, SRC-claude-docs-tool-choice-20261031, SRC-mcp-tools-spec-20260728, SRC-claude-docs-tool-search-20261126, SRC-claude-agent-skills-20261118, SRC-claude-code-skills-20261118, SRC-claude-code-mcp-20261126]
 id: 6-7-2
 title: 置き場所と持ち主で選ぶ
 takeaway: "機能の出し方は、どこで動かし、誰が直し、Claude がどう見つけるかで選びます。"

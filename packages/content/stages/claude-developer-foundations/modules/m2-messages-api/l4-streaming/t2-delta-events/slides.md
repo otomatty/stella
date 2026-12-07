@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-streaming-deltas-20261031]
+sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-streaming-deltas-20261031, SRC-claude-docs-ts-sdk-20261031]
 id: 2-4-2
 title: 差分のイベント
 takeaway: "ストリーミングでは、本文が差分のイベントとして順に届きます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-structured-considerations-20261031, SRC-claude-docs-effort-set-20261031]
+sourceRefs: [SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-structured-considerations-20261031, SRC-claude-docs-effort-set-20261031, SRC-claude-docs-stop-reasons-20261031]
 id: 3-2-1
 title: 決まった形の JSON
 takeaway: "決まった形の JSON が要るときは、構造化出力でスキーマを渡します。"

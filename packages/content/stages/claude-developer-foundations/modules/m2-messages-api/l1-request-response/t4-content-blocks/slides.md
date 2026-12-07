@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-api-messages-create-20261031, SRC-claude-docs-messages-20261031]
+sourceRefs: [SRC-claude-api-messages-create-20261031, SRC-claude-docs-messages-20261031, SRC-claude-docs-refusals-20261031]
 id: 2-1-4
 title: 応答はブロックの配列
 takeaway: "応答の content は、type で形の決まるブロックの配列です。"

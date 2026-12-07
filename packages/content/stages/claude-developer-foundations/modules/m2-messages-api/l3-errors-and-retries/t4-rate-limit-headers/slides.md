@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-rate-limits-20261031]
+sourceRefs: [SRC-claude-docs-rate-limits-20261031, SRC-claude-docs-ts-sdk-20261031]
 id: 2-3-4
 title: 制限の残りを見る
 takeaway: "応答のヘッダーで、レート制限の残りを確かめます。"

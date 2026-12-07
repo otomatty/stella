@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-jailbreaks-20261031, SRC-claude-docs-handle-tool-calls-20261031]
+sourceRefs: [SRC-claude-docs-jailbreaks-20261031, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-messages-20261031]
 id: 9-1-1
 title: 外の文章は指示ではない
 takeaway: "ツールで取った外の文章は、tool_result の中にデータとして入れて渡します。"

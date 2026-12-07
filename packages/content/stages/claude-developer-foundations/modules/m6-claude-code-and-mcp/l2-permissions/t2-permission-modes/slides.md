@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-permission-modes-20261126, SRC-claude-code-sdk-permissions-20261031]
+sourceRefs: [SRC-claude-code-permission-modes-20261126, SRC-claude-code-sdk-permissions-20261031, SRC-claude-code-sdk-secure-deployment-20261031]
 id: 6-2-2
 title: 権限モードを選ぶ
 takeaway: "権限モードは、作業の危険度に合わせて選びます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-agent-skills-20261118, SRC-claude-agent-skills-availability-20261126, SRC-claude-code-skills-20261118, SRC-mcp-server-concepts-20261118]
+sourceRefs: [SRC-claude-agent-skills-20261118, SRC-claude-agent-skills-availability-20261126, SRC-claude-code-skills-20261118, SRC-mcp-server-concepts-20261118, SRC-claude-code-mcp-20261126]
 id: 6-7-1
 title: 知識は Skill、接続は MCP
 takeaway: "手順や知識を足すなら Skill、外のシステムにつなぐなら MCP を選びます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-structured-considerations-20261031, SRC-claude-docs-output-consistency-20261126]
+sourceRefs: [SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-structured-considerations-20261031, SRC-claude-docs-output-consistency-20261126, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-stop-reasons-20261031]
 id: 7-3-4
 title: 形が崩れてくる
 takeaway: "出力の形が崩れるなら、構造化出力で必要な形を指定します。"

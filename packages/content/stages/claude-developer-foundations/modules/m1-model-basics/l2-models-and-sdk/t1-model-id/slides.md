@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-model-ids-20261031, SRC-claude-docs-messages-20261031]
+sourceRefs: [SRC-claude-docs-model-ids-20261031, SRC-claude-docs-messages-20261031, SRC-claude-academy-making-a-request-20261129]
 id: 1-2-1
 title: モデルを ID で指す
 takeaway: "モデル ID は決まったスナップショットを指し、新しいバージョンは別の ID で出ます。"

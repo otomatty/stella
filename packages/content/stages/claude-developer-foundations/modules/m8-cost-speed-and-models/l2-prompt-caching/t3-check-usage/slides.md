@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-caching-structure-20261031]
+sourceRefs: [SRC-claude-docs-caching-structure-20261031, SRC-claude-docs-prompt-caching-20261031]
 id: 8-2-3
 title: キャッシュの効きを確かめる
 takeaway: "キャッシュが効いたかは、応答の usage の値で確かめます。"

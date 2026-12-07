@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-anthropic-effective-agents-defs-20261031]
+sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-anthropic-effective-agents-defs-20261031, SRC-claude-docs-handle-tool-calls-20261031]
 id: 5-1-3
 title: 手順を前もって書けるか
 takeaway: "手順を前もって書ける仕事はワークフローで、柔軟な判断が要る仕事はエージェントで作ります。"

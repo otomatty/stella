@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-strict-tool-use-20261031, SRC-claude-docs-structured-considerations-20261031]
+sourceRefs: [SRC-claude-docs-strict-tool-use-20261031, SRC-claude-docs-structured-considerations-20261031, SRC-claude-docs-tool-choice-20261031]
 id: 4-2-3
 title: ツールの入力を守らせる
 takeaway: "ツールの入力をスキーマどおりにさせるには、strict: true を指定します。"

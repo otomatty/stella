@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-choice-20261031, SRC-anthropic-writing-tools-20261031]
+sourceRefs: [SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-choice-20261031, SRC-anthropic-writing-tools-20261031, SRC-claude-docs-define-tools-20261031]
 id: 4-3-2
 title: 次の一手が分かるエラー
 takeaway: "ツールのエラーには、何が違い、どう直せばよいかを書きます。"

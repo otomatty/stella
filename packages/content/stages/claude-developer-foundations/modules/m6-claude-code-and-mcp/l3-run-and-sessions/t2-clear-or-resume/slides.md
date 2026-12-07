@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-sessions-20261126, SRC-claude-code-best-practices-20261126]
+sourceRefs: [SRC-claude-code-sessions-20261126, SRC-claude-code-best-practices-20261126, SRC-claude-code-cli-reference-20261126]
 id: 6-3-2
 title: 作業の区切りで会話を分ける
 takeaway: "関係のない作業に移るときは会話を消し、同じ作業の続きはセッションを再開します。"

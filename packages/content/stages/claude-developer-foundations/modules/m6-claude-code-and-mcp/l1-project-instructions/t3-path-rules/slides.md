@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-memory-rules-20261126, SRC-claude-code-context-window-20261126]
+sourceRefs: [SRC-claude-code-memory-rules-20261126, SRC-claude-code-context-window-20261126, SRC-claude-code-memory-20261031]
 id: 6-1-3
 title: ファイルで絞る約束
 takeaway: "特定のファイルにだけ効かせたい約束は、パスを指定したルールファイルに書きます。"

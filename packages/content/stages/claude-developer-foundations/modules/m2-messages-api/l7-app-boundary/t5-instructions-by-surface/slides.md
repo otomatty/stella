@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-app-system-prompts-20261126, SRC-claude-docs-messages-system-20261031, SRC-claude-code-memory-20261031]
+sourceRefs: [SRC-claude-docs-app-system-prompts-20261126, SRC-claude-docs-messages-system-20261031, SRC-claude-code-memory-20261031, SRC-claude-docs-messages-20261031]
 id: 2-7-5
 title: 画面ごとの指示を見直す
 takeaway: "Claude に届く指示の出どころを確かめ、自作アプリでは業務に必要な指示をリクエストに入れます。"

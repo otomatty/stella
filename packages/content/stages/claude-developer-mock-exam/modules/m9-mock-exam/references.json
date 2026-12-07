@@ -1,12 +1,17 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-mock-exam/m9-mock-exam@7",
-  "contentHash": "ff4aa4932f9cff73ef33fe58907897f35c1b8d1c47fd02d6d2fd3110b2ad29c1",
+  "unitId": "claude-developer-mock-exam/m9-mock-exam@8",
+  "contentHash": "96bcea8395f8251f39d41d44addac382d6548e85ba4368de4c336377d02febe4",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
       "contentId": "l1-domain-drills/t1-drill-weak-domains/slides.md",
-      "sourceRefs": ["SRC-claude-developer-guide-v11-20261118", "SRC-claude-four-certs-20261031"],
+      "sourceRefs": [
+        "SRC-claude-developer-guide-v11-20261118",
+        "SRC-claude-four-certs-20261031",
+        "SRC-claude-developer-guide-v11-ja-20261126",
+        "SRC-claude-docs-handle-tool-calls-20261031"
+      ],
       "usedFor": "12 月 7 日適用の分野番号を使い、誤答の条件を特定して解き直す手順。",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -67,7 +72,11 @@
     },
     {
       "contentId": "l0-exam-day/t1-read-the-scenario/slides.md",
-      "sourceRefs": ["SRC-claude-four-certs-20261031", "SRC-claude-docs-batch-20261031"],
+      "sourceRefs": [
+        "SRC-claude-four-certs-20261031",
+        "SRC-claude-docs-batch-20261031",
+        "SRC-claude-docs-streaming-20261031"
+      ],
       "usedFor": "実務の条件から選択肢を絞る。バッチを選ぶ例は期限切れの件を回収できる設定にする。",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -87,7 +96,10 @@
     },
     {
       "contentId": "l1-mock-exam/t1-take-mock-exam/slides.md",
-      "sourceRefs": ["SRC-claude-developer-guide-v11-20261118"],
+      "sourceRefs": [
+        "SRC-claude-developer-guide-v11-20261118",
+        "SRC-claude-docs-tool-errors-20261031"
+      ],
       "usedFor": "12 月 7 日適用ガイドの問題数と時間に合わせた自作模試の受け方。採点後に条件を変えて復習する手順は教材独自",
       "authorship": "summary",
       "reuse": "concept-reference",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m4-tools@6",
-  "contentHash": "97b1dfd1ec953d6899e7d3ce91e705cb7b52e8948519883c89300e4f77e28a90",
+  "unitId": "claude-developer-foundations/m4-tools@7",
+  "contentHash": "e66c102aa22e04775624fa5e62d08f2d52d1dfd44548923bf8f96a74aceb3711",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -23,7 +23,8 @@
       "sourceRefs": [
         "SRC-claude-docs-tool-use-20261031",
         "SRC-claude-docs-define-tools-20261031",
-        "SRC-claude-docs-handle-tool-calls-20261031"
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-server-tools-20261126"
       ],
       "usedFor": "自分で定義したツールは Claude が呼び出しを求めアプリが実行すること、tools の name・description・input_schema、stop_reason の tool_use と tool_use ブロック",
       "authorship": "summary",
@@ -34,7 +35,8 @@
       "contentId": "l1-tool-loop/t2-return-results/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-handle-tool-calls-20261031",
-        "SRC-claude-docs-tool-use-20261031"
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-stop-reasons-20261031"
       ],
       "usedFor": "tool_result を tool_use_id で結び、次の user の発言で返すこと、置く位置と並べ方、複数の呼び出しの結果をまとめること、end_turn まで繰り返すこととツールランナー",
       "authorship": "summary",
@@ -43,7 +45,10 @@
     },
     {
       "contentId": "l1-tool-loop/t3-return-errors/slides.md",
-      "sourceRefs": ["SRC-claude-docs-tool-errors-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-tool-errors-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031"
+      ],
       "usedFor": "ツールの失敗を is_error 付きの tool_result で返すこと、何が起き次に何をすればよいかを書くこと、正しくない呼び出しを返すと呼び直されること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -54,7 +59,8 @@
       "sourceRefs": [
         "SRC-claude-docs-tool-use-20261031",
         "SRC-claude-docs-handle-tool-calls-20261031",
-        "SRC-claude-docs-tool-errors-20261031"
+        "SRC-claude-docs-tool-errors-20261031",
+        "SRC-claude-docs-server-tools-20261126"
       ],
       "usedFor": "クライアントツールとサーバーツールの違い、Anthropic が形を決めたクライアントツール、サーバーツールのエラーを返す必要がないこと",
       "authorship": "summary",
@@ -101,7 +107,8 @@
       "contentId": "l2-tool-design/t3-strict/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-strict-tool-use-20261031",
-        "SRC-claude-docs-structured-considerations-20261031"
+        "SRC-claude-docs-structured-considerations-20261031",
+        "SRC-claude-docs-tool-choice-20261031"
       ],
       "usedFor": "strict: true で tool_use の input が input_schema どおりになること、スキーマの決まりが構造化出力と同じこと、構造化出力との違い",
       "authorship": "summary",
@@ -124,7 +131,8 @@
       "contentId": "l2-tool-design/t5-format-or-strict/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-structured-combined-20261031",
-        "SRC-claude-docs-strict-tool-use-20261031"
+        "SRC-claude-docs-strict-tool-use-20261031",
+        "SRC-claude-docs-structured-considerations-20261031"
       ],
       "usedFor": "構造化出力が答えの本文の形を、strict がツールの入力の形を決めること、書く場所の違い、同じリクエストで両方を使えること",
       "authorship": "summary",
@@ -148,7 +156,10 @@
     },
     {
       "contentId": "l3-results-and-approval/t1-shape-the-result/slides.md",
-      "sourceRefs": ["SRC-anthropic-writing-tools-20261031"],
+      "sourceRefs": [
+        "SRC-anthropic-writing-tools-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031"
+      ],
       "usedFor": "ツール結果の項目選択、名前、絞り込みと打ち切り",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -159,7 +170,8 @@
       "sourceRefs": [
         "SRC-claude-docs-handle-tool-calls-20261031",
         "SRC-claude-docs-tool-choice-20261031",
-        "SRC-anthropic-writing-tools-20261031"
+        "SRC-anthropic-writing-tools-20261031",
+        "SRC-claude-docs-define-tools-20261031"
       ],
       "usedFor": "無効な入力を特定し、次の行動を案内するエラー",
       "authorship": "summary",
@@ -173,7 +185,8 @@
         "SRC-claude-docs-tool-runner-20261126",
         "SRC-mcp-tools-spec-20260728",
         "SRC-claude-code-sdk-permissions-20261031",
-        "SRC-claude-managed-agent-permission-policies-20261126"
+        "SRC-claude-managed-agent-permission-policies-20261126",
+        "SRC-claude-docs-server-tools-20261126"
       ],
       "usedFor": "実行前の承認の位置、拒否時のツール結果と実行環境ごとの確認",
       "authorship": "summary",
@@ -182,7 +195,11 @@
     },
     {
       "contentId": "l3-results-and-approval/t4-tool-misuse/slides.md",
-      "sourceRefs": ["SRC-claude-docs-tool-troubleshooting-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-tool-troubleshooting-20261031",
+        "SRC-claude-docs-strict-tool-use-20261031",
+        "SRC-anthropic-writing-tools-20261031"
+      ],
       "usedFor": "ツールの誤用を説明・スキーマ・strict から直すこと、症状ごとの直し方",
       "authorship": "summary",
       "reuse": "concept-reference",

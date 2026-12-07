@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-choosing-start-20261031, SRC-claude-docs-choosing-model-20261031]
+sourceRefs: [SRC-claude-docs-choosing-start-20261031, SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-evals-20261031, SRC-anthropic-agent-evals-20261118]
 id: 7-1-2
 title: 評価のセットを作る
 takeaway: "候補のモデルは、自分の課題で作った評価のセットで比べます。"
