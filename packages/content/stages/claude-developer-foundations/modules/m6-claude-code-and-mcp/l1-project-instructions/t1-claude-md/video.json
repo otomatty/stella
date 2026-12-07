@@ -1,690 +1,271 @@
 {
   "schema": 2,
   "brief": {
-    "goal": "毎回伝えるプロジェクトの約束を、CLAUDE.md に書く短く具体的な文に直せる。",
-    "stuck": "前の会話で伝えた約束が次も通じると思い、同じ説明や訂正を繰り返してしまう。",
+    "goal": "注文サポートのリポジトリに、短く具体的な CLAUDE.md を書けます。",
+    "stuck": "会話が変わるたびに同じ約束を説明し直している。書いても「整えて」のような広い書き方では、守れたかを確かめられない。",
     "points": ["毎回効かせたいプロジェクトの約束は、CLAUDE.md に短く具体的に書きます。"],
     "leaveOut": [
-      "組織や個人向けのファイルの置き場所",
-      "フックの書き方とイベント",
-      "設定ファイルの優先順位",
-      "スキルやフォルダーごとの決まりの作り方",
-      "自動メモリーの内部の仕組み"
+      "CLAUDE.md を置く場所ごとの違いと読まれる順番",
+      "パスで絞るルールファイル",
+      "@ による別ファイルの取り込み",
+      "自動メモリーの保存場所と設定"
     ]
   },
-  "art": {
-    "learner-note": {
-      "prompt": "A young adult with short dark hair and a plain violet sweater holding a white note and a violet pencil, pausing to explain a correction. Simple facial features. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "test-list": {
-      "prompt": "A white clipboard with three empty blue checkboxes and a violet pencil alongside it, representing a checklist for testing project changes. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "project-folder": {
-      "prompt": "An open light grey project folder holding a few white document sheets with blue tabs. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "rule-note": {
-      "prompt": "One short white instruction sheet held by a blue clip, with two small violet circular bullet marks and generous blank space. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "kitchen-kit": {
-      "prompt": "A blue mixing bowl, a violet whisk and a neatly folded light grey cleaning cloth grouped together, representing utensils that must be washed after cooking. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "claude-reader": {
-      "prompt": "A friendly small robot with a rounded white body, blue accents and a dark screen face with a simple smile, attentively reading a short white instruction sheet held in both hands. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "auto-note": {
-      "prompt": "A friendly small robot with a rounded white body, blue accents and a dark screen face with a simple smile, using a violet pencil to update a small white notebook. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "choir-calendar": {
-      "prompt": "A blue calendar with blank white pages beside an open white choir music folder and a violet tuning fork. The music folder contains no musical notation. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    }
-  },
-  "boards": {
-    "goal": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "learner",
-          "label": "同じ説明",
-          "art": "learner-note",
-          "at": [1, 1]
-        },
-        {
-          "id": "test",
-          "label": "テストの手順",
-          "art": "test-list",
-          "at": [3, 1]
-        },
-        {
-          "id": "folder",
-          "label": "フォルダー",
-          "art": "project-folder",
-          "at": [5, 1]
-        },
-        {
-          "id": "rule",
-          "label": "短く具体的に",
-          "art": "rule-note",
-          "at": [5, 2]
-        }
-      ]
-    },
-    "kitchen": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "kit",
-          "label": "調理道具",
-          "art": "kitchen-kit",
-          "at": [1, 1]
-        },
-        {
-          "id": "rule",
-          "label": "片付けの約束",
-          "art": "rule-note",
-          "at": [3, 1]
-        },
-        {
-          "id": "reader",
-          "label": "使う人",
-          "art": "learner-note",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "read",
-          "from": "rule",
-          "to": "reader",
-          "label": "毎回読む"
-        }
-      ]
-    },
-    "file": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "folder",
-          "label": "プロジェクト",
-          "art": "project-folder",
-          "at": [1, 1]
-        },
-        {
-          "id": "rule",
-          "label": "指示ファイル",
-          "art": "rule-note",
-          "at": [3, 1]
-        },
-        {
-          "id": "claude",
-          "label": "Claude",
-          "art": "claude-reader",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "place",
-          "from": "folder",
-          "to": "rule",
-          "label": "直下に置く"
-        },
-        {
-          "id": "load",
-          "from": "rule",
-          "to": "claude",
-          "label": "会話の始め"
-        }
-      ]
-    },
-    "wording": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "vague",
-          "label": "コードを整えて",
-          "art": "rule-note",
-          "at": [1, 1]
-        },
-        {
-          "id": "indent",
-          "label": "インデント",
-          "art": "rule-note",
-          "at": [3, 1]
-        },
-        {
-          "id": "test",
-          "label": "テストの手順",
-          "art": "test-list",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "short": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "rule",
-          "label": "指示ファイル",
-          "art": "rule-note",
-          "at": [1, 1]
-        },
-        {
-          "id": "headings",
-          "label": "見出し",
-          "art": "rule-note",
-          "at": [3, 1]
-        },
-        {
-          "id": "bullets",
-          "label": "箇条書き",
-          "art": "rule-note",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "memory": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "human",
-          "label": "人が書く約束",
-          "art": "rule-note",
-          "at": [1, 1]
-        },
-        {
-          "id": "auto",
-          "label": "自動メモリー",
-          "art": "auto-note",
-          "at": [3, 1]
-        },
-        {
-          "id": "claude",
-          "label": "指示として読む",
-          "art": "claude-reader",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "choir": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "calendar",
-          "label": "合唱の練習日",
-          "art": "choir-calendar",
-          "at": [1, 1]
-        },
-        {
-          "id": "vague",
-          "label": "練習日を正しく",
-          "art": "rule-note",
-          "at": [3, 1]
-        },
-        {
-          "id": "specific",
-          "label": "毎週水曜日",
-          "art": "rule-note",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "uses": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "correction",
-          "label": "同じ訂正",
-          "art": "learner-note",
-          "at": [1, 1]
-        },
-        {
-          "id": "rule",
-          "label": "指示ファイル",
-          "art": "rule-note",
-          "at": [3, 1]
-        },
-        {
-          "id": "folder",
-          "label": "共有する約束",
-          "art": "project-folder",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "write",
-          "from": "correction",
-          "to": "rule",
-          "label": "書き足す"
-        },
-        {
-          "id": "share",
-          "from": "rule",
-          "to": "folder",
-          "label": "共有する"
-        }
-      ]
-    }
-  },
+  "summary": [
+    "毎回効かせたい約束は、CLAUDE.md に書く",
+    "確かめられる形で、短く書く",
+    "自動メモリーは、Claude が覚える記録"
+  ],
   "scenes": [
     {
-      "id": "goal",
-      "kind": "board",
-      "role": "goal",
-      "title": "毎回の説明を約束に",
-      "board": "goal",
-      "beats": [
-        {
-          "say": "新しい会話のたびに、同じ説明を繰り返していました。",
-          "show": ["learner"]
-        },
-        {
-          "say": "テストの手順も、毎回伝えたい約束です。",
-          "show": ["test"]
-        },
-        {
-          "say": "フォルダーの決まりも、繰り返し説明しています。",
-          "show": ["folder"]
-        },
-        {
-          "say": "毎回効かせたい約束を、短く具体的に書きましょう。",
-          "show": ["rule"],
-          "pulse": ["rule"]
-        }
-      ]
-    },
-    {
-      "id": "kitchen-note",
-      "kind": "board",
+      "id": "again",
+      "kind": "motion",
+      "motion": "local:again",
+      "title": "同じ約束を毎回伝える",
       "role": "example",
-      "title": "片付けの約束を残す",
-      "board": "kitchen",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "Each Claude Code session begins with a fresh context window."
+        }
+      ],
       "beats": [
         {
-          "say": "共同の台所で、片付けの約束を伝える場面です。",
-          "show": ["kit"]
+          "say": "注文サポートの開発に、Claude Code を使っています。"
         },
         {
-          "say": "使う人が変わるたびに、道具を洗うよう頼んでいました。",
-          "show": ["reader"]
+          "say": "きのうの会話では、テストの走らせ方を伝えました。"
         },
         {
-          "say": "そこで、使った道具を洗うと短いメモに書きます。",
-          "show": ["rule"],
-          "tag": {
-            "rule": "使ったら洗う"
-          }
+          "say": "きょうは新しい会話なので、同じことをもう一度伝えています。"
         },
         {
-          "say": "毎回読めるメモがあれば、同じ約束を伝えやすいでしょう。",
-          "show": ["read"],
-          "travel": {
-            "along": ["read"],
-            "icon": "read"
-          }
+          "say": "この約束を、毎回伝えなくても守ってもらいたいと思います。"
+        },
+        {
+          "say": "どう書けばよいでしょうか。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "project-file",
-      "kind": "board",
+      "id": "write",
+      "kind": "motion",
+      "motion": "local:write",
+      "title": "約束のファイルを書く",
       "role": "syntax",
-      "title": "毎回読む指示のファイル",
-      "board": "file",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "A project CLAUDE.md can be stored in either ./CLAUDE.md or ./.claude/CLAUDE.md."
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "“API handlers live in src/api/handlers/” instead of “Keep files organized”"
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "“Run npm test before committing” instead of “Test your changes”"
+        }
+      ],
       "beats": [
         {
-          "say": "この約束を書くファイルが、CLAUDE.md です。",
-          "speech": "この約束を書くファイルが、クロードドットエムディーです。",
+          "say": "リポジトリの直下に、約束を書くファイルを置きます。"
+        },
+        {
+          "say": "中には、毎回伝えたい約束を書きます。"
+        },
+        {
+          "say": "テストの走らせ方は、コマンドのまま書きます。"
+        },
+        {
+          "say": "フォルダーの決まりも、置き場所まで書きます。"
+        },
+        {
+          "say": "この約束のファイルを、CLAUDE.md と呼びます。",
           "term": {
             "text": "CLAUDE.md",
-            "note": "毎回読み込まれる指示"
+            "note": "プロジェクトの指示"
           }
-        },
-        {
-          "say": "プロジェクトの直下に置いて、チームで共有します。",
-          "show": ["folder", "rule", "place"],
-          "travel": {
-            "along": ["place"],
-            "icon": "file"
-          }
-        },
-        {
-          "say": "中に書くのは、人が決めた指示や決まりです。",
-          "pulse": ["rule"],
-          "tag": {
-            "rule": "人が書く"
-          }
-        },
-        {
-          "say": "Claude Code は、会話の始まりに毎回読み込みます。",
-          "speech": "クロードコードは、会話の始まりに毎回読み込みます。",
-          "show": ["claude", "load"],
-          "pulse": ["claude"],
-          "travel": {
-            "along": ["load"],
-            "icon": "read"
-          }
-        },
-        {
-          "say": "毎回伝える約束を、このファイルに集めましょう。",
-          "pulse": ["rule"]
         }
       ]
     },
     {
-      "id": "checkable-wording",
-      "kind": "board",
-      "role": "syntax",
-      "title": "確かめられる文にする",
-      "board": "wording",
+      "id": "reads",
+      "kind": "motion",
+      "motion": "local:reads",
+      "title": "会話のたびに読まれる",
+      "role": "explain",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "You write these files in plain text; Claude reads them at the start of every session."
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "Each Claude Code session begins with a fresh context window."
+        }
+      ],
       "beats": [
         {
-          "say": "「コードを整えて」だけでは、整え方が分かりません。",
-          "show": ["vague"],
-          "mark": [
-            {
-              "on": "vague",
-              "kind": "question"
-            }
-          ]
+          "say": "新しい会話を始めるたびに、このファイルが読み込まれます。"
         },
         {
-          "say": "たとえば、行の先頭の空白まで指定します。",
-          "show": ["indent"]
+          "say": "きのうの会話にも、あしたの会話にも、同じ約束が届きます。"
         },
         {
-          "say": "テストなら、いつ何を実行するかが必要です。",
-          "show": ["test"]
-        },
-        {
-          "say": "できたか確かめられる言葉に、書き直しましょう。",
-          "pulse": ["indent", "test"]
+          "say": "テストの走らせ方を、伝え直す必要はありません。"
         }
       ]
     },
     {
-      "id": "concrete-rules",
-      "kind": "board",
-      "role": "apply",
-      "title": "空白とテストを指定する",
-      "board": "wording",
-      "beats": [
-        {
-          "say": "行の先頭は、空白二文字と具体的に指定します。",
-          "tag": {
-            "indent": "空白二文字"
-          },
-          "pulse": ["indent"]
-        },
-        {
-          "say": "これなら、コードの字下げと照らせる約束です。",
-          "mark": [
-            {
-              "on": "indent",
-              "kind": "check"
-            }
-          ]
-        },
-        {
-          "say": "テストの約束には、コミットの前とタイミングを書きましょう。",
-          "tag": {
-            "test": "コミット前"
-          },
-          "pulse": ["test"]
-        },
-        {
-          "say": "そこで npm test を走らせると指定します。",
-          "speech": "そこでエヌピーエムテストを走らせると指定します。",
-          "tag": {
-            "test": "npm test"
-          }
-        },
-        {
-          "say": "いつ何を実行するかが分かる、具体的な指示です。",
-          "mark": [
-            {
-              "on": "test",
-              "kind": "check"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "short-file",
-      "kind": "board",
-      "role": "apply",
-      "title": "短く整理して残す",
-      "board": "short",
-      "beats": [
-        {
-          "say": "一つのファイルは、二百行より短くまとめます。",
-          "show": ["rule"],
-          "tag": {
-            "rule": "二百行未満"
-          }
-        },
-        {
-          "say": "長い指示ほど、守られにくくなるためです。",
-          "pulse": ["rule"]
-        },
-        {
-          "say": "見出しで分け、約束を箇条書きにしましょう。",
-          "show": ["headings"],
-          "term": {
-            "text": "箇条書き",
-            "ruby": "かじょうがき",
-            "note": "項目を分けて並べる書き方"
-          }
-        },
-        {
-          "say": "一つずつ分けて書くと、約束を見直しやすくなります。",
-          "show": ["bullets"],
-          "pulse": ["bullets"]
-        }
-      ]
-    },
-    {
-      "id": "memory-difference",
-      "kind": "board",
+      "id": "concrete",
+      "kind": "motion",
+      "motion": "local:concrete",
+      "title": "確かめられる書き方",
       "role": "note",
-      "title": "人の指示と覚えたこと",
-      "board": "memory",
-      "beats": [
+      "sources": [
         {
-          "say": "CLAUDE.md の約束は、人が書く指示です。",
-          "speech": "クロードドットエムディーの約束は、人が書く指示です。",
-          "show": ["human"]
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "“Use 2-space indentation” instead of “Format code properly”"
         },
         {
-          "say": "自動メモリーでは、Claude が訂正から覚えます。",
-          "speech": "自動メモリーでは、クロードが訂正から覚えます。",
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "Size: target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence."
+        }
+      ],
+      "beats": [
+        {
+          "say": "「コードを整える」とだけ書くと、守れたか確かめられません。"
+        },
+        {
+          "say": "「インデントは 2 文字の空白」なら、見て確かめられます。",
+          "speech": "「インデントは二文字の空白」なら、見て確かめられます。"
+        },
+        {
+          "say": "ファイルは、200 行より短く保ちます。",
+          "speech": "ファイルは、二百行より短く保ちます。"
+        },
+        {
+          "say": "長いと、コンテキストを多く使い、守られにくくなります。"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "kind": "motion",
+      "motion": "local:memory",
+      "title": "もう一つの覚え方",
+      "role": "explain",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "CLAUDE.md files: instructions you write to give Claude persistent context."
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "Auto memory: notes Claude writes itself based on your corrections and preferences"
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "aren’t enforced configuration. To block an action regardless of what Claude decides, use a PreToolUse hook instead."
+        }
+      ],
+      "beats": [
+        {
+          "say": "CLAUDE.md は、人が書く指示と決まりです。"
+        },
+        {
+          "say": "Claude が、直されたことから覚える記録もあります。"
+        },
+        {
+          "say": "この記録を、自動メモリーと呼びます。",
           "term": {
             "text": "自動メモリー",
-            "ruby": "じどうメモリー",
-            "note": "訂正や傾向から覚えたこと"
+            "ruby": "じどうめもりー",
+            "note": "Claude が覚える記録"
           }
         },
         {
-          "say": "こちらに残るのは、直されたことや覚えた傾向です。",
-          "show": ["auto"],
-          "pulse": ["auto"]
+          "say": "どちらも、指示として読まれるだけで、必ず守られる設定ではありません。"
         },
         {
-          "say": "どちらも、指示として読まれます。",
-          "show": ["claude"],
-          "pulse": ["human", "auto"]
-        },
-        {
-          "say": "必ず守られる設定だとは考えないでください。",
-          "pulse": ["claude"],
-          "tag": {
-            "claude": "保証ではない"
-          }
+          "say": "必ず守らせたい処理には、別の仕組みを使います。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "choir-quiz",
-      "kind": "board",
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "毎回忘れるテスト",
       "role": "quiz",
-      "title": "練習日の約束を選ぶ",
-      "board": "choir",
-      "think": 8,
+      "sources": [
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "“Run npm test before committing” instead of “Test your changes”"
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "“Use 2-space indentation” instead of “Format code properly”"
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "Claude treats CLAUDE.md files and auto memory as context. They aren’t enforced configuration."
+        }
+      ],
       "beats": [
         {
-          "say": "合唱の予定表を作るプロジェクトで考えます。",
-          "show": ["calendar"]
+          "say": "新しい会話のたびに、コミット前のテストが抜けています。"
         },
         {
-          "say": "毎週水曜日が練習日という決まりです。",
-          "tag": {
-            "calendar": "毎週水曜日"
-          }
+          "say": "CLAUDE.md に約束を書いて、防ぎたいと思います。"
         },
         {
-          "say": "一つ目には、練習日を正しく書くよう指示しました。",
-          "show": ["vague"],
-          "tag": {
-            "vague": "一つ目"
-          }
-        },
-        {
-          "say": "二つ目には、練習日は毎週水曜日と書いています。",
-          "show": ["specific"],
-          "tag": {
-            "specific": "二つ目"
-          }
-        },
-        {
-          "say": "毎回読む約束として、確かめやすいのはどちらでしょうか。",
-          "mark": [
-            {
-              "on": "vague",
-              "kind": "question"
-            },
-            {
-              "on": "specific",
-              "kind": "question"
-            }
-          ],
-          "pulse": ["vague", "specific"]
+          "say": "最も適切な書き方は、どれでしょうか。"
         }
-      ]
+      ],
+      "think": 10
     },
     {
-      "id": "choir-answer",
-      "kind": "board",
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "title": "コマンドまで書く",
       "role": "answer",
-      "title": "曜日を書いた約束",
-      "board": "choir",
-      "beats": [
+      "sources": [
         {
-          "say": "答えは、毎週水曜日と書いた二つ目の約束です。",
-          "mark": [
-            {
-              "on": "vague",
-              "kind": "cross"
-            },
-            {
-              "on": "specific",
-              "kind": "check"
-            }
-          ],
-          "pulse": ["specific"]
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "“Run npm test before committing” instead of “Test your changes”"
         },
         {
-          "say": "曜日まで指定すると、予定表と照らして確かめられます。",
-          "pulse": ["calendar", "specific"]
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "“Use 2-space indentation” instead of “Format code properly”"
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "Claude treats CLAUDE.md files and auto memory as context. They aren’t enforced configuration."
         }
-      ]
-    },
-    {
-      "id": "choir-reason",
-      "kind": "board",
-      "role": "explain",
-      "title": "正しいの中身を示す",
-      "board": "choir",
+      ],
       "beats": [
         {
-          "say": "一つ目では、正しい曜日が書かれていません。",
-          "pulse": ["vague"],
-          "tag": {
-            "vague": "何曜日"
-          }
+          "say": "答えは B です。"
         },
         {
-          "say": "二つ目には、水曜日という判断の基準があります。",
-          "pulse": ["specific"],
-          "tag": {
-            "specific": "曜日を指定"
-          }
+          "say": "コマンドまで書いてあるので、守れたかを確かめられます。"
         },
         {
-          "say": "毎週という頻度も、予定表を作るときの約束です。",
-          "pulse": ["calendar"],
-          "tag": {
-            "calendar": "毎週"
-          }
+          "say": "A は、何をどこまでするかが分からないので違います。"
         },
         {
-          "say": "こうした約束を、CLAUDE.md に短く書きましょう。",
-          "speech": "こうした約束を、クロードドットエムディーに短く書きましょう。",
-          "pulse": ["specific"],
-          "tag": {
-            "specific": "短く具体的に"
-          }
-        }
-      ]
-    },
-    {
-      "id": "use-corrections",
-      "kind": "board",
-      "role": "usage",
-      "title": "繰り返す訂正を書き足す",
-      "board": "uses",
-      "beats": [
-        {
-          "say": "同じ訂正をまた入力したときが、書き足すタイミングです。",
-          "show": ["correction"]
-        },
-        {
-          "say": "毎回必要な約束を、CLAUDE.md に残します。",
-          "speech": "毎回必要な約束を、クロードドットエムディーに残します。",
-          "show": ["rule", "write"],
-          "travel": {
-            "along": ["write"],
-            "icon": "write"
-          }
-        },
-        {
-          "say": "チームで共有する約束は、ときどき見直しましょう。",
-          "show": ["folder", "share"],
-          "travel": {
-            "along": ["share"],
-            "icon": "file"
-          }
-        },
-        {
-          "say": "毎回効かせたい約束は、短く具体的に書きます。",
-          "pulse": ["rule"],
-          "tag": {
-            "rule": "短く具体的に"
-          }
+          "say": "C は、心がけだけで確かめられないので違います。"
         }
       ]
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "f09b6b436ab7aaf7810eba87924687e8dfca4416785e9e285f10b1bc1514411a"
+    "sayHash": "3a124f9e16a45134d39dee62534e01573729227c7c5449b02b352b7f6ee5dc76"
   }
 }
