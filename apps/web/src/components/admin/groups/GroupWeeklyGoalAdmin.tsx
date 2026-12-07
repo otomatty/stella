@@ -1,5 +1,5 @@
 import type { AdminGroupWeeklyGoal } from "@stella/shared/groups/types";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Notice } from "@/components/common/Notice";
 import { Badge } from "@/components/ui/badge";
@@ -29,7 +29,11 @@ import {
   type GroupRequest,
   setAdminGroupWeeklyGoal,
 } from "@/lib/admin-groups-api";
-import { formatGoalWeek, isWeeklyGoalTarget } from "@/lib/group-weekly-goal";
+import {
+  createGoalResponseGate,
+  formatGoalWeek,
+  isWeeklyGoalTarget,
+} from "@/lib/group-weekly-goal";
 
 export function GroupWeeklyGoalAdmin({
   request,
@@ -44,40 +48,43 @@ export function GroupWeeklyGoalAdmin({
   const [value, setValue] = useState("");
   const [saving, setSaving] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const latest = useRef(0);
+  const [gate] = useState(() => createGoalResponseGate());
   const valueSynced = useRef(false);
   const mountedKey = useRef(refreshKey);
+  const savingRef = useRef(false);
+  const refreshPending = useRef(false);
+  const refreshAbort = useRef<AbortController | null>(null);
   const target = Number(value);
   const valid = isWeeklyGoalTarget(target);
 
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
-    const seq = ++latest.current;
+    const ticket = gate.start();
     void getAdminGroupWeeklyGoal(request, signal).then(
       (data) => {
-        if (signal.aborted || seq !== latest.current) return;
+        if (signal.aborted || !gate.accept(ticket)) return;
         setGoal(data);
         setValue(data.target === null ? "" : String(data.target));
         valueSynced.current = true;
       },
       () => {
-        if (!signal.aborted && seq === latest.current) setGoal(null);
+        if (!signal.aborted && gate.acceptFailure(ticket)) setGoal(null);
       },
     );
     return () => controller.abort();
-  }, [request]);
+  }, [request, gate]);
 
-  // 外から件数の取り直しを頼まれたとき。入力欄には触れず、失敗しても今の表示を残す。
-  useEffect(() => {
-    if (mountedKey.current === refreshKey) return;
-    mountedKey.current = refreshKey;
+  // 件数の取り直し。入力欄には触れず、失敗しても今の表示を残す。
+  const refresh = useCallback(() => {
+    refreshAbort.current?.abort();
     const controller = new AbortController();
+    refreshAbort.current = controller;
     const { signal } = controller;
-    const seq = ++latest.current;
+    const ticket = gate.start();
     void getAdminGroupWeeklyGoal(request, signal).then(
       (data) => {
-        if (signal.aborted || seq !== latest.current) return;
+        if (signal.aborted || !gate.accept(ticket)) return;
         setGoal(data);
         if (!valueSynced.current) {
           setValue(data.target === null ? "" : String(data.target));
@@ -88,26 +95,42 @@ export function GroupWeeklyGoalAdmin({
         // 失敗しても今の表示を残す。
       },
     );
-    return () => controller.abort();
-  }, [refreshKey, request]);
+  }, [request, gate]);
+
+  // 外から取り直しを頼まれたとき。保存中は始めず、保存が終わってから 1 回行う。
+  useEffect(() => {
+    if (mountedKey.current === refreshKey) return;
+    mountedKey.current = refreshKey;
+    if (savingRef.current) {
+      refreshPending.current = true;
+      return;
+    }
+    refresh();
+  }, [refreshKey, refresh]);
+
+  useEffect(() => () => refreshAbort.current?.abort(), []);
 
   async function save(target: number | null) {
-    if (saving || (target !== null && !isWeeklyGoalTarget(target))) return;
+    if (savingRef.current || (target !== null && !isWeeklyGoalTarget(target))) return;
+    savingRef.current = true;
     setSaving(true);
-    const seq = ++latest.current;
     try {
       const data = await setAdminGroupWeeklyGoal(request, target);
-      if (seq === latest.current) {
-        setGoal(data);
-        setValue(data.target === null ? "" : String(data.target));
-        valueSynced.current = true;
-      }
+      gate.acceptSave();
+      setGoal(data);
+      setValue(data.target === null ? "" : String(data.target));
+      valueSynced.current = true;
       setConfirmOpen(false);
       toast.success(target === null ? "週次目標を解除しました" : "週次目標を保存しました");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "週次目標を更新できませんでした");
     } finally {
+      savingRef.current = false;
       setSaving(false);
+      if (refreshPending.current) {
+        refreshPending.current = false;
+        refresh();
+      }
     }
   }
 
