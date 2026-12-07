@@ -60,7 +60,7 @@
     },
     {
       "id": "read-outer-wing",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "返す関数から外側の棟を読む",
       "sources": [
@@ -77,69 +77,33 @@
           "quote": "A closure is the combination of a function and the lexical environment within which that function was declared. This environment consists of any variables that were in-scope at the time the closure was created."
         }
       ],
-      "code": [
-        "function makeShelfStamp(wing: string): (shelfNo: number) => string {",
-        "  return (shelfNo) => `${wing}-${shelfNo}`;",
-        "}",
-        "const west = makeShelfStamp(\"西\");"
-      ],
-      "show": [3],
-      "panel": {
-        "kind": "values",
-        "items": ["wing"]
-      },
       "beats": [
         {
-          "say": "棟は外側の関数を呼ぶときに渡します。",
-          "part": {
-            "line": 3,
-            "text": "\"西\""
-          }
+          "say": "棟は外側の関数を呼ぶときに渡します。"
         },
         {
           "say": "外側の引数 wing に西が入ります。",
-          "speech": "外側の引数ウィングに西が入ります。",
-          "part": {
-            "line": 0,
-            "text": "wing: string"
-          },
-          "type": [0, 2],
-          "set": {
-            "wing": "\"西\""
-          }
+          "speech": "外側の引数ウィングに西が入ります。"
         },
         {
-          "say": "棚番号は返した関数の引数です。",
-          "part": {
-            "line": 0,
-            "text": "(shelfNo: number)"
-          }
+          "say": "棚番号は返した関数の引数です。"
         },
         {
-          "say": "返す関数は、外側の引数を読みます。",
-          "part": {
-            "line": 1,
-            "text": "${wing}"
-          },
-          "type": [1]
+          "say": "返す関数は、外側の引数を読みます。"
         },
         {
           "say": "関数が返ったあとも、作ったときの wing を読めます。",
-          "speech": "関数が返ったあとも、作ったときのウィングを読めます。",
-          "part": {
-            "line": 3,
-            "text": "west"
-          }
+          "speech": "関数が返ったあとも、作ったときのウィングを読めます。"
         },
         {
           "say": "関数と、作られた場所の環境を合わせてクロージャと呼びます。",
-          "focus": [0, 1],
           "term": {
             "text": "クロージャ",
             "note": "関数と作られた場所の環境"
           }
         }
-      ]
+      ],
+      "motion": "local:stamp-build"
     },
     {
       "id": "choose-west-stamp-quiz",
@@ -264,7 +228,7 @@
     },
     {
       "id": "trace-west-three",
-      "kind": "code",
+      "kind": "motion",
       "role": "explain",
       "title": "西棟の関数に棚番号3を渡す",
       "sources": [
@@ -281,72 +245,32 @@
           "quote": "式の挿入は${式}のように書きます。\nconst count = 10;\nconsole.log(`現在、${count}名が見ています。`);\n現在、10名が見ています。"
         }
       ],
-      "code": [
-        "function makeShelfStamp(wing: string): (shelfNo: number) => string {",
-        "  return (shelfNo) => `${wing}-${shelfNo}`;",
-        "}",
-        "const west = makeShelfStamp(\"西\");",
-        "console.log(west(3));"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["wing", "shelfNo", "戻り値"]
-      },
       "beats": [
         {
-          "say": "西棟用の関数を取り出します。",
-          "part": {
-            "line": 3,
-            "text": "makeShelfStamp(\"西\")"
-          },
-          "set": {
-            "wing": "\"西\""
-          }
+          "say": "西棟用の関数を取り出します。"
         },
         {
           "say": "west に棚番号の 3 を渡します。",
-          "speech": "ウェストに棚番号のさんを渡します。",
-          "part": {
-            "line": 4,
-            "text": "west(3)"
-          }
+          "speech": "ウェストに棚番号のさんを渡します。"
         },
         {
           "say": "3 は返した関数の shelfNo に入ります。",
-          "speech": "さんは返した関数のシェルフナンバーに入ります。",
-          "part": {
-            "line": 1,
-            "text": "(shelfNo)"
-          },
-          "set": {
-            "shelfNo": "3"
-          }
+          "speech": "さんは返した関数のシェルフナンバーに入ります。"
         },
         {
           "say": "棟の値は外側の wing から読みます。",
-          "speech": "棟の値は外側のウィングから読みます。",
-          "part": {
-            "line": 1,
-            "text": "${wing}"
-          }
+          "speech": "棟の値は外側のウィングから読みます。"
         },
         {
           "say": "西-3 が棚札の文字列として返ります。",
-          "speech": "にしハイフンさんが棚札の文字列として返ります。",
-          "part": {
-            "line": 1,
-            "text": "`${wing}-${shelfNo}`"
-          },
-          "set": {
-            "戻り値": "\"西-3\""
-          }
+          "speech": "にしハイフンさんが棚札の文字列として返ります。"
         }
-      ]
+      ],
+      "motion": "local:stamp-call"
     },
     {
       "id": "west-stamp-results",
-      "kind": "code",
+      "kind": "motion",
       "role": "apply",
       "title": "同じ西棟の関数で二つの棚札を作る",
       "sources": [
@@ -363,81 +287,27 @@
           "quote": "式の挿入は${式}のように書きます。\nconst count = 10;\nconsole.log(`現在、${count}名が見ています。`);\n現在、10名が見ています。"
         }
       ],
-      "code": [
-        "function makeShelfStamp(wing: string): (shelfNo: number) => string {",
-        "  return (shelfNo) => `${wing}-${shelfNo}`;",
-        "}",
-        "const west = makeShelfStamp(\"西\");",
-        "console.log(west(3));",
-        "console.log(west(8));"
-      ],
-      "show": [0, 1, 2, 3],
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "makeShelfStamp(\"西\")",
-            "result": "西棟用の関数"
-          },
-          {
-            "call": "west(3)",
-            "result": "西-3"
-          },
-          {
-            "call": "west(8)",
-            "result": "西-8"
-          }
-        ]
-      },
       "beats": [
         {
-          "say": "外側の関数を呼ぶと、西棟用の関数が返ります。",
-          "part": {
-            "line": 3,
-            "text": "makeShelfStamp(\"西\")"
-          },
-          "row": [0]
+          "say": "外側の関数を呼ぶと、西棟用の関数が返ります。"
         },
         {
           "say": "棚番号の 3 を渡すと、西-3 が返ります。",
-          "speech": "棚番号のさんを渡すと、にしハイフンさんが返ります。",
-          "part": {
-            "line": 4,
-            "text": "west(3)"
-          },
-          "type": [4],
-          "row": [1]
+          "speech": "棚番号のさんを渡すと、にしハイフンさんが返ります。"
         },
         {
           "say": "次の棚番号は 8 です。",
-          "speech": "次の棚番号ははちです。",
-          "part": {
-            "line": 5,
-            "text": "8"
-          },
-          "type": [5]
+          "speech": "次の棚番号ははちです。"
         },
         {
-          "say": "棟の値は同じ西を使います。",
-          "part": {
-            "line": 1,
-            "text": "${wing}"
-          }
+          "say": "棟の値は同じ西を使います。"
         },
         {
           "say": "今度は西-8 が返ります。",
-          "speech": "今度はにしハイフンはちが返ります。",
-          "part": {
-            "line": 5,
-            "text": "west(8)"
-          },
-          "row": [2]
+          "speech": "今度はにしハイフンはちが返ります。"
         }
-      ]
+      ],
+      "motion": "local:stamp-again"
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "bbfd34f3ce4af2c54f44ec6a361257cf1449e153363d2160367454e54d9e4ead"
-  }
+  ]
 }
