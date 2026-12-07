@@ -21,6 +21,20 @@
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-constrain-variables/t3-object-constraint/video.json",
+      "environmentRef": "ts-test-02@1",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics-type-parameter-constraint",
+        "SRC-typescriptbook-values-types-variables-intersection",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-object-difference-among-object-and-object"
+      ],
+      "usedFor": "型引数をオブジェクトに限る書き方と、足した項目を交差型で戻り値の型に書くことを、動画の例で言う",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
     }
   ]
 }

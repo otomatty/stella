@@ -71,8 +71,8 @@
           "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
-          "quote": "const person = { name: \"Bob\", age: 25 };"
+          "ref": "SRC-typescriptbook-values-types-variables-object-difference-among-object-and-object",
+          "quote": "object型はオブジェクトだけが代入できる型です。JavaScriptの値はプリミティブ型かオブジェクトの2つに大分されるので、object型はプリミティブ型が代入できない型とも言えます。"
         }
       ],
       "beats": [

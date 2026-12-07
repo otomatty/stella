@@ -2063,6 +2063,23 @@
       }
     },
     {
+      "id": "SRC-typescriptbook-values-types-variables-object-difference-among-object-and-object",
+      "title": "サバイバルTypeScript: object、Object、{}の違い (difference-among-object-and-object)",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/difference-among-object-and-object",
+      "section": "/reference/values-types-variables/object/difference-among-object-and-object",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-07",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
       "title": "サバイバルTypeScript: 配列の型 (type-annotation-of-array)",
       "publisher": "サバイバルTypeScript",
