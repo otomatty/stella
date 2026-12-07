@@ -55,10 +55,6 @@
         },
         {
           "ref": "SRC-typescriptbook-statements-unknown",
-          "quote": "一方、unknown型の値は具体的な型へ代入できません。"
-        },
-        {
-          "ref": "SRC-typescriptbook-statements-unknown",
           "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
         }
       ],
@@ -69,8 +65,7 @@
         "}",
         "const book: Book = { id: 1, title: \"星の庭\" };",
         "const back = carryUnknown(book);",
-        "console.log(back.title);",
-        "const same: Book = back;"
+        "console.log(back.title);"
       ],
       "show": [0],
       "beats": [
@@ -80,27 +75,12 @@
           "type": [1, 2, 3]
         },
         {
-          "say": "本を入れて、袋から取り出します。",
-          "type": [4, 5]
-        },
-        {
           "say": "取り出した値の title を読むと、コンパイルエラーになります。",
           "speech": "取り出した値のタイトルを読むと、コンパイルエラーになります。",
-          "type": [6],
+          "type": [4, 5, 6],
           "mark": [
             {
               "line": 6,
-              "kind": "cross"
-            }
-          ]
-        },
-        {
-          "say": "Book の変数に入れても、コンパイルエラーになります。",
-          "speech": "ブックの変数に入れても、コンパイルエラーになります。",
-          "type": [7],
-          "mark": [
-            {
-              "line": 7,
               "kind": "cross"
             }
           ]
@@ -139,13 +119,7 @@
           "say": "本を入れると、札は本の種類になります。"
         },
         {
-          "say": "取り出すと、元の本のまま出てきます。"
-        },
-        {
           "say": "会員証を入れると、札は会員証の種類に替わります。"
-        },
-        {
-          "say": "袋そのものは同じで、札だけが替わります。"
         }
       ],
       "motion": "local:bag-tag-story"
@@ -237,10 +211,6 @@
         {
           "say": "T で受けた kept の型は、Book です。",
           "speech": "ティーで受けたケプトの型は、ブックです。"
-        },
-        {
-          "say": "kept の title は、そのまま読めます。",
-          "speech": "ケプトのタイトルは、そのまま読めます。"
         },
         {
           "say": "Book の変数にも、そのまま入れられます。",
