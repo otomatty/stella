@@ -7029,7 +7029,7 @@
       "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
       "quoteHash": "0f19b11f12468eac4d4ca28109325ca74a528a517f12937d3e8d4a3b4c7ff63a",
-      "checkedAt": "2026-12-07T17:09:24.393Z",
+      "checkedAt": "2026-12-07T17:10:46.196Z",
       "method": "browser",
       "result": "found"
     },
@@ -7085,7 +7085,7 @@
       "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
       "quoteHash": "a5fd38c829d048f81b98bd6cdbad658ea2e1f027d5171d79d2a1ba587bd137e0",
-      "checkedAt": "2026-12-07T17:09:24.394Z",
+      "checkedAt": "2026-12-07T17:10:46.197Z",
       "method": "browser",
       "result": "found"
     },
@@ -7101,7 +7101,7 @@
       "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
       "quoteHash": "bae18203549694653894d72e9d5a7f5fa8fdfbe55c525c1639f281b5058f7e40",
-      "checkedAt": "2026-12-07T17:09:24.394Z",
+      "checkedAt": "2026-12-07T17:10:46.197Z",
       "method": "browser",
       "result": "found"
     },
@@ -8476,6 +8476,14 @@
     {
       "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/index-signature",
+      "quoteHash": "688cd205cd753efc4243fc8febaa0a75bb2d065ea90782968ff46b745a06da4a",
+      "checkedAt": "2026-12-07T17:10:46.028Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/index-signature",
       "quoteHash": "8c5984c2f9a14d5cdf5c0f6eca1952bf4ed7111e6caedb553c995ef093d4618e",
       "checkedAt": "2026-12-07T05:51:39.291Z",
       "method": "browser",
@@ -8485,7 +8493,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/index-signature",
       "quoteHash": "8e6f6c1c16923434abf9d7464ccc50447317681d6bd590b593a440d0beada8ee",
-      "checkedAt": "2026-12-07T17:09:24.497Z",
+      "checkedAt": "2026-12-07T17:10:46.027Z",
       "method": "browser",
       "result": "found"
     },
@@ -8525,7 +8533,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/index-signature",
       "quoteHash": "d9ad98e59bad23b8ed6cb0f2fb2648a3c968a027743ccd55515ef4e97557b8a2",
-      "checkedAt": "2026-12-07T17:09:24.498Z",
+      "checkedAt": "2026-12-07T17:10:46.029Z",
       "method": "browser",
       "result": "found"
     },
@@ -8541,7 +8549,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/index-signature",
       "quoteHash": "e76c09ea0b81a0bbed616ade028dfbf432bce22a5b54b67befdf84c82fe00c70",
-      "checkedAt": "2026-12-07T17:09:24.497Z",
+      "checkedAt": "2026-12-07T17:10:46.028Z",
       "method": "browser",
       "result": "found"
     },
@@ -8589,7 +8597,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/optional-chaining",
       "quoteHash": "2d4e37103f019e784df85a75fbc7dcb98a3d31de9f15a9238fec9f749e32dc71",
-      "checkedAt": "2026-12-07T17:09:24.358Z",
+      "checkedAt": "2026-12-07T17:10:46.308Z",
       "method": "browser",
       "result": "found"
     },
@@ -28814,8 +28822,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t1-record-string/video.json",
       "scene": "read-missing",
-      "contentHash": "eb795164fc729ab3799f50fe5a63289f8a6310cf3c76c7ff990dd1e858551f51",
-      "checkedAt": "2026-12-07T17:09:35.446Z",
+      "contentHash": "755e65c9715899ccf46ac6f54dc0795f9a5610a4c5249280d3292a33b2a693af",
+      "checkedAt": "2026-12-07T17:10:55.447Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -28823,8 +28831,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t1-record-string/video.json",
       "scene": "read-missing-answer",
-      "contentHash": "b4a7cb0d51c6c8f5fa1e7bae095c39b43458831f6300358f506f5896e232b99f",
-      "checkedAt": "2026-12-07T17:09:50.893Z",
+      "contentHash": "3b25ae3ba29afa5c60b3d183cd08d08752ac98594d99278d7ae3bfbff50f6bb8",
+      "checkedAt": "2026-12-07T17:11:12.077Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -28832,8 +28840,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t1-record-string/video.json",
       "scene": "read-missing-quiz",
-      "contentHash": "7e8c9a23deae25b540231103dd410227ef62a4636240356842edca95e1dffed8",
-      "checkedAt": "2026-12-07T17:09:45.497Z",
+      "contentHash": "2046f34063e8fa4cd441c6c5f870ca79cd0b1db0e6803261d23a3519dea243d4",
+      "checkedAt": "2026-12-07T17:11:06.130Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -28841,16 +28849,11 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t1-record-string/video.json",
       "scene": "same-shape",
-      "contentHash": "7afed6ff4078b79b9fa71704e656159f8f389a33936949bd0e3a98ae3000cc78",
-      "checkedAt": "2026-12-07T17:09:24.633Z",
+      "contentHash": "0245df2b0e284f6567f3b98fb939e5b4e26021d5ddf2fc51076a415526f2016f",
+      "checkedAt": "2026-12-07T17:10:46.430Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "インデックス型は { [name: string]: number } と書く",
-          "reason": "sources と previousSources の引用にはインデックス型や Record<K, T> の説明はあるが、{ [name: string]: number } のようなインデックス型の具体的な構文を示す記述がない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t2-partial-record/video.json",
