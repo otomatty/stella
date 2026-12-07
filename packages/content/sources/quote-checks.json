@@ -821,7 +821,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "1165d55176584115a6394dea5c1407d486d5763de87941debc688c2a6e6a226f",
-      "checkedAt": "2026-12-07T14:16:02.264Z",
+      "checkedAt": "2026-12-07T14:24:40.997Z",
       "method": "browser",
       "result": "found"
     },
@@ -829,7 +829,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "189e320d54f529e3654f776a8c5473987d1abd970dc3e9657da5f8530633e1f8",
-      "checkedAt": "2026-12-07T14:16:02.260Z",
+      "checkedAt": "2026-12-07T14:24:40.991Z",
       "method": "browser",
       "result": "found"
     },
@@ -837,7 +837,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "3ce1c71d6383e4f85140d5b119cb0d522cb4f88081f016c0d35dd9d643932285",
-      "checkedAt": "2026-12-07T14:16:02.259Z",
+      "checkedAt": "2026-12-07T14:24:40.985Z",
       "method": "browser",
       "result": "found"
     },
@@ -861,7 +861,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "4f3f7c45a72bf839bfa34b9814d33516a09ff055bb94f6990e9e2d6729961808",
-      "checkedAt": "2026-12-07T14:16:02.262Z",
+      "checkedAt": "2026-12-07T14:24:40.993Z",
       "method": "browser",
       "result": "found"
     },
@@ -869,7 +869,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "50134bfba866127a4e07a92c43d791f3aa94263d498a3ca11d158ef4303b8671",
-      "checkedAt": "2026-12-07T14:16:02.262Z",
+      "checkedAt": "2026-12-07T14:24:40.992Z",
       "method": "browser",
       "result": "found"
     },
@@ -877,7 +877,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "628cd8fa3adeac07ccb6d92248cd10e905126b0bf53fe142907f7c6ae4eaeb9d",
-      "checkedAt": "2026-12-07T14:16:02.264Z",
+      "checkedAt": "2026-12-07T14:24:40.996Z",
       "method": "browser",
       "result": "found"
     },
@@ -901,7 +901,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "8242f7e8b0eeb9ba71bb356f3aa22255f3c5c11b29ce032e29d33ac097034d9c",
-      "checkedAt": "2026-12-07T14:16:02.258Z",
+      "checkedAt": "2026-12-07T14:24:40.981Z",
       "method": "browser",
       "result": "found"
     },
@@ -909,7 +909,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "a6ab74c24e9d97ce7dcbf03635636846da8ee70f59d83954e5075fcb997a46a1",
-      "checkedAt": "2026-12-07T14:16:02.259Z",
+      "checkedAt": "2026-12-07T14:24:40.986Z",
       "method": "browser",
       "result": "found"
     },
@@ -917,7 +917,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "b655f1f6c9d72505e5fd1287821742bc6a916a6a4c74d733357ba6ffab3ee7b3",
-      "checkedAt": "2026-12-07T13:00:07.053Z",
+      "checkedAt": "2026-12-07T14:24:40.985Z",
       "method": "browser",
       "result": "found"
     },
@@ -925,7 +925,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "bd34a8c6a067ad64314b05470ced1a47ca7705d7ef93fce6c9f4b4e9f10f2d4d",
-      "checkedAt": "2026-12-07T14:16:02.261Z",
+      "checkedAt": "2026-12-07T14:24:40.992Z",
       "method": "browser",
       "result": "found"
     },
@@ -933,7 +933,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "c5a60d3417ce1bf023975c35e42a23ae52711c961d8050c84efd5e0b2afd6a95",
-      "checkedAt": "2026-12-07T14:16:02.262Z",
+      "checkedAt": "2026-12-07T14:24:40.993Z",
       "method": "browser",
       "result": "found"
     },
@@ -941,7 +941,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "ca01e47b2fe44faafbba95394529c48ca9b0c6fdd92e5a43472c2e74984fff4d",
-      "checkedAt": "2026-12-07T14:16:02.263Z",
+      "checkedAt": "2026-12-07T14:24:40.995Z",
       "method": "browser",
       "result": "found"
     },
@@ -949,7 +949,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "da8832f2d027346ea320e9f924a9b6e588166c499bf29125a34812825cf6ab22",
-      "checkedAt": "2026-12-07T14:16:02.260Z",
+      "checkedAt": "2026-12-07T14:24:40.986Z",
       "method": "browser",
       "result": "found"
     },
@@ -957,7 +957,15 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "e53a89b68d951e3638251d3e3003cbc678c19e965747cc66c21d4c95fddbf30f",
-      "checkedAt": "2026-12-07T14:16:02.258Z",
+      "checkedAt": "2026-12-07T14:24:40.980Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-agent-loop-control-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
+      "quoteHash": "ea9c066f5b1a56fefd6e679e405f6a7d985eb8a9673f3ef811a388907a1a6944",
+      "checkedAt": "2026-12-07T14:24:40.985Z",
       "method": "browser",
       "result": "found"
     },
@@ -965,7 +973,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "f0c14789066339f8732bb880a94a0cd821531e8f10bd9691f2c6e44d4f07cf15",
-      "checkedAt": "2026-12-07T14:16:02.258Z",
+      "checkedAt": "2026-12-07T14:24:40.984Z",
       "method": "browser",
       "result": "found"
     },
@@ -973,7 +981,7 @@
       "ref": "SRC-claude-code-agent-loop-control-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop",
       "quoteHash": "f87204fa6586cac06581bfc4fd30c818331c1e0b37487571d986f4a4703cb3ae",
-      "checkedAt": "2026-12-07T14:16:02.264Z",
+      "checkedAt": "2026-12-07T14:24:40.996Z",
       "method": "browser",
       "result": "found"
     },
@@ -1109,7 +1117,7 @@
       "ref": "SRC-claude-code-github-actions-20261126",
       "url": "https://code.claude.com/docs/en/github-actions",
       "quoteHash": "ee52b32542b98bc15fd85566978ce7510907702aa44ae24dd20eff271c407be8",
-      "checkedAt": "2026-12-07T14:18:55.380Z",
+      "checkedAt": "2026-12-07T14:24:23.397Z",
       "method": "browser",
       "result": "found"
     },
@@ -1125,7 +1133,7 @@
       "ref": "SRC-claude-code-hooks-guide-20261031",
       "url": "https://code.claude.com/docs/en/hooks-guide",
       "quoteHash": "050fd3079b35dc72f3d645391caf3fe296b52ee572e40e06479fce289b90d48d",
-      "checkedAt": "2026-12-07T14:17:56.450Z",
+      "checkedAt": "2026-12-07T14:22:13.952Z",
       "method": "browser",
       "result": "found"
     },
@@ -1149,7 +1157,7 @@
       "ref": "SRC-claude-code-hooks-guide-20261031",
       "url": "https://code.claude.com/docs/en/hooks-guide",
       "quoteHash": "c7cb6248a3569c112f7473eb1b1a48cb54942e396cbd1d951d58f69e8742de0e",
-      "checkedAt": "2026-12-07T14:18:55.555Z",
+      "checkedAt": "2026-12-07T14:24:23.086Z",
       "method": "browser",
       "result": "found"
     },
@@ -1157,7 +1165,7 @@
       "ref": "SRC-claude-code-hooks-guide-20261031",
       "url": "https://code.claude.com/docs/en/hooks-guide",
       "quoteHash": "d9eec4e7e31c36bfc2d5ff945ee9d9ce188ad29e75f70836b4d1c63dc9e9bbf7",
-      "checkedAt": "2026-12-07T14:18:55.555Z",
+      "checkedAt": "2026-12-07T14:24:23.085Z",
       "method": "browser",
       "result": "found"
     },
@@ -1885,7 +1893,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "014276b1c164be0d48e6c6a2f88975181fd9334df477cb00d8b3cc1f91333b1b",
-      "checkedAt": "2026-12-07T14:17:56.557Z",
+      "checkedAt": "2026-12-07T14:22:13.861Z",
       "method": "browser",
       "result": "found"
     },
@@ -1893,7 +1901,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "23cb73969624caadfabf77410960b55c459a9e5e5c7965698385149db93bb5d6",
-      "checkedAt": "2026-12-07T14:17:56.550Z",
+      "checkedAt": "2026-12-07T14:22:13.857Z",
       "method": "browser",
       "result": "found"
     },
@@ -1901,7 +1909,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "39424fb5fc0e8bf577037bef86cf652616a1d2b36e3558509cf3c1ae926ea5c4",
-      "checkedAt": "2026-12-07T14:17:56.549Z",
+      "checkedAt": "2026-12-07T14:22:13.854Z",
       "method": "browser",
       "result": "found"
     },
@@ -1909,7 +1917,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "49e8ee5c0d40f8ee1f9cfb6816db144606d3d998b4a20b15dfbee01a7d774078",
-      "checkedAt": "2026-12-07T14:18:55.324Z",
+      "checkedAt": "2026-12-07T14:24:22.862Z",
       "method": "browser",
       "result": "found"
     },
@@ -1917,7 +1925,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "51832171d806aace483cfdc5b063d3fd3b40ac3e0266cfc530275c052da67e9d",
-      "checkedAt": "2026-12-07T14:17:56.550Z",
+      "checkedAt": "2026-12-07T14:22:13.857Z",
       "method": "browser",
       "result": "found"
     },
@@ -1925,7 +1933,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "64dac50a3be97948e11409ca78cf5a4ac80cb2d08ecffe5869fac76c9e314bf2",
-      "checkedAt": "2026-12-07T14:18:55.322Z",
+      "checkedAt": "2026-12-07T14:24:22.861Z",
       "method": "browser",
       "result": "found"
     },
@@ -1933,7 +1941,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "7bb29fa76399e4c735bab1baaf743a0a60bc4611613446d1c449d42725d88c4d",
-      "checkedAt": "2026-12-07T14:18:55.325Z",
+      "checkedAt": "2026-12-07T14:24:22.868Z",
       "method": "browser",
       "result": "found"
     },
@@ -1941,7 +1949,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "95b3e2e287bb394cb45c230e3f631a5d1080c5d98e452ba20970c85f04ec25ce",
-      "checkedAt": "2026-12-07T14:17:56.556Z",
+      "checkedAt": "2026-12-07T14:22:13.860Z",
       "method": "browser",
       "result": "found"
     },
@@ -1949,7 +1957,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "9d2ae9bded0add6d1877af0bab6991ed19a3abf7f44d96ac99a804e694b308df",
-      "checkedAt": "2026-12-07T14:18:55.330Z",
+      "checkedAt": "2026-12-07T14:24:22.871Z",
       "method": "browser",
       "result": "found"
     },
@@ -1957,7 +1965,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "9fbbff58352bfdb648b205aac1d6214cbd06f3f5c0523be28412fa3d5a52eac5",
-      "checkedAt": "2026-12-07T14:18:55.331Z",
+      "checkedAt": "2026-12-07T14:24:22.875Z",
       "method": "browser",
       "result": "found"
     },
@@ -1965,7 +1973,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "a666f6812eb45c7b71eabc28a7c250acd4e4a37be6fb797ca0b740b67d6be33c",
-      "checkedAt": "2026-12-07T14:17:56.549Z",
+      "checkedAt": "2026-12-07T14:22:13.856Z",
       "method": "browser",
       "result": "found"
     },
@@ -1981,7 +1989,15 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "d49ede9ac2e75e8c712ba95047f6f7b56dc440ae08c550916243b6ee0dfbc6d5",
-      "checkedAt": "2026-12-07T14:17:56.550Z",
+      "checkedAt": "2026-12-07T14:22:13.858Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-settings-20261031",
+      "url": "https://code.claude.com/docs/en/settings",
+      "quoteHash": "f362c60351a990e986f7867215857cafba6a3720d7173d0fde22919cded84aee",
+      "checkedAt": "2026-12-07T14:22:13.851Z",
       "method": "browser",
       "result": "found"
     },
@@ -1989,7 +2005,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "f70e6c8a40124967b140badfacb9d05fecc249bd08f579eb0b9214f9efcfbd20",
-      "checkedAt": "2026-12-07T14:18:55.330Z",
+      "checkedAt": "2026-12-07T14:24:22.871Z",
       "method": "browser",
       "result": "found"
     },
@@ -1997,7 +2013,7 @@
       "ref": "SRC-claude-code-settings-20261031",
       "url": "https://code.claude.com/docs/en/settings",
       "quoteHash": "fe06c41feb6cd777076648b2c7afd5ab075c405c19a3bfa1263cb4ed29438318",
-      "checkedAt": "2026-12-07T14:17:56.547Z",
+      "checkedAt": "2026-12-07T14:22:13.852Z",
       "method": "browser",
       "result": "found"
     },
@@ -4853,7 +4869,7 @@
       "ref": "SRC-claude-docs-server-tools-20261126",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
       "quoteHash": "0519d4c752f007ac28bed28abf711c1c5cfc76061bc98adf7182a9580576694e",
-      "checkedAt": "2026-12-07T14:04:49.893Z",
+      "checkedAt": "2026-12-07T14:20:28.072Z",
       "method": "browser",
       "result": "found"
     },
@@ -4869,7 +4885,7 @@
       "ref": "SRC-claude-docs-server-tools-20261126",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
       "quoteHash": "2294598fda0e1929cf9387717a4e7f480245f330591eb7c18a5fee200506aefc",
-      "checkedAt": "2026-12-07T14:04:49.892Z",
+      "checkedAt": "2026-12-07T14:20:28.063Z",
       "method": "browser",
       "result": "found"
     },
@@ -4893,7 +4909,7 @@
       "ref": "SRC-claude-docs-server-tools-20261126",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
       "quoteHash": "56b4f5f14ed50cec39aaa1c78b78362c20494c6f51e635c07038ece3efe19d4e",
-      "checkedAt": "2026-12-07T14:04:49.896Z",
+      "checkedAt": "2026-12-07T14:20:28.072Z",
       "method": "browser",
       "result": "found"
     },
@@ -4901,7 +4917,7 @@
       "ref": "SRC-claude-docs-server-tools-20261126",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
       "quoteHash": "803669cffe6a4b697dbd8fb2d6e41734e0212cc6125e39883f9f7c3f4521e219",
-      "checkedAt": "2026-12-07T14:04:49.892Z",
+      "checkedAt": "2026-12-07T14:20:28.064Z",
       "method": "browser",
       "result": "found"
     },
@@ -4909,7 +4925,7 @@
       "ref": "SRC-claude-docs-server-tools-20261126",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
       "quoteHash": "8b8fc9bf07e44e6c5c283e1c001de8f2ae7fe209efc60f9fda66cd15fcd8b879",
-      "checkedAt": "2026-12-07T14:04:49.896Z",
+      "checkedAt": "2026-12-07T14:20:28.073Z",
       "method": "browser",
       "result": "found"
     },
@@ -4917,7 +4933,7 @@
       "ref": "SRC-claude-docs-server-tools-20261126",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
       "quoteHash": "918db701333b14d5e4c20346dd1edfddd2c0494cc1acc5356caccbe256785fcb",
-      "checkedAt": "2026-12-07T14:04:49.896Z",
+      "checkedAt": "2026-12-07T14:20:28.073Z",
       "method": "browser",
       "result": "found"
     },
@@ -4965,7 +4981,7 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "39501fdbd5accda2764d7870dde3c3a99388a114f484bbd02c2b8517b9923f57",
-      "checkedAt": "2026-12-07T14:04:50.075Z",
+      "checkedAt": "2026-12-07T14:20:28.269Z",
       "method": "browser",
       "result": "found"
     },
@@ -4989,7 +5005,7 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "4bcc090e4bb802f7680e9b6926f1abb5abde651a8581364f7e72eea992e15b88",
-      "checkedAt": "2026-12-07T14:04:50.076Z",
+      "checkedAt": "2026-12-07T14:20:28.269Z",
       "method": "browser",
       "result": "found"
     },
@@ -4997,7 +5013,7 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "521f5a2da751bee35ada061c0f95b9c3e4cc2099b7688658be60e8b14491b947",
-      "checkedAt": "2026-12-07T14:04:50.076Z",
+      "checkedAt": "2026-12-07T14:20:28.269Z",
       "method": "browser",
       "result": "found"
     },
@@ -5053,7 +5069,7 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "7d341a191498c660afed81d5909ed0ec86b470d1b0b5c3991620afb6994a8cdf",
-      "checkedAt": "2026-12-07T14:04:50.075Z",
+      "checkedAt": "2026-12-07T14:20:28.268Z",
       "method": "browser",
       "result": "found"
     },
@@ -5188,8 +5204,16 @@
     {
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "eee8d7ccdcd1d7bd72482f85fa4adaa986d8ff0a38aef74a768dda09babf50de",
+      "checkedAt": "2026-12-07T14:20:28.268Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "f9150ebd4b49ac28368d75dbaf0512979bbb3e826186362452c89dca51927fd3",
-      "checkedAt": "2026-12-07T14:04:50.076Z",
+      "checkedAt": "2026-12-07T14:20:28.270Z",
       "method": "browser",
       "result": "found"
     },
@@ -19619,8 +19643,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m5-workflows-and-agents/l4-runtime-and-limits/t1-stop-conditions/video.json",
       "scene": "check-subtype",
-      "contentHash": "3f79c3b7e26250a37f41cf493fa506da6e67ae745d8d32a29d4c873a51c5a0c7",
-      "checkedAt": "2026-12-07T14:16:19.984Z",
+      "contentHash": "c1575bb337594ba9a5192bd87e6e2de47a57e573608fdd71ba362f1572a9eb8c",
+      "checkedAt": "2026-12-07T14:25:11.497Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -19646,14 +19670,14 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m5-workflows-and-agents/l4-runtime-and-limits/t1-stop-conditions/video.json",
       "scene": "set-limits",
-      "contentHash": "5950e412ede22bc1e96e7fe6baeca3b7a18eed878ddd041390d23007010dbd8a",
-      "checkedAt": "2026-12-07T14:16:02.344Z",
+      "contentHash": "17b578049ff564b7b1141292afffca3874c4e773efed5112bc7b3b9ebf50a380",
+      "checkedAt": "2026-12-07T14:24:41.118Z",
       "model": "gemini-4-neon",
       "result": "failed",
       "unsupported": [
         {
-          "claim": "費用は、応答ごとに返るトークンの使用量から決まります。",
-          "reason": "提示された引用には、費用が応答ごとに返るトークンの使用量から決まるという記述がありません。"
+          "claim": "どちらかの上限に届くと、ResultMessage が返ります。（費用の棒の赤い線から ResultMessage への矢印を含む）",
+          "reason": "maxTurns の上限に達したときに ResultMessage が返ることは引用にあるが、maxBudgetUsd の上限に達したときに ResultMessage が返ることは引用にも前の場面までの根拠にも記載がない。"
         }
       ]
     },
@@ -19669,8 +19693,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m5-workflows-and-agents/l4-runtime-and-limits/t1-stop-conditions/video.json",
       "scene": "stopped-as-done",
-      "contentHash": "f1317eb348fe0488d41aed8fd57df83d832af433b3cf85577921540b54936645",
-      "checkedAt": "2026-12-07T14:16:10.968Z",
+      "contentHash": "d18b153cc244f45123d974f783c700e37dfe1cdf7820319934769dd1b545fa47",
+      "checkedAt": "2026-12-07T14:25:02.371Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -19741,8 +19765,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m5-workflows-and-agents/l4-runtime-and-limits/t3-paused-turn/video.json",
       "scene": "again",
-      "contentHash": "9f67c6ee18b4e2be920e455d348a455148f9febf8db72fd7228144e23a7562fe",
-      "checkedAt": "2026-12-07T14:05:48.074Z",
+      "contentHash": "39f29d35d9917bd760048562f683b1261a07dbda3528d58510c8c8eca67f4a1a",
+      "checkedAt": "2026-12-07T14:21:48.111Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -19750,8 +19774,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m5-workflows-and-agents/l4-runtime-and-limits/t3-paused-turn/video.json",
       "scene": "answer",
-      "contentHash": "e55241a2a19017bd65267a6c5553909b0273b42637fe47e7228463e9984b96c4",
-      "checkedAt": "2026-12-07T14:06:05.289Z",
+      "contentHash": "f71fa7aab58ff8676a8ad4e5b4e4f9deef592f79936001fd5b92268a6199d603",
+      "checkedAt": "2026-12-07T14:22:02.627Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -19759,22 +19783,17 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m5-workflows-and-agents/l4-runtime-and-limits/t3-paused-turn/video.json",
       "scene": "first-request",
-      "contentHash": "b8ba9b76958c777abde5f01ebf365e8a0401290b87d326b95744c90054640587",
-      "checkedAt": "2026-12-07T14:04:58.166Z",
+      "contentHash": "c7fbe33b007ea0af2e940ee06f2ec69817aab4755fbdd09270a7b4de27bdb33f",
+      "checkedAt": "2026-12-07T14:20:28.469Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "返ってきた応答には、stop_reason という欄があります。（画面表示: stop_reason: \"pause_turn\"）",
-          "reason": "引用には「a pause_turn stop reason」とあるのみで、フィールド名が「stop_reason」であることは明記されていない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m5-workflows-and-agents/l4-runtime-and-limits/t3-paused-turn/video.json",
       "scene": "quiz",
-      "contentHash": "ef5fcb7ff78d7f718dad99e5e294c2f33628ff496db073ff411d622603620906",
-      "checkedAt": "2026-12-07T14:05:55.898Z",
+      "contentHash": "b6ef0f31998df309fe0c9ee63c452ea2e829198fcc9c9a70a0c866a2c1a62776",
+      "checkedAt": "2026-12-07T14:21:56.075Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -19782,8 +19801,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m5-workflows-and-agents/l4-runtime-and-limits/t3-paused-turn/video.json",
       "scene": "second-request",
-      "contentHash": "b66ffe3f3cb31279c653f345e3b8b8f4320fc8c6edadde514d70e06a62aca45c",
-      "checkedAt": "2026-12-07T14:05:26.219Z",
+      "contentHash": "c6352cfc65ca92040f89ded517085eb32a87739d559ad81036bee95e98e0ec0c",
+      "checkedAt": "2026-12-07T14:21:04.026Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -19800,8 +19819,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m5-workflows-and-agents/l4-runtime-and-limits/t3-paused-turn/video.json",
       "scene": "tools-needed",
-      "contentHash": "c8664ee3d2d9da229c6287bff71c065bb0585b8934c63ad4031a4cefbc623596",
-      "checkedAt": "2026-12-07T14:05:33.119Z",
+      "contentHash": "1d9ebc3e88a577fffd8e8990541ffb3fc16d86b2f932f71c3824715fc8a9c26f",
+      "checkedAt": "2026-12-07T14:21:24.025Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -20619,8 +20638,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l1-project-instructions/t4-settings/video.json",
       "scene": "answer",
-      "contentHash": "b437030373d8507caa8f3d76333c2b8dbd8513e6a4c05bd8c750983948cd0b22",
-      "checkedAt": "2026-12-07T14:18:45.013Z",
+      "contentHash": "d9cefd6f1bd2619108ddac844a4afa06565e4d392d2799c7c0b528d361ba8104",
+      "checkedAt": "2026-12-07T14:23:22.808Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -20628,8 +20647,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l1-project-instructions/t4-settings/video.json",
       "scene": "four-places",
-      "contentHash": "342a7c6627ff13c7f90821fedd90f573c5e7066f6a12e120ccbfadc75e70ed62",
-      "checkedAt": "2026-12-07T14:18:11.683Z",
+      "contentHash": "e61b05e41d273ad273f03dd44e35ddc9d8db6561e998f727494205251a0d0d04",
+      "checkedAt": "2026-12-07T14:22:39.513Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -20637,8 +20656,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l1-project-instructions/t4-settings/video.json",
       "scene": "home-only",
-      "contentHash": "ac439c3be082678a4c9195a8427422cae227dad7224e3cc12d3b726aabc047bd",
-      "checkedAt": "2026-12-07T13:55:52.932Z",
+      "contentHash": "167a0fd403785737c4399eb826f6e496b1c839823085f673bd3928580423bb80",
+      "checkedAt": "2026-12-07T14:22:14.050Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -20646,22 +20665,17 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l1-project-instructions/t4-settings/video.json",
       "scene": "precedence",
-      "contentHash": "4295018fe6e2b0029fd7442b9b32498f72130903db04c8d73c0f39d856eb1144",
-      "checkedAt": "2026-12-07T14:18:19.642Z",
+      "contentHash": "53d29c75dfd34404e8978c7aa9735741945f393edd4c37eb04d45ec646592c56",
+      "checkedAt": "2026-12-07T14:22:49.283Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "許可の一覧のような配列は、上書きではなく、足し合わされます。（画面表示: 許可の一覧は、足し合わされる）",
-          "reason": "previousSources の引用には「Claude Code combines the lists instead of picking one」とあるのみで、対象が「許可の一覧」や「配列」であることは引用に明記されていません。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l1-project-instructions/t4-settings/video.json",
       "scene": "quiz",
-      "contentHash": "94f72b793684d1dea1e99d10964b8ca2e6853d072f64dc511f093ba45fcea9ea",
-      "checkedAt": "2026-12-07T14:18:37.800Z",
+      "contentHash": "625f9612ce3ed474e1a88e4679406fc69185b96aad7420c1a7bceab104ba229d",
+      "checkedAt": "2026-12-07T14:23:15.153Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -20669,8 +20683,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l1-project-instructions/t4-settings/video.json",
       "scene": "shared-file",
-      "contentHash": "6253f859055e6fd826582fa08d78e3c9050beb3f3219475a31e7582d67ada122",
-      "checkedAt": "2026-12-07T14:17:56.656Z",
+      "contentHash": "c2fe4a77d34c6cf2c308ffae8ab9ace2f43f6796a2461ceccf3dc98ef14896eb",
+      "checkedAt": "2026-12-07T14:22:21.083Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -20678,8 +20692,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l1-project-instructions/t5-where-config-reaches/video.json",
       "scene": "answer",
-      "contentHash": "31c6cccc973798c91432c7ea66cc2a9e714175621ffea17781030154bee9ceb3",
-      "checkedAt": "2026-12-07T14:13:21.516Z",
+      "contentHash": "34d4aacf7a2ada116abf9953ca47253c39b06796b8b40b09e5bc880f8edaa824",
+      "checkedAt": "2026-12-07T14:20:14.813Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -20705,8 +20719,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l1-project-instructions/t5-where-config-reaches/video.json",
       "scene": "quiz",
-      "contentHash": "bde3dab88ed52f96b73e636829a418090cbd462c1cfcd59e6b33f32592a1159a",
-      "checkedAt": "2026-12-07T14:13:08.700Z",
+      "contentHash": "adf90e38a12c35f5e8440e7dbe033d4537f42833300e506e9b2d4da7b64377c5",
+      "checkedAt": "2026-12-07T14:19:47.189Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -20714,18 +20728,18 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l1-project-instructions/t5-where-config-reaches/video.json",
       "scene": "reach-matrix",
-      "contentHash": "7aeef74e8df5d9c4b1b19c2ba68afd8e82ff0969ab02cac6202f687dfc12a2d9",
-      "checkedAt": "2026-12-07T14:19:28.480Z",
+      "contentHash": "80953d8106a18a4e9eb0058dc025bdd9d2cffbcdf4a33194b68fc07de32b826e",
+      "checkedAt": "2026-12-07T14:24:23.494Z",
       "model": "gemini-4-neon",
       "result": "failed",
       "unsupported": [
         {
-          "claim": "端末に配る管理設定が同僚の端末に届く（表の「同僚の端末」の○）",
-          "reason": "引用には端末上の managed-settings.json や MDM プロファイルがクラウドセッションに届かないことのみが書かれており、同僚の端末に届くことの記載がない。"
+          "claim": "表の「端末に配る管理設定」の行で、「自分の端末」と「同僚の端末」に✕（Cross）が表示される",
+          "reason": "reach-matrix.tsx の実装では ok が null の場合も falsy として Cross（✕）が描画されるが、根拠には端末に配る管理設定がクラウドセッションに届かないことしか書かれておらず、自分の端末や同僚の端末に届かないという裏付けはない。"
         },
         {
-          "claim": "サーバーで管理する設定が自分の端末と同僚の端末にも届く（表の「自分の端末」「同僚の端末」の○、および「クラウドにも届きます」）",
-          "reason": "引用には組織のサーバー管理設定がクラウドセッションに届くことのみが書かれており、自分の端末や同僚の端末に届くことの記載がない。"
+          "claim": "表の「サーバーで管理する設定」の行で、「自分の端末」と「同僚の端末」に✕（Cross）が表示される",
+          "reason": "reach-matrix.tsx の実装では ok が null の場合も falsy として Cross（✕）が描画されるが、根拠にはサーバーで管理する設定がクラウドセッションに届くことしか書かれておらず、自分の端末や同僚の端末に届かないという裏付けはない。"
         }
       ]
     },

@@ -1,719 +1,270 @@
 {
   "schema": 2,
   "brief": {
-    "goal": "古い検索結果で文脈が埋まる例を見て、直近の結果を残すコンテキストの編集を選べる。",
-    "stuck": "短い会話なら枠は埋まらないと思い、検索結果の増加や、編集と要約の違いを見落とす。",
+    "goal": "枠を使っているものを見分け、古いツール結果とツール定義それぞれに合う手段を選べる。",
+    "stuck": "枠が埋まる原因を見ずに、どの場面でも同じ手段で減らそうとする。",
     "points": ["古いツール結果が溜まったら、コンテキストの編集で古い結果から外します。"],
     "leaveOut": [
-      "編集を指定するコードや細かい設定項目",
-      "ツール検索と圧縮の実装手順",
-      "サブエージェントへの調査の分担",
-      "セッションの切り替えとメモリーの保存方法"
+      "圧縮の設定 (5-6-2)",
+      "考える過程の削除 (clear_thinking)",
+      "clear_at_least と exclude_tools の細かな設定",
+      "プログラムからのツール呼び出し",
+      "検索の種類 (regex・bm25) の違い"
     ]
   },
-  "art": {
-    "product-mug": {
-      "prompt": "One plain blue ceramic mug beside a white product information slip with a tiny mug pictogram, representing the product currently being compared. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "search-stack": {
-      "prompt": "A thick uneven stack of white search-result sheets with light grey edges and small blue mug pictograms, representing old product search results. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "recent-results": {
-      "prompt": "Exactly three separate white search-result sheets arranged in a neat fan, each with a small blue mug pictogram and a violet corner tab, representing the three most recent product searches. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "recipe-stack": {
-      "prompt": "Several white recipe sheets with small pictorial drawings of carrots and tomatoes in their natural colours, clipped together with a blue clip, representing recipes for dishes already cooked. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "recipe-card": {
-      "prompt": "A single white recipe sheet with a small pictorial drawing of a saucepan holding orange soup, representing the recipe currently being followed. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "server-rules": {
-      "prompt": "A small blue server tower beside a white clipboard with three empty circular checkboxes, representing a server applying configured rules. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "saved-history": {
-      "prompt": "An open light grey archival folder holding a complete thick stack of white sheets with small blue mug pictograms, representing the app's saved original product-search history. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "cleaning-coat": {
-      "prompt": "A freshly cleaned violet coat on a blue hanger with a blank white pickup slip beside it, representing a garment waiting to be collected. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "cleaning-results": {
-      "prompt": "A thick stack of white lookup slips with small coat pictograms and blue corner tabs, representing old search results for completed dry-cleaning pickups. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    }
-  },
-  "boards": {
-    "goal": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "product",
-          "label": "商品を照合",
-          "art": "product-mug",
-          "at": [1, 1]
-        },
-        {
-          "id": "old",
-          "label": "溜まった結果",
-          "art": "search-stack",
-          "at": [3, 1]
-        },
-        {
-          "id": "recent",
-          "label": "直近の結果",
-          "art": "recent-results",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "kitchen": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "finished",
-          "label": "作り終えた分",
-          "art": "recipe-stack",
-          "at": [1, 1]
-        },
-        {
-          "id": "current",
-          "label": "今使う手順",
-          "art": "recipe-card",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "editing": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "old",
-          "label": "古い結果",
-          "art": "search-stack",
-          "at": [1, 1]
-        },
-        {
-          "id": "server",
-          "label": "編集の規則",
-          "art": "server-rules",
-          "at": [3, 1]
-        },
-        {
-          "id": "recent",
-          "label": "残す結果",
-          "art": "recent-results",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "apply-rule",
-          "from": "server",
-          "to": "old",
-          "label": "対象を外す"
-        }
-      ]
-    },
-    "retention": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "old",
-          "label": "それより前",
-          "art": "search-stack",
-          "at": [1, 1]
-        },
-        {
-          "id": "recent",
-          "label": "直近三回",
-          "art": "recent-results",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "methods": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "results",
-          "label": "古い結果",
-          "art": "search-stack",
-          "at": [1, 1]
-        },
-        {
-          "id": "definitions",
-          "label": "多数の定義",
-          "icon": "extension",
-          "at": [3, 1]
-        },
-        {
-          "id": "conversation",
-          "label": "長い会話",
-          "icon": "read",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "product": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "old",
-          "label": "検索結果",
-          "art": "search-stack",
-          "at": [1, 1]
-        },
-        {
-          "id": "condition",
-          "label": "最初の条件",
-          "icon": "write",
-          "at": [3, 1]
-        },
-        {
-          "id": "recent",
-          "label": "直近三回",
-          "art": "recent-results",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "history": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "old",
-          "label": "外す結果",
-          "art": "search-stack",
-          "at": [1, 1]
-        },
-        {
-          "id": "short",
-          "label": "結果の要約",
-          "icon": "file",
-          "at": [3, 1]
-        },
-        {
-          "id": "saved",
-          "label": "アプリの履歴",
-          "art": "saved-history",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "laundry": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "coat",
-          "label": "受け取り確認",
-          "art": "cleaning-coat",
-          "at": [1, 1]
-        },
-        {
-          "id": "old",
-          "label": "済んだ検索",
-          "art": "cleaning-results",
-          "at": [3, 1]
-        },
-        {
-          "id": "recent",
-          "label": "直近三回",
-          "icon": "result",
-          "at": [5, 1]
-        },
-        {
-          "id": "edit",
-          "label": "古い結果を外す",
-          "icon": "repeat",
-          "at": [5, 2]
-        },
-        {
-          "id": "all",
-          "label": "結果を全削除",
-          "icon": "file",
-          "at": [3, 2]
-        }
-      ]
-    },
-    "reason": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "old",
-          "label": "済んだ検索",
-          "art": "cleaning-results",
-          "at": [1, 1]
-        },
-        {
-          "id": "coat",
-          "label": "いま確認中",
-          "art": "cleaning-coat",
-          "at": [3, 1]
-        },
-        {
-          "id": "recent",
-          "label": "直近三回",
-          "icon": "result",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "use",
-          "from": "recent",
-          "to": "coat",
-          "label": "照合に使う"
-        }
-      ]
-    },
-    "uses": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "product",
-          "label": "商品の照合",
-          "art": "product-mug",
-          "at": [1, 1]
-        },
-        {
-          "id": "old",
-          "label": "古い検索結果",
-          "art": "search-stack",
-          "at": [3, 1]
-        },
-        {
-          "id": "recent",
-          "label": "直近の確認",
-          "art": "recent-results",
-          "at": [5, 1]
-        }
-      ]
-    }
-  },
+  "summary": [
+    "枠を使っているものを、先に見分ける",
+    "古い結果は、コンテキストの編集で外す",
+    "多数の定義は、ツール検索であとから読む"
+  ],
   "scenes": [
     {
-      "id": "goal",
-      "kind": "board",
-      "role": "goal",
-      "title": "古い結果を減らす",
-      "board": "goal",
-      "beats": [
-        {
-          "say": "商品を一件ずつ照合する仕事を考えます。",
-          "show": ["product"]
-        },
-        {
-          "say": "検索を重ねると、古い結果が溜まる状況です。",
-          "show": ["old"]
-        },
-        {
-          "say": "いま確認するための結果は残しましょう。",
-          "show": ["recent"]
-        },
-        {
-          "say": "古いツール結果は、コンテキストの編集で外します。",
-          "pulse": ["old"],
-          "tag": {
-            "old": "古い分を外す"
-          }
-        }
-      ]
-    },
-    {
-      "id": "recipe-papers",
-      "kind": "board",
+      "id": "want",
+      "kind": "motion",
+      "motion": "local:want",
+      "title": "枠を使うものが違う",
       "role": "example",
-      "title": "使う手順を手元に残す",
-      "board": "kitchen",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-manage-tool-context-20261126",
+          "quote": "Tool definitions and accumulated tool_result blocks consume your context window."
+        },
+        {
+          "ref": "SRC-claude-docs-context-editing-20261126",
+          "quote": "The API replaces each cleared result with placeholder text indicating to Claude that it was removed."
+        },
+        {
+          "ref": "SRC-claude-docs-context-editing-20261126",
+          "quote": "Your client application maintains the full, unmodified conversation history."
+        }
+      ],
       "beats": [
         {
-          "say": "台所で、作り終えた料理の手順も広げていました。",
-          "show": ["finished"]
+          "say": "注文サポートの枠が、2 つの場面で埋まっています。"
         },
         {
-          "say": "いま見たいのは、次に作るスープの手順です。",
-          "show": ["current"]
+          "say": "場面 A は、会話は短いのに、検索の結果が積まれています。"
         },
         {
-          "say": "終わった料理の紙は、読む場所から外します。",
-          "hide": ["finished"],
-          "pulse": ["current"]
+          "say": "場面 B は、会話の前から、ツールの定義が枠を占めています。"
         },
         {
-          "say": "必要な手順を残して、続きを進めましょう。",
-          "mark": [
-            {
-              "on": "current",
-              "kind": "check"
-            }
-          ]
+          "say": "どちらも、枠を使っているものに合わせて減らしたいと思います。"
+        },
+        {
+          "say": "どの手段を選べばよいでしょうか。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "editing-rule",
-      "kind": "board",
+      "id": "edit",
+      "kind": "motion",
+      "motion": "local:edit",
+      "title": "古い結果を外す",
       "role": "syntax",
-      "title": "規則に沿って外す",
-      "board": "editing",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-context-editing-20261126",
+          "quote": "betas=[\"context-management-2025-06-27\"], context_management={ \"edits\": ["
+        },
+        {
+          "ref": "SRC-claude-docs-context-editing-20261126",
+          "quote": "\"type\": \"clear_tool_uses_20250919\","
+        },
+        {
+          "ref": "SRC-claude-docs-context-editing-20261126",
+          "quote": "\"keep\": {\"type\": \"tool_uses\", \"value\": 3},"
+        }
+      ],
       "beats": [
         {
-          "say": "古い結果を外す手段が、コンテキストの編集です。",
-          "term": {
-            "text": "コンテキストの編集",
-            "ruby": "こんてきすとのへんしゅう",
-            "note": "規則に沿って古い結果を外す"
-          }
+          "say": "枠には、検索の結果が、8 回ぶん積まれています。"
         },
         {
-          "say": "サーバー側が、決めた規則に従って結果を外します。",
-          "show": ["server", "old", "apply-rule"],
-          "travel": {
-            "along": ["apply-rule"],
-            "icon": "check"
-          }
+          "say": "コンテキストの編集を、betas で有効にします。"
         },
         {
-          "say": "この図で対象になるのは、古い検索結果です。",
-          "pulse": ["old"],
-          "tag": {
-            "old": "外す対象"
-          }
+          "say": "外す対象は、clear_tool_uses で指定します。"
         },
         {
-          "say": "直近の確認に使う結果は残しましょう。",
-          "show": ["recent"],
-          "hide": ["old", "apply-rule"],
-          "pulse": ["recent"]
+          "say": "直近 3 回のツール使用は、keep で残します。"
+        },
+        {
+          "say": "それより古い結果は、置き換えの印に変わります。"
+        },
+        {
+          "say": "枠の中は、依頼と、直近の結果だけになりました。"
+        },
+        {
+          "say": "アプリが持つ元の履歴は、変わりません。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "keep-recent",
-      "kind": "board",
+      "id": "search",
+      "kind": "motion",
+      "motion": "local:search",
+      "title": "定義をあとから読む",
       "role": "syntax",
-      "title": "残す範囲を決める",
-      "board": "retention",
-      "beats": [
+      "sources": [
         {
-          "say": "たとえば、直近三回のツール使用を残すように設定します。",
-          "speech": "たとえば、直近さんかいのツール使用を残すように設定します。",
-          "show": ["recent"],
-          "tag": {
-            "recent": "残す範囲"
-          }
+          "ref": "SRC-claude-docs-tool-search-20261126",
+          "quote": "{\"type\": \"tool_search_tool_regex_20251119\", \"name\": \"tool_search_tool_regex\"},"
         },
         {
-          "say": "その場合、外す対象はそれより古い検索結果です。",
-          "show": ["old"],
-          "tag": {
-            "old": "外す対象"
-          }
+          "ref": "SRC-claude-docs-tool-search-20261126",
+          "quote": "Tools with defer_loading: true load only when Claude discovers them through search."
         },
         {
-          "say": "三回という数は、この例で選んだ設定にすぎません。",
-          "speech": "さんかいという数は、この例で選んだ設定にすぎません。",
-          "pulse": ["recent"],
-          "tag": {
-            "recent": "設定の例"
-          }
-        },
-        {
-          "say": "何を残す設定なのか、確認して使いましょう。",
-          "mark": [
-            {
-              "on": "recent",
-              "kind": "check"
-            }
-          ],
-          "hide": ["old"]
+          "ref": "SRC-claude-docs-tool-search-20261126",
+          "quote": "Claude searches your tool catalog (including tool names, descriptions, argument names, and argument descriptions) and loads only the tools it needs."
         }
-      ]
-    },
-    {
-      "id": "choose-method",
-      "kind": "board",
-      "role": "syntax",
-      "title": "枠を使う中身を見る",
-      "board": "methods",
+      ],
       "beats": [
         {
-          "say": "多数のツール定義には、ツール検索を使います。",
+          "say": "いまは、50 個のツールの定義が、最初から枠に入っています。"
+        },
+        {
+          "say": "まず、検索のための道具を、1 つ入れます。"
+        },
+        {
+          "say": "次に、定義に defer_loading を付けます。"
+        },
+        {
+          "say": "Claude は、必要になったときに、この道具で定義を探します。"
+        },
+        {
+          "say": "見つかった定義だけが、枠に入ります。"
+        },
+        {
+          "say": "この仕組みを、ツール検索と呼びます。",
           "term": {
             "text": "ツール検索",
-            "ruby": "つーるけんさく",
-            "note": "必要な定義を後から読む"
+            "ruby": "ツールけんさく",
+            "note": "定義を必要なときに読む"
           }
         },
         {
-          "say": "必要な定義を後から読むための手段です。",
-          "show": ["definitions"],
-          "tag": {
-            "definitions": "後で読む"
-          }
-        },
-        {
-          "say": "長い会話は、圧縮で古いやり取りを要約します。",
-          "term": {
-            "text": "圧縮",
-            "ruby": "あっしゅく",
-            "note": "古いやり取りを要約する"
-          }
-        },
-        {
-          "say": "この場合の対象は、会話のやり取りです。",
-          "show": ["conversation"],
-          "tag": {
-            "conversation": "要約する"
-          }
-        },
-        {
-          "say": "古いツール結果には、編集を選びましょう。",
-          "show": ["results"],
-          "tag": {
-            "results": "古い分を外す"
-          },
-          "pulse": ["results"]
+          "say": "枠の中は、検索の道具と使う定義だけです。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "product-search",
-      "kind": "board",
-      "role": "apply",
-      "title": "短い会話でも結果が増える",
-      "board": "product",
+      "id": "pick",
+      "kind": "motion",
+      "motion": "local:pick",
+      "title": "手段を場面に当てる",
+      "role": "note",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-manage-tool-context-20261126",
+          "quote": "Prompt caching doesn’t reduce the number of tokens in context, but it reduces what you pay for them on subsequent requests."
+        },
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "If you use prompt caching, the input count is split across input_tokens, cache_read_input_tokens, and cache_creation_input_tokens, and all three count toward the window."
+        },
+        {
+          "ref": "SRC-claude-docs-manage-tool-context-20261126",
+          "quote": "Context editing Old tool_result blocks in history Long conversations where early results are no longer relevant"
+        }
+      ],
       "beats": [
         {
-          "say": "商品を調べるたびに、候補が五十件ずつ返ってきます。",
-          "speech": "商品を調べるたびに、候補がごじゅっけんずつ返ってきます。",
-          "show": ["old"],
-          "tag": {
-            "old": "候補五十件"
-          }
+          "say": "2 つの場面に、3 つの手段を当ててみます。"
         },
         {
-          "say": "会話が短くても、古い候補が枠を使い続ける例です。",
-          "pulse": ["old"],
-          "tag": {
-            "old": "枠を使う"
-          }
+          "say": "古い結果を外す手段は、場面 A に効きます。"
         },
         {
-          "say": "結果が増えると、最初の照合条件を見落とすことがあります。",
-          "show": ["condition"],
-          "mark": [
-            {
-              "on": "condition",
-              "kind": "question"
-            }
-          ]
+          "say": "定義をあとから読む手段は、場面 B に効きます。"
         },
         {
-          "say": "編集で古い結果を外し、直近三回を残しましょう。",
-          "speech": "編集で古い結果を外し、直近さんかいを残しましょう。",
-          "show": ["recent"],
-          "hide": ["old"],
-          "pulse": ["recent"]
+          "say": "キャッシュは、どちらの場面でも、枠そのものを減らしません。"
+        },
+        {
+          "say": "枠を使っているものを見て、手段を選びます。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "original-history",
-      "kind": "board",
-      "role": "apply",
-      "title": "外した結果と元の履歴",
-      "board": "history",
-      "beats": [
-        {
-          "say": "外した検索結果は、短い要約にはなりません。",
-          "show": ["old", "short"],
-          "mark": [
-            {
-              "on": "short",
-              "kind": "cross"
-            }
-          ]
-        },
-        {
-          "say": "要約するのは、先ほど比べた圧縮の方法です。",
-          "pulse": ["short"]
-        },
-        {
-          "say": "編集しても、アプリが保存した元の履歴は残ります。",
-          "show": ["saved"],
-          "hide": ["old", "short"]
-        },
-        {
-          "say": "外す対象は、文脈の中にある結果だけです。",
-          "pulse": ["saved"],
-          "tag": {
-            "saved": "元の結果"
-          }
-        }
-      ]
-    },
-    {
-      "id": "pickup-quiz",
-      "kind": "board",
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "結果が溜まる会話",
       "role": "quiz",
-      "title": "受け取り確認の結果を選ぶ",
-      "board": "laundry",
-      "think": 8,
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-context-editing-20261126",
+          "quote": "Older tool results (such as file contents or search results) are no longer needed once Claude has processed them."
+        },
+        {
+          "ref": "SRC-claude-docs-tool-search-20261126",
+          "quote": "Instead of loading all tool definitions into the context window up front, Claude searches your tool catalog"
+        },
+        {
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "If you use prompt caching, the input count is split across input_tokens, cache_read_input_tokens, and cache_creation_input_tokens, and all three count toward the window."
+        }
+      ],
       "beats": [
         {
-          "say": "クリーニングの受け取りを、検索ツールだけで確認しています。",
-          "show": ["coat"],
-          "tag": {
-            "coat": "検索だけ使用"
-          }
+          "say": "注文の確認で、商品を 1 件ずつ調べるたびに、結果が 50 件返ります。"
         },
         {
-          "say": "文脈を埋めているのは、確認が済んだ古い検索結果です。",
-          "show": ["old"]
+          "say": "最初に決めた照合条件を、見落とすようになりました。"
         },
         {
-          "say": "今回は、直近三回の結果を確認に使うと決めました。",
-          "speech": "今回は、直近さんかいの結果を確認に使うと決めました。",
-          "show": ["recent"]
+          "say": "直近 3 回の結果は、まだ使います。"
         },
         {
-          "say": "古い結果を外す方法と、結果を全部消す方法を比べます。",
-          "show": ["edit", "all"]
-        },
-        {
-          "say": "直近の確認を続けるには、どちらを選ぶべきでしょうか。",
-          "mark": [
-            {
-              "on": "edit",
-              "kind": "question"
-            },
-            {
-              "on": "all",
-              "kind": "question"
-            }
-          ]
+          "say": "どの対応が適切でしょうか。"
         }
       ]
     },
     {
-      "id": "pickup-answer",
-      "kind": "board",
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "title": "古い結果を外す",
       "role": "answer",
-      "title": "直近を残して古い分を外す",
-      "board": "laundry",
-      "beats": [
+      "sources": [
         {
-          "say": "答えは、編集で古い結果から外す方法です。",
-          "mark": [
-            {
-              "on": "edit",
-              "kind": "check"
-            },
-            {
-              "on": "all",
-              "kind": "cross"
-            }
-          ],
-          "pulse": ["edit"]
+          "ref": "SRC-claude-docs-context-editing-20261126",
+          "quote": "Older tool results (such as file contents or search results) are no longer needed once Claude has processed them."
         },
         {
-          "say": "検索ツールだけを使うので、直近三回の検索結果を残せます。",
-          "speech": "検索ツールだけを使うので、直近さんかいの検索結果を残せます。",
-          "hide": ["old"],
-          "pulse": ["recent"]
+          "ref": "SRC-claude-docs-tool-search-20261126",
+          "quote": "Instead of loading all tool definitions into the context window up front, Claude searches your tool catalog"
         },
         {
-          "say": "使う予定の結果まで消す必要はありません。",
-          "pulse": ["all"]
+          "ref": "SRC-claude-docs-context-windows-20261031",
+          "quote": "If you use prompt caching, the input count is split across input_tokens, cache_read_input_tokens, and cache_creation_input_tokens, and all three count toward the window."
         }
-      ]
-    },
-    {
-      "id": "pickup-reason",
-      "kind": "board",
-      "role": "explain",
-      "title": "確認に使う情報をたどる",
-      "board": "reason",
+      ],
       "beats": [
         {
-          "say": "今回減らしたいのは、確認が済んだ検索結果です。",
-          "show": ["old"],
-          "tag": {
-            "old": "古い分"
-          }
+          "say": "答えは B です。"
         },
         {
-          "say": "いまの受け取り確認では、直近の結果を使います。",
-          "show": ["coat", "recent", "use"],
-          "travel": {
-            "along": ["use"],
-            "icon": "search"
-          }
+          "say": "増えているのは古い結果なので、直近を残して外します。"
         },
         {
-          "say": "結果を全部消すと、確認用の候補も残りません。",
-          "mark": [
-            {
-              "on": "recent",
-              "kind": "question"
-            }
-          ],
-          "pulse": ["recent"]
+          "say": "A は、枠が広くなっても、古い結果が残り続けるので違います。"
         },
         {
-          "say": "古い結果だけを外せば、使う候補を残して進められます。",
-          "hide": ["old"],
-          "mark": [
-            {
-              "on": "recent",
-              "kind": "check"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "use-in-work",
-      "kind": "board",
-      "role": "usage",
-      "title": "検索を繰り返す仕事で使う",
-      "board": "uses",
-      "beats": [
-        {
-          "say": "商品の照合のように、何度も検索する仕事で使います。",
-          "show": ["product"]
-        },
-        {
-          "say": "見るべきなのは、枠を使っている中身です。",
-          "show": ["old"],
-          "pulse": ["old"]
-        },
-        {
-          "say": "キャッシュを使った入力も、枠の使用量には数えます。",
-          "tag": {
-            "old": "枠は使う"
-          }
-        },
-        {
-          "say": "古い結果が溜まったら、編集で外して直近の確認を続けましょう。",
-          "show": ["recent"],
-          "hide": ["old"],
-          "pulse": ["recent"]
+          "say": "C は、定義が占めているときの手段なので違います。"
         }
       ]
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "6a83cf3c8dac73648277a45d61fe2633976d2fd440b9178513b0addacb40f90b"
+    "sayHash": "f1ebfe404b1b93e61dddb9a67dce95020ba8f4f6e426eb938896ebd93b91be55"
   }
 }
