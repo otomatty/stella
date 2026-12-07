@@ -1,0 +1,256 @@
+{
+  "schema": 2,
+  "summary": [
+    "型変数は、三つ並べて書く",
+    "入力の型と結果の型は、別の型変数にする",
+    "渡した値から、それぞれの型が決まる"
+  ],
+  "brief": {
+    "goal": "combine<T, U, V>(a: readonly T[], b: readonly U[], fn: (a: T, b: U) => V): V[] で、題名 [\"月の本\", \"星の本\"] と冊数 [2, 1] から [\"月の本 x2\", \"星の本 x1\"] を作れる。",
+    "stuck": "入力の型が二つ、結果の型がもう一つあるとき、型変数を T 一つで書こうとして、型がそろわず書けない。",
+    "points": [
+      "入力の型が二つ、結果の型がもう一つあるときは、型変数を T、U、V の三つ書き、引数と戻り値でそれぞれ使います。"
+    ],
+    "leaveOut": [
+      "型変数に意味のある名前を付ける書き方",
+      "長さが違う配列の扱い",
+      "型引数を明示して呼ぶ書き方"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "lists-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "題名と冊数を一つの文にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "単純なジェネリクスで、型変数が2つある場合は、TとUが用いられることがあり、その理由はアルファベット順でTの次がUだからです。この規則にしたがって、3つ目の型変数はVとする場合もあります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型変数(type variables)は、もうひとつの便利な入れ物です。ただし、入れられるのは「値」ではなく「型」という違いがあります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室に、本の題名の一覧があります。"
+        },
+        {
+          "say": "もう一つ、それぞれの本の冊数の一覧があります。"
+        },
+        {
+          "say": "同じ番号どうしを、一つの文にしたいと思います。"
+        },
+        {
+          "say": "題名と冊数が、一つの文になります。"
+        },
+        {
+          "say": "入力の型が二つ、結果の型がもう一つのとき、型変数はどう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:lists-story"
+    },
+    {
+      "id": "combine-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "型変数を 3 つ書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "単純なジェネリクスで、型変数が2つある場合は、TとUが用いられることがあり、その理由はアルファベット順でTの次がUだからです。この規則にしたがって、3つ目の型変数はVとする場合もあります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "このprintAndReturn関数のTが型変数です。<T>が型変数名を決めている部分でvalueの型に使われているTと戻り値に書かれているTは変数を利用している部分、つまり、参照している部分です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数の型は(arg: [引数の型]) => [戻り値の型]と記述します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、題名の一覧は引数 titles です。",
+          "speech": "コードでは、題名の一覧は引数タイトルズです。"
+        },
+        {
+          "say": "冊数の一覧は、引数 counts です。",
+          "speech": "冊数の一覧は、引数カウンツです。"
+        },
+        {
+          "say": "題名の型を、型変数 T とします。"
+        },
+        {
+          "say": "冊数の型は、別の型変数 U とします。"
+        },
+        {
+          "say": "結果の型は、さらに別の型変数 V とします。",
+          "speech": "結果の型は、さらに別の型変数ブイとします。"
+        },
+        {
+          "say": "関数 format が、T と U を受け取って V を返します。",
+          "speech": "関数フォーマットが、T と U を受け取ってブイを返します。"
+        },
+        {
+          "say": "戻り値は、V の配列になります。",
+          "speech": "戻り値は、ブイの配列になります。"
+        }
+      ],
+      "motion": "local:combine-how"
+    },
+    {
+      "id": "combine-apply",
+      "kind": "motion",
+      "role": "apply",
+      "title": "T、U、V が決まる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。型引数推論(type argument inference)と言われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "このprintAndReturn関数のTが型変数です。<T>が型変数名を決めている部分でvalueの型に使われているTと戻り値に書かれているTは変数を利用している部分、つまり、参照している部分です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "題名の一覧と冊数の一覧を渡します。"
+        },
+        {
+          "say": "型引数は書かなくても、題名から T は string になります。"
+        },
+        {
+          "say": "冊数から、U は number になります。"
+        },
+        {
+          "say": "format が文字列を返すので、V は string になります。",
+          "speech": "フォーマットが文字列を返すので、ブイは string になります。"
+        },
+        {
+          "say": "結果は、string の配列で受け取れます。"
+        }
+      ],
+      "motion": "local:combine-apply"
+    },
+    {
+      "id": "choose-result-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "結果の型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。型引数推論(type argument inference)と言われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "このprintAndReturn関数のTが型変数です。<T>が型変数名を決めている部分でvalueの型に使われているTと戻り値に書かれているTは変数を利用している部分、つまり、参照している部分です。"
+        }
+      ],
+      "code": [
+        "const titles = [\"月の本\", \"星の本\"];",
+        "const counts = [2, 1];",
+        "const sizes = combine(",
+        "  titles, counts,",
+        "  (title, count) => title.length + count,",
+        ");",
+        "// A",
+        "const same: string[] = sizes;",
+        "// B",
+        "const same: number[] = sizes;",
+        "// C",
+        "const same: boolean[] = sizes;"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "think": 5,
+      "beats": [
+        {
+          "say": "結果の型として合っているのは、どれでしょうか。",
+          "type": [6, 7, 8, 9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "choose-result-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "結果の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "このprintAndReturn関数のTが型変数です。<T>が型変数名を決めている部分でvalueの型に使われているTと戻り値に書かれているTは変数を利用している部分、つまり、参照している部分です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+        }
+      ],
+      "code": [
+        "const titles = [\"月の本\", \"星の本\"];",
+        "const counts = [2, 1];",
+        "const sizes = combine(",
+        "  titles, counts,",
+        "  (title, count) => title.length + count,",
+        ");",
+        "// A",
+        "const same: string[] = sizes;",
+        "// B",
+        "const same: number[] = sizes;",
+        "// C",
+        "const same: boolean[] = sizes;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、string の配列なので、結果の型と違います。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、数値を返す関数なので、V は number です。",
+          "speech": "B は、数値を返す関数なので、ブイは number です。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、boolean の配列なので、結果の型と違います。",
+          "focus": [10, 11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
