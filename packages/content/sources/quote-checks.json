@@ -28166,8 +28166,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t2-or-none/video.json",
       "scene": "choose-or-none-answer",
-      "contentHash": "90ab3e2c43433a8b99f89dbeb69d2a1ea65fdd38bf61687fb405c89e44371385",
-      "checkedAt": "2026-12-07T16:11:46.129Z",
+      "contentHash": "c13a66b02aff50f0b12eb73aa521dc4dd1555fa4f06ca8c604c8fd07a3b6826d",
+      "checkedAt": "2026-12-07T16:13:29.901Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -28175,8 +28175,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t2-or-none/video.json",
       "scene": "choose-or-none-quiz",
-      "contentHash": "57e83431709c37b64819ae5525cf15f9b3ec3ed55831c1381543b68ddf3e2b8b",
-      "checkedAt": "2026-12-07T16:11:20.686Z",
+      "contentHash": "203c332d314d43fb5e6d3ef527468cb87eb76f47f2e23b23043f695a7ed0ecfd",
+      "checkedAt": "2026-12-07T16:13:25.291Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -28184,22 +28184,17 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t2-or-none/video.json",
       "scene": "or-none-type",
-      "contentHash": "888a91be358f21bde6c8d8806a02a533c96547bd17c10dd1fe075edb65b541bf",
-      "checkedAt": "2026-12-07T16:10:55.626Z",
+      "contentHash": "140f7cabed65dbe3ed3fdf946d5ae7261bd469b0810ea66299690e8e84978d68",
+      "checkedAt": "2026-12-07T16:12:56.748Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "名前の後ろの T が、型変数です。",
-          "reason": "引用では型エイリアスがジェネリックにできること（type OrNull<Type> = Type | null;）や、参照時に Type の代わりに型引数（type argument）を渡すことは示されているが、名前の後ろの T（Type）を「型変数」と呼ぶことの根拠がない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t2-or-none/video.json",
       "scene": "or-none-use",
-      "contentHash": "868cc4b87f01e0bc22c98790feb1f7ddcf1597ea7cac674bf113beffd29674c5",
-      "checkedAt": "2026-12-07T16:11:13.465Z",
+      "contentHash": "3ecd9775b818b1ce760d27297ac0276424540754d8b49b77408e755e94b602ef",
+      "checkedAt": "2026-12-07T16:13:03.329Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
