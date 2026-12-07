@@ -66,7 +66,7 @@
         },
         {
           "ref": "SRC-mdn-js-array-sort-20261203",
-          "quote": "If compareFn is supplied, all non-undefined array elements are sorted according to the return value of the compare function"
+          "quote": "A negative value indicates that a should come before b."
         }
       ],
       "beats": [
