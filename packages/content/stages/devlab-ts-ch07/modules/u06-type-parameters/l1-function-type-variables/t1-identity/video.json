@@ -1,0 +1,372 @@
+{
+  "schema": 2,
+  "summary": [
+    "型変数は、入れた型を受け取ります。",
+    "入れた型が、そのまま戻り値の型になります。",
+    "型を決めずに受けると、戻り値の型が分かりません。"
+  ],
+  "brief": {
+    "goal": "carry<T>(item: T): T に Book の値を入れると Book で返り、unknown で書くと戻り値から title が読めなくなると比べて確かめられる。",
+    "stuck": "unknown で受けても値は返るので、入れた本の型が戻り値から消えることに気づきにくい。",
+    "points": ["型変数 T を引数と戻り値に書くと、入れた型がそのまま戻り値の型になります。"],
+    "leaveOut": ["T[] を返す形", "型変数を 2 つ使う書き方", "型引数の制約"]
+  },
+  "scenes": [
+    {
+      "id": "bag-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "貸出袋に入れて取り出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "あらゆる型で同じコードを使おうとすると、型の安全性が犠牲になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "ジェネリクスを用いると、型の安全性とコードの共通化を両立することができます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室の受付に、貸出袋があります。"
+        },
+        {
+          "say": "袋には、本も会員証も入れます。"
+        },
+        {
+          "say": "どちらも、取り出したときに元の種類のまま扱いたいと思います。"
+        },
+        {
+          "say": "入れたものと同じ型で返す関数は、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:bag-intro-story"
+    },
+    {
+      "id": "unknown-wrong",
+      "kind": "code",
+      "role": "note",
+      "title": "unknown で受ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型にはどのような値も代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "一方、unknown型の値は具体的な型へ代入できません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string };",
+        "function carryUnknown(item: unknown): unknown {",
+        "  return item;",
+        "}",
+        "const book: Book = { id: 1, title: \"星の庭\" };",
+        "const back = carryUnknown(book);",
+        "console.log(back.title);",
+        "const same: Book = back;"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "型を決めずに受けるために、引数も戻り値もアンノウンにします。",
+          "type": [1, 2, 3]
+        },
+        {
+          "say": "本を入れて、袋から取り出します。",
+          "type": [4, 5]
+        },
+        {
+          "say": "取り出した値の title を読むと、コンパイルエラーになります。",
+          "speech": "取り出した値のタイトルを読むと、コンパイルエラーになります。",
+          "type": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "Book の変数に入れても、コンパイルエラーになります。",
+          "speech": "ブックの変数に入れても、コンパイルエラーになります。",
+          "type": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "入れたのは本なのに、戻り値の型が本だと伝わりません。",
+          "part": {
+            "line": 1,
+            "text": "unknown",
+            "nth": 2,
+            "note": "型が消える"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bag-tag-story",
+      "kind": "motion",
+      "role": "explain",
+      "title": "中身に合わせて札が替わる袋",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型変数(type variables)は、もうひとつの便利な入れ物です。ただし、入れられるのは「値」ではなく「型」という違いがあります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "ジェネリクスの発想は実はとてもシンプルで、「型も変数のように扱えるようにする」というものです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "この袋には、中身に合わせて変わる札が付いています。"
+        },
+        {
+          "say": "本を入れると、札は本の種類になります。"
+        },
+        {
+          "say": "取り出すと、元の本のまま出てきます。"
+        },
+        {
+          "say": "会員証を入れると、札は会員証の種類に替わります。"
+        },
+        {
+          "say": "袋そのものは同じで、札だけが替わります。"
+        }
+      ],
+      "motion": "local:bag-tag-story"
+    },
+    {
+      "id": "carry-type-variable",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "型変数 T で受けて返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型変数(type variables)は、もうひとつの便利な入れ物です。ただし、入れられるのは「値」ではなく「型」という違いがあります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "<T>が型変数名を決めている部分でvalueの型に使われているTと戻り値に書かれているTは変数を利用している部分、つまり、参照している部分です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、袋は関数 carry です。",
+          "speech": "コードでは、袋は関数キャリーです。"
+        },
+        {
+          "say": "札は、山かっこの中の T で、型変数と呼びます。",
+          "speech": "札は、山かっこの中のティーで、かたへんすうと呼びます。",
+          "term": {
+            "text": "型変数",
+            "ruby": "かたへんすう",
+            "note": "型を入れる入れ物"
+          }
+        },
+        {
+          "say": "引数の型にも、戻り値の型にも、同じ T を書きます。",
+          "speech": "引数の型にも、戻り値の型にも、同じティーを書きます。"
+        },
+        {
+          "say": "本を渡すと、T は Book になります。",
+          "speech": "本を渡すと、ティーはブックになります。"
+        },
+        {
+          "say": "T に入った Book を、型引数と呼びます。",
+          "speech": "ティーに入ったブックを、かたひきすうと呼びます。",
+          "term": {
+            "text": "型引数",
+            "ruby": "かたひきすう",
+            "note": "型変数に入れた型"
+          }
+        },
+        {
+          "say": "戻り値も Book になるので、title を読めます。",
+          "speech": "戻り値もブックになるので、タイトルを読めます。"
+        }
+      ],
+      "motion": "local:carry-type-variable"
+    },
+    {
+      "id": "carry-compare",
+      "kind": "motion",
+      "role": "apply",
+      "title": "unknown と T の比較",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "ジェネリクスは、型も変数のように扱えるようにすること"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "ジェネリクスを用いると、型の安全性とコードの共通化を両立することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "一方、unknown型の値は具体的な型へ代入できません。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "同じ本を、二つの関数に入れてみます。"
+        },
+        {
+          "say": "unknown で受けた back の型は、unknown のままです。",
+          "speech": "アンノウンで受けたバックの型は、アンノウンのままです。"
+        },
+        {
+          "say": "T で受けた kept の型は、Book です。",
+          "speech": "ティーで受けたケプトの型は、ブックです。"
+        },
+        {
+          "say": "kept の title は、そのまま読めます。",
+          "speech": "ケプトのタイトルは、そのまま読めます。"
+        },
+        {
+          "say": "Book の変数にも、そのまま入れられます。",
+          "speech": "ブックの変数にも、そのまま入れられます。"
+        },
+        {
+          "say": "型も変数のように扱うこの書き方を、ジェネリクスと呼びます。",
+          "term": {
+            "text": "ジェネリクス",
+            "note": "型も変数のように扱う"
+          }
+        }
+      ],
+      "motion": "local:carry-compare"
+    },
+    {
+      "id": "choose-carry-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "入れた型のまま返す関数を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "<T>が型変数名を決めている部分でvalueの型に使われているTと戻り値に書かれているTは変数を利用している部分、つまり、参照している部分です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "chooseRandomlyString()は文字列にしか対応していないので、数値用の関数を新設しないとなりません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型にはどのような値も代入できます。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string };",
+        "// A",
+        "function carry(item: unknown): unknown { return item; }",
+        "// B",
+        "function carry(item: Book): Book { return item; }",
+        "// C",
+        "function carry<T>(item: T): T { return item; }"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "本も会員証も、入れた型のまま返す関数はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-carry-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "入れた型のまま返す関数の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "<T>が型変数名を決めている部分でvalueの型に使われているTと戻り値に書かれているTは変数を利用している部分、つまり、参照している部分です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "chooseRandomlyString()は文字列にしか対応していないので、数値用の関数を新設しないとなりません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string };",
+        "// A",
+        "function carry(item: unknown): unknown { return item; }",
+        "// B",
+        "function carry(item: Book): Book { return item; }",
+        "// C",
+        "function carry<T>(item: T): T { return item; }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、戻り値がアンノウンなので、title を読めません。",
+          "speech": "エーは、戻り値がアンノウンなので、タイトルを読めません。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、本の型にしか対応しないので、会員証は入れられません。",
+          "speech": "ビーは、本の型にしか対応しないので、会員証は入れられません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、入れた型がそのまま戻り値の型になります。",
+          "speech": "シーは、入れた型がそのまま戻り値の型になります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
