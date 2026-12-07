@@ -4637,7 +4637,7 @@
       "ref": "SRC-typescriptbook-functions-callback-functions",
       "url": "https://typescriptbook.jp/reference/functions/callback-functions",
       "quoteHash": "4a28f319754de6b4039c7f9c6614e517a9624641a2d6f5894aca2735c52fd1cc",
-      "checkedAt": "2026-12-07T16:34:59.963Z",
+      "checkedAt": "2026-12-07T16:37:22.606Z",
       "method": "browser",
       "result": "found"
     },
@@ -5613,7 +5613,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "0cf039b912c6faacce9630dbf4b4d016403656900a5742c567efc4dc537adfc2",
-      "checkedAt": "2026-12-07T16:35:00.013Z",
+      "checkedAt": "2026-12-07T16:37:22.726Z",
       "method": "browser",
       "result": "found"
     },
@@ -5629,7 +5629,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "38d16372851e4a948abe8de98bb2b5f864beba9d9384fee76864c39d1dce832b",
-      "checkedAt": "2026-12-07T16:36:39.909Z",
+      "checkedAt": "2026-12-07T16:37:22.726Z",
       "method": "browser",
       "result": "found"
     },
@@ -5637,7 +5637,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "3c77125d41ea6df9c86191d7b8f0bf31994e3f21a08686b0f2ccb8336e62efe9",
-      "checkedAt": "2026-12-07T16:35:00.013Z",
+      "checkedAt": "2026-12-07T16:37:22.726Z",
       "method": "browser",
       "result": "found"
     },
@@ -5645,7 +5645,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "4a5b61bfdb43630d5afff906b3b16cbfe0d9670aa2baecbda69088dc0348587a",
-      "checkedAt": "2026-12-07T16:36:20.906Z",
+      "checkedAt": "2026-12-07T16:37:22.731Z",
       "method": "browser",
       "result": "found"
     },
@@ -5661,7 +5661,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "873d0d7a14754ae79ae9aef1cd249adca0c01381b3f063ac54833fc6ab4c9dc9",
-      "checkedAt": "2026-12-07T16:35:00.013Z",
+      "checkedAt": "2026-12-07T16:37:22.726Z",
       "method": "browser",
       "result": "found"
     },
@@ -28884,8 +28884,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u08-generic-utilities/l2-more-variables/t1-three-variables/video.json",
       "scene": "lists-story",
-      "contentHash": "6d99eff82b72af1f282fff2e34ce2016c6f24ba0bc5c46cb740df61196a3e1fb",
-      "checkedAt": "2026-12-07T16:35:00.117Z",
+      "contentHash": "40f847fe065ade026ca58decb5230b4faaedcf2697bf20ab46eee93bbfe816b1",
+      "checkedAt": "2026-12-07T16:37:22.852Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -28893,36 +28893,26 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u08-generic-utilities/l2-more-variables/t2-compact/video.json",
       "scene": "boolean-wrong",
-      "contentHash": "d5a95fc4a3664f2eb858b9dacf7e665072ea561eab56c26a7b483827d2cadea2",
-      "checkedAt": "2026-12-07T16:32:52.526Z",
+      "contentHash": "c0386f292202768fa7393122c89cd7931f1962c6337ae4183fc773d86b298090",
+      "checkedAt": "2026-12-07T16:36:40.015Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "filter の判定に Boolean を渡すと値から空欄（null や undefined）を除けるが、結果の型には null や undefined が残る",
-          "reason": "引用には filter() の概要と「単に boolean 型を返す関数では型の絞り込みができない」ことはあるが、Boolean 関数が null や undefined に対して false を返して値から除くことや、Boolean の型注釈が型述語ではなく単に boolean 型を返す関数であることは記載されていない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u08-generic-utilities/l2-more-variables/t2-compact/video.json",
       "scene": "choose-predicate-answer",
-      "contentHash": "c7577246736e0e0b87a8dc0aa594effade5f1efac6d51e72c8b83a7d2397c55b",
-      "checkedAt": "2026-12-07T16:33:43.421Z",
+      "contentHash": "71656d95a07ae4a3be85fc34104d977f93fc5b7bb664fb2cbb695ebfd25d2d6d",
+      "checkedAt": "2026-12-07T16:37:13.088Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "A は、Boolean を渡しても、型に null が残ります。",
-          "reason": "引用には、filter に Boolean を渡した場合の型や、型に null が残ることについての記述がありません。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u08-generic-utilities/l2-more-variables/t2-compact/video.json",
       "scene": "choose-predicate-quiz",
-      "contentHash": "0fd476297920681f3a74c0c7be4954317e0fdbcb93c2878879b22a72d85014ff",
-      "checkedAt": "2026-12-07T16:33:25.711Z",
+      "contentHash": "7543ffebc49f49c6bdd5239733423cb8e9046a7ee2c6c44602e6c06e57fd9a1f",
+      "checkedAt": "2026-12-07T16:37:07.750Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -28930,8 +28920,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u08-generic-utilities/l2-more-variables/t2-compact/video.json",
       "scene": "predicate-how",
-      "contentHash": "bfadab71e2b3072ca4bffb27f08bc72aa09ae74dfcea57956edd47c61537cbed",
-      "checkedAt": "2026-12-07T16:33:07.995Z",
+      "contentHash": "719de5e3bf978aad4226aae36d72576f2e1882f81f49e561e9f6fc7d56e49831",
+      "checkedAt": "2026-12-07T16:36:49.737Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -28939,8 +28929,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u08-generic-utilities/l2-more-variables/t2-compact/video.json",
       "scene": "present-call",
-      "contentHash": "8fd3b344080756ea92e4e0fbef29c733983b82947c26bbc7abccaff0e319f317",
-      "checkedAt": "2026-12-07T16:33:18.749Z",
+      "contentHash": "690b4ebd9f179aeb2fab3cdf4c41e6dbccddb1f25d28de3bba76ba5f48eb3a95",
+      "checkedAt": "2026-12-07T16:36:58.520Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
