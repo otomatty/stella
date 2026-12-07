@@ -147,7 +147,7 @@
       "sources": [
         {
           "ref": "SRC-claude-docs-refusals-20261031",
-          "quote": "stop_details.category names the policy area"
+          "quote": "\"stop_details\": { \"type\": \"refusal\", \"category\": \"cyber\","
         },
         {
           "ref": "SRC-claude-docs-refusals-20261031",

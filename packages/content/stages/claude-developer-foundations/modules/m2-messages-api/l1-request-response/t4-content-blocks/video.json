@@ -28,6 +28,10 @@
         {
           "ref": "SRC-claude-docs-messages-20261031",
           "quote": "A response has an array of blocks."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "\"content\": [ { \"type\": \"text\", \"text\": \"Hello!\""
         }
       ],
       "beats": [
@@ -53,16 +57,16 @@
       "title": "先頭だけを読む",
       "sources": [
         {
-          "ref": "SRC-claude-docs-messages-20261031",
-          "quote": "To read the answer, find the text block by its type, not by its position."
-        },
-        {
           "ref": "SRC-claude-api-messages-create-20261031",
           "quote": "ThinkingBlock { type: \"thinking\", signature, thinking }"
         },
         {
           "ref": "SRC-claude-docs-messages-20261031",
           "quote": "In this response, a thinking block comes before the text block, which can occur when thinking is on."
+        },
+        {
+          "ref": "SRC-claude-docs-refusals-20261031",
+          "quote": "Only the partial output’s text blocks are passed to the fallback model as context. Other block types remain in content."
         }
       ],
       "beats": [
@@ -93,7 +97,7 @@
       "sources": [
         {
           "ref": "SRC-claude-docs-messages-20261031",
-          "quote": "A response has an array of blocks."
+          "quote": "(block.text.strip() for block in message.content if block.type == \"text\"), None"
         },
         {
           "ref": "SRC-claude-api-messages-create-20261031",

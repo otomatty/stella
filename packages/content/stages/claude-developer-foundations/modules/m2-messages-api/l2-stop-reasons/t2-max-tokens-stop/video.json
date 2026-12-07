@@ -62,15 +62,15 @@
       "sources": [
         {
           "ref": "SRC-claude-docs-stop-reasons-20261031",
-          "quote": "field that tells you why Claude stopped generating."
+          "quote": "\"id\": \"msg_01234\", \"type\": \"message\", \"role\": \"assistant\", \"content\": ["
         },
         {
           "ref": "SRC-claude-docs-stop-reasons-20261031",
-          "quote": "The response reached your max_tokens limit."
+          "quote": "\"stop_reason\": \"end_turn\", \"stop_sequence\": null,"
         },
         {
           "ref": "SRC-claude-docs-stop-reasons-20261031",
-          "quote": "When a response is truncated because of token limits or the context window, append a notice so the reader knows the output is incomplete."
+          "quote": "max_tokens The response reached your max_tokens limit."
         }
       ],
       "beats": [
@@ -133,6 +133,10 @@
         {
           "ref": "SRC-claude-docs-stop-reasons-20261031",
           "quote": "The response reached your max_tokens limit."
+        },
+        {
+          "ref": "SRC-claude-docs-stop-reasons-20261031",
+          "quote": "\"stop_reason\": \"end_turn\", \"stop_sequence\": null,"
         }
       ],
       "beats": [
@@ -161,6 +165,10 @@
         {
           "ref": "SRC-claude-docs-stop-reasons-20261031",
           "quote": "The response reached your max_tokens limit."
+        },
+        {
+          "ref": "SRC-claude-docs-stop-reasons-20261031",
+          "quote": "\"stop_reason\": \"end_turn\", \"stop_sequence\": null,"
         }
       ],
       "beats": [

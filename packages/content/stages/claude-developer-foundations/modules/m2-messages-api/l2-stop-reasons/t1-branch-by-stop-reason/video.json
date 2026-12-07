@@ -27,15 +27,15 @@
       "sources": [
         {
           "ref": "SRC-claude-docs-stop-reasons-20261031",
-          "quote": "The stop_reason field is part of every successful Messages API response."
+          "quote": "end_turn Claude completed its response naturally. Use the response. max_tokens The response reached your max_tokens limit."
         },
         {
           "ref": "SRC-claude-docs-stop-reasons-20261031",
-          "quote": "The response reached your max_tokens limit."
+          "quote": "refusal Claude declined to respond."
         },
         {
           "ref": "SRC-claude-docs-stop-reasons-20261031",
-          "quote": "Claude declined to respond."
+          "quote": "\"stop_reason\": \"end_turn\", \"stop_sequence\": null,"
         }
       ],
       "beats": [
@@ -76,11 +76,11 @@
       "sources": [
         {
           "ref": "SRC-claude-docs-stop-reasons-20261031",
-          "quote": "\"stop_reason\": \"end_turn\","
+          "quote": "\"id\": \"msg_01234\", \"type\": \"message\", \"role\": \"assistant\", \"content\": ["
         },
         {
           "ref": "SRC-claude-docs-stop-reasons-20261031",
-          "quote": "Claude completed its response naturally."
+          "quote": "\"stop_reason\": \"end_turn\", \"stop_sequence\": null,"
         },
         {
           "ref": "SRC-claude-docs-stop-reasons-20261031",

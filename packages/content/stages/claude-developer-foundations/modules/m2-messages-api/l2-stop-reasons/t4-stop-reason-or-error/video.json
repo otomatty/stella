@@ -32,6 +32,10 @@
         {
           "ref": "SRC-claude-docs-errors-20261031",
           "quote": "529 - overloaded_error: The API is temporarily overloaded."
+        },
+        {
+          "ref": "SRC-claude-docs-errors-20261031",
+          "quote": "the SDK retries connection errors, timeouts, and the statuses 408, 409, 429, and 500 and above."
         }
       ],
       "beats": [
@@ -227,7 +231,7 @@
         },
         {
           "ref": "SRC-claude-docs-stop-reasons-20261031",
-          "quote": "Indicates Claude completed its response naturally."
+          "quote": "end_turn Claude completed its response naturally."
         }
       ],
       "beats": [
