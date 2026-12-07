@@ -9492,8 +9492,80 @@
     {
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "045a4950d8a7d0aa864a47e49e54494556a834fd7fea3421d845666f6d722f66",
+      "checkedAt": "2026-12-07T15:54:32.812Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "07cb9068d26899705f5c91511adb6ed219e142ea49256122a6035184a444c6f1",
+      "checkedAt": "2026-12-07T15:54:32.829Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "308d710458bbd77ddd69ce37e73c255f7b9d0ace55910550f423a733b0cbb04b",
+      "checkedAt": "2026-12-07T15:54:32.814Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "5702d428c094589c233dd73ace8433b2e9572972f8bcc18d62c874a0cd8d2ff1",
+      "checkedAt": "2026-12-07T15:54:32.813Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "58c56be04f8bf532e68cdd37e7f1fda8fae42388afd8be25430aa80e680093ee",
       "checkedAt": "2026-12-05T08:48:33.575Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "595cbdf05fa4f16ab9b8ad95f68e4f0935be0dd25d44be178051c8f3f24bb175",
+      "checkedAt": "2026-12-07T15:54:32.815Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "70361f4064cbb1c82c7f05027af403da67ea6db690174c5f2475d4bcaa0a5d65",
+      "checkedAt": "2026-12-07T15:54:32.810Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "7dc238fadaa5dafda83592d5d47270aacd269d804e60a4d444887bdf31acec0f",
+      "checkedAt": "2026-12-07T15:54:32.822Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "9ccf5628c0e678d2c0d27ebd0add699dc4ec0d7b624819f8e62524e293034b0a",
+      "checkedAt": "2026-12-07T15:54:32.815Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "9d3339d27a0e2c61e3dc2a8bf808c500d99046d619999ed28d9d4afb32e0ae0b",
+      "checkedAt": "2026-12-07T15:54:32.830Z",
       "method": "browser",
       "result": "found"
     },
@@ -9518,6 +9590,14 @@
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "f663c67f8c421b48c798bc970970bb25554a4b7eb6c45766295f4b08b45934ab",
       "checkedAt": "2026-12-05T08:48:33.579Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "fe660dc13fd829a1f5c19c4baa8b9553d215e312cc7602c5561ade2dec474c2b",
+      "checkedAt": "2026-12-07T15:54:32.815Z",
       "method": "browser",
       "result": "found"
     },
@@ -27913,6 +27993,51 @@
       "scene": "unknown-wrong",
       "contentHash": "e0b163b4bdfd833c9d59840459547818d966b049e56ab0a8a58c3a37dac4e33a",
       "checkedAt": "2026-12-07T10:22:59.630Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t1-generic-type/video.json",
+      "scene": "box-intro",
+      "contentHash": "c1fc01cd20045432feb4813dd9c9bd1355a10eae13deb8f526dc506c393075cb",
+      "checkedAt": "2026-12-07T15:54:33.014Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t1-generic-type/video.json",
+      "scene": "box-tag-story",
+      "contentHash": "1c5d3651a58dbcb9565aff2e48727be52067036c64635fe4db2cbc3b0c3e3747",
+      "checkedAt": "2026-12-07T15:54:42.510Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t1-generic-type/video.json",
+      "scene": "choose-pouch-answer",
+      "contentHash": "41248f17ad24475a5e45a3bd84a79beac0b1c43a56f2efdefe7517e632a6f332",
+      "checkedAt": "2026-12-07T15:55:21.291Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t1-generic-type/video.json",
+      "scene": "choose-pouch-quiz",
+      "contentHash": "c9781973bd4a3ac14e69d754d04987e81c429c52acfd172c61d9a3e43697a626",
+      "checkedAt": "2026-12-07T15:55:15.610Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t1-generic-type/video.json",
+      "scene": "pouch-type-variable",
+      "contentHash": "29fa453a800d9033485be0e321829bb31d0093b26ba4ab500969686b9414772f",
+      "checkedAt": "2026-12-07T15:54:54.678Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
