@@ -1,0 +1,283 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`isBookKey(text: string): text is keyof Book` が `\"pages\"` で `true` を返し、真の分岐で `book[text]` を読める。",
+    "stuck": "検索欄の `string` のまま `book[text]` と書くとコンパイルエラーになる。`boolean` を返すだけの確認関数では、`text` が項目名に絞られない。",
+    "points": [
+      "項目名の一覧と `some` で確かめ、戻り値の型を `text is keyof Book` にすると、真の分岐で `text` を項目名として読めます。"
+    ],
+    "leaveOut": [
+      "`keyof` の配列の作り方",
+      "引き算できる項目名に限る書き方",
+      "`object` 型の詳しい扱い"
+    ]
+  },
+  "summary": [
+    "項目名の一覧で、文字列が項目名か確かめます。",
+    "型述語で絞ると、真の分岐で読めます。"
+  ],
+  "scenes": [
+    {
+      "id": "search-box",
+      "kind": "motion",
+      "role": "example",
+      "title": "検索欄の文字を読みたい",
+      "motion": "local:search-box-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、本の情報と検索欄があります。",
+          "speech": "受付の机に、本のじょうほうと検索欄があります。"
+        },
+        {
+          "say": "検索欄には、利用者が好きな文字を入れます。"
+        },
+        {
+          "say": "その文字が本の項目名なら、その項目を読みたいと思います。"
+        },
+        {
+          "say": "ただの文字列を、項目名として読むには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "string-index-wrong",
+      "kind": "motion",
+      "role": "example",
+      "title": "文字列のままでは読めない",
+      "motion": "local:string-index-wrong",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "object型には何のプロパティがあるかの情報がないためです。そのため、box.widthを参照するとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "本体は、検索欄の文字 text で、本の値を読もうとします。",
+          "speech": "本体は、検索欄の文字テキストで、本の値を読もうとします。"
+        },
+        {
+          "say": "ところが、このコードはコンパイルエラーになります。"
+        },
+        {
+          "say": "text には、本にない項目名の文字も入るからです。",
+          "speech": "テキストには、本にない項目名の文字も入るからです。"
+        }
+      ]
+    },
+    {
+      "id": "build-key-guard",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "項目名か確かめる関数",
+      "motion": "local:key-guard-build",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-some",
+          "quote": "some() は Array インスタンスのメソッドで、配列内に指定された判定関数を満たす要素を見つけた場合、true を返します。そうでない場合は、false を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "単に戻り値がboolean型であると注釈してしまうと型ガードとして機能しなくなってしまうことに注意してください。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "そこで、本の項目名の一覧を、BOOK_KEYS として用意します。",
+          "speech": "そこで、本の項目名の一覧を、ブックキーズとして用意します。"
+        },
+        {
+          "say": "some は、一覧に text と同じ項目名があるかを調べます。",
+          "speech": "サムは、一覧にテキストと同じ項目名があるかを調べます。"
+        },
+        {
+          "say": "見つかれば true、なければ false を返します。",
+          "speech": "見つかればトゥルー、なければフォルスを返します。"
+        },
+        {
+          "say": "ただし、boolean を返すだけでは、text は文字列のままです。",
+          "speech": "ただし、ブーリアンを返すだけでは、テキストは文字列のままです。"
+        },
+        {
+          "say": "そこで、戻り値の型を text is keyof Book に書き換えます。",
+          "speech": "そこで、もどりちの型を、テキスト イズ キーオブ ブックに書き換えます。"
+        },
+        {
+          "say": "true を返す分岐では、text は本の項目名として扱われます。",
+          "speech": "トゥルーを返す分岐では、テキストは本の項目名として扱われます。"
+        }
+      ]
+    },
+    {
+      "id": "read-checked",
+      "kind": "motion",
+      "role": "apply",
+      "title": "確かめてから項目を読む",
+      "motion": "local:key-guard-read",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptは制御フローと型ガードにより、処理の流れに応じて変数の型を絞り込むことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "if の中では、text で、book の項目を読めます。",
+          "speech": "イフの中では、テキストで、ブックの項目を読めます。"
+        },
+        {
+          "say": "\"pages\" を渡すと、ページ数の 320 が返ります。",
+          "speech": "ページズを渡すと、ページ数の三百二十が返ります。"
+        },
+        {
+          "say": "\"isbn\" は本の項目名ではないので、undefined が返ります。",
+          "speech": "アイエスビーエヌは本の項目名ではないので、アンディファインドが返ります。"
+        }
+      ]
+    },
+    {
+      "id": "choose-guard-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "項目名で読める型",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "単に戻り値がboolean型であると注釈してしまうと型ガードとして機能しなくなってしまうことに注意してください。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        }
+      ],
+      "code": [
+        "function readField(text: string) {",
+        "  if (isBookKey(text)) return book[text];",
+        "}",
+        "// A",
+        "function isBookKey(text: string): boolean {",
+        "// B",
+        "function isBookKey(text: string): text is string {",
+        "// C",
+        "function isBookKey(text: string): text is keyof Book {"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "text を項目名として読める戻り値の型は、どれでしょうか。",
+          "speech": "テキストを項目名として読める、もどりちの型は、どれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-guard-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "戻り値の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "単に戻り値がboolean型であると注釈してしまうと型ガードとして機能しなくなってしまうことに注意してください。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        }
+      ],
+      "code": [
+        "function readField(text: string) {",
+        "  if (isBookKey(text)) return book[text];",
+        "}",
+        "// A",
+        "function isBookKey(text: string): boolean {",
+        "// B",
+        "function isBookKey(text: string): text is string {",
+        "// C",
+        "function isBookKey(text: string): text is keyof Book {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、boolean を返すだけなので、text は文字列のままです。",
+          "speech": "エーは、ブーリアンを返すだけなので、テキストは文字列のままです。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、文字列に絞るだけで、本の項目名には絞れません。",
+          "speech": "ビーは、文字列に絞るだけで、本の項目名には絞れません。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、true の分岐で、text を本の項目名にできます。",
+          "speech": "シーは、トゥルーの分岐で、テキストを本の項目名にできます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
