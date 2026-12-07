@@ -17756,8 +17756,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m5-workflows-and-agents/l3-agent-sdk/t3-sessions/video.json",
       "scene": "answer",
-      "contentHash": "b0f3072028833a3446a6672fea6ff413fe85e2bcace2bd76436c0f03bb487b8c",
-      "checkedAt": "2026-12-07T12:28:41.939Z",
+      "contentHash": "416daea735c0d8264637a0b28548fa9c2415f9236508211129f705732868b27b",
+      "checkedAt": "2026-12-07T12:30:30.292Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -17774,8 +17774,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m5-workflows-and-agents/l3-agent-sdk/t3-sessions/video.json",
       "scene": "quiz",
-      "contentHash": "0af815a9365e6a8d0c9cb3217ca7333f7171c6c680774bbb2a2bbf8e37a03300",
-      "checkedAt": "2026-12-07T12:28:34.611Z",
+      "contentHash": "541b568e30d227da4e99b5ac3db7221b716c17fa17526a5a594c2de90059e339",
+      "checkedAt": "2026-12-07T12:30:15.148Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
