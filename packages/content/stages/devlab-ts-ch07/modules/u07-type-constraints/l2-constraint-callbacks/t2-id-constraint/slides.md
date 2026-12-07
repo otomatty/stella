@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-generics-type-parameter-constraint, SRC-typescriptbook-type-reuse-utility-types-partial, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object]
+sourceRefs: [SRC-typescriptbook-generics-type-parameter-constraint, SRC-typescriptbook-type-reuse-utility-types-partial, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-generics-type-variables, SRC-typescriptbook-values-types-variables-structural-subtyping, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
 id: 7-2-2
 title: id を持つ型に限る
 takeaway: "T extends { id: number } と書くと、id を持つ型に限れます。patch の型を Partial<T> にすると、直す項目だけを渡せます。"

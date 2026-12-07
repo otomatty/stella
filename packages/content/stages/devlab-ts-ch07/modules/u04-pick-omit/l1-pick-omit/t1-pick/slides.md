@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-pick, SRC-typescriptbook-values-types-variables-object-properties-of-objects]
+sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-pick, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-object-object-literal]
 id: 4-1-1
 title: 要る項目だけ取り出す
 takeaway: "Pick は、型から指定した項目だけを取り出した型です。"

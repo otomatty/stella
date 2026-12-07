@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-tips-generates-type-from-object-key, SRC-typescriptbook-values-types-variables-const-assertion, SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-values-types-variables-union]
+sourceRefs: [SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-tips-generates-type-from-object-key, SRC-typescriptbook-values-types-variables-const-assertion, SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-tips-generates-type-of-element-from-array]
 id: 1-1-3
 title: 値の型をすべて集める
 takeaway: "(typeof 値)[keyof typeof 値] と書くと、オブジェクトの値の型をすべて集めた 1 つのユニオン型を作れます。"

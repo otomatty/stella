@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-generics-type-parameter-constraint, SRC-typescriptbook-values-types-variables-intersection, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object]
+sourceRefs: [SRC-typescriptbook-generics-type-parameter-constraint, SRC-typescriptbook-values-types-variables-intersection, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-object-difference-among-object-and-object, SRC-typescriptbook-generics-type-variables, SRC-mdn-api-console-log-20261205]
 id: 7-1-3
 title: オブジェクトに限る
 takeaway: "T extends object で型引数をオブジェクトに限り、戻り値の型を T & { shelf: string } と書くと、足した項目も読めます。"

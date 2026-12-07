@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch07/u05-record@6",
-  "contentHash": "8f2534705e9d84138d6f9b87aaf3c2d66daaf07359c0d4c2bb3c9084ffda1a8a",
+  "unitId": "devlab-ts-ch07/u05-record@7",
+  "contentHash": "3a5d2ddf7b095472e4989675013f081467b1b7e726fd0c9312b26db313ca8213",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -20,7 +20,10 @@
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-utility-types-record",
         "SRC-typescriptbook-statements-for-of",
-        "SRC-mdn-api-console-log-20261205"
+        "SRC-mdn-api-console-log-20261205",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-mdn-js-for-20261204",
+        "SRC-typescriptbook-values-types-variables-let-and-const"
       ],
       "usedFor": "スライドと絵コンテで参照。全ジャンルを 0 で用意した Record に counts[genre]++ と書いて数える方法の根拠。",
       "authorship": "original",
@@ -32,7 +35,9 @@
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-utility-types-record",
         "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
-        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-mdn-js-object-initializer-20261203",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
       ],
       "usedFor": "スライドと絵コンテで参照。値が配列の Record の 1 項目だけを、スプレッド構文で新しい配列に替える書き方の根拠。",
       "authorship": "original",
@@ -45,7 +50,11 @@
         "SRC-typescriptbook-type-reuse-utility-types-record",
         "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
-        "SRC-mdn-js-object-keys-20261203"
+        "SRC-mdn-js-object-keys-20261203",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array"
       ],
       "usedFor": "スライドと絵コンテで参照。Object.keys の要素が文字列になる理由と、ジャンルの順を readonly Genre[] で持つ書き方の根拠。",
       "authorship": "original",

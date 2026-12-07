@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-partial, SRC-typescriptbook-values-types-variables-object-optional-property, SRC-typescriptbook-statements-if-else]
+sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-partial, SRC-typescriptbook-values-types-variables-object-optional-property, SRC-typescriptbook-statements-if-else, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-mdn-js-comparison-20261119, SRC-mdn-js-return-20261119, SRC-mdn-api-console-log-20261205, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
 id: 3-2-1
 title: 空から少しずつ組み立てる
 takeaway: "空の Partial<T> の箱から始め、条件に合う項目だけを 1 つずつ足すと、その項目だけを持つ値を作れます。"

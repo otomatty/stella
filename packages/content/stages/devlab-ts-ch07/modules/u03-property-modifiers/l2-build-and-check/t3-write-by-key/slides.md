@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-statements-never, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-type-reuse-keyof-type-operator]
+sourceRefs: [SRC-typescriptbook-statements-never, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-github-typescript-pr-30769-20261207, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object]
 id: 3-2-3
 title: キーごとに書き戻す
 takeaway: "項目名を変数で受けて書き戻すときは、key で分岐して、項目ごとに 1 つずつ代入します。"

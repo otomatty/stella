@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch07/u02-keyof@6",
-  "contentHash": "1edce991da75a6379671370e0c2127f5b74e0cf571c6362940bc5815cc30055d",
+  "unitId": "devlab-ts-ch07/u02-keyof@7",
+  "contentHash": "c20cf4fad63838b4797f3c4e7ffbcd5898732b7b5f00f01299ba56a11c312a42",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -9,7 +9,8 @@
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-keyof-type-operator",
         "SRC-typescriptbook-type-reuse-typeof-type-operator",
-        "SRC-typescriptbook-values-types-variables-literal-types"
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-values-types-variables-string"
       ],
       "usedFor": "スライドと絵コンテで参照。型に keyof を付けて項目名のユニオン型を作る書き方の根拠。",
       "authorship": "original",
@@ -47,7 +48,10 @@
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-keyof-type-operator",
         "SRC-typescriptbook-values-types-variables-array-readonly-array",
-        "SRC-typescriptbook-values-types-variables-array-array-operations"
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+        "SRC-typescriptbook-values-types-variables-type-inference",
+        "SRC-typescriptbook-values-types-variables-literal-types"
       ],
       "usedFor": "スライドと絵コンテで参照。keyof の読み取り専用の配列と map で、値を項目名の順に並べる書き方の根拠。",
       "authorship": "original",
@@ -60,7 +64,10 @@
         "SRC-typescriptbook-type-reuse-keyof-type-operator",
         "SRC-typescriptbook-functions-type-guard-functions",
         "SRC-mdn-js-array-some",
-        "SRC-mdn-js-in-operator-20261204"
+        "SRC-mdn-js-in-operator-20261204",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-string",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
       ],
       "usedFor": "スライドと絵コンテで参照。文字列が項目名か確かめる型述語と、some・in 演算子の根拠。",
       "authorship": "original",
@@ -73,7 +80,10 @@
         "SRC-typescriptbook-type-reuse-keyof-type-operator",
         "SRC-typescriptbook-type-reuse-indexed-access-types",
         "SRC-typescriptbook-values-types-variables-literal-types",
-        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-number",
+        "SRC-typescriptbook-values-types-variables-union"
       ],
       "usedFor": "スライドと絵コンテで参照。引き算できる項目名だけに引数の型を絞る書き方の根拠。",
       "authorship": "original",
@@ -113,7 +123,9 @@
       "contentId": "l3-key-maps/t2-locale-compare/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-array-sort-20261203",
-        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-mdn-js-string-localecompare-20261207",
+        "SRC-typescriptbook-values-types-variables-union"
       ],
       "usedFor": "スライドと絵コンテで参照。文字列を localeCompare で比べ、typeof で数値と分ける書き方の根拠。",
       "authorship": "original",

@@ -27,9 +27,9 @@ sourceRefs: [SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptb
 
 `function makeSlip(bookId: number, today: number) { return { bookId, dueDay: today + 14, renewed: false }; }` に戻り値の型は書いていません。`type Slip = ReturnType<typeof makeSlip>;` と書きます。
 
-- A. `makeSlip` と同じ、引数を二つ受け取る関数の型
+- A. `makeSlip` と同じ、`bookId` と `today` を受け取って値を返す関数の型
 - B. `{ bookId: number; dueDay: number; renewed: boolean }`
-- C. `number`
+- C. `number` を一つだけ返す、引数を取らない関数の型 `() => number`
 
 <details>
 <summary>解答</summary>

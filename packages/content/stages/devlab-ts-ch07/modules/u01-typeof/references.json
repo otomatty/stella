@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch07/u01-typeof@6",
-  "contentHash": "88caebf6b57f5ce978dcd144983130dbd0a52c9380808d70bdfd4b9a2055e427",
+  "unitId": "devlab-ts-ch07/u01-typeof@7",
+  "contentHash": "e989c0fb5bd883ab7d3c42f30a0ff232bdd842cb96a9d064d637cc4505515dea",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -9,7 +9,9 @@
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-typeof-type-operator",
         "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
-        "SRC-typescriptbook-values-types-variables-const-assertion"
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-type-alias"
       ],
       "usedFor": "スライドと絵コンテで参照。定数から typeof で型を作る書き方と、定数を直すと型も変わることの根拠。",
       "authorship": "original",
@@ -20,7 +22,8 @@
       "contentId": "l1-types-from-values/t2-property-type/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-indexed-access-types",
-        "SRC-typescriptbook-type-reuse-typeof-type-operator"
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects"
       ],
       "usedFor": "スライドと絵コンテで参照。(typeof 値)[\"プロパティ名\"] で項目の部分だけの型を取り出す書き方の根拠。",
       "authorship": "original",
@@ -35,7 +38,8 @@
         "SRC-typescriptbook-tips-generates-type-from-object-key",
         "SRC-typescriptbook-values-types-variables-const-assertion",
         "SRC-typescriptbook-values-types-variables-literal-types",
-        "SRC-typescriptbook-values-types-variables-union"
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-tips-generates-type-of-element-from-array"
       ],
       "usedFor": "スライドと絵コンテで参照。keyof typeof と角かっこで値の型をユニオンに集める書き方と、配列の number での集め方の根拠。",
       "authorship": "original",
@@ -74,7 +78,8 @@
       "contentId": "l2-types-from-functions/t2-return-type/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-utility-types-return-type",
-        "SRC-typescriptbook-type-reuse-typeof-type-operator"
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object"
       ],
       "usedFor": "スライドと絵コンテで参照。ReturnType と typeof で関数の戻り値の型を取り出す書き方の根拠。",
       "authorship": "original",

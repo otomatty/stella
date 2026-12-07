@@ -43,9 +43,9 @@ sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-partial, SRC-typescript
 
 `type SeatPlan = { seat: number; lamp: boolean; hours: number };` と `type Key = keyof SeatPlan;` があります。`function resetKeys(plan: SeatPlan, keys: Key[]): SeatPlan { const result = { ...plan }; for (const key of keys) { result[key] = STANDARD_PLAN[key]; } return result; }` の代入の行が、コンパイルエラーになります。
 
-- A. `result` が `const` で宣言されているから
-- B. `key` が `"seat"`・`"lamp"`・`"hours"` のどれか分からず、書き込める値の型が `never` になってしまうから
-- C. `STANDARD_PLAN` が読み取り専用だから
+- A. `result` が `const` で宣言されていて、項目も書き換えられないから
+- B. `key` が 3 つの項目名のどれか決まらず、書き込める値の型が `never` になるから
+- C. `STANDARD_PLAN` が読み取り専用で、値を読み出せないから
 
 <details>
 <summary>解答</summary>

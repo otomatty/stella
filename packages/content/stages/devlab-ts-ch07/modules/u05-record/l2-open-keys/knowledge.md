@@ -11,9 +11,9 @@ sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-record, SRC-typescriptb
 
 `const loans: Record<string, number> = { Aki: 3 };` があります。
 
-- A. 通り、`n` は 0 になる
-- B. `loans["Mio"]` は `number | undefined` なので、コンパイルエラーになる
-- C. 通り、`n` は実行するときに `undefined` になる
+- A. 型検査が通り、`n` は 0 になる
+- B. `number | undefined` なので、コンパイルエラーになる
+- C. 型検査が通り、`n` は実行時に `undefined` になる
 
 <details>
 <summary>解答</summary>

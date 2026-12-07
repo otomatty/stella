@@ -1,14 +1,16 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch07/u03-property-modifiers@6",
-  "contentHash": "08b15ee026727ee601f2e86505acf4717a0eae3695a2faf0435b2d66656f519b",
+  "unitId": "devlab-ts-ch07/u03-property-modifiers@7",
+  "contentHash": "3f2bfb5645963031b99c79ee10d0931fe77c9987442a7b4fadf68d6bba5b7faa",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
       "contentId": "l1-utility-types/t1-partial/slides.md",
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-utility-types-partial",
-        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object"
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-object-optional-property",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
       ],
       "usedFor": "スライドと絵コンテで参照。Partial<T> を引数の型に使い、一部の項目だけを渡す書き方の根拠。",
       "authorship": "original",
@@ -20,7 +22,9 @@
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-utility-types-required",
         "SRC-typescriptbook-type-reuse-utility-types-partial",
-        "SRC-mdn-js-nullish-coalescing-20261203"
+        "SRC-mdn-js-nullish-coalescing-20261203",
+        "SRC-typescriptbook-values-types-variables-object-optional-property",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object"
       ],
       "usedFor": "スライドと絵コンテで参照。Required<T> を戻り値の型に使い、空いた項目を補う書き方の根拠。",
       "authorship": "original",
@@ -33,7 +37,9 @@
         "SRC-typescriptbook-type-reuse-utility-types-readonly",
         "SRC-typescriptbook-values-types-variables-object-readonly-property",
         "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
-        "SRC-typescriptbook-functions-pass-by-value"
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-type-reuse-utility-types-partial"
       ],
       "usedFor": "スライドと絵コンテで参照。Readonly<T> で受け取った値への代入を防ぎ、新しい値を返す書き方の根拠。",
       "authorship": "original",
@@ -75,7 +81,12 @@
       "sourceRefs": [
         "SRC-typescriptbook-type-reuse-utility-types-partial",
         "SRC-typescriptbook-values-types-variables-object-optional-property",
-        "SRC-typescriptbook-statements-if-else"
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-mdn-js-comparison-20261119",
+        "SRC-mdn-js-return-20261119",
+        "SRC-mdn-api-console-log-20261205",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
       ],
       "usedFor": "スライドと絵コンテで参照。空の Partial<T> に条件に合う項目だけを足して組み立てる書き方の根拠。",
       "authorship": "original",
@@ -88,7 +99,9 @@
         "SRC-typescriptbook-functions-type-guard-functions",
         "SRC-typescriptbook-type-reuse-utility-types-required",
         "SRC-typescriptlang-handbook-narrowing-20261130",
-        "SRC-typescriptbook-values-types-variables-object-optional-property"
+        "SRC-typescriptbook-values-types-variables-object-optional-property",
+        "SRC-mdn-js-logical-and-20261119",
+        "SRC-typescriptbook-values-types-variables-union"
       ],
       "usedFor": "スライドと絵コンテで参照。型述語 contact is Required<Contact> で項目がそろったことを型に伝える書き方の根拠。",
       "authorship": "original",
@@ -101,7 +114,10 @@
         "SRC-typescriptbook-statements-never",
         "SRC-typescriptbook-values-types-variables-union",
         "SRC-typescriptbook-type-reuse-keyof-type-operator",
-        "SRC-github-typescript-pr-30769-20261207"
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-github-typescript-pr-30769-20261207",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object"
       ],
       "usedFor": "スライドと絵コンテで参照。項目名の変数で書き戻すとき、key で分岐して 1 つずつ代入する書き方の根拠。",
       "authorship": "original",

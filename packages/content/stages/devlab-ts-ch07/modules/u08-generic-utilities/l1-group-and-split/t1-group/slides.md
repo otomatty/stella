@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-generics, SRC-typescriptbook-generics-type-variables, SRC-typescriptbook-type-reuse-utility-types-record]
+sourceRefs: [SRC-typescriptbook-generics, SRC-typescriptbook-generics-type-variables, SRC-typescriptbook-type-reuse-utility-types-record, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-functions-callback-functions]
 id: 8-1-1
 title: キーごとにまとめる
 takeaway: "見出しを返す関数を受け取り、Record<string, T[]> で見出しごとの配列にまとめられます。"

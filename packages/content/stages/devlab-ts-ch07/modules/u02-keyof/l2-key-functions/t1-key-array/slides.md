@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-values-types-variables-array-array-operations]
+sourceRefs: [SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-values-types-variables-array-array-operations, SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object, SRC-typescriptbook-values-types-variables-type-inference, SRC-typescriptbook-values-types-variables-literal-types]
 id: 2-2-1
 title: 項目名の並びで値を並べる
 takeaway: "keyof の並びを map に渡して book[key] と読むと、値を項目名と同じ順に並べられます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-readonly, SRC-typescriptbook-values-types-variables-object-readonly-property, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-functions-pass-by-value]
+sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-readonly, SRC-typescriptbook-values-types-variables-object-readonly-property, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-functions-pass-by-value, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-type-reuse-utility-types-partial]
 id: 3-1-3
 title: 書き換えを防ぐ
 takeaway: "Readonly<T> を引数の型に使うと、T の項目への代入がコンパイルエラーになります。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-generics-type-parameter-constraint, SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-type-reuse-indexed-access-types]
+sourceRefs: [SRC-typescriptbook-generics-type-parameter-constraint, SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-generics-type-variables, SRC-typescriptbook-statements-unknown]
 id: 7-1-2
 title: キーを T に結ぶ
 takeaway: "K extends keyof T と書くと、T の項目名だけを受け取り、戻り値の型を T[K] で項目に合わせられます。"

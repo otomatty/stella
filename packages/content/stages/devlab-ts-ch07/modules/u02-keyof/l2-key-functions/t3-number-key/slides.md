@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
+sourceRefs: [SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-number, SRC-typescriptbook-values-types-variables-union]
 id: 2-2-3
 title: 数値のプロパティだけに絞る
 takeaway: "引き算できる項目名だけを受け取るには、引数 key の型を数値の項目名 2 つに絞ります。"

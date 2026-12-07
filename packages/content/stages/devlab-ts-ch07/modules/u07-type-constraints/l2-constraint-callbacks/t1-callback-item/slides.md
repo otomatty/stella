@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-generics-type-variables, SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-functions-function-type-declaration]
+sourceRefs: [SRC-typescriptbook-generics-type-variables, SRC-typescriptbook-functions-callback-functions, SRC-typescriptbook-functions-function-type-declaration, SRC-typescriptbook-generics, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-typescriptbook-statements-unknown]
 id: 7-2-1
 title: コールバックに T を渡す
 takeaway: "コールバックの引数を型変数 T にすると、一覧の要素の型がそのまま引数の型になります。"

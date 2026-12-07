@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-generics, SRC-typescriptbook-generics-type-variables]
+sourceRefs: [SRC-typescriptbook-generics, SRC-typescriptbook-generics-type-variables, SRC-typescriptlang-handbook-object-types-20261205]
 id: 6-2-1
 title: 型にも型変数を付ける
 takeaway: "型にも型変数を付けると、山かっこに書いた型が中身の型になります。"

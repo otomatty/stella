@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptbook-values-types-variables-literal-types]
+sourceRefs: [SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptbook-values-types-variables-literal-types, SRC-typescriptbook-values-types-variables-string]
 id: 2-1-1
 title: 型から項目名の型を作る
 takeaway: "keyof Book と書くと、Book の項目名だけを受け取る型を作れます。"

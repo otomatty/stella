@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-return-type, SRC-typescriptbook-type-reuse-typeof-type-operator]
+sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-return-type, SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object]
 id: 1-2-2
 title: 戻り値の型を取り出す
 takeaway: "ReturnType<typeof 関数> と書くと、関数の戻り値の型を取り出せます。"

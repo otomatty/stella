@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-omit, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-values-types-variables-object-properties-of-objects]
+sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-omit, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-structural-subtyping, SRC-typescriptbook-values-types-variables-object-object-literal]
 id: 4-1-2
 title: 見せない項目を除く
 takeaway: "Omit は型から項目を除くだけなので、値から除くには残す項目を 1 つずつ書きます。"

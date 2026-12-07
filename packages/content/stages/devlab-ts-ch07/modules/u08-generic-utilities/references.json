@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch07/u08-generic-utilities@5",
-  "contentHash": "4f6b6f23027a2aeceb46bf1334a6cb2e29ea7dcd071d27d4cf130af40c0e8b51",
+  "unitId": "devlab-ts-ch07/u08-generic-utilities@6",
+  "contentHash": "a1c8a83eae003b1733c387328a29a6cadf6ee08c019e5bbad3f39d9c8cfd07c4",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -9,7 +9,9 @@
       "sourceRefs": [
         "SRC-typescriptbook-generics",
         "SRC-typescriptbook-generics-type-variables",
-        "SRC-typescriptbook-type-reuse-utility-types-record"
+        "SRC-typescriptbook-type-reuse-utility-types-record",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-functions-callback-functions"
       ],
       "usedFor": "スライドと絵コンテで参照。見出しごとの Record<string, T[]> へのまとめ方の根拠。",
       "authorship": "original",
@@ -21,7 +23,8 @@
       "sourceRefs": [
         "SRC-typescriptbook-values-types-variables-tuple",
         "SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array",
-        "SRC-typescriptbook-generics-type-variables"
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-mdn-js-array-push"
       ],
       "usedFor": "スライドと絵コンテで参照。二つの束をタプル [T[], T[]] で返す書き方と分割代入での受け取りの根拠。",
       "authorship": "original",
@@ -33,7 +36,10 @@
       "sourceRefs": [
         "SRC-typescriptbook-generics-type-variables",
         "SRC-mdn-js-array-includes-20261204",
-        "SRC-mdn-js-array-push"
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-logical-not-20261119",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-functions-callback-functions"
       ],
       "usedFor": "スライドと絵コンテで参照。見たキーを配列 seen に覚えて重複を除く書き方と includes・pushの根拠。",
       "authorship": "original",
@@ -45,7 +51,8 @@
       "sourceRefs": [
         "SRC-mdn-js-array-slice-20261203",
         "SRC-mdn-js-for-20261204",
-        "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array"
+        "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+        "SRC-mdn-js-array-push"
       ],
       "usedFor": "スライドと絵コンテで参照。添字を size ずつ進めて slice で決まった個数ずつ区切る書き方の根拠。",
       "authorship": "original",
@@ -86,7 +93,11 @@
         "SRC-typescriptbook-functions-type-guard-functions",
         "SRC-typescriptbook-generics-type-variables",
         "SRC-mdn-js-array-filter",
-        "SRC-typescriptlang-handbook-narrowing-20261130"
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-tsconfig-strictnullchecks",
+        "SRC-mdn-js-boolean-20261207"
       ],
       "usedFor": "スライドと絵コンテで参照。filter の判定に item is T を書いて null と undefined を型からも除く書き方の根拠。",
       "authorship": "original",

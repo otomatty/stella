@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-required, SRC-typescriptbook-type-reuse-utility-types-partial, SRC-mdn-js-nullish-coalescing-20261203]
+sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-required, SRC-typescriptbook-type-reuse-utility-types-partial, SRC-mdn-js-nullish-coalescing-20261203, SRC-typescriptbook-values-types-variables-object-optional-property, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object]
 id: 3-1-2
 title: 全部そろった型
 takeaway: "Required<T> を戻り値の型に使うと、T の省略できる項目がすべて必須になります。"

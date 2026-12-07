@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-record, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array]
+sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-record, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-mdn-js-object-initializer-20261203, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
 id: 5-1-3
 title: 値が配列の Record を更新する
 takeaway: "{ ...plan, [genre]: [...plan[genre], title] } と書くと、値が配列の Record の 1 項目だけを、新しい配列に替えた記録を作れます。"

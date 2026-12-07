@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-functions-type-guard-functions, SRC-mdn-js-array-some, SRC-mdn-js-in-operator-20261204]
+sourceRefs: [SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-functions-type-guard-functions, SRC-mdn-js-array-some, SRC-mdn-js-in-operator-20261204, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-string, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
 id: 2-2-2
 title: 文字列が項目名か確かめる
 takeaway: "戻り値の型を text is keyof Book と書くと、真の分岐で文字列を項目名として読めます。"

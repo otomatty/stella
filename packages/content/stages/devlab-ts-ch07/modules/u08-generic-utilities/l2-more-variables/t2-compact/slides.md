@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptbook-generics-type-variables, SRC-mdn-js-array-filter, SRC-typescriptlang-handbook-narrowing-20261130]
+sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptbook-generics-type-variables, SRC-mdn-js-array-filter, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-tsconfig-strictnullchecks, SRC-mdn-js-boolean-20261207]
 id: 8-2-2
 title: null を除いて型からも消す
 takeaway: "判定の戻り値の型に item is T と書くと、null を除いた結果を T の配列として返せます。"

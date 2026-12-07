@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-generics-type-variables, SRC-mdn-js-array-includes-20261204, SRC-mdn-js-array-push]
+sourceRefs: [SRC-typescriptbook-generics-type-variables, SRC-mdn-js-array-includes-20261204, SRC-mdn-js-array-push, SRC-mdn-js-logical-not-20261119, SRC-typescriptbook-statements-for-of, SRC-typescriptbook-functions-callback-functions]
 id: 8-1-3
 title: 見たキーを覚えて重複を除く
 takeaway: "見た著者を配列 seen に覚えると、同じ著者の本は最初の 1 冊だけ残せます。"

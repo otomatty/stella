@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-slice-20261203, SRC-mdn-js-for-20261204, SRC-typescriptbook-values-types-variables-array-type-annotation-of-array]
+sourceRefs: [SRC-mdn-js-array-slice-20261203, SRC-mdn-js-for-20261204, SRC-typescriptbook-values-types-variables-array-type-annotation-of-array, SRC-mdn-js-array-push]
 id: 8-1-4
 title: 決まった個数ずつ区切る
 takeaway: "添字 i を size ずつ進め、items.slice(i, i + size) で切り出すと、決まった冊数ずつの段に区切れます。"

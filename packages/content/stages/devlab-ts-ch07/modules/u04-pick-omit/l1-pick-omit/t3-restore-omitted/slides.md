@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-omit, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-values-types-variables-object-shorthand-property-names]
+sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-omit, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-values-types-variables-object-shorthand-property-names, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
 id: 4-1-3
 title: 除いた項目を足して元に戻す
 takeaway: "Omit で除いた項目は、スプレッド構文で写した値に書き足すと、元の型に戻ります。"

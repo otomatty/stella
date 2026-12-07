@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-mdn-js-array-sort-20261203, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard]
+sourceRefs: [SRC-mdn-js-array-sort-20261203, SRC-typescriptbook-statements-control-flow-analysis-and-type-guard, SRC-mdn-js-string-localecompare-20261207, SRC-typescriptbook-values-types-variables-union]
 id: 2-3-2
 title: 文字列を辞書順に比べる
 takeaway: "文字列の大小は localeCompare で比べると、書名を Atlas、Birds の順に並べ替えられます。"

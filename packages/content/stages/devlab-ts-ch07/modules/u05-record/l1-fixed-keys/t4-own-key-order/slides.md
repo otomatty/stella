@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-record, SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-mdn-js-object-keys-20261203]
+sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-record, SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object, SRC-typescriptbook-values-types-variables-array-readonly-array, SRC-mdn-js-object-keys-20261203, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array, SRC-typescriptbook-statements-for-of, SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array]
 id: 5-1-4
 title: キーの順を自分で持つ
 takeaway: "Object.keys の要素は文字列なので、ジャンルの順は Genre の配列 GENRES に自分で書きます。"

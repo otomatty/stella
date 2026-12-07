@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptbook-type-reuse-utility-types-required, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-values-types-variables-object-optional-property]
+sourceRefs: [SRC-typescriptbook-functions-type-guard-functions, SRC-typescriptbook-type-reuse-utility-types-required, SRC-typescriptlang-handbook-narrowing-20261130, SRC-typescriptbook-values-types-variables-object-optional-property, SRC-mdn-js-logical-and-20261119, SRC-typescriptbook-values-types-variables-union]
 id: 3-2-2
 title: そろっているか確かめる
 takeaway: "型述語 contact is Required<Contact> の判定が true なら、真の分岐で contact.mail を string として読めます。"

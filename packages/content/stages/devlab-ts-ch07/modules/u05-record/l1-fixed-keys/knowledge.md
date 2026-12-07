@@ -59,9 +59,9 @@ sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-record, SRC-typescriptb
 
 `type Genre = "picture" | "novel" | "guide";` と `const plan: Record<Genre, string[]> = { picture: [], novel: [], guide: [] };` があります。
 
-- A. 3 つのジャンルの題名の数が、順に出力される
-- B. `key` は `string` で、`plan` のキーとして読めないので、コンパイルエラーになる
-- C. 型検査は通り、実行するときにエラーになる
+- A. 3 つのジャンルの題名の数が、ジャンルの順に出力される
+- B. `key` は `string` で `plan` を読めず、コンパイルエラーになる
+- C. 型検査は通るが、実行するときにエラーになる
 
 <details>
 <summary>解答</summary>

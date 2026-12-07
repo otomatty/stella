@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-generics-type-parameter-constraint, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-type-reuse-utility-types-record]
+sourceRefs: [SRC-typescriptbook-generics-type-parameter-constraint, SRC-typescriptbook-values-types-variables-union, SRC-typescriptbook-type-reuse-utility-types-record, SRC-typescriptbook-generics, SRC-mdn-js-nullish-coalescing-20261203, SRC-typescriptbook-generics-type-variables, SRC-typescriptbook-type-reuse-utility-types-partial]
 id: 7-2-3
 title: ユニオンで制約する
 takeaway: "T extends string | number と書くと、型引数を文字列か数値のどちらかに限れます。"

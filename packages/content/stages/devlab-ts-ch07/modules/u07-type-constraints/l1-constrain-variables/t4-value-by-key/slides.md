@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-generics-type-parameter-constraint, SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-statements-unknown]
+sourceRefs: [SRC-typescriptbook-generics-type-parameter-constraint, SRC-typescriptbook-type-reuse-keyof-type-operator, SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-statements-unknown, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-generics, SRC-typescriptbook-generics-type-variables]
 id: 7-1-4
 title: 値の型もキーに合わせる
 takeaway: "value の型を T[K] と書くと、key で選んだ項目に合う型の値だけを受け取れます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-generics-type-parameter-constraint, SRC-typescriptbook-generics-type-variables]
+sourceRefs: [SRC-typescriptbook-generics-type-parameter-constraint, SRC-typescriptbook-generics-type-variables, SRC-typescriptbook-generics, SRC-typescriptbook-statements-ternary-operator, SRC-mdn-js-string-length-20261130, SRC-mdn-js-array-length-20261204, SRC-typescriptbook-statements-unknown]
 id: 7-1-1
 title: 持っている項目を約束する
 takeaway: "T extends { length: number } と書くと、型引数を length を持つ型に限り、関数の中で length を読めます。"

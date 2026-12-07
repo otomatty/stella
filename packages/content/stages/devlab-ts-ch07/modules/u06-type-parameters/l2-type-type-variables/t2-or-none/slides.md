@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-generics, SRC-typescriptbook-generics-type-variables]
+sourceRefs: [SRC-typescriptbook-generics, SRC-typescriptbook-generics-type-variables, SRC-typescriptbook-values-types-variables-undefined-vs-null, SRC-typescriptbook-values-types-variables-type-alias, SRC-typescriptlang-handbook-object-types-20261205, SRC-mdn-js-nullish-coalescing-20261203, SRC-typescriptbook-tsconfig-strictnullchecks]
 id: 6-2-2
 title: ある型か null に名前を付ける
 takeaway: "type OrNone<T> = T | null と書くと、ある型か null を表す型を、型引数を変えて何度も使えます。"

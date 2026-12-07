@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-partial, SRC-typescriptbook-type-reuse-utility-types-pick, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object]
+sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-partial, SRC-typescriptbook-type-reuse-utility-types-pick, SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object, SRC-typescriptbook-values-types-variables-object-optional-property, SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects]
 id: 4-2-1
 title: 取り出してから省略可能にする
 takeaway: "Pick で取り出した項目を Partial で包むと、その項目だけを省略できる型になります。"

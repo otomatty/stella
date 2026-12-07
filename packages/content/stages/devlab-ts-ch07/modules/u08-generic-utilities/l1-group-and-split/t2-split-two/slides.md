@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-tuple, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-typescriptbook-generics-type-variables]
+sourceRefs: [SRC-typescriptbook-values-types-variables-tuple, SRC-typescriptbook-values-types-variables-array-destructuring-assignment-from-array, SRC-typescriptbook-generics-type-variables, SRC-mdn-js-array-push]
 id: 8-1-2
 title: 2 つに分けてタプルで返す
 takeaway: "T の配列を二つ並べたタプルを戻り値の型にすると、二つの束を 1 つの戻り値で返せます。"

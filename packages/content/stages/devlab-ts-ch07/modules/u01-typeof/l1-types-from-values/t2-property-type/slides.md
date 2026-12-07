@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-type-reuse-typeof-type-operator]
+sourceRefs: [SRC-typescriptbook-type-reuse-indexed-access-types, SRC-typescriptbook-type-reuse-typeof-type-operator, SRC-typescriptbook-values-types-variables-object-properties-of-objects]
 id: 1-1-2
 title: プロパティの型を取り出す
 takeaway: "(typeof 値)[\"プロパティ名\"] と書くと、その項目の部分だけの型を取り出せます。"
