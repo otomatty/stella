@@ -28524,9 +28524,45 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u07-type-constraints/l2-constraint-callbacks/t3-union-constraint/video.json",
+      "scene": "choose-union-quiz",
+      "contentHash": "2d82186682eb2b20cca28527cc4977c0e5fa102bd24e182c73c59538445783ff",
+      "checkedAt": "2026-12-07T16:16:39.943Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u07-type-constraints/l2-constraint-callbacks/t3-union-constraint/video.json",
+      "scene": "key-record",
+      "contentHash": "111e84f8e41a53eca8aaee916de5b6f80e6f7b4e7f01f712b9941dba0d77a06e",
+      "checkedAt": "2026-12-07T16:16:27.926Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u07-type-constraints/l2-constraint-callbacks/t3-union-constraint/video.json",
       "scene": "library-intro",
       "contentHash": "e5ef45c8fe816009706d64d22b0301efe056aadecaa2310958717c2d1970ba6d",
       "checkedAt": "2026-12-07T16:16:01.092Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u07-type-constraints/l2-constraint-callbacks/t3-union-constraint/video.json",
+      "scene": "union-call",
+      "contentHash": "e1b81f92f5c63f1cc8391155d1304456f6294fbdb3cdce17cdad87e38a729f1c",
+      "checkedAt": "2026-12-07T16:16:17.835Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u07-type-constraints/l2-constraint-callbacks/t3-union-constraint/video.json",
+      "scene": "union-how",
+      "contentHash": "271ee0c8a7bb5d9116abe3360e87cf39ac12d80342336c708769f6ee7d037f09",
+      "checkedAt": "2026-12-07T16:16:07.953Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
