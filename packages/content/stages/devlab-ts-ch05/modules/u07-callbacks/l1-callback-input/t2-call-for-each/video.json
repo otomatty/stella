@@ -58,7 +58,7 @@
       "id": "stamp-each-day",
       "kind": "motion",
       "role": "example",
-      "title": "日付ごとに同じ印を押す",
+      "title": "日付ごとに日付印を押す",
       "motion": "local:date-stamp-story",
       "sources": [
         {
@@ -83,11 +83,11 @@
           "speech": "みっかに合わせて押すと、ひとつめの印字ができます。"
         },
         {
-          "say": "7 日に合わせて、同じ印をもう一度押します。",
-          "speech": "なのかに合わせて、同じ印をもういちど押します。"
+          "say": "7 日に合わせて、同じ日付印をもう一度押します。",
+          "speech": "なのかに合わせて、同じ日付印をもういちど押します。"
         },
         {
-          "say": "日付の数だけ、同じ印を押していきます。"
+          "say": "日付の数だけ、同じ日付印を押していきます。"
         }
       ]
     },
@@ -332,6 +332,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "1f8c9c46bf799fb0bcd2848bd7d5d5eb91a87890cb3aef8116af76aa991cb942"
+    "sayHash": "0965aa3b4f36776e305a543d0a2dabda49f3ba6356f5171f9340c617f4b8473a"
   }
 }

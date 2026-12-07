@@ -1253,7 +1253,7 @@
       "ref": "SRC-mdn-js-array-push",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/push",
       "quoteHash": "202a837e7755ad7c3629b907d8622a5e436e5dfd59825fa1099740210ab23a03",
-      "checkedAt": "2026-12-07T05:49:16.219Z",
+      "checkedAt": "2026-12-07T06:51:07.811Z",
       "method": "browser",
       "result": "found"
     },
@@ -3597,7 +3597,7 @@
       "ref": "SRC-mdn-js-return-20261119",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return#description",
       "quoteHash": "dbdc591f77d40d46b1435f6454547c20c7748d38dc52b9f864d50ee65ee85060",
-      "checkedAt": "2026-12-07T05:51:30.545Z",
+      "checkedAt": "2026-12-07T06:51:09.035Z",
       "method": "browser",
       "result": "found"
     },
@@ -4573,7 +4573,7 @@
       "ref": "SRC-typescriptbook-functions-callback-functions",
       "url": "https://typescriptbook.jp/reference/functions/callback-functions",
       "quoteHash": "824804b38334b3a312eb00ab4b604177400206ecfd4a740ab879c3ad50d53286",
-      "checkedAt": "2026-12-07T05:51:30.704Z",
+      "checkedAt": "2026-12-07T06:51:08.048Z",
       "method": "browser",
       "result": "found"
     },
@@ -5949,7 +5949,7 @@
       "ref": "SRC-typescriptbook-statements-for-of",
       "url": "https://typescriptbook.jp/reference/statements/for-of",
       "quoteHash": "86eacf6f1c9dcb024482610599382cd1133753e8d8957b26f821f75a252cefdc",
-      "checkedAt": "2026-12-07T05:51:30.727Z",
+      "checkedAt": "2026-12-07T06:51:08.124Z",
       "method": "browser",
       "result": "found"
     },
@@ -8157,7 +8157,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-string",
       "url": "https://typescriptbook.jp/reference/values-types-variables/string",
       "quoteHash": "51e4ab2e01fd365f9d590ea014dc1819f2fab5bd3a10591c9163fe8e09b3e722",
-      "checkedAt": "2026-12-07T05:49:16.525Z",
+      "checkedAt": "2026-12-07T06:51:08.202Z",
       "method": "browser",
       "result": "found"
     },
@@ -21784,8 +21784,8 @@
     {
       "storyboard": "stages/devlab-ts-ch05/modules/u07-callbacks/l1-callback-input/t2-call-for-each/video.json",
       "scene": "stamp-each-day",
-      "contentHash": "55d2e6e0fe331912c2a92367d611a9bd3b2e9bb424af66031b54aca333317d6b",
-      "checkedAt": "2026-12-07T05:49:22.219Z",
+      "contentHash": "ea628181003096eab3d0d342fa5caacd5eef0c14d06a78884262e163d5fc11e3",
+      "checkedAt": "2026-12-07T06:51:09.113Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
