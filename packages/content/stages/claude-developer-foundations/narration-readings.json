@@ -206,5 +206,16 @@
   "review": "レビュー",
   "notes": "ノーツ",
   "ok": "オーケー",
-  "CRITERIA": "クライテリア"
+  "CRITERIA": "クライテリア",
+  "maxBudgetUsd": "マックス バジェット ユーエスディー",
+  "toolu_01": "ツールユー ゼロイチ",
+  "toolu_02": "ツールユー ゼロニ",
+  "P-12": "ピー じゅうに",
+  "lookup_stock": "ルックアップ ストック",
+  "error_max_budget_usd": "エラー マックス バジェット ユーエスディー",
+  "total_cost_usd": "トータル コスト ユーエスディー",
+  "Managed Agents": "マネージド エージェンツ",
+  "self_hosted": "セルフ ホステッド",
+  "worker": "ワーカー",
+  "pause_turn": "ポーズターン"
 }
