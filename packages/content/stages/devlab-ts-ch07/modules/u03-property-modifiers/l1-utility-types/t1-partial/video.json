@@ -181,8 +181,8 @@
           "quote": "型引数Tにはオブジェクトの型を渡します。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
-          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
         }
       ],
       "code": [
@@ -209,8 +209,8 @@
           ]
         },
         {
-          "say": "A は、全項目が必要なので、コンパイルエラーになります。",
-          "speech": "エーは、全項目が必要なので、コンパイルエラーになります。",
+          "say": "A は、三つの項目がすべて必須の型です。",
+          "speech": "エーは、三つの項目がすべて必須の型です。",
           "focus": [2, 3],
           "mark": [
             {
@@ -220,8 +220,8 @@
           ]
         },
         {
-          "say": "B は、型引数が無いので、コンパイルエラーになります。",
-          "speech": "ビーは、型引数が無いので、コンパイルエラーになります。",
+          "say": "B は、Partial に型を渡していません。",
+          "speech": "ビーは、パーシャルに型を渡していません。",
           "focus": [4, 5],
           "mark": [
             {

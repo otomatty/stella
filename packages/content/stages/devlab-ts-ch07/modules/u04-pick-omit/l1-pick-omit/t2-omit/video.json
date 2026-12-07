@@ -89,8 +89,8 @@
           "quote": "JavaScriptのオブジェクトではスプレッド構文「...」を使うことで、プロパティを展開することができます。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
-          "quote": "オブジェクトのコピーを作る際に、スプレッド構文が便利です。"
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は基本型と互換性があります。基本型の変数に部分型の値を代入することが可能です。"
         }
       ],
       "beats": [
@@ -98,7 +98,7 @@
           "say": "本体は、スプレッド構文で会員の値を写して返します。"
         },
         {
-          "say": "この書き方でも、型検査は通ります。"
+          "say": "項目が多い値は、項目が少ない型にも代入できるので、型検査は通ります。"
         },
         {
           "say": "ところが、表示すると pin が残っています。",
