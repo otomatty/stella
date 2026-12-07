@@ -3,7 +3,7 @@
   "summary": [
     "K は T の項目名のどれかに限る",
     "戻り値の型 T[K] は項目の型になる",
-    "pages なら number、title なら string"
+    "pages なら number、isbn は K に入らない"
   ],
   "brief": {
     "goal": "fieldOf<T, K extends keyof T>(item: T, key: K): T[K] で fieldOf(book, \"pages\") を number として受け取り、isbn のような Book に無い項目名は K に入らないと確かめられる。",
@@ -259,5 +259,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "d68e3adacd80ad06550394e2dec0ed1327ed3c8caaf236962f20f27a278bda6e"
+  }
 }
