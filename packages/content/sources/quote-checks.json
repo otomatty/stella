@@ -27402,8 +27402,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u02-keyof/l3-key-maps/t2-locale-compare/video.json",
       "scene": "choose-compare-answer",
-      "contentHash": "76de14f672f6af92f1542e46dd26a0944b1d9f1619821d88dca935854bfa56fd",
-      "checkedAt": "2026-12-07T15:30:17.313Z",
+      "contentHash": "eac4a299ec62eb909e7d8864fa557d87e9f094b2c730d281b017f589f324ab80",
+      "checkedAt": "2026-12-07T15:53:36.552Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

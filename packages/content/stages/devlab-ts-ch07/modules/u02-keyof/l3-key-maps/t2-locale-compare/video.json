@@ -2,7 +2,7 @@
   "schema": 2,
   "summary": [
     "文字列の大小は localeCompare で比べる",
-    "数値の項目は、引き算のまま比べる",
+    "数値は、引き算のまま比べる",
     "typeof で、二つの道に分ける"
   ],
   "brief": {
@@ -251,5 +251,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "aeb1f3d5da7ab1804c1dd10aaa0f96d8bb69bfe5ea56e5835b92601c3d7f71f6"
+  }
 }
