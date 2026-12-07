@@ -1,0 +1,254 @@
+{
+  "schema": 2,
+  "summary": [
+    "一覧の要素の型を、型変数にします。",
+    "戻り値の型は、要素の型に undefined を足します。",
+    "渡した一覧に合わせて、要素の型が替わります。"
+  ],
+  "brief": {
+    "goal": "headOf<T>(items: readonly T[]): T | undefined に Book[] を渡して Book | undefined、number[] を渡して number | undefined を受け取れる。",
+    "stuck": "戻り値の型を T だけにしても書けそうに見えるが、要素のない一覧では undefined が返るので、型が合わない。",
+    "points": ["配列の要素の型を型変数 T にすると、先頭の要素を、その要素の型で受け取れます。"],
+    "leaveOut": ["T[] を返す形", "型変数を 2 つ使う書き方", "型引数の制約"]
+  },
+  "scenes": [
+    {
+      "id": "list-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "一覧の先頭を取り出したい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "TypeScriptでは、Type[]型の配列から要素を取り出したとき、その値の型はTypeになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "ジェネリクスを用いると、型の安全性とコードの共通化を両立することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "変数の123から型変数Tの型はnumber型になることがコンパイラからは推測可能なので、次のコードのように型引数の記述を省略することもできます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付に、本の一覧と、会員番号の一覧があります。"
+        },
+        {
+          "say": "どちらの一覧からも、先頭の 1 件を取り出します。",
+          "speech": "どちらの一覧からも、先頭のいっけんを取り出します。"
+        },
+        {
+          "say": "その処理は、1 つにまとめたいと思います。",
+          "speech": "その処理は、ひとつにまとめたいと思います。"
+        },
+        {
+          "say": "配列の要素の型を、そのまま戻り値に使うには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:list-intro-story"
+    },
+    {
+      "id": "headof-syntax",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "要素の型を T にする",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "JavaScriptの配列では、存在しないインデックス番号でもアクセスできます。その場合でも、JavaScriptではエラーになりません。得られる値はundefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "これを有効にすると、たとえば、string[]配列から要素アクセスで得た値の型は、string型もしくはundefined型を意味するstring | undefinedになります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、関数は headOf で、一覧は引数 items です。",
+          "speech": "コードでは、関数はヘッドオブで、一覧は引数アイテムズです。"
+        },
+        {
+          "say": "一覧の要素の型を、型変数 T にします。"
+        },
+        {
+          "say": "一覧に要素がないと、先頭を読んでも undefined になります。"
+        },
+        {
+          "say": "そこで、戻り値の型は、T に undefined を足した型にします。"
+        },
+        {
+          "say": "本の一覧 books を渡すと、T は Book になります。",
+          "speech": "本の一覧ブックスを渡すと、ティーはブックになります。"
+        },
+        {
+          "say": "戻り値の型は、Book か undefined になります。"
+        }
+      ],
+      "motion": "local:headof-syntax"
+    },
+    {
+      "id": "headof-two-lists",
+      "kind": "motion",
+      "role": "apply",
+      "title": "会員番号の一覧でも使う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "変数の123から型変数Tの型はnumber型になることがコンパイラからは推測可能なので、次のコードのように型引数の記述を省略することもできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "これを有効にすると、たとえば、string[]配列から要素アクセスで得た値の型は、string型もしくはundefined型を意味するstring | undefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "TypeScriptでは、Type[]型の配列から要素を取り出したとき、その値の型はTypeになります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "会員番号の一覧 ids も、同じ headOf に渡してみます。",
+          "speech": "会員番号の一覧アイディーズも、同じヘッドオブに渡してみます。"
+        },
+        {
+          "say": "ids の要素は number なので、T は number になります。",
+          "speech": "アイディーズの要素はナンバーなので、ティーはナンバーになります。"
+        },
+        {
+          "say": "戻り値の型も、number か undefined になります。"
+        },
+        {
+          "say": "本の一覧でも会員番号の一覧でも、替わるのは T だけです。"
+        }
+      ],
+      "motion": "local:headof-two-lists"
+    },
+    {
+      "id": "choose-headof-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "先頭を要素の型で返す関数を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "chooseRandomlyString()は文字列にしか対応していないので、数値用の関数を新設しないとなりません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "これを有効にすると、たとえば、string[]配列から要素アクセスで得た値の型は、string型もしくはundefined型を意味するstring | undefinedになります。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string };",
+        "// A",
+        "function headOf<T>(items: readonly T[]): T {",
+        "  return items[0];",
+        "}",
+        "// B",
+        "function headOf(items: readonly Book[]): Book | undefined {",
+        "  return items[0];",
+        "}",
+        "// C",
+        "function headOf<T>(items: readonly T[]): T | undefined {",
+        "  return items[0];",
+        "}"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "どの一覧でも、先頭を要素の型で返す関数はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        }
+      ]
+    },
+    {
+      "id": "choose-headof-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "先頭を要素の型で返す関数の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "chooseRandomlyString()は文字列にしか対応していないので、数値用の関数を新設しないとなりません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+          "quote": "これを有効にすると、たとえば、string[]配列から要素アクセスで得た値の型は、string型もしくはundefined型を意味するstring | undefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "逆のパターンとして、普通の配列を読み取り専用配列に代入することは可能です。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string };",
+        "// A",
+        "function headOf<T>(items: readonly T[]): T {",
+        "  return items[0];",
+        "}",
+        "// B",
+        "function headOf(items: readonly Book[]): Book | undefined {",
+        "  return items[0];",
+        "}",
+        "// C",
+        "function headOf<T>(items: readonly T[]): T | undefined {",
+        "  return items[0];",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [9, 10, 11, 12],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、戻り値の型が T だけなので、要素のない一覧に合いません。",
+          "speech": "エーは、戻り値の型がティーだけなので、要素のない一覧に合いません。",
+          "focus": [1, 2, 3, 4],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、本の一覧にしか使えません。",
+          "speech": "ビーは、本の一覧にしか使えません。",
+          "focus": [5, 6, 7, 8],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、T に undefined を足した型を返します。",
+          "speech": "シーは、ティーにアンディファインドを足した型を返します。",
+          "focus": [9, 10, 11, 12],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
