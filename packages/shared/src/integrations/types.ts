@@ -51,6 +51,8 @@ export interface IntegrationMemberInput {
   displayName?: string;
   externalId?: string | null;
   peerName?: string | null;
+  /** true で同じグループのほかの受講者に表示しない。省略時は現在の設定を保つ。 */
+  hidden?: boolean;
 }
 export interface IntegrationMemberResult {
   index: number;

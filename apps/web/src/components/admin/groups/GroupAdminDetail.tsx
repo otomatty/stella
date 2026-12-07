@@ -79,7 +79,7 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
       <PageHeader title={group.name} back={back} eyebrow={<GroupKind group={group} />} />
       {!editable && (
         <Notice tone="info" className="mb-4">
-          メンバーとステージは連携元のアプリで管理しています
+          メンバーの追加・削除とステージ設定は連携元のアプリで管理しています
         </Notice>
       )}
       <Tabs
@@ -146,6 +146,17 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
                       ...current,
                       members: current.members.map((member) =>
                         member.id === id ? { ...member, peerName } : member,
+                      ),
+                    },
+                )
+              }
+              onHiddenChanged={(id, hidden) =>
+                setDetail(
+                  (current) =>
+                    current && {
+                      ...current,
+                      members: current.members.map((member) =>
+                        member.id === id ? { ...member, hidden } : member,
                       ),
                     },
                 )
