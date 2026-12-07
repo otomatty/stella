@@ -1,0 +1,227 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const SHOWN: readonly (keyof Book)[] = [\"title\", \"author\"]` と `SHOWN.map((key) => book[key])` で、`[\"月の本\", \"山田\"]` を作れる。",
+    "stuck": "項目名の並びの型を string の並びにすると、book[key] で値を読めない。keyof Book の並びにすると、Book に無い項目名も弾ける。",
+    "points": ["項目名の並びを map に渡し、book[key] と読むと、値を項目名と同じ順に並べられます。"],
+    "leaveOut": ["項目名の引数で 1 つだけ読む関数", "文字列が項目名かの確認", "as const"]
+  },
+  "summary": [
+    "項目名の並びは、keyof Book の配列です",
+    "並びを一つずつ読み、値を取り出します",
+    "値は、項目名と同じ順に並びます"
+  ],
+  "scenes": [
+    {
+      "id": "book-card",
+      "kind": "motion",
+      "role": "example",
+      "title": "一覧に出す項目を並びで決めたい",
+      "motion": "local:book-card-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、本の札があります。"
+        },
+        {
+          "say": "貸出の一覧には、書名と著者だけを出します。"
+        },
+        {
+          "say": "その順に、札から値を取り出して並べたいと思います。"
+        },
+        {
+          "say": "項目名の並びを使って、値の並びを作るには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "key-array-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "SHOWN に並びを入れる",
+      "motion": "local:key-array-how",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、本の札は変数 book です。",
+          "speech": "コードでは、本の札は変数ブックです。"
+        },
+        {
+          "say": "一覧に出す項目名は、並びにして SHOWN に入れます。",
+          "speech": "一覧に出す項目名は、並びにしてショーンに入れます。"
+        },
+        {
+          "say": "その型は、読み取り専用の keyof Book の並びです。"
+        }
+      ]
+    },
+    {
+      "id": "key-array-map",
+      "kind": "motion",
+      "role": "explain",
+      "title": "map で値を並べて確かめる",
+      "motion": "local:key-array-map",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+          "quote": "console.log(prop, foo[prop]);"
+        }
+      ],
+      "beats": [
+        {
+          "say": "map は、項目名を 1 つずつ key に受け取ります。",
+          "speech": "マップは、項目名を、ひとつずつ キーに受け取ります。"
+        },
+        {
+          "say": "key が title のとき、book の title を読みます。",
+          "speech": "キーがタイトルのとき、ブックのタイトルを読みます。"
+        },
+        {
+          "say": "読んだ値の月の本が、row の先頭に入ります。",
+          "speech": "読んだ値の月の本が、ロウの先頭に入ります。"
+        },
+        {
+          "say": "key が author のときも、同じように読みます。",
+          "speech": "キーがオーサーのときも、同じように読みます。"
+        },
+        {
+          "say": "山田が 2 番目に入り、値が項目名の順に並びました。",
+          "speech": "山田が にばんめに入り、値が項目名の順に並びました。"
+        }
+      ]
+    },
+    {
+      "id": "choose-shown-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "項目名の並びの書き方を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; author: string; pages: number };",
+        "// A",
+        "const SHOWN: keyof Book = [\"title\", \"author\"];",
+        "// B",
+        "const SHOWN: readonly (keyof Book)[] = [\"title\", \"isbn\"];",
+        "// C",
+        "const SHOWN: readonly (keyof Book)[] = [\"title\", \"author\"];"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "書名と著者を並べる SHOWN は、どれでしょうか。",
+          "speech": "書名と著者を並べるショーンは、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-shown-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "項目名の並びの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-inference",
+          "quote": "xにhelloのstring型を再代入する記述は、型の不一致によりコンパイルエラーとなります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "Type '100' is not assignable to type '1'."
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; author: string; pages: number };",
+        "// A",
+        "const SHOWN: keyof Book = [\"title\", \"author\"];",
+        "// B",
+        "const SHOWN: readonly (keyof Book)[] = [\"title\", \"isbn\"];",
+        "// C",
+        "const SHOWN: readonly (keyof Book)[] = [\"title\", \"author\"];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、keyof Book が項目名 1 つの型なので、並びを入れられません。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、isbn が Book に無い項目名なので、コンパイルエラーになります。",
+          "speech": "ビーは、アイエスビーエヌが ブックに無い項目名なので、コンパイルエラーになります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、Book の項目名だけを入れられる並びです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
