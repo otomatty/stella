@@ -5,6 +5,127 @@
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
+      "contentId": "l1-utility-types/t1-partial/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-partial",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Partial<T> を引数の型に使い、一部の項目だけを渡す書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-utility-types/t2-required/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-required",
+        "SRC-typescriptbook-type-reuse-utility-types-partial",
+        "SRC-mdn-js-nullish-coalescing-20261203"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Required<T> を戻り値の型に使い、空いた項目を補う書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-utility-types/t3-readonly/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-readonly",
+        "SRC-typescriptbook-values-types-variables-object-readonly-property",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-functions-pass-by-value"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Readonly<T> で受け取った値への代入を防ぎ、新しい値を返す書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-utility-types/t4-freeze/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-readonly",
+        "SRC-typescriptbook-values-types-variables-object-readonly-property",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-mdn-js-object-freeze-20261207"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Object.freeze で実行時にも書き換えを止める書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-utility-types/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-partial",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-type-reuse-utility-types-required",
+        "SRC-mdn-js-nullish-coalescing-20261203",
+        "SRC-typescriptbook-type-reuse-utility-types-readonly",
+        "SRC-typescriptbook-values-types-variables-object-readonly-property",
+        "SRC-typescriptbook-functions-pass-by-value",
+        "SRC-mdn-js-object-freeze-20261207"
+      ],
+      "usedFor": "Partial・Required・Readonly・Object.freeze の使い分けを確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-build-and-check/t1-build-partial/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-partial",
+        "SRC-typescriptbook-values-types-variables-object-optional-property",
+        "SRC-typescriptbook-statements-if-else"
+      ],
+      "usedFor": "スライドと絵コンテで参照。空の Partial<T> に条件に合う項目だけを足して組み立てる書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-build-and-check/t2-required-guard/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-functions-type-guard-functions",
+        "SRC-typescriptbook-type-reuse-utility-types-required",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-values-types-variables-object-optional-property"
+      ],
+      "usedFor": "スライドと絵コンテで参照。型述語 contact is Required<Contact> で項目がそろったことを型に伝える書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-build-and-check/t3-write-by-key/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-never",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-type-reuse-keyof-type-operator"
+      ],
+      "usedFor": "スライドと絵コンテで参照。項目名の変数で書き戻すとき、key で分岐して 1 つずつ代入する書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-build-and-check/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-partial",
+        "SRC-typescriptbook-values-types-variables-object-optional-property",
+        "SRC-typescriptbook-statements-if-else",
+        "SRC-typescriptbook-functions-type-guard-functions",
+        "SRC-typescriptbook-type-reuse-utility-types-required",
+        "SRC-typescriptlang-handbook-narrowing-20261130",
+        "SRC-typescriptbook-statements-never",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-type-reuse-keyof-type-operator"
+      ],
+      "usedFor": "空の Partial からの組み立て、Required を使う型述語、key で分岐した書き戻しを確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
       "contentId": "tasks/q03/README.md",
       "environmentRef": "ts-test-02@1",
       "sourceRefs": [
