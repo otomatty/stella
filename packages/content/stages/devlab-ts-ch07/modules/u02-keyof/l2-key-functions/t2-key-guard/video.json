@@ -57,8 +57,12 @@
       "motion": "local:string-index-wrong",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
-          "quote": "object型には何のプロパティがあるかの情報がないためです。そのため、box.widthを参照するとコンパイルエラーになります。"
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "string型 (文字列型)"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
         },
         {
           "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
@@ -71,7 +75,8 @@
           "speech": "本体は、検索欄の文字テキストで、本の値を読もうとします。"
         },
         {
-          "say": "ところが、このコードはコンパイルエラーになります。"
+          "say": "ところが、text はただの文字列です。",
+          "speech": "ところが、テキストはただの文字列です。"
         },
         {
           "say": "text は string 型で、keyof Book ではありません。",

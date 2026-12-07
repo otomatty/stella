@@ -1,11 +1,11 @@
 // 文と動きの対応 (左にコード、右に型の札と、検索欄の文字の札)
 // 0 「本体は、検索欄の文字 text で、本の値を読もうとします。」6 行目を明るくし、text に青の下線。すみれ色の型のパネル (4 つの札) と、青の文字のパネル (札 "pages") が出る。
-// 1 「ところが、このコードはコンパイルエラーになります。」6 行目のまま、book[text] をピンクの下線にする。間にピンクの札「コンパイルエラー」が出る。
+// 1 「ところが、text はただの文字列です。」6 行目のまま、book[text] をピンクの下線にする。間にピンクの札「項目名か分からない」が出る。
 // 2 「text は string 型で、keyof Book ではありません。」5 行目を明るくし、text: string に青の下線。文字のパネルに "isbn" と "abc" の札 (ピンクの破線) が出る。
 //
 // 文末の主な矩形 [x, y, 幅, 高さ] (コードの枠は [24,260,976,290]、1 行 39px)
 // 0: 型のパネル [1044,200,832,220]、文字のパネル [1044,490,832,220]、札 "pages" [1068,552,370,60]。
-// 1: 札「コンパイルエラー」 [1204,430,512,52]。
+// 1: 札「項目名か分からない」 [1204,430,512,52]。
 // 2: 札 "isbn" [1468,552,370,60]、札 "abc" [1068,628,370,60]。
 
 import { CodePane } from "../../../../../../../remotion/lib/code-pane";
@@ -73,7 +73,7 @@ export default function StringIndexWrong({ beats }: MotionProps) {
       <Tag x={slots[0].x} y={slots[0].y} label={'"pages"'} color={blue} opacity={first} />
       <Tag x={slots[1].x} y={slots[1].y} label={'"isbn"'} color={blue} opacity={more} ghost />
       <Tag x={slots[2].x} y={slots[2].y} label={'"abc"'} color={blue} opacity={more} ghost />
-      <Banner text="コンパイルエラー" color={pink} opacity={error} />
+      <Banner text="項目名か分からない" color={pink} opacity={error} />
     </Canvas>
   );
 }
