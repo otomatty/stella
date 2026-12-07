@@ -273,5 +273,9 @@
       ],
       "motion": "local:loan-read"
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "6c95d2a7b124f128cabb260248db6901794b95da460b53a74c12b87d73fade90"
+  }
 }

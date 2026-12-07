@@ -291,5 +291,9 @@
       ],
       "motion": "local:issuers-trace"
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "9ea9607cec58066e0e5c50c40ac0a17820b8e2ca20dc6b86aeea3d6b8a85db0d"
+  }
 }
