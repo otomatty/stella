@@ -55,6 +55,43 @@
       "motion": "local:slip-wish-story"
     },
     {
+      "id": "stamp-each-day",
+      "kind": "motion",
+      "role": "example",
+      "title": "日付ごとに日付印を押す",
+      "motion": "local:date-stamp-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付には、日付を合わせて押す日付印が一つあります。"
+        },
+        {
+          "say": "3 日に合わせて押すと、一つ目の印字ができます。",
+          "speech": "みっかに合わせて押すと、ひとつめの印字ができます。"
+        },
+        {
+          "say": "7 日に合わせて、同じ日付印をもう一度押します。",
+          "speech": "なのかに合わせて、同じ日付印をもういちど押します。"
+        },
+        {
+          "say": "日付の数だけ、同じ日付印を押していきます。"
+        }
+      ]
+    },
+    {
       "id": "call-stamp-in-the-loop",
       "kind": "motion",
       "role": "syntax",
@@ -295,6 +332,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "0d6d0a1cdfc22c8f8aef9753f685222f371236b58243733aae2fc0ce59eebef2"
+    "sayHash": "0965aa3b4f36776e305a543d0a2dabda49f3ba6356f5171f9340c617f4b8473a"
   }
 }

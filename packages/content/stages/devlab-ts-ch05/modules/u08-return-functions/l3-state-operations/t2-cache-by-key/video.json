@@ -13,10 +13,11 @@
   ],
   "scenes": [
     {
-      "id": "repeat-shelf-print",
-      "kind": "code",
+      "id": "reuse-shelf-width",
+      "kind": "motion",
       "role": "example",
-      "title": "同じ棚札を印刷するときの幅",
+      "title": "前に求めた幅を使いたい",
+      "motion": "local:width-wish-story",
       "sources": [
         {
           "ref": "SRC-mdn-js-string-length-20261130",
@@ -31,64 +32,61 @@
           "quote": "For example, 3 + 4 or x * y. This form is called an infix binary operator, because the operator is placed between two operands. All binary operators in JavaScript are infix."
         }
       ],
-      "code": [
-        "const widthOf = keepWidths((code) => {",
-        "  console.log(\"計算\");",
-        "  return code.length * 2;",
-        "});",
-        "console.log(widthOf(\"C3\"));",
-        "console.log(widthOf(\"C3\"));"
-      ],
-      "show": [0, 1, 2, 3],
-      "panel": {
-        "kind": "values",
-        "items": ["code", "文字数", "幅"]
-      },
       "beats": [
         {
-          "say": "棚札 C3 の表示幅を求めます。",
-          "speech": "棚札シースリーの表示幅を求めます。",
-          "type": [4],
-          "set": {
-            "code": "\"C3\""
-          },
-          "part": {
-            "line": 4,
-            "text": "\"C3\""
-          }
+          "say": "棚札 C3 を刷るには、札の幅を求めます。",
+          "speech": "棚札シースリーを刷るには、札の幅を求めます。"
         },
         {
-          "say": "この棚札の文字数は 2 です。",
-          "speech": "この棚札の文字数は二です。",
-          "set": {
-            "文字数": "2"
-          },
-          "part": {
-            "line": 2,
-            "text": "code.length"
-          }
+          "say": "同じ棚札 C3 を、もう一度刷ります。",
+          "speech": "同じ棚札シースリーを、もう一度刷ります。"
         },
         {
-          "say": "文字数を 2 倍した幅は 4 です。",
-          "speech": "文字数を二倍した幅は四です。",
-          "set": {
-            "幅": "4"
-          },
-          "part": {
-            "line": 2,
-            "text": "* 2"
-          }
+          "say": "二度目は、前に求めた幅をそのまま使いたいと思います。"
         },
         {
-          "say": "同じ棚札を刷るときは、この幅を再利用したいところです。",
-          "type": [5],
-          "focus": [5]
+          "say": "求めた幅は、どこに覚えておけばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "card-box-memo",
+      "kind": "motion",
+      "role": "example",
+      "title": "カード箱に幅を控える",
+      "motion": "local:card-box-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "JavaScriptで、バッククォート`で囲んだ文字列はテンプレートリテラル（template literal）と言います。テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型では設定時はどのようなキーも自由に設定できてしまい、アクセス時は毎回undefinedかどうかの型チェックが必要です。"
+        },
+        {
+          "ref": "SRC-mdn-glossary-cache-20261205",
+          "quote": "A cache (web cache or HTTP cache) is a component that stores HTTP responses temporarily so that it can be used for subsequent HTTP requests as long as it meets certain conditions."
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付に、幅を控えておくカード箱を置きます。"
+        },
+        {
+          "say": "棚札が来たら、先にカード箱を探します。"
+        },
+        {
+          "say": "カードが無いときだけ定規で測り、幅をカードに控えます。"
+        },
+        {
+          "say": "次に同じ棚札が来たら、カードの幅をそのまま使います。"
         }
       ]
     },
     {
       "id": "store-width-by-key",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "棚札のキーで幅を保存する",
       "sources": [
@@ -105,94 +103,42 @@
           "quote": "A cache (web cache or HTTP cache) is a component that stores HTTP responses temporarily so that it can be used for subsequent HTTP requests as long as it meets certain conditions."
         }
       ],
-      "code": [
-        "function keepWidths(calc: (code: string) => number): (code: string) => number {",
-        "  const widths: { [key: string]: number } = {};",
-        "  return (code) => {",
-        "    const key = `棚札:${code}`;",
-        "    const saved = widths[key];",
-        "    if (saved !== undefined) {",
-        "      return saved;",
-        "    }",
-        "    const width = calc(code);",
-        "    widths[key] = width;",
-        "    return width;",
-        "  };",
-        "}"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["code", "key", "saved", "widths"]
-      },
       "beats": [
         {
-          "say": "外側の widths は空のオブジェクトです。",
-          "speech": "外側のウィズスは空のオブジェクトです。",
-          "set": {
-            "widths": "{}"
-          },
-          "part": {
-            "line": 1,
-            "text": "widths"
-          }
+          "say": "コードでは、カード箱に当たる widths が空で始まります。",
+          "speech": "コードでは、カード箱に当たるウィズスが空で始まります。"
         },
         {
           "say": "C3 が仮引数 code に入ります。",
-          "speech": "シースリーが仮引数コードに入ります。",
-          "set": {
-            "code": "\"C3\""
-          },
-          "part": {
-            "line": 2,
-            "text": "code"
-          }
+          "speech": "シースリーが仮引数コードに入ります。"
         },
         {
           "say": "key には棚札の目印が付きます。",
-          "speech": "キーには棚札の目印が付きます。",
-          "set": {
-            "key": "\"棚札:C3\""
-          },
-          "part": {
-            "line": 3,
-            "text": "${code}"
-          }
+          "speech": "キーには棚札の目印が付きます。"
         },
         {
           "say": "読み出した幅が undefined か確かめます。",
-          "speech": "読み出した幅がアンディファインドか確かめます。",
-          "focus": [4, 5],
-          "set": {
-            "saved": "undefined"
-          },
-          "part": {
-            "line": 4,
-            "text": "widths[key]"
-          }
+          "speech": "読み出した幅がアンディファインドか確かめます。"
         },
         {
-          "say": "幅を棚札ごとのキーに保存します。",
-          "set": {
-            "widths": "{\"棚札:C3\": 4}"
-          },
+          "say": "未登録なので、定規に当たる calc で幅を求めます。",
+          "speech": "未登録なので、定規に当たるカルクで幅を求めます。"
+        },
+        {
+          "say": "幅を棚札ごとのキーに保存します。"
+        },
+        {
+          "say": "結果を保存して次に使う仕組みを、キャッシュと呼びます。",
           "term": {
             "text": "キャッシュ",
             "note": "保存して次に使う"
-          },
-          "part": {
-            "line": 9,
-            "text": "widths[key]"
           }
         },
         {
-          "say": "保存済みなら前の幅を返します。",
-          "focus": [4, 5, 6, 7],
-          "set": {
-            "saved": "4"
-          }
+          "say": "保存済みなら前の幅を返します。"
         }
-      ]
+      ],
+      "motion": "local:widths-trace"
     },
     {
       "id": "choose-saved-width-quiz",
@@ -299,8 +245,8 @@
           ]
         },
         {
-          "say": "B は、undefined と異なる幅をすべて返します。",
-          "speech": "ビーは、アンディファインドと異なる幅をすべて返します。",
+          "say": "B は、undefined 以外の幅をすべて返します。",
+          "speech": "ビーは、アンディファインド以外の幅をすべて返します。",
           "focus": [7, 8],
           "part": {
             "line": 8,
@@ -323,107 +269,6 @@
               "kind": "cross"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "compute-first-width",
-      "kind": "code",
-      "role": "explain",
-      "title": "最初だけ計算する流れ",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
-          "quote": "これは、プロパティが存在しないときに、値がundefinedになるのを正確に型で表すためです。"
-        },
-        {
-          "ref": "SRC-typescriptbook-functions-callback-functions",
-          "quote": "hello関数とgoodMorning関数をそれぞれコールバック関数として渡すことで、どのように挨拶するかの振る舞いを制御しています。"
-        },
-        {
-          "ref": "SRC-mdn-js-closures-20261205",
-          "quote": "A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment)."
-        }
-      ],
-      "code": [
-        "function keepWidths(calc: (code: string) => number): (code: string) => number {",
-        "  const widths: { [key: string]: number } = {};",
-        "  return (code) => {",
-        "    const key = `棚札:${code}`;",
-        "    const saved = widths[key];",
-        "    if (saved !== undefined) {",
-        "      return saved;",
-        "    }",
-        "    const width = calc(code);",
-        "    widths[key] = width;",
-        "    return width;",
-        "  };",
-        "}",
-        "console.log(widthOf(\"C3\"));"
-      ],
-      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-      "panel": {
-        "kind": "values",
-        "items": ["code", "saved", "width", "widths"]
-      },
-      "beats": [
-        {
-          "say": "widthOf に棚札 C3 を渡します。",
-          "speech": "ウィズオブに棚札シースリーを渡します。",
-          "type": [13],
-          "set": {
-            "code": "\"C3\"",
-            "widths": "{}"
-          },
-          "part": {
-            "line": 13,
-            "text": "\"C3\""
-          }
-        },
-        {
-          "say": "最初に探した幅は undefined です。",
-          "speech": "最初に探した幅はアンディファインドです。",
-          "set": {
-            "saved": "undefined"
-          },
-          "part": {
-            "line": 4,
-            "text": "widths[key]"
-          }
-        },
-        {
-          "say": "未登録なので、calc に code を渡します。",
-          "speech": "未登録なので、カルクにコードを渡します。",
-          "part": {
-            "line": 8,
-            "text": "calc(code)"
-          }
-        },
-        {
-          "say": "計算された幅 4 が width に入ります。",
-          "speech": "計算された幅四がウィズに入ります。",
-          "set": {
-            "width": "4"
-          },
-          "part": {
-            "line": 8,
-            "text": "width"
-          }
-        },
-        {
-          "say": "幅 4 を、棚札 C3 のキーで widths に入れます。",
-          "set": {
-            "widths": "{\"棚札:C3\": 4}"
-          },
-          "part": {
-            "line": 9,
-            "text": "widths[key] = width"
-          }
-        },
-        {
-          "say": "次も同じ widths から幅を探します。",
-          "speech": "次も同じウィズスから幅を探します。",
-          "focus": [4, 9]
         }
       ]
     },
@@ -574,6 +419,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "62eb4db8144af4750e269c35a10d75e4455c5f39af3b99678b4f77d06df86436"
+    "sayHash": "43373a74b5e9a088412142942e07e2d8c14d9bef08f099320c2b0c1c0deec873"
   }
 }

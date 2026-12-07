@@ -13,6 +13,75 @@
   ],
   "scenes": [
     {
+      "id": "total-two-days",
+      "kind": "motion",
+      "role": "example",
+      "title": "二日分の合計を出したい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、日ごとの開館時間の記録があります。"
+        },
+        {
+          "say": "最初の日は 3 時間、次の日は 4 時間開館しました。",
+          "speech": "最初の日はさんじかん、次の日はよじかん開館しました。"
+        },
+        {
+          "say": "二日分の開館時間の合計を出したいと思います。"
+        },
+        {
+          "say": "前の日までの合計を、次の日にどう引き継げばよいでしょうか。"
+        }
+      ],
+      "motion": "local:hours-wish-story"
+    },
+    {
+      "id": "carry-on-calculator",
+      "kind": "motion",
+      "role": "example",
+      "title": "電卓の表示に合計を残す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Assignment\tx = f()\tx = f()"
+        }
+      ],
+      "beats": [
+        {
+          "say": "電卓は、今までの合計を表示に残します。"
+        },
+        {
+          "say": "足すキーで 0 に 3 を足すと、表示は 3 になります。",
+          "speech": "足すキーでゼロにさんを足すと、表示はさんになります。"
+        },
+        {
+          "say": "表示の 3 に 4 を足すと、表示は 7 になります。",
+          "speech": "表示のさんによんを足すと、表示はななになります。"
+        },
+        {
+          "say": "足すたびに、表示が次の計算の始まりになります。"
+        }
+      ],
+      "motion": "local:calculator-story"
+    },
+    {
       "id": "opening-records",
       "kind": "code",
       "role": "example",
@@ -34,8 +103,7 @@
       "show": [],
       "beats": [
         {
-          "say": "最初の日は 3 時間、次の日は 4 時間開館しました。",
-          "speech": "最初の日はさんじかん、次の日はよじかん開館しました。",
+          "say": "コードでは、二日分の開館時間を配列で渡します。",
           "type": [1],
           "part": {
             "line": 1,
@@ -71,7 +139,7 @@
     },
     {
       "id": "store-next-total",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "合計を次の回へ渡す",
       "sources": [
@@ -88,109 +156,40 @@
           "quote": "Assignment\tx = f()\tx = f()"
         }
       ],
-      "code": [
-        "function openHours(",
-        "  days: readonly number[],",
-        "  mergeHours: (totalHours: number, hours: number) => number,",
-        "  initial: number,",
-        "): number {",
-        "  let totalHours = initial;",
-        "  for (const hours of days) {",
-        "    totalHours = mergeHours(totalHours, hours);",
-        "  }",
-        "  return totalHours;",
-        "}",
-        "const add = (total: number, hours: number): number => total + hours;",
-        "console.log(openHours([3, 4], add, 0));"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["mergeHours", "totalHours", "hours"]
-      },
       "beats": [
         {
-          "say": "mergeHours が add を受け取ります。",
-          "speech": "マージアワーズがアドを受け取ります。",
-          "set": {
-            "mergeHours": "add"
-          },
-          "part": {
-            "line": 2,
-            "text": "mergeHours"
-          }
+          "say": "足すキーに当たる mergeHours が、add を受け取ります。",
+          "speech": "足すキーに当たるマージアワーズが、アドを受け取ります。"
         },
         {
-          "say": "初期値の 0 が合計に入ります。",
-          "speech": "初期値のゼロが合計に入ります。",
-          "set": {
-            "totalHours": "0"
-          },
-          "part": {
-            "line": 5,
-            "text": "totalHours = initial"
-          }
+          "say": "電卓の表示に当たる totalHours に、0 が入ります。",
+          "speech": "電卓の表示に当たるトータルアワーズに、ゼロが入ります。"
         },
         {
           "say": "初日の開館時間は 3 時間です。",
-          "speech": "初日の開館時間はさんじかんです。",
-          "set": {
-            "hours": "3"
-          },
-          "part": {
-            "line": 6,
-            "text": "hours"
-          }
+          "speech": "初日の開館時間はさんじかんです。"
         },
         {
           "say": "最初の呼び出しには、0 と 3 を渡します。",
-          "speech": "最初の呼び出しには、ゼロとさんを渡します。",
-          "part": {
-            "line": 7,
-            "text": "mergeHours(totalHours, hours)"
-          }
+          "speech": "最初の呼び出しには、ゼロとさんを渡します。"
         },
         {
           "say": "戻り値の 3 を合計に入れ直します。",
-          "speech": "戻り値のさんを合計に入れ直します。",
-          "set": {
-            "totalHours": "3"
-          },
-          "part": {
-            "line": 7,
-            "text": "totalHours ="
-          }
+          "speech": "戻り値のさんを合計に入れ直します。"
         },
         {
           "say": "次の日の開館時間は 4 時間です。",
-          "speech": "次の日の開館時間はよじかんです。",
-          "set": {
-            "hours": "4"
-          },
-          "part": {
-            "line": 6,
-            "text": "hours"
-          }
+          "speech": "次の日の開館時間はよじかんです。"
         },
         {
-          "say": "更新した合計を次の回に渡します。",
-          "part": {
-            "line": 7,
-            "text": "mergeHours(totalHours, hours)"
-          }
+          "say": "更新した合計を次の回に渡します。"
         },
         {
           "say": "次の戻り値の 7 が新しい合計です。",
-          "speech": "次の戻り値のななが新しい合計です。",
-          "set": {
-            "totalHours": "7"
-          },
-          "part": {
-            "line": 7,
-            "text": "totalHours ="
-          }
+          "speech": "次の戻り値のななが新しい合計です。"
         }
-      ]
+      ],
+      "motion": "local:hours-total-trace"
     },
     {
       "id": "choose-hours-update-quiz",
@@ -395,6 +394,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "51577a9b2a8598bc19f9d2ceeb8057d76774cca411f327abc577faf327faff9b"
+    "sayHash": "8b407be089ec9e581a01ba08e42616adc5cf841146878442a9b8e0f43f586685"
   }
 }
