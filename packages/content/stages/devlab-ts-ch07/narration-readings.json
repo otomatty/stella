@@ -25,5 +25,18 @@
   "戻り値": "もどりち",
   "GENRES": "ジャンルズ",
   "Genre": "ジャンル",
-  "Object.keys": "オブジェクト キーズ"
+  "Object.keys": "オブジェクト キーズ",
+  "Pouch": "ポーチ",
+  "contents": "コンテンツ",
+  "OrNone": "オアナン",
+  "headOf": "ヘッドオブ",
+  "carry": "キャリー",
+  "fallback": "フォールバック",
+  "items": "アイテムズ",
+  "item": "アイテム",
+  "ids": "アイディーズ",
+  "books": "ブックス",
+  "pages": "ページズ",
+  "tag": "タグ",
+  "label": "ラベル"
 }

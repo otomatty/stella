@@ -5,19 +5,87 @@
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
-      "contentId": "tasks/q06/README.md",
-      "environmentRef": "ts-test-02@1",
+      "contentId": "l1-function-type-variables/t1-identity/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics",
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-typescriptbook-statements-unknown"
+      ],
+      "usedFor": "スライドと絵コンテで参照。型変数で受けて返す関数と、unknown で受けたときに戻り値の型が消えることの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-function-type-variables/t2-array-element/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics",
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-typescriptbook-values-types-variables-array-array-operations"
+      ],
+      "usedFor": "スライドと絵コンテで参照。配列の要素の型を型変数にして先頭を返す書き方と、T[] を返す形の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-function-type-variables/t3-two-variables/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics",
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-typescriptbook-values-types-variables-tuple"
+      ],
+      "usedFor": "スライドと絵コンテで参照。型変数を 2 つ書いて、型の違う 2 つの値をタプルで返す書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-function-type-variables/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics",
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-values-types-variables-tuple"
+      ],
+      "usedFor": "戻り値の型が入れた型に揃うこと、配列の要素の型、型変数を 2 つ使ったタプルを確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-type-type-variables/t1-generic-type/slides.md",
       "sourceRefs": ["SRC-typescriptbook-generics", "SRC-typescriptbook-generics-type-variables"],
-      "usedFor": "教材独自の課題。サバイバルTypeScript の型の再利用とジェネリクスの範囲の書き方を、ドリルと応用問題で書く受入条件",
-      "authorship": "original-exercise",
+      "usedFor": "スライドと絵コンテで参照。型の名前に型変数を付け、山かっこの型を中身の型にする書き方の根拠。",
+      "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
       "contentId": "l2-type-type-variables/t2-or-none/slides.md",
-      "environmentRef": "ts-test-01@1",
-      "sourceRefs": ["SRC-typescriptlang-handbook-object-types-20261205"],
-      "usedFor": "型エイリアスにも型変数を付けられることの根拠。教材独自の例で書く",
+      "sourceRefs": ["SRC-typescriptbook-generics", "SRC-typescriptbook-generics-type-variables"],
+      "usedFor": "スライドと絵コンテで参照。T | null に名前を付け、型引数を変えて使う書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-type-type-variables/knowledge.md",
+      "sourceRefs": ["SRC-typescriptbook-generics", "SRC-typescriptbook-generics-type-variables"],
+      "usedFor": "型に付けた型変数の中身の型と、OrNone の展開を確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/q06/README.md",
+      "environmentRef": "ts-test-02@1",
+      "sourceRefs": ["SRC-typescriptbook-generics", "SRC-typescriptbook-generics-type-variables"],
+      "usedFor": "教材独自の課題。サバイバルTypeScript の型の再利用とジェネリクスの範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
