@@ -7,7 +7,7 @@
     "leaveOut": ["利用時間が六十分を超える場合"]
   },
   "summary": [
-    "useMinutes は使った分数を今の合計に足します。",
+    "受け取った分数を、今の合計に足します。",
     "minutesLeft は 60 からその時点の合計を引きます。"
   ],
   "scenes": [
@@ -219,6 +219,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "6d2e33db8aaf95d785e8cc7d81f268c793ce8bfd50bb80adff9183f3669854e1"
+    "sayHash": "3793bc900f7c25c677c9f93de672261327384a64b218170a016e4ccc5083ad15"
   }
 }
