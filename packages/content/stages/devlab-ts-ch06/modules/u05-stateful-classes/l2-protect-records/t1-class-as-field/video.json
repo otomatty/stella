@@ -169,7 +169,7 @@
       "beats": [
         {
           "say": "窓口のクラスは HoldNoticeDesk です。",
-          "speech": "窓口のクラスはホールドノーティスデスクです。"
+          "speech": "窓口のクラスは、ホールド ノーティス デスクです。"
         },
         {
           "say": "窓口を作るときに、番号発行役を一つ作ります。"
@@ -312,6 +312,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "80924c6cc89be9bcb05b312b2a42ecdadb860b73d3e6e72b198d4136c04e7325"
+    "sayHash": "406cd8f8edded4dbbb22eee8fa448c7b894aa1f36594e290ed0d95f2f2263010"
   }
 }
