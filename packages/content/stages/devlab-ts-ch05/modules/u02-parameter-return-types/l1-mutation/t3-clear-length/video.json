@@ -82,9 +82,10 @@
     },
     {
       "id": "shorten-queue-to-zero",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "共有する配列の長さをゼロにする",
+      "motion": "local:queue-clear",
       "sources": [
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-array-as-a-object",
@@ -99,66 +100,21 @@
           "quote": "Setting length to a value smaller than the current length truncates the array — elements beyond the new length are deleted."
         }
       ],
-      "code": [
-        "function closeQueue(seatQueue: number[]): void {",
-        "  seatQueue.length = 0;",
-        "}",
-        "const queue = [7, 15];",
-        "closeQueue(queue);",
-        "console.log(queue);",
-        "console.log(queue.length);"
-      ],
-      "show": [0, 2, 3, 4],
-      "panel": {
-        "kind": "values",
-        "items": ["queue", "seatQueue", "queue.length"]
-      },
       "beats": [
         {
           "say": "閉館の処理に queue を渡します。",
-          "speech": "閉館の処理にキューを渡します。",
-          "part": {
-            "line": 4,
-            "text": "queue"
-          },
-          "set": {
-            "queue": "[7, 15]",
-            "queue.length": "2"
-          }
+          "speech": "閉館の処理にキューを渡します。"
         },
         {
           "say": "seatQueue も同じ配列を指します。",
-          "speech": "シートキューも同じ配列を指します。",
-          "part": {
-            "line": 0,
-            "text": "seatQueue"
-          },
-          "set": {
-            "seatQueue": "[7, 15]"
-          }
+          "speech": "シートキューも同じ配列を指します。"
         },
         {
           "say": "配列の length に 0 を代入します。",
-          "speech": "配列のレングスにゼロを代入します。",
-          "part": {
-            "line": 1,
-            "text": "length = 0"
-          },
-          "type": [1],
-          "set": {
-            "queue.length": "0"
-          }
+          "speech": "配列のレングスにゼロを代入します。"
         },
         {
-          "say": "新しい長さから外れるので、全要素が消えます。",
-          "part": {
-            "line": 1,
-            "text": "0"
-          },
-          "set": {
-            "seatQueue": "[]",
-            "queue": "[]"
-          }
+          "say": "新しい長さから外れるので、全要素が消えます。"
         }
       ]
     },
@@ -282,74 +238,11 @@
       ]
     },
     {
-      "id": "queue-display-after-closing",
-      "kind": "code",
-      "role": "explain",
-      "title": "閉館の処理で長さが変わる",
-      "sources": [
-        {
-          "ref": "SRC-mdn-js-array-length-20261204",
-          "quote": "Setting length to a value smaller than the current length truncates the array — elements beyond the new length are deleted."
-        },
-        {
-          "ref": "SRC-typescriptbook-functions-pass-by-value",
-          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
-        }
-      ],
-      "code": [
-        "function closeQueue(seatQueue: number[]): void {",
-        "  seatQueue.length = 0;",
-        "}",
-        "const queue = [7, 15];",
-        "closeQueue(queue);",
-        "console.log(queue);",
-        "console.log(queue.length);"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["queue", "seatQueue", "queue.length"]
-      },
-      "beats": [
-        {
-          "say": "閉館の処理に、二つの番号が入った一覧を渡します。",
-          "part": {
-            "line": 4,
-            "text": "queue"
-          },
-          "set": {
-            "queue": "[7, 15]",
-            "seatQueue": "[7, 15]"
-          }
-        },
-        {
-          "say": "長さを 0 にすると、要素が残る場所がなくなります。",
-          "part": {
-            "line": 1,
-            "text": "length = 0"
-          },
-          "set": {
-            "queue.length": "0"
-          }
-        },
-        {
-          "say": "同じ配列から、二つの番号がなくなります。",
-          "part": {
-            "line": 0,
-            "text": "seatQueue"
-          },
-          "set": {
-            "queue": "[]",
-            "seatQueue": "[]"
-          }
-        }
-      ]
-    },
-    {
       "id": "read-shortened-queue",
-      "kind": "code",
+      "kind": "motion",
       "role": "apply",
       "title": "閉館後に元の配列を読む",
+      "motion": "local:queue-read",
       "sources": [
         {
           "ref": "SRC-mdn-js-array-length-20261204",
@@ -364,74 +257,23 @@
           "quote": "The length data property of an Array instance represents the number of slots in that array."
         }
       ],
-      "code": [
-        "function closeQueue(seatQueue: number[]): void {",
-        "  seatQueue.length = 0;",
-        "}",
-        "const queue = [7, 15];",
-        "closeQueue(queue);",
-        "console.log(queue);",
-        "console.log(queue.length);"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "closeQueue(queue)",
-            "result": "[]",
-            "note": "呼び出し後の queue"
-          },
-          {
-            "call": "console.log(queue.length)",
-            "result": "0",
-            "note": "呼び出し後の長さ"
-          }
-        ]
-      },
       "beats": [
         {
-          "say": "閉館前の一覧には、受付番号が二つあります。",
-          "part": {
-            "line": 3,
-            "text": "[7, 15]"
-          }
+          "say": "閉館前の一覧には、受付番号が二つあります。"
         },
         {
-          "say": "閉館の処理には、その一覧を渡します。",
-          "part": {
-            "line": 4,
-            "text": "queue"
-          }
+          "say": "閉館の処理には、その一覧を渡します。"
         },
         {
-          "say": "閉館の処理が変えたのは、渡された配列の長さです。",
-          "part": {
-            "line": 1,
-            "text": "length"
-          }
+          "say": "閉館の処理が変えたのは、渡された配列の長さです。"
         },
         {
-          "say": "受付が同じ一覧を読むと、番号はありません。",
-          "part": {
-            "line": 5,
-            "text": "queue"
-          },
-          "row": [0]
+          "say": "受付が同じ一覧を読むと、番号はありません。"
         },
         {
-          "say": "その一覧の長さを読むと、結果は 0 です。",
-          "part": {
-            "line": 6,
-            "text": "queue.length"
-          },
-          "row": [1]
+          "say": "その一覧の長さを読むと、結果は 0 です。"
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "ea7dd939645bf94812833a694f3225e575fd28ee01612461ada992c6aecf46c1"
-  }
+  ]
 }
