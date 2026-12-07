@@ -5,7 +5,7 @@ title: 結果を受け取らずに呼ぶ
 takeaway: "戻り値を使わない処理は void のコールバック関数で受け取り、必要な値を引数に渡して呼びます。"
 introduces: []
 requires: [関数型, コールバック関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

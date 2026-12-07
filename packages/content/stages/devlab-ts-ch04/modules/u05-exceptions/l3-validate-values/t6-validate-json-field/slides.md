@@ -5,7 +5,7 @@ title: JSON から読んだプロパティの型も確かめる
 takeaway: "JSON の値を unknown で受け、オブジェクトか、キーがあるか、値が数値かを順に確かめます。"
 introduces: []
 requires: [JSON.parse, unknown, in 演算子, try・catch]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

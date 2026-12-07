@@ -5,7 +5,7 @@ title: 読み出した記録に印を残す
 takeaway: "見つけた記録のプロパティを変えると、配列に入っている記録にも変更が残ります。"
 introduces: []
 requires: [フィールド, this, private]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

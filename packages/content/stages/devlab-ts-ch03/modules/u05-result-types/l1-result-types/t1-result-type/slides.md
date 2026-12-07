@@ -5,7 +5,7 @@ title: 成功と失敗を 1 つの型で表す
 takeaway: "成功の値と失敗の理由を、ok で見分ける一つのユニオン型にまとめます。"
 introduces: ["Result 型"]
 requires: ["判別可能なユニオン型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

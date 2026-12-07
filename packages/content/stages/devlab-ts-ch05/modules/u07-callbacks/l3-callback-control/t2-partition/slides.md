@@ -5,7 +5,7 @@ title: 1 回の判定で振り分ける
 takeaway: "要素ごとに判定を一度だけ呼び、結果が true か false かで追加先の配列を選びます。"
 introduces: []
 requires: [コールバック関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

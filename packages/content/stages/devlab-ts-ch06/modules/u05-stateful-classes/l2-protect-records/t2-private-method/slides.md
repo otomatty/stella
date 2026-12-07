@@ -5,7 +5,7 @@ title: 内部の検索処理を共用する
 takeaway: "検索と見つからない場合の処理を private メソッドにまとめ、公開メソッドから呼びます。"
 introduces: []
 requires: [フィールド, this, private]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

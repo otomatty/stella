@@ -5,7 +5,7 @@ title: 両方の値を読んでから入れ替える
 takeaway: "配列で二つの値を入れ替える前に、両方を読み取り、それぞれの値があることを確かめます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

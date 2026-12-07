@@ -5,7 +5,7 @@ title: 選んだ位置から取り出す
 takeaway: "splice に開始位置と個数 1 を渡すと、その位置から 1 件を取り除けます。"
 introduces: [splice]
 requires: [フィールド, this, private]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

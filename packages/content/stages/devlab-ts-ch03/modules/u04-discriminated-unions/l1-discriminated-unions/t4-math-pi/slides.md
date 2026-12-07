@@ -5,7 +5,7 @@ title: Math.PI で円周率を使う
 takeaway: "Math.PI は円周率を表す数値で、丸い机の周囲は 2 * Math.PI * 半径で求められます。"
 introduces: ["Math.PI","円周率"]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 先頭の引数を必須にする
 takeaway: "必須の引数を残余引数の前に置くと、先頭の値を受け取ったうえで残りを配列に集められます。"
 introduces: []
 requires: [残余引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 書き換えられる配列にして返す
 takeaway: "[...SHELVES] でコピーすると、候補の型を保った書き換え可能な配列を返せます。"
 introduces: []
 requires: ["as const","typeof 型演算子","インデックスアクセス型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

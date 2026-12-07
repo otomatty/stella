@@ -5,7 +5,7 @@ title: 見つけたらループのあとへ進む
 takeaway: "空きの閲覧席を見つけたら break でループを抜け、ループの外で席番号を表示します。"
 introduces: []
 requires: ["break"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

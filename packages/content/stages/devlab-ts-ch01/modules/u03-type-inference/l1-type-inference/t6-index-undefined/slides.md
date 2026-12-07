@@ -5,7 +5,7 @@ title: 1文字目が無いかもしれない
 takeaway: "文字列[0] の型は string | undefined です。空の文字列には1文字目が無いからです。"
 introduces: []
 requires: ["添字", "charAt", "string", "undefined", "ユニオン型", "let"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

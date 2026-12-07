@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u05-string@13",
-  "contentHash": "897018ff09a40ebd1463743427b96801e8d6858415745c77fdb5419e7fd4ce4b",
+  "unitId": "devlab-ts-ch01/u05-string@14",
+  "contentHash": "6463b4f770163bf9b38719fd1c3b4386b1cb6358cb1a3d30e8092cd740499a42",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

@@ -5,7 +5,7 @@ title: 日付を「年-月-日」の文字列にする
 takeaway: "Date は、toISOString().slice(0, 10) でUTCの「年-月-日」にできます。"
 introduces: ["Date","toISOString"]
 requires: ["null","?.","オプショナルチェーン"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

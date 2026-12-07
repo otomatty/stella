@@ -5,7 +5,7 @@ title: 中間の単位をそろえる
 takeaway: "利用時間をいったん分にそろえ、その戻り値を次の関数に渡して 15 分枠の数を求めます。"
 introduces: []
 requires: [関数宣言]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

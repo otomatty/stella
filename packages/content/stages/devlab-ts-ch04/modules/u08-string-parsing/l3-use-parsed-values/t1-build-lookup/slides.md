@@ -5,7 +5,7 @@ title: 分割した組から辞書を作る
 takeaway: "分割した組の棚番号をキーにして、案内の表示名を辞書に書き足します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

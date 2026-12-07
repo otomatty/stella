@@ -5,7 +5,7 @@ title: 同じキーの記録をまとめる
 takeaway: "部屋番号をキーにして、同じ部屋の閲覧席の記録を一つの配列に集めます。"
 introduces: []
 requires: [??=]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

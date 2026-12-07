@@ -5,7 +5,7 @@ title: 関数式を変数に入れる
 takeaway: "関数式は値になるので、const の変数に入れて変数名で呼び出せます。"
 introduces: [関数式]
 requires: [関数宣言]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

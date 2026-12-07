@@ -5,7 +5,7 @@ title: 親のメソッドを上書きする
 takeaway: "子クラスで親のメソッドを上書きするときは、メソッド名の前に override を書きます。"
 introduces: [override]
 requires: [クラス, 親クラス, 子クラス, extends]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

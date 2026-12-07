@@ -5,7 +5,7 @@ title: typeof で型を確かめて分ける
 takeaway: "typeof で型を確かめて return すると、そのあとは残った型として扱えます。"
 introduces: ["typeof","型の絞り込み"]
 requires: ["ユニオン型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

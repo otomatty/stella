@@ -5,7 +5,7 @@ title: 型述語で真の分岐を絞る
 takeaway: "引数 is 型と書いた判定が true なら、呼び出し側で引数をその型として使えます。"
 introduces: [型述語, 型ガード関数]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

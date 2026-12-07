@@ -5,7 +5,7 @@ title: メソッドの形を書く
 takeaway: "インターフェースにメソッド名と引数・戻り値の型を書くと、呼び出しに必要な形を決められます。"
 introduces: []
 requires: [インターフェース, implements]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

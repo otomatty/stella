@@ -5,7 +5,7 @@ title: 先に除外してから場合を分ける
 takeaway: "閉室の案内を先に返すと、残った開室中の場合だけ予約を調べられます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

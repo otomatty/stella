@@ -506,7 +506,7 @@ describe("GET /api/skill-map/mine", () => {
           title: "devlab-ts-ch00",
           category: "開発ラボG",
           prerequisites: ["dev-env-basics"],
-          theme: "選考の事前課題",
+          theme: "選考の課題",
         },
       ],
       clearedStageIds: new Set(["id-dev-env-basics"]),

@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "const に型を書かないと、値そのものが型になります。"
 introduces: ["型推論", "export const", "リテラル型"]
 requires: ["const", "export", "型注釈", "文字列"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

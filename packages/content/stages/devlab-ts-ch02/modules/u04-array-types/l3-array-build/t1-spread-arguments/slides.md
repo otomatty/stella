@@ -5,7 +5,7 @@ title: 配列を引数に広げて渡す
 takeaway: "配列の前に ... を書くと、要素を 1 つずつの引数として渡せます。"
 introduces: []
 requires: ["スプレッド構文", "要素"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

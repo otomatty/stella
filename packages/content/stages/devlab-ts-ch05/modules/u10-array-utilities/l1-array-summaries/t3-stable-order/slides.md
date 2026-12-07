@@ -5,7 +5,7 @@ title: 同順位の元の順を保つ
 takeaway: "冊数を比べて差が 0 の記録は、安定ソートによって元の受付順に並びます。"
 introduces: [安定ソート]
 requires: [コールバック関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

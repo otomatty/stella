@@ -6,7 +6,7 @@ title: 型注釈の書き方
 takeaway: "型注釈は、値の種類をコロンの後ろに書く書き方です。"
 introduces: ["型注釈", "型", "number"]
 requires: ["関数", "引数", "戻り値"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

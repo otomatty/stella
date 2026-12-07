@@ -5,7 +5,7 @@ title: 回数を決めて成功まで試す
 takeaway: "試行番号を 1 から上限まで渡し、コールバック関数が true を返した回で終わります。"
 introduces: []
 requires: [コールバック関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

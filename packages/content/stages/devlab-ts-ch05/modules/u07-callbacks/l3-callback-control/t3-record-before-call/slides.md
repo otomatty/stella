@@ -5,7 +5,7 @@ title: 呼び出す前に記録を残す
 takeaway: "処理を始めた記録を先に追加し、そのあとにコールバック関数を呼んで結果を返します。"
 introduces: []
 requires: [コールバック関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

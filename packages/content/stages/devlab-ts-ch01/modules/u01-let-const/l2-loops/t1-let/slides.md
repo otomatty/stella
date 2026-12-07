@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "let で作った変数は、あとから値を入れ直せます。"
 introduces: ["let", "再代入"]
 requires: ["const", "変数", "代入", "足し算", "関数", "引数", "型注釈", "number", "return"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

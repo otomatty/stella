@@ -5,7 +5,7 @@ title: 引数からプロパティを取り出す
 takeaway: "分割代入引数を使うと、受け取ったオブジェクトのプロパティを関数の入口で取り出せます。"
 introduces: [分割代入引数]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

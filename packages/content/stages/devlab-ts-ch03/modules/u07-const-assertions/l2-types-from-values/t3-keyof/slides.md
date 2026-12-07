@@ -5,7 +5,7 @@ title: オブジェクトのキーから型を作る
 takeaway: "keyof typeof LOAN_DAYS でキーの型を作ると、そのキーで貸出日数を読めます。"
 introduces: ["keyof"]
 requires: ["typeof 型演算子","as const","ユニオン型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

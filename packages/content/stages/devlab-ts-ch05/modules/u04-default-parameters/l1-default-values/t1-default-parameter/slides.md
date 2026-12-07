@@ -5,7 +5,7 @@ title: 引数に既定値を書く
 takeaway: "引数の右に = と既定値を書くと、呼び出しでその引数を省略できます。"
 introduces: [デフォルト引数]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

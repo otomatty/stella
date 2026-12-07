@@ -5,7 +5,7 @@ title: 切り出す件数を範囲に収める
 takeaway: "点検する件数を 0 以上かつ記録数以下に収めてから、slice で先頭から切り出します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

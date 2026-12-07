@@ -5,7 +5,7 @@ title: コピーしてから並べ替える
 takeaway: "sort は元の配列を並べ替えるので、コピーしてから呼びます。"
 introduces: ["sort"]
 requires: ["スプレッド構文","読み取り専用の配列"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

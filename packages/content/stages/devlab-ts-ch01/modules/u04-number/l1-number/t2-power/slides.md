@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "数 ** 回数 で、その数を回数だけ掛けた数になります。"
 introduces: ["累乗", "**"]
 requires: ["掛け算", "アスタリスク", "const", "整数"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

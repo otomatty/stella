@@ -5,7 +5,7 @@ title: 必要な項目に名前を付ける
 takeaway: "インターフェースでは、オブジェクトに必要な項目の名前と型を決めます。"
 introduces: [インターフェース, interface]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 番号で要素を取り出す
 takeaway: "番号で取り出した値は、その位置に要素が無いと undefined になります。"
 introduces: []
 requires: ["要素", "??"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

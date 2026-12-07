@@ -5,7 +5,7 @@ title: 渡されたオブジェクトの中身を更新する
 takeaway: "受け取ったオブジェクトのプロパティに代入すると、呼び出し元からも更新した値を読めます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

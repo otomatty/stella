@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "else と else if で、条件ごとに別の処理を選べます。"
 introduces: ["else", "else if"]
 requires: ["if", "===", ">=", "true", "false", "文字列", "const", "let", "再代入"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

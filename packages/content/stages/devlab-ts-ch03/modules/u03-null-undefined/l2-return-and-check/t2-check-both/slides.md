@@ -5,7 +5,7 @@ title: null と undefined の両方を確かめる
 takeaway: "null と undefined の場合を先に return すると、そのあとは値がある型として扱えます。"
 introduces: []
 requires: ["null","型の絞り込み","ユニオン型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

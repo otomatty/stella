@@ -5,7 +5,7 @@ title: 余りの求め方
 takeaway: "割り算の余りは、パーセントという記号で求めます。"
 introduces: ["余り", "%"]
 requires: ["割り算", "Math.floor", "変数", "式"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

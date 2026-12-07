@@ -5,7 +5,7 @@ title: 最初の 1 回を実行する
 takeaway: "最初の点検記録を付けてから続けるかを調べるときは do-while を使います。"
 introduces: ["do-while"]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 配列かを確かめる
 takeaway: "受取記録を Array.isArray で確かめると、配列だと分かった側で件数を読めます。"
 introduces: [Array.isArray]
 requires: [unknown]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

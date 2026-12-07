@@ -5,7 +5,7 @@ title: 判定が決まったら呼び出しを止める
 takeaway: "一つでも閲覧席を使えるかを調べるときは、最初の true で関数から戻ります。"
 introduces: []
 requires: [コールバック関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

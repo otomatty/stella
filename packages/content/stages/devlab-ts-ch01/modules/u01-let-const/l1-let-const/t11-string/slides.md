@@ -5,7 +5,7 @@ title: 文字列の書き方
 takeaway: "文字は引用符で囲んで書き、その種類を string と呼びます。"
 introduces: ["文字列", "string", "引用符"]
 requires: ["関数", "引数", "型注釈", "number"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

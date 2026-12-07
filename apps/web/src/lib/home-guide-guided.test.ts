@@ -8,7 +8,7 @@ const nodes: SkillMapStageNode[] = [
   { id: "basic", title: "架空の最初の研修", state: "unlocked", visibility: "full" },
   {
     id: "guided",
-    title: "架空の事前課題",
+    title: "架空の課題",
     audience: "granted",
     state: "unlocked",
     visibility: "full",
@@ -113,7 +113,7 @@ describe("案内の枠が割り当てを受け持つので通常のガイドか�
     const plan = buildTodayPlan({
       srsDueCount: 0,
       activeStage: {
-        stageTitle: "架空の事前課題",
+        stageTitle: "架空の課題",
         nextLessonTitle: "架空の導入",
         remainingLessons: 1,
       },
@@ -229,7 +229,7 @@ describe("開発ラボGの応募者と研修受講者のホーム", () => {
   });
 
   it("進行中の00章にレッスンが残っていれば続き、そのあとに研修の選択を出す", () => {
-    const plan = continuedPlan("00章", "事前課題の進め方");
+    const plan = continuedPlan("00章", "課題の進め方");
     expect(
       buildHomeGuide({
         ...input,

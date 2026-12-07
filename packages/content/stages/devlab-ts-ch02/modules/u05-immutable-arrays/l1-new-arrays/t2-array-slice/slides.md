@@ -5,7 +5,7 @@ title: 配列の一部を取り出す
 takeaway: "slice は、元の配列を変えずに、一部の要素を取り出した新しい配列を返します。"
 introduces: []
 requires: ["読み取り専用の配列","要素"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

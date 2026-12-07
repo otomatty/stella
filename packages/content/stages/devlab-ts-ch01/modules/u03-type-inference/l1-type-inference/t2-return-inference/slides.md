@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "戻り値の型を書かないと、return の値から型が決まります。"
 introduces: []
 requires: ["型推論", "戻り値", "return", "型注釈", "引数", "number"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

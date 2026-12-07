@@ -5,7 +5,7 @@ title: 範囲外を例外の種類で伝える
 takeaway: "閲覧席の番号が許された範囲から外れたら RangeError を投げます。"
 introduces: [RangeError]
 requires: [try・catch, void, instanceof・Error.message, unknown]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

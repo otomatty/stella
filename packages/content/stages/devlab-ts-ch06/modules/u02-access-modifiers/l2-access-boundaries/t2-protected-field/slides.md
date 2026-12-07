@@ -5,7 +5,7 @@ title: 子クラスから値を読む
 takeaway: "親クラスのフィールドに protected を付けると、親と子のクラスの中でその値を読めます。"
 introduces: [protected]
 requires: [クラス, フィールド, コンストラクタ, this, アクセス修飾子, public, private, 親クラス, 子クラス, extends]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

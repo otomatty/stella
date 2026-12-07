@@ -5,7 +5,7 @@ title: アロー関数のブロックから値を返す
 takeaway: "アロー関数の本体を波かっこで囲んだら、返す値を return で指定します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

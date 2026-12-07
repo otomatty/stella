@@ -5,7 +5,7 @@ title: 親の型でまとめて呼び出す
 takeaway: "親の型の配列に親と子の値を入れ、共通のメソッドを各要素から呼べます。"
 introduces: []
 requires: [親クラス, 子クラス, extends, override, super]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

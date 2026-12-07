@@ -21,7 +21,14 @@ import {
   type SupportRequest,
 } from "../src/video-sources.js";
 import { parseStoryboard } from "../src/video-storyboard.js";
-import { generate, DEFAULT_VIDEO_REVIEW_MODEL, supportsThinkingLevel } from "./polish-video.js";
+import {
+  generate,
+  DEFAULT_VIDEO_REVIEW_MODEL,
+  formatUsage,
+  readUsage,
+  supportsThinkingLevel,
+  USAGE_FIELDS,
+} from "./polish-video.js";
 import { storyboardAssets } from "./lib/storyboard-assets.js";
 import { createQuotePageReader, type QuotePageReader } from "./lib/source-quote-pages.js";
 import { videoSourceEvidence } from "./lib/video-source-evidence.js";
@@ -144,6 +151,8 @@ export async function verifyVideoSources(
   const model = options.model ?? process.env.VIDEO_POLISH_MODEL ?? DEFAULT_VIDEO_REVIEW_MODEL;
   if (!/^[A-Za-z0-9._-]+$/.test(model)) throw new Error("不正なモデルIDです");
   const key = process.env.GEMINI_API_KEY;
+  const totalUsage = readUsage();
+  let usageCalls = 0;
   const judge =
     options.judge ??
     (key
@@ -161,78 +170,84 @@ export async function verifyVideoSources(
             supportResponseSchema,
             request.images,
           );
+          usageCalls += 1;
+          for (const field of USAGE_FIELDS) totalUsage[field] += response.usage[field];
           return response.rawResponse;
         }
       : undefined);
-  for (const job of jobs)
-    for (const scene of job.sb.scenes) {
-      const input = sceneSupportInput(job.sb, scene, registry, job.evidence[scene.id]);
-      const contentHash = sceneSupportHash(job.sb, scene, registry, job.evidence[scene.id]);
-      const base = { storyboard: job.file, scene: scene.id, contentHash, checkedAt: now() };
-      let check: SceneCheck = { ...base, result: "unjudged", unsupported: [] };
-      const sources = scene.sources ?? [];
-      const previous = checks.scenes.findLast(
-        (s) => s.storyboard === job.file && s.scene === scene.id,
-      );
-      if (!sources.length) check.reason = "sources がありません";
-      else if (sources.some((s) => "capture" in s && s.capture.startsWith("clip:")))
-        check.reason = "動画素材 clip は判定の対象外です";
-      else if (
-        [...sources, ...input.previousSources].some(
-          (s) => "ref" in s && !quoteIsVerified(s, registry, checks),
+  try {
+    for (const job of jobs)
+      for (const scene of job.sb.scenes) {
+        const input = sceneSupportInput(job.sb, scene, registry, job.evidence[scene.id]);
+        const contentHash = sceneSupportHash(job.sb, scene, registry, job.evidence[scene.id]);
+        const base = { storyboard: job.file, scene: scene.id, contentHash, checkedAt: now() };
+        let check: SceneCheck = { ...base, result: "unjudged", unsupported: [] };
+        const sources = scene.sources ?? [];
+        const previous = checks.scenes.findLast(
+          (s) => s.storyboard === job.file && s.scene === scene.id,
+        );
+        if (!sources.length) check.reason = "sources がありません";
+        else if (sources.some((s) => "capture" in s && s.capture.startsWith("clip:")))
+          check.reason = "動画素材 clip は判定の対象外です";
+        else if (
+          [...sources, ...input.previousSources].some(
+            (s) => "ref" in s && !quoteIsVerified(s, registry, checks),
+          )
         )
-      )
-        check.reason = "引用の存在を確認できませんでした";
-      else if (
-        previous?.contentHash === contentHash &&
-        previous.result === "passed" &&
-        previous.model === model
-      ) {
-        log(`${job.file}:${scene.id}: 判定済みの記録を使用`);
-        continue;
-      } else if (!judge) check.reason = "GEMINI_API_KEY がありません";
-      else {
-        try {
-          log(`${job.file}:${scene.id}: ${model} で根拠を判定`);
-          const images: SupportRequest["images"] = sources.flatMap((s) =>
-            "capture" in s && s.capture.startsWith("shot:")
-              ? [
-                  {
-                    mimeType: "image/png" as const,
-                    data: job.captureImages.get(s.capture) as string,
-                  },
-                ]
-              : [],
-          );
-          const judgment = await judgeSceneSupport(
-            {
-              system: SUPPORT_SYSTEM,
-              user: JSON.stringify(input),
-              images,
-            },
-            judge,
-          );
-          check = { ...base, model, ...judgment };
-          if (check.result === "failed") {
+          check.reason = "引用の存在を確認できませんでした";
+        else if (
+          previous?.contentHash === contentHash &&
+          previous.result === "passed" &&
+          previous.model === model
+        ) {
+          log(`${job.file}:${scene.id}: 判定済みの記録を使用`);
+          continue;
+        } else if (!judge) check.reason = "GEMINI_API_KEY がありません";
+        else {
+          try {
+            log(`${job.file}:${scene.id}: ${model} で根拠を判定`);
+            const images: SupportRequest["images"] = sources.flatMap((s) =>
+              "capture" in s && s.capture.startsWith("shot:")
+                ? [
+                    {
+                      mimeType: "image/png" as const,
+                      data: job.captureImages.get(s.capture) as string,
+                    },
+                  ]
+                : [],
+            );
+            const judgment = await judgeSceneSupport(
+              {
+                system: SUPPORT_SYSTEM,
+                user: JSON.stringify(input),
+                images,
+              },
+              judge,
+            );
+            check = { ...base, model, ...judgment };
+            if (check.result === "failed") {
+              failed = true;
+              for (const claim of check.unsupported)
+                log(
+                  `${job.file}:${scene.id}: 支えられていない主張: ${claim.claim}\n理由: ${claim.reason}`,
+                );
+            }
+          } catch (error) {
             failed = true;
-            for (const claim of check.unsupported)
-              log(
-                `${job.file}:${scene.id}: 支えられていない主張: ${claim.claim}\n理由: ${claim.reason}`,
-              );
+            check.reason = `AI の判定に失敗: ${(error as Error).message}`;
           }
-        } catch (error) {
-          failed = true;
-          check.reason = `AI の判定に失敗: ${(error as Error).message}`;
         }
+        if (check.result === "unjudged")
+          log(`${job.file}:${scene.id}: 判定していない (${check.reason})`);
+        checks.scenes = checks.scenes.filter(
+          (s) => !(s.storyboard === job.file && s.scene === scene.id),
+        );
+        checks.scenes.push(check);
+        writeQuoteChecks(recordFile, checks);
       }
-      if (check.result === "unjudged")
-        log(`${job.file}:${scene.id}: 判定していない (${check.reason})`);
-      checks.scenes = checks.scenes.filter(
-        (s) => !(s.storyboard === job.file && s.scene === scene.id),
-      );
-      checks.scenes.push(check);
-      writeQuoteChecks(recordFile, checks);
-    }
+  } finally {
+    if (usageCalls > 0) log(`AI の判定 ${usageCalls} 回: ${formatUsage(model, totalUsage)}`);
+  }
   return failed ? 1 : 0;
 }
 if (import.meta.main)

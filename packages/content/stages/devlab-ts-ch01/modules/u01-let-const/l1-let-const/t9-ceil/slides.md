@@ -5,7 +5,7 @@ title: 小数点以下を切り上げる
 takeaway: "Math.ceil を使うと、小数点以下を切り上げた整数になります。"
 introduces: ["Math.ceil", "切り上げ"]
 requires: ["Math.floor", "切り捨て", "割り算", "小数", "整数"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 書き換えられないプロパティ
 takeaway: "readonly を付けたプロパティには、あとから代入できません。"
 introduces: ["readonly"]
 requires: ["オブジェクトの型", "型エイリアス"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 内部の配列のコピーを返す
 takeaway: "読み出すたびに配列のコピーを返すと、受け取った配列の変更から元の記録を守れます。"
 introduces: []
 requires: [クロージャ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

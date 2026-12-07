@@ -5,7 +5,7 @@ title: 1 回の走査で集計を進める
 takeaway: "返却記録を一つ読むたびに、合計冊数と最多の棚の記録を同じループで更新します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

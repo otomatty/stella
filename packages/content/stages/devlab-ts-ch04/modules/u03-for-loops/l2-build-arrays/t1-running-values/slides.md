@@ -5,7 +5,7 @@ title: 更新のたびに途中の値を残す
 takeaway: "購入費を反映するたびに、その時点の残り予算を配列に追加します。"
 introduces: []
 requires: ["-="]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

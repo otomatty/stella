@@ -5,7 +5,7 @@ title: 末尾の要素を取り出して消す
 takeaway: "配列の pop を呼ぶと、末尾の要素を取り出して消し、空なら undefined を返します。"
 introduces: [pop]
 requires: [クロージャ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

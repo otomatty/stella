@@ -5,7 +5,7 @@ title: キーの一覧を取り出す
 takeaway: "Object.keys は、オブジェクトのキーを並べた配列を返します。"
 introduces: ["Object.keys"]
 requires: ["インデックスシグネチャ", "string[]"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

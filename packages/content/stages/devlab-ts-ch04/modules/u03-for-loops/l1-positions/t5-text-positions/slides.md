@@ -5,7 +5,7 @@ title: 文字列から当てはまる位置を集める
 takeaway: "棚番号を添字で読み、半角数字が見つかった位置だけを配列へ追加します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

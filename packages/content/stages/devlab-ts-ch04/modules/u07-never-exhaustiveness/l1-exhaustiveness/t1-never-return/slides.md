@@ -5,7 +5,7 @@ title: 呼び出し元へ値を返さない関数を書く
 takeaway: "必ず例外を投げて呼び出し元へ戻らない関数には、戻り値の型に never を書けます。"
 introduces: [never]
 requires: [void, try・catch, instanceof・Error.message]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 含まれるかを調べる
 takeaway: ".includes() で、文字列に文字が含まれるかを調べられます。"
 introduces: []
 requires: [".includes()", "メソッド", "文字列", "true", "false", "const", "for-of", "if", "++"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

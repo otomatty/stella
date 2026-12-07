@@ -5,7 +5,7 @@ title: またはの右側で残った型を使う
 takeaway: "|| の右側は左側が false のときだけ調べるため、左側の比較で残った型を使えます。"
 introduces: []
 requires: ["ユニオン型","リテラル型","型の絞り込み"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

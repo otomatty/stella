@@ -5,7 +5,7 @@ title: 判定を関数に任せる
 takeaway: "判定をコールバック関数に任せ、戻り値が true のときだけ元の要素を集めます。"
 introduces: []
 requires: [コールバック関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

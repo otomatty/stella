@@ -5,7 +5,7 @@ title: 進め方とルール
 takeaway: "一問ずつ自分で書き、確認が通ったら提出して次へ進みます。"
 introduces: ["テスト", "コメント", "提出"]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 親の計算を再利用する
 takeaway: "子クラスのメソッドから super.メソッド名() で親の処理を呼べます。"
 introduces: []
 requires: [親クラス, 子クラス, extends, override, super]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

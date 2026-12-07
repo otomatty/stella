@@ -5,7 +5,7 @@ title: 配列の中の記録もコピーする
 takeaway: "記録の一覧を返すときは、map で配列の中のオブジェクトも一つずつコピーします。"
 introduces: []
 requires: [フィールド, this, private]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

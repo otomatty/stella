@@ -5,7 +5,7 @@ title: ページ番号を添字に直す
 takeaway: "ページ番号から 1 を引いて 1 ページの件数を掛けると、切り出しの開始添字が求まります。"
 introduces: []
 requires: [デフォルト引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->
