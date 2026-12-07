@@ -1,0 +1,278 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "withShelf<T extends object>(item: T, shelf: string): T & { shelf: string } で、{ title: \"月の本\" } に shelf: \"B2\" を足して title と shelf の両方を読める。",
+    "stuck": "戻り値の型を T だけにすると、足した棚の項目が型に入らず、読めないことに気づきにくい。",
+    "points": [
+      "T extends object で型引数をオブジェクトに限り、戻り値の型を T & { shelf: string } と書くと、足した項目も読めます。"
+    ],
+    "leaveOut": [
+      "keyof T と T[K]",
+      "項目を入れ替える setField",
+      "制約を満たさない値を渡す場合のエラーの文言",
+      "スプレッド構文の細かい仕様"
+    ]
+  },
+  "summary": [
+    "型引数を、オブジェクトに限ります。",
+    "戻り値の型は、T と棚の項目をつないだ型です。",
+    "足した棚の項目も、書名と一緒に読めます。"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "棚の項目を足したい",
+      "motion": "local:shelf-intro",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "あるオブジェクトにプロパティを追加して新しいオブジェクトを作成する場合に、スプレッド構文を使用すると簡潔に書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではジェネリクスの型引数を特定の型に限定することができます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室に、本の情報の札があります。",
+          "speech": "町の図書室に、本のじょうほうの札があります。"
+        },
+        {
+          "say": "札には、書名だけが書いてあります。"
+        },
+        {
+          "say": "この札に、棚の項目を足した新しい札を作りたいと思います。"
+        },
+        {
+          "say": "オブジェクトに限った型引数で、足した型も書くには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "object-limit",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "型引数をオブジェクトに限る",
+      "motion": "local:object-limit",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではジェネリクスの型引数を特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、本の札は、book という値です。",
+          "speech": "コードでは、本の札は、ブックという値です。"
+        },
+        {
+          "say": "型変数 T の後ろに、extends object と書きます。"
+        },
+        {
+          "say": "これで、T はオブジェクトに限られます。"
+        }
+      ]
+    },
+    {
+      "id": "shelf-return",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "戻り値の型をつなぐ",
+      "motion": "local:shelf-return",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "あるオブジェクトにプロパティを追加して新しいオブジェクトを作成する場合に、スプレッド構文を使用すると簡潔に書けます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "戻り値の型は、T と棚の項目を、& でつなぎます。",
+          "speech": "もどりちの型は、ティーと棚の項目を、アンパサンドでつなぎます。"
+        },
+        {
+          "say": "返す値は、受け取った項目を広げて、棚を足します。"
+        }
+      ]
+    },
+    {
+      "id": "shelf-check",
+      "kind": "motion",
+      "role": "apply",
+      "title": "書名も棚も読める",
+      "motion": "local:shelf-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        }
+      ],
+      "beats": [
+        {
+          "say": "本の札を渡すと、T は書名を持つ型になります。"
+        },
+        {
+          "say": "戻り値の型は、書名と棚の、両方を持つ型になります。",
+          "speech": "もどりちの型は、書名と棚の、両方を持つ型になります。"
+        },
+        {
+          "say": "だから、tagged の書名も棚も、読めます。",
+          "speech": "だから、タグドの書名も棚も、読めます。"
+        },
+        {
+          "say": "表示すると、月の本と B2 が出ます。",
+          "speech": "表示すると、月の本とビーツーが出ます。"
+        }
+      ]
+    },
+    {
+      "id": "choose-return-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "両方を読める戻り値の型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        }
+      ],
+      "code": [
+        "function withShelf<T extends object>(",
+        "  item: T,",
+        "  shelf: string,",
+        "// A",
+        "): T {",
+        "// B",
+        "): { shelf: string } {",
+        "// C",
+        "): T & { shelf: string } {"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "書名と棚の両方を読める戻り値の型は、どれでしょうか。",
+          "speech": "書名と棚の両方を読めるもどりちの型は、どれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-return-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "両方を読める戻り値の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "言い換えるとオブジェクトの定義を合成させることを指します。"
+        }
+      ],
+      "code": [
+        "function withShelf<T extends object>(",
+        "  item: T,",
+        "  shelf: string,",
+        "// A",
+        "): T {",
+        "// B",
+        "): { shelf: string } {",
+        "// C",
+        "): T & { shelf: string } {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、戻り値が T だけなので、棚の項目が入りません。",
+          "speech": "エーは、もどりちがティーだけなので、棚の項目が入りません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、戻り値が棚の項目だけなので、書名が入りません。",
+          "speech": "ビーは、もどりちが棚の項目だけなので、書名が入りません。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、T と棚の項目をつなぐので、両方そろいます。",
+          "speech": "シーは、ティーと棚の項目をつなぐので、両方そろいます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
