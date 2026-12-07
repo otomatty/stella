@@ -10,9 +10,10 @@
   "scenes": [
     {
       "id": "two-return-desk-actions",
-      "kind": "code",
+      "kind": "motion",
       "role": "example",
       "title": "返却の記録と件数の確認",
+      "motion": "local:returns-desk-story",
       "sources": [
         {
           "ref": "SRC-mdn-js-closures-20261205",
@@ -23,42 +24,20 @@
           "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
         }
       ],
-      "code": [
-        "const desk = openReturns();",
-        "console.log(desk.pendingCount());",
-        "desk.markReturned();",
-        "console.log(desk.pendingCount());"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["返却前の件数"]
-      },
       "beats": [
         {
           "say": "図書室で貸出中の資料を数えると、4 点です。",
-          "speech": "図書室で貸出中の資料を数えると、よん点です。",
-          "part": {
-            "line": 1,
-            "text": "pendingCount"
-          },
-          "set": {
-            "返却前の件数": "4"
-          }
+          "speech": "図書室で貸出中の資料を数えると、よん点です。"
         },
         {
-          "say": "資料が一つ戻ったので、窓口で返却を記録します。",
-          "part": {
-            "line": 2,
-            "text": "markReturned"
-          }
+          "say": "資料が一つ戻ったので、窓口で返却を記録します。"
         },
         {
-          "say": "返却を記録したあとの未返却数を読みます。",
-          "part": {
-            "line": 3,
-            "text": "pendingCount"
-          }
+          "say": "返却を記録したら、次に読む未返却数を 3 点にしたいと思います。",
+          "speech": "返却を記録したら、次に読む未返却数をさん点にしたいと思います。"
+        },
+        {
+          "say": "記録と読み出しで同じ数を使うには、どう作ればよいでしょうか。"
         }
       ]
     },
@@ -84,7 +63,7 @@
       ],
       "beats": [
         {
-          "say": "窓口の二つの操作を、一つの関数の中に作ります。"
+          "say": "コードでは、二つの操作を一つの関数の中に作ります。"
         },
         {
           "say": "未返却数は pending 一つに持ちます。",
@@ -282,9 +261,5 @@
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "e3096be03184fd78e1486f409a08773024149526d991cb75ef0a4e3bd17c56ed"
-  }
+  ]
 }
