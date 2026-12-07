@@ -4378,6 +4378,86 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-docs-batch-caching-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "quoteHash": "0fd8c0f3187f8d39ed26b4771bb0c81b8249de2a1a7763b3658b064d98edad07",
+      "checkedAt": "2026-12-07T17:26:17.142Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-batch-caching-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "quoteHash": "24772a8dd680bb8da85f8d40c300e74751a3489b836f474dfd0a4d54c956d17d",
+      "checkedAt": "2026-12-07T17:26:17.140Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-batch-caching-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "quoteHash": "5731c2483e0dfad02175d204f686b0b52cadca904ee99589ab869fc68c67900b",
+      "checkedAt": "2026-12-07T17:26:17.155Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-batch-caching-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "quoteHash": "b261f4683c28345db97f6965340623b355e813185f7110233838df4fa6d17b5a",
+      "checkedAt": "2026-12-07T17:26:17.145Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-batch-caching-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "quoteHash": "b5f51f424a41057d77c32bc00c3b8920c41fbc743ac1e966bbe937e6e743a660",
+      "checkedAt": "2026-12-07T17:20:50.117Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-batch-caching-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "quoteHash": "b6b6fcb670c54c53ca49e29c3ee58cbdd56da364d6da0181d53c8f86ef1f098a",
+      "checkedAt": "2026-12-07T17:26:17.132Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-batch-caching-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "quoteHash": "ba83ea10fe96900d959411074ce5429b8f4a812804e2f64d1a9f608615b2666d",
+      "checkedAt": "2026-12-07T17:26:17.139Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-batch-caching-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "quoteHash": "c4b728f31ca5f684d1352d20d3d23a8503c8682b610f3284678c3907bc3e9172",
+      "checkedAt": "2026-12-07T17:26:17.149Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-batch-caching-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "quoteHash": "cc4e3e0e71a26efb4ed48a30691131ac03da6e296c94a5758a102971324a06e8",
+      "checkedAt": "2026-12-07T17:26:17.142Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-batch-caching-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "quoteHash": "e7b088e350223838372963ae7c0310b5f66276eed72295d9aacc553a7d6fbc31",
+      "checkedAt": "2026-12-07T17:26:17.156Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-docs-bedrock-20261206",
       "url": "https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock",
       "quoteHash": "4118914b571b420976dc9fc3305a069742a24c7ddfad90cba6604497deb7844f",
@@ -4450,10 +4530,90 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-docs-cache-diagnostics-20261126",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "quoteHash": "2e9a37d9abb49173ac3c69560f60614a8454098d75ce5c4d0833f797786ca02e",
+      "checkedAt": "2026-12-07T17:28:44.851Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cache-diagnostics-20261126",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "quoteHash": "42bf0cce8388fc30ef9be73144041542a9ec5150a4327cf2575ec655b5ae5732",
+      "checkedAt": "2026-12-07T17:28:44.850Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cache-diagnostics-20261126",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "quoteHash": "5cd76366846ebb2607a7d78588c423c5cd6ef666fe2d73559bef04aa1b1c3f1a",
+      "checkedAt": "2026-12-07T17:28:44.850Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cache-diagnostics-20261126",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "quoteHash": "8513d4029cbbd62fd4719d1f94ad1d00ecfb4cb2cb3b04952f1863b961567425",
+      "checkedAt": "2026-12-07T17:28:44.851Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cache-diagnostics-20261126",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "quoteHash": "cadf7fc64f60552fdda871a303656941f9aae4633de2e4272ab8d91b9dd9db66",
+      "checkedAt": "2026-12-07T17:28:44.850Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cache-diagnostics-20261126",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "quoteHash": "d6f57c661489a25b4a78edc07ce1f4b260727b3a1ad90a58dd5bacaa4dab4ddb",
+      "checkedAt": "2026-12-07T17:28:44.850Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cache-diagnostics-20261126",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "quoteHash": "e3a7c02fd3fffce1889a8483dc1b157098c8099bcd5caf466c83b34d458442b4",
+      "checkedAt": "2026-12-07T17:28:44.851Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cache-diagnostics-20261126",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "quoteHash": "f3691e0ad55e268610fb82aaae119dca0e01f21755aeea413ff04ec60f9588a1",
+      "checkedAt": "2026-12-07T17:28:44.846Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cache-diagnostics-20261126",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "quoteHash": "f4cdb66fe4204aea6a0b65aea85d14e209fe66c49dbd26b136dd4847022077c3",
+      "checkedAt": "2026-12-07T17:28:44.849Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cache-diagnostics-20261126",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "quoteHash": "fe6e0f22d6b2b0e8b111c6db567f9f9d0fdfcce4123a309fe56d9f4feea1b90b",
+      "checkedAt": "2026-12-07T17:28:44.852Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "2a8880d9f9a0cecc6785c9878a399f6634b6af22e80a1634ce2631a7014f9cce",
-      "checkedAt": "2026-12-07T17:07:09.704Z",
+      "checkedAt": "2026-12-07T17:09:37.170Z",
       "method": "browser",
       "result": "found"
     },
@@ -4461,7 +4621,7 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "3236ea227263c763098b5204f000a1c2aaeaaf3fca7ac1adf50bcde6e8f1c842",
-      "checkedAt": "2026-12-07T17:07:09.704Z",
+      "checkedAt": "2026-12-07T17:09:37.169Z",
       "method": "browser",
       "result": "found"
     },
@@ -4469,7 +4629,7 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "3eb73bb697aa9bfc3180d1d622d12c37c91fc64e3748110b2a3dd372b969d5ed",
-      "checkedAt": "2026-12-07T17:07:09.708Z",
+      "checkedAt": "2026-12-07T17:09:37.173Z",
       "method": "browser",
       "result": "found"
     },
@@ -4477,7 +4637,7 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "42e13e8c2e84d71448e3ebafe29567f7e224f12652787e3c4e45bf5349e758ed",
-      "checkedAt": "2026-12-07T17:07:09.703Z",
+      "checkedAt": "2026-12-07T17:28:45.462Z",
       "method": "browser",
       "result": "found"
     },
@@ -4485,7 +4645,7 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "451252fbd7c5ebb59ad2fdfababe3ed73d18d7a1823da2a95cc7c0cf64b3e149",
-      "checkedAt": "2026-12-07T17:07:09.707Z",
+      "checkedAt": "2026-12-07T17:09:37.172Z",
       "method": "browser",
       "result": "found"
     },
@@ -4493,7 +4653,7 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "5c0890aef3f9c6cad1ea5c93e0e99357dd64ed5a5494a0a3d3139aba1f6066bc",
-      "checkedAt": "2026-12-07T17:07:09.702Z",
+      "checkedAt": "2026-12-07T17:09:37.166Z",
       "method": "browser",
       "result": "found"
     },
@@ -4501,7 +4661,7 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "7c58c27129675b1286dbc7341efe2d20247294ff0004908b6039c1de1c45be96",
-      "checkedAt": "2026-12-07T17:07:09.710Z",
+      "checkedAt": "2026-12-07T17:09:37.184Z",
       "method": "browser",
       "result": "found"
     },
@@ -4509,7 +4669,7 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "83372914e00bada960d89d6ee3f93ea978a7030f1dbb58a1712ecb247ea53039",
-      "checkedAt": "2026-12-07T17:07:09.706Z",
+      "checkedAt": "2026-12-07T17:09:37.171Z",
       "method": "browser",
       "result": "found"
     },
@@ -4517,7 +4677,7 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "86cfa642c4f886cea1dfe17947cb9f08275cce81fa5e0d96477895929e2b636d",
-      "checkedAt": "2026-12-07T17:07:09.711Z",
+      "checkedAt": "2026-12-07T17:28:45.464Z",
       "method": "browser",
       "result": "found"
     },
@@ -4525,7 +4685,7 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "b187220137fff318d6b23ea01172195d5c75e3bc6c50b82aa73ee892daa637cc",
-      "checkedAt": "2026-12-07T17:07:09.708Z",
+      "checkedAt": "2026-12-07T17:09:37.179Z",
       "method": "browser",
       "result": "found"
     },
@@ -4533,7 +4693,7 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "b37a55375e36711a20dad833aaef4375ad3fb55cd1194f9761e7ef822cec5a64",
-      "checkedAt": "2026-12-07T17:07:09.705Z",
+      "checkedAt": "2026-12-07T17:09:37.170Z",
       "method": "browser",
       "result": "found"
     },
@@ -4541,7 +4701,7 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "b488d262bce04ff5afc7a3fdfcb2a4e9d283b3a892f959e34345c018edca29a3",
-      "checkedAt": "2026-12-07T17:07:09.707Z",
+      "checkedAt": "2026-12-07T17:09:37.173Z",
       "method": "browser",
       "result": "found"
     },
@@ -4549,7 +4709,7 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "ce18732b1d8c1b45e1316c05bd7962c0a8b4474be219a7f0e43a3f72c6a03d2f",
-      "checkedAt": "2026-12-07T17:07:09.703Z",
+      "checkedAt": "2026-12-07T17:22:06.091Z",
       "method": "browser",
       "result": "found"
     },
@@ -4557,7 +4717,15 @@
       "ref": "SRC-claude-docs-cache-invalidation-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "f1e583cf2abdd828558631b260cf138868df474689589f142c09f31fc2c0a52c",
-      "checkedAt": "2026-12-07T17:07:09.710Z",
+      "checkedAt": "2026-12-07T17:09:37.183Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cache-invalidation-20261126",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "quoteHash": "fe3d4913811f52ada03f3b32aec31f9e2a84e120e9c20ec8bf9861ae4350db65",
+      "checkedAt": "2026-12-07T17:28:45.465Z",
       "method": "browser",
       "result": "found"
     },
@@ -4772,6 +4940,14 @@
     {
       "ref": "SRC-claude-docs-choosing-start-20261031",
       "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "quoteHash": "569d5f663270d789bfc514d027356870b3fc87eaf6c30cae580ed1a33a8bab15",
+      "checkedAt": "2026-12-07T17:26:00.263Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-choosing-start-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
       "quoteHash": "63e87263ba28b808dfb9d2c42c035fb85679dec11884aa8bd27258e5ecbc6dd6",
       "checkedAt": "2026-12-07T16:39:10.442Z",
       "method": "browser",
@@ -4813,7 +4989,7 @@
       "ref": "SRC-claude-docs-choosing-start-20261031",
       "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
       "quoteHash": "c301afea12d73a4f97f6ae0d199fdb1c0bb3a687d799542b3a2974c37a27766c",
-      "checkedAt": "2026-12-07T10:54:21.788Z",
+      "checkedAt": "2026-12-07T17:26:00.263Z",
       "method": "browser",
       "result": "found"
     },
@@ -5402,6 +5578,62 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-docs-cost-per-task-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "quoteHash": "6fad739e3a2dd55439c7b260b4c0d5461f164fe42bb53e7b788a69a1d14ce87a",
+      "checkedAt": "2026-12-07T17:12:01.138Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cost-per-task-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "quoteHash": "707c414a409a20725e033937ec7de1c8e932c828c76dbd29cc10ae17d8611850",
+      "checkedAt": "2026-12-07T17:26:01.939Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cost-per-task-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "quoteHash": "a07d71907ac0652244276fb2e924d8433bf907c4f713a04b60f2502d027cbb1e",
+      "checkedAt": "2026-12-07T17:12:01.165Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cost-per-task-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "quoteHash": "b8db65da45cbc82d0c79df46d84ee1f603d0e75347186f24ed43f0d40529bb86",
+      "checkedAt": "2026-12-07T17:12:01.145Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cost-per-task-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "quoteHash": "bc16a63d786fea836e97bfeba7228916483f96dc2abe3f469b2e6ba386c04a49",
+      "checkedAt": "2026-12-07T17:12:01.159Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cost-per-task-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "quoteHash": "c7bb4f8a95173eadf94eaad77a7241c1348d10b73bec7536cdff47b054a3f84e",
+      "checkedAt": "2026-12-07T17:12:01.136Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cost-per-task-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "quoteHash": "f423b97fd4e28282545c91c71be2ecfb645d62256a29013d70bd1b154d68ac5a",
+      "checkedAt": "2026-12-07T17:12:01.161Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-docs-define-tools-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "000be1f1b20abc1cbf8841b30e8168ae20523dceebf0cdcf6191d0bd4164e2d5",
@@ -5542,6 +5774,46 @@
       "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
       "quoteHash": "e1c648f0dd6386bcfe16ed4960602f4a25ab36af7cc7f68fe742fdce46e89b89",
       "checkedAt": "2026-12-07T16:52:38.406Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-set-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "2d8efd6ce8cef5f7e0e3b09c69a60578afc0baeda46c825bea195160e796fce0",
+      "checkedAt": "2026-12-07T17:14:52.051Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-set-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "6141ef7dca35f99fd39076e335b604761f02621e384aa3f69d7bdf7dd90689ca",
+      "checkedAt": "2026-12-07T17:14:52.049Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-set-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "9874e8622eab8b84d7d2c8a22a1dbce9831ff49e6c8248826ab40e533e0bca93",
+      "checkedAt": "2026-12-07T17:14:52.051Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-set-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "ab80e0388ca481c5e67d266630f20f7821d2eb4f320e3bbc261d427558f1786f",
+      "checkedAt": "2026-12-07T17:14:52.050Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-set-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "c99b88046b78b3b61afd20468aa9d53e59df28a40d8c0805a20146168996365e",
+      "checkedAt": "2026-12-07T17:14:52.049Z",
       "method": "browser",
       "result": "found"
     },
@@ -5764,8 +6036,32 @@
     {
       "ref": "SRC-claude-docs-eval-reliability-20261126",
       "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "quoteHash": "0faf8b9db9d774a1fc85c96cb08c8e3630e38825e0324e2da6ec4caebc199f6b",
+      "checkedAt": "2026-12-07T17:26:00.947Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-eval-reliability-20261126",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
       "quoteHash": "17d9d15ed6e441a6c2483abe6204f924b5b83753f6503c1cc2bcf7413d37ba83",
       "checkedAt": "2026-11-29T10:06:06.551Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-eval-reliability-20261126",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "quoteHash": "4ba458b09a09e052c00870f94de3b95a453496dee6b1be3f79f0513879cd57a8",
+      "checkedAt": "2026-12-07T17:26:00.946Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-eval-reliability-20261126",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "quoteHash": "74b14238be5f59f385afb2c679760d53f3b5a36a92ff44b1da05b84e807c2a75",
+      "checkedAt": "2026-12-07T17:26:00.948Z",
       "method": "browser",
       "result": "found"
     },
@@ -6346,6 +6642,70 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-docs-latency-20261031",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "quoteHash": "0f893437c814cd096e2c110729a7fde86a8b433df13cce2e94d295a338f99e29",
+      "checkedAt": "2026-12-07T17:24:04.832Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-latency-20261031",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "quoteHash": "2ff2ba226fc8616e8e24fc65e472075536f0d0853b718463736c42fefee812ef",
+      "checkedAt": "2026-12-07T17:24:04.839Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-latency-20261031",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "quoteHash": "4fc4cb8ec4a67fc44897898a444defef4bd203e2f106303b8bbe9cf95d2a6c4b",
+      "checkedAt": "2026-12-07T17:24:04.832Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-latency-20261031",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "quoteHash": "65002254e6fac8d9f434e424dc9eaf3e52ee05886fd217726c5db1a5d4674532",
+      "checkedAt": "2026-12-07T17:24:04.834Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-latency-20261031",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "quoteHash": "7ba0bbf95cbca63dba7da3ec4a0ad27eae1be0588f49088439f2b210dfd82d17",
+      "checkedAt": "2026-12-07T17:24:04.833Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-latency-20261031",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "quoteHash": "80929097ba88287d340fe6a9dece54036d7b47f6e00d340987ed7a64c3fbcc39",
+      "checkedAt": "2026-12-07T17:24:04.833Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-latency-20261031",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "quoteHash": "81b7d3ce4df533ba0b029934b7f5efa005aa615b78b82428773c8f8e5e533b63",
+      "checkedAt": "2026-12-07T17:24:04.833Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-latency-20261031",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "quoteHash": "aab88c0dad978ebf6f74d42e3b38d5122c720007f59d3cc7addb9da9ac91a3e0",
+      "checkedAt": "2026-12-07T17:24:04.839Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-docs-manage-tool-context-20261126",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context",
       "quoteHash": "897b63fdc2c80305fc65ad452f0480cf472fdb284cd8eb080be560044d7e3e56",
@@ -6834,6 +7194,86 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-docs-model-deprecations-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "quoteHash": "0481ed5faaac69704eb1cff0c897452af149e02c6543c5948b800fd78ad4ccab",
+      "checkedAt": "2026-12-07T17:15:38.867Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-deprecations-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "quoteHash": "06b61f7cd74528ca32edc1d318c7a4ea0a8f191d89951ac925d769e6beb1a7eb",
+      "checkedAt": "2026-12-07T17:15:38.867Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-deprecations-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "quoteHash": "2a4362295c190bc73077af75305694c4d5693847e4c53114ea0bb6a51c6d4f26",
+      "checkedAt": "2026-12-07T17:15:38.866Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-deprecations-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "quoteHash": "2c9a762719a94bab92327ade56cdef11dd9a643de0874a68fcbd5cbc5d37af4c",
+      "checkedAt": "2026-12-07T17:14:01.687Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-deprecations-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "quoteHash": "336b7da8c6ff4b33961489bd35e9b2931bea2d425f7563fcd95ae01845ca9940",
+      "checkedAt": "2026-12-07T17:15:38.868Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-deprecations-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "quoteHash": "34772b3bdafe025d43a25c36853b5b107c4c48e19a882bc433d043c7b0ca5086",
+      "checkedAt": "2026-12-07T17:15:38.868Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-deprecations-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "quoteHash": "8e7f4392d7c94e0c3650739c62a2b125a07a7016e8165671bc26a825447029bf",
+      "checkedAt": "2026-12-07T17:15:38.867Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-deprecations-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "quoteHash": "b4823c9f6cf784f3575d39bafecc1075300ccc08675164ade7770dfd6bc23d56",
+      "checkedAt": "2026-12-07T17:15:38.868Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-deprecations-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "quoteHash": "e153f0c2875a083a92e57e5a45ff966faea5c1817b7ef8025e7343318a781aea",
+      "checkedAt": "2026-12-07T17:15:38.867Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-deprecations-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "quoteHash": "e49b441a3ca9fa7c508d9d9eca4c35f571e9fded1860b1553f67fc67853abc52",
+      "checkedAt": "2026-12-07T17:26:00.201Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-docs-model-ids-20261031",
       "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
       "quoteHash": "06a448fc34b0ed21590e17bc27adbee60bed08f1ff85caff790507c3b35a2936",
@@ -6924,6 +7364,14 @@
     {
       "ref": "SRC-claude-docs-model-ids-20261031",
       "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "quoteHash": "b76e98a380cf7ae63c1a6e9bedd918e16789f5ec846f8fd57e4fdcecb8ed0b68",
+      "checkedAt": "2026-12-07T17:15:38.777Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-model-ids-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
       "quoteHash": "c0fa15a8b47c40bac768f256dae35ba18a418854f9a30f84ee8068ebec23563f",
       "checkedAt": "2026-11-29T10:36:05.915Z",
       "method": "browser",
@@ -6934,6 +7382,30 @@
       "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
       "quoteHash": "fedbd9df2af851a97b7dd33ff98fb5927dfb7f135fa60312a5f902a1f1d3aa5b",
       "checkedAt": "2026-11-29T10:36:05.913Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-opus-5-5-migration-20261126",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide",
+      "quoteHash": "3156a634121e123abfa5e16f8bcb4ae11c77eefe6b9193a2e06b61b71542c9ea",
+      "checkedAt": "2026-12-07T17:26:04.469Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-opus-5-5-migration-20261126",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide",
+      "quoteHash": "650b3cab6f2d0643f784301c18dded126f4c8689bc5e65967225a34b27199624",
+      "checkedAt": "2026-12-07T17:26:04.470Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-opus-5-5-migration-20261126",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide",
+      "quoteHash": "9eec267097a25d311e94e96fc10d4ddf58cf39c156c9644919d7596488dde83c",
+      "checkedAt": "2026-12-07T17:26:04.470Z",
       "method": "browser",
       "result": "found"
     },
@@ -7018,10 +7490,50 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-docs-pricing-tokens-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "quoteHash": "22be796c958c64c0067192d7aaaba38c7c339be47841197feb5535f8d9174a94",
+      "checkedAt": "2026-12-07T17:11:59.597Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-pricing-tokens-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "quoteHash": "7d2046c6e28860a4cab8e023a6f8d3127cd82b0b1d30b0ede145091b2a5f406e",
+      "checkedAt": "2026-12-07T17:20:49.780Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-pricing-tokens-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "quoteHash": "bdc28394d7c41855614f5a4a6654511db5e8dde9e5be591d22a1cb44e5ad5431",
+      "checkedAt": "2026-12-07T17:10:44.405Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-pricing-tokens-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "quoteHash": "be12214f7d7a77387d2472c741943c25ac3bfacd1a44520a283029a8cb145ca5",
+      "checkedAt": "2026-12-07T17:26:15.588Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-pricing-tokens-20261126",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "quoteHash": "e13e13c54266f87853a786bd722a8ac342588c9a9efb9e63332ae9214cbb55da",
+      "checkedAt": "2026-12-07T17:11:59.597Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-docs-prompt-caching-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "0662be785d194cc1b95241ba622c40a35a86605855636e4eab3d42c9e31c52bd",
-      "checkedAt": "2026-12-07T16:43:45.650Z",
+      "checkedAt": "2026-12-07T17:26:17.428Z",
       "method": "browser",
       "result": "found"
     },
@@ -7094,6 +7606,14 @@
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
       "quoteHash": "76b789b032e6406d599d36d06cc25f6e911ae30501a113032033c4ddb8dd1891",
       "checkedAt": "2026-12-07T16:51:01.054Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-prompt-caching-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "quoteHash": "813257fd0586715176d0ea9925dfdaba5d409b995dc50725d4b0068b00afa592",
+      "checkedAt": "2026-12-07T17:26:17.434Z",
       "method": "browser",
       "result": "found"
     },
@@ -8140,6 +8660,14 @@
     {
       "ref": "SRC-claude-docs-streaming-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "quoteHash": "6bbb8586196401078fd8e7cf43a6340cece8de243007653898e5c2154cb41774",
+      "checkedAt": "2026-12-07T17:24:05.145Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-streaming-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "quoteHash": "6f43b927f63b0638a4f613ae7aad96f412a5f6148add8cd539eb45cbd6bf09bd",
       "checkedAt": "2026-12-07T09:49:32.131Z",
       "method": "browser",
@@ -8158,6 +8686,14 @@
       "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "quoteHash": "84d2eeb4160b34ac8bdd3656c787746050f377eea31d1213ac7fbefc66929075",
       "checkedAt": "2026-12-07T10:05:17.677Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-streaming-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "quoteHash": "873efb696758cfcca8f0701248579cc262f3752209590f99002a0bac21b4ce80",
+      "checkedAt": "2026-12-07T17:24:05.145Z",
       "method": "browser",
       "result": "found"
     },
@@ -8546,10 +9082,50 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-docs-thinking-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+      "quoteHash": "50f5a68a4f1afae78f4d59d1e7ecd65f6f24f1318ffe37696752729bee5aee9b",
+      "checkedAt": "2026-12-07T17:13:09.133Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-thinking-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+      "quoteHash": "577e529acc6028e10f068088b32bbda29599cddf202f3262dbbaf426b3a584b8",
+      "checkedAt": "2026-12-07T17:14:52.393Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-thinking-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+      "quoteHash": "a4a4f900b6a06ecd62e1fabc69ca4e63194a77652489e25abf546b1b9bf2383f",
+      "checkedAt": "2026-12-07T17:14:52.387Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-thinking-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+      "quoteHash": "a837831de9f528e34ebea3523f4a1f3a7c64ed9f0979eef95b8879a53b6af409",
+      "checkedAt": "2026-12-07T17:14:52.394Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-thinking-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+      "quoteHash": "ef7cbaddc30caa0b70dcbbf135056dafc8676c029b2bc5a30f4e4fbd4725fb3c",
+      "checkedAt": "2026-12-07T17:14:52.391Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-docs-token-counting-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
       "quoteHash": "2225196612748aa609b3a4a0e4954d3315f37d47c11021c71f4e2e5b96769932",
-      "checkedAt": "2026-12-07T17:05:44.586Z",
+      "checkedAt": "2026-12-07T17:08:29.563Z",
       "method": "browser",
       "result": "found"
     },
@@ -8557,7 +9133,7 @@
       "ref": "SRC-claude-docs-token-counting-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
       "quoteHash": "29de847a7fcb06ee4c785ff50226d8beeeeada723c26365c94cd1b9afabe14ad",
-      "checkedAt": "2026-12-07T17:05:44.584Z",
+      "checkedAt": "2026-12-07T17:08:29.561Z",
       "method": "browser",
       "result": "found"
     },
@@ -8573,7 +9149,15 @@
       "ref": "SRC-claude-docs-token-counting-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
       "quoteHash": "4ef9f9e9493d7c0a8cad6f0b9cf0464956bc3b3d4915d714b5d8e90a033ec0ca",
-      "checkedAt": "2026-12-07T17:05:44.586Z",
+      "checkedAt": "2026-12-07T17:08:29.563Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-token-counting-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "quoteHash": "69d5f917a7e175e139a064a46411b38579c5be8de18263f8a304cab85cf6adfc",
+      "checkedAt": "2026-12-07T17:08:29.562Z",
       "method": "browser",
       "result": "found"
     },
@@ -8581,7 +9165,7 @@
       "ref": "SRC-claude-docs-token-counting-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
       "quoteHash": "7fddfb9e8381528702bfece050c061932d7bdd5049a4198650d4e9d9a158bc06",
-      "checkedAt": "2026-12-07T17:05:44.585Z",
+      "checkedAt": "2026-12-07T17:08:29.562Z",
       "method": "browser",
       "result": "found"
     },
@@ -8589,7 +9173,15 @@
       "ref": "SRC-claude-docs-token-counting-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
       "quoteHash": "88d9bfdf3b8bef993b658ae0f07e38566eb19c9b55b1cd6a138526fc898bba8b",
-      "checkedAt": "2026-12-07T17:05:44.583Z",
+      "checkedAt": "2026-12-07T17:08:29.561Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-token-counting-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "quoteHash": "930335983dd2283b4fef1f4dcc00bb0aee544f60efc085c69cc2461f8cc7b159",
+      "checkedAt": "2026-12-07T17:26:04.701Z",
       "method": "browser",
       "result": "found"
     },
@@ -8597,7 +9189,7 @@
       "ref": "SRC-claude-docs-token-counting-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
       "quoteHash": "94da6525ce2990bc6f79da82b6cfba2ee0bade08ebdfa97f755a71170ff1ca1c",
-      "checkedAt": "2026-12-07T17:05:44.586Z",
+      "checkedAt": "2026-12-07T17:08:29.563Z",
       "method": "browser",
       "result": "found"
     },
@@ -8605,7 +9197,23 @@
       "ref": "SRC-claude-docs-token-counting-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
       "quoteHash": "9d3dad7f1c22f22b38ef548ba4b62b38bd7a921f549e56db81f288b9a214d553",
-      "checkedAt": "2026-12-07T17:05:44.584Z",
+      "checkedAt": "2026-12-07T17:08:29.562Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-token-counting-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "quoteHash": "b29c4c868f82c5f1367f32326415135bba0112f6cbd7a48545b2672ba2ce5bae",
+      "checkedAt": "2026-12-07T17:08:29.562Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-token-counting-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "quoteHash": "b5d5da6d581baf5b5ab404cdedd1a24120f9b6172ce9d89bf0c9ad8fde13c53d",
+      "checkedAt": "2026-12-07T17:08:29.561Z",
       "method": "browser",
       "result": "found"
     },
@@ -26062,6 +26670,15 @@
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l3-cache-breakpoints/t2-rolling-breakpoint/video.json",
+      "scene": "answer",
+      "contentHash": "189a4373f3829b33ce7a243cbbe944cdb6c25784cdfc4c8c3ae5160ceffe0020",
+      "checkedAt": "2026-12-07T17:08:16.905Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l3-cache-breakpoints/t2-rolling-breakpoint/video.json",
       "scene": "auto",
       "contentHash": "793d28442ccfaee3300eced394ef9485c8baeda590ec74272095b4711e38deb7",
       "checkedAt": "2026-12-07T17:08:00.892Z",
@@ -26090,16 +26707,11 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l3-cache-breakpoints/t2-rolling-breakpoint/video.json",
       "scene": "trace",
-      "contentHash": "90b39524ec40b7e07d3e81810d7132e9c6ea78a4b319677d4675709eb3d23add",
-      "checkedAt": "2026-12-07T17:07:17.656Z",
+      "contentHash": "c64a4e65c8e4a298243c184b2b1a0a746bf160d189e4f8ef1a01d934c08b328d",
+      "checkedAt": "2026-12-07T17:09:37.285Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "最後のブロックへ動いていく区切りを、ローリングの区切りと呼びます。",
-          "reason": "sources および previousSources の引用に「ローリングの区切り」（rolling breakpoint）という名称の記載がない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l3-cache-breakpoints/t2-rolling-breakpoint/video.json",
@@ -26111,10 +26723,91 @@
       "unsupported": []
     },
     {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l3-cache-breakpoints/t3-find-cache-miss/video.json",
+      "scene": "answer",
+      "contentHash": "e37f87966168cac1a6e5443bc572a841833492e7c4973f25dbe5ffb54bc2586b",
+      "checkedAt": "2026-12-07T17:25:48.596Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l3-cache-breakpoints/t3-find-cache-miss/video.json",
+      "scene": "diag",
+      "contentHash": "c73d59c8777b309b03b4a07f20d1128c4bf10987009f60ca5503cd8eddcc6bb5",
+      "checkedAt": "2026-12-07T17:24:45.604Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l3-cache-breakpoints/t3-find-cache-miss/video.json",
+      "scene": "find",
+      "contentHash": "4cfe018e9244810376660a27cd530a97ae65bd239e2bd103e10e473beeadf507",
+      "checkedAt": "2026-12-07T17:17:02.378Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "cache_miss_reason.type",
+          "reason": "応答のフィールド名として cache_miss_reason.type（cache_miss_reason や type）が存在することは、この場面および前の場面までの引用に書かれていません。"
+        },
+        {
+          "claim": "この応答では、type が system_changed です。",
+          "reason": "system_changed が type というフィールドの値として返ることは、この場面および前の場面までの引用に書かれていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l3-cache-breakpoints/t3-find-cache-miss/video.json",
+      "scene": "fix",
+      "contentHash": "7e3a3995cf35dd46e378f68c63e3dc81a88ed33cb5428cbc8fafdf00768e918c",
+      "checkedAt": "2026-12-07T17:25:03.577Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l3-cache-breakpoints/t3-find-cache-miss/video.json",
+      "scene": "miss",
+      "contentHash": "16f4bbdd4b843d1ab6d8657a74ccb36e8109a0883f613e28c5dfe5a76143658f",
+      "checkedAt": "2026-12-07T17:24:35.535Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l3-cache-breakpoints/t3-find-cache-miss/video.json",
+      "scene": "quiz",
+      "contentHash": "6bd9f40665394e953e1726221b94992bbde547f0d100faac16d719bbb0af007d",
+      "checkedAt": "2026-12-07T17:25:30.481Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l3-cache-breakpoints/t3-find-cache-miss/video.json",
+      "scene": "reason",
+      "contentHash": "cc1c3121bf42d493585267a6abd2cc9f64eacc97737f4dc6d2fac684c4ba4a2e",
+      "checkedAt": "2026-12-07T17:28:45.599Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l3-cache-breakpoints/t3-find-cache-miss/video.json",
+      "scene": "situation",
+      "contentHash": "3b253e92cbae9616080fd3af75929bb1bb909b8948cdf0c3c87bd74eb40d490f",
+      "checkedAt": "2026-12-07T17:16:37.325Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
       "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t1-count-tokens/video.json",
       "scene": "answer",
-      "contentHash": "930521e48cd908910a376dcddbdf377cb5d558ccd3cf58df4967db8aaf653125",
-      "checkedAt": "2026-12-07T17:06:22.614Z",
+      "contentHash": "dd1ecde94448d0c32af76b23c7b510a5b6f702d2262b1841b6bd72202919498b",
+      "checkedAt": "2026-12-07T17:09:24.599Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -26122,44 +26815,26 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t1-count-tokens/video.json",
       "scene": "count-call",
-      "contentHash": "1ad4dde633fd353623f6c4265206d173e53bf5bc53491960b44f72e60ae79141",
-      "checkedAt": "2026-12-07T17:05:54.548Z",
+      "contentHash": "e7810f43172d7f55d92db23e76e539f940fbe80c13352b9e3f9ee387cd4c6a07",
+      "checkedAt": "2026-12-07T17:08:34.971Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "応答の input_tokens に、入力のトークン数が入っています。（画面表示: { \"input_tokens\": 14 }）",
-          "reason": "根拠の引用には、応答に input_tokens というフィールド名が含まれることやそのJSON形式についての記載がない。"
-        },
-        {
-          "claim": "print(response.json())",
-          "reason": "根拠の引用には、response.json() を呼び出すコードについての記載がない。"
-        },
-        {
-          "claim": "数える呼び出しは、無料で使えます。（画面表示: 無料）",
-          "reason": "根拠の引用には、count_tokens の呼び出しが無料であることについての記載がない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t1-count-tokens/video.json",
       "scene": "estimate",
-      "contentHash": "e478f07aca35cdb6d61d7e4083f3a3f2f1e044abc45a6762fe0679813c4c8cc5",
-      "checkedAt": "2026-12-07T17:06:05.224Z",
+      "contentHash": "a642b13ca8d7a83eae460b4307fb965228d94de0e978a6fa3e6ed5bde291888f",
+      "checkedAt": "2026-12-07T17:08:48.379Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "print(response.json())",
-          "reason": "コードに表示されている response.json() というメソッド呼び出しについて、sources および previousSources の引用に根拠がありません。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t1-count-tokens/video.json",
       "scene": "quiz",
-      "contentHash": "492e23dbc497b7c67fb26066e9a535fb8096fda08ed6db4e7425a0346f49361e",
-      "checkedAt": "2026-12-07T17:06:16.084Z",
+      "contentHash": "d3761dd9a1101be9c7998c623ea46cc81e42dc35002f20b43ff41cbaa5423151",
+      "checkedAt": "2026-12-07T17:08:58.589Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -26167,8 +26842,323 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t1-count-tokens/video.json",
       "scene": "situation",
-      "contentHash": "3ba0da1155e37ad3fb414e009cbd082afc1f18bb6e6c05e770ac70b862158fa5",
-      "checkedAt": "2026-12-07T17:05:44.703Z",
+      "contentHash": "983471acd644c856ef5bc0ff7f2b3d417448342b98b8a14e47281d5718d09c1c",
+      "checkedAt": "2026-12-07T17:08:29.669Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t2-thinking-limit/video.json",
+      "scene": "answer",
+      "contentHash": "f7b3f85e905f71f262eb7a661276699d0a947db45daea68604fbd216e83c23c4",
+      "checkedAt": "2026-12-07T17:15:29.327Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t2-thinking-limit/video.json",
+      "scene": "cut-answer",
+      "contentHash": "0a50ae0a074bd212115d830e649145d6f40694e761d45318dd7b7c5f483904e9",
+      "checkedAt": "2026-12-07T17:14:52.480Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t2-thinking-limit/video.json",
+      "scene": "fix",
+      "contentHash": "d3c6e8aaf6db58cc214f60700a794fe04323054a840fe46fe058b4ab7d7bde6b",
+      "checkedAt": "2026-12-07T17:15:13.794Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t2-thinking-limit/video.json",
+      "scene": "quiz",
+      "contentHash": "f7e5978c78119e596f7d2fb4292a2d46c2ba21adffca6ffbb17e2c0e8e5f0396",
+      "checkedAt": "2026-12-07T17:15:21.732Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t2-thinking-limit/video.json",
+      "scene": "where-it-goes",
+      "contentHash": "24550ef61705d7c3d15c554f90803c268937895f0da871b1434e93b28a7eba68",
+      "checkedAt": "2026-12-07T17:15:01.417Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t3-latency/video.json",
+      "scene": "answer",
+      "contentHash": "f2c0e34e1245a5e07c3023142c2fc6fe1ef2d2921c939c8fa5531ccdfad24254",
+      "checkedAt": "2026-12-07T17:20:40.876Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t3-latency/video.json",
+      "scene": "levers",
+      "contentHash": "c7a8e1a9da732755e9fb67bab30b25b5325dd9e046d17fa6e7a24a92e1fdc8d5",
+      "checkedAt": "2026-12-07T17:18:08.841Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t3-latency/video.json",
+      "scene": "measure",
+      "contentHash": "bac7170f3bfa99070b66a5f7cbded0accb072af5b117701cb6e62f4ae71f1046",
+      "checkedAt": "2026-12-07T17:18:02.924Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t3-latency/video.json",
+      "scene": "quiz",
+      "contentHash": "53024616455c8794ed5cc64a98c6a7321057e59ac47a96eba1f85e07cbee9b49",
+      "checkedAt": "2026-12-07T17:20:34.153Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t3-latency/video.json",
+      "scene": "stream",
+      "contentHash": "e91481fd86bfd3af8e49e757946d2aa58c3e391adf394c4b1e64b7c7ef143e0a",
+      "checkedAt": "2026-12-07T17:20:25.300Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l4-tokens-and-speed/t3-latency/video.json",
+      "scene": "waiting",
+      "contentHash": "38bff99308a864da43164bc4fbfb8dd9bef3f2746c0c83704355bb01f43a56b3",
+      "checkedAt": "2026-12-07T17:24:05.264Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t1-biggest-cost-first/video.json",
+      "scene": "answer",
+      "contentHash": "b8d1c0dd7a599babaf4b548ae14b8c034bdff021822f102da29d745af3eb99b4",
+      "checkedAt": "2026-12-07T17:12:58.805Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t1-biggest-cost-first/video.json",
+      "scene": "by-price",
+      "contentHash": "4fbb0585d02bbbb6c2c2c92e0ce24d761ca3160420ea85c079aab491c4e79480",
+      "checkedAt": "2026-12-07T17:12:25.281Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t1-biggest-cost-first/video.json",
+      "scene": "by-tokens",
+      "contentHash": "3708726afb65bb5de8ac5893a55e542f43c5c072999d364ff647f1165d53c407",
+      "checkedAt": "2026-12-07T17:12:09.374Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t1-biggest-cost-first/video.json",
+      "scene": "fix",
+      "contentHash": "2282b0cbc0d30ae7c628b5171b630a983604d25de973684611d5b97c417f5d6e",
+      "checkedAt": "2026-12-07T17:12:36.463Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t1-biggest-cost-first/video.json",
+      "scene": "quiz",
+      "contentHash": "f51535e0a3696156dc70aca95eec6ba70ca6a42357f1790ec420541c0a737625",
+      "checkedAt": "2026-12-07T17:12:51.987Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t1-biggest-cost-first/video.json",
+      "scene": "situation",
+      "contentHash": "424ea7babd66d02ce605ffa847db594045e15d575949e0c3bb2d951825e2950f",
+      "checkedAt": "2026-12-07T17:12:01.301Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t2-cache-and-batch/video.json",
+      "scene": "answer",
+      "contentHash": "ee7747ad8d1e169fcac897b7d6ad23d5bc8b365d52433a4bebb4e7b552baeeca",
+      "checkedAt": "2026-12-07T17:27:42.539Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t2-cache-and-batch/video.json",
+      "scene": "fix",
+      "contentHash": "4549dbfad014a312f512e82fbfd61a4610d35a94779e8b27a0167f4bd1705077",
+      "checkedAt": "2026-12-07T17:27:21.834Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t2-cache-and-batch/video.json",
+      "scene": "quiz",
+      "contentHash": "5e027e3dcbf79e90b3db6bb9632fd09cbdae0d49d913e4a573215cf36fa8968c",
+      "checkedAt": "2026-12-07T17:27:29.215Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t2-cache-and-batch/video.json",
+      "scene": "result",
+      "contentHash": "f3b8c3ceacc0087ed9ca4e7860756bfaa6bf546eb697d8ea8af177951da36a08",
+      "checkedAt": "2026-12-07T17:26:24.381Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t2-cache-and-batch/video.json",
+      "scene": "setup",
+      "contentHash": "b0e2115c3c8995f7b2c74a7a50eeb1e10191a8c096a2349df1f97604a4f7109a",
+      "checkedAt": "2026-12-07T17:24:22.331Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t2-cache-and-batch/video.json",
+      "scene": "situation",
+      "contentHash": "0215d085869e8ed41e28df5c0482d82fd36cd579c8e3d4698b1e72113e42befe",
+      "checkedAt": "2026-12-07T17:24:15.841Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l5-cost-diagnosis/t2-cache-and-batch/video.json",
+      "scene": "stack-price",
+      "contentHash": "62ec075c5d79f19f29a1eb1e81a1f2f79c73ad2402101ad625592d5b9a574ab6",
+      "checkedAt": "2026-12-07T17:26:17.602Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l6-model-updates/t1-models-retire/video.json",
+      "scene": "answer",
+      "contentHash": "700756121a76f90502a92af9d866620a4983561b56bac596775c36f9009144ef",
+      "checkedAt": "2026-12-07T17:16:24.348Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l6-model-updates/t1-models-retire/video.json",
+      "scene": "notice",
+      "contentHash": "34e7d00fcade8857a04eb7a538167628fa02b40b58b3d4314609ae600bc39d00",
+      "checkedAt": "2026-12-07T17:15:38.967Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l6-model-updates/t1-models-retire/video.json",
+      "scene": "plan",
+      "contentHash": "073111e16044707b9b7f4978e16acdea2efe6f64e78a05a569b08c0fb5b1b813",
+      "checkedAt": "2026-12-07T17:15:55.791Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l6-model-updates/t1-models-retire/video.json",
+      "scene": "quiz",
+      "contentHash": "d239143901b7f63c64d93d91589b67a3497dc645ed364e3124bbefb6d28f18bd",
+      "checkedAt": "2026-12-07T17:16:16.206Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l6-model-updates/t1-models-retire/video.json",
+      "scene": "states",
+      "contentHash": "01272ea3cf6282c13eaa23c806b539493eae4d8b73f9c26515ef2a3ba823105e",
+      "checkedAt": "2026-12-07T17:15:45.930Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l6-model-updates/t2-regression-before-switch/video.json",
+      "scene": "answer",
+      "contentHash": "58f757075fdb5ff388b6260322e4363307b33621106d55fdb81b0835050a871e",
+      "checkedAt": "2026-12-07T17:23:52.115Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l6-model-updates/t2-regression-before-switch/video.json",
+      "scene": "compare",
+      "contentHash": "3ed41ff7dac4fe3e22cd2dcb9b3ff1e634273f00d74f7c840a8e76311928f1c2",
+      "checkedAt": "2026-12-07T17:23:19.978Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l6-model-updates/t2-regression-before-switch/video.json",
+      "scene": "measure",
+      "contentHash": "96a569bada72a72fc16c6f6effeefee6c0f22ad9169323c85daf8e16444dea72",
+      "checkedAt": "2026-12-07T17:26:04.794Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l6-model-updates/t2-regression-before-switch/video.json",
+      "scene": "quiz",
+      "contentHash": "49ef8bc58a73d756824b32da16e61b4ebc28f96ca941e11d183d0e54e4f36efd",
+      "checkedAt": "2026-12-07T17:23:45.188Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l6-model-updates/t2-regression-before-switch/video.json",
+      "scene": "scores",
+      "contentHash": "2659b85d7c4d56595217cf8847bd0be9a585826bdb6a9f4cd7e577cbce33fc1b",
+      "checkedAt": "2026-12-07T17:23:12.424Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l6-model-updates/t2-regression-before-switch/video.json",
+      "scene": "settings",
+      "contentHash": "dd79d61f769a8804c4bcf77f6834cd3a40d9c56aac025e95f3364745fc0e3c9f",
+      "checkedAt": "2026-12-07T17:23:39.160Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
