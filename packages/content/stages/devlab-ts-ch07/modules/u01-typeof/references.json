@@ -5,6 +5,96 @@
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
+      "contentId": "l1-types-from-values/t1-typeof-value/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-values-types-variables-const-assertion"
+      ],
+      "usedFor": "スライドと絵コンテで参照。定数から typeof で型を作る書き方と、定数を直すと型も変わることの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-types-from-values/t2-property-type/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-type-reuse-typeof-type-operator"
+      ],
+      "usedFor": "スライドと絵コンテで参照。(typeof 値)[\"プロパティ名\"] で項目の部分だけの型を取り出す書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-types-from-values/t3-value-union/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-tips-generates-type-from-object-key",
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-values-types-variables-union"
+      ],
+      "usedFor": "スライドと絵コンテで参照。keyof typeof と角かっこで値の型をユニオンに集める書き方と、配列の number での集め方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-types-from-values/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+        "SRC-typescriptbook-values-types-variables-const-assertion",
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-tips-generates-type-from-object-key",
+        "SRC-typescriptbook-values-types-variables-literal-types",
+        "SRC-typescriptbook-values-types-variables-union"
+      ],
+      "usedFor": "値から作った型、項目の型、値のユニオン型を確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-types-from-functions/t1-typeof-function/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-typescriptlang-handbook-typeof-types-20261201"
+      ],
+      "usedFor": "スライドと絵コンテで参照。typeof に関数の名前を書いて関数の型を作る書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-types-from-functions/t2-return-type/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-return-type",
+        "SRC-typescriptbook-type-reuse-typeof-type-operator"
+      ],
+      "usedFor": "スライドと絵コンテで参照。ReturnType と typeof で関数の戻り値の型を取り出す書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-types-from-functions/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-typeof-type-operator",
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-typescriptlang-handbook-typeof-types-20261201",
+        "SRC-typescriptbook-type-reuse-utility-types-return-type"
+      ],
+      "usedFor": "関数から作った型と、戻り値の型の取り出しを確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
       "contentId": "tasks/q01/README.md",
       "environmentRef": "ts-test-02@1",
       "sourceRefs": [
