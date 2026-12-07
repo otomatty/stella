@@ -5,7 +5,7 @@
       "ref": "SRC-anthropic-context-engineering-20261031",
       "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
       "quoteHash": "340ad969ad237ca435049550a34df242e79df043189176d094f95df4e0c69290",
-      "checkedAt": "2026-12-07T11:27:44.985Z",
+      "checkedAt": "2026-12-07T11:38:59.817Z",
       "method": "browser",
       "result": "found"
     },
@@ -13,7 +13,7 @@
       "ref": "SRC-anthropic-context-engineering-20261031",
       "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
       "quoteHash": "3e23076a241197e30b308b3f12fd2a6c5c646a99f4801d04c00188cdbb593615",
-      "checkedAt": "2026-12-07T11:27:44.984Z",
+      "checkedAt": "2026-12-07T11:38:59.817Z",
       "method": "browser",
       "result": "found"
     },
@@ -37,7 +37,7 @@
       "ref": "SRC-anthropic-writing-tools-20261031",
       "url": "https://www.anthropic.com/research/writing-tools-for-agents",
       "quoteHash": "0dd7951ce063d628b709fb9eccc03d3e37d62747d92f6275599831b9a2e10c0b",
-      "checkedAt": "2026-12-07T11:27:45.018Z",
+      "checkedAt": "2026-12-07T11:38:59.728Z",
       "method": "browser",
       "result": "found"
     },
@@ -45,7 +45,7 @@
       "ref": "SRC-anthropic-writing-tools-20261031",
       "url": "https://www.anthropic.com/research/writing-tools-for-agents",
       "quoteHash": "1fddb4706770ec5f1ea16a5350cdc552496fe04981ec721b93d95368d4848388",
-      "checkedAt": "2026-12-07T11:27:45.018Z",
+      "checkedAt": "2026-12-07T11:38:59.728Z",
       "method": "browser",
       "result": "found"
     },
@@ -53,7 +53,7 @@
       "ref": "SRC-anthropic-writing-tools-20261031",
       "url": "https://www.anthropic.com/research/writing-tools-for-agents",
       "quoteHash": "82c3346391c0323ccf83c20e130877f80abf280dd9c3913c6b515c90685a0429",
-      "checkedAt": "2026-12-07T11:27:45.017Z",
+      "checkedAt": "2026-12-07T11:38:59.727Z",
       "method": "browser",
       "result": "found"
     },
@@ -61,7 +61,7 @@
       "ref": "SRC-anthropic-writing-tools-20261031",
       "url": "https://www.anthropic.com/research/writing-tools-for-agents",
       "quoteHash": "d46305b8de744179ebdc1ee4a662e9c4ad3cc66a2962ed86244ca7cea28064f1",
-      "checkedAt": "2026-12-07T11:27:45.018Z",
+      "checkedAt": "2026-12-07T11:38:59.729Z",
       "method": "browser",
       "result": "found"
     },
@@ -69,7 +69,7 @@
       "ref": "SRC-anthropic-writing-tools-20261031",
       "url": "https://www.anthropic.com/research/writing-tools-for-agents",
       "quoteHash": "e64230105152c4413031c5678795b76b3d0cb1214d0fa6693c1e301d865b8456",
-      "checkedAt": "2026-12-07T11:27:45.017Z",
+      "checkedAt": "2026-12-07T11:38:59.728Z",
       "method": "browser",
       "result": "found"
     },
@@ -3173,7 +3173,7 @@
       "ref": "SRC-claude-docs-strict-tool-use-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
       "quoteHash": "12f7b95e33e8a0c7b8225035ea9bdd0870d0e6221adaf1575040b7ea9ad55c73",
-      "checkedAt": "2026-12-07T11:33:03.213Z",
+      "checkedAt": "2026-12-07T11:39:02.571Z",
       "method": "browser",
       "result": "found"
     },
@@ -3181,7 +3181,7 @@
       "ref": "SRC-claude-docs-strict-tool-use-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
       "quoteHash": "5f8e5700d6d454b7649e71897b31f68f90bc4ccf52134411f1feb1cd6494fb5b",
-      "checkedAt": "2026-12-07T11:28:42.249Z",
+      "checkedAt": "2026-12-07T11:38:56.977Z",
       "method": "browser",
       "result": "found"
     },
@@ -3189,7 +3189,7 @@
       "ref": "SRC-claude-docs-strict-tool-use-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
       "quoteHash": "a776d095673fc4dc6d13bb1dd70621d5db4ead0660474ed6b40974d95a527fb6",
-      "checkedAt": "2026-12-07T11:24:03.511Z",
+      "checkedAt": "2026-12-07T11:38:56.976Z",
       "method": "browser",
       "result": "found"
     },
@@ -3197,7 +3197,7 @@
       "ref": "SRC-claude-docs-structured-combined-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "336ca847c32ae85bf059af17c8ca3933f197b37a711ee670d9486b516527243f",
-      "checkedAt": "2026-12-07T11:33:03.391Z",
+      "checkedAt": "2026-12-07T11:39:02.219Z",
       "method": "browser",
       "result": "found"
     },
@@ -3205,7 +3205,7 @@
       "ref": "SRC-claude-docs-structured-combined-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "4eea33caa5612212cfdcb5f8976bb2b76df26589c01ea8a6fd14ae3f46ee1e87",
-      "checkedAt": "2026-12-07T11:33:03.391Z",
+      "checkedAt": "2026-12-07T11:39:02.220Z",
       "method": "browser",
       "result": "found"
     },
@@ -3213,7 +3213,7 @@
       "ref": "SRC-claude-docs-structured-combined-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "4ff0fe22a43c038f622269b5927449bc19f23121961f8450cb9dacaddef33a72",
-      "checkedAt": "2026-12-07T11:33:03.388Z",
+      "checkedAt": "2026-12-07T11:39:02.214Z",
       "method": "browser",
       "result": "found"
     },
@@ -3221,7 +3221,7 @@
       "ref": "SRC-claude-docs-structured-combined-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "bfdbfedbac6f8a2562710fd7aed1d7069c263fee44a44425dee04a8fa85ddd40",
-      "checkedAt": "2026-12-07T11:33:03.390Z",
+      "checkedAt": "2026-12-07T11:39:02.219Z",
       "method": "browser",
       "result": "found"
     },
@@ -3229,7 +3229,7 @@
       "ref": "SRC-claude-docs-structured-combined-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "ccede67e4fa093bb2ee54fdb84439e35f73c96236fb59997f6045eb882c09c41",
-      "checkedAt": "2026-12-07T11:33:03.387Z",
+      "checkedAt": "2026-12-07T11:39:02.214Z",
       "method": "browser",
       "result": "found"
     },
@@ -3237,7 +3237,7 @@
       "ref": "SRC-claude-docs-structured-considerations-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "2cb8ef0d8cbfebfa49b263165418c4c0b38c1071eeb8a2fae3645f967c22102a",
-      "checkedAt": "2026-12-07T11:33:03.387Z",
+      "checkedAt": "2026-12-07T11:39:02.214Z",
       "method": "browser",
       "result": "found"
     },
@@ -3245,7 +3245,7 @@
       "ref": "SRC-claude-docs-structured-considerations-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "ad1c1a9a0b125df7fca5cea123bb4d014488777799fb013e154436922de688c0",
-      "checkedAt": "2026-12-07T11:24:03.686Z",
+      "checkedAt": "2026-12-07T11:38:57.199Z",
       "method": "browser",
       "result": "found"
     },
@@ -3405,7 +3405,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "000be1f1b20abc1cbf8841b30e8168ae20523dceebf0cdcf6191d0bd4164e2d5",
-      "checkedAt": "2026-12-07T11:33:49.804Z",
+      "checkedAt": "2026-12-07T11:38:22.814Z",
       "method": "browser",
       "result": "found"
     },
@@ -3413,7 +3413,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "03418f8eb3b4f09cac709eb79f21f1c30539e56ae6c1d10ed66751962fbaadaa",
-      "checkedAt": "2026-12-07T11:33:49.818Z",
+      "checkedAt": "2026-12-07T11:38:22.820Z",
       "method": "browser",
       "result": "found"
     },
@@ -3421,7 +3421,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "208657a635658815f703271df6662cb4c6a617104f3f7cbf5a62bb68ed879304",
-      "checkedAt": "2026-12-07T11:34:12.352Z",
+      "checkedAt": "2026-12-07T11:38:24.797Z",
       "method": "browser",
       "result": "found"
     },
@@ -3429,7 +3429,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "355be50a5d0ecace5079b47145ae8e80a832f6c4f2725adb1e86cd7f121b4c25",
-      "checkedAt": "2026-12-07T11:33:49.810Z",
+      "checkedAt": "2026-12-07T11:38:22.817Z",
       "method": "browser",
       "result": "found"
     },
@@ -3437,7 +3437,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "5a7e9b0e5dd896ee14a51ed34a481c0e47bbaedf941eb8da439cfe87950ee152",
-      "checkedAt": "2026-12-07T11:33:49.806Z",
+      "checkedAt": "2026-12-07T11:38:22.817Z",
       "method": "browser",
       "result": "found"
     },
@@ -3445,7 +3445,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "76d501ce935d5370c5708e333b19c2370c4a3f985add88eab9d3e6c4048a6055",
-      "checkedAt": "2026-12-07T11:33:49.816Z",
+      "checkedAt": "2026-12-07T11:38:22.819Z",
       "method": "browser",
       "result": "found"
     },
@@ -3453,7 +3453,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "84c7fa6b796f29f5b40724936d09ee10adc5998d8235fd01b658418f2595c9ff",
-      "checkedAt": "2026-12-07T11:34:12.351Z",
+      "checkedAt": "2026-12-07T11:38:57.122Z",
       "method": "browser",
       "result": "found"
     },
@@ -3461,7 +3461,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "8dfab0c0e1fdd23d07dec1ca5a4a2f52413d4e93d27e564a0fa96c3dd638b1ab",
-      "checkedAt": "2026-12-07T11:34:12.351Z",
+      "checkedAt": "2026-12-07T11:38:24.797Z",
       "method": "browser",
       "result": "found"
     },
@@ -3469,7 +3469,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "92260b26fd04ee4b1160643c6207502eb9fabb7e670386758b0b82e1e90b316e",
-      "checkedAt": "2026-12-07T11:33:49.806Z",
+      "checkedAt": "2026-12-07T11:38:22.816Z",
       "method": "browser",
       "result": "found"
     },
@@ -3477,7 +3477,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "a1c50a56400589501ba35bea3e8b790cca0d0b718a3b5df41f2300d7edaa2e5a",
-      "checkedAt": "2026-12-07T11:33:49.805Z",
+      "checkedAt": "2026-12-07T11:38:22.815Z",
       "method": "browser",
       "result": "found"
     },
@@ -3485,7 +3485,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "adfc3d57f07f6b00c333513af085930a76f2490a682d5f66b9d025a3c7afe6e9",
-      "checkedAt": "2026-12-07T11:34:12.350Z",
+      "checkedAt": "2026-12-07T11:38:24.793Z",
       "method": "browser",
       "result": "found"
     },
@@ -3501,7 +3501,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "b1da12f6791b430e1c34521aba3ef339fbf4d4c1fc204d09912cd55092b86588",
-      "checkedAt": "2026-12-07T11:33:49.818Z",
+      "checkedAt": "2026-12-07T11:38:22.819Z",
       "method": "browser",
       "result": "found"
     },
@@ -3509,7 +3509,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "b6c0f25ec78cdac1fef5aa16f5bdca7ae80d31f7bdfb643f65f2406f54b9a902",
-      "checkedAt": "2026-12-07T11:27:44.674Z",
+      "checkedAt": "2026-12-07T11:38:59.490Z",
       "method": "browser",
       "result": "found"
     },
@@ -3517,7 +3517,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "d14594d0ce37f5b670ac5dbdcdc7e5204fb23e2245e42470f89b62ab001e269d",
-      "checkedAt": "2026-12-07T11:27:44.673Z",
+      "checkedAt": "2026-12-07T11:38:59.489Z",
       "method": "browser",
       "result": "found"
     },
@@ -3525,7 +3525,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "d62211ef2368db5b53eaf381fa502c7c57af44c7303de6944e6be0780a7cba0f",
-      "checkedAt": "2026-12-07T11:27:44.680Z",
+      "checkedAt": "2026-12-07T11:38:59.491Z",
       "method": "browser",
       "result": "found"
     },
@@ -3533,7 +3533,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "dbd28f3457611e73821383dcfe355d1dfd48925ac4f8da1829e091ee6e73ffcd",
-      "checkedAt": "2026-12-07T11:24:03.638Z",
+      "checkedAt": "2026-12-07T11:38:57.122Z",
       "method": "browser",
       "result": "found"
     },
@@ -3541,7 +3541,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "e187ff50432635b36a91ff1ecc0dabeb9162f5e4eb434e54d49a4130dc8de2e9",
-      "checkedAt": "2026-12-07T11:27:44.674Z",
+      "checkedAt": "2026-12-07T11:38:59.490Z",
       "method": "browser",
       "result": "found"
     },
@@ -3549,7 +3549,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "e4598e9ef055c0b50a9b291249afc4e4c34beeafa579ac87b2e4d051e7edbf54",
-      "checkedAt": "2026-12-07T11:27:44.679Z",
+      "checkedAt": "2026-12-07T11:38:59.491Z",
       "method": "browser",
       "result": "found"
     },
@@ -3557,7 +3557,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "ed3cb6ff01b09aab24636f3e0603732c67a4de9ce6c3631fa7f272e17c05832e",
-      "checkedAt": "2026-12-07T11:33:49.805Z",
+      "checkedAt": "2026-12-07T11:38:22.816Z",
       "method": "browser",
       "result": "found"
     },
@@ -3565,7 +3565,7 @@
       "ref": "SRC-claude-docs-tool-choice-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
       "quoteHash": "fad78f06b29eb226dee873b80f3e1417a696fe4464d9946cef2e49b107498c96",
-      "checkedAt": "2026-12-07T11:33:49.817Z",
+      "checkedAt": "2026-12-07T11:38:22.819Z",
       "method": "browser",
       "result": "found"
     },
@@ -3661,7 +3661,7 @@
       "ref": "SRC-claude-docs-tool-use-when-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
       "quoteHash": "061eb0b8da9f05c7877bb5d8e31f14eb794b8dbf3bbb9e330d84e449d7783770",
-      "checkedAt": "2026-12-07T11:34:12.224Z",
+      "checkedAt": "2026-12-07T11:38:24.864Z",
       "method": "browser",
       "result": "found"
     },
@@ -3669,7 +3669,7 @@
       "ref": "SRC-claude-docs-tool-use-when-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
       "quoteHash": "3467cbb3450a82e1b78427388d65308fc45dbec841b14c71c701d55a89d81b7f",
-      "checkedAt": "2026-12-07T11:34:12.224Z",
+      "checkedAt": "2026-12-07T11:38:24.864Z",
       "method": "browser",
       "result": "found"
     },
@@ -3685,7 +3685,7 @@
       "ref": "SRC-claude-docs-tool-use-when-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
       "quoteHash": "5654beec9d2bb08fa883838b82e62480d735178d0bb6733f5400605239eb8e07",
-      "checkedAt": "2026-12-07T11:34:12.220Z",
+      "checkedAt": "2026-12-07T11:38:24.861Z",
       "method": "browser",
       "result": "found"
     },
@@ -3693,7 +3693,7 @@
       "ref": "SRC-claude-docs-tool-use-when-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
       "quoteHash": "a44bb121cbfe5d26b437fef34eaadeaa66c08d134111b4e46c12cd2f722ab9b5",
-      "checkedAt": "2026-12-07T11:34:12.224Z",
+      "checkedAt": "2026-12-07T11:38:24.865Z",
       "method": "browser",
       "result": "found"
     },
@@ -15848,8 +15848,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m4-tools/l2-tool-design/t2-tool-choice/video.json",
       "scene": "answer",
-      "contentHash": "6543fba386427e5cc33f00edb1deb2c86e20aca6be4ab9a910fe53aacc771376",
-      "checkedAt": "2026-12-07T11:30:51.912Z",
+      "contentHash": "952f90d889b21842bdfbee1cfb97268d4f08c532c0a10aa6615302e29ec5091c",
+      "checkedAt": "2026-12-07T11:38:45.643Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -15866,8 +15866,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m4-tools/l2-tool-design/t2-tool-choice/video.json",
       "scene": "quiz",
-      "contentHash": "5e436bdb040f646bc57314c3b70851b5ee76194134cd9603a8f1559e212041e6",
-      "checkedAt": "2026-12-07T11:30:13.338Z",
+      "contentHash": "f7ee95b7f842866ce9eb8d4ce5f076d087a0507a09c754159aa4f7bb5de2f2e3",
+      "checkedAt": "2026-12-07T11:38:39.496Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -15875,8 +15875,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m4-tools/l2-tool-design/t2-tool-choice/video.json",
       "scene": "system",
-      "contentHash": "2bbe867535e9fe3a30f5e214adc67864620f452bc36c6c804cb125335e9b741b",
-      "checkedAt": "2026-12-07T11:30:06.507Z",
+      "contentHash": "58285f431c7be931c411b91ebb201a91b0770154366465177e4b36a7f73f6e65",
+      "checkedAt": "2026-12-07T11:38:33.541Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -15884,8 +15884,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m4-tools/l2-tool-design/t2-tool-choice/video.json",
       "scene": "values",
-      "contentHash": "373790bea88d50f74bc97ccb6def1255b7d1257d702d82c3597ede5bad1e7b20",
-      "checkedAt": "2026-12-07T11:34:12.474Z",
+      "contentHash": "00500acc9cfab11f05cd9473a1e80460d3962b67610321641c034b459546190c",
+      "checkedAt": "2026-12-07T11:38:24.964Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

@@ -159,5 +159,10 @@
   "check_return": "チェック リターン",
   "create_return": "クリエイト リターン",
   "find_order": "ファインド オーダー",
-  "start_return": "スタート リターン"
+  "start_return": "スタート リターン",
+  "cancel_order": "キャンセル オーダー",
+  "customer_name": "カスタマー ネーム",
+  "askPerson": "アスク パーソン",
+  "cancelOrder": "キャンセル オーダー",
+  "listOrders": "リスト オーダーズ"
 }
