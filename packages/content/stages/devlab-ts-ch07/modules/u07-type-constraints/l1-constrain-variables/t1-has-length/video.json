@@ -108,7 +108,7 @@
         },
         {
           "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
-          "quote": "TypeScriptではジェネリクスの型引数を特定の型に限定することができます。"
+          "quote": "型引数の制約"
         }
       ],
       "beats": [
@@ -149,12 +149,12 @@
           "quote": "TypeScriptでは、型引数にも型推論が行われます。"
         },
         {
-          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
-          "quote": "型Tは必ずHTMLElementまたはそのサブタイプのHTMLButtonElementやHTMLDivElementであることが保証されるためstyleプロパティに安全にアクセスできるようになります。"
+          "ref": "SRC-mdn-js-string-length-20261130",
+          "quote": "length データプロパティは、String オブジェクトの文字列長を UTF-16 コード単位の数で表します。"
         },
         {
-          "ref": "SRC-typescriptbook-statements-ternary-operator",
-          "quote": "条件式 ? 真の場合の値 : 偽の場合の値;"
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
         }
       ],
       "beats": [

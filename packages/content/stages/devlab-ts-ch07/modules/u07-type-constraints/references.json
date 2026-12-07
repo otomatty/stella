@@ -12,6 +12,15 @@
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-constrain-variables/t1-has-length/video.json",
+      "environmentRef": "ts-test-02@1",
+      "sourceRefs": ["SRC-mdn-js-string-length-20261130", "SRC-mdn-js-array-length-20261204"],
+      "usedFor": "文字列と配列が length を持つことを、型引数の制約の動画の例で言う",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
     }
   ]
 }
