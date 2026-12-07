@@ -73,7 +73,7 @@
       ],
       "beats": [
         {
-          "say": "コードでは、棚の本は、T の配列 items で受け取ります。"
+          "say": "コードでは、棚の本を T の配列 items で受け取ります。"
         },
         {
           "say": "見た著者は、配列 seen に覚えます。",
@@ -260,5 +260,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "984ffd24673ed5eb13a648dde227a49a678cc5937ea2ef6a2dcdad60308a81e1"
+  }
 }
