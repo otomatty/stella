@@ -1757,7 +1757,7 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "0f5df7b370d3d17d3604388b5c017e340c64d950b06e2b9f832b2669c7db85a4",
-      "checkedAt": "2026-12-07T15:01:45.152Z",
+      "checkedAt": "2026-12-07T15:12:48.327Z",
       "method": "browser",
       "result": "found"
     },
@@ -1765,7 +1765,7 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "15e60a7344dcaba112dc88f0fe7e637ed20ec643e04b5722948731934102e0d3",
-      "checkedAt": "2026-12-07T15:01:45.143Z",
+      "checkedAt": "2026-12-07T15:12:48.316Z",
       "method": "browser",
       "result": "found"
     },
@@ -1781,7 +1781,7 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "25985e0a384ab049fb10880873e71a067879c99203378767b69e0744b55b0a4b",
-      "checkedAt": "2026-12-07T15:01:45.154Z",
+      "checkedAt": "2026-12-07T15:12:48.328Z",
       "method": "browser",
       "result": "found"
     },
@@ -1789,7 +1789,7 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "2c916f0bc5816815660ba5bdc834792d68162e3beb3342ac1026848a3f7e0dba",
-      "checkedAt": "2026-12-07T15:01:45.137Z",
+      "checkedAt": "2026-12-07T15:12:48.311Z",
       "method": "browser",
       "result": "found"
     },
@@ -1797,7 +1797,15 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "3676d12f8c606f65984c1d2dedfe1cd45985f81f91b697e4a4d50f0f4eedb25e",
-      "checkedAt": "2026-12-07T15:01:45.135Z",
+      "checkedAt": "2026-12-07T15:12:48.309Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-permission-modes-20261126",
+      "url": "https://code.claude.com/docs/en/permission-modes",
+      "quoteHash": "48801e72095a76833f41fba115d96c43db4054d4709c87c32b8fdf8ba589a41c",
+      "checkedAt": "2026-12-07T15:12:48.308Z",
       "method": "browser",
       "result": "found"
     },
@@ -1805,7 +1813,7 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "499fedeaed4b59e23ec545402d23feef7c1365af8605c1694db62dfe2781bb5c",
-      "checkedAt": "2026-12-07T15:01:45.133Z",
+      "checkedAt": "2026-12-07T15:12:48.306Z",
       "method": "browser",
       "result": "found"
     },
@@ -1814,6 +1822,14 @@
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "4fe2bae7f2bcc3b46e4deff5772994a9fa6c112cbf3d9fe251964e05b4be0904",
       "checkedAt": "2026-12-07T15:01:45.134Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-permission-modes-20261126",
+      "url": "https://code.claude.com/docs/en/permission-modes",
+      "quoteHash": "642e9b689a7d436faae820154a1caafffc5c9da069221a35f02c0bd7b6d2e0fd",
+      "checkedAt": "2026-12-07T15:12:48.318Z",
       "method": "browser",
       "result": "found"
     },
@@ -1829,7 +1845,7 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "a0aabc13194e1c9342ff5d70236bcabe1bf489d80aa723e4364f3907f342b544",
-      "checkedAt": "2026-12-07T15:01:45.155Z",
+      "checkedAt": "2026-12-07T15:12:48.329Z",
       "method": "browser",
       "result": "found"
     },
@@ -1837,7 +1853,7 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "a810b228b9bb7d0c5ad9d5cb06d9b1a9e66b203d4142a53a9dc42c1ce5ed2d63",
-      "checkedAt": "2026-12-07T15:01:45.139Z",
+      "checkedAt": "2026-12-07T15:12:48.313Z",
       "method": "browser",
       "result": "found"
     },
@@ -1853,7 +1869,15 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "c0dafa281c99620afd9e7691f22d2c3da8a7d51ed5622e4e29d1bac24febb5ee",
-      "checkedAt": "2026-12-07T15:01:45.150Z",
+      "checkedAt": "2026-12-07T15:12:48.325Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-permission-modes-20261126",
+      "url": "https://code.claude.com/docs/en/permission-modes",
+      "quoteHash": "c1504cd44a03f5f364fe0c0ad43296b8c29b60ca534c4c379b8a5f807bbb8d31",
+      "checkedAt": "2026-12-07T15:12:48.309Z",
       "method": "browser",
       "result": "found"
     },
@@ -1861,7 +1885,7 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "d60623da8613185befaf3284a57b6f1e897576d13b626c0cc9a9bf040dc4bb57",
-      "checkedAt": "2026-12-07T15:01:45.148Z",
+      "checkedAt": "2026-12-07T15:12:48.324Z",
       "method": "browser",
       "result": "found"
     },
@@ -1869,7 +1893,7 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "db81edb2818c211d798fd2bc2950915a446a9eb18258c86285f51772d65cfbd6",
-      "checkedAt": "2026-12-07T15:01:45.145Z",
+      "checkedAt": "2026-12-07T15:12:48.317Z",
       "method": "browser",
       "result": "found"
     },
@@ -1877,7 +1901,7 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "f0c64aa9ea3f8e85f49f94cda95787e516a5fa9bb2ab041bfa2df71eb4fc1d98",
-      "checkedAt": "2026-12-07T15:01:45.144Z",
+      "checkedAt": "2026-12-07T15:12:48.316Z",
       "method": "browser",
       "result": "found"
     },
@@ -1893,7 +1917,7 @@
       "ref": "SRC-claude-code-permission-modes-20261126",
       "url": "https://code.claude.com/docs/en/permission-modes",
       "quoteHash": "fcc5485477fd74a75299dd6b29fb0fd5bae1eed2ce4b4d70d0c00824693ee20f",
-      "checkedAt": "2026-12-07T15:01:45.141Z",
+      "checkedAt": "2026-12-07T15:12:48.315Z",
       "method": "browser",
       "result": "found"
     },
@@ -2054,6 +2078,22 @@
       "url": "https://code.claude.com/docs/en/agent-sdk/hosting",
       "quoteHash": "e66de4b53fcd8743cb4672df6b3e25550190b4c2bf1b12631bd03e25dc157201",
       "checkedAt": "2026-12-07T14:51:30.351Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-mcp-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/mcp",
+      "quoteHash": "1cd069a692b89e731c57073ee22df07562886f32744d4439606dd7864e63a1a3",
+      "checkedAt": "2026-12-07T15:15:41.132Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-sdk-mcp-20261031",
+      "url": "https://code.claude.com/docs/en/agent-sdk/mcp",
+      "quoteHash": "d54d7da0b0c82d24db35f102ad198c736df7704c6d4e2aeefc9aa57f65a37052",
+      "checkedAt": "2026-12-07T15:15:41.133Z",
       "method": "browser",
       "result": "found"
     },
@@ -2261,7 +2301,7 @@
       "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
       "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment",
       "quoteHash": "1de2dfdd3c21e799483023f4f14c361491c10733721eef5fb228c6581a179cf4",
-      "checkedAt": "2026-12-07T15:01:44.914Z",
+      "checkedAt": "2026-12-07T15:12:47.957Z",
       "method": "browser",
       "result": "found"
     },
@@ -3245,7 +3285,7 @@
       "ref": "SRC-claude-docs-app-system-prompts-20261126",
       "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/overview",
       "quoteHash": "7ff8ea8e3634b2989b56610333359be812f867beb79b2812fd1ce4118eeca62a",
-      "checkedAt": "2026-12-07T10:20:08.382Z",
+      "checkedAt": "2026-12-07T15:14:44.813Z",
       "method": "browser",
       "result": "found"
     },
@@ -3253,7 +3293,7 @@
       "ref": "SRC-claude-docs-app-system-prompts-20261126",
       "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/overview",
       "quoteHash": "b855da153cd6bd6b9a204c4bb2fa675dd402a67a8c2f639067c90f25e27f7aaa",
-      "checkedAt": "2026-12-07T10:17:42.362Z",
+      "checkedAt": "2026-12-07T15:14:44.812Z",
       "method": "browser",
       "result": "found"
     },
@@ -4885,7 +4925,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "38bacb67e391ee985d05d3d71e567d8f02e036e08fb60b48a9ef2a8782684fb5",
-      "checkedAt": "2026-12-07T10:20:09.058Z",
+      "checkedAt": "2026-12-07T15:14:45.322Z",
       "method": "browser",
       "result": "found"
     },
@@ -4917,7 +4957,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "7d91a0a5cfc68f8ceb38a246ad36499956b629795e1b1775c4057a0e08dfbf32",
-      "checkedAt": "2026-12-07T10:07:04.285Z",
+      "checkedAt": "2026-12-07T15:12:13.000Z",
       "method": "browser",
       "result": "found"
     },
@@ -5005,7 +5045,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "cee5d25bbc15869ba5f72d9c395fc41ff11104a3074b2bf16d1d758363eb5b9b",
-      "checkedAt": "2026-12-07T10:20:09.059Z",
+      "checkedAt": "2026-12-07T15:14:45.329Z",
       "method": "browser",
       "result": "found"
     },
@@ -5045,7 +5085,7 @@
       "ref": "SRC-claude-docs-messages-system-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "8e7e190cb638cf8f7a7dda0b07d801365a4bda4b5801395594293e8dfe42ce4a",
-      "checkedAt": "2026-12-07T12:23:04.133Z",
+      "checkedAt": "2026-12-07T15:14:45.328Z",
       "method": "browser",
       "result": "found"
     },
@@ -5053,7 +5093,7 @@
       "ref": "SRC-claude-docs-messages-system-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "ce7ef25009e6b77d671d8b44ef5f11a9883cb63c7da1cf4caf4ab37f6d5fbe6d",
-      "checkedAt": "2026-12-07T10:20:09.058Z",
+      "checkedAt": "2026-12-07T15:12:13.000Z",
       "method": "browser",
       "result": "found"
     },
@@ -5093,7 +5133,7 @@
       "ref": "SRC-claude-docs-mid-conversation-system-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages",
       "quoteHash": "e1bd890c29febb375e1a2132dc9e33ceb726cd38d914a3a4ac36309168f72764",
-      "checkedAt": "2026-12-07T10:07:04.489Z",
+      "checkedAt": "2026-12-07T15:12:12.930Z",
       "method": "browser",
       "result": "found"
     },
@@ -5101,7 +5141,7 @@
       "ref": "SRC-claude-docs-mid-conversation-system-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages",
       "quoteHash": "e51f43c4295c2df76345f2c31acca9ecb3c3115e897e676413e0f13b0740fa05",
-      "checkedAt": "2026-12-07T10:07:04.482Z",
+      "checkedAt": "2026-12-07T15:12:12.916Z",
       "method": "browser",
       "result": "found"
     },
@@ -5109,7 +5149,7 @@
       "ref": "SRC-claude-docs-mid-conversation-system-20261126",
       "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages",
       "quoteHash": "ec0f7433b99578a98bc31879aa8bcfe472ee5c8189c9c6278905d4602907a9a7",
-      "checkedAt": "2026-12-07T10:47:21.488Z",
+      "checkedAt": "2026-12-07T15:12:12.929Z",
       "method": "browser",
       "result": "found"
     },
@@ -7694,6 +7734,30 @@
       "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
       "quoteHash": "f1656bd65e30e33f8f9946fd90c52bf5782cbd60e198890b5f70f1bc270a2201",
       "checkedAt": "2026-12-07T13:28:11.813Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mcp-server-concepts-20261118",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts",
+      "quoteHash": "32bccbcf48bdd749474a58eea9c05fbc198a1b5eed12becb484d86777bf0f750",
+      "checkedAt": "2026-12-07T15:15:40.861Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mcp-server-concepts-20261118",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts",
+      "quoteHash": "c10a692295f847ea93b9b0570be11113434b46e0193d320caa91e269893bcb7f",
+      "checkedAt": "2026-12-07T15:15:40.859Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mcp-server-concepts-20261118",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts",
+      "quoteHash": "fed19763a6664bcd651deb5f312c3cd9bfce3dd12eec7cd85eea20e04cbd77e3",
+      "checkedAt": "2026-12-07T15:15:40.860Z",
       "method": "browser",
       "result": "found"
     },
@@ -18226,8 +18290,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t1-operator-and-user/video.json",
       "scene": "answer",
-      "contentHash": "e729f3ce9fe38bbc8c08228f9e7f0334624057eae25297025246a0026acc3f40",
-      "checkedAt": "2026-12-07T10:08:15.703Z",
+      "contentHash": "10e80457692c512a5ef64650b13d49c988f7ecbab82a33af6862c2b3159db771",
+      "checkedAt": "2026-12-07T15:12:39.691Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -18235,8 +18299,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t1-operator-and-user/video.json",
       "scene": "conflict",
-      "contentHash": "be07c6e111d0b7e20446e373d0e06a6c8beef51fea89b4746341bc4fc8f56d77",
-      "checkedAt": "2026-12-07T10:07:04.591Z",
+      "contentHash": "578abee737b86cf725a906aa4bdc24458f0050688c0a22a58a3db0ff05a52a50",
+      "checkedAt": "2026-12-07T15:12:13.111Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -18244,8 +18308,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t1-operator-and-user/video.json",
       "scene": "priority",
-      "contentHash": "15cb7d2adb74006ddc341a490249d94234f821708cb11894cc3fbb4cf44971b3",
-      "checkedAt": "2026-12-07T10:07:19.807Z",
+      "contentHash": "1fa30cd288f908c179cf7d14297f0d4c3ece06407ee3b9c4154ead5962a6bb97",
+      "checkedAt": "2026-12-07T15:12:25.407Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -18253,8 +18317,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t1-operator-and-user/video.json",
       "scene": "quiz",
-      "contentHash": "1cf3ce23c583ebcc3d975b18ccd666b5d3066272b69e485c8c86b9bed4b95942",
-      "checkedAt": "2026-12-07T10:08:08.817Z",
+      "contentHash": "b0642160335bcbd55b5e63a7a42e158b702d2edceec30aff3606439efba874ce",
+      "checkedAt": "2026-12-07T15:12:32.091Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -18262,8 +18326,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t1-operator-and-user/video.json",
       "scene": "where",
-      "contentHash": "87cf9330a9e720a95707c0cbcbb0e21c1bdb189f5cdc9d986252bd7df88ba131",
-      "checkedAt": "2026-12-07T10:07:10.519Z",
+      "contentHash": "c7b6545b6333ef7206ce580bf6de5529ebfc3e00166e4343223a8c0bfd0555c6",
+      "checkedAt": "2026-12-07T15:12:19.039Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -18271,8 +18335,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t2-api-is-not-the-app/video.json",
       "scene": "answer",
-      "contentHash": "632e78dd34c7dfb3a693b9ec932da241569932c7c9cce5c05b98d3f18fa20fea",
-      "checkedAt": "2026-12-07T10:11:24.818Z",
+      "contentHash": "63a0000a347f5a4087a9c75651aadc86d09bd237e2fef94e9331f3edb08d1665",
+      "checkedAt": "2026-12-07T15:15:26.685Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -18280,8 +18344,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t2-api-is-not-the-app/video.json",
       "scene": "app-works",
-      "contentHash": "fdc5f71a06d2c2cd6b62a1cedbeb65a33785f3b26e0e6e43b66303f121501c51",
-      "checkedAt": "2026-12-07T10:10:35.748Z",
+      "contentHash": "1400f8eac0e6e52eb60ff4c4af89ce3b9b99287269a4c00338571bb426d153bc",
+      "checkedAt": "2026-12-07T15:14:45.506Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -18289,8 +18353,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t2-api-is-not-the-app/video.json",
       "scene": "compare",
-      "contentHash": "768ef08778e2f137b3a739b892f1704b6384d48aef9416f78f5371ec5ba831a2",
-      "checkedAt": "2026-12-07T10:10:51.092Z",
+      "contentHash": "bf746b32eaf1640e40200ade98de98bfbefed59e1e72d7a37d033bca59b281c8",
+      "checkedAt": "2026-12-07T15:15:01.807Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -18298,8 +18362,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t2-api-is-not-the-app/video.json",
       "scene": "fix",
-      "contentHash": "7c0272d099f47acb45efdfbf7b536855bfb348ecea30503099d241c78d0a0ead",
-      "checkedAt": "2026-12-07T10:10:59.141Z",
+      "contentHash": "a70c8928f85b24551dc1d0be9de542192a3f2eabf0948a04b3339f976ce8a621",
+      "checkedAt": "2026-12-07T15:15:08.887Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -18307,8 +18371,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t2-api-is-not-the-app/video.json",
       "scene": "quiz",
-      "contentHash": "56dc3a56218e4d7166cf88a9b01e747e90903ba86ac258754365d80820ab1e47",
-      "checkedAt": "2026-12-07T10:11:08.163Z",
+      "contentHash": "dc2b9159b2998cc527c978b5a94a78c3acb60ca4a5923505fc86273fdc1be9a3",
+      "checkedAt": "2026-12-07T15:15:16.961Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -18316,8 +18380,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t2-api-is-not-the-app/video.json",
       "scene": "sent",
-      "contentHash": "3d1201bde7ea2149cb84f2a5a5cbdc218a6592f8dd630f9d9f633a930ffe3bb7",
-      "checkedAt": "2026-12-07T10:10:43.670Z",
+      "contentHash": "2f7cc839f51fefc20abf28d926ed82e4122d0ab185449c9d320d47643c5dc16a",
+      "checkedAt": "2026-12-07T15:14:53.858Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -21628,8 +21692,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l2-permissions/t2-permission-modes/video.json",
       "scene": "answer",
-      "contentHash": "a27cb9eca37f33507320f78d3ad5db60b9591705d10e08178337dde34c27b74d",
-      "checkedAt": "2026-12-07T15:03:57.125Z",
+      "contentHash": "1f44aaa4514f33c42f9b925711fb898abbb59217eb01df9826849ab395ab8745",
+      "checkedAt": "2026-12-07T15:14:35.156Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -21637,8 +21701,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l2-permissions/t2-permission-modes/video.json",
       "scene": "compare",
-      "contentHash": "50ff4ab0260fe34499b7f217004368f968d21db67d994cf5982112ee44e0ce0b",
-      "checkedAt": "2026-12-07T15:02:24.393Z",
+      "contentHash": "fc04d62af8d3efdea935674fe78401c7f21a0e0c8f83a31527409a9fffccdeaa",
+      "checkedAt": "2026-12-07T15:13:51.413Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -21646,22 +21710,17 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l2-permissions/t2-permission-modes/video.json",
       "scene": "no-human",
-      "contentHash": "665d3870543e73af2bab9d31abf80311c34c39102162ffb6fa17cbae77fb804b",
-      "checkedAt": "2026-12-07T15:02:52.295Z",
+      "contentHash": "abbb3b3d142f0f177603adefab54ad109a65695763518912fd26709512f91553",
+      "checkedAt": "2026-12-07T15:14:07.502Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "claude --permission-mode auto / claude --permission-mode dontAsk",
-          "reason": "この場面および前の場面までの引用には plan と acceptEdits に対する --permission-mode の指定例はあるが、auto と dontAsk を --permission-mode オプションで起動できるという根拠は示されていない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l2-permissions/t2-permission-modes/video.json",
       "scene": "quiz",
-      "contentHash": "903b515b91d018577080ed7041bcf6ab17310c698e5d5336044fa16fb9247507",
-      "checkedAt": "2026-12-07T15:03:20.685Z",
+      "contentHash": "7ed23b4b343ee052c77d8ce4d28626f553ca69aa9aec039cdf8cde635f3db50c",
+      "checkedAt": "2026-12-07T15:14:25.555Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -21669,22 +21728,17 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l2-permissions/t2-permission-modes/video.json",
       "scene": "set-plan",
-      "contentHash": "60cfdfbdbb7d07485185dc614501fa43b3d88873a4fe43867e4c53fd85a4b550",
-      "checkedAt": "2026-12-07T15:02:08.043Z",
+      "contentHash": "f3d35433fd0f76e16d17cb1d40718a1d25aef6f9f43f2da633c4c75f16d20967",
+      "checkedAt": "2026-12-07T15:12:53.886Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "設定ファイルで defaultMode を permissions オブジェクトの中に書く（{\"permissions\": {\"defaultMode\": \"plan\"}}）",
-          "reason": "引用には「set defaultMode to plan in .claude/settings.json」とあるだけで、defaultMode が permissions キーの下に配置されるという根拠がない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l2-permissions/t2-permission-modes/video.json",
       "scene": "situation",
-      "contentHash": "28b7037768b12f2702f05feb307753cb96203fbeb573ac244effa18e50aa1e35",
-      "checkedAt": "2026-12-07T15:01:45.266Z",
+      "contentHash": "2f8e08f9e441943fa57c0c4c00a183e0bce2b7fdd4255148a30af9510ac0b611",
+      "checkedAt": "2026-12-07T15:12:48.394Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -21692,8 +21746,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l2-permissions/t2-permission-modes/video.json",
       "scene": "stages",
-      "contentHash": "86af3b6aac7783d4f37773d551979b85639385656c8285c90943caf5101c2969",
-      "checkedAt": "2026-12-07T15:02:32.954Z",
+      "contentHash": "4bf9dcb9140c016c7aa10f4f028595edb89a8dd5ca0ec5ce697db823d46c6f2c",
+      "checkedAt": "2026-12-07T15:13:58.614Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -21935,8 +21989,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l4-extensions/t1-skills/video.json",
       "scene": "answer",
-      "contentHash": "7ab4a76a7b28ea8c92f13238732eb63774251848db333f9181b89cdc1299f753",
-      "checkedAt": "2026-12-07T15:07:54.644Z",
+      "contentHash": "4a154bd5428ad6d982b42115ad4f441b58d8ac4d8f2a5e74f6eedb4018c7b457",
+      "checkedAt": "2026-12-07T15:11:57.150Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -21962,16 +22016,11 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l4-extensions/t1-skills/video.json",
       "scene": "manual-only",
-      "contentHash": "3dfdf392b178e264b332e47a31d7c02a7fa8c0666c07ef5ae768b163d39469b6",
-      "checkedAt": "2026-12-07T15:06:10.190Z",
+      "contentHash": "91b9242636e2b0f1d729b52c42e9040cb83d437236a37fe86f9b38d7721f175d",
+      "checkedAt": "2026-12-07T15:11:13.646Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "disable-model-invocation を true にします。（コード中の disable-model-invocation: true を含む）",
-          "reason": "引用には「Set to true to prevent Claude from automatically loading this skill.」とあるが、設定項目名である「disable-model-invocation」自体は sources および previousSources のいずれの引用にも記載されていない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l4-extensions/t1-skills/video.json",
@@ -21994,8 +22043,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l4-extensions/t1-skills/video.json",
       "scene": "quiz",
-      "contentHash": "585e4cb91815890212751316b12a4c65025e7a88b24dbfcc7afb56fc919577da",
-      "checkedAt": "2026-12-07T15:07:25.240Z",
+      "contentHash": "f5efdacadfbcc90083c08577e5363feac4c5de0995783bbc4f344cf9af380a90",
+      "checkedAt": "2026-12-07T15:11:31.976Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
