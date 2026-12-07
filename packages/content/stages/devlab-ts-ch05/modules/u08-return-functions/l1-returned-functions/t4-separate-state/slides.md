@@ -5,7 +5,7 @@ title: 作るたびに状態を分ける
 takeaway: "外側の関数を呼び直すと、新しい変数を使う別の関数を作れます。"
 introduces: []
 requires: [クロージャ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

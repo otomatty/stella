@@ -5,7 +5,7 @@ title: 並んだ引数を配列で受ける
 takeaway: "引数の名前の前に `...` を付けると、並べて渡された値を関数の中で配列として受け取れます。"
 introduces: [残余引数]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

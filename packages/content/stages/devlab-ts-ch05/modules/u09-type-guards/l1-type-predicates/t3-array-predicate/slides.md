@@ -5,7 +5,7 @@ title: 要素を確認した配列に絞る
 takeaway: "配列かどうかと各要素の型を順に確かめると、型述語で配列全体の型を絞れます。"
 introduces: []
 requires: [型述語, 型ガード関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

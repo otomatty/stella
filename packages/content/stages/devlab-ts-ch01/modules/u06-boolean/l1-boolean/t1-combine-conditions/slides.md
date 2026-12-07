@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "比べた結果を && や || で組み合わせた式は、そのまま return できます。"
 introduces: []
 requires: ["return","boolean","&&","||","!","if","関数","型注釈","true","false",">=","<"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

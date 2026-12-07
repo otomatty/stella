@@ -5,7 +5,7 @@ title: 文字列を数値に変える
 takeaway: "Number(文字列) で、数字の文字列を数値に変えられます。"
 introduces: ["Number()"]
 requires: ["const","文字列","number","string","引数"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

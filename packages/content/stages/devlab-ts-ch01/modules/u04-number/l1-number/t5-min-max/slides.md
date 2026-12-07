@@ -5,7 +5,7 @@ title: 最大と最小を選ぶ
 takeaway: "Math.max はいちばん大きい数、Math.min はいちばん小さい数を返します。"
 introduces: ["Math.min", "Math.max"]
 requires: ["const", "カンマ", "関数", "toFixed"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 小数を桁でそろえる
 takeaway: "数.toFixed(1) で、小数第1位までの文字列になります。"
 introduces: ["toFixed"]
 requires: ["小数", "number", "string", "メソッド"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

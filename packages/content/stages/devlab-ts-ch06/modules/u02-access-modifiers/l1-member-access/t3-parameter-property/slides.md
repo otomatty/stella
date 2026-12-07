@@ -5,7 +5,7 @@ title: 引数からフィールドを作る
 takeaway: "コンストラクタの引数に readonly を付けると、同じ名前のフィールドを作って値を入れられます。"
 introduces: [パラメータープロパティ]
 requires: [クラス, フィールド, コンストラクタ, this]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

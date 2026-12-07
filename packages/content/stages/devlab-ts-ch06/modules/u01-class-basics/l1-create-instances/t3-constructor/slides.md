@@ -5,7 +5,7 @@ title: 作るときに値を渡す
 takeaway: "作るときに受け取った引数は、constructor の中で this を使ってフィールドに入れます。"
 introduces: [コンストラクタ, this]
 requires: [クラス, インスタンス, フィールド]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

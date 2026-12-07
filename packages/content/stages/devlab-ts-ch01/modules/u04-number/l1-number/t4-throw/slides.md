@@ -5,7 +5,7 @@ title: 処理を止めて知らせる
 takeaway: "throw new Error(\"理由\") で、その場で処理を止めて理由を伝えます。"
 introduces: ["throw", "new Error"]
 requires: ["if", "<", "return", "number", "string", "型注釈", "Math.sqrt"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

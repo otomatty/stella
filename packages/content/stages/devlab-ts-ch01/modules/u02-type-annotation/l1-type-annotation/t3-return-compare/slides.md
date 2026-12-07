@@ -5,7 +5,7 @@ title: 比べた結果を返す
 takeaway: "比べた結果は true か false なので、そのまま boolean として返せます。"
 introduces: []
 requires: ["関数", "引数", "戻り値", "型注釈", "number", "boolean", "return", ">=", "true", "false", "if", "else"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

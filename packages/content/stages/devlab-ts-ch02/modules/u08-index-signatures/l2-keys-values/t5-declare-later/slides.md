@@ -5,7 +5,7 @@ title: あとで入れる変数に型を書く
 takeaway: "あとで値を入れる変数は、let に型を書いて先に用意します。"
 introduces: []
 requires: ["Object.entries", "分割代入"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

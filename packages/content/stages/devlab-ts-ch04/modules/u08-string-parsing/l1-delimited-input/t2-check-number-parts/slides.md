@@ -5,7 +5,7 @@ title: 数値候補を 1 つずつ確かめる
 takeaway: "区切った欄ごとに空欄と有限性を確かめ、使える数値を集めます。"
 introduces: []
 requires: ["switch", "case", "default", "フォールスルー"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

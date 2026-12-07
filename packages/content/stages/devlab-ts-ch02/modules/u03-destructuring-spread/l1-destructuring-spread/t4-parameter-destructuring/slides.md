@@ -5,7 +5,7 @@ title: 引数の位置で取り出す
 takeaway: "引数の位置に波かっこを書くと、プロパティを直接受け取れます。"
 introduces: []
 requires: ["分割代入", "型エイリアス"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

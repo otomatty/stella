@@ -5,7 +5,7 @@ title: 両端の区切りだけを消す
 takeaway: "先頭か末尾に続くハイフンを空文字列に置き換えると、棚札の内側のハイフンを残せます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

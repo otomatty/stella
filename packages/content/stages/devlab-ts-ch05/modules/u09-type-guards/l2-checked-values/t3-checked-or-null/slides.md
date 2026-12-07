@@ -5,7 +5,7 @@ title: 確認できた値だけを返す
 takeaway: "型ガードの判定が true なら元の値を返し、false なら null を返せます。"
 introduces: []
 requires: [型述語, 型ガード関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

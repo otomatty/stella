@@ -5,7 +5,7 @@ title: 長い整数の文字列を変換する
 takeaway: "資料番号の文字列は BigInt に直接渡し、変換できないときは catch で受けます。"
 introduces: [BigInt]
 requires: [try・catch]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

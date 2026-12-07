@@ -5,7 +5,7 @@ title: フィールドの再代入を防ぐ
 takeaway: "フィールドに readonly を付けると、作成時に入れた値を読み取れますが、あとから再代入すると型エラーになります。"
 introduces: []
 requires: [クラス, フィールド, コンストラクタ, this]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

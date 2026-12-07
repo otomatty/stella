@@ -5,7 +5,7 @@ title: クラスの形を確かめる
 takeaway: "クラス名のあとに implements と型の名前を書くと、そのクラスが必要な項目を持つか確かめられます。"
 introduces: [implements]
 requires: [クラス, インターフェース, パラメータープロパティ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

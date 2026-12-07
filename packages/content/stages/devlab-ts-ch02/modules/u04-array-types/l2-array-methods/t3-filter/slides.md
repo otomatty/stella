@@ -5,7 +5,7 @@ title: 条件に合う要素だけを残す
 takeaway: "filter に真偽値を返す関数を渡すと、true を返した要素だけの新しい配列を作ります。"
 introduces: ["filter"]
 requires: ["アロー関数", "要素"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

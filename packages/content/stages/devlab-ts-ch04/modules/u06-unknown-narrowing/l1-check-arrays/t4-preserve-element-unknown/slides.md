@@ -5,7 +5,7 @@ title: 配列の中身の確認を続ける
 takeaway: "Array.isArray で配列だと分かったら、readonly unknown[] で受け直し、要素の型も確かめます。"
 introduces: []
 requires: [unknown, Array.isArray]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

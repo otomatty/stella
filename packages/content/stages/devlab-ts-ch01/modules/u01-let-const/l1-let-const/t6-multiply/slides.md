@@ -5,7 +5,7 @@ title: 掛け算の書き方
 takeaway: "掛け算は、アスタリスクという記号で書きます。"
 introduces: ["掛け算", "アスタリスク"]
 requires: ["const", "変数", "式"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 外から触る範囲を決める
 takeaway: "private のフィールドはクラスの中で使い、public のメソッドで外に必要な結果を返します。"
 introduces: [アクセス修飾子, public, private]
 requires: [クラス, フィールド, コンストラクタ, this]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

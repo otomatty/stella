@@ -5,7 +5,7 @@ title: 並び順と型が決まった配列
 takeaway: "タプルの型は、角かっこの中に、要素の型を並び順のとおりに書きます。"
 introduces: ["タプル"]
 requires: ["要素"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

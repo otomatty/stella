@@ -5,7 +5,7 @@ title: 余りから別の基数の表記を作る
 takeaway: "棚の管理番号を 8 で繰り返し割り、余りを先頭につなぐと 8 進の表記になります。"
 introduces: ["基数"]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

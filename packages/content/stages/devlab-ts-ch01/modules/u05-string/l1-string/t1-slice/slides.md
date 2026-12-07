@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "文字列.slice(始め, 終わり) で、始めから終わりの手前までを取り出します。"
 introduces: ["slice"]
 requires: ["const", "文字列", "メソッド", "引数", "添字"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

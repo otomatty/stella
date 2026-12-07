@@ -5,7 +5,7 @@ title: 違う型の値から有限な数値を得る
 takeaway: "延滞日数は、数値か空でない文字列から数値を用意し、有限な場合だけ採用します。"
 introduces: []
 requires: [unknown]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

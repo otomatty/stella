@@ -5,7 +5,7 @@ title: 配列をコピーして返す
 takeaway: "内部の配列をコピーして返すと、戻り値への追加が内部の記録に影響しません。"
 introduces: []
 requires: [クラス, フィールド, this, private]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

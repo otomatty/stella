@@ -5,7 +5,7 @@ title: 前につないで逆順にする
 takeaway: "取り出した文字を前につなぐと、逆の順番になります。"
 introduces: []
 requires: ["文字列", "文字列の連結", "let", "const", "再代入", "+=", "for-of", "関数", "引数", "export", "string", "return"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

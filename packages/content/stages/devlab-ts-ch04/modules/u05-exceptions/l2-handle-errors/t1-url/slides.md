@@ -5,7 +5,7 @@ title: URL の文字列を読み取る
 takeaway: "案内リンクを new URL(text) で読み、基準 URL が必要な入力の例外は catch で扱います。"
 introduces: [URL]
 requires: [try・catch]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

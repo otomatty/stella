@@ -5,7 +5,7 @@ title: 配列の先頭に追加する
 takeaway: "優先予約の札を作業用の配列の先頭に置くときは unshift を使います。"
 introduces: ["unshift"]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

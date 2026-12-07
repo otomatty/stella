@@ -5,7 +5,7 @@ title: 宣言した関数を名前で呼ぶ
 takeaway: "関数宣言では function の直後に名前を書き、その名前で呼び出します。"
 introduces: [関数宣言]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

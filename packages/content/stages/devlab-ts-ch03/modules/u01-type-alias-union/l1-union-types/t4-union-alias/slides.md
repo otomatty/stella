@@ -5,7 +5,7 @@ title: ユニオン型に名前を付ける
 takeaway: "type でユニオン型に名前を付けると、複数の関数で同じ型を使えます。"
 introduces: []
 requires: ["ユニオン型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: switch のあとへ進む
 takeaway: "case で返却先を決めて break すると、switch のあとで共通の案内を作れます。"
 introduces: [break]
 requires: [switch, case]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 余りで先頭に戻る
 takeaway: "呼び出し回数を配列の長さで割った余りを添字にすると、末尾の次に先頭へ戻れます。"
 introduces: []
 requires: [クロージャ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

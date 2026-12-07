@@ -5,7 +5,7 @@ title: 2桁にそろえる
 takeaway: ".padStart() で、決まった桁数になるよう前を埋められます。"
 introduces: [".padStart()"]
 requires: ["String()", "文字列", "メソッド", "引数", "const", "Math.floor", "割り算", "%", "テンプレートリテラル"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

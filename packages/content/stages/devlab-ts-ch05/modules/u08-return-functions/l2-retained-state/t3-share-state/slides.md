@@ -5,7 +5,7 @@ title: 複数の関数から同じ状態を使う
 takeaway: "同じ外側の変数を使う関数をまとめて返すと、一方の更新をもう一方から読めます。"
 introduces: []
 requires: [クロージャ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

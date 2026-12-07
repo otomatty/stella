@@ -5,7 +5,7 @@ title: 文字列をつないでいく
 takeaway: "文字列も += で後ろにつないでいけます。"
 introduces: ["文字列の連結"]
 requires: ["文字列", "let", "再代入", "+=", "for", ">=", "--", "テンプレートリテラル", "関数", "引数", "export", "number", "string", "return"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

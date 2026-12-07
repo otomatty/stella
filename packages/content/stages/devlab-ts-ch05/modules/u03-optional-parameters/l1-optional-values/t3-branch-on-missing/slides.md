@@ -5,7 +5,7 @@ title: 省略したときだけ表示を変える
 takeaway: "引数が `undefined` なら未定の案内を返し、窓口名があるときは返却先を案内します。"
 introduces: []
 requires: [オプション引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: どちらの経路でも後片付けする
 takeaway: "貸出処理が成功しても失敗しても、finally で端末の使用中表示を解除します。"
 introduces: [finally]
 requires: [try・catch]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

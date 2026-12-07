@@ -5,7 +5,7 @@ title: 値が無いときの代わりを決める
 takeaway: "?? の右には、左の値が無いときに使う値を書きます。"
 introduces: ["??"]
 requires: ["オプションプロパティ"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

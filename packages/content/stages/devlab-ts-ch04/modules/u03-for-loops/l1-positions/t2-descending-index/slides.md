@@ -5,7 +5,7 @@ title: 末尾から前へたどる
 takeaway: "新しい返却記録から読むには、最後の添字から始めて 0 まで 1 ずつ戻ります。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

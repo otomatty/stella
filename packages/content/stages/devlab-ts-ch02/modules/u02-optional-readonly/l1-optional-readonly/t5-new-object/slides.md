@@ -5,7 +5,7 @@ title: 変えるときは新しいオブジェクトを作る
 takeaway: "値を変えたいときは、ほかの値を写した新しいオブジェクトを作ります。"
 introduces: []
 requires: ["readonly", "オブジェクトリテラル", "省略記法"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

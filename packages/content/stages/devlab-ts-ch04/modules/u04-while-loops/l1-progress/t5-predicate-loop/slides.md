@@ -5,7 +5,7 @@ title: 補助関数の判定で繰り返す
 takeaway: "予約番号が使用中かを調べる関数を while の条件に使い、空き番号まで候補を進めます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

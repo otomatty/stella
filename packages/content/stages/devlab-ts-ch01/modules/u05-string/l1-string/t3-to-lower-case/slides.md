@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "文字列.toLowerCase() で、英字をすべて小文字にします。"
 introduces: ["toLowerCase"]
 requires: ["const", "文字列", "メソッド"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

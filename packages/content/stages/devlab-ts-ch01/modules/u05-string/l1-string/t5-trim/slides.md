@@ -5,7 +5,7 @@ title: 前後の空白を取り除く
 takeaway: "文字列.trim() で、前後の空白を取り除きます。"
 introduces: ["trim"]
 requires: ["const", "文字列", "メソッド", "toLowerCase"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

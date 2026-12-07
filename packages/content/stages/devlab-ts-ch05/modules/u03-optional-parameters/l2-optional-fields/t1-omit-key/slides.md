@@ -5,7 +5,7 @@ title: 値が無ければキーを省く
 takeaway: "窓口コードを省略したときは、`deskCode` キーを持たないオブジェクトを返します。"
 introduces: []
 requires: [オプション引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

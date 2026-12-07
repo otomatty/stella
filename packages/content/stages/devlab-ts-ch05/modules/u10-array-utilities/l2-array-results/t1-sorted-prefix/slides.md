@@ -5,7 +5,7 @@ title: 並べ替えた先頭を切り出す
 takeaway: "返却冊数の多い 2 件を取るには、コピーを並べ替えてから slice(0, 2) を使います。"
 introduces: []
 requires: [安定ソート]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

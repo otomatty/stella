@@ -5,7 +5,7 @@ title: 文字の出現回数を決める
 takeaway: "返却番号のハイフンには「0 回か 1 回」、数字には「1 回以上」を指定します。"
 introduces: [量指定子]
 requires: [アンカー]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

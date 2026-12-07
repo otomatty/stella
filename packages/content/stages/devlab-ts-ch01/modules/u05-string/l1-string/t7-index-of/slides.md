@@ -5,7 +5,7 @@ title: 何文字目にあるか調べる
 takeaway: "文字列.indexOf(文字) で、最初に見つかった位置がわかります。無ければ -1 です。"
 introduces: ["indexOf"]
 requires: ["const", "文字列", "メソッド", "引数", "添字", "number"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 前の結果を次の引数に渡す
 takeaway: "初期値から始め、コールバック関数にここまでの結果と次の要素を渡して集計を更新します。"
 introduces: []
 requires: [コールバック関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

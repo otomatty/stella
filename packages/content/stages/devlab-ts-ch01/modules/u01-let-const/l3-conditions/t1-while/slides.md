@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "while は、条件が true の間だけくり返します。"
 introduces: ["while", ">", "-"]
 requires: ["let", "再代入", "true", "false", "for", "割り算"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

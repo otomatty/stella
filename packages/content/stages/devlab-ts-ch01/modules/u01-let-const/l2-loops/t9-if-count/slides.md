@@ -5,7 +5,7 @@ title: 合うときだけ数える
 takeaway: "if と === で、条件に合うときだけ処理できます。"
 introduces: ["if", "===", "メソッド", ".includes()"]
 requires: ["const", "再代入", "let", "true", "false", "for-of", "++", "文字列", "関数", "引数", "export", "string", "number", "return"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

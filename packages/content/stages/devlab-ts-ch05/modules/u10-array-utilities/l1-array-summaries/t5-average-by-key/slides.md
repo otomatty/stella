@@ -5,7 +5,7 @@ title: キーごとに平均を求める
 takeaway: "棚札ごとに冊数の合計と記録件数を持ち、その棚の合計を件数で割って平均を出します。"
 introduces: []
 requires: [??=]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

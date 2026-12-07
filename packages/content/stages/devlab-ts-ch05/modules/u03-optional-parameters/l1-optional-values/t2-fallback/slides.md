@@ -5,7 +5,7 @@ title: 省略した引数に値を補う
 takeaway: "延長日数を `??` で補うと、省略時は 7 日になり、指定した 0 日はそのまま残ります。"
 introduces: []
 requires: [オプション引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

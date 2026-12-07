@@ -5,7 +5,7 @@ title: 一致した文字列の一部を取り出す
 takeaway: "exec で照合し、キャプチャグループに一致した部分を添字で取り出します。"
 introduces: ["exec", "キャプチャグループ"]
 requires: ["アンカー", "量指定子"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

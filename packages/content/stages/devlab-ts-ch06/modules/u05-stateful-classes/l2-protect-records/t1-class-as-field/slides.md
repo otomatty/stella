@@ -5,7 +5,7 @@ title: 別のクラスに処理を任せる
 takeaway: "別のクラスのインスタンスをフィールドに置くと、同じ相手に処理を繰り返し頼めます。"
 introduces: []
 requires: [クラス, インスタンス, フィールド, this, private]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 個別の種類を先に拾う
 takeaway: "null や配列を別の種類に分けたいときは、個別に調べてから残った値に typeof を使います。"
 introduces: []
 requires: [unknown, Array.isArray, instanceof・Error.message]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

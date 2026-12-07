@@ -4,7 +4,7 @@
   "category": "開発ラボG",
   "color": "indigo",
   "description": "オブジェクト・配列・タプルの書き方を手元で確かめます。問題を 1 問ずつ確認して提出します。",
-  "header": "開発ラボG 事前課題 第1部",
+  "header": "開発ラボG 課題 第1部",
   "tenantId": "ses",
   "audience": "granted",
   "prerequisites": ["devlab-ts-ch01"],

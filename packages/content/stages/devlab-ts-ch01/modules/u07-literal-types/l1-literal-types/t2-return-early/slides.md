@@ -5,7 +5,7 @@ title: 条件に合ったらその場で返す
 takeaway: "if の中で return すると、関数はそこで終わります。"
 introduces: []
 requires: ["if","return","number","関数","引数","戻り値","リテラル型","ユニオン型",">="]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

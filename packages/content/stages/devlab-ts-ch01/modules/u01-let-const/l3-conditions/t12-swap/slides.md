@@ -5,7 +5,7 @@ title: 2つの値を入れ替えていく
 takeaway: "一時的な変数に退避すると、2 つの値を順に入れ替えられます。"
 introduces: []
 requires: ["%", "余り", "let", "const", "再代入", "while", "!=="]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

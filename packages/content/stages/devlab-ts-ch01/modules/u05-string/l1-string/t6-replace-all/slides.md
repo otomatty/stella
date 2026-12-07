@@ -5,7 +5,7 @@ title: 同じ文字をまとめて置き換える
 takeaway: "文字列.replaceAll(探す文字, 新しい文字) で、見つけた文字をすべて置き換えます。"
 introduces: ["replaceAll"]
 requires: ["const", "文字列", "メソッド", "引数"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

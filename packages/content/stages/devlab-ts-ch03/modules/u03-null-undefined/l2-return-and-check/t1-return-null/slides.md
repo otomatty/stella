@@ -5,7 +5,7 @@ title: 見つからないときは null を返す
 takeaway: "戻り値の型に | null を加えると、結果が無い場合を null で返せます。"
 introduces: []
 requires: ["ユニオン型","null"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

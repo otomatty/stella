@@ -5,7 +5,7 @@ title: 配列の先頭を取り出す
 takeaway: "shift() は配列から先頭の要素を除いて返し、空の配列では undefined を返します。"
 introduces: [shift]
 requires: [クラス, インスタンス, フィールド, this]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->
