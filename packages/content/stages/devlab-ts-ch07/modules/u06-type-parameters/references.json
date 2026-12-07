@@ -12,6 +12,15 @@
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-type-type-variables/t2-or-none/slides.md",
+      "environmentRef": "ts-test-01@1",
+      "sourceRefs": ["SRC-typescriptlang-handbook-object-types-20261205"],
+      "usedFor": "型エイリアスにも型変数を付けられることの根拠。教材独自の例で書く",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
     }
   ]
 }
