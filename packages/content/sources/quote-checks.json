@@ -4452,6 +4452,14 @@
     {
       "ref": "SRC-claude-docs-choosing-model-20261031",
       "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "quoteHash": "64ae77e47a7fd7f4952a798f6e53a5f73d535d653a92d049e3992e7bb1086cc9",
+      "checkedAt": "2026-12-07T16:47:07.071Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-choosing-model-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
       "quoteHash": "77ded03265cd49443516502f100455bb231b18ca10f06d2ad0197eb3fd2d2f05",
       "checkedAt": "2026-12-07T16:39:10.439Z",
       "method": "browser",
@@ -4478,6 +4486,14 @@
       "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
       "quoteHash": "b36fbdb9a9e6ba060a69bdfee462ce080ecaa50bbcef800a112f09ee645170fd",
       "checkedAt": "2026-12-07T16:39:10.439Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-choosing-model-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+      "quoteHash": "f69ac053b57d4c774d15cc69aff89db6bc118334f77738b38fe880505bfd2b97",
+      "checkedAt": "2026-12-07T16:47:07.070Z",
       "method": "browser",
       "result": "found"
     },
@@ -5060,8 +5076,24 @@
     {
       "ref": "SRC-claude-docs-cost-intelligence-20261031",
       "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "quoteHash": "23d1a9977d27f096721e1f50245b119d0cd131e5f0650f2761e2f54b8ce44210",
+      "checkedAt": "2026-12-07T16:47:09.397Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cost-intelligence-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
       "quoteHash": "59d0a33a92cc5c4195c3efc7441bc3fd044446a0460dcd8f0442759765f3fd78",
-      "checkedAt": "2026-12-07T16:39:11.461Z",
+      "checkedAt": "2026-12-07T16:44:33.742Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-cost-intelligence-20261031",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence",
+      "quoteHash": "830bb0d6222f2874ae81459d3966df25bbfd42d456523fc4c8d05220c369bf72",
+      "checkedAt": "2026-12-07T16:47:09.404Z",
       "method": "browser",
       "result": "found"
     },
@@ -5124,8 +5156,88 @@
     {
       "ref": "SRC-claude-docs-effort-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "20bccf8b36728c0de1c7370e8a28499d18c9cb1c4a932b22d51dfc03dfa319f3",
+      "checkedAt": "2026-12-07T16:47:07.530Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "2918f9c01cb0ae9a356959c35e58a635df1292b939bc663bc227805217e7b047",
+      "checkedAt": "2026-12-07T16:47:07.530Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "4554c8677953415fcb32b8f713d8e8b4711464171fba837e2764491f0acd9553",
+      "checkedAt": "2026-12-07T16:47:07.528Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "4bfbdf4b569ffb924e8c36897e53585c51081c7bbb5f16edb71cfdbc5d2bd639",
+      "checkedAt": "2026-12-07T16:47:07.529Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "5e67e2d4acf142d291d7b5b0a8f0c6098b5cf58276f996ae5ecd645faa6343ad",
+      "checkedAt": "2026-12-07T16:47:07.529Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
       "quoteHash": "82c2261293e13611f6832006de3f82f60af54e7309e3983b42cadaa3e6c5933d",
-      "checkedAt": "2026-12-07T16:39:10.392Z",
+      "checkedAt": "2026-12-07T16:47:07.528Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "931b61c0b0e2cfe93f0945006f11a4da345b265ec1fffe1144f2ce7e9f710869",
+      "checkedAt": "2026-12-07T16:47:07.527Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "aafc65705c037263a22e756477c6426c6fa683cb402a79d779de8d6f300bbb05",
+      "checkedAt": "2026-12-07T16:47:07.529Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "b10ca0da055771d99f305e85ee8d5e17eff16dd077dcca431e2941044dd683dd",
+      "checkedAt": "2026-12-07T16:47:07.529Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "c99b88046b78b3b61afd20468aa9d53e59df28a40d8c0805a20146168996365e",
+      "checkedAt": "2026-12-07T16:44:32.203Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-effort-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "quoteHash": "e1c648f0dd6386bcfe16ed4960602f4a25ab36af7cc7f68fe742fdce46e89b89",
+      "checkedAt": "2026-12-07T16:47:07.528Z",
       "method": "browser",
       "result": "found"
     },
@@ -6517,7 +6629,7 @@
       "ref": "SRC-claude-docs-output-consistency-20261126",
       "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
       "quoteHash": "d6e00d6427328d0741667e3f31fc49862f7fc1eeb4ef4d27070ef7d1affddbe8",
-      "checkedAt": "2026-12-07T16:40:17.313Z",
+      "checkedAt": "2026-12-07T16:46:10.970Z",
       "method": "browser",
       "result": "found"
     },
@@ -7308,6 +7420,14 @@
     {
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "859adfb39e853b0a7735a5c3f126c33c6629abf41c51d6a4a25e6f59a0a0260d",
+      "checkedAt": "2026-12-07T16:46:12.104Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "8905d5efa97d645d05a0d47d75cf20cb536ad5f2e2b46c486cc2ea2f6d60898b",
       "checkedAt": "2026-12-07T13:58:00.052Z",
       "method": "browser",
@@ -7413,7 +7533,7 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "e9a9f70130b439cb784c1d6e81d498a345c950f5e350ac5a1a86c7b4785f966d",
-      "checkedAt": "2026-12-07T16:21:27.545Z",
+      "checkedAt": "2026-12-07T16:47:08.414Z",
       "method": "browser",
       "result": "found"
     },
@@ -7740,8 +7860,24 @@
     {
       "ref": "SRC-claude-docs-structured-considerations-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "quoteHash": "561034598dd87e21c4d5dced8c3578b8ccc55744ccfd7aa06c44e5a13c2d975d",
+      "checkedAt": "2026-12-07T16:46:11.960Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-structured-considerations-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "quoteHash": "5cbc759a4a0cb8a82427c291f429c5a520bc582649ca9cfa4f5c61bdc6e5bc7e",
+      "checkedAt": "2026-12-07T16:46:11.952Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-structured-considerations-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "6361efe5055eb2c5d5ac2803f88c3b4b456b2aa8471413018253bf9874659eb7",
-      "checkedAt": "2026-12-07T16:40:17.708Z",
+      "checkedAt": "2026-12-07T16:46:11.959Z",
       "method": "browser",
       "result": "found"
     },
@@ -7765,7 +7901,7 @@
       "ref": "SRC-claude-docs-structured-considerations-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "d06c91ce163f4a9d2e779140852091cf7648aa715bda3ba1cc56ce2567aef97d",
-      "checkedAt": "2026-12-07T16:40:17.708Z",
+      "checkedAt": "2026-12-07T16:46:11.959Z",
       "method": "browser",
       "result": "found"
     },
@@ -7797,7 +7933,7 @@
       "ref": "SRC-claude-docs-structured-outputs-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "1749b95283b9c2448abcb0921f09f81bac442d4d1ba4c2662867b08f8c1d4a80",
-      "checkedAt": "2026-12-07T16:40:17.710Z",
+      "checkedAt": "2026-12-07T16:46:11.963Z",
       "method": "browser",
       "result": "found"
     },
@@ -7821,7 +7957,7 @@
       "ref": "SRC-claude-docs-structured-outputs-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "6001b8e3bb7235d4299cd598cdbdb02972a6652510c8ed8bb76d4a738ab32e4d",
-      "checkedAt": "2026-12-07T16:40:17.705Z",
+      "checkedAt": "2026-12-07T16:46:11.953Z",
       "method": "browser",
       "result": "found"
     },
@@ -7845,7 +7981,7 @@
       "ref": "SRC-claude-docs-structured-outputs-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "7ba6f6475f61cf8c91e103e93d56c7765685290bc7e84cc573cf0cc789d22ed3",
-      "checkedAt": "2026-12-07T16:40:17.708Z",
+      "checkedAt": "2026-12-07T16:46:11.954Z",
       "method": "browser",
       "result": "found"
     },
@@ -7861,7 +7997,7 @@
       "ref": "SRC-claude-docs-structured-outputs-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "91f5a2fbecf2b8faef4fcd37cae58fdcb63e4e3addb6f7589d7c7d529d95840e",
-      "checkedAt": "2026-12-07T16:40:17.709Z",
+      "checkedAt": "2026-12-07T16:46:11.960Z",
       "method": "browser",
       "result": "found"
     },
@@ -7893,7 +8029,7 @@
       "ref": "SRC-claude-docs-structured-outputs-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "c099f74eacf31b9e1b23b4a4003530d56bf3dda5c62715c5175d6d0571e52a57",
-      "checkedAt": "2026-12-07T16:40:17.706Z",
+      "checkedAt": "2026-12-07T16:46:11.953Z",
       "method": "browser",
       "result": "found"
     },
@@ -7909,7 +8045,7 @@
       "ref": "SRC-claude-docs-structured-outputs-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "ccede67e4fa093bb2ee54fdb84439e35f73c96236fb59997f6045eb882c09c41",
-      "checkedAt": "2026-12-07T16:40:17.706Z",
+      "checkedAt": "2026-12-07T16:46:11.953Z",
       "method": "browser",
       "result": "found"
     },
@@ -24930,8 +25066,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m7-evals-and-debugging/l3-failure-modes/t4-format-drift/video.json",
       "scene": "answer",
-      "contentHash": "841d4fbedf2f266b73db451c1e86bab4cd301ab1f8522e8991439d070b8a2a62",
-      "checkedAt": "2026-12-07T16:40:57.534Z",
+      "contentHash": "d91dce600e32e056596e9b21808a2c120986c8c4e71bf1f485af4abd4a438778",
+      "checkedAt": "2026-12-07T16:46:54.841Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -24939,26 +25075,17 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m7-evals-and-debugging/l3-failure-modes/t4-format-drift/video.json",
       "scene": "check-first",
-      "contentHash": "c044e548d35cad6bc38a7736f6874396d9b956ed6577f97f9663eb364e4d15ba",
-      "checkedAt": "2026-12-07T16:40:33.463Z",
+      "contentHash": "55dbc9b408986b0f133adad2dcc5d7f756107ad34eba65e85eda268ab9a4b7bd",
+      "checkedAt": "2026-12-07T16:46:43.648Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "そのため、中身を読む前に、stop_reason を確かめます。",
-          "reason": "sources と previousSources の引用に stop_reason というフィールド名や、中身を読む前にそれを確認することの記述がない。"
-        },
-        {
-          "claim": "stop_reason が refusal や max_tokens になること（画面の図示）",
-          "reason": "引用には拒否メッセージがスキーマ制約より優先されることや max_tokens を上げて再送することはあるが、stop_reason の値として refusal や max_tokens が返ることの裏付けがない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m7-evals-and-debugging/l3-failure-modes/t4-format-drift/video.json",
       "scene": "predict",
-      "contentHash": "3b00627c829c8657934efd6106c7e0a2b78fdaab5b6cfddd8d56fc9c0b88dd4d",
-      "checkedAt": "2026-12-07T16:40:17.838Z",
+      "contentHash": "904704b57cbd6775d9e8d07eb9d275946ee4dc36fd4dd206ea1d4983393a0ff5",
+      "checkedAt": "2026-12-07T16:46:23.724Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -24966,8 +25093,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m7-evals-and-debugging/l3-failure-modes/t4-format-drift/video.json",
       "scene": "quiz",
-      "contentHash": "4a9e9cf80a5fa0a985be0807328ef14ca47df3ce46ec31c330ac3d960872149c",
-      "checkedAt": "2026-12-07T16:40:46.523Z",
+      "contentHash": "c0c2657bf9ca7f919426adad0c8ea591a40f8ae4cea125734740aa97c85c4165",
+      "checkedAt": "2026-12-07T16:46:49.546Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -24975,8 +25102,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m7-evals-and-debugging/l3-failure-modes/t4-format-drift/video.json",
       "scene": "schema",
-      "contentHash": "f343bef7ef0d9244d5477146105fe096d496466eda1c2a58f11bb6a51d50c95f",
-      "checkedAt": "2026-12-07T16:40:24.833Z",
+      "contentHash": "804dba68b1e373b8170b3cc541a5bb5a83bbe7a9b9cc4390243ad8199bd07a23",
+      "checkedAt": "2026-12-07T16:46:32.070Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -24984,8 +25111,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m7-evals-and-debugging/l3-failure-modes/t4-format-drift/video.json",
       "scene": "situation",
-      "contentHash": "76a48e87aceef4c58ac87ca3eb965e481a8679b49fc798c7a86e9258a96b95b7",
-      "checkedAt": "2026-12-07T16:37:04.922Z",
+      "contentHash": "16ce1364174810ed39d85f2d3a4d5ccaddfb7fcf1fbb4a123a8f6408f00d3a47",
+      "checkedAt": "2026-12-07T16:46:12.310Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -25058,6 +25185,83 @@
       "scene": "three-jobs",
       "contentHash": "ab363fbdc017740d9f51eb9bafa9fdf70d067541ae7dea6033156490e1e4ad51",
       "checkedAt": "2026-12-07T16:35:27.627Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l1-choose-model/t2-effort/video.json",
+      "scene": "answer",
+      "contentHash": "9eb631fd2ebb4c41973f73742eb5267f3bb0248deb22e9cc9dfb6ba5330707c6",
+      "checkedAt": "2026-12-07T16:45:52.049Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l1-choose-model/t2-effort/video.json",
+      "scene": "compare",
+      "contentHash": "393e57a459ca420bdecef42edb5c1f0bb5c1c71c5985ca724405620f2c265c2e",
+      "checkedAt": "2026-12-07T16:47:50.570Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l1-choose-model/t2-effort/video.json",
+      "scene": "draft-cost",
+      "contentHash": "cd600e9cba1d86caa6bfabc752de26d524941d14d739aa635f7a40b33d98a686",
+      "checkedAt": "2026-12-07T16:47:09.510Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l1-choose-model/t2-effort/video.json",
+      "scene": "levels",
+      "contentHash": "0ef1f7fdfc9cfbe56d93cec80c72dfa14693b3b9b11cd0634f0af35a3fcb1f65",
+      "checkedAt": "2026-12-07T16:47:40.102Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l1-choose-model/t2-effort/video.json",
+      "scene": "quiz",
+      "contentHash": "2f34c70d637535c317bf74eba01e4c86e2b411cc89ade9ab88ba4f66ab050015",
+      "checkedAt": "2026-12-07T16:45:45.160Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l1-choose-model/t2-effort/video.json",
+      "scene": "two-ways",
+      "contentHash": "7539b7f09ec6e7b6bb087f1589c3c125f14b1a2896ecb496ba04b102ab0c018d",
+      "checkedAt": "2026-12-07T16:47:16.140Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "Claude Opus 5.5 から Claude Haiku 5.5 に替えることが「小さいモデルに替える」ことである",
+          "reason": "sources と previousSources には Claude Opus 5.5 と Claude Haiku 5.5 の名称はあるが、Haiku 5.5 が Opus 5.5 より小さいモデルであるという記述はない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l1-choose-model/t2-effort/video.json",
+      "scene": "where-it-goes",
+      "contentHash": "731291670c9223ad9a8509889ba37949b7d0d510a3a807f6d3661d30e108a1ac",
+      "checkedAt": "2026-12-07T16:47:31.292Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m8-cost-speed-and-models/l2-prompt-caching/t1-reuse-prefix/video.json",
+      "scene": "answer",
+      "contentHash": "c99a42626fbe855aa6c9f1ad01babc0cc450ffa6cc70bff11dd70c50c23f2ae7",
+      "checkedAt": "2026-12-07T16:44:17.109Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
