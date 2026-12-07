@@ -9693,6 +9693,40 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "SRC-mdn-js-string-localecompare-20261207",
+      "title": "String.prototype.localeCompare()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare",
+      "section": "構文 / 返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-07",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-object-freeze-20261207",
+      "title": "Object.freeze()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze",
+      "section": "構文 / 返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-07",
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

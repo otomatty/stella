@@ -1,0 +1,255 @@
+{
+  "schema": 2,
+  "summary": [
+    "文字列の大小は localeCompare で比べる",
+    "数値の項目は、引き算のまま比べる",
+    "typeof で、二つの道に分ける"
+  ],
+  "brief": {
+    "goal": "`\"Atlas\".localeCompare(\"Birds\")` が負の数になることを使い、書名の配列を辞書順で `[\"Atlas\", \"Birds\"]` に並べ替えられる。",
+    "stuck": "数値と同じ `a - b` で書名を比べようとする。数値の項目は引き算、文字列の項目は `localeCompare` と、`typeof` で分ける必要がある。",
+    "points": [
+      "文字列の大小は `localeCompare` で比べ、数値は引き算のまま、`typeof` で二つの道に分けます。"
+    ],
+    "leaveOut": [
+      "`localeCompare` の言語や大文字小文字の指定",
+      "`Intl.Collator`",
+      "項目名 `key` で値を読む並べ替え関数"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "book-cards",
+      "kind": "motion",
+      "role": "example",
+      "title": "書名の順にも並べたい",
+      "motion": "local:book-cards-story",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To memorize this, remember that (a, b) => a - b sorts numbers in ascending order."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To compare numbers instead of strings, the compare function can subtract b from a."
+        }
+      ],
+      "beats": [
+        {
+          "say": "図書室の本の札を、ページ数の少ない順に並べています。"
+        },
+        {
+          "say": "ページ数は数値なので、引き算で比べています。"
+        },
+        {
+          "say": "次は、同じ札を書名の順に並べたいと思います。"
+        },
+        {
+          "say": "引き算できない文字列の大小は、どう比べればよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "locale-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "書名を比べる",
+      "motion": "local:locale-how",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "use String.prototype.localeCompare()"
+        },
+        {
+          "ref": "SRC-mdn-js-string-localecompare-20261207",
+          "quote": "referenceStr が compareString より前に出現するものである場合は負の数"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is supplied, all non-undefined array elements are sorted according to the return value of the compare function"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、書名は文字列の配列 titles です。",
+          "speech": "コードでは、書名は文字列の配列タイトルズです。"
+        },
+        {
+          "say": "文字列の大小は、localeCompare で比べます。",
+          "speech": "文字列の大小は、ローカルコンペアで比べます。"
+        },
+        {
+          "say": "Atlas を Birds と比べると、負の数が返ります。",
+          "speech": "アトラスをバーズと比べると、負の数が返ります。"
+        },
+        {
+          "say": "負の数は、Atlas を先に並べる合図です。",
+          "speech": "負の数は、アトラスを先に並べる合図です。"
+        },
+        {
+          "say": "sort の比較関数に、localeCompare を使います。",
+          "speech": "ソートの比較関数に、ローカルコンペアを使います。"
+        },
+        {
+          "say": "titles は、Atlas、Birds、Clouds の順になりました。",
+          "speech": "タイトルズは、アトラス、バーズ、クラウズの順になりました。"
+        }
+      ]
+    },
+    {
+      "id": "two-roads",
+      "kind": "motion",
+      "role": "explain",
+      "title": "typeof で二つの道に分ける",
+      "motion": "local:two-roads",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "次の例ではtypeofでmonth変数の型をstring型と判定しています。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To compare numbers instead of strings, the compare function can subtract b from a."
+        }
+      ],
+      "beats": [
+        {
+          "say": "ここでは、値は数値か文字列のどちらかです。"
+        },
+        {
+          "say": "typeof で、数値かどうかを確かめます。",
+          "speech": "タイプオブで、数値かどうかを確かめます。"
+        },
+        {
+          "say": "数値の道では、引き算で比べます。"
+        },
+        {
+          "say": "文字列かどうかも、typeof で確かめます。",
+          "speech": "文字列かどうかも、タイプオブで確かめます。"
+        },
+        {
+          "say": "文字列の道では、localeCompare で比べます。",
+          "speech": "文字列の道では、ローカルコンペアで比べます。"
+        }
+      ]
+    },
+    {
+      "id": "choose-compare-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "書名を並べる書き方を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To compare numbers instead of strings, the compare function can subtract b from a."
+        },
+        {
+          "ref": "SRC-mdn-js-string-localecompare-20261207",
+          "quote": "referenceStr が compareString より前に出現するものである場合は負の数"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "use String.prototype.localeCompare()"
+        }
+      ],
+      "code": [
+        "const titles = [\"Clouds\", \"Birds\", \"Atlas\"];",
+        "// A",
+        "titles.sort((a, b) => a - b);",
+        "// B",
+        "titles.sort((a, b) => b.localeCompare(a));",
+        "// C",
+        "titles.sort((a, b) => a.localeCompare(b));"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "Atlas、Birds、Clouds の順に並べるのは、どれでしょうか。",
+          "speech": "アトラス、バーズ、クラウズの順に並べるのは、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-compare-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "書名を並べる書き方の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "To compare numbers instead of strings, the compare function can subtract b from a."
+        },
+        {
+          "ref": "SRC-mdn-js-string-localecompare-20261207",
+          "quote": "referenceStr が compareString より前に出現するものである場合は負の数"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "use String.prototype.localeCompare()"
+        }
+      ],
+      "code": [
+        "const titles = [\"Clouds\", \"Birds\", \"Atlas\"];",
+        "// A",
+        "titles.sort((a, b) => a - b);",
+        "// B",
+        "titles.sort((a, b) => b.localeCompare(a));",
+        "// C",
+        "titles.sort((a, b) => a.localeCompare(b));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、引き算で比べているので、数値向けの書き方です。",
+          "speech": "エーは、引き算で比べているので、数値向けの書き方です。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、a と b が逆なので、Clouds が先に並びます。",
+          "speech": "ビーは、エーとビーが逆なので、クラウズが先に並びます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、a を b と比べるので、Atlas が先に並びます。",
+          "speech": "シーは、エーをビーと比べるので、アトラスが先に並びます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
