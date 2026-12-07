@@ -22,6 +22,7 @@
     {
       "id": "q04-01-user-name",
       "title": "型 UserName を、User から name だけを取り出して作る",
+      "after": "4-1-1",
       "style": [
         {
           "kind": "use",
@@ -33,6 +34,7 @@
     {
       "id": "q04-02-user-contact",
       "title": "型 UserContact を、User から name と email を取り出して作る",
+      "after": "4-1-1",
       "style": [
         {
           "kind": "use",
@@ -44,6 +46,7 @@
     {
       "id": "q04-03-safe-user",
       "title": "型 SafeUser を、User から password を除いて作る",
+      "after": "4-1-2",
       "style": [
         {
           "kind": "use",
@@ -55,6 +58,7 @@
     {
       "id": "q04-04-new-user",
       "title": "型 NewUser を、User から id を除いて作る",
+      "after": "4-1-2",
       "style": [
         {
           "kind": "use",
@@ -66,6 +70,7 @@
     {
       "id": "q04-05-article-summary",
       "title": "型 ArticleSummary を、Article から id と title を取り出して作る",
+      "after": "4-1-1",
       "style": [
         {
           "kind": "use",
@@ -77,6 +82,7 @@
     {
       "id": "q04-06-article-draft",
       "title": "型 ArticleDraft を、Article から id と publishedAt を除いて作る",
+      "after": "4-1-2",
       "style": [
         {
           "kind": "use",
@@ -87,63 +93,78 @@
     },
     {
       "id": "q04-07-to-contact",
-      "title": "User から { name, email } を取り出して返す"
+      "title": "User から { name, email } を取り出して返す",
+      "after": "4-1-1"
     },
     {
       "id": "q04-08-to-safe-user",
-      "title": "User から password を除いたオブジェクトを返す"
+      "title": "User から password を除いたオブジェクトを返す",
+      "after": "4-1-2"
     },
     {
       "id": "q04-09-to-summary",
-      "title": "Article から { id, title } を取り出して返す"
+      "title": "Article から { id, title } を取り出して返す",
+      "after": "4-1-1"
     },
     {
       "id": "q04-10-create-user",
-      "title": "Omit<User, \"id\"> と id から User を作る"
+      "title": "Omit<User, \"id\"> と id から User を作る",
+      "after": "4-1-3"
     },
     {
       "id": "q04-11-publish",
-      "title": "下書き Omit<Article, \"id\" | \"publishedAt\"> に id と publishedAt を足して Article を作る"
+      "title": "下書き Omit<Article, \"id\" | \"publishedAt\"> に id と publishedAt を足して Article を作る",
+      "after": "4-1-3"
     },
     {
       "id": "q04-12-summaries",
-      "title": "Article の配列を Pick<Article, \"id\" | \"title\"> の配列にする"
+      "title": "Article の配列を Pick<Article, \"id\" | \"title\"> の配列にする",
+      "after": "4-1-1"
     },
     {
       "id": "q04-13-safe-users",
-      "title": "User の配列から、password を除いた配列を返す"
+      "title": "User の配列から、password を除いた配列を返す",
+      "after": "4-1-2"
     },
     {
       "id": "q04-14-patch-user",
-      "title": "型 UserPatch を、User の name、email、age だけを、どれも省略できるようにして作る"
+      "title": "型 UserPatch を、User の name、email、age だけを、どれも省略できるようにして作る",
+      "after": "4-2-1"
     },
     {
       "id": "q04-15-author-info",
-      "title": "型 AuthorInfo を Pick<Article, \"author\"> & { articleCount: number } として作り、authorInfo でその人の記事の数を返す"
+      "title": "型 AuthorInfo を Pick<Article, \"author\"> & { articleCount: number } として作り、authorInfo でその人の記事の数を返す",
+      "after": "4-2-2"
     },
     {
       "id": "q04-16-find-contact",
-      "title": "id の User を探し、Pick<User, \"name\" | \"email\"> を返す"
+      "title": "id の User を探し、Pick<User, \"name\" | \"email\"> を返す",
+      "after": "4-1-1"
     },
     {
       "id": "q04-17-login",
-      "title": "型 Credentials を Pick<User, \"email\" | \"password\"> として作る"
+      "title": "型 Credentials を Pick<User, \"email\" | \"password\"> として作る",
+      "after": "4-1-2"
     },
     {
       "id": "q04-18-to-public-article",
-      "title": "型 PublicArticle を、Article から body を除いて作る"
+      "title": "型 PublicArticle を、Article から body を除いて作る",
+      "after": "4-1-2"
     },
     {
       "id": "q04-19-to-teaser",
-      "title": "型 Teaser を Pick<Article, \"title\"> & { excerpt: string } として作る"
+      "title": "型 Teaser を Pick<Article, \"title\"> & { excerpt: string } として作る",
+      "after": "4-2-2"
     },
     {
       "id": "q04-20-to-rows",
-      "title": "型 UserRow を Pick<User, \"id\" | \"name\" | \"age\"> として作る"
+      "title": "型 UserRow を Pick<User, \"id\" | \"name\" | \"age\"> として作る",
+      "after": "4-1-1"
     },
     {
       "id": "q04-pick-omit",
-      "title": "Pick と Omit（応用問題）"
+      "title": "Pick と Omit（応用問題）",
+      "after": "4-2-2"
     }
   ],
   "submit": {
