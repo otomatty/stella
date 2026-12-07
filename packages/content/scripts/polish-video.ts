@@ -33,20 +33,20 @@ export function supportsThinkingLevel(model: string): boolean {
   return Number(major) >= 3;
 }
 
-const USAGE_FIELDS = [
+export const USAGE_FIELDS = [
   "promptTokenCount",
   "cachedContentTokenCount",
   "candidatesTokenCount",
   "thoughtsTokenCount",
   "totalTokenCount",
 ] as const;
-type PolishUsage = Record<(typeof USAGE_FIELDS)[number], number>;
+export type PolishUsage = Record<(typeof USAGE_FIELDS)[number], number>;
 
 // Gemini API Standard 有料枠、100 万トークンあたりの米ドル (2026-11-22 確認)。
 // https://aistudio.google.com/docs/pricing#gemini-4-neon
 const MODEL_PRICES = new Map([["gemini-4-neon", { input: 3, cached: 0.15, output: 15 }]]);
 
-function readUsage(metadata?: Partial<PolishUsage>): PolishUsage {
+export function readUsage(metadata?: Partial<PolishUsage>): PolishUsage {
   return {
     promptTokenCount: metadata?.promptTokenCount ?? 0,
     cachedContentTokenCount: metadata?.cachedContentTokenCount ?? 0,
@@ -56,7 +56,7 @@ function readUsage(metadata?: Partial<PolishUsage>): PolishUsage {
   };
 }
 
-function formatUsage(model: string, usage: PolishUsage): string {
+export function formatUsage(model: string, usage: PolishUsage): string {
   const { promptTokenCount, cachedContentTokenCount, candidatesTokenCount, thoughtsTokenCount } =
     usage;
   const price = MODEL_PRICES.get(model);
