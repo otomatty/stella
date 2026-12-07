@@ -13,10 +13,38 @@
   ],
   "scenes": [
     {
-      "id": "change-desk-notice",
-      "kind": "code",
+      "id": "return-to-original-notice-wish",
+      "kind": "motion",
       "role": "example",
-      "title": "閉室中の案内に切り替える",
+      "title": "元の案内に戻したい",
+      "motion": "local:notice-wish-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "窓口の案内は、ふだん「返却窓口」です。"
+        },
+        {
+          "say": "窓口を閉める間は、案内を「閉室中」に切り替えます。"
+        },
+        {
+          "say": "窓口を開け直すとき、元の案内に戻したいと思います。"
+        },
+        {
+          "say": "元の案内は、どこに覚えておけばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "save-original-notice",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "元の案内を別に保存する",
+      "motion": "local:notice-save-initial",
       "sources": [
         {
           "ref": "SRC-mdn-js-class-constructor-20261206",
@@ -24,72 +52,34 @@
         },
         {
           "ref": "SRC-typescriptbook-functions-default-parameters",
-          "quote": "JavaScriptの引数は省略するとundefinedになります。"
+          "quote": "デフォルト引数は、引数がundefinedのときに、その値が変わりに代入されます。"
         },
         {
-          "ref": "SRC-typescriptbook-functions-default-parameters",
-          "quote": "デフォルト引数は、引数がundefinedのときに、その値が変わりに代入されます。"
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
         }
       ],
-      "code": [
-        "const display = new DisplaySetting();",
-        "display.setNotice(\"閉室中\");",
-        "display.restore();"
-      ],
-      "show": [0],
-      "panel": {
-        "kind": "values",
-        "items": ["窓口の案内"]
-      },
       "beats": [
         {
-          "say": "DisplaySetting を作るとき、引数を省略します。",
-          "part": {
-            "line": 0,
-            "text": "new DisplaySetting()"
-          }
+          "say": "引数を省略したので、既定値は「返却窓口」です。"
         },
         {
-          "say": "ふだんの案内には、既定値の「返却窓口」を使います。",
-          "part": {
-            "line": 0,
-            "text": "DisplaySetting"
-          },
-          "set": {
-            "窓口の案内": "\"返却窓口\""
-          }
+          "say": "作成時の案内を initialNotice に保存します。",
+          "speech": "作成時の案内をイニシャルノーティスに保存します。"
         },
         {
-          "say": "窓口を閉める間は、案内を「閉室中」に切り替えます。",
-          "part": {
-            "line": 1,
-            "text": "\"閉室中\""
-          },
-          "type": [1],
-          "set": {
-            "窓口の案内": "\"閉室中\""
-          }
-        },
-        {
-          "say": "窓口を開け直すとき、どうやって元の案内に戻しますか。",
-          "part": {
-            "line": 2,
-            "text": "restore()"
-          },
-          "type": [2]
+          "say": "同じ値を、現在の案内の notice にも入れます。",
+          "speech": "同じ値を、現在の案内のノーティスにも入れます。"
         }
       ]
     },
     {
-      "id": "save-original-notice",
-      "kind": "code",
+      "id": "update-and-restore",
+      "kind": "motion",
       "role": "syntax",
-      "title": "元の案内を別に保存する",
+      "title": "現在の案内だけを替えて、戻す",
+      "motion": "local:notice-update-restore",
       "sources": [
-        {
-          "ref": "SRC-typescriptbook-object-oriented-class-fields",
-          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
-        },
         {
           "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
           "quote": "Note that inside a method body, it is still mandatory to access fields and other methods via this.."
@@ -97,87 +87,26 @@
         {
           "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
           "quote": "A field declaration creates a public writeable property on a class:"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
         }
       ],
-      "code": [
-        "class DisplaySetting {",
-        "  initialNotice: string;",
-        "  notice: string;",
-        "  constructor(notice = \"返却窓口\") {",
-        "    this.initialNotice = notice;",
-        "    this.notice = notice;",
-        "  }",
-        "  setNotice(notice: string): void {",
-        "    this.notice = notice;",
-        "  }",
-        "  restore(): void {",
-        "    this.notice = this.initialNotice;",
-        "  }",
-        "}"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["initialNotice", "notice"]
-      },
       "beats": [
         {
-          "say": "引数を省略したので、既定値は「返却窓口」です。",
-          "part": {
-            "line": 3,
-            "text": "\"返却窓口\""
-          }
-        },
-        {
-          "say": "作成時の案内を initialNotice に保存します。",
-          "speech": "作成時の案内をイニシャルノーティスに保存します。",
-          "part": {
-            "line": 4,
-            "text": "this.initialNotice"
-          },
-          "set": {
-            "initialNotice": "\"返却窓口\""
-          }
-        },
-        {
-          "say": "同じ値を、現在の案内の notice にも入れます。",
-          "speech": "同じ値を、現在の案内のノーティスにも入れます。",
-          "part": {
-            "line": 5,
-            "text": "this.notice"
-          },
-          "set": {
-            "notice": "\"返却窓口\""
-          }
-        },
-        {
           "say": "setNotice では、現在の案内だけを更新します。",
-          "speech": "セットノーティスでは、現在の案内だけを更新します。",
-          "part": {
-            "line": 8,
-            "text": "this.notice"
-          },
-          "set": {
-            "notice": "\"閉室中\""
-          }
+          "speech": "セットノーティスでは、現在の案内だけを更新します。"
+        },
+        {
+          "say": "作成時の案内は、そのまま残っています。"
         },
         {
           "say": "restore では、保存した作成時の案内を読みます。",
-          "speech": "リストアでは、保存した作成時の案内を読みます。",
-          "part": {
-            "line": 11,
-            "text": "this.initialNotice"
-          }
+          "speech": "リストアでは、保存した作成時の案内を読みます。"
         },
         {
-          "say": "読み出した値を、現在の案内に入れ直します。",
-          "part": {
-            "line": 11,
-            "text": "this.notice"
-          },
-          "set": {
-            "notice": "\"返却窓口\""
-          }
+          "say": "読み出した値を、現在の案内に入れ直します。"
         }
       ]
     },
@@ -348,9 +277,5 @@
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "706e840cb56beb7e4c523875cc3d0973c383f87ffb4183d04584f8d81ba8152b"
-  }
+  ]
 }
