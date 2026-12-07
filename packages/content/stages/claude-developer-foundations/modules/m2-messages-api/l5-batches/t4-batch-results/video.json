@@ -1,852 +1,274 @@
 {
   "schema": 2,
   "brief": {
-    "goal": "バッチの結果を受け取れる時点を判断し、custom_id で元のリクエストと結ぶ手順を説明できる。",
-    "stuck": "送信直後に結果を取りに行ったり、結果が送った順に並ぶと思って元の依頼と結んだりする。",
-    "points": ["バッチの結果は、すべて終わるか 24 時間たつと受け取れます。"],
+    "goal": "結果を受け取れる時点と、成功・エラー・取り消し・期限切れが混ざった結果の処理を決められる。",
+    "stuck": "送った直後に結果を取りに行って受け取れず、結果は送った順に並ぶと思い込み、全部成功した前提で処理してしまう。",
+    "points": [
+      "バッチの結果は、すべて終わるか 24 時間たつと受け取れ、custom_id と種類で処理します。"
+    ],
     "leaveOut": [
-      "バッチを作成するリクエストの組み立て方",
-      "バッチに向く仕事と通常の料金との比較",
-      "状態を問い合わせる具体的な呼び出し方",
-      "失敗した分を再送する実装",
+      "待つ人がいるかでの選び分け (2-5-1)",
+      "料金の計算 (2-5-3)",
+      "バッチのキャンセルの手順",
+      "結果を 29 日間取り出せること",
+      "エラーの種類ごとの直し方",
       "課題の答えのコード"
     ]
   },
-  "art": {
-    "pottery-set": {
-      "prompt": "Two handmade ceramic cups, one blue and one violet, each beside a blank white paper description slip, representing works from a pottery class awaiting written introductions. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "claim-ticket": {
-      "prompt": "A pair of matching white paper claim tickets with identical blue circular punch holes, one held by a hand and the other attached to a violet ceramic cup. The tickets have no markings. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "finished-pottery": {
-      "prompt": "A staff member in a plain blue shirt with simple facial features holding out a finished violet ceramic cup with a blank white claim ticket attached, ready for its owner to collect. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "result-sheets": {
-      "prompt": "A small fanned stack of white paper result sheets held together by a blue binder clip, with a violet tab on each sheet. All sheets are blank. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "waiting-clock": {
-      "prompt": "A large simple blue analog alarm clock with a white face, two dark hands and no hour marks, beside one closed light grey paper folder. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "stopped-ticket": {
-      "prompt": "A blank white request slip next to an empty light grey document tray, with a blue-shirted staff member's hand gently held upright to indicate that no reply was produced. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "concert-reservation": {
-      "prompt": "Two violet concert seats beside two blank white reservation tickets and a small blue violin case, representing seat reservations for a music concert. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "archive-folder": {
-      "prompt": "An open blue archive folder holding blank white result sheets with violet tabs, with a small light grey binder clip on the front sheet. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    }
-  },
-  "boards": {
-    "goal": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "works",
-          "label": "作品の紹介",
-          "art": "pottery-set",
-          "at": [1, 1]
-        },
-        {
-          "id": "wait",
-          "label": "受け取る時点",
-          "art": "waiting-clock",
-          "at": [3, 1]
-        },
-        {
-          "id": "results",
-          "label": "紹介の結果",
-          "art": "result-sheets",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "pottery": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "works",
-          "label": "預けた作品",
-          "art": "pottery-set",
-          "at": [1, 1]
-        },
-        {
-          "id": "ready",
-          "label": "仕上がり",
-          "art": "finished-pottery",
-          "at": [3, 1]
-        },
-        {
-          "id": "ticket",
-          "label": "受付票の番号",
-          "art": "claim-ticket",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "finish",
-          "from": "works",
-          "to": "ready",
-          "label": "仕上げる"
-        },
-        {
-          "id": "match",
-          "from": "ready",
-          "to": "ticket",
-          "label": "照合"
-        }
-      ]
-    },
-    "timing": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "sent",
-          "label": "送信直後",
-          "art": "pottery-set",
-          "at": [1, 1]
-        },
-        {
-          "id": "done",
-          "label": "すべて終了",
-          "art": "result-sheets",
-          "at": [3, 1]
-        },
-        {
-          "id": "deadline",
-          "label": "24時間",
-          "art": "waiting-clock",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "deadline": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "limit",
-          "label": "処理時間",
-          "art": "waiting-clock",
-          "at": [1, 1]
-        },
-        {
-          "id": "unfinished",
-          "label": "終わらない分",
-          "art": "stopped-ticket",
-          "at": [3, 1]
-        },
-        {
-          "id": "results",
-          "label": "受け取る結果",
-          "art": "result-sheets",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "expire",
-          "from": "limit",
-          "to": "unfinished",
-          "label": "期限"
-        },
-        {
-          "id": "receive",
-          "from": "unfinished",
-          "to": "results",
-          "label": "結果に含む"
-        }
-      ]
-    },
-    "code-results": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "results",
-          "label": "結果の集まり",
-          "art": "result-sheets",
-          "at": [1, 1]
-        },
-        {
-          "id": "item",
-          "label": "一件の結果",
-          "art": "claim-ticket",
-          "at": [3, 1]
-        },
-        {
-          "id": "saved",
-          "label": "目印で保存",
-          "art": "archive-folder",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "take",
-          "from": "results",
-          "to": "item",
-          "label": "一件ずつ"
-        },
-        {
-          "id": "save",
-          "from": "item",
-          "to": "saved",
-          "label": "対応付け"
-        }
-      ]
-    },
-    "match-results": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "result-b",
-          "label": "先の結果",
-          "art": "result-sheets",
-          "at": [1, 1]
-        },
-        {
-          "id": "request-b",
-          "label": "二つ目の依頼",
-          "art": "pottery-set",
-          "at": [3, 1]
-        },
-        {
-          "id": "result-a",
-          "label": "次の結果",
-          "art": "result-sheets",
-          "at": [3, 2]
-        },
-        {
-          "id": "request-a",
-          "label": "一つ目の依頼",
-          "art": "pottery-set",
-          "at": [1, 2]
-        }
-      ],
-      "links": [
-        {
-          "id": "match-b",
-          "from": "result-b",
-          "to": "request-b",
-          "label": "cup-b"
-        },
-        {
-          "id": "match-a",
-          "from": "result-a",
-          "to": "request-a",
-          "label": "cup-a"
-        }
-      ]
-    },
-    "types": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "success",
-          "label": "成功",
-          "art": "result-sheets",
-          "at": [1, 1]
-        },
-        {
-          "id": "error",
-          "label": "errored",
-          "art": "stopped-ticket",
-          "at": [3, 1]
-        },
-        {
-          "id": "cancel",
-          "label": "取り消し",
-          "art": "stopped-ticket",
-          "at": [3, 2]
-        },
-        {
-          "id": "expire",
-          "label": "expired",
-          "art": "stopped-ticket",
-          "at": [1, 2]
-        }
-      ]
-    },
-    "concert": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "reservations",
-          "label": "座席の予約",
-          "art": "concert-reservation",
-          "at": [1, 1]
-        },
-        {
-          "id": "done",
-          "label": "すべて終了",
-          "art": "waiting-clock",
-          "at": [3, 1]
-        },
-        {
-          "id": "results",
-          "label": "確認文の結果",
-          "art": "result-sheets",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "process",
-          "from": "reservations",
-          "to": "done",
-          "label": "処理"
-        },
-        {
-          "id": "receive",
-          "from": "done",
-          "to": "results",
-          "label": "受け取る"
-        }
-      ]
-    },
-    "usage": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "works",
-          "label": "作品の紹介",
-          "art": "pottery-set",
-          "at": [1, 1]
-        },
-        {
-          "id": "time",
-          "label": "終了か期限",
-          "art": "waiting-clock",
-          "at": [3, 1]
-        },
-        {
-          "id": "archive",
-          "label": "結果の保管",
-          "art": "archive-folder",
-          "at": [5, 1]
-        }
-      ]
-    }
-  },
+  "summary": [
+    "結果は、全部終わるか 24 時間後に受け取れる",
+    "結果は、custom_id で元の問い合わせと結ぶ",
+    "結果の種類ごとに、次の処理を分ける"
+  ],
   "scenes": [
     {
-      "id": "goal",
-      "kind": "board",
-      "role": "goal",
-      "title": "紹介文をいつ受け取るか",
-      "board": "goal",
-      "beats": [
+      "id": "situation",
+      "kind": "motion",
+      "motion": "local:situation",
+      "title": "送ってすぐ結果がほしい",
+      "sources": [
         {
-          "say": "陶芸教室の作品紹介を、バッチでまとめて頼みます。",
-          "show": ["works"]
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "The batch is then processed asynchronously, with each request handled independently."
         },
         {
-          "say": "送った直後は、まだ結果を受け取れません。",
-          "show": ["wait"]
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "message_batch = client.messages.batches.create( requests=["
         },
         {
-          "say": "紹介文を受け取れる時点を確かめましょう。",
-          "show": ["results"]
-        },
-        {
-          "say": "バッチの結果は、すべて終わるか二十四時間たつと受け取れます。",
-          "speech": "バッチの結果は、すべて終わるかにじゅうよじかんたつと受け取れます。",
-          "pulse": ["wait", "results"]
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "for result in client.messages.batches.results( \"msgbatch_01HkcTjaV5uDC8jWR4ZsDV8d\", ):"
         }
-      ]
-    },
-    {
-      "id": "pottery-tickets",
-      "kind": "board",
-      "role": "example",
-      "title": "作品と受付票を照らす",
-      "board": "pottery",
-      "beats": [
-        {
-          "say": "陶芸教室で、焼き上げる作品を預けたとします。",
-          "show": ["works"]
-        },
-        {
-          "say": "受け取るのは、作品が仕上がってからです。",
-          "show": ["ready", "finish"]
-        },
-        {
-          "say": "出来上がった順だけで、自分の作品を選んではいけません。",
-          "pulse": ["ready"],
-          "mark": [
-            {
-              "on": "ready",
-              "kind": "question"
-            }
-          ]
-        },
-        {
-          "say": "受付票の番号と照らして、自分の作品を受け取りましょう。",
-          "show": ["ticket", "match"],
-          "unmark": ["ready"],
-          "travel": {
-            "along": ["match"],
-            "icon": "search"
-          }
-        }
-      ]
-    },
-    {
-      "id": "receive-time",
-      "kind": "board",
-      "role": "syntax",
-      "title": "先に来た時点で受け取る",
-      "board": "timing",
-      "beats": [
-        {
-          "say": "バッチの結果は、依頼ごとに処理した内容の集まりです。",
-          "term": {
-            "text": "バッチの結果",
-            "ruby": "バッチのけっか",
-            "note": "各依頼を処理した結果の集まり"
-          }
-        },
-        {
-          "say": "送信した直後は、処理の終了を待ちます。",
-          "show": ["sent"],
-          "tag": {
-            "sent": "まだ待つ"
-          }
-        },
-        {
-          "say": "すべて終われば、その時点で受け取れる状態です。",
-          "show": ["done"],
-          "tag": {
-            "done": "受取可能"
-          }
-        },
-        {
-          "say": "二十四時間たったときも、結果を受け取れます。",
-          "speech": "にじゅうよじかんたったときも、結果を受け取れます。",
-          "show": ["deadline"],
-          "tag": {
-            "deadline": "受取可能"
-          }
-        },
-        {
-          "say": "二つのうち、先に来た時点を選びましょう。",
-          "pulse": ["done", "deadline"],
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "deadline-results",
-      "kind": "board",
-      "role": "syntax",
-      "title": "終わらない分の扱い",
-      "board": "deadline",
-      "beats": [
-        {
-          "say": "多くのバッチは、一時間以内に終わります。",
-          "speech": "多くのバッチは、いちじかん以内に終わります。",
-          "show": ["limit"],
-          "tag": {
-            "limit": "多くは1時間"
-          }
-        },
-        {
-          "say": "ただし、一時間が結果を受け取る期限ではありません。",
-          "speech": "ただし、いちじかんが結果を受け取る期限ではありません。",
-          "untag": ["limit"],
-          "pulse": ["limit"]
-        },
-        {
-          "say": "二十四時間で終わらない分は、期限切れになります。",
-          "speech": "にじゅうよじかんで終わらない分は、期限切れになります。",
-          "tag": {
-            "limit": "24時間"
-          },
-          "term": {
-            "text": "期限切れ",
-            "ruby": "きげんぎれ",
-            "note": "期限までに処理が終わらない"
-          }
-        },
-        {
-          "say": "期限切れの分も、受け取る結果で分かる仕組みです。",
-          "show": ["unfinished", "results", "expire", "receive"],
-          "tag": {
-            "unfinished": "期限切れ"
-          },
-          "travel": {
-            "along": ["expire", "receive"],
-            "icon": "result"
-          }
-        }
-      ]
-    },
-    {
-      "id": "read-result-code",
-      "kind": "code",
-      "role": "syntax",
-      "title": "目印で結果を保存する",
-      "code": [
-        "// 結果の集まりから一件ずつ取り出す",
-        "for (const item of results) {",
-        "  // 元の依頼の目印と結果を組にして保存する",
-        "  byId.set(item.custom_id, item.result);",
-        "// すべての結果を扱うまで繰り返す",
-        "}"
       ],
-      "show": true,
-      "panel": {
-        "kind": "figure",
-        "board": "code-results"
-      },
       "beats": [
         {
-          "say": "元の依頼と結ぶ目印が、カスタムアイディーです。",
-          "term": {
-            "text": "custom_id",
-            "note": "元の依頼と結果を結ぶ目印"
-          }
+          "say": "夜の 19 時 30 分に、問い合わせ 120 件のバッチを送りました。"
         },
         {
-          "say": "結果に付いた同じ目印で、元の依頼と結びます。",
-          "part": {
-            "line": 3,
-            "text": "item.custom_id",
-            "note": "元の依頼の目印"
-          },
-          "figure": {
-            "show": ["item"],
-            "tag": {
-              "item": "cup-b"
-            }
-          }
+          "say": "分類の結果を、翌朝の集計に使いたいと思います。"
         },
         {
-          "say": "results は、結果の集まりに付けた名前です。",
-          "speech": "リザルツは、結果の集まりに付けた名前です。",
-          "part": {
-            "line": 1,
-            "text": "results",
-            "note": "結果の集まり"
-          },
-          "figure": {
-            "show": ["results", "take"]
-          }
+          "say": "送ってすぐ、結果を取りに行きます。"
         },
         {
-          "say": "一件を表す item も、書く人が自分で名付けます。",
-          "speech": "一件を表すアイテムも、書く人が自分で名付けます。",
-          "part": {
-            "line": 1,
-            "text": "item",
-            "note": "一件"
-          },
-          "figure": {
-            "travel": {
-              "along": ["take"],
-              "icon": "result"
-            }
-          }
-        },
-        {
-          "say": "byId も、自分で付けた保存先の名前です。",
-          "speech": "バイアイディーも、自分で付けた保存先の名前です。",
-          "part": {
-            "line": 3,
-            "text": "byId",
-            "note": "目印ごと"
-          },
-          "figure": {
-            "show": ["saved", "save"]
-          }
-        },
-        {
-          "say": "この例では、目印と result の中身を組にして保存します。",
-          "speech": "この例では、目印とリザルトの中身を組にして保存します。",
-          "part": {
-            "line": 3,
-            "text": "item.result",
-            "note": "結果の中身"
-          },
-          "figure": {
-            "travel": {
-              "along": ["save"],
-              "icon": "save"
-            },
-            "tag": {
-              "saved": "cup-b"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "match-works",
-      "kind": "board",
-      "role": "apply",
-      "title": "返った順に結ばない",
-      "board": "match-results",
-      "beats": [
-        {
-          "say": "作品紹介を二件頼み、二つ目の結果が先に並んだとします。",
-          "show": ["result-b", "request-b"],
-          "tag": {
-            "result-b": "cup-b",
-            "request-b": "cup-b"
-          }
-        },
-        {
-          "say": "これは同じ目印を持つ、二つ目の依頼の結果です。",
-          "show": ["match-b"],
-          "travel": {
-            "along": ["match-b"],
-            "icon": "result"
-          }
-        },
-        {
-          "say": "次の結果も目印を見て、一つ目の依頼と結びます。",
-          "show": ["result-a", "request-a", "match-a"],
-          "tag": {
-            "result-a": "cup-a",
-            "request-a": "cup-a"
-          },
-          "travel": {
-            "along": ["match-a"],
-            "icon": "result"
-          }
-        },
-        {
-          "say": "送った順に結果が並ぶとは限らないので、目印を使いましょう。",
-          "pulse": ["result-b", "request-b", "result-a", "request-a"],
+          "say": "結果は返ってくるでしょうか。",
           "pause": 1
         }
       ]
     },
     {
-      "id": "result-types",
-      "kind": "board",
-      "role": "note",
-      "title": "応答があるかも確かめる",
-      "board": "types",
-      "beats": [
-        {
-          "say": "succeeded は、成功して応答がある結果です。",
-          "speech": "サクシーデッドは、成功して応答がある結果です。",
-          "show": ["success"],
-          "tag": {
-            "success": "応答あり"
-          }
-        },
-        {
-          "say": "errored は、エラーで応答が作られなかったことを示します。",
-          "speech": "エラードは、エラーで応答が作られなかったことを示します。",
-          "show": ["error"],
-          "tag": {
-            "error": "応答なし"
-          }
-        },
-        {
-          "say": "canceled は、処理される前に取り消された結果です。",
-          "speech": "キャンセルドは、処理される前に取り消された結果です。",
-          "show": ["cancel"],
-          "tag": {
-            "cancel": "取消"
-          }
-        },
-        {
-          "say": "expired は、処理される前に期限が来たことを示します。",
-          "speech": "エクスパイアードは、処理される前に期限が来たことを示します。",
-          "show": ["expire"],
-          "tag": {
-            "expire": "期限切れ"
-          }
-        },
-        {
-          "say": "応答が作られなかった分には、課金されません。",
-          "pulse": ["error", "cancel", "expire"],
-          "tag": {
-            "error": "課金なし",
-            "cancel": "課金なし",
-            "expire": "課金なし"
-          }
-        }
-      ]
-    },
-    {
-      "id": "concert-quiz",
-      "kind": "board",
-      "role": "quiz",
-      "title": "予約の確認文を受け取る",
-      "board": "concert",
-      "think": 8,
-      "beats": [
-        {
-          "say": "音楽会の予約ごとに、確認文をバッチで頼みました。",
-          "show": ["reservations"]
-        },
-        {
-          "say": "二時間後には、すべての処理が終わっています。",
-          "speech": "にじかんごには、すべての処理が終わっています。",
-          "show": ["done", "process"],
-          "tag": {
-            "done": "2時間後"
-          }
-        },
-        {
-          "say": "結果の並びは、予約を送った順とは逆です。",
-          "show": ["results"],
-          "tag": {
-            "results": "逆の順番"
-          }
-        },
-        {
-          "say": "今受け取るか、二十四時間まで待つかを選びましょう。",
-          "speech": "今受け取るか、にじゅうよじかんまで待つかを選びましょう。",
-          "pulse": ["done"],
-          "mark": [
-            {
-              "on": "done",
-              "kind": "question"
-            }
-          ]
-        },
-        {
-          "say": "元の予約と結ぶときは、何を目印にするのでしょうか。",
-          "pulse": ["results"],
-          "mark": [
-            {
-              "on": "results",
-              "kind": "question"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "concert-answer",
-      "kind": "board",
-      "role": "answer",
-      "title": "今受け取り目印で結ぶ",
-      "board": "concert",
-      "beats": [
-        {
-          "say": "今受け取り、カスタムアイディーで元の予約と結びます。",
-          "show": ["receive"],
-          "mark": [
-            {
-              "on": "done",
-              "kind": "check"
-            },
-            {
-              "on": "results",
-              "kind": "check"
-            }
-          ],
-          "tag": {
-            "results": "同じ目印"
-          }
-        },
-        {
-          "say": "二十四時間まで待ち続ける必要はありません。",
-          "speech": "にじゅうよじかんまで待ち続ける必要はありません。",
-          "pulse": ["done"],
-          "tag": {
-            "done": "今受け取る"
-          }
-        }
-      ]
-    },
-    {
-      "id": "why-receive-now",
-      "kind": "board",
+      "id": "fail",
+      "kind": "motion",
+      "motion": "local:fail",
       "role": "explain",
-      "title": "終了の時点と目印を見る",
-      "board": "concert",
-      "reset": true,
+      "title": "すぐには結果が無い",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "\"processing_status\": \"in_progress\","
+        },
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "\"results_url\": null"
+        }
+      ],
       "beats": [
         {
-          "say": "先に来た条件は、すべての処理の終了です。",
-          "show": ["done"],
-          "tag": {
-            "done": "2時間後"
-          }
+          "say": "送ってすぐ、結果を取りに行くコードです。"
         },
         {
-          "say": "期限より早く終わったので、もう結果を受け取れます。",
-          "show": ["results", "receive"],
-          "travel": {
-            "along": ["receive"],
-            "icon": "result"
-          }
+          "say": "返ってきた記録の processing_status を見ます。"
         },
         {
-          "say": "返る順番だけでは、元の予約を間違えるかもしれません。",
-          "tag": {
-            "results": "逆の順番"
-          },
-          "mark": [
-            {
-              "on": "results",
-              "kind": "question"
-            }
-          ]
+          "say": "値は in_progress で、まだ処理の途中です。"
         },
         {
-          "say": "予約と結果にある同じ目印を照らしましょう。",
-          "show": ["reservations"],
-          "tag": {
-            "reservations": "同じ目印",
-            "results": "同じ目印"
-          },
-          "mark": [
-            {
-              "on": "results",
-              "kind": "check"
-            }
-          ],
-          "pulse": ["reservations", "results"]
+          "say": "results_url も、まだ null です。"
+        },
+        {
+          "say": "結果の置き場所が無いので、取りに行っても受け取れません。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "use-results",
-      "kind": "board",
-      "role": "usage",
-      "title": "紹介文を受け取って使う",
-      "board": "usage",
+      "id": "when",
+      "kind": "motion",
+      "motion": "local:when",
+      "role": "explain",
+      "title": "結果を受け取れる時点",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "It starts as in_progress, then updates to ended once all the requests in the batch have finished processing, and results are ready."
+        },
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "You can access batch results when all messages have completed or after 24 hours, whichever comes first. Batches expire if processing does not complete within 24 hours."
+        },
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "message_batch = client.messages.batches.retrieve(MESSAGE_BATCH_ID) if message_batch.processing_status == \"ended\": break"
+        }
+      ],
       "beats": [
         {
-          "say": "作品紹介をまとめて頼んだら、受け取る時点を確かめます。",
-          "show": ["works", "time"]
+          "say": "送ったバッチは、非同期に処理されます。"
         },
         {
-          "say": "確認するのは、結果ごとの目印と処理の種類です。",
-          "show": ["archive"],
-          "tag": {
-            "archive": "目印と種類"
-          }
+          "say": "待つコードは、ended になるまで確かめ続けます。"
         },
         {
-          "say": "結果は、作ってから二十九日間取り出せます。",
-          "speech": "結果は、作ってからにじゅうくにちかん取り出せます。",
-          "tag": {
-            "archive": "作成後29日"
-          }
+          "say": "全部の処理が終わると、ended になります。"
         },
         {
-          "say": "すべての終了か二十四時間の、早い時点で受け取りましょう。",
-          "speech": "すべての終了かにじゅうよじかんの、早い時点で受け取りましょう。",
-          "pulse": ["time"],
+          "say": "結果は、全部終わるか、24 時間たつと受け取れます。"
+        },
+        {
+          "say": "24 時間で終わらない分は、期限切れになります。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "match",
+      "kind": "motion",
+      "motion": "local:match",
+      "role": "syntax",
+      "title": "結果は順番が違う",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "Batch results can be returned in any order, and might not match the ordering of requests when the batch was created."
+        },
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "To correctly match results with their corresponding requests, always use the custom_id field."
+        },
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "{\"custom_id\":\"my-second-request\",\"result\":{\"type\":\"succeeded\""
+        }
+      ],
+      "beats": [
+        {
+          "say": "結果は、送った順に並ぶとは限りません。"
+        },
+        {
+          "say": "たとえば、ticket-3 の結果が、最初に届きます。"
+        },
+        {
+          "say": "コードでは、custom_id をキーにして、結果を保存します。"
+        },
+        {
+          "say": "これで、順番が違っても、元の問い合わせに結び付きます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "kind": "motion",
+      "motion": "local:types",
+      "role": "syntax",
+      "title": "結果の 4 つの種類",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "Once batch processing has ended, each Messages request in the batch has a result."
+        },
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "succeeded Request was successful. Includes the message result. errored Request encountered an error and a message was not created. Possible errors include invalid requests and internal server errors. You aren’t billed for these requests."
+        },
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "canceled User canceled the batch before this request could be sent to the model. You aren’t billed for these requests. expired Batch reached its 24-hour expiration before this request could be sent to the model. You aren’t billed for these requests."
+        }
+      ],
+      "beats": [
+        {
+          "say": "結果には、4 つの種類があります。"
+        },
+        {
+          "say": "succeeded は、成功して、応答があります。"
+        },
+        {
+          "say": "errored は、エラーで、応答がありません。"
+        },
+        {
+          "say": "canceled と expired は、処理される前に止まりました。"
+        },
+        {
+          "say": "応答が作られなかった分は、課金されません。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "role": "quiz",
+      "title": "応答が無い問い合わせ",
+      "think": 12,
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "Once batch processing has ended, each Messages request in the batch has a result."
+        },
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "succeeded Request was successful. Includes the message result. errored Request encountered an error and a message was not created. Possible errors include invalid requests and internal server errors. You aren’t billed for these requests."
+        },
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "canceled User canceled the batch before this request could be sent to the model. You aren’t billed for these requests. expired Batch reached its 24-hour expiration before this request could be sent to the model. You aren’t billed for these requests."
+        }
+      ],
+      "beats": [
+        {
+          "say": "バッチが終わり、5 件の結果の種類が並んでいます。"
+        },
+        {
+          "say": "分類の結果が無い問い合わせを、すべて洗い出します。"
+        },
+        {
+          "say": "洗い出す対象は、どれでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "role": "answer",
+      "title": "応答の無い 3 件",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "succeeded Request was successful. Includes the message result. errored Request encountered an error and a message was not created. Possible errors include invalid requests and internal server errors. You aren’t billed for these requests."
+        },
+        {
+          "ref": "SRC-claude-docs-batch-20261031",
+          "quote": "canceled User canceled the batch before this request could be sent to the model. You aren’t billed for these requests. expired Batch reached its 24-hour expiration before this request could be sent to the model. You aren’t billed for these requests."
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは A です。"
+        },
+        {
+          "say": "応答があるのは、succeeded の 2 件だけです。"
+        },
+        {
+          "say": "残りの 3 件は、応答が作られていません。"
+        },
+        {
+          "say": "B は、expired しか見ていないので、違います。"
+        },
+        {
+          "say": "C は、成功した行を選んでいるので、違います。",
           "pause": 1
         }
       ]
@@ -854,6 +276,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "424093115e8c7f7fbc3e2d003f61865f0830738c75420f00793f26b27c46b8a7"
+    "sayHash": "c1aff3b363b8f6d98218eace5040853271fa90fd8af121b3e2e80f4d3c7f22d9"
   }
 }
