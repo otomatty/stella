@@ -136,6 +136,7 @@ export function Pointer({
 /**
  * 配列の箱。要素のマス (7、15) と、下の length の欄を描く。
  * cells: マスが残っている割合 (1 → 0 で消える)。valueMix: length の値 2 から 0 への切り替え。
+ * lengthShow: length の欄の不透明度 (既定は 1)。
  */
 export function ArrayBox({
   cells,
@@ -143,12 +144,14 @@ export function ArrayBox({
   cellFocus = 0,
   lengthFocus = 0,
   lengthFrame = 0,
+  lengthShow = 1,
 }: {
   cells: number;
   valueMix: number;
   cellFocus?: number;
   lengthFocus?: number;
   lengthFrame?: number;
+  lengthShow?: number;
 }) {
   const cellY = box.y + 20;
   const cellW = 150;
@@ -205,7 +208,7 @@ export function ArrayBox({
           []
         </text>
       </g>
-      <g>
+      <g opacity={lengthShow}>
         <text
           x={lengthField.x - 20}
           y={lengthField.y + lengthField.height / 2}

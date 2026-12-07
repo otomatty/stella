@@ -14,69 +14,30 @@
   "scenes": [
     {
       "id": "queue-at-closing",
-      "kind": "code",
+      "kind": "motion",
       "role": "example",
       "title": "閉館時に残っている順番待ち",
+      "motion": "local:queue-closing-story",
       "sources": [
-        {
-          "ref": "SRC-mdn-js-array-length-20261204",
-          "quote": "The length data property of an Array instance represents the number of slots in that array."
-        },
         {
           "ref": "SRC-typescriptbook-functions-pass-by-value",
           "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
         }
       ],
-      "code": [
-        "function closeQueue(seatQueue: number[]): void {",
-        "  seatQueue.length = 0;",
-        "}",
-        "const queue = [7, 15];",
-        "closeQueue(queue);",
-        "console.log(queue);",
-        "console.log(queue.length);"
-      ],
-      "show": [3],
-      "panel": {
-        "kind": "values",
-        "items": ["queue", "queue.length"]
-      },
       "beats": [
         {
           "say": "閲覧席の順番待ちに、受付番号 7 が残っています。",
-          "speech": "閲覧席の順番待ちに、受付番号七が残っています。",
-          "part": {
-            "line": 3,
-            "text": "7"
-          },
-          "set": {
-            "queue": "[7, 15]"
-          }
+          "speech": "閲覧席の順番待ちに、受付番号七が残っています。"
         },
         {
           "say": "その次は受付番号 15 です。",
-          "speech": "その次は受付番号十五です。",
-          "part": {
-            "line": 3,
-            "text": "15"
-          }
+          "speech": "その次は受付番号十五です。"
         },
         {
-          "say": "この待ち一覧の長さは 2 です。",
-          "speech": "この待ち一覧の長さは二です。",
-          "part": {
-            "line": 6,
-            "text": "queue.length"
-          },
-          "type": [6],
-          "set": {
-            "queue.length": "2"
-          }
+          "say": "閉館したら、この一覧から両方の番号を消したいと思います。"
         },
         {
-          "say": "閉館したら、この一覧から両方の番号を消します。",
-          "focus": [4],
-          "type": [4]
+          "say": "この一覧を空にするには、どう書けばよいでしょうか。"
         }
       ]
     },
@@ -88,19 +49,27 @@
       "motion": "local:queue-clear",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-array-array-as-a-object",
-          "quote": "配列はオブジェクトです。"
-        },
-        {
           "ref": "SRC-typescriptbook-functions-pass-by-value",
           "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
         },
         {
           "ref": "SRC-mdn-js-array-length-20261204",
           "quote": "Setting length to a value smaller than the current length truncates the array — elements beyond the new length are deleted."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
         }
       ],
       "beats": [
+        {
+          "say": "コードでは、待ち一覧は配列 queue です。",
+          "speech": "コードでは、待ち一覧は配列キューです。"
+        },
+        {
+          "say": "この配列の長さは 2 です。",
+          "speech": "この配列の長さは二です。"
+        },
         {
           "say": "閉館の処理に queue を渡します。",
           "speech": "閉館の処理にキューを渡します。"
@@ -278,6 +247,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "2bcefbbd8710a6788c5d967d988012493b360b177e2b44f853d079261225f352"
+    "sayHash": "51c670c3a474b8fc20c0e5a9743197b92fde853b8dcfb4c52fbf79441bf58deb"
   }
 }
