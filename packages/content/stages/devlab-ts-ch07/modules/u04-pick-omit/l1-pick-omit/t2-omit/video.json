@@ -81,12 +81,12 @@
       "motion": "local:omit-wrong-spread",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
-          "quote": "Omit<T, Keys>は、オブジェクトの型TからKeysで指定したプロパティを除いたobject型を返すユーティリティ型です。"
-        },
-        {
           "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
           "quote": "JavaScriptのオブジェクトではスプレッド構文「...」を使うことで、プロパティを展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
@@ -136,7 +136,7 @@
           "speech": "コードでは、会員の情報は引数メンバーです。"
         },
         {
-          "say": "スプレッドをやめて、残す項目を 1 つずつ書きます。"
+          "say": "スプレッド構文をやめて、残す項目を 1 つずつ書きます。"
         },
         {
           "say": "番号と氏名を、member から取ります。",
@@ -272,8 +272,8 @@
           ]
         },
         {
-          "say": "B は、スプレッド構文で写しても、pin が残ります。",
-          "speech": "ビーは、スプレッド構文で写しても、ピンが残ります。",
+          "say": "B は、スプレッド構文で写すので、pin が残ります。",
+          "speech": "ビーは、スプレッド構文で写すので、ピンが残ります。",
           "focus": [3, 4],
           "mark": [
             {
@@ -295,5 +295,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "2c867b84df4a090945d58442663dda12e732ebec96a12a094284119c00a450ce"
+  }
 }

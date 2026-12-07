@@ -75,7 +75,8 @@
       "show": [0],
       "beats": [
         {
-          "say": "型を決めずに受けるために、引数も戻り値もアンノウンにします。",
+          "say": "型を決めずに受けるために、引数も戻り値も unknown にします。",
+          "speech": "型を決めずに受けるために、引数も戻り値もアンノウンにします。",
           "type": [1, 2, 3]
         },
         {
@@ -157,15 +158,15 @@
       "sources": [
         {
           "ref": "SRC-typescriptbook-generics-type-variables",
-          "quote": "型変数(type variables)は、もうひとつの便利な入れ物です。ただし、入れられるのは「値」ではなく「型」という違いがあります。"
-        },
-        {
-          "ref": "SRC-typescriptbook-generics-type-variables",
-          "quote": "<T>が型変数名を決めている部分でvalueの型に使われているTと戻り値に書かれているTは変数を利用している部分、つまり、参照している部分です。"
+          "quote": "このprintAndReturn関数のTが型変数です。<T>が型変数名を決めている部分でvalueの型に使われているTと戻り値に書かれているTは変数を利用している部分、つまり、参照している部分です。"
         },
         {
           "ref": "SRC-typescriptbook-generics-type-variables",
           "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "変数の123から型変数Tの型はnumber型になることがコンパイラからは推測可能なので、次のコードのように型引数の記述を省略することもできます。"
         }
       ],
       "beats": [
@@ -179,7 +180,7 @@
           "term": {
             "text": "型変数",
             "ruby": "かたへんすう",
-            "note": "型を入れる入れ物"
+            "note": "山かっこの中の名前"
           }
         },
         {
@@ -334,7 +335,7 @@
           ]
         },
         {
-          "say": "A は、戻り値がアンノウンなので、title を読めません。",
+          "say": "A は、戻り値が unknown なので、title を読めません。",
           "speech": "エーは、戻り値がアンノウンなので、タイトルを読めません。",
           "focus": [1, 2],
           "mark": [
@@ -368,5 +369,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "b3d41b1af2eea7924247a470833d0e6a0ba525e5b8a5aeecf6972bab6497a24c"
+  }
 }
