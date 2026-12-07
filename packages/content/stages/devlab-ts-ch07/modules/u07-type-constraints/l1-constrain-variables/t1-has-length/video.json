@@ -1,0 +1,294 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "pickLonger<T extends { length: number }>(a: T, b: T): T で、\"月の本\" と \"星\" から \"月の本\" を、[1, 2] と [3] から [1, 2] を返せる。",
+    "stuck": "型変数 T のままでは a.length を読めない理由が分からず、extends で型引数を限ると読めるようになることに気づきにくい。",
+    "points": [
+      "T extends { length: number } と書くと、型引数を length を持つ型に限り、関数の中で length を読めます。"
+    ],
+    "leaveOut": [
+      "keyof T と T[K]",
+      "extends object",
+      "ユニオンで限る書き方",
+      "制約を満たさない値を渡す場合のエラーの文言"
+    ]
+  },
+  "summary": [
+    "型変数 T だけでは、長さを読めません。",
+    "T の後ろに extends で、持つ項目を約束します。",
+    "型引数に制約を付けると、長さを読めます。"
+  ],
+  "scenes": [
+    {
+      "id": "library-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "長い方を選びたい",
+      "motion": "local:library-intro",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "ジェネリクスを用いると、型の安全性とコードの共通化を両立することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではジェネリクスの型引数を特定の型に限定することができます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室に、書名の札が 2 枚あります。"
+        },
+        {
+          "say": "本の一覧も、2 つあります。"
+        },
+        {
+          "say": "書名でも本の一覧でも、長い方を選びたいと思います。"
+        },
+        {
+          "say": "渡せるものを、長さを持つものに限るには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "wrong-length",
+      "kind": "motion",
+      "role": "note",
+      "title": "T のままでは読めない",
+      "motion": "local:wrong-length",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "ジェネリクスの型Tは任意の型が指定可能なので、渡す型によってはstyleプロパティが存在しない場合があるからです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "コンパイラは存在しないプロパティへの参照が発生する可能性を検知してコンパイルエラーとしているのです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式 ? 真の場合の値 : 偽の場合の値;"
+        }
+      ],
+      "beats": [
+        {
+          "say": "型変数 T のまま、長い方を返す関数を書きます。"
+        },
+        {
+          "say": "二つの値の length を比べて、長い方を返します。",
+          "speech": "二つの値のレングスを比べて、長い方を返します。"
+        },
+        {
+          "say": "ところが、a の length を読むと、コンパイルエラーになります。",
+          "speech": "ところが、エーのレングスを読むと、コンパイルエラーになります。"
+        },
+        {
+          "say": "T には、どんな型の値でも渡せるからです。"
+        },
+        {
+          "say": "コンパイラは、length が無い値の可能性を見つけて止めます。",
+          "speech": "コンパイラは、レングスが無い値の可能性を見つけて止めます。"
+        }
+      ]
+    },
+    {
+      "id": "extends-constraint",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "extends で限る",
+      "motion": "local:extends-constraint",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "型Tは必ずHTMLElementまたはそのサブタイプのHTMLButtonElementやHTMLDivElementであることが保証されるためstyleプロパティに安全にアクセスできるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではジェネリクスの型引数を特定の型に限定することができます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "そこで、T の後ろに extends を書いて、型を限ります。"
+        },
+        {
+          "say": "length を持つ型だけに限る、という約束です。",
+          "speech": "レングスを持つ型だけに限る、という約束です。"
+        },
+        {
+          "say": "これで、T の値は、必ず length を持ちます。",
+          "speech": "これで、ティーの値は、必ずレングスを持ちます。"
+        },
+        {
+          "say": "a の length を、読めるようになりました。",
+          "speech": "エーのレングスを、読めるようになりました。"
+        },
+        {
+          "say": "型引数を特定の型に限る書き方を、型引数の制約と呼びます。",
+          "term": {
+            "text": "型引数の制約",
+            "ruby": "かたひきすうのせいやく",
+            "note": "特定の型に限る"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pick-check",
+      "kind": "motion",
+      "role": "apply",
+      "title": "長い方が返る",
+      "motion": "local:pick-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "型Tは必ずHTMLElementまたはそのサブタイプのHTMLButtonElementやHTMLDivElementであることが保証されるためstyleプロパティに安全にアクセスできるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-ternary-operator",
+          "quote": "条件式 ? 真の場合の値 : 偽の場合の値;"
+        }
+      ],
+      "beats": [
+        {
+          "say": "書名を渡すと、T は string になります。"
+        },
+        {
+          "say": "本の一覧を渡すと、T は number の配列になります。"
+        },
+        {
+          "say": "どちらも length を持つので、制約を満たします。",
+          "speech": "どちらもレングスを持つので、制約を満たします。"
+        },
+        {
+          "say": "書名の方は、月の本が返ります。"
+        },
+        {
+          "say": "一覧の方は、1 と 2 の一覧が返ります。",
+          "speech": "一覧の方は、いちとにの一覧が返ります。"
+        }
+      ]
+    },
+    {
+      "id": "choose-constraint-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "length を読める関数を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "ジェネリクスの型Tは任意の型が指定可能なので、渡す型によってはstyleプロパティが存在しない場合があるからです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        }
+      ],
+      "code": [
+        "// どれも本体は return a.length > b.length ? a : b; です",
+        "// A",
+        "function longer<T>(a: T, b: T): T",
+        "// B",
+        "function longer(a: unknown, b: unknown): unknown",
+        "// C",
+        "function longer<T extends { length: number }>(a: T, b: T): T"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "length を読める関数は、どれでしょうか。",
+          "speech": "レングスを読める関数は、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-constraint-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "length を読める関数の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "ジェネリクスの型Tは任意の型が指定可能なので、渡す型によってはstyleプロパティが存在しない場合があるからです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        }
+      ],
+      "code": [
+        "// どれも本体は return a.length > b.length ? a : b; です",
+        "// A",
+        "function longer<T>(a: T, b: T): T",
+        "// B",
+        "function longer(a: unknown, b: unknown): unknown",
+        "// C",
+        "function longer<T extends { length: number }>(a: T, b: T): T"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、T に length があるとは限らず、コンパイルエラーになります。",
+          "speech": "エーは、ティーにレングスがあるとは限らず、コンパイルエラーになります。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、unknown の値の length を、読めません。",
+          "speech": "ビーは、アンノウンの値のレングスを、読めません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、length を持つ型に限ったので、読めます。",
+          "speech": "シーは、レングスを持つ型に限ったので、読めます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

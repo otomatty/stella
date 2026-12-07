@@ -1,0 +1,248 @@
+{
+  "schema": 2,
+  "summary": [
+    "型の名前にも、型変数を付けられます。",
+    "山かっこに書いた型が、中身の型になります。",
+    "箱の形は同じで、中身の型だけが替わります。"
+  ],
+  "brief": {
+    "goal": "type Pouch<T> = { contents: T } と書き、Pouch<Book> の contents から Book、Pouch<number> の contents から number を読める。",
+    "stuck": "関数の型変数は習ったが、型の名前にも型変数を付けられること、使うときに山かっこで型を渡すことには気づきにくい。",
+    "points": ["型の名前にも型変数 T を付けると、山かっこに書いた型が中身の型になります。"],
+    "leaveOut": [
+      "型変数を 2 つ使う型",
+      "T | null に名前を付ける形",
+      "型引数の制約",
+      "型引数の既定値"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "box-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "預かり箱に入れる物",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "This is frustrating, since our box types and overloads are all effectively the same."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Instead, we can make a generic Box type which declares a type parameter."
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室の受付に、預かり箱があります。"
+        },
+        {
+          "say": "ある日は本を入れ、ある日は日数カードを入れます。"
+        },
+        {
+          "say": "本を入れた箱も、日数カードを入れた箱も、同じ形の箱として作りたいと思います。"
+        },
+        {
+          "say": "中に入れる物の型を、箱の型に決めさせるには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:box-intro-story"
+    },
+    {
+      "id": "box-tag-story",
+      "kind": "motion",
+      "role": "explain",
+      "title": "中身に合わせて札が替わる箱",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Think of Box as a template for a real type, where Type is a placeholder that will get replaced with some other type."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Box is reusable in that Type can be substituted with anything."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "When TypeScript sees Box<string>, it will replace every instance of Type in Box<Type> with string, and end up working with something like { contents: string }."
+        }
+      ],
+      "beats": [
+        {
+          "say": "この箱の外には、中身に合わせて変わる札が付いています。"
+        },
+        {
+          "say": "本を入れると、札は本になります。"
+        },
+        {
+          "say": "取り出すと、中身は元の本のままです。"
+        },
+        {
+          "say": "日数カードを入れると、札は日数に替わります。"
+        },
+        {
+          "say": "箱は同じで、外の札だけが替わります。"
+        }
+      ],
+      "motion": "local:box-tag-story"
+    },
+    {
+      "id": "pouch-type-variable",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "型にも型変数 T を付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "It is worth noting that type aliases can also be generic."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "type Box<Type> = { contents: Type; };"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "(property) Box<string>.contents: string"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、預かり箱は型 Pouch です。",
+          "speech": "コードでは、預かり箱は型ポーチです。"
+        },
+        {
+          "say": "名前のあとの山かっこに、型変数 T を書きます。",
+          "speech": "名前のあとの山かっこに、かたへんすうティーを書きます。"
+        },
+        {
+          "say": "contents の型にも、同じ T を書きます。",
+          "speech": "コンテンツの型にも、同じティーを書きます。"
+        },
+        {
+          "say": "本を入れる箱は、山かっこに Book を書きます。"
+        },
+        {
+          "say": "貸出日数を入れる箱は、number を書きます。"
+        },
+        {
+          "say": "bookPouch の contents から、Book を読めます。",
+          "speech": "ブックポーチのコンテンツから、ブックを読めます。"
+        },
+        {
+          "say": "daysPouch の contents から、number を読めます。",
+          "speech": "デイズポーチのコンテンツから、ナンバーを読めます。"
+        },
+        {
+          "say": "箱の形は同じで、山かっこの型だけが替わります。"
+        }
+      ],
+      "motion": "local:pouch-type-variable"
+    },
+    {
+      "id": "choose-pouch-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "星の庭を入れる箱の型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Later on, when we refer to Box, we have to give a type argument in place of Type."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "When TypeScript sees Box<string>, it will replace every instance of Type in Box<Type> with string, and end up working with something like { contents: string }."
+        }
+      ],
+      "code": [
+        "type Pouch<T> = { contents: T };",
+        "// A",
+        "const memo: Pouch = { contents: \"星の庭\" };",
+        "// B",
+        "const memo: Pouch<string> = { contents: \"星の庭\" };",
+        "// C",
+        "const memo: Pouch<number> = { contents: \"星の庭\" };"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "星の庭という文字列を入れる箱の型は、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-pouch-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "星の庭を入れる箱の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Later on, when we refer to Box, we have to give a type argument in place of Type."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "When TypeScript sees Box<string>, it will replace every instance of Type in Box<Type> with string, and end up working with something like { contents: string }."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "let boxA: Box<string> = { contents: \"hello\" };"
+        }
+      ],
+      "code": [
+        "type Pouch<T> = { contents: T };",
+        "// A",
+        "const memo: Pouch = { contents: \"星の庭\" };",
+        "// B",
+        "const memo: Pouch<string> = { contents: \"星の庭\" };",
+        "// C",
+        "const memo: Pouch<number> = { contents: \"星の庭\" };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、Pouch に型引数を渡していません。",
+          "speech": "エーは、ポーチに型引数を渡していません。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、contents が string の箱です。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、contents が number の箱です。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
