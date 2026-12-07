@@ -1,0 +1,256 @@
+{
+  "schema": 2,
+  "summary": [
+    "i を size ずつ進めて、slice で切り出す",
+    "切り出した段を、rows に加える",
+    "戻り値の型は、T の配列の配列"
+  ],
+  "brief": {
+    "goal": "for (let i = 0; i < items.length; i += size) と items.slice(i, i + size) で、7 冊を 3 冊ずつの [3, 3, 1] 冊の段に区切れる。",
+    "stuck": "決まった冊数ずつ区切るとき、添字をどう進め、どこからどこまでを切り出すかが分からない。",
+    "points": [
+      "添字 i を size ずつ進め、items.slice(i, i + size) で切り出すと、決まった冊数ずつの段に区切れます。"
+    ],
+    "leaveOut": ["reduce での書き方", "size が 0 以下のときの扱い", "slice(-n) の使い方"]
+  },
+  "scenes": [
+    {
+      "id": "shelf-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "3 冊ずつ段に並べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室に、本が七冊あります。"
+        },
+        {
+          "say": "棚は、一段に三冊まで並べられます。"
+        },
+        {
+          "say": "七冊を、三冊ずつの段に区切って棚に並べたいと思います。"
+        },
+        {
+          "say": "最後の段は、残りの一冊だけです。"
+        },
+        {
+          "say": "決まった冊数ずつに区切るには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:shelf-story"
+    },
+    {
+      "id": "chunk-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "slice で切り出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
+          "quote": "1つ目の型注釈は、要素の型の後ろに[]をつける書き方です。たとえば、number型の配列の型注釈はnumber[]と書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression to be evaluated at the end of each loop iteration. This occurs before the next evaluation of condition. Generally used to update or increment the counter variable."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、本の一覧は引数 items です。",
+          "speech": "コードでは、本の一覧は引数アイテムズです。"
+        },
+        {
+          "say": "一段の冊数は、引数 size です。",
+          "speech": "一段の冊数は、引数サイズです。"
+        },
+        {
+          "say": "段を入れる配列が、rows です。",
+          "speech": "段を入れる配列が、ローズです。"
+        },
+        {
+          "say": "T の配列を段にして並べるので、型は T の配列の配列です。"
+        },
+        {
+          "say": "添字 i は 0 から始め、size ずつ増やします。",
+          "speech": "添字アイはゼロから始め、サイズずつ増やします。"
+        },
+        {
+          "say": "i が本の数に届くまで、繰り返します。",
+          "speech": "アイが本の数に届くまで、繰り返します。"
+        },
+        {
+          "say": "slice で、i から size 冊を切り出します。",
+          "speech": "スライスで、アイからサイズ冊を切り出します。"
+        },
+        {
+          "say": "切り出した段を、rows の末尾に加えます。",
+          "speech": "切り出した段を、ローズの末尾に加えます。"
+        }
+      ],
+      "motion": "local:chunk-how"
+    },
+    {
+      "id": "chunk-apply",
+      "kind": "motion",
+      "role": "apply",
+      "title": "7 冊を区切る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "slice() extracts up to but not including end."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end >= array.length or end is omitted or undefined, array.length is used, causing all elements until the end to be extracted."
+        }
+      ],
+      "beats": [
+        {
+          "say": "七冊の本と、一段の冊数 3 を渡します。",
+          "speech": "七冊の本と、一段の冊数さんを渡します。"
+        },
+        {
+          "say": "i が 0 のとき、0 から 3 の手前までを切り出します。",
+          "speech": "アイがゼロのとき、ゼロからさんの手前までを切り出します。"
+        },
+        {
+          "say": "i が 3 のとき、次の三冊が二段目に入ります。",
+          "speech": "アイがさんのとき、次の三冊が二段目に入ります。"
+        },
+        {
+          "say": "i が 6 のとき、残りは一冊だけなので、一冊の段になります。",
+          "speech": "アイがろくのとき、残りは一冊だけなので、一冊の段になります。"
+        },
+        {
+          "say": "三冊、三冊、一冊の、三つの段に区切れました。"
+        }
+      ],
+      "motion": "local:chunk-apply"
+    },
+    {
+      "id": "choose-chunk-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "切り出す呼び出しを選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "slice() extracts up to but not including end."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "In this example, slice(2) extracts elements from index 2 to the end of the array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end implies a position before or at the position that start implies, an empty array is returned."
+        }
+      ],
+      "code": [
+        "for (let i = 0; i < items.length; i += size) {",
+        "  // A",
+        "  rows.push(items.slice(i));",
+        "  // B",
+        "  rows.push(items.slice(i, size));",
+        "  // C",
+        "  rows.push(items.slice(i, i + size));",
+        "}"
+      ],
+      "show": [0, 7],
+      "think": 5,
+      "beats": [
+        {
+          "say": "i から size 冊を切り出す呼び出しは、どれでしょうか。",
+          "speech": "アイからサイズ冊を切り出す呼び出しは、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-chunk-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "切り出す呼び出しの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "slice() extracts up to but not including end."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "In this example, slice(2) extracts elements from index 2 to the end of the array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "If end implies a position before or at the position that start implies, an empty array is returned."
+        }
+      ],
+      "code": [
+        "for (let i = 0; i < items.length; i += size) {",
+        "  // A",
+        "  rows.push(items.slice(i));",
+        "  // B",
+        "  rows.push(items.slice(i, size));",
+        "  // C",
+        "  rows.push(items.slice(i, i + size));",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、i から最後までを切り出します。",
+          "speech": "エーは、アイから最後までを切り出します。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、終わりが size のままなので、i が 3 のとき空になります。",
+          "speech": "ビーは、終わりがサイズのままなので、アイがさんのとき空になります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、i から i + size の手前までなので、size 冊です。",
+          "speech": "シーは、アイからアイ たす サイズの手前までなので、サイズ冊です。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
