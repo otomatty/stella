@@ -3173,7 +3173,7 @@
       "ref": "SRC-claude-docs-strict-tool-use-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
       "quoteHash": "12f7b95e33e8a0c7b8225035ea9bdd0870d0e6221adaf1575040b7ea9ad55c73",
-      "checkedAt": "2026-12-07T11:24:03.511Z",
+      "checkedAt": "2026-12-07T11:33:03.213Z",
       "method": "browser",
       "result": "found"
     },
@@ -3197,7 +3197,7 @@
       "ref": "SRC-claude-docs-structured-combined-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "336ca847c32ae85bf059af17c8ca3933f197b37a711ee670d9486b516527243f",
-      "checkedAt": "2026-12-07T11:28:42.174Z",
+      "checkedAt": "2026-12-07T11:33:03.391Z",
       "method": "browser",
       "result": "found"
     },
@@ -3205,7 +3205,15 @@
       "ref": "SRC-claude-docs-structured-combined-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "4eea33caa5612212cfdcb5f8976bb2b76df26589c01ea8a6fd14ae3f46ee1e87",
-      "checkedAt": "2026-12-07T11:28:42.174Z",
+      "checkedAt": "2026-12-07T11:33:03.391Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-structured-combined-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "quoteHash": "4ff0fe22a43c038f622269b5927449bc19f23121961f8450cb9dacaddef33a72",
+      "checkedAt": "2026-12-07T11:33:03.388Z",
       "method": "browser",
       "result": "found"
     },
@@ -3213,7 +3221,7 @@
       "ref": "SRC-claude-docs-structured-combined-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "bfdbfedbac6f8a2562710fd7aed1d7069c263fee44a44425dee04a8fa85ddd40",
-      "checkedAt": "2026-12-07T11:28:42.174Z",
+      "checkedAt": "2026-12-07T11:33:03.390Z",
       "method": "browser",
       "result": "found"
     },
@@ -3221,7 +3229,15 @@
       "ref": "SRC-claude-docs-structured-combined-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
       "quoteHash": "ccede67e4fa093bb2ee54fdb84439e35f73c96236fb59997f6045eb882c09c41",
-      "checkedAt": "2026-12-07T11:28:42.173Z",
+      "checkedAt": "2026-12-07T11:33:03.387Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-structured-considerations-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "quoteHash": "2cb8ef0d8cbfebfa49b263165418c4c0b38c1071eeb8a2fae3645f967c22102a",
+      "checkedAt": "2026-12-07T11:33:03.387Z",
       "method": "browser",
       "result": "found"
     },
@@ -15436,8 +15452,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m3-prompt-and-output/l3-grounded-answers/t3-citations/video.json",
       "scene": "answer",
-      "contentHash": "9ee1d0f63127b2690185fbf8a1f52a565d9cfb74c7bcea24f81418b42a461fed",
-      "checkedAt": "2026-12-07T10:45:45.595Z",
+      "contentHash": "05827207d3ff2e91ed0277acb04c835aad9526ac63882c02454b5a65706600da",
+      "checkedAt": "2026-12-07T11:32:47.574Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -15454,8 +15470,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m3-prompt-and-output/l3-grounded-answers/t3-citations/video.json",
       "scene": "quiz",
-      "contentHash": "a5db50d27cfe65708d3969b697170877f28725c44437b231c482057d4b492c04",
-      "checkedAt": "2026-12-07T10:45:31.596Z",
+      "contentHash": "55fb8dee0cab3b8982f97918365251a1a149de7a981d729e30125e9f51b6b833",
+      "checkedAt": "2026-12-07T11:32:37.352Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -15472,8 +15488,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m3-prompt-and-output/l3-grounded-answers/t3-citations/video.json",
       "scene": "trace",
-      "contentHash": "b368d2fd1a0836b4a93719d2572540c8599fb1b965d6d6c9284045796080a173",
-      "checkedAt": "2026-12-07T10:45:13.088Z",
+      "contentHash": "cdd654ff61cfde053292861fc84d6c347023c58499200ec5556857c8e733c77e",
+      "checkedAt": "2026-12-07T11:32:08.168Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -15481,8 +15497,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m3-prompt-and-output/l3-grounded-answers/t3-citations/video.json",
       "scene": "units",
-      "contentHash": "bed8a2b9bcc4ac938b687028e7d9f795faa03cdac3902caea911ade4e7cf4fe4",
-      "checkedAt": "2026-12-07T10:45:23.989Z",
+      "contentHash": "7d27294e63fd5273ea1708385cbcddca4e75960b59d0fb6bd5a68f810402b119",
+      "checkedAt": "2026-12-07T11:32:30.105Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -15990,8 +16006,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m4-tools/l2-tool-design/t5-format-or-strict/video.json",
       "scene": "ask",
-      "contentHash": "2d0838164cb7b20a514e881cd1c836414811cc4f257e67115556d5bd00b8f043",
-      "checkedAt": "2026-12-07T11:28:42.386Z",
+      "contentHash": "64287f4471f70c3283a390e838831c9aa5e1d975c1f7fc1e31ec18b986d97901",
+      "checkedAt": "2026-12-07T11:33:03.520Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -15999,26 +16015,17 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m4-tools/l2-tool-design/t5-format-or-strict/video.json",
       "scene": "place",
-      "contentHash": "cefd0def1501f5e5adbce4f290e056d30bb5efe92f646b16a7c53a42a6b9ae62",
-      "checkedAt": "2026-12-07T11:28:49.285Z",
+      "contentHash": "f8732e845f3b2cb9afeec78e3bc8a65c8ad3ec5a7c211e8c8be036c132ee7c89",
+      "checkedAt": "2026-12-07T11:33:09.893Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "応答には、tool_use ブロックと、text ブロックが入ります。（画面の「tool_use の input」「text の本文」を含む）",
-          "reason": "sources と previousSources の引用に、応答が tool_use ブロックと text ブロックで構成されるという記述がない。"
-        },
-        {
-          "claim": "スキーマの決まりは、どちらも同じです。（画面の「同じスキーマの決まり」を含む）",
-          "reason": "sources と previousSources の引用に、output_config.format と strict: true でスキーマの決まりが同じであるという記述がない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m4-tools/l2-tool-design/t5-format-or-strict/video.json",
       "scene": "quiz",
-      "contentHash": "322084d3f1132d85475f923f252b4db8508d371f96d4009fdefa3f6c9ba8bb09",
-      "checkedAt": "2026-12-07T11:29:02.547Z",
+      "contentHash": "51abedbc22e3031611f3482c220071e8649f6c1a36b4ac92ba06ce94874b23fa",
+      "checkedAt": "2026-12-07T11:33:21.198Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
