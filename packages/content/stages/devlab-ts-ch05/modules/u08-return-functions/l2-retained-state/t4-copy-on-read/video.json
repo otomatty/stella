@@ -9,7 +9,7 @@
     "leaveOut": ["配列の要素がオブジェクトの場合"]
   },
   "summary": [
-    "forPrint は記録から新しい配列を作ります。",
+    "印刷用には、記録から作った新しい配列を返します。",
     "控えを追加したあとも、今日の記録は変わりません。"
   ],
   "scenes": [
@@ -440,6 +440,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "d11b217897d6dd114d385d71c9edf2e08c64f78de2bc2d7d980b7555f4769d1a"
+    "sayHash": "e523e60b7c13d143a91de8fd3b1b9855594088bfdab3c2e6912c5d9eb24f0da9"
   }
 }
