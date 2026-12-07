@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-record, SRC-typescriptbook-statements-for-of, SRC-mdn-api-console-log-20261205, SRC-typescriptbook-values-types-variables-union, SRC-mdn-js-for-20261204, SRC-typescriptbook-values-types-variables-let-and-const]
+sourceRefs: [SRC-typescriptbook-type-reuse-utility-types-record, SRC-typescriptbook-statements-for-of, SRC-mdn-api-console-log-20261205, SRC-typescriptbook-values-types-variables-union, SRC-mdn-js-for-20261204, SRC-typescriptbook-values-types-variables-let-and-const, SRC-mdn-js-increment-20261207, SRC-mdn-js-nullish-coalescing-20261203, SRC-mdn-js-property-accessors]
 id: 5-1-2
 title: キーごとに数える
 takeaway: "全ジャンルを 0 で用意した Record に counts[genre]++ と書くと、ジャンルごとの数を増やせます。"

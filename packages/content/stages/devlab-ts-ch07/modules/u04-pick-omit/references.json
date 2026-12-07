@@ -78,7 +78,8 @@
         "SRC-typescriptbook-values-types-variables-intersection",
         "SRC-typescriptbook-type-reuse-utility-types-pick",
         "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
-        "SRC-typescriptbook-values-types-variables-object-object-literal"
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-values-types-variables-union"
       ],
       "usedFor": "スライドと絵コンテで参照。Pick で取り出した型の後ろに & で項目を足す書き方の根拠。",
       "authorship": "original",

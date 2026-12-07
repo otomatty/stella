@@ -9778,6 +9778,23 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "SRC-mdn-js-increment-20261207",
+      "title": "Increment (++)",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Increment",
+      "section": "Description",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-07",
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

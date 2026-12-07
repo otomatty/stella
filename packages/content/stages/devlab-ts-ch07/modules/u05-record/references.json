@@ -23,7 +23,10 @@
         "SRC-mdn-api-console-log-20261205",
         "SRC-typescriptbook-values-types-variables-union",
         "SRC-mdn-js-for-20261204",
-        "SRC-typescriptbook-values-types-variables-let-and-const"
+        "SRC-typescriptbook-values-types-variables-let-and-const",
+        "SRC-mdn-js-increment-20261207",
+        "SRC-mdn-js-nullish-coalescing-20261203",
+        "SRC-mdn-js-property-accessors"
       ],
       "usedFor": "スライドと絵コンテで参照。全ジャンルを 0 で用意した Record に counts[genre]++ と書いて数える方法の根拠。",
       "authorship": "original",
@@ -81,7 +84,7 @@
         "SRC-typescriptbook-values-types-variables-object-index-signature",
         "SRC-typescriptbook-values-types-variables-object-optional-chaining"
       ],
-      "usedFor": "スライドと絵コンテで参照。Record<string, number> がインデックスシグネチャと同じ形で、無いキーを読むと number | undefined になる根拠。",
+      "usedFor": "スライドと絵コンテで参照。Record<string, number> がインデックス型と同じ形で、無いキーを読むと number | undefined になる根拠。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

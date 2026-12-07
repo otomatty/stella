@@ -182,8 +182,8 @@
           "quote": "object型Tに存在しないプロパティーキーを指定するとコンパイルエラーになります。"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-intersection",
-          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
         }
       ],
       "code": [

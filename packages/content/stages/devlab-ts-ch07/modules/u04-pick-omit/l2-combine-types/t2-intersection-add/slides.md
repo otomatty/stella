@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-intersection, SRC-typescriptbook-type-reuse-utility-types-pick, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-object-object-literal]
+sourceRefs: [SRC-typescriptbook-values-types-variables-intersection, SRC-typescriptbook-type-reuse-utility-types-pick, SRC-typescriptbook-values-types-variables-object-properties-of-objects, SRC-typescriptbook-values-types-variables-object-object-literal, SRC-typescriptbook-values-types-variables-union]
 id: 4-2-2
 title: 項目を足す
 takeaway: "Pick で取り出した型の後ろに & で別の型をつなぐと、項目を足した型になります。"

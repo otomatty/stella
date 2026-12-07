@@ -64,6 +64,10 @@
         {
           "ref": "SRC-mdn-js-for-20261204",
           "quote": "Generally used to update or increment the counter variable."
+        },
+        {
+          "ref": "SRC-mdn-js-increment-20261207",
+          "quote": "The increment (++) operator increments (adds one to) its operand and returns the value before or after the increment, depending on where the operator is placed."
         }
       ],
       "beats": [
@@ -105,8 +109,8 @@
           "quote": "The console.log() static method outputs a message to the console."
         },
         {
-          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
-          "quote": "Recordのキーが\"firstName\" | \"lastName\"のようなリテラル型だけで構成される場合は、noUncheckedIndexedAccessの設定にかかわらず、この問題は発生しません。"
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
         },
         {
           "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
@@ -145,8 +149,8 @@
           "quote": "キーが限定されているため、存在しないキーへのアクセスはコンパイルエラーになるからです。"
         },
         {
-          "ref": "SRC-mdn-js-for-20261204",
-          "quote": "Generally used to update or increment the counter variable."
+          "ref": "SRC-mdn-js-increment-20261207",
+          "quote": "The increment (++) operator increments (adds one to) its operand and returns the value before or after the increment, depending on where the operator is placed."
         }
       ],
       "code": [
@@ -179,16 +183,16 @@
       "title": "数を増やす行の答え",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
-          "quote": "キーが限定されているため、存在しないキーへのアクセスはコンパイルエラーになるからです。"
-        },
-        {
           "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
           "quote": "x = 2; // 再代入ができる"
         },
         {
-          "ref": "SRC-mdn-js-for-20261204",
-          "quote": "Generally used to update or increment the counter variable."
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "アクセスするプロパティの識別子名です。"
+        },
+        {
+          "ref": "SRC-mdn-js-property-accessors",
+          "quote": "プロパティ名に評価される式を渡すと、そのプロパティ名を直接渡した場合と同じ結果になります。"
         }
       ],
       "code": [

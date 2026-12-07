@@ -28,9 +28,9 @@ header: "開発ラボG 課題 第1部"
 
 Record<string, number> から無い名前を読むと number | undefined になるので、?? 0 で 0 回として扱えます。
 
-Record<string, number> は、インデックスシグネチャ { [name: string]: number } と同じ意味の型です。
+Record<string, number> は、インデックス型 { [name: string]: number } と同じ意味の型です。
 
-<!-- ノート: 02章のインデックスシグネチャと同じ形です。無い名前を読むと undefined になります。 -->
+<!-- ノート: 02章のインデックス型と同じ形です。無い名前を読むと undefined になります。 -->
 
 ---
 
