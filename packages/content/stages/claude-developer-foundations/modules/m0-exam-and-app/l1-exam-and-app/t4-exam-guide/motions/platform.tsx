@@ -2,18 +2,13 @@
 // 0 「API の仕様は、Claude Developer Platform で確かめます。」窓が出て、上に札。
 // 1 「機能を探すときは、Features overview を開きます。」左の「Features overview」を囲み、右に機能の一覧の枠。
 // 2 「該当のページを開いたら、条件と制限を読みます。」右の枠に「条件」「制限」の札。
-// 3 「リクエストの形なら、Using the Messages API です。」左の 2 つ目を囲み、右が「リクエストの形」に変わる。
+// 3 「リクエストの形なら、Messages API です。」左の 2 つ目を囲み、右が「リクエストの形」に変わる。
 import type { MotionProps } from "../../../../../../../remotion/motions";
 import { DocWindow } from "./lib/docs";
 import { Chip, colors, Txt } from "./lib/parts";
 import { progress, Stage, useBeats } from "./lib/shared";
 
-const SIDE = [
-  "Features overview",
-  "Using the Messages API",
-  "Stop reasons and fallback",
-  "Model capabilities",
-];
+const SIDE = ["Features overview", "Messages API"];
 
 export default function Platform({ beats }: MotionProps) {
   const at = useBeats(beats, [4.6, 3.6, 3.8, 4.2]);
@@ -78,7 +73,7 @@ export default function Platform({ beats }: MotionProps) {
         </g>
         <g opacity={second}>
           <Txt x={50} y={90} size={50} anchor="start">
-            Using the Messages API
+            Messages API
           </Txt>
           <rect x={50} y={150} width={900} height={170} rx={16} fill={colors.soft} />
           <Txt x={90} y={250} size={42} anchor="start" color={colors.violet}>

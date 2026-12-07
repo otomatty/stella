@@ -3,7 +3,7 @@ import { Appear } from "./shared";
 
 export const QUESTION = "結果の使い方は？";
 export const CASE_LINES = [
-  "合格で、換算スコアは 735 でした。",
+  "合格で、スケールスコアは 735 でした。",
   "分野ごとの正答率は、",
   "評価が 60%、ツールが 80% です。",
 ];
@@ -29,6 +29,6 @@ export function Question({ amount = 1 }: { amount?: number }) {
 
 export const OPTIONS = [
   { id: "A", lines: ["735 を正答率と読み、", "間違えた問題数を数える"] },
-  { id: "B", lines: ["換算スコアで合否を確かめ、", "評価の分野を復習する"] },
+  { id: "B", lines: ["スケールスコアで合否を確かめ、", "評価の分野を復習する"] },
   { id: "C", lines: ["評価の正答率が低いので、", "不合格だったと判断する"] },
 ];

@@ -1,7 +1,7 @@
 // 文と動きの対応 (本番の問題の形)
 // 0 「本番の問題は、アプリで起きたことと、直したいことから始まります。」青い「場面」の帯。
 // 1 「その下に、問いと、いくつかの対応の選択肢が並びます。」「問い」の帯と A〜D の選択肢。
-// 2 「選択肢は、どれも見覚えのある対応ばかりです。」選択肢をピンクの枠で囲む。
+// 2 「選ぶ解答の数は、問題ごとに書かれています。」選択肢をピンクの枠で囲む。
 // 3 「だから、場面の条件に合うかどうかを見て選びます。」場面の帯をピンクの枠で囲み、選択肢へ矢印。
 import type { MotionProps } from "../../../../../../../remotion/motions";
 import { Arrow, Card, colors, Lines, Ring, Txt } from "./lib/parts";
@@ -47,7 +47,7 @@ export default function Sheet({ beats }: MotionProps) {
           <Txt x={-110} y={11} size={32} color="white">
             {id}
           </Txt>
-          <Lines lines={["見覚えの", "ある対応"]} x={30} size={32} />
+          <Lines lines={["選ぶ解答の", "数は問題ごと"]} x={30} size={32} />
         </Appear>
       ))}
       <Ring x={960} y={300} w={1380} h={200} amount={ring3} />

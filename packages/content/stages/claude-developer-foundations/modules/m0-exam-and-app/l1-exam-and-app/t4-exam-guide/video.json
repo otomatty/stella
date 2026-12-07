@@ -56,7 +56,7 @@
       "sources": [
         {
           "ref": "SRC-claude-developer-guide-v11-ja-20261126",
-          "quote": "試験のブループリントは、測定する出題分野とスキル、および試験における各分野のおおよその配点比率を定めています。"
+          "quote": "1 エージェントとワークフロー 17% 2 アプリケーションと統合 20% 3 Claude Code 8% 4 評価、テスト、デバッグ 10%"
         },
         {
           "ref": "SRC-claude-four-certs-20261031",
@@ -64,7 +64,7 @@
         },
         {
           "ref": "SRC-claude-developer-guide-v11-ja-20261126",
-          "quote": "アプリケーションと統合（20%）"
+          "quote": "5 モデルの選択と最適化 12% 6 プロンプトとコンテキストのエンジニアリング 15% 7 セキュリティと安全性 8% 8 ツールとMCP 10%"
         }
       ],
       "beats": [
@@ -119,7 +119,7 @@
           "say": "該当のページを開いたら、条件と制限を読みます。"
         },
         {
-          "say": "リクエストの形なら、Using the Messages API です。",
+          "say": "リクエストの形なら、Messages API の資料です。",
           "pause": 1
         }
       ]
@@ -170,7 +170,7 @@
       "sources": [
         {
           "ref": "SRC-claude-docs-messages-20261031",
-          "quote": "Request patterns for the Messages API: a basic request, multi-turn conversations, mid-conversation system messages, prefill and its alternatives, and images."
+          "quote": "Using the Messages API"
         }
       ],
       "beats": [
@@ -191,7 +191,7 @@
       "sources": [
         {
           "ref": "SRC-claude-docs-messages-20261031",
-          "quote": "Request patterns for the Messages API: a basic request, multi-turn conversations, mid-conversation system messages, prefill and its alternatives, and images."
+          "quote": "Using the Messages API"
         },
         {
           "ref": "SRC-claude-developer-guide-v11-ja-20261126",
@@ -221,6 +221,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "0477d6c732b5c7fc236bfac76650f15a6a2b0338140f0413b23b95d316c9f92f"
+    "sayHash": "4b680510c868fd62c4577d84f07665503b2c64f56a0de35d13b9cce83d68524a"
   }
 }

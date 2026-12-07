@@ -202,6 +202,22 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-code-memory-20261031",
+      "url": "https://code.claude.com/docs/en/memory",
+      "quoteHash": "8bfb9e2b2e15fb9cdd3cec6b622ef9d10e70c73a138290c48c0e1825343d82b5",
+      "checkedAt": "2026-12-07T10:17:43.222Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-code-memory-20261031",
+      "url": "https://code.claude.com/docs/en/memory",
+      "quoteHash": "a74fd5a46fbd57cb7539893b61b71da834986f319de36b593e31cd499fa5f769",
+      "checkedAt": "2026-12-07T10:17:43.226Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-developer-guide-v11-ja-20261126",
       "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946795/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7_Japanese.pdf",
       "quoteHash": "0476fafdee04a3767374522f41edf5a8c249dc5f982c2c744cd95316d5e1fe77",
@@ -525,7 +541,7 @@
       "ref": "SRC-claude-docs-app-system-prompts-20261126",
       "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/overview",
       "quoteHash": "7ff8ea8e3634b2989b56610333359be812f867beb79b2812fd1ce4118eeca62a",
-      "checkedAt": "2026-12-07T10:10:35.387Z",
+      "checkedAt": "2026-12-07T10:17:42.363Z",
       "method": "browser",
       "result": "found"
     },
@@ -533,7 +549,7 @@
       "ref": "SRC-claude-docs-app-system-prompts-20261126",
       "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/overview",
       "quoteHash": "b855da153cd6bd6b9a204c4bb2fa675dd402a67a8c2f639067c90f25e27f7aaa",
-      "checkedAt": "2026-12-07T10:10:35.387Z",
+      "checkedAt": "2026-12-07T10:17:42.362Z",
       "method": "browser",
       "result": "found"
     },
@@ -1445,7 +1461,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "38bacb67e391ee985d05d3d71e567d8f02e036e08fb60b48a9ef2a8782684fb5",
-      "checkedAt": "2026-12-07T10:12:33.088Z",
+      "checkedAt": "2026-12-07T10:17:42.882Z",
       "method": "browser",
       "result": "found"
     },
@@ -1541,7 +1557,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "bc771bd8f630fe1907fecc89260bd96dd0b0b9664927ad60728690b2945e95cf",
-      "checkedAt": "2026-12-07T10:12:33.087Z",
+      "checkedAt": "2026-12-07T10:13:35.457Z",
       "method": "browser",
       "result": "found"
     },
@@ -1549,7 +1565,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "cee5d25bbc15869ba5f72d9c395fc41ff11104a3074b2bf16d1d758363eb5b9b",
-      "checkedAt": "2026-12-07T10:12:33.080Z",
+      "checkedAt": "2026-12-07T10:17:42.883Z",
       "method": "browser",
       "result": "found"
     },
@@ -1581,7 +1597,7 @@
       "ref": "SRC-claude-docs-messages-system-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "8e7e190cb638cf8f7a7dda0b07d801365a4bda4b5801395594293e8dfe42ce4a",
-      "checkedAt": "2026-12-07T10:10:35.654Z",
+      "checkedAt": "2026-12-07T10:17:42.882Z",
       "method": "browser",
       "result": "found"
     },
@@ -1589,7 +1605,7 @@
       "ref": "SRC-claude-docs-messages-system-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "ce7ef25009e6b77d671d8b44ef5f11a9883cb63c7da1cf4caf4ab37f6d5fbe6d",
-      "checkedAt": "2026-12-07T10:07:04.284Z",
+      "checkedAt": "2026-12-07T10:17:42.882Z",
       "method": "browser",
       "result": "found"
     },
@@ -1780,6 +1796,30 @@
     {
       "ref": "SRC-claude-docs-prompting-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "quoteHash": "65f941680851be1d786dce19ce72ab98154c0c6cf94ceb59a7678c0b139b58d9",
+      "checkedAt": "2026-12-07T10:16:18.269Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-prompting-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "quoteHash": "794884f0a54409a8481f2ba0de1b31e45a99504531fcc5335a5039c3985b88ba",
+      "checkedAt": "2026-12-07T10:16:18.271Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-prompting-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "quoteHash": "89eb0b171b035193acc59617270ea5d0637ab61170adcd3d4b74852c5d625897",
+      "checkedAt": "2026-12-07T10:16:18.270Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-prompting-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "quoteHash": "c367a994ca48862fbad9fabfd8341e69cf048eb8c83a3cb77f4d0dd29bbdd5c9",
       "checkedAt": "2026-11-30T06:25:35.489Z",
       "method": "browser",
@@ -1789,7 +1829,23 @@
       "ref": "SRC-claude-docs-prompting-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
       "quoteHash": "cc9426105d7d9f4402db998efdeb2536b9474d2db956e37820bc5c4bd570ede5",
-      "checkedAt": "2026-11-30T06:25:35.488Z",
+      "checkedAt": "2026-12-07T10:16:18.262Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-prompting-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "quoteHash": "d124425b5c81c2317e40802169f3341e837e8289726e5f53109f8640f7ff405d",
+      "checkedAt": "2026-12-07T10:16:18.265Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-prompting-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "quoteHash": "ddfb3a76330402ba5f35714ea80ff5f47ed4bb6d13ef0cd64ae4c0f7b4872ef5",
+      "checkedAt": "2026-12-07T10:16:18.265Z",
       "method": "browser",
       "result": "found"
     },
@@ -13372,6 +13428,15 @@
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t3-append-only-history/video.json",
+      "scene": "answer",
+      "contentHash": "b5ca1984433f187ecbf9025af4b8211c5788334a2be83f8e131e39a62374d30a",
+      "checkedAt": "2026-12-07T10:13:20.064Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t3-append-only-history/video.json",
       "scene": "append-code",
       "contentHash": "3b4eb38ad2fe088dd3010a9b229a18a8ba06176b7deaf183ae0e664dbaeb6f5a",
       "checkedAt": "2026-12-07T10:12:40.828Z",
@@ -13399,9 +13464,167 @@
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t3-append-only-history/video.json",
+      "scene": "quiz",
+      "contentHash": "e6e68812d572fda2f7e9ad9317a6e74ac96218144349b6dd0f866f100d00269e",
+      "checkedAt": "2026-12-07T10:13:12.479Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t3-append-only-history/video.json",
       "scene": "rewrite",
       "contentHash": "23943f2bae6a327291fcda81aa642a36b26f596c5434d3e5c4ce808c82f96ae3",
       "checkedAt": "2026-12-07T10:12:52.871Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t4-one-conversation-per-task/video.json",
+      "scene": "answer",
+      "contentHash": "8a72c6ed76d0a67b9fb044fc5503fc5269239efdd7b9091600d5993d364a754f",
+      "checkedAt": "2026-12-07T10:16:07.929Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t4-one-conversation-per-task/video.json",
+      "scene": "by-conversation",
+      "contentHash": "059dfbc54541bec97f1f0d062d105890df14828b173e11743aec29bf35b422ea",
+      "checkedAt": "2026-12-07T10:14:37.872Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t4-one-conversation-per-task/video.json",
+      "scene": "by-user",
+      "contentHash": "cf18623bb84cf68b666d4112cad7e8307594d2ccffcb55e94ba07f30ff2143d9",
+      "checkedAt": "2026-12-07T10:13:43.066Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t4-one-conversation-per-task/video.json",
+      "scene": "check",
+      "contentHash": "f4ef4f6ada5355f28a12b7438f763d6387a79cd45b442f67c49d5fc3a009a389",
+      "checkedAt": "2026-12-07T10:15:40.733Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t4-one-conversation-per-task/video.json",
+      "scene": "quiz",
+      "contentHash": "ad379af1543236663d226486649a6f9c7d9f320f0f12ed38121d76fad41580dc",
+      "checkedAt": "2026-12-07T10:15:47.871Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t4-one-conversation-per-task/video.json",
+      "scene": "two-tabs",
+      "contentHash": "f4e7fea937284450d3b61ec1947d52ce242f07c5bb2983c9c4b0667d82663a28",
+      "checkedAt": "2026-12-07T10:13:35.530Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t5-instructions-by-surface/video.json",
+      "scene": "api-no-file",
+      "contentHash": "a2d8a2a57d5ee9891da51ccba285898c0e5e0695ba41f78aa9a111e85c3e718b",
+      "checkedAt": "2026-12-07T10:18:05.280Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t5-instructions-by-surface/video.json",
+      "scene": "move",
+      "contentHash": "7341c327f503213d5c8052ecd6bd824ac1adbdbfde02c0f5f85495f72c4475a9",
+      "checkedAt": "2026-12-07T10:18:15.604Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t5-instructions-by-surface/video.json",
+      "scene": "quiz",
+      "contentHash": "8514647223380e6c531078fe57b0302ca49cc5e0973fb53d34b556faae15f1b2",
+      "checkedAt": "2026-12-07T10:18:28.335Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t5-instructions-by-surface/video.json",
+      "scene": "rule-works",
+      "contentHash": "591392001e958a2c1b12707e2b0f30cb96ba624bd02b28de945a4795f874fafb",
+      "checkedAt": "2026-12-07T10:17:43.342Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t5-instructions-by-surface/video.json",
+      "scene": "three-paths",
+      "contentHash": "f86061bf79257ea5d6fbdc2b7da42ae9a3eda1aa10127b684c8659e4066c1e00",
+      "checkedAt": "2026-12-07T10:17:49.861Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "claude.ai では、アプリが会話の開始時に、指示を付けます。（画面表示「claude.ai」「アプリの指示」）",
+          "reason": "引用「use a system prompt at the start of every conversation」および「These updates do not apply to the Claude API.」には主語がなく、claude.aiやアプリが会話開始時に指示を付けることの裏付けがない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m3-prompt-and-output/l1-prompting/t1-be-specific/video.json",
+      "scene": "answer",
+      "contentHash": "283132e107cc2a35c14901b20be547de28d656a08f93f0364a52268da0423e9b",
+      "checkedAt": "2026-12-07T10:16:59.830Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m3-prompt-and-output/l1-prompting/t1-be-specific/video.json",
+      "scene": "colleague",
+      "contentHash": "2e1dbc794216682f41c7f9563a16884009fce63e67e0eef620e5ba1a8ce927be",
+      "checkedAt": "2026-12-07T10:16:43.644Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m3-prompt-and-output/l1-prompting/t1-be-specific/video.json",
+      "scene": "compare",
+      "contentHash": "5d38c035b520c2e6549824282f137a1b4eb165ed0554c6f0f549aef3511e48ad",
+      "checkedAt": "2026-12-07T10:16:30.617Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m3-prompt-and-output/l1-prompting/t1-be-specific/video.json",
+      "scene": "quiz",
+      "contentHash": "c9accabe5b6b3d01508d72012dc86b8b83d3093a606986b6a905f76527ae10dc",
+      "checkedAt": "2026-12-07T10:16:52.335Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m3-prompt-and-output/l1-prompting/t1-be-specific/video.json",
+      "scene": "situation",
+      "contentHash": "931a31cfc333a735699a7cfa20787dd0457c64849a86e17ec273304a50338328",
+      "checkedAt": "2026-12-07T10:16:18.358Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

@@ -8,7 +8,7 @@ import { DocWindow } from "./lib/docs";
 import { Arrow, Card, Chip, colors, Txt } from "./lib/parts";
 import { progress, Stage, useBeats } from "./lib/shared";
 
-const SIDE = ["Overview", "Agent SDK", "Quickstart", "Hooks"];
+const SIDE = ["Overview", "Agent SDK"];
 
 export default function Sdk({ beats }: MotionProps) {
   const at = useBeats(beats, [5.2, 4.6, 5.0, 4.4]);
