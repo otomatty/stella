@@ -277,7 +277,7 @@
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
-          "quote": "const array1: number[]"
+          "quote": "const array1 = [1, 2, 3]; const array1: number[] const array2 = [1, 2, 3] as const; const array2: readonly [1, 2, 3]"
         },
         {
           "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
@@ -289,8 +289,8 @@
           "say": "const で宣言した文字列は、その値だけの型になります。"
         },
         {
-          "say": "as const のない配列は、number の配列の型になります。",
-          "speech": "アズ コンストのない配列は、ナンバーの配列の型になります。"
+          "say": "as const を付けない数の配列は、number の配列の型になります。",
+          "speech": "アズ コンストを付けない数の配列は、ナンバーの配列の型になります。"
         },
         {
           "say": "typeof は、定数が持つ型をそのまま取り出します。"
