@@ -3069,7 +3069,7 @@
       "ref": "SRC-mdn-js-nullish-coalescing-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
       "quoteHash": "dc217dc90e4eb9845e68819d91c84712e6fefd91d2cc23cc9e062c7484dc165c",
-      "checkedAt": "2026-12-07T16:03:19.397Z",
+      "checkedAt": "2026-12-07T16:10:51.939Z",
       "method": "browser",
       "result": "found"
     },
@@ -5613,7 +5613,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "4a5b61bfdb43630d5afff906b3b16cbfe0d9670aa2baecbda69088dc0348587a",
-      "checkedAt": "2026-12-07T16:07:47.523Z",
+      "checkedAt": "2026-12-07T16:10:55.418Z",
       "method": "browser",
       "result": "found"
     },
@@ -6645,7 +6645,7 @@
       "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
       "url": "https://typescriptbook.jp/reference/tsconfig/strictnullchecks",
       "quoteHash": "88f82dfc04eac38db061dd20a87ab25c3fe9837aae160eeec750de1269efe56e",
-      "checkedAt": "2026-12-07T16:03:19.525Z",
+      "checkedAt": "2026-12-07T16:10:55.350Z",
       "method": "browser",
       "result": "found"
     },
@@ -8901,7 +8901,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "2aaed8584bb2b6f85cc51e2ca11aa2af5c5f69b05ddc19b514128546bd284d28",
-      "checkedAt": "2026-12-07T16:03:16.971Z",
+      "checkedAt": "2026-12-07T16:10:52.458Z",
       "method": "browser",
       "result": "found"
     },
@@ -8965,7 +8965,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "c8d1899dcc698b41a58b1741ee36dafa9373b86ce14f0b04ce5476fd142c76dd",
-      "checkedAt": "2026-12-07T16:03:16.971Z",
+      "checkedAt": "2026-12-07T16:10:52.458Z",
       "method": "browser",
       "result": "found"
     },
@@ -8973,7 +8973,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "cb9b8343f9eb84a644f10ba7845a5828cc0778c9cbb228c60bc518c6cd10ea18",
-      "checkedAt": "2026-12-07T16:03:16.971Z",
+      "checkedAt": "2026-12-07T16:10:52.458Z",
       "method": "browser",
       "result": "found"
     },
@@ -8989,7 +8989,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "e77f93173458c22fc8c0ad1be176ae2acf70ea1aa4b012c3e4a6c790edb55fc1",
-      "checkedAt": "2026-12-07T16:03:16.971Z",
+      "checkedAt": "2026-12-07T16:10:52.458Z",
       "method": "browser",
       "result": "found"
     },
@@ -9029,7 +9029,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
       "url": "https://typescriptbook.jp/reference/values-types-variables/undefined-vs-null",
       "quoteHash": "0d6e6bd24746e3adb9132e241bd91db92b44fbebb084d0cb3a8c3cbda1b2a0ed",
-      "checkedAt": "2026-12-07T16:03:17.364Z",
+      "checkedAt": "2026-12-07T16:10:52.599Z",
       "method": "browser",
       "result": "found"
     },
@@ -9636,6 +9636,14 @@
     {
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+      "quoteHash": "538f34a50982fad21ae91ef896c3d8ae12eb6762cbb330cd4a8021d0253e96e8",
+      "checkedAt": "2026-12-07T16:10:52.258Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "5702d428c094589c233dd73ace8433b2e9572972f8bcc18d62c874a0cd8d2ff1",
       "checkedAt": "2026-12-07T15:54:32.813Z",
       "method": "browser",
@@ -9669,7 +9677,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "7dc238fadaa5dafda83592d5d47270aacd269d804e60a4d444887bdf31acec0f",
-      "checkedAt": "2026-12-07T15:54:32.822Z",
+      "checkedAt": "2026-12-07T16:10:52.258Z",
       "method": "browser",
       "result": "found"
     },
@@ -9717,7 +9725,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "fe660dc13fd829a1f5c19c4baa8b9553d215e312cc7602c5561ade2dec474c2b",
-      "checkedAt": "2026-12-07T16:03:16.810Z",
+      "checkedAt": "2026-12-07T16:10:52.256Z",
       "method": "browser",
       "result": "found"
     },
@@ -28321,14 +28329,14 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u07-type-constraints/l1-constrain-variables/t3-object-constraint/video.json",
       "scene": "object-limit",
-      "contentHash": "41f6c2b81b239fbf2063713e92d9d5e54d08a1341421d89be896860ee7c4a75d",
-      "checkedAt": "2026-12-07T16:00:57.014Z",
+      "contentHash": "3f33406f3320088606b6ba5111eff1a8a9de13e43cec97b1c8786443b02d59bd",
+      "checkedAt": "2026-12-07T16:10:30.989Z",
       "model": "gemini-4-neon",
       "result": "failed",
       "unsupported": [
         {
-          "claim": "型変数 T の後ろに extends object と書くことで T がオブジェクトに限られ、7 のような値は渡せない",
-          "reason": "引用には extends キーワードで型 T を特定の型に限定できることとオブジェクトリテラルの例はあるが、object 型や extends object でオブジェクトに限定できること、数値が渡せなくなることは記載されていない。"
+          "claim": "型変数 T の後ろに extends object と書くことで、T はオブジェクトに限られる",
+          "reason": "引用には extends キーワードを用いて型 T を特定の型に限定できることしか書かれておらず、object 型を指定することでオブジェクトに限られることの裏付けがない。"
         }
       ]
     },
