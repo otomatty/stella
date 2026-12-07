@@ -7,75 +7,45 @@
     "leaveOut": ["利用時間が六十分を超える場合"]
   },
   "summary": [
-    "useMinutes は使った分数を今の合計に足します。",
+    "受け取った分数を、今の合計に足します。",
     "minutesLeft は 60 からその時点の合計を引きます。"
   ],
   "scenes": [
     {
-      "id": "reading-seat-record",
-      "kind": "code",
+      "id": "remaining-time-wish",
+      "kind": "motion",
       "role": "example",
-      "title": "同じ閲覧席の記録",
+      "title": "残りの時間を案内したい",
+      "motion": "local:minutes-wish-story",
       "sources": [
         {
           "ref": "SRC-typescriptbook-object-oriented-class-methods",
           "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
-        },
-        {
-          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
-          "quote": "JavaScript classes are instantiated with the new operator."
-        },
-        {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
         }
       ],
-      "code": [
-        "const session = new ReadingSession();",
-        "session.useMinutes(15);",
-        "session.useMinutes(10);",
-        "session.minutesLeft();"
-      ],
-      "show": true,
       "beats": [
         {
-          "say": "閲覧席を使った時間を、一つの記録にまとめます。",
-          "part": {
-            "line": 0,
-            "text": "session"
-          }
+          "say": "閲覧席は、一人 60 分まで使えます。",
+          "speech": "閲覧席は、一人ろくじゅっぷんまで使えます。"
         },
         {
-          "say": "先に使った 15 分を記録します。",
-          "speech": "先に使ったじゅうごふんを記録します。",
-          "part": {
-            "line": 1,
-            "text": "15"
-          }
+          "say": "先に 15 分、続けて 10 分使いました。",
+          "speech": "先にじゅうごふん、続けてじゅっぷん使いました。"
         },
         {
-          "say": "続けて使った 10 分も、同じ記録に足します。",
-          "speech": "続けて使ったじゅっぷんも、同じ記録に足します。",
-          "part": {
-            "line": 2,
-            "text": "10"
-          }
+          "say": "受付で、残りの時間を案内したいと思います。"
         },
         {
-          "say": "受付では、60 分の枠の残りを案内します。",
-          "speech": "受付では、ろくじゅっぷんの枠の残りを案内します。",
-          "part": {
-            "line": 3,
-            "text": "minutesLeft()"
-          }
+          "say": "使った時間は、どこに覚えておけばよいでしょうか。"
         }
       ]
     },
     {
       "id": "reuse-updated-minutes",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "更新した合計を使う",
+      "motion": "local:minutes-accumulate",
       "sources": [
         {
           "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
@@ -90,85 +60,25 @@
           "quote": "Addition assignment\tx += f()\tx = x + f()"
         }
       ],
-      "code": [
-        "class ReadingSession {",
-        "  usedMinutes = 0;",
-        "  useMinutes(minutes: number): void {",
-        "    this.usedMinutes += minutes;",
-        "  }",
-        "  minutesLeft(): number {",
-        "    return 60 - this.usedMinutes;",
-        "  }",
-        "}",
-        "const session = new ReadingSession();",
-        "session.useMinutes(15);",
-        "session.useMinutes(10);",
-        "session.minutesLeft();"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["usedMinutes"]
-      },
       "beats": [
         {
-          "say": "使った分数は、0 から始まります。",
-          "speech": "使った分数は、ゼロから始まります。",
-          "part": {
-            "line": 1,
-            "text": "= 0"
-          },
-          "set": {
-            "usedMinutes": "0"
-          }
+          "say": "コードでは、使った分数を usedMinutes に覚えます。",
+          "speech": "コードでは、使った分数をユーズドミニッツに覚えます。"
         },
         {
           "say": "最初の呼び出しで 15 を渡します。",
-          "speech": "最初の呼び出しで、じゅうごを渡します。",
-          "part": {
-            "line": 10,
-            "text": "15"
-          }
+          "speech": "最初の呼び出しで、じゅうごを渡します。"
         },
         {
-          "say": "受け取った分数を合計に足し、フィールドに戻します。",
-          "part": {
-            "line": 3,
-            "text": "this.usedMinutes += minutes"
-          },
-          "calc": {
-            "on": "usedMinutes",
-            "expr": "0 + 15",
-            "result": "15"
-          }
+          "say": "受け取った分数を、今の合計に足します。"
         },
         {
           "say": "同じ session に、次の 10 を渡します。",
-          "speech": "同じセッションに、次のじゅうを渡します。",
-          "part": {
-            "line": 11,
-            "text": "10"
-          }
+          "speech": "同じセッションに、次のじゅうを渡します。"
         },
         {
-          "say": "先に記録した 15 に、10 を足します。",
-          "speech": "先に記録したじゅうごに、じゅうを足します。",
-          "part": {
-            "line": 3,
-            "text": "+= minutes"
-          },
-          "calc": {
-            "on": "usedMinutes",
-            "expr": "15 + 10",
-            "result": "25"
-          }
-        },
-        {
-          "say": "残りを求めるメソッドも、更新後の合計を読みます。",
-          "part": {
-            "line": 6,
-            "text": "this.usedMinutes"
-          }
+          "say": "先の 15 が残っているので、合計は 25 になります。",
+          "speech": "先のじゅうごが残っているので、合計はにじゅうごになります。"
         }
       ]
     },
@@ -273,9 +183,10 @@
     },
     {
       "id": "read-remaining-minutes",
-      "kind": "code",
+      "kind": "motion",
       "role": "apply",
       "title": "残り三十五分を返す",
+      "motion": "local:minutes-left",
       "sources": [
         {
           "ref": "SRC-mdn-js-comparison-20261119",
@@ -290,64 +201,24 @@
           "quote": "In a plain function, the call to that function evaluates to the return value."
         }
       ],
-      "code": [
-        "class ReadingSession {",
-        "  usedMinutes = 0;",
-        "  useMinutes(minutes: number): void {",
-        "    this.usedMinutes += minutes;",
-        "  }",
-        "  minutesLeft(): number {",
-        "    return 60 - this.usedMinutes;",
-        "  }",
-        "}",
-        "const session = new ReadingSession();",
-        "session.useMinutes(15);",
-        "session.useMinutes(10);",
-        "session.minutesLeft();"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["usedMinutes", "戻り値"]
-      },
       "beats": [
         {
           "say": "二回の記録を終えると、合計は 25 分です。",
-          "speech": "二回の記録を終えると、合計はにじゅうごふんです。",
-          "part": {
-            "line": 11,
-            "text": "session.useMinutes(10)"
-          },
-          "set": {
-            "usedMinutes": "25"
-          }
+          "speech": "二回の記録を終えると、合計はにじゅうごふんです。"
         },
         {
-          "say": "60 から合計を引くと、残りは 35 分です。",
-          "speech": "ろくじゅうから合計を引くと、残りはさんじゅうごふんです。",
-          "part": {
-            "line": 6,
-            "text": "60 - this.usedMinutes"
-          },
-          "calc": {
-            "on": "戻り値",
-            "expr": "60 - 25",
-            "result": "35"
-          }
+          "say": "minutesLeft は、60 からその時点の合計を引きます。",
+          "speech": "ミニッツレフトは、ろくじゅうからその時点の合計を引きます。"
         },
         {
-          "say": "この値を minutesLeft の呼び出し元に返します。",
-          "speech": "この値をミニッツレフトの呼び出し元に返します。",
-          "part": {
-            "line": 12,
-            "text": "minutesLeft()"
-          }
+          "say": "残りは 35 分です。",
+          "speech": "残りはさんじゅうごふんです。"
         }
       ]
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "f10898155dc974380c3d2962a1fe7436867f632592e0f494970768fe52b78b08"
+    "sayHash": "3793bc900f7c25c677c9f93de672261327384a64b218170a016e4ccc5083ad15"
   }
 }
