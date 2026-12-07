@@ -3949,7 +3949,7 @@
       "ref": "SRC-claude-developer-guide-v11-ja-20261126",
       "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946795/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7_Japanese.pdf",
       "quoteHash": "5f3f6c10a082216450d1cbadf0615b319774436960cfcc52b9e31d9617dacec0",
-      "checkedAt": "2026-12-07T17:46:45.683Z",
+      "checkedAt": "2026-12-07T17:49:03.068Z",
       "method": "pdf",
       "result": "found"
     },
@@ -6709,7 +6709,7 @@
       "ref": "SRC-claude-docs-handle-tool-calls-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
       "quoteHash": "74665e2c57d013e9083da09c5b50a3040eaffc24bb73a09c076fa3c7b13a5656",
-      "checkedAt": "2026-12-07T17:46:46.749Z",
+      "checkedAt": "2026-12-07T17:49:03.884Z",
       "method": "browser",
       "result": "found"
     },
@@ -6749,7 +6749,7 @@
       "ref": "SRC-claude-docs-handle-tool-calls-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
       "quoteHash": "9ce6bc5e281ccbccd4763c6d85b7b39290372bc74cb5c345a5eab20fd4f5518a",
-      "checkedAt": "2026-12-07T17:46:46.749Z",
+      "checkedAt": "2026-12-07T17:49:03.884Z",
       "method": "browser",
       "result": "found"
     },
@@ -6781,7 +6781,7 @@
       "ref": "SRC-claude-docs-handle-tool-calls-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
       "quoteHash": "c1f6010baabf7a09c0336724c6f616a7f3257152f998f011935694bd6af638cc",
-      "checkedAt": "2026-12-07T17:46:46.749Z",
+      "checkedAt": "2026-12-07T17:49:03.883Z",
       "method": "browser",
       "result": "found"
     },
@@ -6797,7 +6797,7 @@
       "ref": "SRC-claude-docs-handle-tool-calls-20261031",
       "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
       "quoteHash": "e79acb259253f9b89384dd494e293af9f21f85b60aab13c42b05165aed391a65",
-      "checkedAt": "2026-12-07T17:46:46.748Z",
+      "checkedAt": "2026-12-07T17:49:03.883Z",
       "method": "browser",
       "result": "found"
     },
@@ -27595,6 +27595,42 @@
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t2-screen-inputs/video.json",
+      "scene": "answer",
+      "contentHash": "e4f999b917d8e5f797009af10b98762eff9b9c9d5c926a317a2855c5cedeb6ea",
+      "checkedAt": "2026-12-07T17:48:07.082Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t2-screen-inputs/video.json",
+      "scene": "quiz",
+      "contentHash": "5d3a527b82d0693a3eb9e4ff8be81eb7933f8ffea51e0971b2668e7d45f91ca8",
+      "checkedAt": "2026-12-07T17:48:00.335Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t2-screen-inputs/video.json",
+      "scene": "read",
+      "contentHash": "96bc2b8cacff85c0e3ab0254fbc7acff07f9dc085ea6a598413afd432dfb31b1",
+      "checkedAt": "2026-12-07T17:47:53.019Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t2-screen-inputs/video.json",
+      "scene": "screen",
+      "contentHash": "0d727497c4d79353bc0f26300944b0ee083cf2514bb0632b64b449248f1920e3",
+      "checkedAt": "2026-12-07T17:47:45.147Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m9-security/l1-prompt-injection/t2-screen-inputs/video.json",
       "scene": "situation",
       "contentHash": "c0b74489451d326ec8e43d02a8ffba78421f6289cb9ca641fb84d401a06ad0be",
       "checkedAt": "2026-12-07T17:47:38.309Z",
@@ -27785,8 +27821,8 @@
     {
       "storyboard": "stages/claude-developer-mock-exam/modules/m9-mock-exam/l1-domain-drills/t1-drill-weak-domains/video.json",
       "scene": "situation",
-      "contentHash": "a693deb565fc3ac2e9f09d4c396d36c7581bd2c937067890e540ddbe62cc342d",
-      "checkedAt": "2026-12-07T17:46:46.876Z",
+      "contentHash": "97f9af6871e9103d6a8874e7c28c10c0e1d5f5ee2c5be4677b2a2244e9204657",
+      "checkedAt": "2026-12-07T17:49:03.960Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
