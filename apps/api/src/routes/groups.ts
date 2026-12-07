@@ -7,7 +7,7 @@ import { Hono } from "hono";
 import type { Db } from "../db/client.js";
 import type { Env } from "../env.js";
 import { googleAvatarUrl } from "../lib/auth-users.js";
-import { ApiError, errorResponse, getCaller } from "../lib/authz.js";
+import { ApiError, canStudyAsLearner, errorResponse, getCaller } from "../lib/authz.js";
 import { chunk, D1_MAX_BOUND_PARAMS } from "../lib/enrollment-bulk.js";
 import {
   loadGroupTimeline,
@@ -18,7 +18,7 @@ import {
   updateTimelineReaction,
 } from "../lib/group-timeline.js";
 import { readLearnerWeeklyGoal } from "../lib/group-weekly-goals.js";
-import { learnerOnly } from "../lib/learner-scope.js";
+import { groupMemberRole } from "../lib/learner-scope.js";
 import {
   isProblemTaskOverviewLesson,
   loadCompletedProblemSteps,
@@ -37,7 +37,7 @@ groupsRoute.use("/api/groups/*", async (c, next) => {
 
 groupsRoute.get("/api/groups/mine", async (c) => {
   const { caller, db } = await getCaller(c);
-  if (caller.role !== "student") throw new ApiError("権限がありません", 403);
+  if (!canStudyAsLearner(caller.role)) throw new ApiError("権限がありません", 403);
   const rows = await db.all<
     Omit<LearnerGroup, "shareProgress" | "shareActivity"> & {
       shareProgress: 0 | 1;
@@ -51,7 +51,7 @@ groupsRoute.get("/api/groups/mine", async (c) => {
     join group_members m on m.group_id = g.id
     join profiles p on p.id = m.profile_id
     where mine.profile_id = ${caller.id} and (g.share_progress = 1 or g.share_activity = 1)
-      and p.disabled = 0 and ${learnerOnly(sql`p.id`)}
+      and p.disabled = 0 and ${groupMemberRole(sql`p.id`)}
       and (m.hidden = 0 or p.id = mine.profile_id)
     group by g.id
     order by g.name, g.id
@@ -96,12 +96,41 @@ interface StageActivity {
   started: boolean;
 }
 
+type OrderableStage = Pick<SkillMapStage, "id" | "slug" | "title" | "parent" | "prerequisites">;
+
+/** 管理者が見る、公開中のステージすべて (本人のスキルツリーの評価に左右されない)。 */
+async function loadAllPublishedStages(db: Db): Promise<OrderableStage[]> {
+  const rows = await db.all<{
+    id: string;
+    slug: string;
+    title: string;
+    parent: string | null;
+    prerequisites: string | null;
+  }>(sql`select id, slug, title, parent, prerequisites from stages where status = 'published'`);
+  return rows.map((row) => {
+    let prerequisites: string[] = [];
+    try {
+      const parsed: unknown = JSON.parse(row.prerequisites ?? "[]");
+      if (Array.isArray(parsed)) prerequisites = parsed.filter((v) => typeof v === "string");
+    } catch {
+      // 壊れた前提は無いものとして並べる。
+    }
+    return {
+      id: row.id,
+      slug: row.slug,
+      title: row.title,
+      prerequisites,
+      ...(row.parent === null ? {} : { parent: row.parent }),
+    };
+  });
+}
+
 /** 見えるステージを、親が先・同じ段は題名順に並べる。 */
-function orderVisibleStages(stages: SkillMapStage[]): { id: string; title: string }[] {
+function orderVisibleStages(stages: OrderableStage[]): { id: string; title: string }[] {
   const bySlug = new Map(stages.map((stage) => [stage.slug, stage]));
   const depth = new Map<string, number>();
   const visiting = new Set<string>();
-  const depthOf = (stage: SkillMapStage): number => {
+  const depthOf = (stage: OrderableStage): number => {
     const known = depth.get(stage.id);
     if (known !== undefined) return known;
     if (visiting.has(stage.id)) return 0;
@@ -261,11 +290,17 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
   const now = Date.now();
   const dayAgo = now - 24 * 60 * 60 * 1000;
   const { caller, db } = await getCaller(c);
-  if (caller.role !== "student") throw new ApiError("権限がありません", 403);
+  if (!canStudyAsLearner(caller.role)) throw new ApiError("権限がありません", 403);
 
-  const source = await loadSkillMapSource(db, caller);
-  const evaluated = evaluateSkillMapFor(source);
-  const visibleCandidates = source.stages.filter((stage) => peerStageVisible(stage, evaluated));
+  // 管理者は全ステージを見てよいので、スキルツリーの評価で絞らない。
+  let visibleCandidates: OrderableStage[];
+  if (caller.role === "admin") {
+    visibleCandidates = await loadAllPublishedStages(db);
+  } else {
+    const source = await loadSkillMapSource(db, caller);
+    const evaluated = evaluateSkillMapFor(source);
+    visibleCandidates = source.stages.filter((stage) => peerStageVisible(stage, evaluated));
+  }
   const countsAsTaskActivity = sql`not ${hasOnlyManualTaskPass(sql`tp.user_id`, sql`tp.task_id`)}`;
 
   // 公開・所属の確認と進捗の読み取りを同じ文にまとめる。
@@ -282,7 +317,7 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
       from shared_group g
       join group_members m on m.group_id = g.id
       join profiles p on p.id = m.profile_id
-      where p.disabled = 0 and ${learnerOnly(sql`p.id`)}
+      where p.disabled = 0 and ${groupMemberRole(sql`p.id`)}
         and (m.hidden = 0 or p.id = ${caller.id})
       order by name, p.id
       limit 200
@@ -375,7 +410,7 @@ groupsRoute.get("/api/groups/:id/weekly-goal", async (c) => {
 
 groupsRoute.get("/api/groups/:id/timeline", async (c) => {
   const { caller, db } = await getCaller(c);
-  if (caller.role !== "student") throw new ApiError("権限がありません", 403);
+  if (!canStudyAsLearner(caller.role)) throw new ApiError("権限がありません", 403);
   const group = await requireTimelineGroup(db, c.req.param("id"), caller.id);
   return c.json(
     await loadGroupTimeline(db, caller, group, readTimelineCursor(c.req.query("cursor"))),
@@ -384,7 +419,7 @@ groupsRoute.get("/api/groups/:id/timeline", async (c) => {
 
 groupsRoute.on(["POST", "DELETE"], "/api/groups/:id/timeline/reactions", async (c) => {
   const { caller, db } = await getCaller(c);
-  if (caller.role !== "student") throw new ApiError("権限がありません", 403);
+  if (!canStudyAsLearner(caller.role)) throw new ApiError("権限がありません", 403);
   const group = await requireTimelineGroup(db, c.req.param("id"), caller.id);
   const remove = c.req.method === "DELETE";
   const query = c.req.query();
@@ -411,7 +446,7 @@ groupsRoute.on(["POST", "DELETE"], "/api/groups/:id/timeline/reactions", async (
 
 groupsRoute.delete("/api/groups/:id/timeline/reflection", async (c) => {
   const { caller, db } = await getCaller(c);
-  if (caller.role !== "student") throw new ApiError("権限がありません", 403);
+  if (!canStudyAsLearner(caller.role)) throw new ApiError("権限がありません", 403);
   const query = c.req.query();
   const input: unknown = "key" in query ? query : await c.req.json().catch(() => null);
   if (

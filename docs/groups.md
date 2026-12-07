@@ -67,7 +67,8 @@
 | `joined_at` | 参加日時 |
 
 主キーは `(group_id, profile_id)` です。有効な受講者だけを追加できます。
-管理者と無効なアカウントは追加しません。
+受講者の所属は、管理者作成のグループは管理画面、連携のグループは連携 API だけで編集します。無効なアカウントは追加しません。
+管理者は、管理画面のグループ詳細から **自分自身だけ** を参加・離脱できます (管理者作成・連携のどちらのグループでも。`POST` / `DELETE /api/admin/groups/:id/self-membership`、監査ログ `group_self_join` / `group_self_leave`)。他の管理者や受講者をこの経路で加えることはできません。管理者のメンバーは `group_members` に受講者と同じ形で残りますが、ステージの割り当て (`effective_stage_grants`) の対象にはなりません。連携 API の読み取り・メンバー追加・イベント配信には出ません (受講者だけ)。
 
 ### `group_stages`
 
@@ -125,7 +126,9 @@
 | `GET /api/admin/groups/:id` | グループの概要 (`shareProgress`、`shareActivity` を含む)・メンバー (`hidden` を含む)・ステージ設定を返します |
 | `PATCH /api/admin/groups/:id` | `{ name?, shareProgress?, shareActivity? }` で名前・進捗公開・タイムライン公開を変更します |
 | `DELETE /api/admin/groups/:id` | 管理者のグループを削除します |
-| `PATCH /api/admin/groups/:id/members` | `{ add?, remove? }` にプロフィール ID を合計 100 件まで指定し、所属を変更します |
+| `PATCH /api/admin/groups/:id/members` | `{ add?, remove? }` にプロフィール ID を合計 100 件まで指定し、所属を変更します (追加は受講者だけ) |
+| `POST /api/admin/groups/:id/self-membership` | 呼び出した管理者本人をメンバーに加えます (既に加入済みなら何もしません。連携のグループでも可) |
+| `DELETE /api/admin/groups/:id/self-membership` | 呼び出した管理者本人をメンバーから外します |
 | `PATCH /api/admin/groups/:id/members/:profileId` | `{ peerName }` で呼び名を設定し、`{ hidden }` で仲間への表示を切り替えます。呼び名は `null` で解除します。片方だけでも両方でも指定できます |
 | `PUT /api/admin/groups/:id/stages` | `{ stages: [{ slug, due_at?, message? }] }` でステージ設定を置き換えます |
 | `GET /api/admin/groups/:id/progress` | 連携 API と同じ詳しい進捗を返します。 `stage` と `cursor` に対応し、進捗は現在の記録から求めます |
@@ -142,7 +145,8 @@
 | `GET /api/groups/mine` | 所属するグループのうち、進捗かタイムラインの公開がオンのものの ID・名前・有効な受講者の人数・公開設定 (`shareProgress`、`shareActivity`) |
 | `GET /api/groups/:id/peers` | 自分が所属する `share_progress = 1` のグループの仲間の進捗。所属外・公開オフ・不存在はすべて同じ404 |
 
-有効な受講者が利用できます。メンバーは本人を含む有効な受講者だけです。
+有効な受講者と管理者が利用できます (管理者は受講者の画面に切り替えたとき)。メンバーは本人を含む有効な受講者と、自分で参加した有効な管理者です。管理者のメンバーも同じグループの受講者から仲間として見え、人数・タイムライン・週次目標・スタンプの通知に数えます。
+管理者が見るときは、`stages` にそのグループの公開中のステージをすべて出し (`hasHiddenStages` は常に `false`)、本人のスキルツリーの評価では絞りません。
 隠したメンバーはほかの受講者の一覧と人数に含めません。本人には自分の進捗を表示し、人数にも含めます。
 `stages` は、そのグループの `group_stages` にある公開中のステージのうち、見ている本人のスキルツリーで見えるものだけです。
 見えるのは、本人が修了したステージ、受講中のステージ、始められるステージ（前提を満たしたか、旧腕試しで解放されたもの）です。

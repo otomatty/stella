@@ -256,9 +256,8 @@ export function AppShell() {
   useSubmissionsAutoRefresh(backendEnabled && effectiveRole === "admin");
   // サイドバーのバッジ件数は固定モック値ではなく実データで出す。
   const myCertificates = useMyCertificates(session?.user.id ?? null, effectiveRole === "learner");
-  const myGroups = useMyGroups(
-    effectiveRole === "learner" && profile?.role === "student" ? (session?.user.id ?? null) : null,
-  );
+  // 管理者もグループのメンバーなら、受講者の画面に切り替えたときにグループを出す。
+  const myGroups = useMyGroups(effectiveRole === "learner" ? (session?.user.id ?? null) : null);
   const bookCapabilities = useBookCapabilities(
     effectiveRole === "learner" && profile?.role === "student" ? (session?.user.id ?? null) : null,
   );

@@ -23,12 +23,15 @@ export interface GroupMember {
   email: string | null;
   peerName: string | null;
   hidden: boolean;
+  role: "student" | "admin";
   externalId: string | null;
   joinedAt: string;
 }
 
 export interface GroupDetail {
   group: GroupSummary;
+  /** 呼び出した管理者自身がメンバーか。 */
+  selfMember: boolean;
   members: GroupMember[];
   stages: GroupStage[];
 }
@@ -59,4 +62,12 @@ export function setReflectionHidden(submissionId: string, hidden: boolean): Prom
     method: "PATCH",
     body: { hidden },
   });
+}
+
+/** 管理者が自分自身だけをグループに参加・離脱させる。 */
+export function setAdminSelfMembership(
+  request: GroupRequest,
+  join: boolean,
+): Promise<{ ok: true }> {
+  return request("/self-membership", { method: join ? "POST" : "DELETE" });
 }

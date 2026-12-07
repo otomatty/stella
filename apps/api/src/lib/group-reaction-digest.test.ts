@@ -93,7 +93,9 @@ describe("notifyGroupReactionDigests (実 SQLite)", () => {
     sqlite.exec(`
       insert into profiles (id, tenant_id, display_name, created_at)
         values ('left', 'ses', 'Left', 1), ('hidden', 'ses', 'Hidden', 1),
-          ('disabled', 'ses', 'Disabled', 1), ('staff', 'ses', 'Staff', 1);
+          ('disabled', 'ses', 'Disabled', 1);
+      insert into profiles (id, tenant_id, display_name, role, created_at)
+        values ('staff', 'ses', 'Staff', 'admin', 1);
       insert into group_members (group_id, profile_id, joined_at)
         select 'main', id, 1 from profiles where id in ('left', 'hidden', 'disabled', 'staff');
     `);
@@ -110,17 +112,16 @@ describe("notifyGroupReactionDigests (実 SQLite)", () => {
       delete from group_members where profile_id = 'left';
       update profiles set hide_group_activity = 1 where id = 'hidden';
       update profiles set disabled = 1 where id = 'disabled';
-      update profiles set role = 'admin' where id = 'staff';
       delete from group_activity_reactions where emoji = '🎉';
     `);
 
     await notifyGroupReactionDigests(db, now);
     const rows = await db.select().from(notifications);
-    expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({
-      userId: "target",
-      body: "11月30日 に 1 件のスタンプが届きました: 🔥×1",
-      payload: { date: "2026-11-30", group_id: "main", count: 1 },
+    // 管理者のメンバー (staff) も仲間として数え、スタンプの送り手にも宛先にもなる。
+    expect(rows.map((row) => row.userId).sort()).toEqual(["staff", "target"]);
+    expect(rows.find((row) => row.userId === "target")).toMatchObject({
+      body: "11月30日 に 2 件のスタンプが届きました: 👏×1 🔥×1",
+      payload: { date: "2026-11-30", group_id: "main", count: 2 },
     });
   });
 

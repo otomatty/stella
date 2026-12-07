@@ -98,7 +98,6 @@ describe("グループ API (実 SQLite)", () => {
         ('shared', 'profile-me', null, 'external-me', 1),
         ('shared', 'profile-peer-a', 'Amy', 'external-other', 1),
         ('shared', 'profile-peer-b', null, null, 1),
-        ('shared', 'profile-admin', null, null, 1),
         ('shared', 'profile-disabled', null, null, 1),
         ('another', 'profile-me', null, null, 1),
         ('private', 'profile-me', null, null, 1),
@@ -243,7 +242,7 @@ describe("グループ API (実 SQLite)", () => {
     });
   });
 
-  it("所属外・公開オフ・不存在は同じ 404。管理者と無効な受講者は使えない", async () => {
+  it("所属外・公開オフ・不存在は同じ 404。所属していない管理者は空、無効な受講者は使えない", async () => {
     for (const id of ["outside", "private", "unknown"]) {
       const res = await call(learner, `${LEARNER}/${id}/peers`);
       expect(res.status).toBe(404);
@@ -251,9 +250,74 @@ describe("グループ API (実 SQLite)", () => {
       expect(await res.json()).toEqual({ error: "Not found" });
     }
     for (const path of [`${LEARNER}/mine`, `${LEARNER}/shared/peers`]) {
-      expect((await call(admin, path)).status).toBe(403);
       expect((await call(disabled, path)).status).toBe(403);
     }
+    // 所属していない管理者は、受講者の画面に切り替えても何も得られない。
+    expect(await (await call(admin, `${LEARNER}/mine`)).json()).toEqual({ groups: [] });
+    expect((await call(admin, `${LEARNER}/shared/peers`)).status).toBe(404);
+  });
+
+  describe("管理者のメンバー", () => {
+    const self = `${ADMIN}/shared/self-membership`;
+
+    it("管理者は自分自身だけを連携のグループにも参加・離脱でき、監査ログに残る", async () => {
+      expect((await call(admin, self, "POST")).status).toBe(200);
+      expect((await call(admin, self, "POST")).status).toBe(200);
+      const members = () =>
+        fixture.sqlite
+          .prepare(
+            "select profile_id from group_members where group_id = 'shared' and profile_id = 'profile-admin'",
+          )
+          .all();
+      expect(members()).toHaveLength(1);
+      const detail = await json<{ selfMember: boolean; members: { id: string; role: string }[] }>(
+        await call(admin, `${ADMIN}/shared`),
+      );
+      expect(detail.selfMember).toBe(true);
+      expect(detail.members).toContainEqual(
+        expect.objectContaining({ id: "profile-admin", role: "admin" }),
+      );
+      expect((await call(admin, self, "DELETE")).status).toBe(200);
+      expect((await call(admin, self, "DELETE")).status).toBe(200);
+      expect(members()).toHaveLength(0);
+      expect(
+        fixture.sqlite
+          .prepare("select action from audit_logs where action like 'group_self_%' order by rowid")
+          .all(),
+      ).toEqual([{ action: "group_self_join" }, { action: "group_self_leave" }]);
+    });
+
+    it("受講者は 403、存在しないグループは 404、降格された管理者は加えない", async () => {
+      expect((await call(learner, self, "POST")).status).toBe(403);
+      expect((await call(learner, self, "DELETE")).status).toBe(403);
+      expect((await call(admin, `${ADMIN}/unknown/self-membership`, "POST")).status).toBe(404);
+      expect((await call(admin, `${ADMIN}/unknown/self-membership`, "DELETE")).status).toBe(404);
+      fixture.sqlite.exec("update profiles set disabled = 1 where id = 'profile-admin'");
+      expect((await call(admin, self, "POST")).status).toBe(403);
+    });
+
+    it("所属している管理者は受講者の画面で所属グループと仲間の進捗を見られ、全ステージが見える", async () => {
+      await seedProgress();
+      expect((await call(admin, self, "POST")).status).toBe(200);
+      const mine = await json<{ groups: LearnerGroup[] }>(await call(admin, `${LEARNER}/mine`));
+      expect(mine.groups).toEqual([expect.objectContaining({ id: "shared", memberCount: 4 })]);
+      const peers = await json<GroupPeerProgress>(await call(admin, `${LEARNER}/shared/peers`));
+      expect(peers.hasHiddenStages).toBe(false);
+      expect(peers.stages.length).toBeGreaterThanOrEqual(2);
+      expect(peers.members.some((member) => member.isMe)).toBe(true);
+      // 受講者からも仲間として見える。
+      const asLearner = await json<{ groups: LearnerGroup[] }>(
+        await call(learner, `${LEARNER}/mine`),
+      );
+      expect(asLearner.groups.find((group) => group.id === "shared")?.memberCount).toBe(4);
+      // 既存の hidden で隠せる。
+      expect(
+        (await call(admin, `${ADMIN}/shared/members/profile-admin`, "PATCH", { hidden: true }))
+          .status,
+      ).toBe(200);
+      const hidden = await json<{ groups: LearnerGroup[] }>(await call(learner, `${LEARNER}/mine`));
+      expect(hidden.groups.find((group) => group.id === "shared")?.memberCount).toBe(3);
+    });
   });
 
   it("呼び名・アバター・進捗・修了を公開し、同名のときは内部 ID 順に並べる", async () => {
@@ -1297,7 +1361,7 @@ describe("グループ API (実 SQLite)", () => {
         }
       }
       shareTimeline();
-      expect((await call(admin, path)).status).toBe(403);
+      expect((await call(admin, path)).status).toBe(404);
       expect((await call(disabled, path)).status).toBe(403);
     });
 
@@ -1398,7 +1462,7 @@ describe("グループ API (実 SQLite)", () => {
         (await call(learner, url, "DELETE", { key: own.key.replace(/task-one$/, "missing") }))
           .status,
       ).toBe(404);
-      expect((await call(admin, url, "DELETE", { key: own.key })).status).toBe(403);
+      expect((await call(admin, url, "DELETE", { key: own.key })).status).toBe(404);
       expect((await call(disabled, url, "DELETE", { key: own.key })).status).toBe(403);
       const another = `${LEARNER}/another/timeline`;
       expect(
@@ -1565,7 +1629,7 @@ describe("グループ API (実 SQLite)", () => {
       ).toEqual({ reflection_hidden_at: null, reflection_hidden_by: null });
     });
 
-    it("グループに残ったメンバーが管理者に変わると共有された振り返りの一覧から外れる", async () => {
+    it("グループに残ったメンバーが管理者に変わっても共有された振り返りの一覧に残る", async () => {
       await seedProgress();
       await insertReflection("learner");
       await insertReflection("promoted", {
@@ -1579,7 +1643,7 @@ describe("グループ API (実 SQLite)", () => {
       fixture.sqlite.exec("update profiles set role = 'admin' where id = 'profile-peer-a'");
 
       const after = await json<GroupReflections>(await call(admin, url));
-      expect(after.reflections.map((row) => row.submissionId)).toEqual(["learner"]);
+      expect(after.reflections.map((row) => row.submissionId)).toEqual(["promoted", "learner"]);
     });
 
     it("参加後の通常の節目だけを出し、見えないステージは日本時間の日付ごとにまとめる", async () => {
@@ -2114,6 +2178,7 @@ describe("グループ API (実 SQLite)", () => {
       email: "peer-a@example.test",
       peerName: "Amy",
       hidden: false,
+      role: "student",
       externalId: "external-other",
       joinedAt: new Date(1).toISOString(),
     });
