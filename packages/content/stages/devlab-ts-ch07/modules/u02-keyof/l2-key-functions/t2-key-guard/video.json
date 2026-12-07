@@ -14,7 +14,7 @@
   },
   "summary": [
     "項目名の一覧で、文字列が項目名か確かめます。",
-    "型述語で絞ると、真の分岐で読めます。"
+    "text is keyof Book で絞ると、真の分岐で読めます。"
   ],
   "scenes": [
     {
@@ -284,5 +284,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "1c953dc059cde926d6dc86f0ec46995b1d35b96bd00a145afae584ec33634055"
+  }
 }

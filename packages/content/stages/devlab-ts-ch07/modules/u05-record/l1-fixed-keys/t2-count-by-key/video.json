@@ -2,7 +2,7 @@
   "schema": 2,
   "summary": [
     "全ジャンルを 0 で用意した counts を作る",
-    "for-of で 1 冊ずつ取り出して数える",
+    "1 冊ずつ取り出して counts[genre]++ で数える",
     "札が必ずあるので、備えは要らない"
   ],
   "brief": {
@@ -255,5 +255,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "49417f0652d6b0e84dfd2ecc78f572f6f43e1ee7cde42df79ffc41ebf738671c"
+  }
 }
