@@ -1,0 +1,255 @@
+{
+  "schema": 2,
+  "summary": [
+    "全ジャンルを 0 で用意した counts を作る",
+    "for-of で 1 冊ずつ取り出して数える",
+    "札が必ずあるので、備えは要らない"
+  ],
+  "brief": {
+    "goal": "全ジャンルを 0 で用意した counts に counts[genre]++ と書き、[\"novel\", \"novel\", \"guide\"] から { picture: 0, novel: 2, guide: 1 } を数えられる。",
+    "stuck": "キーごとの数を増やすとき、札が無い場合を考えて ?? 0 を書くものと思い込む。全ジャンルを 0 で用意してあれば要らない。",
+    "points": [
+      "全ジャンルを 0 で用意した Record に counts[genre]++ と書くと、ジャンルごとの数を増やせます。"
+    ],
+    "leaveOut": [
+      "Record<string, number> の無いキーの扱い",
+      "Object.keys でキーを取り出す書き方",
+      "値が配列の Record の更新"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "returned-books",
+      "kind": "motion",
+      "role": "example",
+      "title": "ジャンルごとに数える",
+      "motion": "local:count-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "返却台に、返ってきた本が三冊あります。"
+        },
+        {
+          "say": "ジャンルごとの冊数の札は、どれも 0 から始まっています。",
+          "speech": "ジャンルごとの冊数の札は、どれもゼロから始まっています。"
+        },
+        {
+          "say": "返却された本を、ジャンルごとに数えたいと思います。"
+        },
+        {
+          "say": "ジャンルごとの数を、足し算で増やしていくには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "count-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "1 冊ずつ数える",
+      "motion": "local:count-how",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-for-of",
+          "quote": "JavaScriptで配列をループするのに使えるのがfor-of構文です。"
+        },
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "Generally used to update or increment the counter variable."
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、返却された本の一覧は returned です。",
+          "speech": "コードでは、返却された本の一覧は、リターンドです。"
+        },
+        {
+          "say": "数の記録は counts で、全ジャンルを 0 で用意します。",
+          "speech": "数の記録は、カウンツで、全ジャンルをゼロで用意します。"
+        },
+        {
+          "say": "返却された本を、一冊ずつ genre に取り出します。",
+          "speech": "返却された本を、一冊ずつ、ジャンルに取り出します。"
+        },
+        {
+          "say": "二つのプラスで、genre の札の数を 1 増やします。",
+          "speech": "二つのプラスで、ジャンルの札の数を、一増やします。"
+        },
+        {
+          "say": "二冊目も novel なので、novel の札が 2 になります。",
+          "speech": "二冊目もノベルなので、ノベルの札が、二になります。"
+        },
+        {
+          "say": "三冊目は guide なので、guide の札が 1 になります。",
+          "speech": "三冊目はガイドなので、ガイドの札が、一になります。"
+        }
+      ]
+    },
+    {
+      "id": "count-why",
+      "kind": "motion",
+      "role": "explain",
+      "title": "札が無い場合の備えは要らない",
+      "motion": "local:count-why",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-console-log-20261205",
+          "quote": "The console.log() static method outputs a message to the console."
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Recordのキーが\"firstName\" | \"lastName\"のようなリテラル型だけで構成される場合は、noUncheckedIndexedAccessの設定にかかわらず、この問題は発生しません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "キーが限定されているため、存在しないキーへのアクセスはコンパイルエラーになるからです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "結果は、picture が 0、novel が 2、guide が 1 です。",
+          "speech": "結果は、ピクチャーがゼロ、ノベルが二、ガイドが一です。"
+        },
+        {
+          "say": "変数 genre は、三つの値のどれかに限られます。",
+          "speech": "変数ジャンルは、三つの値のどれかに限られます。"
+        },
+        {
+          "say": "三つのジャンルの札は、どれも用意してあります。"
+        },
+        {
+          "say": "だから、札が無い場合に備える書き方は、要りません。"
+        }
+      ]
+    },
+    {
+      "id": "choose-count-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "数を増やす行を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "キーが限定されているため、存在しないキーへのアクセスはコンパイルエラーになるからです。"
+        },
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "Generally used to update or increment the counter variable."
+        }
+      ],
+      "code": [
+        "type Genre = \"picture\" | \"novel\" | \"guide\";",
+        "const counts: Record<Genre, number> = {",
+        "  picture: 0, novel: 0, guide: 0,",
+        "};",
+        "const genre: Genre = \"novel\";",
+        "// A",
+        "counts[genre] = 1;",
+        "// B",
+        "counts.genre++;",
+        "// C",
+        "counts[genre]++;"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "think": 5,
+      "beats": [
+        {
+          "say": "genre の札の数を 1 増やす行は、どれでしょうか。",
+          "speech": "ジャンルの札の数を、一増やす行は、どれでしょうか。",
+          "type": [5, 6, 7, 8, 9, 10]
+        }
+      ]
+    },
+    {
+      "id": "choose-count-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "数を増やす行の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "キーが限定されているため、存在しないキーへのアクセスはコンパイルエラーになるからです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
+          "quote": "x = 2; // 再代入ができる"
+        },
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "Generally used to update or increment the counter variable."
+        }
+      ],
+      "code": [
+        "type Genre = \"picture\" | \"novel\" | \"guide\";",
+        "const counts: Record<Genre, number> = {",
+        "  picture: 0, novel: 0, guide: 0,",
+        "};",
+        "const genre: Genre = \"novel\";",
+        "// A",
+        "counts[genre] = 1;",
+        "// B",
+        "counts.genre++;",
+        "// C",
+        "counts[genre]++;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、札の数を 1 に置き換えるだけです。",
+          "speech": "エーは、札の数を、一に置き換えるだけです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、genre という名前の札を探すので、コンパイルエラーになります。",
+          "speech": "ビーは、ジャンルという名前の札を探すので、コンパイルエラーになります。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、変数 genre の札の数を 1 増やします。",
+          "speech": "シーは、変数ジャンルの札の数を、一増やします。",
+          "focus": [9, 10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
