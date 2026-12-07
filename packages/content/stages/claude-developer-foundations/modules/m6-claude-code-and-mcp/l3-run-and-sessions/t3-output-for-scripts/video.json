@@ -1,0 +1,253 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "スクリプトや CI で結果を使うために、出力の形式を選び、結果の項目と結果の行を決まった場所から読める。",
+    "stuck": "人が読む文章のままでは、スクリプトが要約と費用の場所を決められず、終了の理由も見分けられない。",
+    "points": ["スクリプトや CI で結果を使うときは、出力を JSON で受け取ります。"],
+    "leaveOut": [
+      "入力の形式と JSON の書式の指定",
+      "ターン数と予算の上限の設定",
+      "サブエージェントのメッセージの追い方",
+      "課題の答えのコード"
+    ]
+  },
+  "summary": [
+    "スクリプトには、JSON の出力を選ぶ",
+    "result と total_cost_usd と subtype を読む",
+    "stream-json では、type が result の行を探す"
+  ],
+  "scenes": [
+    {
+      "id": "want",
+      "kind": "motion",
+      "motion": "local:want",
+      "role": "example",
+      "title": "出力から要約と費用を取り出したい",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-headless-20261118",
+          "quote": "text (default): plain text output"
+        },
+        {
+          "ref": "SRC-claude-code-headless-20261118",
+          "quote": "Use --output-format to control how responses are returned:"
+        }
+      ],
+      "beats": [
+        {
+          "say": "CI で、在庫レポートの要約を作っています。"
+        },
+        {
+          "say": "Claude Code の出力は、集計用のスクリプトが受け取ります。"
+        },
+        {
+          "say": "要約と費用を、出力から取り出したいと思います。"
+        },
+        {
+          "say": "ところが、出力は人が読む文章で、どこに何があるか決まっていません。"
+        },
+        {
+          "say": "どうすればよいでしょうか。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "json",
+      "kind": "motion",
+      "motion": "local:json",
+      "role": "syntax",
+      "title": "出力の形式を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-headless-20261118",
+          "quote": "text (default): plain text output json: structured JSON with result, session ID, and metadata stream-json: newline-delimited JSON for real-time streaming"
+        },
+        {
+          "ref": "SRC-claude-code-headless-20261118",
+          "quote": "Use --output-format to control how responses are returned:"
+        },
+        {
+          "ref": "SRC-claude-code-headless-20261118",
+          "quote": "claude -p \"Summarize this project\" --output-format json"
+        }
+      ],
+      "beats": [
+        {
+          "say": "結果の形は、出力形式のオプションで選びます。",
+          "term": {
+            "text": "出力形式",
+            "ruby": "しゅつりょくけいしき",
+            "note": "結果を受け取る形"
+          }
+        },
+        {
+          "say": "既定の text は、人が読むテキストです。"
+        },
+        {
+          "say": "json は、結果と実行の情報をまとめた JSON です。"
+        },
+        {
+          "say": "stream-json は、進行中に 1 行ずつ JSON が届きます。"
+        },
+        {
+          "say": "集計のスクリプトには、完了後にまとめて受け取れる json を選びます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "fields",
+      "kind": "motion",
+      "motion": "local:fields",
+      "role": "explain",
+      "title": "結果の項目を読む",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-sdk-result-message-20261203",
+          "quote": "type: \"result\"; subtype: \"success\";"
+        },
+        {
+          "ref": "SRC-claude-code-sdk-result-message-20261203",
+          "quote": "total_cost_usd: cumulative estimated cost in USD"
+        },
+        {
+          "ref": "SRC-claude-code-sdk-result-message-20261203",
+          "quote": "| \"error_max_budget_usd\""
+        }
+      ],
+      "beats": [
+        {
+          "say": "json の出力は、このような形で届きます。"
+        },
+        {
+          "say": "result に、回答の本文が入ります。"
+        },
+        {
+          "say": "total_cost_usd に、米ドルでの推定費用が入ります。"
+        },
+        {
+          "say": "subtype は、成功か、予算上限などでの終了かを表します。"
+        },
+        {
+          "say": "subtype が success のときだけ、result を取り出します。"
+        },
+        {
+          "say": "予算上限で終わった実行は、上限に達したと記録します。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "stream",
+      "kind": "motion",
+      "motion": "local:stream",
+      "role": "explain",
+      "title": "途中の出力を行ごとに読む",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-headless-20261118",
+          "quote": "Find each result message by type, because a message such as a task notification can follow a result and start another turn."
+        },
+        {
+          "ref": "SRC-claude-code-headless-20261118",
+          "quote": "claude -p \"Explain recursion\" --output-format stream-json --verbose --include-partial-messages"
+        },
+        {
+          "ref": "SRC-claude-code-sdk-result-message-20261203",
+          "quote": "type: \"system\"; subtype: \"task_notification\";"
+        }
+      ],
+      "beats": [
+        {
+          "say": "stream-json では、1 行が 1 件の JSON です。"
+        },
+        {
+          "say": "結果の行は、type が result の行です。"
+        },
+        {
+          "say": "結果のあとにも、通知の行が届くことがあります。"
+        },
+        {
+          "say": "最後の行を結果として読むと、通知を結果と取り違えます。"
+        },
+        {
+          "say": "type が result の行を探し、その subtype を読みます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "role": "quiz",
+      "title": "予算上限を見分ける",
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-code-headless-20261118",
+          "quote": "text (default): plain text output json: structured JSON with result, session ID, and metadata stream-json: newline-delimited JSON for real-time streaming"
+        },
+        {
+          "ref": "SRC-claude-code-sdk-result-message-20261203",
+          "quote": "| \"error_max_budget_usd\""
+        }
+      ],
+      "beats": [
+        {
+          "say": "夜間の集計が、Claude Code の結果を保存します。"
+        },
+        {
+          "say": "予算の上限で終わった実行は、成功と分けて記録したいとします。"
+        },
+        {
+          "say": "出力の形式は、json を使います。"
+        },
+        {
+          "say": "最も適切な読み方は、どれでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "role": "answer",
+      "title": "subtype で見分ける",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-sdk-result-message-20261203",
+          "quote": "subtype: \"success\";"
+        },
+        {
+          "ref": "SRC-claude-code-sdk-result-message-20261203",
+          "quote": "| \"error_max_budget_usd\""
+        },
+        {
+          "ref": "SRC-claude-code-headless-20261118",
+          "quote": "text (default): plain text output json: structured JSON with result, session ID, and metadata stream-json: newline-delimited JSON for real-time streaming"
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは B です。"
+        },
+        {
+          "say": "subtype を見れば、成功と予算上限での終了を見分けられます。"
+        },
+        {
+          "say": "A は、本文の書き方に頼るので、終了の理由の代わりになりません。"
+        },
+        {
+          "say": "C は、text の出力なので、終了の理由が決まった場所にありません。",
+          "pause": 1
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "d4dd835781994c5dc324e6c7ba7427224f7ba8a497bd674f948322451c38df02"
+  }
+}
