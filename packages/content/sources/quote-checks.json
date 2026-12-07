@@ -28524,6 +28524,15 @@
     },
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u07-type-constraints/l2-constraint-callbacks/t3-union-constraint/video.json",
+      "scene": "choose-union-answer",
+      "contentHash": "b2fec80f3006e93b5393cd211109e1bf655efe60fa5f76145b73d5b63ac9c69d",
+      "checkedAt": "2026-12-07T16:16:45.522Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u07-type-constraints/l2-constraint-callbacks/t3-union-constraint/video.json",
       "scene": "choose-union-quiz",
       "contentHash": "2d82186682eb2b20cca28527cc4977c0e5fa102bd24e182c73c59538445783ff",
       "checkedAt": "2026-12-07T16:16:39.943Z",
