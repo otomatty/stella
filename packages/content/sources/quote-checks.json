@@ -733,7 +733,7 @@
       "ref": "SRC-mdn-api-console-log-20261205",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/log_static",
       "quoteHash": "42f6d574160d6fdd4c88b6c7e7d9d9598df9f80f84b7d74d96628d434c186fd1",
-      "checkedAt": "2026-12-07T16:12:02.557Z",
+      "checkedAt": "2026-12-07T17:01:42.659Z",
       "method": "browser",
       "result": "found"
     },
@@ -933,7 +933,7 @@
       "ref": "SRC-mdn-js-array-filter",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
       "quoteHash": "875b937bdcd18bfa65e8cab6170f9e020de7b37dc44b8edc3aa0d7c56f1c0659",
-      "checkedAt": "2026-12-07T16:36:37.645Z",
+      "checkedAt": "2026-12-07T17:01:59.575Z",
       "method": "browser",
       "result": "found"
     },
@@ -1117,7 +1117,7 @@
       "ref": "SRC-mdn-js-array-length-20261204",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/length",
       "quoteHash": "7e150565767f9f60e878672dd3944e513394f8ab6e36b425d4dd8b329d62ba80",
-      "checkedAt": "2026-12-07T15:59:58.969Z",
+      "checkedAt": "2026-12-07T17:01:15.730Z",
       "method": "browser",
       "result": "found"
     },
@@ -1677,7 +1677,7 @@
       "ref": "SRC-mdn-js-boolean-20261207",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean",
       "quoteHash": "09377054b4f7c7010c4ab8afa51862adbffd0f845bd4e88943cbe099dc9f1826",
-      "checkedAt": "2026-12-07T16:36:39.560Z",
+      "checkedAt": "2026-12-07T17:02:01.484Z",
       "method": "browser",
       "result": "found"
     },
@@ -2690,6 +2690,14 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-for-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for",
+      "quoteHash": "f6e89bb9853e0925f61facac8babb76800cf116f1d2d747099deda3afd83180b",
+      "checkedAt": "2026-12-07T16:52:24.309Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-for-of-20261205",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
       "quoteHash": "97f35a967e37394900ebef0aeb0b3ac31c66fdc131863fe93ef20007e430a94c",
@@ -3085,7 +3093,7 @@
       "ref": "SRC-mdn-js-nullish-coalescing-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing",
       "quoteHash": "dc217dc90e4eb9845e68819d91c84712e6fefd91d2cc23cc9e062c7484dc165c",
-      "checkedAt": "2026-12-07T16:15:58.319Z",
+      "checkedAt": "2026-12-07T17:00:46.789Z",
       "method": "browser",
       "result": "found"
     },
@@ -3332,6 +3340,14 @@
     {
       "ref": "SRC-mdn-js-object-initializer-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer",
+      "quoteHash": "3945dbf0b65e4a90ad614ae89c8dabeda0c62d95e2599a848ac30dca22cd4f92",
+      "checkedAt": "2026-12-07T16:53:25.065Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-object-initializer-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer",
       "quoteHash": "6223f2f1d5aa5ceb38ea61ca95aec0084811f8455e89f369c307cf490d4e8212",
       "checkedAt": "2026-12-03T04:53:24.641Z",
       "method": "browser",
@@ -3342,6 +3358,14 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer",
       "quoteHash": "e2f6f33357372fe64ad17222962bc25794a6ca9fb6786bfdc4f82ec7f8922ec1",
       "checkedAt": "2026-12-03T04:53:24.640Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-object-keys-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys",
+      "quoteHash": "027506961c96ada9ebfa5d034f7279b8678d5a474a2fe3e4c218517be3ec3241",
+      "checkedAt": "2026-12-07T16:54:17.602Z",
       "method": "browser",
       "result": "found"
     },
@@ -3805,7 +3829,7 @@
       "ref": "SRC-mdn-js-string-length-20261130",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/length",
       "quoteHash": "3d09437f3d388dc655317eaf6c5ec5fbbd687e8b27accefda83ab4338c211d7a",
-      "checkedAt": "2026-12-07T15:59:59.356Z",
+      "checkedAt": "2026-12-07T17:01:15.892Z",
       "method": "browser",
       "result": "found"
     },
@@ -5437,7 +5461,7 @@
       "ref": "SRC-typescriptbook-functions-type-guard-functions",
       "url": "https://typescriptbook.jp/reference/functions/type-guard-functions",
       "quoteHash": "5b2d660e6adc85842ebc751aef125608a00fba91a462a52dbe93582af4d12253",
-      "checkedAt": "2026-12-07T16:36:37.399Z",
+      "checkedAt": "2026-12-07T17:01:59.848Z",
       "method": "browser",
       "result": "found"
     },
@@ -5445,7 +5469,7 @@
       "ref": "SRC-typescriptbook-functions-type-guard-functions",
       "url": "https://typescriptbook.jp/reference/functions/type-guard-functions",
       "quoteHash": "8daef5387c87b276703c42232fe351197684fd2427178cb08ebe92cc894082fd",
-      "checkedAt": "2026-12-07T16:36:37.399Z",
+      "checkedAt": "2026-12-07T17:01:59.848Z",
       "method": "browser",
       "result": "found"
     },
@@ -5501,7 +5525,7 @@
       "ref": "SRC-typescriptbook-generics",
       "url": "https://typescriptbook.jp/reference/generics",
       "quoteHash": "20bee0acfdb686890648b1ae282cfdc729c99c09f152aed9fcd62eb9fdbc1bcf",
-      "checkedAt": "2026-12-07T16:17:41.323Z",
+      "checkedAt": "2026-12-07T16:59:07.677Z",
       "method": "browser",
       "result": "found"
     },
@@ -5509,7 +5533,7 @@
       "ref": "SRC-typescriptbook-generics",
       "url": "https://typescriptbook.jp/reference/generics",
       "quoteHash": "5fc2297de7b8c82c94254eb1048c6b223ec2bfb457e3a3c8f30858aab8d080ff",
-      "checkedAt": "2026-12-07T16:17:41.322Z",
+      "checkedAt": "2026-12-07T16:59:07.674Z",
       "method": "browser",
       "result": "found"
     },
@@ -5517,7 +5541,7 @@
       "ref": "SRC-typescriptbook-generics",
       "url": "https://typescriptbook.jp/reference/generics",
       "quoteHash": "778db65ca644689099076566b933df8cd6ed49e18fca7423847292d528c64f4a",
-      "checkedAt": "2026-12-07T16:25:25.302Z",
+      "checkedAt": "2026-12-07T17:01:13.239Z",
       "method": "browser",
       "result": "found"
     },
@@ -5554,10 +5578,18 @@
       "result": "found"
     },
     {
+      "ref": "SRC-typescriptbook-generics",
+      "url": "https://typescriptbook.jp/reference/generics",
+      "quoteHash": "d678c1fbf759ae017bc47fc710f1c5115b3fb9f2494465a899f143920eaef519",
+      "checkedAt": "2026-12-07T16:59:07.677Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
       "url": "https://typescriptbook.jp/reference/generics/type-parameter-constraint",
       "quoteHash": "035c25ad2a3f84613d79aaad7acfd9331b91d95779691f512671effe98519184",
-      "checkedAt": "2026-12-07T15:59:55.217Z",
+      "checkedAt": "2026-12-07T17:01:13.017Z",
       "method": "browser",
       "result": "found"
     },
@@ -5565,7 +5597,7 @@
       "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
       "url": "https://typescriptbook.jp/reference/generics/type-parameter-constraint",
       "quoteHash": "a387975ace3e5e13c5c581bbedbed78b7c18a5588c6a5a67e5e54d3c2fcdd5a9",
-      "checkedAt": "2026-12-07T16:17:22.553Z",
+      "checkedAt": "2026-12-07T17:01:13.017Z",
       "method": "browser",
       "result": "found"
     },
@@ -5573,7 +5605,7 @@
       "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
       "url": "https://typescriptbook.jp/reference/generics/type-parameter-constraint",
       "quoteHash": "a4ca184b5ce7ee9ae99189c383f409458f3cc9d57d45954a02c3e2d94271259e",
-      "checkedAt": "2026-12-07T16:17:22.553Z",
+      "checkedAt": "2026-12-07T17:01:40.813Z",
       "method": "browser",
       "result": "found"
     },
@@ -5581,7 +5613,7 @@
       "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
       "url": "https://typescriptbook.jp/reference/generics/type-parameter-constraint",
       "quoteHash": "d64e37571f7c53fcf4d4ed0fec0631ca900398b8a536772a7706fc9d424a77da",
-      "checkedAt": "2026-12-07T16:17:22.552Z",
+      "checkedAt": "2026-12-07T17:01:40.813Z",
       "method": "browser",
       "result": "found"
     },
@@ -5597,7 +5629,7 @@
       "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
       "url": "https://typescriptbook.jp/reference/generics/type-parameter-constraint",
       "quoteHash": "f10f4c923a7f5e43e2c7d0359d166e653f1de4b6038c2f6c14f740cae4461133",
-      "checkedAt": "2026-12-07T15:59:55.217Z",
+      "checkedAt": "2026-12-07T17:01:13.017Z",
       "method": "browser",
       "result": "found"
     },
@@ -5605,7 +5637,7 @@
       "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
       "url": "https://typescriptbook.jp/reference/generics/type-parameter-constraint",
       "quoteHash": "f8ad89595ad69a24abf68174617f5611e862a9f6bc1bc2e1d07cf6d300fc0068",
-      "checkedAt": "2026-12-07T15:59:55.218Z",
+      "checkedAt": "2026-12-07T17:01:13.017Z",
       "method": "browser",
       "result": "found"
     },
@@ -5629,7 +5661,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "38d16372851e4a948abe8de98bb2b5f864beba9d9384fee76864c39d1dce832b",
-      "checkedAt": "2026-12-07T16:37:22.726Z",
+      "checkedAt": "2026-12-07T17:02:01.844Z",
       "method": "browser",
       "result": "found"
     },
@@ -5637,7 +5669,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "3c77125d41ea6df9c86191d7b8f0bf31994e3f21a08686b0f2ccb8336e62efe9",
-      "checkedAt": "2026-12-07T16:37:22.726Z",
+      "checkedAt": "2026-12-07T17:00:45.132Z",
       "method": "browser",
       "result": "found"
     },
@@ -5645,7 +5677,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "4a5b61bfdb43630d5afff906b3b16cbfe0d9670aa2baecbda69088dc0348587a",
-      "checkedAt": "2026-12-07T16:37:22.731Z",
+      "checkedAt": "2026-12-07T17:00:45.132Z",
       "method": "browser",
       "result": "found"
     },
@@ -5653,7 +5685,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "6918e4dfa33d25de81201d2e09de21349cdc1c26bd96799ab989206b26d974d4",
-      "checkedAt": "2026-12-07T16:09:07.344Z",
+      "checkedAt": "2026-12-07T16:59:07.573Z",
       "method": "browser",
       "result": "found"
     },
@@ -5669,7 +5701,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "d53c49d8e420ae2ec94ec9f5fb6bf1fa1d3981fb595785a3a17e50101c51fd3d",
-      "checkedAt": "2026-12-07T16:22:06.998Z",
+      "checkedAt": "2026-12-07T16:59:07.573Z",
       "method": "browser",
       "result": "found"
     },
@@ -5677,7 +5709,7 @@
       "ref": "SRC-typescriptbook-generics-type-variables",
       "url": "https://typescriptbook.jp/reference/generics/type-variables",
       "quoteHash": "df602fea361f2fbe2c75308ecedf6c7a967037800fc5ed81c143008bcd787336",
-      "checkedAt": "2026-12-07T16:36:20.906Z",
+      "checkedAt": "2026-12-07T17:01:42.422Z",
       "method": "browser",
       "result": "found"
     },
@@ -6261,7 +6293,7 @@
       "ref": "SRC-typescriptbook-statements-for-of",
       "url": "https://typescriptbook.jp/reference/statements/for-of",
       "quoteHash": "6d7c0b5b52f4ba98f57923acc3ea79dbd4b6f3f7811d064d17a52e0f029120e0",
-      "checkedAt": "2026-12-07T16:36:22.369Z",
+      "checkedAt": "2026-12-07T16:54:19.532Z",
       "method": "browser",
       "result": "found"
     },
@@ -6437,7 +6469,7 @@
       "ref": "SRC-typescriptbook-statements-ternary-operator",
       "url": "https://typescriptbook.jp/reference/statements/ternary-operator",
       "quoteHash": "40b74bb2df22804ac28eef6523da0522f90350f71ad406b9a2694021f3d1c0af",
-      "checkedAt": "2026-12-07T15:59:54.945Z",
+      "checkedAt": "2026-12-07T17:01:12.837Z",
       "method": "browser",
       "result": "found"
     },
@@ -6565,7 +6597,7 @@
       "ref": "SRC-typescriptbook-statements-unknown",
       "url": "https://typescriptbook.jp/reference/statements/unknown",
       "quoteHash": "f9aeb6db3be89a34abfdd797c95e3b2c3f535b505c8d94e25dd61893de931742",
-      "checkedAt": "2026-12-07T16:17:40.678Z",
+      "checkedAt": "2026-12-07T17:01:15.602Z",
       "method": "browser",
       "result": "found"
     },
@@ -6685,7 +6717,7 @@
       "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
       "url": "https://typescriptbook.jp/reference/tsconfig/strictnullchecks",
       "quoteHash": "88f82dfc04eac38db061dd20a87ab25c3fe9837aae160eeec750de1269efe56e",
-      "checkedAt": "2026-12-07T16:36:39.854Z",
+      "checkedAt": "2026-12-07T17:02:01.924Z",
       "method": "browser",
       "result": "found"
     },
@@ -6853,7 +6885,7 @@
       "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/omit",
       "quoteHash": "4077c51550cf1f78edff7280ca74d5f34057b366630c623a073dadab96b09620",
-      "checkedAt": "2026-12-07T10:43:25.440Z",
+      "checkedAt": "2026-12-07T16:47:58.539Z",
       "method": "browser",
       "result": "found"
     },
@@ -6862,6 +6894,14 @@
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/omit",
       "quoteHash": "a600a9c587f63180155cdfa5dc339e1eb162d66354459a89c345c1eb8ff66cae",
       "checkedAt": "2026-12-07T10:43:25.440Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/partial",
+      "quoteHash": "557a745f380768de537bf0866d899dc02810413b01870436d92a781582039a65",
+      "checkedAt": "2026-12-07T16:57:04.626Z",
       "method": "browser",
       "result": "found"
     },
@@ -6877,7 +6917,15 @@
       "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/partial",
       "quoteHash": "9264c539a06e41de5a218f1e272f706eda8d1cddb5f309d89bc1b5af89e506eb",
-      "checkedAt": "2026-12-07T16:17:20.709Z",
+      "checkedAt": "2026-12-07T16:57:04.627Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/partial",
+      "quoteHash": "9b0f2e30beb2dabc47f2d67d6dcafee2aea42b405edce6f5edab434f456dafcc",
+      "checkedAt": "2026-12-07T16:48:53.832Z",
       "method": "browser",
       "result": "found"
     },
@@ -6885,7 +6933,7 @@
       "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/partial",
       "quoteHash": "e4f006cc3206ac547d54755a352082d4078049c91653bc5233e16948c2b0a747",
-      "checkedAt": "2026-12-07T15:58:54.352Z",
+      "checkedAt": "2026-12-07T16:57:04.627Z",
       "method": "browser",
       "result": "found"
     },
@@ -6893,7 +6941,47 @@
       "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/partial",
       "quoteHash": "f48bde8c1571770ce336f25d4828cf9287cd7a2a9562cb53ebb6cd667ed9d984",
-      "checkedAt": "2026-12-07T15:33:50.160Z",
+      "checkedAt": "2026-12-07T16:48:53.832Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/pick",
+      "quoteHash": "1a43a746b4558eac373239215ea54a67b6ba380dfa800c7d5098b4ad1316ded6",
+      "checkedAt": "2026-12-07T16:50:03.029Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/pick",
+      "quoteHash": "5cfc3c2777e3f681629fe6f8fd62a58e97ab4c8a764714585da74015e84f7a4c",
+      "checkedAt": "2026-12-07T16:41:44.423Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/pick",
+      "quoteHash": "5fcaa44740334dc528fabc8b6d985bab7c854a7cdff9a99ccbda6e732cdb4e4c",
+      "checkedAt": "2026-12-07T16:41:44.422Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/pick",
+      "quoteHash": "9a999f8c6b59df6b781338228477df4e5be32a18e4453babc014f96d974a0595",
+      "checkedAt": "2026-12-07T16:41:44.422Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/pick",
+      "quoteHash": "b886bf7e549818a555e443e043d65c8717dff587719c87d582fbb8cc7c38cca4",
+      "checkedAt": "2026-12-07T16:50:03.029Z",
       "method": "browser",
       "result": "found"
     },
@@ -6925,7 +7013,31 @@
       "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
       "quoteHash": "0f19b11f12468eac4d4ca28109325ca74a528a517f12937d3e8d4a3b4c7ff63a",
-      "checkedAt": "2026-12-07T16:25:25.106Z",
+      "checkedAt": "2026-12-07T16:57:04.594Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
+      "quoteHash": "0fb894cace1f0183c96feaf06c691adbb2b611d8c1c26b27309a72017be09d86",
+      "checkedAt": "2026-12-07T16:53:25.009Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
+      "quoteHash": "23a7bfe416aa8ec38258ce9232dadf7a4abff37eaeeb68f9cc6ff443e436c3c3",
+      "checkedAt": "2026-12-07T16:52:24.409Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
+      "quoteHash": "27c09c22c06760fa03fad344610013f79ce82510f1eab26ba62e6c7d35b48f2c",
+      "checkedAt": "2026-12-07T16:51:19.068Z",
       "method": "browser",
       "result": "found"
     },
@@ -6940,8 +7052,40 @@
     {
       "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
+      "quoteHash": "2b7dba7b685ca06cbf561502146d85f2f9e418efd4fe6573e806be9278517c8e",
+      "checkedAt": "2026-12-07T16:56:18.282Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
+      "quoteHash": "5ba588581f886b9266444f7d0271ac1934be744fb0a0b4c530812287524117fe",
+      "checkedAt": "2026-12-07T16:51:19.068Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
+      "quoteHash": "a5fd38c829d048f81b98bd6cdbad658ea2e1f027d5171d79d2a1ba587bd137e0",
+      "checkedAt": "2026-12-07T16:56:18.283Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
       "quoteHash": "aa9575c5a28c733fb86cfc7087662bf19980574cb1371272d4b3566d2fb7aecd",
-      "checkedAt": "2026-12-07T15:32:10.582Z",
+      "checkedAt": "2026-12-07T16:54:17.776Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+      "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/record",
+      "quoteHash": "bae18203549694653894d72e9d5a7f5fa8fdfbe55c525c1639f281b5058f7e40",
+      "checkedAt": "2026-12-07T16:56:18.283Z",
       "method": "browser",
       "result": "found"
     },
@@ -7365,7 +7509,15 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/how-to-access-elements-in-an-array",
       "quoteHash": "cc0e18d1158bccc11f2b74205b806c2671d133d7ceb11f92db003f64ed09a83c",
-      "checkedAt": "2026-12-04T07:14:56.069Z",
+      "checkedAt": "2026-12-07T16:58:13.502Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/array/how-to-access-elements-in-an-array",
+      "quoteHash": "d01a1fc56a9b16f186dc295a948ff703b21ec69233dfd069e9bbcf6781351f8a",
+      "checkedAt": "2026-12-07T16:58:13.501Z",
       "method": "browser",
       "result": "found"
     },
@@ -7373,7 +7525,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/how-to-access-elements-in-an-array",
       "quoteHash": "d9f4c200722a537105599705eef4b616c2b072447638f063313adcb712c55447",
-      "checkedAt": "2026-12-04T07:14:56.069Z",
+      "checkedAt": "2026-12-07T16:58:13.500Z",
       "method": "browser",
       "result": "found"
     },
@@ -7406,6 +7558,14 @@
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/how-to-loop-an-array",
       "quoteHash": "190f191dda011fbd500b6f21ce5e4074034ca49f369235b80bac7daf3ce70a02",
       "checkedAt": "2026-12-03T05:05:15.161Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/array/how-to-loop-an-array",
+      "quoteHash": "3b3149d9ab266791263151a9a2190c883f629f673a13274a643154a1303919f2",
+      "checkedAt": "2026-12-07T16:54:20.350Z",
       "method": "browser",
       "result": "found"
     },
@@ -7453,7 +7613,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/how-to-loop-an-array",
       "quoteHash": "d762134f51ea0b47f753f2f5dfc131548134af400fffa107638a22be86209ac2",
-      "checkedAt": "2026-12-03T04:53:26.779Z",
+      "checkedAt": "2026-12-07T16:54:20.350Z",
       "method": "browser",
       "result": "found"
     },
@@ -7492,6 +7652,14 @@
     {
       "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/readonly-array",
+      "quoteHash": "82fe3a4317e3eebf76bdcae85ba8fc0d3596e9770b3cc5d13f5da69185d1544a",
+      "checkedAt": "2026-12-07T16:54:20.216Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/array/readonly-array",
       "quoteHash": "8f07af4a613454721f13473281996072f3c1012d3b239cf6c6c992dbce4c2144",
       "checkedAt": "2026-11-30T20:04:58.574Z",
       "method": "browser",
@@ -7501,7 +7669,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/readonly-array",
       "quoteHash": "a66be908fc754d164800c8b33d3bbaffdfe6822247058cb1449e898d5edc1432",
-      "checkedAt": "2026-12-07T16:25:24.697Z",
+      "checkedAt": "2026-12-07T16:58:13.809Z",
       "method": "browser",
       "result": "found"
     },
@@ -7517,7 +7685,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/readonly-array",
       "quoteHash": "e8983b2bbb20a34742ea02b72aee3a5d99261f8fa6ca209a2b1ce7f3e70505f3",
-      "checkedAt": "2026-12-03T05:05:14.952Z",
+      "checkedAt": "2026-12-07T16:58:13.809Z",
       "method": "browser",
       "result": "found"
     },
@@ -7526,6 +7694,14 @@
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/spread-syntax-for-array",
       "quoteHash": "0cb67727caae2f1f857b3e55f72f948d927e0d73dcea45b46214af2bb9f2331c",
       "checkedAt": "2026-12-05T08:48:32.538Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/array/spread-syntax-for-array",
+      "quoteHash": "2403a24ddf8b8628573e39107e99dff3f365f9974c29e50c460f1bf403c4156a",
+      "checkedAt": "2026-12-07T16:53:24.880Z",
       "method": "browser",
       "result": "found"
     },
@@ -7892,6 +8068,14 @@
     {
       "ref": "SRC-typescriptbook-values-types-variables-intersection",
       "url": "https://typescriptbook.jp/reference/values-types-variables/intersection",
+      "quoteHash": "1f84350350e24210afc3946e7c651a9c9f1ff4a85dcc674860357fee4eeeb565",
+      "checkedAt": "2026-12-07T16:50:03.065Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-intersection",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/intersection",
       "quoteHash": "24ee059ccc99443c1b474f93722dcbc5458a1a5288e702b96514ee277e5b7682",
       "checkedAt": "2026-11-30T18:48:15.196Z",
       "method": "browser",
@@ -7909,7 +8093,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-intersection",
       "url": "https://typescriptbook.jp/reference/values-types-variables/intersection",
       "quoteHash": "8b9ad9d8f77358b70e224650f64dba0766cdcfe704677087fea1c4b9f6448ad0",
-      "checkedAt": "2026-12-07T16:12:02.281Z",
+      "checkedAt": "2026-12-07T17:01:42.360Z",
       "method": "browser",
       "result": "found"
     },
@@ -7917,7 +8101,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-intersection",
       "url": "https://typescriptbook.jp/reference/values-types-variables/intersection",
       "quoteHash": "8e83cc2816fee24562bd025822ed193e69b2c6d4a0a08b0e8497ad0bec5bbd2a",
-      "checkedAt": "2026-12-07T16:12:02.280Z",
+      "checkedAt": "2026-12-07T17:01:42.360Z",
       "method": "browser",
       "result": "found"
     },
@@ -7925,7 +8109,15 @@
       "ref": "SRC-typescriptbook-values-types-variables-intersection",
       "url": "https://typescriptbook.jp/reference/values-types-variables/intersection",
       "quoteHash": "96eb1437e6638eb9947833983a23686034d570deab65ac7bda81ff4e081343c4",
-      "checkedAt": "2026-12-07T16:12:02.280Z",
+      "checkedAt": "2026-12-07T17:01:42.360Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-intersection",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/intersection",
+      "quoteHash": "d511727f96025f531a412accd3fb3a1f6dfab7f56d8535580aab936e90c81b83",
+      "checkedAt": "2026-12-07T16:50:03.064Z",
       "method": "browser",
       "result": "found"
     },
@@ -7949,7 +8141,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-let-and-const",
       "url": "https://typescriptbook.jp/reference/values-types-variables/let-and-const",
       "quoteHash": "ba90b536f9b68b7c69d5eed56d2325498ed9ac03814708de894b0b7860ecb826",
-      "checkedAt": "2026-12-03T02:29:00.790Z",
+      "checkedAt": "2026-12-07T16:52:25.788Z",
       "method": "browser",
       "result": "found"
     },
@@ -8189,7 +8381,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-difference-among-object-and-object",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/difference-among-object-and-object",
       "quoteHash": "2d3966d2d149a1042b22275a37ada6ea0b1056202a563478540836b241a3ca8e",
-      "checkedAt": "2026-12-07T16:11:58.951Z",
+      "checkedAt": "2026-12-07T17:01:40.684Z",
       "method": "browser",
       "result": "found"
     },
@@ -8214,6 +8406,14 @@
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/excess-property-checking",
       "quoteHash": "9a534f1e637b3b2589f502f13b3b5c0030274458e4d530f3635a4515bac0e65d",
       "checkedAt": "2026-12-03T03:00:47.817Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/how-to-loop-an-object",
+      "quoteHash": "3f8f64f7f6b1355ad2447e16811c682053604805fc077b5588d6467a88b2eec4",
+      "checkedAt": "2026-12-07T16:54:17.713Z",
       "method": "browser",
       "result": "found"
     },
@@ -8268,8 +8468,16 @@
     {
       "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/index-signature",
+      "quoteHash": "8e6f6c1c16923434abf9d7464ccc50447317681d6bd590b593a440d0beada8ee",
+      "checkedAt": "2026-12-07T16:56:18.198Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/index-signature",
       "quoteHash": "981e17bb0f753405d1a646fba804b90b3efc9ef17358069bc01b2de0401b0cd4",
-      "checkedAt": "2026-12-05T09:30:33.782Z",
+      "checkedAt": "2026-12-07T16:56:18.199Z",
       "method": "browser",
       "result": "found"
     },
@@ -8308,6 +8516,14 @@
     {
       "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/index-signature",
+      "quoteHash": "e76c09ea0b81a0bbed616ade028dfbf432bce22a5b54b67befdf84c82fe00c70",
+      "checkedAt": "2026-12-07T16:56:18.199Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/index-signature",
       "quoteHash": "f7978b7ed689c4c69a4b8588be58d1b2c1116c1bb80df5aca40136b507e75ac0",
       "checkedAt": "2026-12-07T05:51:39.291Z",
       "method": "browser",
@@ -8317,7 +8533,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/object-literal",
       "quoteHash": "5c0411959510bb3e320bda577e6cc73254539dd98116f6596888f33dc440023e",
-      "checkedAt": "2026-12-07T16:10:29.210Z",
+      "checkedAt": "2026-12-07T16:50:03.151Z",
       "method": "browser",
       "result": "found"
     },
@@ -8349,7 +8565,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/optional-chaining",
       "quoteHash": "2d4e37103f019e784df85a75fbc7dcb98a3d31de9f15a9238fec9f749e32dc71",
-      "checkedAt": "2026-11-30T17:21:33.000Z",
+      "checkedAt": "2026-12-07T16:56:18.156Z",
       "method": "browser",
       "result": "found"
     },
@@ -8380,6 +8596,14 @@
     {
       "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/optional-property",
+      "quoteHash": "1bb73a3cd347b560fa26454775fc87da850621b229dbf1d7e806445d62e5108d",
+      "checkedAt": "2026-12-07T16:57:04.484Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/optional-property",
       "quoteHash": "4a5d189e57af28c5e10021d13bb19fffc8cd4098935e9c404e2d38859c981dec",
       "checkedAt": "2026-12-07T15:58:54.456Z",
       "method": "browser",
@@ -8389,7 +8613,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/optional-property",
       "quoteHash": "6e116f28e17ac360bb5a14e1c6320e0e01cae349db2f0fed449d78fff82e88e7",
-      "checkedAt": "2026-12-07T15:59:15.321Z",
+      "checkedAt": "2026-12-07T16:57:04.484Z",
       "method": "browser",
       "result": "found"
     },
@@ -8445,7 +8669,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/properties-of-objects",
       "quoteHash": "d340028e5e32963eeff2ed2b2014c64d3a56590d67b5374e346dd273c274a3e1",
-      "checkedAt": "2026-12-07T16:11:59.035Z",
+      "checkedAt": "2026-12-07T17:01:40.721Z",
       "method": "browser",
       "result": "found"
     },
@@ -8573,7 +8797,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/shorthand-property-names",
       "quoteHash": "959cce80ef82c836f63ee2b7a1c37e28bc76520398fcd1b86220d1ea058c5cf0",
-      "checkedAt": "2026-12-03T06:31:25.179Z",
+      "checkedAt": "2026-12-07T16:47:58.743Z",
       "method": "browser",
       "result": "found"
     },
@@ -8581,7 +8805,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
       "quoteHash": "01cb341affd2186fe6e38cd4dbe4b91bc3dc531fa9afc99dca955fd64d755f07",
-      "checkedAt": "2026-12-07T10:43:25.474Z",
+      "checkedAt": "2026-12-07T16:47:58.672Z",
       "method": "browser",
       "result": "found"
     },
@@ -8605,7 +8829,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
       "quoteHash": "47aaf908082b2988aad1f161ce57764b15dde1b7ee2ea18da32648e416bbd8ff",
-      "checkedAt": "2026-12-07T16:11:59.053Z",
+      "checkedAt": "2026-12-07T17:01:40.649Z",
       "method": "browser",
       "result": "found"
     },
@@ -8645,7 +8869,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
       "quoteHash": "8f8a24300dc6079ebc281016fa17d26428893c7dfcb8e36a800273dd0a941e1e",
-      "checkedAt": "2026-12-07T16:17:21.895Z",
+      "checkedAt": "2026-12-07T16:53:25.081Z",
       "method": "browser",
       "result": "found"
     },
@@ -8653,7 +8877,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
       "quoteHash": "9ad829c56542e6d7448d6cb8d1ea1b2243b030580ebb16fbe6e90be0b6795bf4",
-      "checkedAt": "2026-12-07T08:54:44.099Z",
+      "checkedAt": "2026-12-07T16:53:25.081Z",
       "method": "browser",
       "result": "found"
     },
@@ -8685,7 +8909,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "3124e0b749c75f16fbb67866f5941d61f61e725f728c2233f4299d6cfede00b5",
-      "checkedAt": "2026-12-03T03:56:35.017Z",
+      "checkedAt": "2026-12-07T16:51:19.169Z",
       "method": "browser",
       "result": "found"
     },
@@ -8716,6 +8940,14 @@
     {
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
+      "quoteHash": "5ba9ec8454a4206f8e3a3dd7f96bc7bd780f70a45491ba1e6e96bdf5296fd448",
+      "checkedAt": "2026-12-07T16:51:19.169Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "5d275ae07157a9bc62baa6527ef52b615b113f57ee2b55fd2733d3043ff83235",
       "checkedAt": "2026-12-03T03:34:40.299Z",
       "method": "browser",
@@ -8725,7 +8957,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "61d22108821c0605d5edd0f10339b33cea939811454d927969067c90a3586261",
-      "checkedAt": "2026-12-07T16:17:25.816Z",
+      "checkedAt": "2026-12-07T16:53:26.517Z",
       "method": "browser",
       "result": "found"
     },
@@ -8773,7 +9005,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/type-annotation-of-objects",
       "quoteHash": "ef74ea7fdad16f37d0afe09eed9d1efe3af9a7f4b08cb5b70965ba4fed403001",
-      "checkedAt": "2026-12-03T03:34:40.292Z",
+      "checkedAt": "2026-12-07T16:51:19.170Z",
       "method": "browser",
       "result": "found"
     },
@@ -8909,7 +9141,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-tuple",
       "url": "https://typescriptbook.jp/reference/values-types-variables/tuple",
       "quoteHash": "0a8a6a89672f993d1ed8255584f3601bac553c7e13ac7931bd584460ad3febfe",
-      "checkedAt": "2026-12-07T16:22:07.098Z",
+      "checkedAt": "2026-12-07T16:59:07.389Z",
       "method": "browser",
       "result": "found"
     },
@@ -8932,6 +9164,22 @@
     {
       "ref": "SRC-typescriptbook-values-types-variables-tuple",
       "url": "https://typescriptbook.jp/reference/values-types-variables/tuple",
+      "quoteHash": "1715bb66b959143b4a09a85abc53f7040baf7538c88f3444b5910510ed0e1d4d",
+      "checkedAt": "2026-12-07T16:59:07.390Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-tuple",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/tuple",
+      "quoteHash": "3bfc9db4ec038e7893142dacdf1234e0da0967634065b72667b75ff39ae629a7",
+      "checkedAt": "2026-12-07T16:59:07.390Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-values-types-variables-tuple",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/tuple",
       "quoteHash": "454a6538e117cb5ac746a7ed59e370aea5a10d0be2f0ecfe7bccc394eb92dba3",
       "checkedAt": "2026-12-07T16:22:07.098Z",
       "method": "browser",
@@ -8941,7 +9189,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-tuple",
       "url": "https://typescriptbook.jp/reference/values-types-variables/tuple",
       "quoteHash": "5314f900a1eb55dd10db8c69474c6980d32403ba2344672e86344bb1e1e3856c",
-      "checkedAt": "2026-12-07T16:22:07.098Z",
+      "checkedAt": "2026-12-07T16:59:07.388Z",
       "method": "browser",
       "result": "found"
     },
@@ -8981,7 +9229,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "2aaed8584bb2b6f85cc51e2ca11aa2af5c5f69b05ddc19b514128546bd284d28",
-      "checkedAt": "2026-12-07T16:12:54.183Z",
+      "checkedAt": "2026-12-07T17:00:45.041Z",
       "method": "browser",
       "result": "found"
     },
@@ -9045,7 +9293,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "c8d1899dcc698b41a58b1741ee36dafa9373b86ce14f0b04ce5476fd142c76dd",
-      "checkedAt": "2026-12-07T16:12:54.185Z",
+      "checkedAt": "2026-12-07T17:00:45.041Z",
       "method": "browser",
       "result": "found"
     },
@@ -9053,7 +9301,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "cb9b8343f9eb84a644f10ba7845a5828cc0778c9cbb228c60bc518c6cd10ea18",
-      "checkedAt": "2026-12-07T16:12:54.185Z",
+      "checkedAt": "2026-12-07T17:00:45.041Z",
       "method": "browser",
       "result": "found"
     },
@@ -9069,7 +9317,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-type-alias",
       "url": "https://typescriptbook.jp/reference/values-types-variables/type-alias",
       "quoteHash": "e77f93173458c22fc8c0ad1be176ae2acf70ea1aa4b012c3e4a6c790edb55fc1",
-      "checkedAt": "2026-12-07T16:12:54.185Z",
+      "checkedAt": "2026-12-07T17:00:45.041Z",
       "method": "browser",
       "result": "found"
     },
@@ -9109,7 +9357,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
       "url": "https://typescriptbook.jp/reference/values-types-variables/undefined-vs-null",
       "quoteHash": "0d6e6bd24746e3adb9132e241bd91db92b44fbebb084d0cb3a8c3cbda1b2a0ed",
-      "checkedAt": "2026-12-07T16:12:54.348Z",
+      "checkedAt": "2026-12-07T17:00:44.934Z",
       "method": "browser",
       "result": "found"
     },
@@ -9125,7 +9373,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
       "url": "https://typescriptbook.jp/reference/values-types-variables/undefined-vs-null",
       "quoteHash": "c680bd65dff2febe2090eeb21d257ad77e5bf7e581facfa545bf30853d58e415",
-      "checkedAt": "2026-12-07T16:36:37.607Z",
+      "checkedAt": "2026-12-07T17:02:00.119Z",
       "method": "browser",
       "result": "found"
     },
@@ -9181,7 +9429,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-union",
       "url": "https://typescriptbook.jp/reference/values-types-variables/union",
       "quoteHash": "250dcea3327f1e6be0b5e719e6bed68d7608362a84b49e32724e4b6088409c80",
-      "checkedAt": "2026-12-07T16:36:37.538Z",
+      "checkedAt": "2026-12-07T17:01:59.881Z",
       "method": "browser",
       "result": "found"
     },
@@ -9237,7 +9485,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-union",
       "url": "https://typescriptbook.jp/reference/values-types-variables/union",
       "quoteHash": "f4bcf76b21504ec2ce54dd2aefc5c25c2eae0a2daac1b9f0707dbdc812bcf2dc",
-      "checkedAt": "2026-12-07T16:15:57.566Z",
+      "checkedAt": "2026-12-07T16:52:24.221Z",
       "method": "browser",
       "result": "found"
     },
@@ -9629,7 +9877,7 @@
       "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
       "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
       "quoteHash": "9d842c48f66e3fe85f3c154c6144588076ae53b6e486edbbf0a836810e28b434",
-      "checkedAt": "2026-12-07T16:36:39.686Z",
+      "checkedAt": "2026-12-07T17:02:01.875Z",
       "method": "browser",
       "result": "found"
     },
@@ -9661,7 +9909,7 @@
       "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
       "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
       "quoteHash": "e9d8ce67b8818421ac6b6692852d3b4d7eba08a7a93fa9980e5e19f6697969aa",
-      "checkedAt": "2026-12-07T16:36:39.688Z",
+      "checkedAt": "2026-12-07T17:02:01.881Z",
       "method": "browser",
       "result": "found"
     },
@@ -9709,7 +9957,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "045a4950d8a7d0aa864a47e49e54494556a834fd7fea3421d845666f6d722f66",
-      "checkedAt": "2026-12-07T15:54:32.812Z",
+      "checkedAt": "2026-12-07T17:00:06.074Z",
       "method": "browser",
       "result": "found"
     },
@@ -9717,7 +9965,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "07cb9068d26899705f5c91511adb6ed219e142ea49256122a6035184a444c6f1",
-      "checkedAt": "2026-12-07T15:54:32.829Z",
+      "checkedAt": "2026-12-07T17:00:06.078Z",
       "method": "browser",
       "result": "found"
     },
@@ -9725,7 +9973,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "308d710458bbd77ddd69ce37e73c255f7b9d0ace55910550f423a733b0cbb04b",
-      "checkedAt": "2026-12-07T15:54:32.814Z",
+      "checkedAt": "2026-12-07T17:00:06.075Z",
       "method": "browser",
       "result": "found"
     },
@@ -9733,7 +9981,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "538f34a50982fad21ae91ef896c3d8ae12eb6762cbb330cd4a8021d0253e96e8",
-      "checkedAt": "2026-12-07T16:12:54.564Z",
+      "checkedAt": "2026-12-07T17:00:45.091Z",
       "method": "browser",
       "result": "found"
     },
@@ -9741,7 +9989,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "5702d428c094589c233dd73ace8433b2e9572972f8bcc18d62c874a0cd8d2ff1",
-      "checkedAt": "2026-12-07T15:54:32.813Z",
+      "checkedAt": "2026-12-07T17:00:06.074Z",
       "method": "browser",
       "result": "found"
     },
@@ -9757,7 +10005,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "595cbdf05fa4f16ab9b8ad95f68e4f0935be0dd25d44be178051c8f3f24bb175",
-      "checkedAt": "2026-12-07T15:54:32.815Z",
+      "checkedAt": "2026-12-07T17:00:06.076Z",
       "method": "browser",
       "result": "found"
     },
@@ -9765,7 +10013,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "70361f4064cbb1c82c7f05027af403da67ea6db690174c5f2475d4bcaa0a5d65",
-      "checkedAt": "2026-12-07T15:54:32.810Z",
+      "checkedAt": "2026-12-07T17:00:06.073Z",
       "method": "browser",
       "result": "found"
     },
@@ -9773,7 +10021,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "7dc238fadaa5dafda83592d5d47270aacd269d804e60a4d444887bdf31acec0f",
-      "checkedAt": "2026-12-07T16:12:54.564Z",
+      "checkedAt": "2026-12-07T17:00:45.091Z",
       "method": "browser",
       "result": "found"
     },
@@ -9781,7 +10029,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "9ccf5628c0e678d2c0d27ebd0add699dc4ec0d7b624819f8e62524e293034b0a",
-      "checkedAt": "2026-12-07T15:54:32.815Z",
+      "checkedAt": "2026-12-07T17:00:06.077Z",
       "method": "browser",
       "result": "found"
     },
@@ -9789,7 +10037,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "9d3339d27a0e2c61e3dc2a8bf808c500d99046d619999ed28d9d4afb32e0ae0b",
-      "checkedAt": "2026-12-07T15:54:32.830Z",
+      "checkedAt": "2026-12-07T17:00:06.079Z",
       "method": "browser",
       "result": "found"
     },
@@ -9821,7 +10069,7 @@
       "ref": "SRC-typescriptlang-handbook-object-types-20261205",
       "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
       "quoteHash": "fe660dc13fd829a1f5c19c4baa8b9553d215e312cc7602c5561ade2dec474c2b",
-      "checkedAt": "2026-12-07T16:10:52.256Z",
+      "checkedAt": "2026-12-07T17:00:06.076Z",
       "method": "browser",
       "result": "found"
     },
@@ -28081,6 +28329,60 @@
       "unsupported": []
     },
     {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t1-pick/video.json",
+      "scene": "check-two",
+      "contentHash": "07c7f0b804429a7b42edca846424d3f56588889a26eb1f8531ad3045ac223813",
+      "checkedAt": "2026-12-07T16:42:11.998Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t1-pick/video.json",
+      "scene": "choose-pick-answer",
+      "contentHash": "8cf8cee179bad72427868b7bb92f69192715a41e1ab6de3bfee415ec9b8a0a7f",
+      "checkedAt": "2026-12-07T16:42:30.712Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t1-pick/video.json",
+      "scene": "choose-pick-quiz",
+      "contentHash": "9ece7b778a8a8c7d10820e1cc51d5dba8554699ee7b0041036d28ecd875dc596",
+      "checkedAt": "2026-12-07T16:42:24.266Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t1-pick/video.json",
+      "scene": "member-card",
+      "contentHash": "1a642e2f5de3fbf6b9a46117ce6c7de950e4a19ce0afe68dca63bd3c61d7548a",
+      "checkedAt": "2026-12-07T16:41:44.775Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t1-pick/video.json",
+      "scene": "pick-type",
+      "contentHash": "2e6828b315a515e5c41a892bf4fccadac84bb8e9ccc10013846e87901e56b03a",
+      "checkedAt": "2026-12-07T16:41:51.018Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t1-pick/video.json",
+      "scene": "return-picked",
+      "contentHash": "450d67a7fe1096d637a7c68af1a447a9da4e689bdd91ccd713140dce26310e9e",
+      "checkedAt": "2026-12-07T16:41:58.922Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
       "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t2-omit/video.json",
       "scene": "check-no-pin",
       "contentHash": "c668e74b0534a67ec6ecac56066788eea7a24928d1628dd36c23638cded03e30",
@@ -28139,6 +28441,458 @@
       "scene": "write-each-kept",
       "contentHash": "1c46f81d46b93f86a94f6b08faeb5f00f1050c03a690910e4b3e7f90784bad21",
       "checkedAt": "2026-12-07T10:22:24.481Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t3-restore-omitted/video.json",
+      "scene": "add-id",
+      "contentHash": "f53b634513aaf9758da46f12b5df59159803725e4db13a8bef72fbed2e96af3b",
+      "checkedAt": "2026-12-07T16:48:06.958Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t3-restore-omitted/video.json",
+      "scene": "check-member",
+      "contentHash": "dd8a8e8d7138ec00d87675ec23cd8e857b79b3725e65d5bbbca619bc89965f6c",
+      "checkedAt": "2026-12-07T16:48:16.617Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t3-restore-omitted/video.json",
+      "scene": "choose-register-answer",
+      "contentHash": "f59c2219f0cd342843fa74ea6e5f65955336218ac06b601c9dc1186f41bf212e",
+      "checkedAt": "2026-12-07T16:48:31.498Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t3-restore-omitted/video.json",
+      "scene": "choose-register-quiz",
+      "contentHash": "b3e49568f8d89ebdd3a38934887eb3da913b2e4fd017220f374acbdcad49b910",
+      "checkedAt": "2026-12-07T16:48:26.565Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t3-restore-omitted/video.json",
+      "scene": "draft-story",
+      "contentHash": "8e99a1b90719cc6b31db41a228798d46ddbc0bae9180085512b4fcb0adf2b77e",
+      "checkedAt": "2026-12-07T16:48:00.181Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l2-combine-types/t1-partial-pick/video.json",
+      "scene": "choose-edit-answer",
+      "contentHash": "7b4b1204262e1ae1a118c1f62dae2f5a71390b3e18657c2054c1c9a94543da69",
+      "checkedAt": "2026-12-07T16:49:37.481Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l2-combine-types/t1-partial-pick/video.json",
+      "scene": "choose-edit-quiz",
+      "contentHash": "6b83ee4bbc9ea937c14b8f7d1661b07a3be3bc240588de8042db137b862a3a66",
+      "checkedAt": "2026-12-07T16:49:31.491Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l2-combine-types/t1-partial-pick/video.json",
+      "scene": "edit-check",
+      "contentHash": "d213056bc7d331986602cb80c393eb94a8143717b3c31a47a7ac1c3213131bb8",
+      "checkedAt": "2026-12-07T16:49:19.742Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l2-combine-types/t1-partial-pick/video.json",
+      "scene": "member-edit-story",
+      "contentHash": "b9d9dc75918c94d1aef20fd89da0025a8b426643caced302ce3933ec6cfa0f76",
+      "checkedAt": "2026-12-07T16:48:55.484Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l2-combine-types/t1-partial-pick/video.json",
+      "scene": "pick-then-partial",
+      "contentHash": "2ea2454d55bc9f91c22f866b0559045b765b04d14ae81e1c0a536ff16b1584fa",
+      "checkedAt": "2026-12-07T16:49:01.605Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l2-combine-types/t2-intersection-add/video.json",
+      "scene": "choose-stocked-answer",
+      "contentHash": "043f1e4a80ea4cf1b4fa0b7f4839ff764ab78008b17cb7774e5a403fffa0f02c",
+      "checkedAt": "2026-12-07T16:51:01.096Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "A（| でつないだ型）はユニオン型である",
+          "reason": "ユニオン型が「どれか」を意味することは引用にあるが、| を使ってユニオン型を作ることは引用に示されていない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l2-combine-types/t2-intersection-add/video.json",
+      "scene": "choose-stocked-quiz",
+      "contentHash": "973c2614c8bf0f5d60ffea8038e26a9eed9151b49405c58e99d5fe287a9a7c59",
+      "checkedAt": "2026-12-07T16:50:50.175Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l2-combine-types/t2-intersection-add/video.json",
+      "scene": "intersect-add",
+      "contentHash": "f611805884211be03b790496408cf11daea2d880b4b0604a2f9c007dc2efa9d9",
+      "checkedAt": "2026-12-07T16:50:10.296Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l2-combine-types/t2-intersection-add/video.json",
+      "scene": "return-stocked",
+      "contentHash": "bc49e112db588a21a002dbcee990dd69ee3ec8970ba7cbf8d67c5fe1f975c646",
+      "checkedAt": "2026-12-07T16:50:19.653Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l2-combine-types/t2-intersection-add/video.json",
+      "scene": "shelf-card",
+      "contentHash": "f1b8a5a4b2b31dfb17c54d0c9278665470f9f945f97a386c258c943b932531fb",
+      "checkedAt": "2026-12-07T16:50:03.280Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t1-record-genre/video.json",
+      "scene": "choose-record-answer",
+      "contentHash": "d2478a3598f379b745de930d3a87b8382a06a57ba4f1b34571389a51562269e8",
+      "checkedAt": "2026-12-07T16:51:55.397Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t1-record-genre/video.json",
+      "scene": "choose-record-quiz",
+      "contentHash": "302dd601e7a4c8a5b4f399301a3936892c7956f2e049d35ec4a2a40b9937bd95",
+      "checkedAt": "2026-12-07T16:51:51.194Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t1-record-genre/video.json",
+      "scene": "genre-shelf",
+      "contentHash": "b591d80ef215a53cf3476ee87106a9fda82734b3c3eedaddb93b5c1d7ce82b99",
+      "checkedAt": "2026-12-07T16:51:19.257Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t1-record-genre/video.json",
+      "scene": "hand-type-misses",
+      "contentHash": "b9855ce985c6bdde8fc5ead394ba9eb033e9e0c5bbae58eba248f07ba12cd56d",
+      "checkedAt": "2026-12-07T16:51:23.765Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t1-record-genre/video.json",
+      "scene": "record-check",
+      "contentHash": "cc380fb7b8e9bf96b20d004d2eddc5adce63210756239bbae8757d4334fe1d88",
+      "checkedAt": "2026-12-07T16:51:42.944Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t1-record-genre/video.json",
+      "scene": "record-how",
+      "contentHash": "a41a2e9692c2ee4123d942eb4a0bc9d3ce46fe3e7d9392cee1140b90cda7d67f",
+      "checkedAt": "2026-12-07T16:51:33.836Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t2-count-by-key/video.json",
+      "scene": "choose-count-answer",
+      "contentHash": "20fe9f9654b7022f381dc2fa7f87f62277eb959ad8b17033fa53bc00a79ced96",
+      "checkedAt": "2026-12-07T16:53:09.576Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "B は、genre という名前の札を探す（counts.genre が genre というプロパティ名を参照する）",
+          "reason": "引用および前の場面までの根拠には、ドット記法（counts.genre）が変数の値ではなくプロパティ名そのものを参照することについての記述がない。"
+        },
+        {
+          "claim": "C は、変数 genre の札の数を 1 増やします（counts[genre]++ が変数 genre のキーの値を 1 増やす）",
+          "reason": "引用の「Generally used to update or increment the counter variable.」は for 文に関する記述であり、++ 演算子が値を 1 増やすことや、ブラケット記法（counts[genre]）で変数の値をキーとして参照できることの裏付けになっていない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t2-count-by-key/video.json",
+      "scene": "choose-count-quiz",
+      "contentHash": "df126081b07bca3187162c9f67cfb49aed74e259543f83adf4489c8ba200d48b",
+      "checkedAt": "2026-12-07T16:53:04.546Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t2-count-by-key/video.json",
+      "scene": "count-how",
+      "contentHash": "785280f534eb3b1f222acab6d076c999e7b1535e84da5dde76d92ae9c461faf3",
+      "checkedAt": "2026-12-07T16:52:36.730Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "二つのプラスで、genre の札の数を 1 増やします。（++ 演算子が値を 1 増やすこと）",
+          "reason": "sources の引用には「Generally used to update or increment the counter variable.」とあるのみで、++（二つのプラス）が値を 1 増やす演算子であることの裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t2-count-by-key/video.json",
+      "scene": "count-why",
+      "contentHash": "6486865827b36c38ba3be17337d5b23d2f459580d03dcaffbb342f1b11f8086a",
+      "checkedAt": "2026-12-07T16:52:47.950Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "「counts[genre] ?? 0」の「?? 0」を「札が無い場合に備える書き方」として示している",
+          "reason": "「??」演算子が値が存在しない場合の備えとして機能することを示す根拠が sources および previousSources に含まれていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t2-count-by-key/video.json",
+      "scene": "returned-books",
+      "contentHash": "ba43e8511c9cc1ac2cc9c4cfe2a79c6eee9504e669f5f75109633e9fedc0a081",
+      "checkedAt": "2026-12-07T16:52:25.876Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t3-array-values/video.json",
+      "scene": "add-check",
+      "contentHash": "9eac8025fe4ad31cbb6d4bce4b2df286d9e656bfb30932783336846b2bea4478",
+      "checkedAt": "2026-12-07T16:53:44.176Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t3-array-values/video.json",
+      "scene": "add-how",
+      "contentHash": "090b284c2ea66e249584a7316ed141ac990fd7f3d8c9df28ea400ca929d50b54",
+      "checkedAt": "2026-12-07T16:53:33.600Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t3-array-values/video.json",
+      "scene": "choose-add-answer",
+      "contentHash": "7228b1ab8d0e175ce3162296f2508f48c5419ad4d4308711c3da4ce27df28260",
+      "checkedAt": "2026-12-07T16:53:56.660Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t3-array-values/video.json",
+      "scene": "choose-add-quiz",
+      "contentHash": "c5f56907cd096d24e64d143a7e679a6f328586430a3a77dabb18a8b330c0be28",
+      "checkedAt": "2026-12-07T16:53:52.345Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t3-array-values/video.json",
+      "scene": "shelf-plan-story",
+      "contentHash": "23e5774eabe27fc61f237d6360aada908abf484040d9b91c3df6b0b93e16f2b1",
+      "checkedAt": "2026-12-07T16:53:26.632Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t4-own-key-order/video.json",
+      "scene": "check-lengths",
+      "contentHash": "0c165aaea4d6300c36bb4208932ecc2318aaa722dd255dd3e440bb7bec6dcdf6",
+      "checkedAt": "2026-12-07T16:54:47.949Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t4-own-key-order/video.json",
+      "scene": "choose-order-answer",
+      "contentHash": "aaffcc32aa069633d3873330e0904eb2de0b5392b7c30341d6e7c4deb92dfd02",
+      "checkedAt": "2026-12-07T16:55:37.438Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t4-own-key-order/video.json",
+      "scene": "choose-order-quiz",
+      "contentHash": "ceb126a947f31388d4ba7e21b36d5a640ca038054573eca578cbf8310d7806b5",
+      "checkedAt": "2026-12-07T16:55:20.865Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t4-own-key-order/video.json",
+      "scene": "keys-are-strings",
+      "contentHash": "018e858020624e1c8b68a87e840ca65c681fb37671825fc21c21bdeea6e30c81",
+      "checkedAt": "2026-12-07T16:54:26.652Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t4-own-key-order/video.json",
+      "scene": "own-genres",
+      "contentHash": "067bb7f37e007d6c99c5ab190585c4a946331016d631ac80b8ece9ec05919c8d",
+      "checkedAt": "2026-12-07T16:54:35.268Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l1-fixed-keys/t4-own-key-order/video.json",
+      "scene": "shelf-plan",
+      "contentHash": "70b28b52b367cc33dfdfc77fe8dc30e641f0e3512d52d6a60034cfc8ac01b44c",
+      "checkedAt": "2026-12-07T16:54:20.458Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t1-record-string/video.json",
+      "scene": "loan-desk-story",
+      "contentHash": "d97d98066e0734f141cb3bb9f71d80e4bed465dac3c118168050f4472778b19c",
+      "checkedAt": "2026-12-07T16:56:18.391Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t1-record-string/video.json",
+      "scene": "read-missing",
+      "contentHash": "db03c7b5e591e6d42e411b89dc23de0a568b3307d8f4923c2e5faa3a31d3ca55",
+      "checkedAt": "2026-12-07T16:56:37.510Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t1-record-string/video.json",
+      "scene": "read-missing-answer",
+      "contentHash": "0bbc49b31f95e6f7076153fb38c6e3795227824d4db49f9a203dc41ff0a1f3e6",
+      "checkedAt": "2026-12-07T16:56:51.973Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t1-record-string/video.json",
+      "scene": "read-missing-quiz",
+      "contentHash": "075a5f19c537be4fb2224263f24b86c8584c747ece9f5df63af4753b149f0a67",
+      "checkedAt": "2026-12-07T16:56:46.549Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t1-record-string/video.json",
+      "scene": "same-shape",
+      "contentHash": "8b5e7b265bf36b7a9fab35b9f50b8f7798a1d7b788ba598277851f5ed34ae121",
+      "checkedAt": "2026-12-07T16:56:25.331Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "インデックスシグネチャ（{ [name: string]: number }）で書いても、Record<string, number> と同じ意味の型になる",
+          "reason": "引用には「インデックス型はRecord<K, T>ユーティリティ型を用いても表現できます。次の2つの型注釈は同じ意味になります。」とあるが、「インデックスシグネチャ」という用語も、`{ [name: string]: number }` のような具体的な記法も引用に含まれていない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t2-partial-record/video.json",
+      "scene": "choose-order-answer",
+      "contentHash": "6cde95fcde6df9c9fd0d337fa2d1ed1d7fd5252d7acd0316389ccf4a781d9dfb",
+      "checkedAt": "2026-12-07T16:57:41.925Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t2-partial-record/video.json",
+      "scene": "choose-order-quiz",
+      "contentHash": "c14f7defb9e27af40cc92f3bd2b93be092aa171297c5c7420cbec6aad184c598",
+      "checkedAt": "2026-12-07T16:57:36.523Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t2-partial-record/video.json",
+      "scene": "order-how",
+      "contentHash": "ae0ea127a6bef01cb972c40a61f67a4c5dbf6dd50c77a395e963c525d2a93d3d",
+      "checkedAt": "2026-12-07T16:57:15.031Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t2-partial-record/video.json",
+      "scene": "order-read",
+      "contentHash": "91f2b2800b0c66f73f95d78000e33136a8b4ba5dd29e54976259227c927b1dee",
+      "checkedAt": "2026-12-07T16:57:26.584Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u05-record/l2-open-keys/t2-partial-record/video.json",
+      "scene": "order-story",
+      "contentHash": "b4856b48b9448700c7432487f8e2533826746c6fe17727e41af3b0455e70a035",
+      "checkedAt": "2026-12-07T16:57:04.834Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -28207,6 +28961,96 @@
       "unsupported": []
     },
     {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l1-function-type-variables/t2-array-element/video.json",
+      "scene": "choose-headof-answer",
+      "contentHash": "f95be9af32f4231cb6faf7d581f2800498dd35864e0fab7f83eb5c14a21a3384",
+      "checkedAt": "2026-12-07T16:58:43.896Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l1-function-type-variables/t2-array-element/video.json",
+      "scene": "choose-headof-quiz",
+      "contentHash": "cf45ec08d5d77e4904be5e26e9703891f5b5026b847235d265ffc45aa425e0aa",
+      "checkedAt": "2026-12-07T16:58:38.350Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l1-function-type-variables/t2-array-element/video.json",
+      "scene": "headof-syntax",
+      "contentHash": "f0f220f0f1e6da1dc28cc583e5af259cec00c8063d19a2f20331e6e6043db19f",
+      "checkedAt": "2026-12-07T16:58:21.573Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l1-function-type-variables/t2-array-element/video.json",
+      "scene": "headof-two-lists",
+      "contentHash": "9fd4ce12747b6b475838e31e5c737f1855045fba92f596657c5f904c6003932e",
+      "checkedAt": "2026-12-07T16:58:29.045Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l1-function-type-variables/t2-array-element/video.json",
+      "scene": "list-intro",
+      "contentHash": "5930b63be1e3ddd3ef3700a97c9490195ce59ee44e79d282740ddfbfd7a2acbe",
+      "checkedAt": "2026-12-07T16:58:14.039Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l1-function-type-variables/t3-two-variables/video.json",
+      "scene": "choose-tag-answer",
+      "contentHash": "4f9c9e81c5c499b3667353af4154acdc698d18ed32e62c619ae454d59de3c4ab",
+      "checkedAt": "2026-12-07T16:59:41.208Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l1-function-type-variables/t3-two-variables/video.json",
+      "scene": "choose-tag-quiz",
+      "contentHash": "5e8ae6f7f4cbb99f2a78d8add51fd7c10d5e06e2d5ba07c920101f15b984a67c",
+      "checkedAt": "2026-12-07T16:59:34.735Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l1-function-type-variables/t3-two-variables/video.json",
+      "scene": "shelf-intro",
+      "contentHash": "57d9d44e6d99fb112cf938b36d74b8b52c945bd8d0ab5dca1416e09210ac75bf",
+      "checkedAt": "2026-12-07T16:59:07.787Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l1-function-type-variables/t3-two-variables/video.json",
+      "scene": "tag-call",
+      "contentHash": "042c5d5cd7d44df62a5826a7167adc6cd9582448da0cc655d926ee11fa0ecf07",
+      "checkedAt": "2026-12-07T16:59:23.822Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l1-function-type-variables/t3-two-variables/video.json",
+      "scene": "tag-signature",
+      "contentHash": "1fb6c3f1d391b0cc69cfb3ff0b81b17e827029b142e3cdaa38f90ebc70d92756",
+      "checkedAt": "2026-12-07T16:59:14.814Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
       "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t1-generic-type/video.json",
       "scene": "box-intro",
       "contentHash": "c1fc01cd20045432feb4813dd9c9bd1355a10eae13deb8f526dc506c393075cb",
@@ -28245,8 +29089,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u06-type-parameters/l2-type-type-variables/t1-generic-type/video.json",
       "scene": "pouch-type-variable",
-      "contentHash": "29fa453a800d9033485be0e321829bb31d0093b26ba4ab500969686b9414772f",
-      "checkedAt": "2026-12-07T15:54:54.678Z",
+      "contentHash": "fddfd3245550fce74b834484c1050e5b6e1c8b633942895b9c137f586b3385bf",
+      "checkedAt": "2026-12-07T17:00:06.175Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

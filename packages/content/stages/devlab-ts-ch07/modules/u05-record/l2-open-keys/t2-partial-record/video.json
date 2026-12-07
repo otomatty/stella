@@ -3,7 +3,7 @@
   "summary": [
     "Partial で Record を包むと、ジャンルを省ける",
     "書かなかったジャンルを読むと、undefined になる",
-    "疑問符二つの右の 0 で、無いジャンルを 0 冊にする"
+    "値が無いときは、右の 0 で 0 冊にする"
   ],
   "brief": {
     "goal": "Partial<Record<Genre, number>> の注文 { novel: 2 } から、order.picture ?? 0 で picture を 0 冊、order.novel ?? 0 で 2 冊と読める。",
@@ -33,10 +33,18 @@
         }
       ],
       "beats": [
-        { "say": "取り寄せの注文には、絵本と小説と案内書の三つの欄があります。" },
-        { "say": "冊数を決めたジャンルだけを、注文に書きます。" },
-        { "say": "書かないジャンルは、0 冊として扱いたいと思います。" },
-        { "say": "一部のジャンルだけを持てる記録は、どう書けばよいでしょうか。" }
+        {
+          "say": "取り寄せの注文には、絵本と小説と案内書の三つの欄があります。"
+        },
+        {
+          "say": "冊数を決めたジャンルだけを、注文に書きます。"
+        },
+        {
+          "say": "書かないジャンルは、0 冊として扱いたいと思います。"
+        },
+        {
+          "say": "一部のジャンルだけを持てる記録は、どう書けばよいでしょうか。"
+        }
       ]
     },
     {
@@ -187,24 +195,48 @@
         {
           "say": "答えは C です。",
           "focus": [6, 7],
-          "mark": [{ "line": 7, "kind": "check" }]
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
         },
         {
           "say": "A は、三つのジャンルがすべて必要な型です。",
           "focus": [2, 3],
-          "mark": [{ "line": 3, "kind": "cross" }]
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
         },
         {
-          "say": "B は、Partial にジャンルの記録でなく、number を渡しています。",
+          "say": "B は、Partial にジャンルの記録ではなく、number を渡しています。",
           "focus": [4, 5],
-          "mark": [{ "line": 5, "kind": "cross" }]
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
         },
         {
           "say": "C は、Record で作った型を Partial で包んでいます。",
           "focus": [6, 7],
-          "mark": [{ "line": 7, "kind": "check" }]
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "3f4c9788889cb3b067c5127dba368cc0c7fa6be0c9e0a2cd8330a2c687190f3c"
+  }
 }

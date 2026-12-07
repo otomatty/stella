@@ -75,7 +75,7 @@
           "say": "氏名とメールだけを、Pick で取り出します。"
         },
         {
-          "say": "取り出した項目に、Partial を重ねます。"
+          "say": "取り出した項目を、Partial で包みます。"
         },
         {
           "say": "氏名にもメールにも、省略できる印が付きます。"
@@ -229,5 +229,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "408b6bfadb4a7f70c50e64a038eb48209daf4136e7fcbe00db1d0fe6e513d6de"
+  }
 }

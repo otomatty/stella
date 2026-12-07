@@ -82,7 +82,7 @@
           "speech": "ブーリアンは、真か偽を返すだけなので、型には null が残ります。"
         },
         {
-          "say": "null が入りうる配列は、T の配列として返せません。"
+          "say": "null が残る配列は、T の配列として返せません。"
         }
       ],
       "motion": "local:boolean-wrong"
@@ -275,5 +275,9 @@
       ],
       "show": true
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "b74f670fc09df0bbb312518f720bbefdd784470d68cdd6992ef9f653578c403d"
+  }
 }
