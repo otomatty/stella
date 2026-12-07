@@ -11,7 +11,7 @@ import type { Db } from "../db/client.js";
 import { groupWeeklyGoalResults, groupWeeklyGoals, notifications } from "../db/schema.js";
 import { ApiError } from "./authz.js";
 import { groupTaskPasses } from "./group-task-passes.js";
-import { learnerOnly } from "./learner-scope.js";
+import { groupMemberRole } from "./learner-scope.js";
 
 const GROUPS_PER_RUN = 50;
 const CRON_INTERVAL_MS = 15 * 60 * 1000;
@@ -32,7 +32,7 @@ function groupPassesInWeek(groupId: string, week: string, projection: SQL) {
     with members as (
       select p.id, m.joined_at
       from group_members m join profiles p on p.id = m.profile_id
-      where m.group_id = ${groupId} and m.hidden = 0 and p.disabled = 0 and ${learnerOnly(sql`p.id`)}
+      where m.group_id = ${groupId} and m.hidden = 0 and p.disabled = 0 and ${groupMemberRole(sql`p.id`)}
     ), published_stages as (
       select s.id from group_stages gs join stages s on s.id = gs.stage_id
       where gs.group_id = ${groupId} and s.status = 'published'
@@ -110,7 +110,7 @@ export async function readLearnerWeeklyGoal(
     left join group_weekly_goal_results r on r.group_id = g.id and r.week_start = ${previous}
     where g.id = ${groupId} and m.profile_id = ${viewerId}
       and (g.share_progress = 1 or g.share_activity = 1)
-      and p.disabled = 0 and ${learnerOnly(sql`p.id`)}
+      and p.disabled = 0 and ${groupMemberRole(sql`p.id`)}
   `);
   if (!row) throw new ApiError("Not found", 404);
   return {
@@ -191,7 +191,7 @@ function evaluateCurrentGoal(db: Db, groupId: string, week: string, now: Date) {
         join profiles p on p.id = m.profile_id
         where r.group_id = ${groupId} and r.week_start = ${week} and changes() = 1
           and (g.share_progress = 1 or g.share_activity = 1)
-          and p.disabled = 0 and ${learnerOnly(sql`p.id`)}
+          and p.disabled = 0 and ${groupMemberRole(sql`p.id`)}
       `)
       .onConflictDoNothing({ target: notifications.id }),
   ] as const;

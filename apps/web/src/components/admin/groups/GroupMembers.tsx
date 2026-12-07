@@ -288,6 +288,7 @@ export function GroupMembers({
                         fallback={Array.from(member.displayName).slice(0, 2).join("")}
                       />
                       <span>{member.displayName}</span>
+                      {member.role === "admin" && <Badge>管理者</Badge>}
                     </div>
                   </TableCell>
                   <TableCell className="max-w-56 break-all">{member.email ?? "—"}</TableCell>

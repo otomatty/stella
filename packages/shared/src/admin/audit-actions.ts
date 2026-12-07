@@ -20,6 +20,8 @@ const LABELS = {
   group_members_update: "グループの所属を変更",
   group_peer_name_update: "グループ内の呼び名を変更",
   group_member_hidden_update: "グループのメンバーを仲間から隠す設定を変更",
+  group_self_join: "管理者がグループに参加",
+  group_self_leave: "管理者がグループから離脱",
   group_weekly_goal: "グループの週次目標を変更",
   group_stages_replace: "グループのステージ設定を変更",
   // 認証

@@ -4,7 +4,7 @@ import type { Db } from "../db/client.js";
 import { googleAvatarUrl } from "./auth-users.js";
 import { ApiError } from "./authz.js";
 import { decodePosition, encodePosition } from "./integration-read.js";
-import { learnerOnly } from "./learner-scope.js";
+import { groupMemberRole } from "./learner-scope.js";
 
 const PAGE_SIZE = 30;
 // String.prototype.trim と同じ空白を、空の振り返りの判定に使う。
@@ -49,7 +49,7 @@ export async function loadGroupReflections(
     join stages s on s.id = gs.stage_id
     where m.group_id = ${groupId} and x.share_reflection = 1
       and x.submitted_at >= m.joined_at
-      and ${learnerOnly(sql`p.id`)}
+      and ${groupMemberRole(sql`p.id`)}
       and ${hasReflectionText(sql`x.explanation`)} ${before}
     order by x.submitted_at desc, x.id desc
     limit ${PAGE_SIZE + 1}
