@@ -54,7 +54,8 @@
         "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
         "SRC-typescriptbook-object-oriented-class-constructor",
         "SRC-typescriptbook-object-oriented-class-fields",
-        "SRC-mdn-js-array-push"
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-values-types-variables-array-array-as-a-object"
       ],
       "usedFor": "スライドと絵コンテで参照。受け取った配列への追加と、スプレッド構文で作った保存用の配列の変化を説明。",
       "authorship": "original",

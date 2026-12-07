@@ -12,71 +12,102 @@
   ],
   "scenes": [
     {
-      "id": "draft-closed-weekdays",
-      "kind": "code",
+      "id": "fix-closed-weekdays-wish",
+      "kind": "motion",
       "role": "example",
-      "title": "休室曜日を確定する",
+      "title": "下書きを変えても確定は変えない",
+      "motion": "local:weekdays-wish-story",
       "sources": [
         {
           "ref": "SRC-typescriptbook-object-oriented-class-constructor",
           "quote": "コンストラクタはクラスをnewしたときに実行される関数です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "休室曜日の下書きに、月曜日の札が掛かっています。"
         },
         {
-          "ref": "SRC-typescriptbook-object-oriented-class-fields",
-          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
+          "say": "この下書きを渡して、休室曜日を確定したいと思います。"
+        },
+        {
+          "say": "あとで下書きに水曜日を足しても、確定は変えたくありません。"
+        },
+        {
+          "say": "コンストラクタは、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "keep-same-array",
+      "kind": "motion",
+      "role": "example",
+      "title": "受け取った配列をそのまま入れると",
+      "motion": "local:weekdays-shared",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-as-a-object",
+          "quote": "代入元の変数と代入先の変数は同じ値を指します。そして、一方の変数だけを変更したつもりでも、他方にも変更が反映されます。"
         },
         {
           "ref": "SRC-mdn-js-array-push",
           "quote": "push() メソッドは配列の末尾に要素を追加します。"
         }
       ],
-      "code": [
-        "const weekdays = [\"月\"];",
-        "const closures = new Closures(weekdays);",
-        "weekdays.push(\"水\");"
-      ],
-      "show": [0],
-      "panel": {
-        "kind": "values",
-        "items": ["weekdays"]
-      },
       "beats": [
         {
-          "say": "図書室の休室曜日は、下書きでは月曜日です。",
-          "speech": "としょしつのきゅうしつようびは、したがきではげつようびです。",
-          "focus": [0],
-          "set": {
-            "weekdays": "[\"月\"]"
-          }
+          "say": "コードでは、下書きは配列 weekdays です。",
+          "speech": "コードでは、下書きは配列ウィークデイズです。"
         },
         {
-          "say": "この時点の下書きを渡して、曜日を確定します。",
-          "speech": "このじてんのしたがきをわたして、ようびをかくていします。",
-          "type": [1],
-          "part": {
-            "line": 1,
-            "text": "(weekdays)"
-          }
+          "say": "まず、受け取った配列をそのままフィールドに入れてみます。"
         },
         {
-          "say": "そのあとで下書きには水曜日を足します。",
-          "speech": "そのあとでしたがきにはすいようびをたします。",
-          "type": [2],
-          "part": {
-            "line": 2,
-            "text": "push(\"水\")"
-          },
-          "set": {
-            "weekdays": "[\"月\", \"水\"]"
-          }
+          "say": "closedWeekdays は、下書きと同じ配列を指します。",
+          "speech": "クローズドウィークデイズは、下書きと同じ配列を指します。"
+        },
+        {
+          "say": "下書きに水曜日を足します。"
+        },
+        {
+          "say": "確定した休室曜日にも、水曜日が入ってしまいました。"
+        }
+      ]
+    },
+    {
+      "id": "copy-the-board",
+      "kind": "motion",
+      "role": "example",
+      "title": "板の写しを確定にする",
+      "motion": "local:weekdays-board-copy-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-as-a-object",
+          "quote": "代入元の変数と代入先の変数は同じ値を指します。そして、一方の変数だけを変更したつもりでも、他方にも変更が反映されます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "下書きの板をそのまま掲示すると、足した札も掲示に出ます。"
+        },
+        {
+          "say": "そこで、確定するときに板の写しを作ります。"
+        },
+        {
+          "say": "下書きに札を足しても、写しは月曜日だけです。"
         }
       ]
     },
     {
       "id": "copy-in-constructor",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "保存する配列を作る",
+      "motion": "local:weekdays-copied",
       "sources": [
         {
           "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
@@ -87,57 +118,25 @@
           "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
         },
         {
-          "ref": "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",
-          "quote": "読み取り専用フィールドは、コンストラクタかフィールド初期化子でのみ値を代入できます。"
+          "ref": "SRC-typescriptbook-object-oriented-class-fields",
+          "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
         }
       ],
-      "code": [
-        "class Closures {",
-        "  readonly closedWeekdays: string[];",
-        "  constructor(weekdays: string[]) {",
-        "    this.closedWeekdays = [...weekdays];",
-        "  }",
-        "}",
-        "const weekdays = [\"月\"];",
-        "const closures = new Closures(weekdays);"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["weekdays", "closedWeekdays"]
-      },
       "beats": [
         {
-          "say": "下書きに月曜日だけがある時点を見ます。",
-          "speech": "したがきにげつようびだけがあるじてんをみます。",
-          "focus": [6],
-          "set": {
-            "weekdays": "[\"月\"]"
-          }
+          "say": "コードでも、受け取った配列の写しを作ります。"
         },
         {
-          "say": "コンストラクタに下書きの配列を渡します。",
-          "speech": "コンストラクタにしたがきのはいれつをわたします。",
-          "focus": [2, 7]
+          "say": "スプレッド構文で、月曜日を別の配列に入れます。"
         },
         {
-          "say": "スプレッド構文で、月曜日を別の配列に入れます。",
-          "speech": "スプレッドこうぶんで、げつようびをべつのはいれつにいれます。",
-          "part": {
-            "line": 3,
-            "text": "[...weekdays]"
-          }
+          "say": "そのコピーを、休室曜日として保存します。"
         },
         {
-          "say": "そのコピーを休室曜日として保存します。",
-          "speech": "そのコピーをきゅうしつようびとしてほぞんします。",
-          "part": {
-            "line": 3,
-            "text": "this.closedWeekdays"
-          },
-          "set": {
-            "closedWeekdays": "[\"月\"]"
-          }
+          "say": "下書きに水曜日を足します。"
+        },
+        {
+          "say": "確定した休室曜日は、月曜日のままです。"
         }
       ]
     },
@@ -258,70 +257,6 @@
           ]
         }
       ]
-    },
-    {
-      "id": "check-draft-and-saved",
-      "kind": "code",
-      "role": "apply",
-      "title": "下書きと確定した曜日",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
-          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
-          "quote": "console.log(backup); // コピーには影響なし"
-        },
-        {
-          "ref": "SRC-mdn-js-array-push",
-          "quote": "push() メソッドは配列の末尾に要素を追加します。"
-        }
-      ],
-      "code": [
-        "const weekdays = [\"月\"];",
-        "const closures = new Closures(weekdays);",
-        "weekdays.push(\"水\");",
-        "weekdays;",
-        "closures.closedWeekdays;"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "weekdays",
-            "result": "[\"月\", \"水\"]"
-          },
-          {
-            "call": "closures.closedWeekdays",
-            "result": "[\"月\"]"
-          }
-        ]
-      },
-      "beats": [
-        {
-          "say": "水曜日を足す先は weekdays です。",
-          "speech": "すいようびをたすさきはウィークデイズです。",
-          "focus": [2]
-        },
-        {
-          "say": "下書きには月曜日と水曜日が入ります。",
-          "speech": "したがきにはげつようびとすいようびがはいります。",
-          "focus": [3],
-          "row": [0]
-        },
-        {
-          "say": "確定した休室曜日は月曜日のままです。",
-          "speech": "かくていしたきゅうしつようびはげつようびのままです。",
-          "focus": [4],
-          "row": [1]
-        }
-      ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "9f51fc9beb414889d19db59bd6276206b7f00fb5ac59e4d2a3ae8d84afc32549"
-  }
+  ]
 }
