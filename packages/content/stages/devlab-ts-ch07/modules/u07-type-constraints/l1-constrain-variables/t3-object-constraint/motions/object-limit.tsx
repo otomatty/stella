@@ -1,12 +1,12 @@
 // 文と動きの対応 (左にコード、右に型変数 T の箱と値の札。T は紫、渡す値は青、強調はピンク)
 // 0 「コードでは、本の札は、book という値です。」1 行目を明るくし、book に青の下線。青い札 { title: "月の本" } が出る。
-// 1 「型変数 T の後ろに、extends object と書きます。」2 行目を明るくし、extends object に紫の下線。紫の箱「どんな型でも入る」と青い札「7」が出る。
-// 2 「これで、T はオブジェクトに限られます。」箱の説明が「オブジェクトだけ」に替わる。「7」が薄くなり、ピンクの札「渡せない」が付く。
+// 1 「型変数 T の後ろに、extends object と書きます。」2 行目を明るくし、extends object に紫の下線。紫の箱「どんな型でも入る」が出る。
+// 2 「これで、T はオブジェクトに限られます。」箱の説明が「オブジェクトだけ」に替わり、青い札にピンクの枠が付く。
 //
 // 文末の主な矩形 [x, y, 幅, 高さ] (コードの枠は [24,300,1000,~460]、1 行 42px)
 // 0: 札 [1056,420,520,96]。
-// 1: 箱 [1056,200,820,120]、札 [1616,420,240,96]。
-// 2: ピンクの札 [1626,550,220,52]。
+// 1: 箱 [1056,200,820,120]。
+// 2: 札の枠 [1046,410,540,116]。
 
 import { CodePane } from "../../../../../../../remotion/lib/code-pane";
 import type { MotionProps } from "../../../../../../../remotion/motions";
@@ -17,7 +17,6 @@ import {
   codeWidth,
   codeX,
   codeY,
-  PinkTag,
   shelfCode,
   TBox,
   ValueCard,
@@ -30,7 +29,6 @@ export default function ObjectLimit({ beats }: MotionProps) {
   const book = progress(0, 0.3, 0.9);
   const box = progress(1, 0.3, 0.9);
   const swap = progress(2, 0.2, 0.7);
-  const dim = progress(2, 0.4, 0.9);
   return (
     <Canvas>
       <CodePane
@@ -75,9 +73,8 @@ export default function ObjectLimit({ beats }: MotionProps) {
         label={'{ title: "月の本" }'}
         fontSize={34}
         opacity={book}
+        frame={swap}
       />
-      <ValueCard x={1616} y={420} width={240} label="7" opacity={box * (1 - 0.75 * dim)} />
-      <PinkTag x={1626} y={550} width={220} label="渡せない" opacity={dim} />
     </Canvas>
   );
 }
