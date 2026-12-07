@@ -64,9 +64,10 @@
     },
     {
       "id": "keep-one-pending-count",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "二つの関数で一つの未返却数を使う",
+      "motion": "local:returns-build",
       "sources": [
         {
           "ref": "SRC-mdn-js-closures-20261205",
@@ -81,70 +82,28 @@
           "quote": "type 型の名前 = (引数名: 引数の型) => 戻り値の型;"
         }
       ],
-      "code": [
-        "type ReturnDesk = { markReturned: () => void; pendingCount: () => number };",
-        "function openReturns(): ReturnDesk {",
-        "  let pending = 4;",
-        "  return {",
-        "    markReturned: () => {",
-        "      pending -= 1;",
-        "    },",
-        "    pendingCount: () => pending,",
-        "  };",
-        "}",
-        "const desk = openReturns();"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["pending"]
-      },
       "beats": [
         {
-          "say": "窓口が持つ二つの操作を関数の型で書きます。",
-          "part": {
-            "line": 0,
-            "text": "ReturnDesk"
-          }
+          "say": "窓口の二つの操作を、一つの関数の中に作ります。"
         },
         {
           "say": "未返却数は pending 一つに持ちます。",
-          "speech": "未返却数はペンディング一つに持ちます。",
-          "part": {
-            "line": 2,
-            "text": "pending"
-          },
-          "set": {
-            "pending": "4"
-          }
+          "speech": "未返却数はペンディング一つに持ちます。"
         },
         {
           "say": "markReturned は pending を一つ減らします。",
-          "speech": "マークリターンドはペンディングを一つ減らします。",
-          "part": {
-            "line": 5,
-            "text": "pending -= 1"
-          }
+          "speech": "マークリターンドはペンディングを一つ減らします。"
         },
         {
           "say": "pendingCount は同じ pending を読みます。",
-          "speech": "ペンディングカウントは同じペンディングを読みます。",
-          "part": {
-            "line": 7,
-            "text": "=> pending"
-          }
+          "speech": "ペンディングカウントは同じペンディングを読みます。"
         },
         {
-          "say": "二つの関数を一つのオブジェクトにまとめて返します。",
-          "focus": [3, 4, 5, 6, 7, 8]
+          "say": "二つの関数を一つのオブジェクトにまとめて返します。"
         },
         {
           "say": "呼び出し側では、そのオブジェクトを desk に入れます。",
-          "speech": "呼び出し側では、そのオブジェクトをデスクに入れます。",
-          "part": {
-            "line": 10,
-            "text": "desk"
-          }
+          "speech": "呼び出し側では、そのオブジェクトをデスクに入れます。"
         }
       ]
     },
@@ -278,9 +237,10 @@
     },
     {
       "id": "apply-one-return",
-      "kind": "code",
+      "kind": "motion",
       "role": "explain",
       "title": "一つの未返却数を追う",
+      "motion": "local:returns-trace",
       "sources": [
         {
           "ref": "SRC-mdn-js-closures-20261205",
@@ -295,162 +255,30 @@
           "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
         }
       ],
-      "code": [
-        "type ReturnDesk = { markReturned: () => void; pendingCount: () => number };",
-        "function openReturns(): ReturnDesk {",
-        "  let pending = 4;",
-        "  return {",
-        "    markReturned: () => {",
-        "      pending -= 1;",
-        "    },",
-        "    pendingCount: () => pending,",
-        "  };",
-        "}",
-        "const desk = openReturns();",
-        "console.log(desk.pendingCount());",
-        "desk.markReturned();",
-        "console.log(desk.pendingCount());"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["pending", "戻り値"]
-      },
       "beats": [
         {
-          "say": "一回目は、窓口の件数を読む関数を呼びます。",
-          "part": {
-            "line": 11,
-            "text": "pendingCount"
-          }
+          "say": "一回目は、窓口の件数を読む関数を呼びます。"
         },
         {
           "say": "未返却数の 4 を読みます。",
-          "speech": "未返却数のよんを読みます。",
-          "part": {
-            "line": 7,
-            "text": "=> pending"
-          },
-          "set": {
-            "pending": "4",
-            "戻り値": "4"
-          }
+          "speech": "未返却数のよんを読みます。"
         },
         {
-          "say": "返却を記録する関数を呼びます。",
-          "part": {
-            "line": 12,
-            "text": "markReturned"
-          },
-          "set": {
-            "戻り値": "​"
-          }
+          "say": "返却を記録する関数を呼びます。"
         },
         {
           "say": "この関数も、同じ pending を使います。",
-          "speech": "この関数も、同じペンディングを使います。",
-          "part": {
-            "line": 5,
-            "text": "pending"
-          }
+          "speech": "この関数も、同じペンディングを使います。"
         },
         {
           "say": "記録したあとの未返却数は 3 です。",
-          "speech": "記録したあとの未返却数はさんです。",
-          "part": {
-            "line": 5,
-            "text": "pending -= 1"
-          },
-          "set": {
-            "pending": "3"
-          }
+          "speech": "記録したあとの未返却数はさんです。"
         },
         {
           "say": "次の確認では、同じ変数から 3 を読みます。",
-          "speech": "次の確認では、同じ変数からさんを読みます。",
-          "part": {
-            "line": 7,
-            "text": "=> pending"
-          },
-          "set": {
-            "戻り値": "3"
-          },
-          "focus": [7, 13]
-        }
-      ]
-    },
-    {
-      "id": "return-desk-counts",
-      "kind": "code",
-      "role": "apply",
-      "title": "返却の記録を挟んだ二回の確認",
-      "sources": [
-        {
-          "ref": "SRC-mdn-js-closures-20261205",
-          "quote": "Those three public functions form closures that share the same lexical environment. Thanks to JavaScript's lexical scoping, they each have access to the privateCounter variable and the changeBy function."
-        },
-        {
-          "ref": "SRC-mdn-js-subtraction-assignment-20261204",
-          "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
-        },
-        {
-          "ref": "SRC-mdn-api-console-log-20261205",
-          "quote": "The console.log() static method outputs a message to the console."
-        }
-      ],
-      "code": [
-        "const desk = openReturns();",
-        "console.log(desk.pendingCount());",
-        "desk.markReturned();",
-        "console.log(desk.pendingCount());"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "desk.pendingCount()",
-            "result": "4",
-            "note": "返却前"
-          },
-          {
-            "call": "desk.pendingCount()",
-            "result": "3",
-            "note": "返却後"
-          }
-        ]
-      },
-      "beats": [
-        {
-          "say": "返却前の表示は 4 です。",
-          "speech": "返却前の表示はよんです。",
-          "part": {
-            "line": 1,
-            "text": "pendingCount"
-          },
-          "row": [0]
-        },
-        {
-          "say": "表示の間に、返却を一つ記録します。",
-          "part": {
-            "line": 2,
-            "text": "markReturned"
-          }
-        },
-        {
-          "say": "返却後の表示は 3 です。",
-          "speech": "返却後の表示はさんです。",
-          "part": {
-            "line": 3,
-            "text": "pendingCount"
-          },
-          "row": [1]
+          "speech": "次の確認では、同じ変数からさんを読みます。"
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "55a2482153fb09b3ba1b3a11f398a17de935bf3a6d4a9a86374f86450f2d9c5b"
-  }
+  ]
 }
