@@ -1,0 +1,267 @@
+{
+  "schema": 2,
+  "summary": [
+    "項目名を変数で受けると、書き込む先が決まらない",
+    "条件で項目を 1 つに決めると、型がそろう",
+    "項目ごとに 1 つずつ書き戻す"
+  ],
+  "brief": {
+    "goal": "resetKeys(plan, [\"hours\"]) で hours だけを標準の 1 に戻し、result[key] = STANDARD_PLAN[key] が never への代入でコンパイルエラーになる理由を説明して、key で分岐して 1 つずつ代入できる。",
+    "stuck": "result[key] = STANDARD_PLAN[key] と 1 行で書けば済むと思い込み、コンパイルエラーになる理由が分からない。",
+    "points": [
+      "項目名を変数で受けて書き戻すときは、key で分岐して、項目ごとに 1 つずつ代入します。"
+    ],
+    "leaveOut": ["ジェネリクスで 1 行にまとめる書き方", "as による型の指定", "Object.assign"]
+  },
+  "scenes": [
+    {
+      "id": "reset-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "指定した項目だけを標準に戻したい",
+      "motion": "local:reset-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "閲覧席の予約が、標準とは違う設定になっています。"
+        },
+        {
+          "say": "標準の設定は、一番の席で、ランプはつけず、一時間です。",
+          "speech": "標準の設定は、いちばんの席で、ランプはつけず、いちじかんです。"
+        },
+        {
+          "say": "利用時間だけを、標準の設定に戻したいと思います。",
+          "speech": "利用時間だけを、標準の設定にもどしたいと思います。"
+        },
+        {
+          "say": "項目名を変数で受け取って書き戻すには、どう書けばよいでしょうか。",
+          "speech": "こうもくめいを変数で受け取って、書きもどすには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "key-wrong",
+      "kind": "motion",
+      "role": "example",
+      "title": "key で書くと通らない",
+      "motion": "local:key-wrong",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-never",
+          "quote": "作り得ない値もnever型になります。たとえば、number型とstring型の両方に代入可能な値は作れません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-never",
+          "quote": "Type '1' is not assignable to type 'never'."
+        }
+      ],
+      "beats": [
+        {
+          "say": "戻す項目の名前は、変数 key で受け取ります。",
+          "speech": "もどす項目の名前は、変数キーで受け取ります。"
+        },
+        {
+          "say": "標準の設定から、同じ項目の値を書き戻します。",
+          "speech": "標準の設定から、同じ項目の値を書きもどします。"
+        },
+        {
+          "say": "ところが、この代入はコンパイルエラーになります。"
+        },
+        {
+          "say": "key しだいで、書き込む先は三つの枠のどれにもなります。",
+          "speech": "キーしだいで、書き込む先は三つの枠のどれにもなります。"
+        },
+        {
+          "say": "数でも真偽値でもある値は作れないので、書き込める型は never です。",
+          "speech": "数でも真偽値でもある値は作れないので、書き込める型はネバーです。"
+        }
+      ]
+    },
+    {
+      "id": "key-branch",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "key で分岐する",
+      "motion": "local:key-branch",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "条件分岐で変数がstring型かどうかをチェックすると、同じ変数でも分岐内ではstring | null型がstring型だと判定されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptはifやforループなどの制御フローを分析することで、コードが実行されるタイミングでの型の可能性を判断しています。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "そこで、key がどの項目かを、条件で分けます。",
+          "speech": "そこで、キーがどの項目かを、条件で分けます。"
+        },
+        {
+          "say": "条件の中では項目が 1 つに決まるので、型もそろいます。",
+          "speech": "条件の中では項目がひとつに決まるので、型もそろいます。"
+        },
+        {
+          "say": "lamp も、同じように書きます。",
+          "speech": "ランプも、同じように書きます。"
+        },
+        {
+          "say": "hours も、同じように書きます。",
+          "speech": "アワーズも、同じように書きます。"
+        }
+      ]
+    },
+    {
+      "id": "key-check",
+      "kind": "motion",
+      "role": "apply",
+      "title": "hours だけが標準に戻る",
+      "motion": "local:key-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "予約の hours だけを、戻す項目として渡します。",
+          "speech": "予約のアワーズだけを、もどす項目として渡します。"
+        },
+        {
+          "say": "関数の中では、hours のときだけ、標準の値が書かれます。",
+          "speech": "関数の中では、アワーズのときだけ、標準の値が書かれます。"
+        },
+        {
+          "say": "seat と lamp はそのままで、hours だけ 1 になりました。",
+          "speech": "シートとランプはそのままで、アワーズだけいちになりました。"
+        }
+      ]
+    },
+    {
+      "id": "choose-write-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "エラーにならない書き戻しを選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-never",
+          "quote": "作り得ない値もnever型になります。たとえば、number型とstring型の両方に代入可能な値は作れません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "条件分岐で変数がstring型かどうかをチェックすると、同じ変数でも分岐内ではstring | null型がstring型だと判定されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "Type 'string | null' is not assignable to type 'string'."
+        }
+      ],
+      "code": [
+        "for (const key of keys) {",
+        "  // A",
+        "  result[key] = STANDARD_PLAN[key];",
+        "  // B",
+        "  if (key === \"hours\") result.hours = STANDARD_PLAN.hours;",
+        "  // C",
+        "  result.hours = STANDARD_PLAN[key];",
+        "}"
+      ],
+      "show": [0, 7],
+      "think": 5,
+      "beats": [
+        {
+          "say": "コンパイルエラーにならない書き方は、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-write-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "エラーにならない書き戻しの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-never",
+          "quote": "Type '1' is not assignable to type 'never'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "条件分岐で変数がstring型かどうかをチェックすると、同じ変数でも分岐内ではstring | null型がstring型だと判定されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "Type 'string | null' is not assignable to type 'string'."
+        }
+      ],
+      "code": [
+        "for (const key of keys) {",
+        "  // A",
+        "  result[key] = STANDARD_PLAN[key];",
+        "  // B",
+        "  if (key === \"hours\") result.hours = STANDARD_PLAN.hours;",
+        "  // C",
+        "  result.hours = STANDARD_PLAN[key];",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、書き込む先が never になるので、エラーになります。",
+          "speech": "エーは、書き込む先がネバーになるので、エラーになります。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、key が hours に決まるので、そのまま書き込めます。",
+          "speech": "ビーは、キーがアワーズに決まるので、そのまま書き込めます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、数か真偽値を hours の枠に入れるので、エラーになります。",
+          "speech": "シーは、数か真偽値をアワーズの枠に入れるので、エラーになります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
