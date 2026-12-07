@@ -424,6 +424,33 @@ it("AI の判定の回数と使用量を最後に 1 行だけ表示し、判定�
   expect(f.log.mock.calls.some(([m]) => String(m).startsWith("AI の判定"))).toBe(false);
 });
 
+it("AI の判定が失敗した回も数え、使用量は成功したぶんだけにする", async () => {
+  vi.stubEnv("GEMINI_API_KEY", "test-key");
+  const f = fixture();
+  let n = 0;
+  const api = vi.fn(async (_url: string, _init?: RequestInit) => {
+    n += 1;
+    if (n === 2) return new Response("unauthorized", { status: 401 });
+    return Response.json({
+      candidates: [{ content: { parts: [{ text: JSON.stringify({ unsupported: [] }) }] } }],
+      usageMetadata: {
+        promptTokenCount: 1000,
+        cachedContentTokenCount: 100,
+        candidatesTokenCount: 20,
+        thoughtsTokenCount: 300,
+        totalTokenCount: 1320,
+      },
+    });
+  });
+  vi.stubGlobal("fetch", api);
+  expect(await verifyVideoSources(["topic"], f.options)).toBe(1);
+  expect(api).toHaveBeenCalledTimes(2);
+  const lines = f.log.mock.calls.map(([m]) => String(m)).filter((m) => m.startsWith("AI の判定"));
+  expect(lines).toEqual([
+    "AI の判定 2 回 (うち失敗 1 回。使用量は成功したぶんだけ): 入力 1000 (うちキャッシュ 100)・出力 20・考えた量 300 トークン、目安 不明",
+  ]);
+});
+
 it("clip は実在を確かめてもAI判定を行わない", async () => {
   const f = fixture();
   mkdirSync(join(f.root, "clips/claude"));
