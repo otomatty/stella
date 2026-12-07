@@ -13,58 +13,11 @@
   ],
   "scenes": [
     {
-      "id": "slip-order",
-      "kind": "code",
+      "id": "hand-over-second-slip-wish",
+      "kind": "motion",
       "role": "example",
-      "title": "控えの並び",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
-          "quote": "初期化子はフィールド名の右に= 値と書きます。初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
-        },
-        {
-          "ref": "SRC-mdn-js-array-splice-20261206",
-          "quote": "配列の変更を始める位置のゼロから始まるインデックスで、整数に変換されます。"
-        }
-      ],
-      "code": [
-        "class HoldSlipTray {",
-        "  private readonly slipCodes: string[] = [",
-        "    \"R4\", \"R2\", \"R7\",",
-        "  ];"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["slipCodes"]
-      },
-      "beats": [
-        {
-          "say": "トレーには R4、R2、R7 の順で控えが入っています。",
-          "speech": "トレーにはアールよん、アールに、アールななの順で控えが入っています。",
-          "part": {
-            "line": 2,
-            "text": "\"R4\", \"R2\", \"R7\""
-          },
-          "set": {
-            "slipCodes": "[\"R4\", \"R2\", \"R7\"]"
-          }
-        },
-        {
-          "say": "今回渡すのは、二番目の R2 です。",
-          "speech": "今回渡すのは、にばんめのアールにです。",
-          "part": {
-            "line": 2,
-            "text": "\"R2\""
-          }
-        }
-      ]
-    },
-    {
-      "id": "splice-arguments",
-      "kind": "code",
-      "role": "syntax",
-      "title": "開始位置と個数",
+      "title": "二番目の控えを渡したい",
+      "motion": "local:slips-wish-story",
       "sources": [
         {
           "ref": "SRC-mdn-js-array-splice-20261206",
@@ -73,59 +26,82 @@
         {
           "ref": "SRC-mdn-js-array-splice-20261206",
           "quote": "配列の start の位置から取り除く古い要素の個数を示す整数です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "トレーには R4、R2、R7 の順で控えが入っています。",
+          "speech": "トレーにはアールよん、アールに、アールななの順で控えが入っています。"
+        },
+        {
+          "say": "二番目の R2 を、取りに来た人に渡したいと思います。",
+          "speech": "にばんめのアールにを、取りに来た人に渡したいと思います。"
+        },
+        {
+          "say": "トレーには、残りの二枚をそのまま残します。"
+        },
+        {
+          "say": "どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "splice-arguments",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "開始位置と個数",
+      "motion": "local:slips-splice-one",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-splice-20261206",
+          "quote": "配列の変更を始める位置のゼロから始まるインデックスで、整数に変換されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-splice-20261206",
+          "quote": "取り除かれた要素を含む配列です。"
         },
         {
           "ref": "SRC-mdn-js-array-splice-20261206",
           "quote": "splice() メソッドは変更メソッドです。 this の内容を変更します。"
         }
       ],
-      "code": [
-        "  takeSecond(): string | undefined {",
-        "    const removed = this.slipCodes.splice(1, 1);",
-        "    return removed[0];",
-        "  }"
-      ],
-      "show": true,
       "beats": [
         {
+          "say": "コードでは、トレーは配列 slipCodes です。",
+          "speech": "コードでは、トレーは配列スリップコーズです。"
+        },
+        {
           "say": "添字は 0 から数えます。",
-          "speech": "添字はゼロから数えます。",
-          "part": {
-            "line": 1,
-            "text": "splice(1, 1)"
-          }
+          "speech": "添字はゼロから数えます。"
         },
         {
           "say": "二番目の添字は 1 なので、最初の引数は 1 です。",
-          "speech": "にばんめの添字はいちなので、最初の引数はいちです。",
-          "part": {
-            "line": 1,
-            "text": "1",
-            "note": "開始位置"
-          }
+          "speech": "にばんめの添字はいちなので、最初の引数はいちです。"
         },
         {
           "say": "外すのは 1 件なので、次の引数も 1 です。",
-          "speech": "外すのはいっけんなので、次の引数もいちです。",
-          "part": {
-            "line": 1,
-            "text": "1",
-            "nth": 2,
-            "note": "個数"
-          }
+          "speech": "外すのはいっけんなので、次の引数もいちです。"
         },
         {
           "say": "元の配列から、指定した位置の要素を外すのが splice です。",
           "speech": "元の配列から、指定した位置の要素を外すのがスプライスです。",
-          "part": {
-            "line": 1,
-            "text": "splice"
-          },
           "term": {
             "text": "splice",
             "ruby": "スプライス",
             "note": "指定位置から取り除く"
           }
+        },
+        {
+          "say": "splice が返す配列には、R2 が入ります。",
+          "speech": "スプライスが返す配列には、アールにが入ります。"
+        },
+        {
+          "say": "その配列の添字 0 を読むと、R2 を返せます。",
+          "speech": "そのはいれつのそえじゼロをよむと、アールにをかえせます。"
+        },
+        {
+          "say": "元の配列には R4 と R7 が残ります。",
+          "speech": "元の配列にはアールよんとアールななが残ります。"
         }
       ]
     },
@@ -230,73 +206,6 @@
       ]
     },
     {
-      "id": "removed-and-remaining",
-      "kind": "code",
-      "role": "apply",
-      "title": "外した控えと残り",
-      "sources": [
-        {
-          "ref": "SRC-mdn-js-array-splice-20261206",
-          "quote": "取り除かれた要素を含む配列です。"
-        },
-        {
-          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
-          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
-        },
-        {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
-        }
-      ],
-      "code": [
-        "  takeSecond(): string | undefined {",
-        "    const removed = this.slipCodes.splice(1, 1);",
-        "    return removed[0];",
-        "  }",
-        "  remainingCodes(): string[] {",
-        "    return [...this.slipCodes];",
-        "  }"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["slipCodes", "removed", "戻り値"]
-      },
-      "beats": [
-        {
-          "say": "splice が返す配列には、R2 が入ります。",
-          "speech": "スプライスが返す配列には、アールにが入ります。",
-          "part": {
-            "line": 1,
-            "text": "splice(1, 1)"
-          },
-          "set": {
-            "removed": "[\"R2\"]",
-            "slipCodes": "[\"R4\", \"R7\"]"
-          }
-        },
-        {
-          "say": "その配列の添字 0 を読むと、R2 を返せます。",
-          "speech": "そのはいれつのそえじゼロをよむと、アールにをかえせます。",
-          "part": {
-            "line": 2,
-            "text": "removed[0]"
-          },
-          "set": {
-            "戻り値": "\"R2\""
-          }
-        },
-        {
-          "say": "元の配列には R4 と R7 が残ります。",
-          "speech": "元の配列にはアールよんとアールななが残ります。",
-          "part": {
-            "line": 5,
-            "text": "this.slipCodes"
-          }
-        }
-      ]
-    },
-    {
       "id": "last-slip",
       "kind": "code",
       "role": "apply",
@@ -386,9 +295,5 @@
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "5c0ca7aea1d88d4f423e272c8409bd4501728ebdc647bc5ed3ba5aeb2383a84a"
-  }
+  ]
 }
