@@ -1,18 +1,21 @@
 import { chromium, type Browser } from "playwright";
 import { isPublicSourceUrl } from "../../../shared/src/tasks/source-reference.js";
-import { fetchSourceHtml, SOURCE_TIMEOUT_MS } from "../../src/source-links.js";
+import { fetchSourceDocument, SOURCE_TIMEOUT_MS } from "../../src/source-links.js";
 import { containsQuote } from "../../src/video-sources.js";
 import { chromiumExecutableOptions } from "./chromium-options.js";
+import { extractPdfText } from "./pdf-text.js";
 
 export interface QuotePage {
   text: string;
-  method: "fetch" | "browser";
+  method: "fetch" | "browser" | "pdf";
   error?: string;
 }
 export interface QuotePageReader {
   read(url: string, quotes: readonly string[]): Promise<QuotePage>;
   close(): Promise<void>;
 }
+
+class PdfReadError extends Error {}
 
 /** HTML はスクリプトを無効にした DOM で読む。CSS・script が表示を変えるページは実際に開く。 */
 export function createQuotePageReader(): QuotePageReader {
@@ -25,7 +28,15 @@ export function createQuotePageReader(): QuotePageReader {
         return { text: "", method: "fetch", error: "公開の HTTP(S) URL ではありません" };
       let staticText = "";
       try {
-        const html = await fetchSourceHtml(url);
+        const doc = await fetchSourceDocument(url);
+        if (doc.kind === "pdf") {
+          const text = await extractPdfText(doc.data).catch((error: Error) => {
+            throw new PdfReadError(`PDF を読めません: ${error.message}`);
+          });
+          if (!text.trim()) throw new PdfReadError("PDF に本文がありません");
+          return { text, method: "pdf" };
+        }
+        const html = doc.html;
         const context = await (await getBrowser()).newContext({ javaScriptEnabled: false });
         try {
           // setContent から画像・CSS・iframe 等の通信を起こさない。
@@ -45,7 +56,9 @@ export function createQuotePageReader(): QuotePageReader {
         } finally {
           await context.close();
         }
-      } catch {
+      } catch (error) {
+        if (error instanceof PdfReadError)
+          return { text: "", method: "pdf", error: `確かめられませんでした: ${error.message}` };
         // アクセス拒否・通信失敗もブラウザーで一度確かめ、失敗は記録する。
       }
       try {

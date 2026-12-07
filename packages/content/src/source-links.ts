@@ -93,6 +93,56 @@ export async function fetchSourceHtml(
   }
 }
 
+export const SOURCE_PDF_MAX_BYTES = 20 * 1024 * 1024;
+export type SourceDocument = { kind: "html"; html: string } | { kind: "pdf"; data: Uint8Array };
+/** HTML か PDF の本文を取得する。転送先も公開 URL に限り、PDF は大きさの上限を超えたら断る。 */
+export async function fetchSourceDocument(
+  url: string,
+  fetcher: FetchSource = fetch,
+  timeoutMs = SOURCE_TIMEOUT_MS,
+  maxPdfBytes = SOURCE_PDF_MAX_BYTES,
+): Promise<SourceDocument> {
+  const timeout = sourceTimeout(timeoutMs);
+  try {
+    const { response } = await sourceResponse(url, "GET", timeout.signal, fetcher);
+    const type = response.headers.get("content-type") ?? "";
+    if (!response.ok || !(type.includes("text/html") || type.includes("application/pdf"))) {
+      await response.body?.cancel();
+      throw new Error(`公開の HTML・PDF 本文を取得できません (HTTP ${response.status})`);
+    }
+    if (type.includes("text/html")) return { kind: "html", html: await response.text() };
+    const declared = Number(response.headers.get("content-length") ?? 0);
+    if (declared > maxPdfBytes) {
+      await response.body?.cancel();
+      throw new Error("PDF が大きすぎます");
+    }
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    const reader = response.body?.getReader();
+    while (reader) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxPdfBytes) {
+        await reader.cancel();
+        throw new Error("PDF が大きすぎます");
+      }
+      chunks.push(value);
+    }
+    const data = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) {
+      data.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    if (new TextDecoder().decode(data.subarray(0, 5)) !== "%PDF-")
+      throw new Error("PDF として読めません");
+    return { kind: "pdf", data };
+  } finally {
+    timeout.close();
+  }
+}
+
 /** 台帳の `section` は読む節を ` / ` で区切る。`Request/Response` のような節名は割らない。 */
 export function sourceSections(section: string | undefined): string[] {
   return (section ?? "")
