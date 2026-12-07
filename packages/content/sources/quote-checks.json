@@ -6517,7 +6517,7 @@
       "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/omit",
       "quoteHash": "4077c51550cf1f78edff7280ca74d5f34057b366630c623a073dadab96b09620",
-      "checkedAt": "2026-12-07T10:22:22.612Z",
+      "checkedAt": "2026-12-07T10:43:25.440Z",
       "method": "browser",
       "result": "found"
     },
@@ -6525,7 +6525,7 @@
       "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
       "url": "https://typescriptbook.jp/reference/type-reuse/utility-types/omit",
       "quoteHash": "a600a9c587f63180155cdfa5dc339e1eb162d66354459a89c345c1eb8ff66cae",
-      "checkedAt": "2026-12-07T10:22:22.612Z",
+      "checkedAt": "2026-12-07T10:43:25.440Z",
       "method": "browser",
       "result": "found"
     },
@@ -7837,7 +7837,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/object-literal",
       "quoteHash": "5c0411959510bb3e320bda577e6cc73254539dd98116f6596888f33dc440023e",
-      "checkedAt": "2026-12-07T10:22:24.383Z",
+      "checkedAt": "2026-12-07T10:43:26.919Z",
       "method": "browser",
       "result": "found"
     },
@@ -7949,7 +7949,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/properties-of-objects",
       "quoteHash": "d340028e5e32963eeff2ed2b2014c64d3a56590d67b5374e346dd273c274a3e1",
-      "checkedAt": "2026-12-07T10:22:22.545Z",
+      "checkedAt": "2026-12-07T10:43:25.583Z",
       "method": "browser",
       "result": "found"
     },
@@ -8061,7 +8061,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
       "url": "https://typescriptbook.jp/reference/values-types-variables/object/spread-syntax-for-object",
       "quoteHash": "01cb341affd2186fe6e38cd4dbe4b91bc3dc531fa9afc99dca955fd64d755f07",
-      "checkedAt": "2026-12-07T10:22:22.908Z",
+      "checkedAt": "2026-12-07T10:43:25.474Z",
       "method": "browser",
       "result": "found"
     },
@@ -8349,7 +8349,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
       "url": "https://typescriptbook.jp/reference/values-types-variables/structural-subtyping",
       "quoteHash": "56761c306f961c4e5aea25e268396611801a2e29d2c941ae901f52b19a717209",
-      "checkedAt": "2026-12-07T10:22:23.065Z",
+      "checkedAt": "2026-12-07T10:43:25.554Z",
       "method": "browser",
       "result": "found"
     },
@@ -8365,7 +8365,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
       "url": "https://typescriptbook.jp/reference/values-types-variables/structural-subtyping",
       "quoteHash": "edec1c9c93f119f6ce91a8295f16f23bd67126985d8d08db47fabed1701ad7bd",
-      "checkedAt": "2026-12-07T10:22:23.066Z",
+      "checkedAt": "2026-12-07T10:43:25.554Z",
       "method": "browser",
       "result": "found"
     },
@@ -26473,8 +26473,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t2-omit/video.json",
       "scene": "choose-no-pin-answer",
-      "contentHash": "122f91b09116e582c8fecab0e4c7ec997f6c9e698ef27f18db1da8d021bb3673",
-      "checkedAt": "2026-12-07T10:22:33.587Z",
+      "contentHash": "b0a6fa4dd37791f944f0c78f6466011fa082211222bae6addd16bec809324a90",
+      "checkedAt": "2026-12-07T10:43:44.344Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -26491,8 +26491,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t2-omit/video.json",
       "scene": "member-card",
-      "contentHash": "30326717d9e6b6280a4daf2af25b47b5650ac32407e4618bf7a3ac261b2116eb",
-      "checkedAt": "2026-12-07T10:12:41.766Z",
+      "contentHash": "9b4cbfca8ba46139c55552a332af015fbb29ac0d784a4b8f93061d2a711794b8",
+      "checkedAt": "2026-12-07T10:43:27.013Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -26500,8 +26500,8 @@
     {
       "storyboard": "stages/devlab-ts-ch07/modules/u04-pick-omit/l1-pick-omit/t2-omit/video.json",
       "scene": "omit-type",
-      "contentHash": "9dc010126ae69c4c19a2a6d85367a59892e8dffc3f66d4dc843d01e3378b3952",
-      "checkedAt": "2026-12-07T10:12:47.221Z",
+      "contentHash": "43dce2521f6da31582ae964839b9ef85ddce5b83857ae31fdce079ac2656d4f0",
+      "checkedAt": "2026-12-07T10:43:34.116Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
