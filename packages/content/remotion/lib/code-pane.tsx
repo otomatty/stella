@@ -20,6 +20,8 @@ export const CODE_PANE = {
   paddingY: 28,
   /** JetBrains Mono の半角 1 字の幅 (文字の大きさに対する比)。 */
   advance: 0.6,
+  /** 全角の文字 1 字の幅 (文字の大きさに対する比)。 */
+  wide: 1,
   /** 強調していない行の明るさ。 */
   dim: 0.4,
   /** 強調の切り替わりにかける秒数。 */
@@ -27,7 +29,7 @@ export const CODE_PANE = {
   swapFade: 0.2,
   accent: "#E62F9A",
 } as const;
-const MONO = "JetBrains Mono";
+const MONO = "'JetBrains Mono', 'Noto Sans JP'";
 
 /** `at` 秒から、`lines` の行だけを明るくする。 */
 export type CodeLit = { at: number; lines: number[] };
@@ -95,6 +97,34 @@ export const codePaneHeight = (lineCount: number, fontSize: number) =>
 export const codePaneWidth = (columns: number, fontSize: number) =>
   Math.ceil(columns * CODE_PANE.advance * fontSize) + CODE_PANE.paddingX * 2;
 
+/** East Asian Wide / Fullwidth の文字か。 */
+function isWide(cp: number) {
+  return (
+    (cp >= 0x1100 && cp <= 0x115f) ||
+    (cp >= 0x2e80 && cp <= 0x303e) ||
+    (cp >= 0x3041 && cp <= 0x33ff) ||
+    (cp >= 0x3400 && cp <= 0x4dbf) ||
+    (cp >= 0x4e00 && cp <= 0xa4cf) ||
+    (cp >= 0xa960 && cp <= 0xa97f) ||
+    (cp >= 0xac00 && cp <= 0xd7a3) ||
+    (cp >= 0xf900 && cp <= 0xfaff) ||
+    (cp >= 0xfe30 && cp <= 0xfe6f) ||
+    (cp >= 0xff00 && cp <= 0xff60) ||
+    (cp >= 0xffe0 && cp <= 0xffe6) ||
+    (cp >= 0x1f300 && cp <= 0x1f64f) ||
+    (cp >= 0x1f900 && cp <= 0x1f9ff) ||
+    (cp >= 0x20000 && cp <= 0x3fffd)
+  );
+}
+
+/** 文字列の幅を、半角 1 字 = 1 として数える。全角の文字は CODE_PANE.wide / CODE_PANE.advance。 */
+export function codeCells(text: string): number {
+  let cells = 0;
+  for (const ch of Array.from(text))
+    cells += isWide(ch.codePointAt(0) ?? 0) ? CODE_PANE.wide / CODE_PANE.advance : 1;
+  return cells;
+}
+
 const syntaxColors = new Map<string, string>(
   [...codeColorsCss.matchAll(/([^{}]+)\{color:(#[0-9a-f]{6})\}/g)].flatMap((m) =>
     m[1].split(",").map((selector) => [selector.trim().slice(1), m[2]] as const),
@@ -127,7 +157,7 @@ export function tokenize(line: string): CodeToken[] {
     else if (part) {
       const text = part.replace(/&(?:amp|lt|gt|quot|#x27);/g, (e) => entities[e]);
       tokens.push({ text, color: stack[stack.length - 1], offset });
-      offset += Array.from(text).length;
+      offset += codeCells(text);
     }
   }
   return tokens;
@@ -140,7 +170,7 @@ function Line({ text, x, centerY, fontSize, opacity }: LineProps) {
       {tokenize(text)
         .filter((t) => t.text.trim())
         .map((t) => {
-          const lead = t.text.length - t.text.trimStart().length;
+          const lead = codeCells(t.text.slice(0, t.text.length - t.text.trimStart().length));
           return (
             <text
               key={t.offset}
@@ -255,14 +285,16 @@ export function CodePane({
         );
       })}
       {underlines.map((u) => {
-        const offset = codePartOffset(current(u.line) ?? "", u.text, u.nth ?? 1);
-        if (offset < 0) return null;
+        const source = current(u.line) ?? "";
+        const index = codePartOffset(source, u.text, u.nth ?? 1);
+        if (index < 0) return null;
+        const offset = codeCells(source.slice(0, index));
         return (
           <rect
             key={`${u.line}-${u.text}-${u.nth ?? 1}-${u.color}`}
             x={left + offset * advance}
             y={rowTop(u.line) + lineHeight - 8}
-            width={Array.from(u.text).length * advance}
+            width={codeCells(u.text) * advance}
             height={5}
             rx={2.5}
             fill={u.color}

@@ -108,6 +108,8 @@ Python 3 と `pip install python-pptx pygments playwright` / `playwright install
 schema 2 の各場面には、公開ページを自分で開いて写した引用か撮影素材を `sources` に書き、`video:verify-sources` で引用の存在と説明の根拠を確かめます ([根拠を引用する](VIDEO_GUIDE.md#根拠を引用する))。
 引用は `video:source-text` で検査が読む表示テキストを見てから写します。
 
+新しく教える処理は、例の場面でしたいこと (「〜したいと思います」) をイラストで先に見せ、「どうすればよいでしょうか」と問いかけてから、やり方を見せます ([やりたいことから入り、やり方で答える](VIDEO_GUIDE.md#8-やりたいことから入りやり方で答える))。
+
 schema 2 の絵コンテは最上位の `summary` に、動画で見せたことを動画と同じ言葉で 2〜3 項目に分けて書き、最後の自動のまとめに使います（新しいこと・達成の宣言・`brief.goal` の写しは書きません）。
 
 ふだん使いのデスクトップアプリの窓は Windows の `video:capture` で撮り、公開前に写った情報を確かめます ([窓の撮影手順](VIDEO_GUIDE.md#デスクトップアプリの窓を撮る-videocapture))。

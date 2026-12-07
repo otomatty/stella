@@ -14,7 +14,7 @@
   "scenes": [
     {
       "id": "days-on-one-slip",
-      "kind": "code",
+      "kind": "motion",
       "role": "example",
       "title": "二つの貸出日を一つの控えに載せる",
       "sources": [
@@ -31,57 +31,35 @@
           "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
         }
       ],
-      "code": [
-        "function slips(",
-        "  days: readonly number[], stamp: (day: number) => string,",
-        "): string[] {",
-        "  const lines: string[] = [];",
-        "  for (const day of days) {",
-        "    lines.push(stamp(day));",
-        "  }",
-        "  return lines;",
-        "}",
-        "const stamp = (day: number): string => `貸出${day}日`;",
-        "console.log(slips([3, 7], stamp));",
-        "console.log(slips([], stamp));"
-      ],
-      "show": [9, 10],
       "beats": [
         {
           "say": "最初に載せる貸出日は 3 日です。",
-          "speech": "最初に載せる貸出日はみっかです。",
-          "part": {
-            "line": 10,
-            "text": "3"
-          }
+          "speech": "最初に載せる貸出日はみっかです。"
         },
         {
           "say": "次に載せる貸出日は 7 日です。",
-          "speech": "次に載せる貸出日はなのかです。",
-          "part": {
-            "line": 10,
-            "text": "7"
-          }
+          "speech": "次に載せる貸出日はなのかです。"
         },
         {
           "say": "印字を作る処理は stamp 一つです。",
-          "speech": "印字を作る処理はスタンプひとつです。",
-          "focus": [9]
+          "speech": "印字を作る処理はスタンプひとつです。"
         },
         {
-          "say": "二つの日付を一つの控えに載せるにはどう書くのでしょうか。",
-          "part": {
-            "line": 10,
-            "text": "[3, 7]"
-          }
+          "say": "二つの日付の印字を、一つの控えに並べたいと思います。"
+        },
+        {
+          "say": "stamp を使って、どう書けばよいでしょうか。",
+          "speech": "スタンプを使って、どう書けばよいでしょうか。"
         }
-      ]
+      ],
+      "motion": "local:slip-wish-story"
     },
     {
       "id": "call-stamp-in-the-loop",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "貸出日ごとに印字を足す",
+      "motion": "local:slips-loop",
       "sources": [
         {
           "ref": "SRC-typescriptbook-statements-for-of",
@@ -96,75 +74,24 @@
           "quote": "push() メソッドは配列の末尾に要素を追加します。"
         }
       ],
-      "code": [
-        "function slips(",
-        "  days: readonly number[], stamp: (day: number) => string,",
-        "): string[] {",
-        "  const lines: string[] = [];",
-        "  for (const day of days) {",
-        "    lines.push(stamp(day));",
-        "  }",
-        "  return lines;",
-        "}",
-        "const stamp = (day: number): string => `貸出${day}日`;",
-        "console.log(slips([3, 7], stamp));",
-        "console.log(slips([], stamp));"
-      ],
-      "show": [0, 1, 2, 6, 7, 8, 9, 10],
-      "panel": {
-        "kind": "values",
-        "items": ["days", "day", "lines"]
-      },
       "beats": [
         {
-          "say": "貸出日の配列が days に入ります。",
-          "speech": "貸出日の配列がデイズに入ります。",
-          "part": {
-            "line": 1,
-            "text": "days"
-          },
-          "set": {
-            "days": "[3, 7]"
-          }
+          "say": "コードでは、貸出日の配列が days に入ります。",
+          "speech": "コードでは、貸出日の配列がデイズに入ります。"
         },
         {
           "say": "印字を入れる lines は空の配列です。",
-          "speech": "印字を入れるラインズは空の配列です。",
-          "type": [3],
-          "focus": [3],
-          "set": {
-            "lines": "[]"
-          }
+          "speech": "印字を入れるラインズは空の配列です。"
         },
         {
-          "say": "貸出日を先頭から一つずつ取り出します。",
-          "type": [4],
-          "part": {
-            "line": 4,
-            "text": "day of days"
-          },
-          "set": {
-            "day": "3"
-          }
+          "say": "貸出日を先頭から一つずつ取り出します。"
         },
         {
           "say": "取り出した day で stamp を呼びます。",
-          "speech": "取り出したデイでスタンプを呼びます。",
-          "type": [5],
-          "part": {
-            "line": 5,
-            "text": "stamp(day)"
-          }
+          "speech": "取り出したデイでスタンプを呼びます。"
         },
         {
-          "say": "戻ってきた印字を配列の末尾に足します。",
-          "part": {
-            "line": 5,
-            "text": "lines.push"
-          },
-          "set": {
-            "lines": "[\"貸出3日\"]"
-          }
+          "say": "戻ってきた印字を配列の末尾に足します。"
         }
       ]
     },
@@ -290,9 +217,10 @@
     },
     {
       "id": "trace-two-stamps",
-      "kind": "code",
+      "kind": "motion",
       "role": "apply",
       "title": "二回の印字を順に追う",
+      "motion": "local:slips-trace",
       "sources": [
         {
           "ref": "SRC-typescriptbook-statements-for-of",
@@ -307,81 +235,35 @@
           "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
         }
       ],
-      "code": [
-        "function slips(",
-        "  days: readonly number[], stamp: (day: number) => string,",
-        "): string[] {",
-        "  const lines: string[] = [];",
-        "  for (const day of days) {",
-        "    lines.push(stamp(day));",
-        "  }",
-        "  return lines;",
-        "}",
-        "const stamp = (day: number): string => `貸出${day}日`;",
-        "console.log(slips([3, 7], stamp));",
-        "console.log(slips([], stamp));"
-      ],
-      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "stamp(3)",
-            "result": "貸出3日"
-          },
-          {
-            "call": "stamp(7)",
-            "result": "貸出7日"
-          }
-        ]
-      },
       "beats": [
         {
           "say": "受け取る処理は呼び出し元の stamp です。",
-          "speech": "受け取る処理は呼び出し元のスタンプです。",
-          "focus": [9, 10]
+          "speech": "受け取る処理は呼び出し元のスタンプです。"
         },
         {
           "say": "一回目の day は 3 です。",
-          "speech": "いっかいめのデイはさんです。",
-          "part": {
-            "line": 4,
-            "text": "day"
-          }
+          "speech": "いっかいめのデイはさんです。"
         },
         {
           "say": "一回目には貸出3日が返ります。",
-          "speech": "いっかいめには貸出みっかが返ります。",
-          "part": {
-            "line": 5,
-            "text": "stamp(day)"
-          },
-          "row": [0]
+          "speech": "いっかいめには貸出みっかが返ります。"
         },
         {
           "say": "二回目の day は 7 です。",
-          "speech": "にかいめのデイはななです。",
-          "part": {
-            "line": 4,
-            "text": "day"
-          }
+          "speech": "にかいめのデイはななです。"
         },
         {
           "say": "二回目には貸出7日が返ります。",
-          "speech": "にかいめには貸出なのかが返ります。",
-          "part": {
-            "line": 5,
-            "text": "stamp(day)"
-          },
-          "row": [1]
+          "speech": "にかいめには貸出なのかが返ります。"
         }
       ]
     },
     {
       "id": "slips-result-and-empty",
-      "kind": "code",
+      "kind": "motion",
       "role": "apply",
       "title": "印字の配列を確かめる",
+      "motion": "local:slips-empty",
       "sources": [
         {
           "ref": "SRC-mdn-js-array-push",
@@ -396,75 +278,23 @@
           "quote": "次の例は、配列[1, 2, 3]をループして順番に1、2、3を出力するものです。"
         }
       ],
-      "code": [
-        "function slips(",
-        "  days: readonly number[], stamp: (day: number) => string,",
-        "): string[] {",
-        "  const lines: string[] = [];",
-        "  for (const day of days) {",
-        "    lines.push(stamp(day));",
-        "  }",
-        "  return lines;",
-        "}",
-        "const stamp = (day: number): string => `貸出${day}日`;",
-        "console.log(slips([3, 7], stamp));",
-        "console.log(slips([], stamp));"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["days", "lines"]
-      },
       "beats": [
         {
-          "say": "一回目を足した時点では貸出3日だけです。",
-          "speech": "いっかいめを足した時点では貸出みっかだけです。",
-          "part": {
-            "line": 5,
-            "text": "lines.push"
-          },
-          "set": {
-            "days": "[3, 7]",
-            "lines": "[\"貸出3日\"]"
-          }
-        },
-        {
-          "say": "二回目で貸出7日を末尾に足します。",
-          "speech": "にかいめで貸出なのかを末尾に足します。",
-          "part": {
-            "line": 5,
-            "text": "stamp(day)"
-          },
-          "set": {
-            "lines": "[\"貸出3日\", \"貸出7日\"]"
-          }
-        },
-        {
-          "say": "印字は足した順のまま返ります。",
-          "focus": [7, 10]
+          "say": "印字は足した順のまま返ります。"
         },
         {
           "say": "空の配列なら stamp を一度も呼びません。",
-          "speech": "空の配列ならスタンプをいちども呼びません。",
-          "focus": [4, 11],
-          "set": {
-            "days": "[]",
-            "lines": "[]"
-          }
+          "speech": "空の配列ならスタンプをいちども呼びません。"
         },
         {
           "say": "空のままの lines が返ります。",
-          "speech": "空のままのラインズが返ります。",
-          "part": {
-            "line": 7,
-            "text": "return lines"
-          }
+          "speech": "空のままのラインズが返ります。"
         }
       ]
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "6d2e08a57123dfedf4d62f04854ec416deae662dcd252b497d6e0844d31e9758"
+    "sayHash": "0d6d0a1cdfc22c8f8aef9753f685222f371236b58243733aae2fc0ce59eebef2"
   }
 }

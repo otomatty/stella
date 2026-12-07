@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   CODE_PANE,
+  codeCells,
   codeLineHeight,
   codePaneWidth,
   fadeAt,
@@ -73,5 +74,23 @@ describe("code-pane", () => {
     expect(tokens.find((t) => t.text === "const")?.color).toBe("#c4a5ff");
     expect(tokens.find((t) => t.text === "5")?.color).toBe("#ffcd91");
     expect(tokens.map((t) => t.text).join("")).toBe("const seats = [5];");
+  });
+
+  it("codeCells は半角を 1、全角を 1 / 0.6 と数える", () => {
+    const w = CODE_PANE.wide / CODE_PANE.advance;
+    expect(codeCells("sheet.push(")).toBe(11);
+    expect(codeCells("控え")).toBeCloseTo(2 * w);
+    expect(codeCells("a控、Ｂb")).toBeCloseTo(2 + 3 * w);
+    expect(codeCells("")).toBe(0);
+  });
+
+  it("全角を含む行では、全角のあとの断片の offset が全角の幅で進む", () => {
+    const w = CODE_PANE.wide / CODE_PANE.advance;
+    const tokens = tokenize('sheet.push("控え");');
+    const last = tokens[tokens.length - 1];
+    expect(last.text).toBe(");");
+    expect(last.offset).toBeCloseTo(12 + 2 * w + 1);
+    const quote = tokens.find((t) => t.text.includes("控え"));
+    expect(quote?.offset).toBeCloseTo(11);
   });
 });

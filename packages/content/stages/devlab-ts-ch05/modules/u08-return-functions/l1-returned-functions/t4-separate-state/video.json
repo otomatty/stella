@@ -10,9 +10,10 @@
   "scenes": [
     {
       "id": "east-before-west",
-      "kind": "code",
+      "kind": "motion",
       "role": "example",
-      "title": "東で発行したあと西で発行する",
+      "title": "東の発券機と西の番号",
+      "motion": "local:east-machine-story",
       "sources": [
         {
           "ref": "SRC-mdn-js-closures-20261205",
@@ -23,69 +24,61 @@
           "quote": "In a plain function, the call to that function evaluates to the return value."
         }
       ],
-      "code": [
-        "const east = makeSeatIssuer();",
-        "console.log(east());",
-        "console.log(east());",
-        "console.log(west());"
-      ],
-      "show": [],
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "1回目 east()",
-            "result": "11"
-          },
-          {
-            "call": "2回目 east()",
-            "result": "12"
-          }
-        ]
-      },
       "beats": [
         {
-          "say": "東の窓口の発行関数を用意します。",
-          "part": {
-            "line": 0,
-            "text": "const east"
-          },
-          "type": [0]
+          "say": "東の窓口に、席の番号札を出す発券機があります。"
         },
         {
-          "say": "東の最初の席番号は 11 です。",
-          "speech": "東の最初の席番号はじゅういちです。",
-          "part": {
-            "line": 1,
-            "text": "east()"
-          },
-          "type": [1],
-          "row": [0]
+          "say": "ボタンを 2 回押すと、中の番号は 12 まで進みます。",
+          "speech": "ボタンをにかい押すと、中の番号はじゅうにまで進みます。"
         },
         {
-          "say": "次の席番号は 12 です。",
-          "speech": "次の席番号はじゅうにです。",
-          "part": {
-            "line": 2,
-            "text": "east()"
-          },
-          "type": [2],
-          "row": [1]
+          "say": "西の窓口でも、番号札を 11 から出したいと思います。",
+          "speech": "西の窓口でも、番号札をじゅういちから出したいと思います。"
         },
         {
-          "say": "西を最初の 11 から始めるには、どう作るのでしょうか。",
-          "speech": "西を最初のじゅういちから始めるには、どう作るのでしょうか。",
-          "part": {
-            "line": 3,
-            "text": "west()"
-          },
-          "type": [3]
+          "say": "西の番号は、どう用意すればよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "one-machine-per-desk",
+      "kind": "motion",
+      "role": "example",
+      "title": "窓口ごとに発券機を置く",
+      "motion": "local:two-machines-story",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "This works as expected. Rather than the callbacks all sharing a single lexical environment, the makeHelpCallback function creates a new lexical environment for each callback, in which help refers to the corresponding string from the helpText array."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Each closure references a different version of the privateCounter variable through its own closure."
+        },
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "In this case, myFunc is a reference to the instance of the function displayName that is created when makeFunc is run."
+        }
+      ],
+      "beats": [
+        {
+          "say": "西の窓口には、発券機をもう 1 台置きます。",
+          "speech": "西の窓口には、発券機をもういちだい置きます。"
+        },
+        {
+          "say": "西の発券機では、中の番号が 10 から始まります。",
+          "speech": "西の発券機では、中の番号がじゅうから始まります。"
+        },
+        {
+          "say": "西のボタンを押すと、西の番号だけが 11 に進みます。",
+          "speech": "西のボタンを押すと、西の番号だけがじゅういちに進みます。"
         }
       ]
     },
     {
       "id": "create-each-issuer",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "外側の関数を窓口ごとに呼ぶ",
       "sources": [
@@ -102,67 +95,27 @@
           "quote": "In this case, myFunc is a reference to the instance of the function displayName that is created when makeFunc is run."
         }
       ],
-      "code": [
-        "function makeSeatIssuer(): () => number {",
-        "  let nextSeat = 10;",
-        "  return () => {",
-        "    nextSeat += 1;",
-        "    return nextSeat;",
-        "  };",
-        "}",
-        "const east = makeSeatIssuer();",
-        "const west = makeSeatIssuer();"
-      ],
-      "show": [0, 1, 2, 3, 4, 5, 6],
-      "panel": {
-        "kind": "values",
-        "items": ["東の nextSeat", "西の nextSeat"]
-      },
       "beats": [
         {
-          "say": "窓口ごとに外側の関数を呼びます。",
-          "part": {
-            "line": 7,
-            "text": "makeSeatIssuer()"
-          },
-          "type": [7]
+          "say": "コードでは、窓口ごとに外側の関数を呼びます。"
         },
         {
           "say": "一度目は東の nextSeat に 10 が入ります。",
-          "speech": "一度目は東のネクストシートにじゅうが入ります。",
-          "part": {
-            "line": 1,
-            "text": "let nextSeat = 10"
-          },
-          "set": {
-            "東の nextSeat": "10"
-          }
+          "speech": "一度目は東のネクストシートにじゅうが入ります。"
         },
         {
-          "say": "西の発行関数を作るために、もう一度呼びます。",
-          "part": {
-            "line": 8,
-            "text": "makeSeatIssuer()"
-          },
-          "type": [8]
+          "say": "西の発行関数を作るために、もう一度呼びます。"
         },
         {
           "say": "二度目は西の nextSeat に 10 が入ります。",
-          "speech": "二度目は西のネクストシートにじゅうが入ります。",
-          "part": {
-            "line": 1,
-            "text": "let nextSeat = 10"
-          },
-          "set": {
-            "西の nextSeat": "10"
-          }
+          "speech": "二度目は西のネクストシートにじゅうが入ります。"
         },
         {
           "say": "東と西は、別々の nextSeat を読みます。",
-          "speech": "東と西は、別々のネクストシートを読みます。",
-          "focus": [7, 8]
+          "speech": "東と西は、別々のネクストシートを読みます。"
         }
-      ]
+      ],
+      "motion": "local:issuers-create"
     },
     {
       "id": "choose-west-issuer-quiz",
@@ -293,7 +246,7 @@
     },
     {
       "id": "trace-desk-numbers",
-      "kind": "code",
+      "kind": "motion",
       "role": "explain",
       "title": "東と西の席番号を追う",
       "sources": [
@@ -310,173 +263,37 @@
           "quote": "In a plain function, the call to that function evaluates to the return value."
         }
       ],
-      "code": [
-        "function makeSeatIssuer(): () => number {",
-        "  let nextSeat = 10;",
-        "  return () => {",
-        "    nextSeat += 1;",
-        "    return nextSeat;",
-        "  };",
-        "}",
-        "const east = makeSeatIssuer();",
-        "const west = makeSeatIssuer();",
-        "console.log(east());",
-        "console.log(east());",
-        "console.log(west());"
-      ],
-      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
-      "panel": {
-        "kind": "values",
-        "items": ["東の nextSeat", "西の nextSeat"]
-      },
       "beats": [
         {
           "say": "発行前は、東も西も番号が 10 です。",
-          "speech": "発行前は、東も西も番号がじゅうです。",
-          "focus": [7, 8],
-          "set": {
-            "東の nextSeat": "10",
-            "西の nextSeat": "10"
-          }
+          "speech": "発行前は、東も西も番号がじゅうです。"
         },
         {
           "say": "一度目は、東の番号が 11 に変わります。",
-          "speech": "一度目は、東の番号がじゅういちに変わります。",
-          "part": {
-            "line": 9,
-            "text": "east()"
-          },
-          "type": [9],
-          "set": {
-            "東の nextSeat": "11"
-          }
+          "speech": "一度目は、東の番号がじゅういちに変わります。"
         },
         {
           "say": "二度目は、東の番号が 12 に変わります。",
-          "speech": "二度目は、東の番号がじゅうにに変わります。",
-          "part": {
-            "line": 10,
-            "text": "east()"
-          },
-          "type": [10],
-          "set": {
-            "東の nextSeat": "12"
-          }
+          "speech": "二度目は、東の番号がじゅうにに変わります。"
         },
         {
           "say": "西の最初の呼び出しは 10 から始まります。",
-          "speech": "西の最初の呼び出しはじゅうから始まります。",
-          "part": {
-            "line": 11,
-            "text": "west()"
-          },
-          "type": [11]
+          "speech": "西の最初の呼び出しはじゅうから始まります。"
         },
         {
           "say": "西の番号だけが 11 に変わります。",
-          "speech": "西の番号だけがじゅういちに変わります。",
-          "part": {
-            "line": 3,
-            "text": "nextSeat += 1"
-          },
-          "set": {
-            "西の nextSeat": "11"
-          }
+          "speech": "西の番号だけがじゅういちに変わります。"
         },
         {
           "say": "西の最初の席番号として 11 が返ります。",
-          "speech": "西の最初の席番号としてじゅういちが返ります。",
-          "part": {
-            "line": 4,
-            "text": "return nextSeat"
-          }
-        }
-      ]
-    },
-    {
-      "id": "desk-issue-results",
-      "kind": "code",
-      "role": "apply",
-      "title": "窓口ごとの発行結果を確かめる",
-      "sources": [
-        {
-          "ref": "SRC-mdn-js-closures-20261205",
-          "quote": "Each time one of the counters is called, its lexical environment changes by changing the value of this variable. Changes to the variable value in one closure don't affect the value in the other closure."
-        },
-        {
-          "ref": "SRC-mdn-js-addition-assignment-20261203",
-          "quote": "The addition assignment (+=) operator performs addition (which is either numeric addition or string concatenation) on the two operands and assigns the result to the left operand."
-        },
-        {
-          "ref": "SRC-mdn-js-return-20261119",
-          "quote": "In a plain function, the call to that function evaluates to the return value."
+          "speech": "西の最初の席番号としてじゅういちが返ります。"
         }
       ],
-      "code": [
-        "function makeSeatIssuer(): () => number {",
-        "  let nextSeat = 10;",
-        "  return () => {",
-        "    nextSeat += 1;",
-        "    return nextSeat;",
-        "  };",
-        "}",
-        "const east = makeSeatIssuer();",
-        "const west = makeSeatIssuer();",
-        "console.log(east());",
-        "console.log(east());",
-        "console.log(west());"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "1回目 east()",
-            "result": "11"
-          },
-          {
-            "call": "2回目 east()",
-            "result": "12"
-          },
-          {
-            "call": "1回目 west()",
-            "result": "11"
-          }
-        ]
-      },
-      "beats": [
-        {
-          "say": "東で一度発行すると 11 です。",
-          "speech": "東で一度発行するとじゅういちです。",
-          "part": {
-            "line": 9,
-            "text": "east()"
-          },
-          "row": [0]
-        },
-        {
-          "say": "東でもう一度発行すると 12 です。",
-          "speech": "東でもう一度発行するとじゅうにです。",
-          "part": {
-            "line": 10,
-            "text": "east()"
-          },
-          "row": [1]
-        },
-        {
-          "say": "そのあとで西が最初に発行する番号は 11 です。",
-          "speech": "そのあとで西が最初に発行する番号はじゅういちです。",
-          "part": {
-            "line": 11,
-            "text": "west()"
-          },
-          "row": [2]
-        }
-      ]
+      "motion": "local:issuers-trace"
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "c94d9391ad36f05b67def0b8c8f3e5878a05e0e2d913744963c448bc3a9eda6f"
+    "sayHash": "9ea9607cec58066e0e5c50c40ac0a17820b8e2ca20dc6b86aeea3d6b8a85db0d"
   }
 }

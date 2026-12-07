@@ -9,10 +9,46 @@
     "leaveOut": ["配列の要素がオブジェクトの場合"]
   },
   "summary": [
-    "forPrint は記録から新しい配列を作ります。",
-    "控えを追加したあとも、今日の記録は C3 だけです。"
+    "印刷用には、記録から作った新しい配列を返します。",
+    "控えを追加したあとも、今日の記録は変わりません。"
   ],
   "scenes": [
+    {
+      "id": "keep-todays-record",
+      "kind": "motion",
+      "role": "example",
+      "title": "記録は C3 だけにしたい",
+      "motion": "local:board-wish-story",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Those three public functions form closures that share the same lexical environment. Thanks to JavaScript's lexical scoping, they each have access to the privateCounter variable and the changeBy function."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "push\t配列の末尾に要素を追加する"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の板に、今日整理した棚の札が掛かっています。"
+        },
+        {
+          "say": "印刷用の一覧には、控えの札も足します。"
+        },
+        {
+          "say": "それでも、今日の記録は C3 だけのまま残したいと思います。",
+          "speech": "それでも、今日の記録はシースリーだけのまま残したいと思います。"
+        },
+        {
+          "say": "一覧を渡す関数は、どう書けばよいでしょうか。"
+        }
+      ]
+    },
     {
       "id": "change-shared-shelf-list",
       "kind": "code",
@@ -97,8 +133,41 @@
       ]
     },
     {
+      "id": "hand-out-a-copy",
+      "kind": "motion",
+      "role": "example",
+      "title": "板の写しを渡す",
+      "motion": "local:board-copy-story",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-closures-20261205",
+          "quote": "Those three public functions form closures that share the same lexical environment. Thanks to JavaScript's lexical scoping, they each have access to the privateCounter variable and the changeBy function."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "スプレッド構文で作成されたコピーは、元の配列とは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "push\t配列の末尾に要素を追加する"
+        }
+      ],
+      "beats": [
+        {
+          "say": "板をそのまま渡すと、足した札が記録に残ります。"
+        },
+        {
+          "say": "そこで、渡す前に板の写しを作ります。"
+        },
+        {
+          "say": "写しに札を足しても、元の板は C3 だけです。",
+          "speech": "写しに札を足しても、元の板はシースリーだけです。"
+        }
+      ]
+    },
+    {
       "id": "make-print-copy",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "読み出すたびに別の配列を作る",
       "sources": [
@@ -115,85 +184,33 @@
           "quote": "push\t配列の末尾に要素を追加する"
         }
       ],
-      "code": [
-        "type ShelfLog = { record: (code: string) => void; forPrint: () => string[] };",
-        "function openShelfLog(): ShelfLog {",
-        "  const todayShelfCodes: string[] = [];",
-        "  return {",
-        "    record: (code) => {",
-        "      todayShelfCodes.push(code);",
-        "    },",
-        "    forPrint: () => [...todayShelfCodes],",
-        "  };",
-        "}",
-        "const log = openShelfLog();",
-        "log.record(\"C3\");",
-        "const sheet = log.forPrint();"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["code", "todayShelfCodes", "sheet"]
-      },
       "beats": [
         {
-          "say": "整理した棚のコード C3 を渡します。",
-          "speech": "整理した棚のコードシースリーを渡します。",
-          "part": {
-            "line": 11,
-            "text": "\"C3\""
-          }
+          "say": "コードでは、整理した棚 C3 を渡します。",
+          "speech": "コードでは、整理した棚シースリーを渡します。"
         },
         {
           "say": "渡した C3 は code に入ります。",
-          "speech": "渡したシースリーはコードに入ります。",
-          "part": {
-            "line": 4,
-            "text": "code"
-          },
-          "set": {
-            "code": "\"C3\""
-          }
+          "speech": "渡したシースリーはコードに入ります。"
         },
         {
           "say": "record が今日の記録に C3 を足します。",
-          "speech": "レコードが今日の記録にシースリーを足します。",
-          "part": {
-            "line": 5,
-            "text": "push(code)"
-          },
-          "set": {
-            "todayShelfCodes": "[\"C3\"]"
-          }
+          "speech": "レコードが今日の記録にシースリーを足します。"
         },
         {
           "say": "印刷するときに forPrint を呼びます。",
-          "speech": "印刷するときにフォープリントを呼びます。",
-          "part": {
-            "line": 12,
-            "text": "log.forPrint()"
-          }
+          "speech": "印刷するときにフォープリントを呼びます。"
         },
         {
           "say": "forPrint は記録から新しい配列を作ります。",
-          "speech": "フォープリントは記録から新しい配列を作ります。",
-          "part": {
-            "line": 7,
-            "text": "[...todayShelfCodes]"
-          }
+          "speech": "フォープリントは記録から新しい配列を作ります。"
         },
         {
           "say": "新しい配列は sheet に入ります。",
-          "speech": "新しい配列はシートに入ります。",
-          "part": {
-            "line": 12,
-            "text": "sheet"
-          },
-          "set": {
-            "sheet": "[\"C3\"]"
-          }
+          "speech": "新しい配列はシートに入ります。"
         }
-      ]
+      ],
+      "motion": "local:shelf-copy-build"
     },
     {
       "id": "choose-print-copy-quiz",
@@ -324,7 +341,7 @@
     },
     {
       "id": "append-to-printed-sheet",
-      "kind": "code",
+      "kind": "motion",
       "role": "explain",
       "title": "印刷用の一覧にだけ控えを足す",
       "sources": [
@@ -337,64 +354,23 @@
           "quote": "push\t配列の末尾に要素を追加する"
         }
       ],
-      "code": [
-        "const log = openShelfLog();",
-        "log.record(\"C3\");",
-        "const sheet = log.forPrint();",
-        "sheet.push(\"控え\");",
-        "const recorded = log.forPrint();",
-        "console.log(sheet.join(\",\"));",
-        "console.log(recorded.join(\",\"));"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["todayShelfCodes", "sheet", "recorded"]
-      },
       "beats": [
         {
           "say": "整理した棚は C3 です。",
-          "speech": "整理した棚はシースリーです。",
-          "part": {
-            "line": 1,
-            "text": "\"C3\""
-          },
-          "set": {
-            "todayShelfCodes": "[\"C3\"]"
-          }
+          "speech": "整理した棚はシースリーです。"
         },
         {
-          "say": "印刷用には、同じ要素を持つ別の配列を受け取ります。",
-          "part": {
-            "line": 2,
-            "text": "log.forPrint()"
-          },
-          "set": {
-            "sheet": "[\"C3\"]"
-          }
+          "say": "印刷用には、同じ要素を持つ別の配列を受け取ります。"
         },
         {
-          "say": "印刷用の配列にだけ控えを追加します。",
-          "part": {
-            "line": 3,
-            "text": "sheet.push(\"控え\")"
-          },
-          "set": {
-            "sheet": "[\"C3\", \"控え\"]"
-          }
+          "say": "印刷用の配列にだけ控えを追加します。"
         },
         {
           "say": "読み直した記録にも C3 だけが入っています。",
-          "speech": "読み直した記録にもシースリーだけが入っています。",
-          "part": {
-            "line": 4,
-            "text": "log.forPrint()"
-          },
-          "set": {
-            "recorded": "[\"C3\"]"
-          }
+          "speech": "読み直した記録にもシースリーだけが入っています。"
         }
-      ]
+      ],
+      "motion": "local:shelf-copy-trace"
     },
     {
       "id": "compare-printed-and-recorded",
@@ -464,6 +440,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "c3ad6b6a575b59bb6eeff0c40378952fdbf1b3c1df713864b74cb50de489c956"
+    "sayHash": "e523e60b7c13d143a91de8fd3b1b9855594088bfdab3c2e6912c5d9eb24f0da9"
   }
 }

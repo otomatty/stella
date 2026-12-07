@@ -14,7 +14,7 @@
   "scenes": [
     {
       "id": "loan-before-renewal",
-      "kind": "code",
+      "kind": "motion",
       "role": "example",
       "title": "延長を受け付ける前の貸出記録",
       "sources": [
@@ -27,59 +27,30 @@
           "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
         }
       ],
-      "code": [
-        "function useRenewal(loan: { renewalsLeft: number }): void {",
-        "  loan.renewalsLeft -= 1;",
-        "}",
-        "const record = { renewalsLeft: 2 };",
-        "useRenewal(record);",
-        "console.log(record.renewalsLeft);"
-      ],
-      "show": [3],
-      "panel": {
-        "kind": "values",
-        "items": ["record"]
-      },
       "beats": [
         {
-          "say": "窓口が持っているのは、この本の貸出記録です。",
-          "part": {
-            "line": 3,
-            "text": "record"
-          },
-          "set": {
-            "record": "{ renewalsLeft: 2 }"
-          }
+          "say": "窓口が持っているのは、この本の貸出記録です。"
         },
         {
           "say": "貸出期限は、あと 2 回延ばせます。",
-          "speech": "貸出期限は、あと二回延ばせます。",
-          "part": {
-            "line": 3,
-            "text": "2"
-          }
+          "speech": "貸出期限は、あと二回延ばせます。"
         },
         {
-          "say": "今回、窓口で延長を 1 回受け付けます。",
-          "part": {
-            "line": 4,
-            "text": "useRenewal"
-          },
-          "type": [4]
+          "say": "今回、窓口で延長を 1 回受け付けます。"
         },
         {
-          "say": "次にこの欄を読むと、残りは何回でしょうか。",
-          "part": {
-            "line": 5,
-            "text": "renewalsLeft"
-          },
-          "type": [5]
+          "say": "記録の残りを、1 回に減らしたいと思います。",
+          "speech": "記録の残りを、一回に減らしたいと思います。"
+        },
+        {
+          "say": "関数の中からは、どう書けばよいでしょうか。"
         }
-      ]
+      ],
+      "motion": "local:loan-desk-story"
     },
     {
       "id": "subtract-from-loan-field",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "貸出記録の残り回数を書き換える",
       "sources": [
@@ -96,63 +67,28 @@
           "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
         }
       ],
-      "code": [
-        "function useRenewal(loan: { renewalsLeft: number }): void {",
-        "  loan.renewalsLeft -= 1;",
-        "}",
-        "const record = { renewalsLeft: 2 };",
-        "useRenewal(record);",
-        "console.log(record.renewalsLeft);"
-      ],
-      "show": [0, 2, 3, 4],
-      "panel": {
-        "kind": "values",
-        "items": ["record", "loan"]
-      },
       "beats": [
         {
+          "say": "コードでは、貸出記録はオブジェクト record です。",
+          "speech": "コードでは、貸出記録はオブジェクトレコードです。"
+        },
+        {
           "say": "呼び出しでは record を渡します。",
-          "speech": "呼び出しではレコードを渡します。",
-          "part": {
-            "line": 4,
-            "text": "record"
-          },
-          "set": {
-            "record": "{ renewalsLeft: 2 }"
-          }
+          "speech": "呼び出しではレコードを渡します。"
         },
         {
           "say": "loan も同じ貸出記録を指します。",
-          "speech": "ローンも同じ貸出記録を指します。",
-          "part": {
-            "line": 0,
-            "text": "loan"
-          },
-          "set": {
-            "loan": "{ renewalsLeft: 2 }"
-          }
+          "speech": "ローンも同じ貸出記録を指します。"
         },
         {
           "say": "残り回数の欄から、今回使った 1 を引きます。",
-          "speech": "残り回数の欄から、今回使った一を引きます。",
-          "part": {
-            "line": 1,
-            "text": "-= 1"
-          },
-          "type": [1]
+          "speech": "残り回数の欄から、今回使った一を引きます。"
         },
         {
-          "say": "引いた結果を、同じ欄に書き戻します。",
-          "part": {
-            "line": 1,
-            "text": "loan.renewalsLeft"
-          },
-          "set": {
-            "loan": "{ renewalsLeft: 1 }",
-            "record": "{ renewalsLeft: 1 }"
-          }
+          "say": "引いた結果を、同じ欄に書き戻します。"
         }
-      ]
+      ],
+      "motion": "local:loan-subtract"
     },
     {
       "id": "choose-renewal-write-quiz",
@@ -275,7 +211,7 @@
     },
     {
       "id": "reassigned-loan-record",
-      "kind": "code",
+      "kind": "motion",
       "role": "explain",
       "title": "貸出記録を引数に入れ直した場合",
       "sources": [
@@ -288,63 +224,26 @@
           "quote": "したがって、仮引数に値を代入しても関数呼び出し元には影響しません。"
         }
       ],
-      "code": [
-        "function useRenewal(loan: { renewalsLeft: number }): void {",
-        "  loan = { renewalsLeft: 1 };",
-        "}",
-        "const record = { renewalsLeft: 2 };",
-        "useRenewal(record);",
-        "console.log(record.renewalsLeft);"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["record", "loan"]
-      },
       "beats": [
         {
-          "say": "同じ貸出記録で、引数への代入を試します。",
-          "part": {
-            "line": 3,
-            "text": "{ renewalsLeft: 2 }"
-          },
-          "set": {
-            "record": "{ renewalsLeft: 2 }"
-          }
+          "say": "同じ貸出記録で、引数への代入を試します。"
         },
         {
           "say": "呼ばれた直後の loan は同じ記録を指します。",
-          "speech": "呼ばれた直後のローンは同じ記録を指します。",
-          "part": {
-            "line": 0,
-            "text": "loan"
-          },
-          "set": {
-            "loan": "{ renewalsLeft: 2 }"
-          }
+          "speech": "呼ばれた直後のローンは同じ記録を指します。"
         },
         {
-          "say": "引数だけが残り 1 回の別の記録を指します。",
-          "part": {
-            "line": 1,
-            "text": "loan ="
-          },
-          "set": {
-            "loan": "{ renewalsLeft: 1 }"
-          }
+          "say": "引数だけが残り 1 回の別の記録を指します。"
         },
         {
-          "say": "呼び出し元が読むのは、残り 2 回の元の記録です。",
-          "part": {
-            "line": 5,
-            "text": "record.renewalsLeft"
-          }
+          "say": "呼び出し元が読むのは、残り 2 回の元の記録です。"
         }
-      ]
+      ],
+      "motion": "local:loan-reassign"
     },
     {
       "id": "check-remaining-renewals",
-      "kind": "code",
+      "kind": "motion",
       "role": "apply",
       "title": "窓口で更新後の残り回数を読む",
       "sources": [
@@ -357,61 +256,26 @@
           "quote": "減算代入演算子 (-=) は、2 つのオペランドで減算を行い、結果を左オペランドに代入します。"
         }
       ],
-      "code": [
-        "function useRenewal(loan: { renewalsLeft: number }): void {",
-        "  loan.renewalsLeft -= 1;",
-        "}",
-        "const record = { renewalsLeft: 2 };",
-        "useRenewal(record);",
-        "console.log(record.renewalsLeft);"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "useRenewal(record)",
-            "result": "1",
-            "note": "呼び出し後の残り回数"
-          }
-        ]
-      },
       "beats": [
         {
-          "say": "窓口から、残り 2 回の貸出記録を渡します。",
-          "part": {
-            "line": 4,
-            "text": "record"
-          }
+          "say": "窓口から、残り 2 回の貸出記録を渡します。"
         },
         {
-          "say": "今度は残り回数の欄から 1 を引きます。",
-          "part": {
-            "line": 1,
-            "text": "-= 1"
-          }
+          "say": "今度は残り回数の欄から 1 を引きます。"
         },
         {
-          "say": "書き戻した先は、窓口と共有する記録です。",
-          "part": {
-            "line": 1,
-            "text": "loan.renewalsLeft"
-          }
+          "say": "書き戻した先は、窓口と共有する記録です。"
         },
         {
           "say": "呼び出し元から残り 1 回を読めます。",
-          "speech": "呼び出し元から残り一回を読めます。",
-          "part": {
-            "line": 5,
-            "text": "record.renewalsLeft"
-          },
-          "row": [0]
+          "speech": "呼び出し元から残り一回を読めます。"
         }
-      ]
+      ],
+      "motion": "local:loan-read"
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "b7346be9167f4afe06e68d754cc2aeed831047f59d7febdba83343a200dbc37e"
+    "sayHash": "6c95d2a7b124f128cabb260248db6901794b95da460b53a74c12b87d73fade90"
   }
 }
