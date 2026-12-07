@@ -14,7 +14,7 @@
   "scenes": [
     {
       "id": "days-on-one-slip",
-      "kind": "code",
+      "kind": "motion",
       "role": "example",
       "title": "二つの貸出日を一つの控えに載せる",
       "sources": [
@@ -31,51 +31,28 @@
           "quote": "テンプレートリテラルは、改行と式の挿入(expression interpolation)ができます。"
         }
       ],
-      "code": [
-        "function slips(",
-        "  days: readonly number[], stamp: (day: number) => string,",
-        "): string[] {",
-        "  const lines: string[] = [];",
-        "  for (const day of days) {",
-        "    lines.push(stamp(day));",
-        "  }",
-        "  return lines;",
-        "}",
-        "const stamp = (day: number): string => `貸出${day}日`;",
-        "console.log(slips([3, 7], stamp));",
-        "console.log(slips([], stamp));"
-      ],
-      "show": [9, 10],
       "beats": [
         {
           "say": "最初に載せる貸出日は 3 日です。",
-          "speech": "最初に載せる貸出日はみっかです。",
-          "part": {
-            "line": 10,
-            "text": "3"
-          }
+          "speech": "最初に載せる貸出日はみっかです。"
         },
         {
           "say": "次に載せる貸出日は 7 日です。",
-          "speech": "次に載せる貸出日はなのかです。",
-          "part": {
-            "line": 10,
-            "text": "7"
-          }
+          "speech": "次に載せる貸出日はなのかです。"
         },
         {
           "say": "印字を作る処理は stamp 一つです。",
-          "speech": "印字を作る処理はスタンプひとつです。",
-          "focus": [9]
+          "speech": "印字を作る処理はスタンプひとつです。"
         },
         {
-          "say": "二つの日付を一つの控えに載せるにはどう書くのでしょうか。",
-          "part": {
-            "line": 10,
-            "text": "[3, 7]"
-          }
+          "say": "二つの日付の印字を、一つの控えに並べたいと思います。"
+        },
+        {
+          "say": "stamp を使って、どう書けばよいでしょうか。",
+          "speech": "スタンプを使って、どう書けばよいでしょうか。"
         }
-      ]
+      ],
+      "motion": "local:slip-wish-story"
     },
     {
       "id": "call-stamp-in-the-loop",
@@ -99,8 +76,8 @@
       ],
       "beats": [
         {
-          "say": "貸出日の配列が days に入ります。",
-          "speech": "貸出日の配列がデイズに入ります。"
+          "say": "コードでは、貸出日の配列が days に入ります。",
+          "speech": "コードでは、貸出日の配列がデイズに入ります。"
         },
         {
           "say": "印字を入れる lines は空の配列です。",
@@ -318,6 +295,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "2ca087aa90ed0679e70d2a09aa099b2794946800121cb745415daa1479a8226e"
+    "sayHash": "0d6d0a1cdfc22c8f8aef9753f685222f371236b58243733aae2fc0ce59eebef2"
   }
 }
