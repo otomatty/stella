@@ -56,12 +56,12 @@
           "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
         },
         {
-          "ref": "SRC-typescriptbook-statements-never",
-          "quote": "作り得ない値もnever型になります。たとえば、number型とstring型の両方に代入可能な値は作れません。"
+          "ref": "SRC-github-typescript-pr-30769-20261207",
+          "quote": "when it occurs on the target side of a type relationship, it now resolves to an intersection type of the properties selected by T[K]."
         },
         {
           "ref": "SRC-typescriptbook-statements-never",
-          "quote": "Type '1' is not assignable to type 'never'."
+          "quote": "作り得ない値もnever型になります。たとえば、number型とstring型の両方に代入可能な値は作れません。"
         }
       ],
       "beats": [
@@ -81,8 +81,8 @@
           "speech": "キーしだいで、書き込む先は三つの枠のどれにもなります。"
         },
         {
-          "say": "数でも真偽値でもある値は作れないので、書き込める型は never です。",
-          "speech": "数でも真偽値でもある値は作れないので、書き込める型はネバーです。"
+          "say": "書く値は全部の型を満たす必要があり、作れないので never です。",
+          "speech": "書く値は全部の型を満たす必要があり、作れないので、ネバーです。"
         }
       ]
     },

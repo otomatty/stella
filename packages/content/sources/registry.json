@@ -9151,6 +9151,23 @@
       }
     },
     {
+      "id": "SRC-github-typescript-pr-30769-20261207",
+      "title": "Fix unsound writes to indexed access types (microsoft/TypeScript#30769)",
+      "publisher": "Microsoft",
+      "url": "https://github.com/microsoft/TypeScript/pull/30769",
+      "section": "Pull request description",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-07",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-typescriptlang-release-notes-4-9-20261204",
       "title": "TypeScript 4.9 Release Notes",
       "publisher": "Microsoft",

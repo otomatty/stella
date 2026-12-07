@@ -100,7 +100,8 @@
       "sourceRefs": [
         "SRC-typescriptbook-statements-never",
         "SRC-typescriptbook-values-types-variables-union",
-        "SRC-typescriptbook-type-reuse-keyof-type-operator"
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-github-typescript-pr-30769-20261207"
       ],
       "usedFor": "スライドと絵コンテで参照。項目名の変数で書き戻すとき、key で分岐して 1 つずつ代入する書き方の根拠。",
       "authorship": "original",
