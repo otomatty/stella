@@ -1,0 +1,244 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`type Stocked = Pick<Book, \"title\"> & { copies: number }` と書き、`{ title: \"月の本\", copies: 3 }` を `Stocked` として返せる。",
+    "stuck": "Pick の結果は固定された型だと思い込み、項目を足すために元の Book を書き直してしまう。",
+    "points": ["Pick で取り出した型の後ろに & で別の型をつなぐと、項目を足した型になります。"],
+    "leaveOut": [
+      "Pick と Omit の使い分け",
+      "Partial との組み合わせ",
+      "項目を足して元の型に戻す書き方"
+    ]
+  },
+  "summary": [
+    "Pick で取り出した型にも、& で項目を足せます。",
+    "足す項目は、別の型として書きます。",
+    "できた型には、取り出した項目と足した項目がそろいます。"
+  ],
+  "scenes": [
+    {
+      "id": "shelf-card",
+      "kind": "motion",
+      "role": "example",
+      "title": "所蔵数を足したい",
+      "motion": "local:shelf-card-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "Pick<T, Keys>は、型TからKeysに指定したキーだけを含むオブジェクトの型を返すユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、本の情報があります。",
+          "speech": "受付の机に、本のじょうほうがあります。"
+        },
+        {
+          "say": "ここから、書名だけを取り出して使っています。"
+        },
+        {
+          "say": "その書名に、所蔵数の項目を足したいと思います。"
+        },
+        {
+          "say": "取り出した型に、別の項目を足すには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "intersect-add",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "Pick の結果に & で足す",
+      "motion": "local:intersect-add",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "これをインターセクション型とユーティリティ型のRequired<T>とPartial<T>を使いわかりやすく表記できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "type ThreeDimensionalPoint = TwoDimensionalPoint & Z;"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、本の情報は Book 型で、項目が四つあります。",
+          "speech": "コードでは、本のじょうほうはブック型で、項目が四つあります。"
+        },
+        {
+          "say": "書名の項目は、Pick で取り出します。",
+          "speech": "書名の項目は、ピックで取り出します。"
+        },
+        {
+          "say": "所蔵数の項目は、別の型として書きます。"
+        },
+        {
+          "say": "Pick の結果にも、& でほかの型をつなげます。",
+          "speech": "ピックの結果にも、アンパサンドでほかの型をつなげます。"
+        },
+        {
+          "say": "つなぐと、書名と所蔵数が両方そろった型になります。"
+        },
+        {
+          "say": "この型に、Stocked と名前を付けます。",
+          "speech": "この型に、ストックドと名前を付けます。"
+        }
+      ]
+    },
+    {
+      "id": "return-stocked",
+      "kind": "motion",
+      "role": "apply",
+      "title": "足した型で値を返す",
+      "motion": "local:stocked-return",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "言い換えるとオブジェクトの定義を合成させることを指します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "戻り値の型は、Stocked です。",
+          "speech": "もどりちの型は、ストックドです。"
+        },
+        {
+          "say": "書名と所蔵数を、両方書いて返します。"
+        },
+        {
+          "say": "表示すると、書名と所蔵数の値が出ます。"
+        },
+        {
+          "say": "型の札と値が、二つずつそろいました。"
+        }
+      ]
+    },
+    {
+      "id": "choose-stocked-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "項目を足した型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "object型Tに存在しないプロパティーキーを指定するとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string;",
+        "  author: string; pages: number };",
+        "// A",
+        "type Stocked = Pick<Book, \"title\"> | { copies: number };",
+        "// B",
+        "type Stocked = Pick<Book, \"title\" | \"copies\">;",
+        "// C",
+        "type Stocked = Pick<Book, \"title\"> & { copies: number };"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "書名と所蔵数が両方そろった型は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-stocked-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "項目を足した型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "ユニオン型がどれかを意味するならインターセクション型はどれもです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "object型Tに存在しないプロパティーキーを指定するとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-intersection",
+          "quote": "インターセクション型を作るためには合成したいオブジェクト同士を&で列挙します。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string;",
+        "  author: string; pages: number };",
+        "// A",
+        "type Stocked = Pick<Book, \"title\"> | { copies: number };",
+        "// B",
+        "type Stocked = Pick<Book, \"title\" | \"copies\">;",
+        "// C",
+        "type Stocked = Pick<Book, \"title\"> & { copies: number };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、ユニオン型なので、どちらか一方だけでかまいません。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、Book にない所蔵数を指定しているので、コンパイルエラーになります。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、Pick の結果に所蔵数をつなぐので、両方そろいます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
