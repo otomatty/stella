@@ -10,9 +10,10 @@
   "scenes": [
     {
       "id": "east-before-west",
-      "kind": "code",
+      "kind": "motion",
       "role": "example",
-      "title": "東で発行したあと西で発行する",
+      "title": "東の発券機と西の番号",
+      "motion": "local:east-machine-story",
       "sources": [
         {
           "ref": "SRC-mdn-js-closures-20261205",
@@ -23,63 +24,20 @@
           "quote": "In a plain function, the call to that function evaluates to the return value."
         }
       ],
-      "code": [
-        "const east = makeSeatIssuer();",
-        "console.log(east());",
-        "console.log(east());",
-        "console.log(west());"
-      ],
-      "show": [],
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "1回目 east()",
-            "result": "11"
-          },
-          {
-            "call": "2回目 east()",
-            "result": "12"
-          }
-        ]
-      },
       "beats": [
         {
-          "say": "東の窓口の発行関数を用意します。",
-          "part": {
-            "line": 0,
-            "text": "const east"
-          },
-          "type": [0]
+          "say": "東の窓口に、席の番号札を出す発券機があります。"
         },
         {
-          "say": "東の最初の席番号は 11 です。",
-          "speech": "東の最初の席番号はじゅういちです。",
-          "part": {
-            "line": 1,
-            "text": "east()"
-          },
-          "type": [1],
-          "row": [0]
+          "say": "ボタンを 2 回押すと、中の番号は 12 まで進みます。",
+          "speech": "ボタンをにかい押すと、中の番号はじゅうにまで進みます。"
         },
         {
-          "say": "次の席番号は 12 です。",
-          "speech": "次の席番号はじゅうにです。",
-          "part": {
-            "line": 2,
-            "text": "east()"
-          },
-          "type": [2],
-          "row": [1]
+          "say": "西の窓口でも、番号札を 11 から出したいと思います。",
+          "speech": "西の窓口でも、番号札をじゅういちから出したいと思います。"
         },
         {
-          "say": "西を最初の 11 から始めるには、どう作るのでしょうか。",
-          "speech": "西を最初のじゅういちから始めるには、どう作るのでしょうか。",
-          "part": {
-            "line": 3,
-            "text": "west()"
-          },
-          "type": [3]
+          "say": "西の番号は、どう用意すればよいでしょうか。"
         }
       ]
     },
@@ -104,13 +62,6 @@
         }
       ],
       "beats": [
-        {
-          "say": "東の窓口に、席の番号札を出す発券機があります。"
-        },
-        {
-          "say": "ボタンを 2 回押すと、中の番号は 12 まで進みます。",
-          "speech": "ボタンをにかい押すと、中の番号はじゅうにまで進みます。"
-        },
         {
           "say": "西の窓口には、発券機をもう 1 台置きます。",
           "speech": "西の窓口には、発券機をもういちだい置きます。"
@@ -340,9 +291,5 @@
       ],
       "motion": "local:issuers-trace"
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "3870ec8eeb2fa4cb2a98325ab36fd96085364430ec6db4441c00dc40d1ea9c92"
-  }
+  ]
 }
