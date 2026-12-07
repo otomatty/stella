@@ -289,12 +289,12 @@ export function Arrow({
 
 export function Cross({
   x,
-  y,
+  y = 0,
   amount,
   size = 20,
 }: {
   x: number;
-  y: number;
+  y?: number;
   amount: number;
   size?: number;
 }) {
@@ -313,12 +313,12 @@ export function Cross({
 
 export function Circle({
   x,
-  y,
+  y = 0,
   amount,
   r = 26,
 }: {
   x: number;
-  y: number;
+  y?: number;
   amount: number;
   r?: number;
 }) {

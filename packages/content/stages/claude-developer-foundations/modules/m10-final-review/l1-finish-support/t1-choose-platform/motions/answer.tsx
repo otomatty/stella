@@ -14,7 +14,6 @@ export default function Answer({ beats }: MotionProps) {
       <CaseCard title="移す前の記録" rows={rows} />
       <Choices
         items={choices}
-        font={26}
         answer={progress(at(0), 0, 0.4)}
         rejects={[0, progress(at(2), 1.6, 0.4), progress(at(3), 1.6, 0.4)]}
       />

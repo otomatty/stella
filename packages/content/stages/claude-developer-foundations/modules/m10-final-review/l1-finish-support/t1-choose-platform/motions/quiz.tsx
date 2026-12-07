@@ -12,7 +12,6 @@ export default function Quiz({ beats }: MotionProps) {
       <CaseCard title="移す前の記録" rows={rows} amount={progress(at(0), 0, 0.5)} />
       <Choices
         items={choices}
-        font={26}
         amounts={[0, 1, 2].map((i) => progress(at(1), 1.0 + i * 0.6, 0.4))}
       />
     </Stage>

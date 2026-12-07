@@ -1,5 +1,5 @@
 import { C } from "./diagram";
-import { Appear, progress } from "./shared";
+import { Appear } from "./shared";
 
 export const X0 = 1200;
 export const PER_SECOND = 82;

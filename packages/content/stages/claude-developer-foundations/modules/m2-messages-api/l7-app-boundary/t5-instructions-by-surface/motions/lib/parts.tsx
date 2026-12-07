@@ -161,13 +161,13 @@ export function QuestionMark({ x, y, amount }: { x: number; y: number; amount: n
 
 export function Mark({
   x,
-  y,
+  y = 0,
   ok,
   amount = 1,
   size = 22,
 }: {
   x: number;
-  y: number;
+  y?: number;
   ok: boolean;
   amount?: number;
   size?: number;

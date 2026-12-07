@@ -8,7 +8,7 @@ export default function Quiz({ beats }: MotionProps) {
   const at = useBeats(beats);
   return (
     <Stage>
-      <CaseView shelf={progress(at(0), 0, 0.4)} newCard={progress(at(1), 0, 0.4)} />
+      <CaseView />
       <Choices
         choices={choices}
         answerIndex={1}
