@@ -1,0 +1,301 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const LOAN_RULE = { days: 14, renewals: 1 }` に `type LoanRule = typeof LOAN_RULE` と書き、定数に `fine: 0` を足すと `LoanRule` にも `fine` が増えると確かめられる。",
+    "stuck": "定数の型を手で書き写すと、定数に項目を足したときに型の直し忘れが起き、増えた項目を読む行がコンパイルエラーになる。",
+    "points": ["typeof 定数で型を作ると、定数を直したときに型も一緒に変わります。"],
+    "leaveOut": [
+      "プロパティの型だけを取り出す書き方",
+      "値の型をすべて集める書き方",
+      "関数から型を作る書き方"
+    ]
+  },
+  "summary": [
+    "手で書き写した型は、直し忘れると古くなります。",
+    "typeof 定数で、定数から型を作れます。",
+    "定数を直せば、型も一緒に変わります。"
+  ],
+  "scenes": [
+    {
+      "id": "loan-rule",
+      "kind": "motion",
+      "role": "example",
+      "title": "決まりに項目を足したい",
+      "motion": "local:loan-rule-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、貸出の決まりがあります。"
+        },
+        {
+          "say": "決まりには、日数と回数の項目があります。"
+        },
+        {
+          "say": "ここに、延滞の罰金の項目を足します。"
+        },
+        {
+          "say": "決まりを受け取る側の型にも、同じ項目を持たせたいと思います。"
+        },
+        {
+          "say": "手で書き写した型を直し忘れないために、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "hand-copied-type",
+      "kind": "motion",
+      "role": "example",
+      "title": "手で書き写した型が古くなる",
+      "motion": "local:loan-wrong-copy",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "box.widthを参照するとコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型の定義が一箇所になるため、保守性が向上します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "定数には、日数と回数の項目があります。"
+        },
+        {
+          "say": "型は、同じ項目を手で書き写しました。"
+        },
+        {
+          "say": "定数に、罰金の項目を足しました。"
+        },
+        {
+          "say": "型は書き写したままなので、罰金の札がありません。"
+        },
+        {
+          "say": "罰金を読む行は、コンパイルエラーになります。"
+        }
+      ]
+    },
+    {
+      "id": "type-from-value",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "typeof で定数から型を作る",
+      "motion": "local:loan-typeof",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "type Point = typeof point;"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "const point = { x: 135, y: 35 };"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、貸出の決まりは定数 LOAN_RULE です。",
+          "speech": "コードでは、貸出の決まりは定数ローンルールです。"
+        },
+        {
+          "say": "型は、手で書かずに、typeof の右に定数を書きます。"
+        },
+        {
+          "say": "typeof を書くと、定数から型が作られます。"
+        },
+        {
+          "say": "罰金の札も、型に増えました。"
+        }
+      ]
+    },
+    {
+      "id": "check-follows",
+      "kind": "motion",
+      "role": "apply",
+      "title": "定数を直すと型も変わる",
+      "motion": "local:loan-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "type Point = typeof point;"
+        }
+      ],
+      "beats": [
+        {
+          "say": "表示すると、罰金の値は 0 です。"
+        },
+        {
+          "say": "定数を直せば、型も一緒に変わります。"
+        }
+      ]
+    },
+    {
+      "id": "choose-typeof-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "定数から型を作る書き方",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "type Point = typeof point;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型の定義が一箇所になるため、保守性が向上します。"
+        }
+      ],
+      "code": [
+        "const LOAN_RULE = {",
+        "  days: 14, renewals: 1, fine: 0 };",
+        "// A",
+        "type LoanRule = { days: number; renewals: number };",
+        "// B",
+        "type LoanRule = LOAN_RULE;",
+        "// C",
+        "type LoanRule = typeof LOAN_RULE;"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "定数を直したら型も変わる書き方は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-typeof-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "定数から型を作る答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "type Point = typeof point;"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型の定義が一箇所になるため、保守性が向上します。"
+        }
+      ],
+      "code": [
+        "const LOAN_RULE = {",
+        "  days: 14, renewals: 1, fine: 0 };",
+        "// A",
+        "type LoanRule = { days: number; renewals: number };",
+        "// B",
+        "type LoanRule = LOAN_RULE;",
+        "// C",
+        "type LoanRule = typeof LOAN_RULE;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ],
+          "speech": "答えはシーです。"
+        },
+        {
+          "say": "A は、手で書き写した型なので、定数を直しても変わりません。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ],
+          "speech": "エーは、手で書き写した型なので、定数を直しても変わりません。"
+        },
+        {
+          "say": "B は、typeof がないので、定数から型を取り出せません。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "speech": "ビーは、タイプオブがないので、定数から型を取り出せません。"
+        },
+        {
+          "say": "C は、typeof で定数から型を作るので、定数を直せば型も変わります。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ],
+          "speech": "シーは、タイプオブで定数から型を作るので、定数を直せば型も変わります。"
+        }
+      ]
+    },
+    {
+      "id": "inferred-types",
+      "kind": "motion",
+      "role": "note",
+      "title": "推論された型をそのまま取り出す",
+      "motion": "local:loan-literal",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "const str1: \"hello\""
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "const array1: number[]"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "const で宣言した文字列は、その値だけの型になります。"
+        },
+        {
+          "say": "as const のない配列は、number の配列の型になります。",
+          "speech": "アズ コンストのない配列は、ナンバーの配列の型になります。"
+        },
+        {
+          "say": "typeof は、定数が持つ型をそのまま取り出します。"
+        }
+      ]
+    }
+  ]
+}
