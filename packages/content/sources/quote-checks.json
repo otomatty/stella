@@ -205,7 +205,7 @@
       "ref": "SRC-claude-code-memory-20261031",
       "url": "https://code.claude.com/docs/en/memory",
       "quoteHash": "8bfb9e2b2e15fb9cdd3cec6b622ef9d10e70c73a138290c48c0e1825343d82b5",
-      "checkedAt": "2026-12-07T10:17:43.222Z",
+      "checkedAt": "2026-12-07T10:20:09.390Z",
       "method": "browser",
       "result": "found"
     },
@@ -213,7 +213,7 @@
       "ref": "SRC-claude-code-memory-20261031",
       "url": "https://code.claude.com/docs/en/memory",
       "quoteHash": "a74fd5a46fbd57cb7539893b61b71da834986f319de36b593e31cd499fa5f769",
-      "checkedAt": "2026-12-07T10:17:43.226Z",
+      "checkedAt": "2026-12-07T10:20:09.391Z",
       "method": "browser",
       "result": "found"
     },
@@ -540,8 +540,24 @@
     {
       "ref": "SRC-claude-docs-app-system-prompts-20261126",
       "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/overview",
+      "quoteHash": "140d4d2e4bab2bf9e42a040a61dd7213d208b9c8420c949b5b85e55ce7dcd573",
+      "checkedAt": "2026-12-07T10:19:13.050Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-app-system-prompts-20261126",
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/overview",
+      "quoteHash": "5051dbd3aab7fefe34965fdd80e340fe006f1853b776fc1872051f29365dcce2",
+      "checkedAt": "2026-12-07T10:20:08.382Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-app-system-prompts-20261126",
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/overview",
       "quoteHash": "7ff8ea8e3634b2989b56610333359be812f867beb79b2812fd1ce4118eeca62a",
-      "checkedAt": "2026-12-07T10:17:42.363Z",
+      "checkedAt": "2026-12-07T10:20:08.382Z",
       "method": "browser",
       "result": "found"
     },
@@ -1461,7 +1477,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "38bacb67e391ee985d05d3d71e567d8f02e036e08fb60b48a9ef2a8782684fb5",
-      "checkedAt": "2026-12-07T10:17:42.882Z",
+      "checkedAt": "2026-12-07T10:20:09.058Z",
       "method": "browser",
       "result": "found"
     },
@@ -1565,7 +1581,7 @@
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "cee5d25bbc15869ba5f72d9c395fc41ff11104a3074b2bf16d1d758363eb5b9b",
-      "checkedAt": "2026-12-07T10:17:42.883Z",
+      "checkedAt": "2026-12-07T10:20:09.059Z",
       "method": "browser",
       "result": "found"
     },
@@ -1597,7 +1613,7 @@
       "ref": "SRC-claude-docs-messages-system-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "8e7e190cb638cf8f7a7dda0b07d801365a4bda4b5801395594293e8dfe42ce4a",
-      "checkedAt": "2026-12-07T10:17:42.882Z",
+      "checkedAt": "2026-12-07T10:20:09.058Z",
       "method": "browser",
       "result": "found"
     },
@@ -1605,7 +1621,7 @@
       "ref": "SRC-claude-docs-messages-system-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "ce7ef25009e6b77d671d8b44ef5f11a9883cb63c7da1cf4caf4ab37f6d5fbe6d",
-      "checkedAt": "2026-12-07T10:17:42.882Z",
+      "checkedAt": "2026-12-07T10:20:09.058Z",
       "method": "browser",
       "result": "found"
     },
@@ -13536,9 +13552,18 @@
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t5-instructions-by-surface/video.json",
+      "scene": "answer",
+      "contentHash": "f9cdc04b486dd5ffa7237119b3e075130c501113a3d408971174053a9ad0f756",
+      "checkedAt": "2026-12-07T10:20:46.219Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t5-instructions-by-surface/video.json",
       "scene": "api-no-file",
-      "contentHash": "a2d8a2a57d5ee9891da51ccba285898c0e5e0695ba41f78aa9a111e85c3e718b",
-      "checkedAt": "2026-12-07T10:18:05.280Z",
+      "contentHash": "6a452d52f70362aba9573c332d00b5ab27141f7a04c93400cc46425fd3f66fe8",
+      "checkedAt": "2026-12-07T10:20:16.603Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -13546,8 +13571,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t5-instructions-by-surface/video.json",
       "scene": "move",
-      "contentHash": "7341c327f503213d5c8052ecd6bd824ac1adbdbfde02c0f5f85495f72c4475a9",
-      "checkedAt": "2026-12-07T10:18:15.604Z",
+      "contentHash": "b8e4ffdc555ed726b153c7830bd950e67aa854445fcc3fd1a6d44dffc265e48d",
+      "checkedAt": "2026-12-07T10:20:26.594Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -13555,8 +13580,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t5-instructions-by-surface/video.json",
       "scene": "quiz",
-      "contentHash": "8514647223380e6c531078fe57b0302ca49cc5e0973fb53d34b556faae15f1b2",
-      "checkedAt": "2026-12-07T10:18:28.335Z",
+      "contentHash": "d75b80bf697003589b57f00557890e60581f6ddddc6d0a88043dbfb7f1fe4230",
+      "checkedAt": "2026-12-07T10:20:38.041Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -13573,16 +13598,11 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l7-app-boundary/t5-instructions-by-surface/video.json",
       "scene": "three-paths",
-      "contentHash": "f86061bf79257ea5d6fbdc2b7da42ae9a3eda1aa10127b684c8659e4066c1e00",
-      "checkedAt": "2026-12-07T10:17:49.861Z",
+      "contentHash": "1699329ae1c2e1be9384c34c455578ae6fb1716bc08b4c7af7de85a41eb52c13",
+      "checkedAt": "2026-12-07T10:20:09.487Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "claude.ai では、アプリが会話の開始時に、指示を付けます。（画面表示「claude.ai」「アプリの指示」）",
-          "reason": "引用「use a system prompt at the start of every conversation」および「These updates do not apply to the Claude API.」には主語がなく、claude.aiやアプリが会話開始時に指示を付けることの裏付けがない。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m3-prompt-and-output/l1-prompting/t1-be-specific/video.json",
