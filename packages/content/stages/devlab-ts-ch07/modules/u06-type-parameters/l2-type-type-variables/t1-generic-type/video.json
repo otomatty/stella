@@ -122,7 +122,7 @@
           "say": "本を入れる箱は、山かっこに Book を書きます。"
         },
         {
-          "say": "貸出日数を入れる箱は、number を書きます。"
+          "say": "日数カードを入れる箱は、number を書きます。"
         },
         {
           "say": "bookPouch の contents から、Book を読めます。",
@@ -244,5 +244,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "2fb1a858b2724328817749cf84a93f8b91d627c2b5b30bcc80c7c45db92ae4df"
+  }
 }
