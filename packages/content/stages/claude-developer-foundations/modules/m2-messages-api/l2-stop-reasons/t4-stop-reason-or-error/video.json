@@ -140,7 +140,7 @@
           "say": "エラーの応答には、エラーの内容が入ります。"
         },
         {
-          "say": "overloaded_error は、API が一時的に混み合っている意味です。"
+          "say": "overloaded_error は、API の一時的な混雑を表します。"
         },
         {
           "say": "一時的な混雑なら、送り直す候補になります。",
@@ -246,5 +246,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "06a9377a31f02a155d482948ade98087f1baa511a7fa3d011624e37c74857e42"
+  }
 }

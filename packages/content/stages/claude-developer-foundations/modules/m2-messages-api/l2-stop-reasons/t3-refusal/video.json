@@ -234,7 +234,7 @@
           "say": "答えは A です。"
         },
         {
-          "say": "stop_reason を確かめ、拒否だと分けて利用者に伝えます。"
+          "say": "stop_reason を確かめ、拒否として分けて利用者に伝えます。"
         },
         {
           "say": "拒否は例外ではないので、エラーの処理には届かず、B は違います。"
@@ -248,6 +248,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "63755fd698b71a79bb2333e4f86d1c5f7906222497f094a5c7d4f5cbce7c6d43"
+    "sayHash": "6dd008475aa889b71fa1a6eed77624ba9639cd592b5bec4c2593268caeda8623"
   }
 }

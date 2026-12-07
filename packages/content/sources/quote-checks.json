@@ -122,6 +122,30 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-api-messages-create-20261031",
+      "url": "https://platform.claude.com/docs/en/api/messages",
+      "quoteHash": "1197e8522ccd86abaafca19941fe39566657d7407cecbb4c2b1cdea0452bc6ec",
+      "checkedAt": "2026-12-07T06:10:09.036Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-api-messages-create-20261031",
+      "url": "https://platform.claude.com/docs/en/api/messages",
+      "quoteHash": "afb35f891effe9bc65ddb3973b7a852ba5ca2bb03a6e179353608381c23db462",
+      "checkedAt": "2026-12-07T06:10:09.037Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-api-messages-create-20261031",
+      "url": "https://platform.claude.com/docs/en/api/messages",
+      "quoteHash": "f41a9e7759b94775d2ba176cceb1ade4558e0ca981bb7ce7723b9cd9dd5954b7",
+      "checkedAt": "2026-12-07T06:10:09.037Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-docs-api-key-20261031",
       "url": "https://platform.claude.com/docs/en/get-api-key",
       "quoteHash": "103133c39756cf327637db33ad1e75e1710f02ca31f67488cce17e563e935da7",
@@ -314,6 +338,14 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-docs-errors-20261031",
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "quoteHash": "d3c44e6ef5ce3bc2118c64acf2fb6146899bc2c262739c2babf6741ade1d3b7a",
+      "checkedAt": "2026-12-07T06:10:10.179Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-docs-eval-reliability-20261126",
       "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
       "quoteHash": "17d9d15ed6e441a6c2483abe6204f924b5b83753f6503c1cc2bcf7413d37ba83",
@@ -334,6 +366,14 @@
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "209a8d43299c66daeae7e61251c5188a96dec70e9b3c905e405b97e917d402c6",
       "checkedAt": "2026-11-30T10:11:53.554Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "2699ff0d4a1930d151e3408ac9c772de0a406effab8440a1f6c3c08cce97ec52",
+      "checkedAt": "2026-12-07T06:10:07.319Z",
       "method": "browser",
       "result": "found"
     },
@@ -380,6 +420,14 @@
     {
       "ref": "SRC-claude-docs-messages-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "97a24410fe57e43476cea841b286288de3f56e9667a3aca07f4f91cede30f8d1",
+      "checkedAt": "2026-12-07T06:10:07.319Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "a62d9486aade22b87d313e9d1e4eae76cefe54d6bff7ce484b16d693132dd2ba",
       "checkedAt": "2026-11-30T03:46:51.798Z",
       "method": "browser",
@@ -390,6 +438,14 @@
       "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
       "quoteHash": "aa50baa02313aa25f045dc9dccf76b8e1f78ca5eba969e143772842eaad3d1ce",
       "checkedAt": "2026-11-30T10:11:53.553Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-messages-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "quoteHash": "bb3bd76bc63678c3cbae6abe037f0440a5c4454316f01b6fb3958c25e2bedf7d",
+      "checkedAt": "2026-12-07T06:10:07.319Z",
       "method": "browser",
       "result": "found"
     },
@@ -546,10 +602,162 @@
       "result": "found"
     },
     {
+      "ref": "SRC-claude-docs-refusals-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+      "quoteHash": "1902940a71076d243b3857e27143b1e0c5080ae4f94062ad8813c254b4dc76da",
+      "checkedAt": "2026-12-07T06:10:07.368Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-refusals-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+      "quoteHash": "19ce3109d3cf9ac10c9496eee0550da836c0f9662d7673b5f7b394396f422008",
+      "checkedAt": "2026-12-07T06:10:07.369Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-refusals-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+      "quoteHash": "2a9de1b61ce62ba567eeaf5bf6f09a6b5a2f6e026d00e2cfb48e650ed305b835",
+      "checkedAt": "2026-12-07T06:10:07.366Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-refusals-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+      "quoteHash": "5a7b35ed36d0230b42f17d1b334db9e39331ad17b0b0f389011a73a0f04048e4",
+      "checkedAt": "2026-12-07T06:10:07.364Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-refusals-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+      "quoteHash": "72b9faf834bb838950f4136e6bf8ff89e715736133853e47981ba3951550ef82",
+      "checkedAt": "2026-12-07T06:10:07.370Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-refusals-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+      "quoteHash": "85cad3967a837156be3b90e919ad624a77c9d2f9d62e60aea77a76a76b7148cb",
+      "checkedAt": "2026-12-07T06:10:07.365Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-refusals-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+      "quoteHash": "9894fb9b19e8a6d86a7101c9f6a466966dc2916f65979c8c9e78cfe30e1c5606",
+      "checkedAt": "2026-12-07T06:10:07.368Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-refusals-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+      "quoteHash": "bee686c3b3160983a24d0ed66bd2a2aca4d2eb1ac492914174a7bfc7039dde6b",
+      "checkedAt": "2026-12-07T06:10:07.367Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "3fa522b2e706730659ee4a5afb8c639aaffe073d9b233ee8882f5178e98f0404",
+      "checkedAt": "2026-12-07T06:10:07.280Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "4468364f73fe08b601b82ae4c43931f1ad187076a05248c738a498817c30af50",
+      "checkedAt": "2026-12-07T06:10:07.280Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "6c8638ecedf7d7c68eab16ee5a962870d0c431969a3492b911344fc544914003",
+      "checkedAt": "2026-12-07T06:10:07.291Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "6d0c69f24e6a3989132e1baa452c7ba646870f54860a8cd95b5419f155ea74f1",
+      "checkedAt": "2026-12-07T06:10:07.297Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "74a3b75d10e3c822d964fe60078c9b62d1a342ee3a54165b7ea84bc7224cf171",
+      "checkedAt": "2026-12-07T06:10:07.285Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "76ceb2406828705aaff951cfc791ab5b601bc6b192aee2f3ba45ce703e8d4105",
+      "checkedAt": "2026-12-07T06:10:07.283Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "8104d9c5abc3d21c908bd5c4e96a6ad6fd05137dcbbd3dad803b1d7369f0d6d4",
+      "checkedAt": "2026-12-07T06:10:07.282Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "95836cc685576ee18cda3f8fbcc7c1c962b2ef5e6201e65981dbfd58924814de",
+      "checkedAt": "2026-12-07T06:10:07.284Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "9c2627b57310c4bdce17bbb090c604010a17c52c7a8f29c56c5bde7ad3f74a9b",
-      "checkedAt": "2026-11-30T10:11:53.676Z",
+      "checkedAt": "2026-12-07T06:10:07.300Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "b2c175708dcced26e6868943db078505f297c09e0d12ad32c4f41b2204608ad9",
+      "checkedAt": "2026-12-07T06:10:07.291Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "bec07962e740cad74a36b99b7864adfdda121a067637659fc149ce27852c1d17",
+      "checkedAt": "2026-12-07T06:10:07.284Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "c8e6d79c10682f8acc5ed62cca4790a55654460c815dc00ff196dcb37b0b00ae",
+      "checkedAt": "2026-12-07T06:10:07.286Z",
       "method": "browser",
       "result": "found"
     },
@@ -557,7 +765,23 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "cf133f4f81fe9a1ed8c350798ab1d4b2e29f96d855c47cfec6d4bfac97517e37",
-      "checkedAt": "2026-11-30T10:11:53.684Z",
+      "checkedAt": "2026-12-07T06:10:07.290Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "d221eb2fcdbdd45e065479a16615c8519985e5d837dd69b9026f575f05df4423",
+      "checkedAt": "2026-12-07T06:10:07.293Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "e3f168606620b7da1ec66a0c8d043ed581fd4da16c4fa7d9f2ebc68d1b463ea3",
+      "checkedAt": "2026-12-07T06:10:07.299Z",
       "method": "browser",
       "result": "found"
     },
@@ -565,7 +789,63 @@
       "ref": "SRC-claude-docs-stop-reasons-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
       "quoteHash": "e9a9f70130b439cb784c1d6e81d498a345c950f5e350ac5a1a86c7b4785f966d",
-      "checkedAt": "2026-11-30T10:11:53.685Z",
+      "checkedAt": "2026-12-07T06:10:07.294Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-reasons-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "fa0484c4ec3d6162770781d0b3414b96773781b9a93fa730cf30243e3f33cb91",
+      "checkedAt": "2026-12-07T06:10:07.292Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-vs-errors-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "06d13adb40aec04b5aa49c0aba3386a608ec1262524ca1f69dbd02433c8dc535",
+      "checkedAt": "2026-12-07T06:10:07.296Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-vs-errors-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "3098bdd0c0824af4b2ed7cbf0458ac234bcce5aed75761667b742c73c8a6d822",
+      "checkedAt": "2026-12-07T06:10:07.297Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-vs-errors-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "95836cc685576ee18cda3f8fbcc7c1c962b2ef5e6201e65981dbfd58924814de",
+      "checkedAt": "2026-12-07T06:10:07.295Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-vs-errors-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "d221eb2fcdbdd45e065479a16615c8519985e5d837dd69b9026f575f05df4423",
+      "checkedAt": "2026-12-07T06:10:07.295Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-vs-errors-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "d9865601b5d35e44bddd0d7cb950d2d38ca2eb4e9b4c05ca84888e6cfd8e30e3",
+      "checkedAt": "2026-12-07T06:10:07.298Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-stop-vs-errors-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "quoteHash": "ee475cd7405e9232dc44f4d272c4647f48e431c8db8fe70d452b3cb4cc7c6227",
+      "checkedAt": "2026-12-07T06:10:07.299Z",
       "method": "browser",
       "result": "found"
     },
@@ -9805,6 +10085,174 @@
       "scene": "quiz",
       "contentHash": "cbbbdf00ff9632a3da61409b3aa5dfdc96cc10f5a9ec0eeeb39cc53211170b4d",
       "checkedAt": "2026-11-30T09:26:30.506Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t4-content-blocks/video.json",
+      "scene": "answer",
+      "contentHash": "b4849549716e22957681cfc6879dd9d6ffa9494ea827ed2cc45c4bcb5741fd1a",
+      "checkedAt": "2026-12-07T06:10:54.256Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t4-content-blocks/video.json",
+      "scene": "fix",
+      "contentHash": "1b6174a10fbc2330f62f922a3cde7bc76f0f942e3a6c3178eee46deffc22c95c",
+      "checkedAt": "2026-12-07T06:10:30.989Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "応答の配列のプロパティ名が content（response.content）である",
+          "reason": "引用には応答がブロックの配列を持つこと（A response has an array of blocks.）や ContentBlock の定義はあるが、応答オブジェクトのフィールド名が content であることは示されていない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t4-content-blocks/video.json",
+      "scene": "quiz",
+      "contentHash": "87a4fb03b149e095fbeaaff15bb8039a40424a9d674c2cd106230890f237f01d",
+      "checkedAt": "2026-12-07T06:10:43.692Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t4-content-blocks/video.json",
+      "scene": "want",
+      "contentHash": "dabb437b01d76c90363f4a9dd1e265b50fe5171492dfc80e54d291cabeed6296",
+      "checkedAt": "2026-12-07T06:10:10.274Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l1-request-response/t4-content-blocks/video.json",
+      "scene": "wrong",
+      "contentHash": "34d2e1e7d4b76162b0fac9dea636b5e0aee4e23c1869d6c7a80c42908b223843",
+      "checkedAt": "2026-12-07T06:10:17.013Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "応答の配列のプロパティ名が content（response.content）である",
+          "reason": "引用には応答がブロックの配列を持つことや、thinking ブロック・text ブロックについての記述はあるが、プロパティ名が content であることの裏付けがない。"
+        },
+        {
+          "claim": "text ブロックが type: \"text\" や text プロパティ（.text）を持つ",
+          "reason": "引用には ThinkingBlock { type: \"thinking\", signature, thinking } や text ブロックを type で見つけることはあるが、text ブロックの type の値が \"text\" であることや text プロパティを持つことの裏付けがない。"
+        },
+        {
+          "claim": "応答に複数の text ブロックが含まれ、1 つの位置だけを読むともう 1 つの文を取りこぼす",
+          "reason": "引用には thinking ブロックが text ブロックの前に来ることがあるとだけあり、応答に複数の text ブロックが含まれることや、それにより別の文を取りこぼすことの裏付けがない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t1-branch-by-stop-reason/video.json",
+      "scene": "answer",
+      "contentHash": "460db5067ddb008c6e6e2118a04cd723af48d223e6b6f0a5d5efaf4a0adb1ce6",
+      "checkedAt": "2026-12-07T06:11:55.174Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t1-branch-by-stop-reason/video.json",
+      "scene": "branch",
+      "contentHash": "a25b42de2905516e549e6935265ea47a44edf23cc856d2f93c1d3d163bebaf99",
+      "checkedAt": "2026-12-07T06:11:26.776Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "画面のカードに表示される stop_reason の値「refusal」",
+          "reason": "previousSources に「Claude declined to respond.」の引用はあるが、stop_reason の具体的な値名が「refusal」であることを示す記述が sources と previousSources のいずれにもない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t1-branch-by-stop-reason/video.json",
+      "scene": "field",
+      "contentHash": "85d66d92b09529742c17ec3b77af0b0820dd4dc7f6bf11f3e37a9e13558e31b8",
+      "checkedAt": "2026-12-07T06:11:14.619Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "コード中の JSON フィールド（\"id\": \"msg_01234\"、\"type\": \"message\"、\"role\": \"assistant\"、\"content\": [ ... ]、\"stop_sequence\": null）",
+          "reason": "sources と previousSources の引用には \"stop_reason\": \"end_turn\", のみが含まれており、id・type・role・content・stop_sequence の各項目やその値の形式についての裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t1-branch-by-stop-reason/video.json",
+      "scene": "quiz",
+      "contentHash": "5e0f9dd4e4f9250f23d071336694db0b8fe2e38e45b46efc9ed6fd5ad5b63969",
+      "checkedAt": "2026-12-07T06:11:48.231Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t1-branch-by-stop-reason/video.json",
+      "scene": "situation",
+      "contentHash": "97a4b56f8ae042a96324f30fc7cbc98db8edef0fc39c86276a5ec8b4026e03b9",
+      "checkedAt": "2026-12-07T06:11:03.571Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "stop_reason: end_turn",
+          "reason": "stop_reason の値として end_turn があることは、引用に含まれていません。"
+        },
+        {
+          "claim": "stop_reason: refusal",
+          "reason": "引用には「Claude declined to respond.」とあるだけで、stop_reason の値として refusal という文字列が使われることは書かれていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t2-max-tokens-stop/video.json",
+      "scene": "quiz",
+      "contentHash": "47a0c5c6c6aa383656cac9f604dacbb56d788b01fadf1480c4e5198e8b53001c",
+      "checkedAt": "2026-12-07T06:12:23.358Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "画面の ReasonRecord に表示されているフィールド名「stop_reason」",
+          "reason": "sources および previousSources の引用には「field that tells you why Claude stopped generating.」とあるのみで、フィールド名が「stop_reason」であることは引用に含まれていない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t2-max-tokens-stop/video.json",
+      "scene": "read-and-fix",
+      "contentHash": "fb6e141977d43f990a30ee6b007f430ab30febd954bfaedaa1dc21ee5b580efd",
+      "checkedAt": "2026-12-07T06:12:10.313Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "応答の止まった理由を表すフィールド名が stop_reason である（コードの response.stop_reason および図の stop_reason）",
+          "reason": "引用には「field that tells you why Claude stopped generating.」とあるだけで、フィールド名が stop_reason であることは記載されていない。"
+        },
+        {
+          "claim": "応答の本文を表すフィールド名が content である（図の content）",
+          "reason": "引用および前の場面までの根拠に、応答のフィールド名が content であるという記載がない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l2-stop-reasons/t2-max-tokens-stop/video.json",
+      "scene": "shown-as-answer",
+      "contentHash": "d7a722534e9a9be82e360a656906d8adb79433ddf0894bfe96aa7cb68c9f19f9",
+      "checkedAt": "2026-12-07T06:12:03.795Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
