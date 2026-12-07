@@ -1,0 +1,274 @@
+{
+  "schema": 2,
+  "summary": [
+    "Required は、省略できる印をすべて外す型です。",
+    "戻り値の型を Required で包みます。",
+    "空いた項目は、「なし」で補います。"
+  ],
+  "brief": {
+    "goal": "fillContact(contact: Contact): Required<Contact> で mail と phone を ?? \"なし\" で補い、{ fullName: \"山田\" } から 3 項目そろった値を返せる。",
+    "stuck": "戻り値の型を Contact のままにすると、補ったあとも mail と phone は省略できる型のままで、そろった値として扱えない。",
+    "points": ["Required<T> を戻り値の型に使うと、T の省略できる項目がすべて必須になります。"],
+    "leaveOut": ["Readonly", "Required の実装 (マップ型)", "型述語による絞り込み"]
+  },
+  "scenes": [
+    {
+      "id": "contact-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "連絡先の空いた項目を補う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-required",
+          "quote": "Required<T>は、Tのすべてのプロパティからオプショナルであることを意味する?を取り除くユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、連絡先の用紙があります。"
+        },
+        {
+          "say": "メールと電話は、空いています。"
+        },
+        {
+          "say": "空いている項目に「なし」と入れて、全項目がそろった連絡先にしたいと思います。"
+        },
+        {
+          "say": "省略できる項目をすべて必須にした型は、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:contact-story"
+    },
+    {
+      "id": "required-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "Required で包む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-required",
+          "quote": "Required<T>は、Tのすべてのプロパティからオプショナルであることを意味する?を取り除くユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-required",
+          "quote": "したがって、Required<T>は、Tのすべてのプロパティからオプショナルであることを意味する?を取り除いた型を生成します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "?はオプション修飾子と呼ばれるもので、この修飾子をつけることでプロパティがオプショナルになります。Partial<T>は、Tのすべてのプロパティにこの修飾子をつけた型を生成します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、連絡先は Contact 型です。",
+          "speech": "コードでは、連絡先はコンタクト型です。"
+        },
+        {
+          "say": "mail と phone には、省略できる印が付いています。",
+          "speech": "メールとフォンには、省略できる印が付いています。"
+        },
+        {
+          "say": "戻り値の型は、Contact を Required で包みます。",
+          "speech": "戻り値の型は、コンタクトをリクワイアードで包みます。"
+        },
+        {
+          "say": "すると、省略できる印がすべて外れます。"
+        },
+        {
+          "say": "Required は、すべての項目を必須にする型です。",
+          "term": {
+            "text": "Required",
+            "note": "全項目を必須にする型"
+          }
+        }
+      ],
+      "motion": "local:required-how"
+    },
+    {
+      "id": "required-fill",
+      "kind": "motion",
+      "role": "apply",
+      "title": "空いた項目を補って返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-required",
+          "quote": "Required<T>は、Tのすべてのプロパティからオプショナルであることを意味する?を取り除くユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "呼ぶときは、fullName だけを渡します。",
+          "speech": "呼ぶときは、フルネームだけを渡します。"
+        },
+        {
+          "say": "mail が空いているときは、「なし」で補います。",
+          "speech": "メールが空いているときは、「なし」で補います。"
+        },
+        {
+          "say": "phone も、同じように補います。",
+          "speech": "フォンも、同じように補います。"
+        },
+        {
+          "say": "fullName は、contact から写します。",
+          "speech": "フルネームは、コンタクトから写します。"
+        },
+        {
+          "say": "三つの項目が、すべてそろいました。"
+        }
+      ],
+      "motion": "local:required-fill"
+    },
+    {
+      "id": "required-compare",
+      "kind": "motion",
+      "role": "explain",
+      "title": "二つの型は逆向き",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-required",
+          "quote": "したがって、Required<T>は、Tのすべてのプロパティからオプショナルであることを意味する?を取り除いた型を生成します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "Partial は、すべての項目に省略できる印を付けます。"
+        },
+        {
+          "say": "Required は、反対に、すべての印を外します。"
+        }
+      ],
+      "motion": "local:required-compare"
+    },
+    {
+      "id": "choose-required-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "そろった型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-required",
+          "quote": "Required<T>は、Tのすべてのプロパティからオプショナルであることを意味する?を取り除くユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        }
+      ],
+      "code": [
+        "type Contact = { fullName: string; mail?: string; phone?: string };",
+        "fillContact({ fullName: \"山田\" });",
+        "// A",
+        "function fillContact(contact: Contact): Contact {",
+        "// B",
+        "function fillContact(contact: Contact): Partial<Contact> {",
+        "// C",
+        "function fillContact(contact: Contact): Required<Contact> {"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "すべての項目がそろった連絡先を返す、戻り値の型はどれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-required-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "そろった型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-required",
+          "quote": "Required<T>は、Tのすべてのプロパティからオプショナルであることを意味する?を取り除くユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        }
+      ],
+      "code": [
+        "type Contact = { fullName: string; mail?: string; phone?: string };",
+        "fillContact({ fullName: \"山田\" });",
+        "// A",
+        "function fillContact(contact: Contact): Contact {",
+        "// B",
+        "function fillContact(contact: Contact): Partial<Contact> {",
+        "// C",
+        "function fillContact(contact: Contact): Required<Contact> {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、Contact のままなので、mail と phone は省略できます。",
+          "speech": "エーは、コンタクトのままなので、メールとフォンは省略できます。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、Partial なので、fullName も省略できます。",
+          "speech": "ビーは、パーシャルなので、フルネームも省略できます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、すべての項目が必須です。",
+          "speech": "シーは、すべての項目が必須です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
