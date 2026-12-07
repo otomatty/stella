@@ -309,5 +309,9 @@
       ],
       "motion": "local:stamp-again"
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "bbfd34f3ce4af2c54f44ec6a361257cf1449e153363d2160367454e54d9e4ead"
+  }
 }
