@@ -298,7 +298,7 @@
         },
         {
           "say": "C は毎回 R-01 を返す行です。",
-          "speech": "シーは毎回アールゼロイチを返す行です。",
+          "speech": "シーは毎回アールのいちを返す行です。",
           "focus": [5],
           "mark": [
             {
@@ -312,6 +312,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "f203fc6a3275cfcf967dcbfdef70a6f3e2d748566adfaebd7d707224ef61d2e6"
+    "sayHash": "80924c6cc89be9bcb05b312b2a42ecdadb860b73d3e6e72b198d4136c04e7325"
   }
 }
