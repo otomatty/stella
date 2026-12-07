@@ -1,833 +1,266 @@
 {
   "schema": 2,
   "brief": {
-    "goal": "同じ評価で必須ケースの退行を見つけ、品質・速度・費用からモデルの切り替えに進めるか判断できる。",
-    "stuck": "全体の正解数と単価だけを見て、今まで通った重要なケースの失敗を見落とす。",
-    "points": ["モデルを替える前に、同じ評価のセットで品質・速度・費用を比べ直します。"],
+    "goal": "モデルを替える前に、同じ評価のセットで品質・速度・費用を比べ直し、替えるかどうかを決められます。",
+    "stuck": "候補のモデルは全体の正解数が増えると、替えてよいと思い込みます。現行が通していたケースの退行や、候補で変わるトークン数と時間・費用を確かめません。",
+    "points": [
+      "モデルを替える前に、同じ評価のセットを現行と候補で回し、現行で通ったケースが落ちていないか、時間と費用が基準に収まるかを確かめます。"
+    ],
     "leaveOut": [
-      "モデルの廃止日と移行の日程",
-      "出力が揺れる仕組みや成功率の計算",
-      "モデルごとの料金表や設定値の一覧",
-      "countTokens のコードとトークン数の増加率",
-      "本番の通信を分ける実装方法"
+      "評価のセットの作り方と採点器 (7 章)",
+      "移行先のモデルに必要な設定の変更の一覧",
+      "廃止の予告と日付の見方 (8-6-1)",
+      "本番の通信での並行運用の手順"
     ]
   },
-  "art": {
-    "delivery-slips": {
-      "prompt": "A neat stack of white delivery slips clipped together in blue, beside a small light grey parcel sealed with blue tape. The slips are blank and the parcel has no markings. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "handwritten-slip": {
-      "prompt": "A single white delivery slip beside a violet fountain pen and a small light grey parcel, representing a handwritten delivery record. Leave the paper completely blank. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "receiving-clerk": {
-      "prompt": "A receiving clerk wearing a plain blue shirt, holding a blank white delivery slip in one hand and pointing at a small light grey parcel with the other. Simple facial features. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "model-robot": {
-      "prompt": "A friendly small robot with a rounded white body, blue accents and a dark screen face with a simple smile, holding a blank white delivery slip. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "result-ledger": {
-      "prompt": "An open white comparison notebook with two large blue binder tabs and a violet pencil resting alongside it. Both pages are blank. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "token-counter": {
-      "prompt": "A blue and violet abacus with large solid beads, beside a blank white sheet of paper, representing counting the input for a candidate model. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "stopwatch": {
-      "prompt": "A large blue stopwatch with a white blank dial, two simple violet hands and a large top button. No tick marks or numerals. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "gym-membership": {
-      "prompt": "A blue dumbbell beside a blank white gym membership application and a violet pen. The application has no writing or markings. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "request-envelope": {
-      "prompt": "An open blue envelope containing a blank white request sheet, representing one incoming request being used for comparison. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    }
-  },
-  "boards": {
-    "goal": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "slips",
-          "label": "納品書の読取",
-          "art": "delivery-slips",
-          "at": [1, 1]
-        },
-        {
-          "id": "candidate",
-          "label": "次のモデル",
-          "art": "model-robot",
-          "at": [3, 1]
-        },
-        {
-          "id": "hand",
-          "label": "手書きの分",
-          "art": "handwritten-slip",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "handover": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "slips",
-          "label": "同じ納品書",
-          "art": "delivery-slips",
-          "at": [1, 1]
-        },
-        {
-          "id": "clerk",
-          "label": "次の担当者",
-          "art": "receiving-clerk",
-          "at": [3, 1]
-        },
-        {
-          "id": "hand",
-          "label": "手書きも確認",
-          "art": "handwritten-slip",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "pass",
-          "from": "slips",
-          "to": "clerk",
-          "label": "渡す"
-        },
-        {
-          "id": "check",
-          "from": "clerk",
-          "to": "hand",
-          "label": "確かめる"
-        }
-      ]
-    },
-    "same-evaluation": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "cases",
-          "label": "同じケース",
-          "art": "delivery-slips",
-          "at": [1, 1]
-        },
-        {
-          "id": "results",
-          "label": "前後の結果",
-          "art": "result-ledger",
-          "at": [3, 1]
-        },
-        {
-          "id": "criteria",
-          "label": "合否の条件",
-          "art": "result-ledger",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "compare",
-          "from": "cases",
-          "to": "results",
-          "label": "比べる"
-        },
-        {
-          "id": "judge",
-          "from": "results",
-          "to": "criteria",
-          "label": "採点"
-        }
-      ]
-    },
-    "measure": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "quality",
-          "label": "重要な合否",
-          "art": "handwritten-slip",
-          "at": [1, 1]
-        },
-        {
-          "id": "speed",
-          "label": "応答時間",
-          "art": "stopwatch",
-          "at": [3, 1]
-        },
-        {
-          "id": "cost",
-          "label": "一件の費用",
-          "art": "token-counter",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "results": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "old",
-          "label": "現行の全体",
-          "art": "result-ledger",
-          "at": [1, 1]
-        },
-        {
-          "id": "new",
-          "label": "候補の全体",
-          "art": "result-ledger",
-          "at": [3, 1]
-        },
-        {
-          "id": "new-hand",
-          "label": "候補の手書き",
-          "art": "handwritten-slip",
-          "at": [3, 2]
-        },
-        {
-          "id": "required",
-          "label": "必須の条件",
-          "art": "result-ledger",
-          "at": [5, 1]
-        },
-        {
-          "id": "old-hand",
-          "label": "現行の手書き",
-          "art": "handwritten-slip",
-          "at": [5, 2]
-        }
-      ]
-    },
-    "retry": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "failed",
-          "label": "落ちた納品書",
-          "art": "handwritten-slip",
-          "at": [1, 1]
-        },
-        {
-          "id": "setting",
-          "label": "候補の設定",
-          "art": "model-robot",
-          "at": [3, 1]
-        },
-        {
-          "id": "prompt",
-          "label": "使う指示",
-          "art": "delivery-slips",
-          "at": [5, 1]
-        },
-        {
-          "id": "again",
-          "label": "同じ評価",
-          "art": "result-ledger",
-          "at": [5, 2]
-        }
-      ],
-      "links": [
-        {
-          "id": "inspect",
-          "from": "failed",
-          "to": "setting",
-          "label": "調べる"
-        },
-        {
-          "id": "revise",
-          "from": "setting",
-          "to": "prompt",
-          "label": "見直す"
-        },
-        {
-          "id": "run",
-          "from": "prompt",
-          "to": "again"
-        }
-      ]
-    },
-    "cost-speed": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "tokens",
-          "label": "入力を数える",
-          "art": "token-counter",
-          "at": [1, 1]
-        },
-        {
-          "id": "cost",
-          "label": "実測の費用",
-          "art": "result-ledger",
-          "at": [3, 1]
-        },
-        {
-          "id": "speed",
-          "label": "実測の時間",
-          "art": "stopwatch",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "gym": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "request",
-          "label": "入会の案内",
-          "art": "gym-membership",
-          "at": [1, 1]
-        },
-        {
-          "id": "total",
-          "label": "候補の全体",
-          "art": "result-ledger",
-          "at": [3, 1]
-        },
-        {
-          "id": "must",
-          "label": "必要な書類",
-          "art": "gym-membership",
-          "at": [5, 1]
-        },
-        {
-          "id": "missing",
-          "label": "候補の抜け",
-          "art": "result-ledger",
-          "at": [5, 2]
-        },
-        {
-          "id": "decision",
-          "label": "切替の判断",
-          "art": "model-robot",
-          "at": [3, 2]
-        }
-      ]
-    },
-    "parallel": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "request",
-          "label": "一部の依頼",
-          "art": "request-envelope",
-          "at": [1, 1]
-        },
-        {
-          "id": "current",
-          "label": "現行の結果",
-          "art": "model-robot",
-          "at": [3, 1]
-        },
-        {
-          "id": "user",
-          "label": "利用者へ返す",
-          "art": "request-envelope",
-          "at": [5, 1]
-        },
-        {
-          "id": "candidate",
-          "label": "候補の結果",
-          "art": "model-robot",
-          "at": [5, 2]
-        },
-        {
-          "id": "measure",
-          "label": "品質速度費用",
-          "art": "result-ledger",
-          "at": [3, 2]
-        },
-        {
-          "id": "switch",
-          "label": "切替へ進む",
-          "art": "result-ledger",
-          "at": [1, 2]
-        }
-      ],
-      "links": [
-        {
-          "id": "serve",
-          "from": "request",
-          "to": "current",
-          "label": "現行へ"
-        },
-        {
-          "id": "reply",
-          "from": "current",
-          "to": "user",
-          "label": "応答"
-        },
-        {
-          "id": "try-candidate",
-          "from": "request",
-          "to": "candidate",
-          "route": "under"
-        },
-        {
-          "id": "observe",
-          "from": "candidate",
-          "to": "measure"
-        },
-        {
-          "id": "adopt",
-          "from": "measure",
-          "to": "switch"
-        }
-      ]
-    }
-  },
+  "summary": [
+    "替える前に、同じ評価のセットを現行と候補で回す",
+    "現行で通ったケースが、候補でも通るかを見る",
+    "時間と費用も、候補の設定で測り直す"
+  ],
   "scenes": [
     {
-      "id": "goal",
-      "kind": "board",
-      "role": "goal",
-      "title": "替える前に比べ直す",
-      "board": "goal",
-      "beats": [
-        {
-          "say": "納品書を読むモデルを、替えたいとします。",
-          "show": ["slips"]
-        },
-        {
-          "say": "候補は、全体の正解数が多いモデルです。",
-          "show": ["candidate"]
-        },
-        {
-          "say": "ただし、手書きの納品書で失敗が増えました。",
-          "show": ["hand"],
-          "mark": [
-            {
-              "on": "hand",
-              "kind": "cross"
-            }
-          ]
-        },
-        {
-          "say": "替える前に、同じ評価で品質と速度と費用を比べ直します。",
-          "pulse": ["slips", "candidate", "hand"]
-        }
-      ]
-    },
-    {
-      "id": "handover",
-      "kind": "board",
+      "id": "scores",
+      "kind": "motion",
+      "motion": "local:scores",
+      "title": "正解数は増えた",
       "role": "example",
-      "title": "担当者の交代で考える",
-      "board": "handover",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-choosing-start-20261031",
+          "quote": "Create benchmark tests specific to your use case. Having a good evaluation set is the most important step in the process."
+        },
+        {
+          "ref": "SRC-claude-docs-model-deprecations-20261126",
+          "quote": "Retirement date Deprecated model Recommended replacement January 22, 2027 claude-opus-4-5-20251101 claude-opus-5-5"
+        },
+        {
+          "ref": "SRC-claude-docs-eval-reliability-20261126",
+          "quote": "Regression evals ask, “Does the agent still handle all the tasks it used to?” and should have a nearly 100% pass rate."
+        }
+      ],
       "beats": [
         {
-          "say": "店で、納品書を確認する担当者が交代するとします。",
-          "show": ["clerk"]
+          "say": "注文サポートには、注文票を読み取る処理があります。"
         },
         {
-          "say": "前の担当者が読めた納品書を、同じように渡しましょう。",
-          "show": ["slips", "pass"],
-          "travel": {
-            "along": ["pass"],
-            "icon": "file"
-          }
+          "say": "評価のセットで試すと、現行のモデルは100件中92件に正解しました。",
+          "speech": "評価のセットで試すと、現行のモデルは百件中、九十二件に正解しました。"
         },
         {
-          "say": "手書きの数量まで正しく読めるかが、確認したい点です。",
-          "show": ["hand", "check"]
+          "say": "候補のモデルは、95件に正解しました。",
+          "speech": "候補のモデルは、九十五件に正解しました。"
         },
         {
-          "say": "ほかの書類を速く読めても、この確認は省けません。",
-          "pulse": ["hand"],
-          "mark": [
-            {
-              "on": "hand",
-              "kind": "question"
-            }
-          ]
+          "say": "この結果を見て、候補のモデルに替えたいと思います。"
+        },
+        {
+          "say": "替える前に、何を確かめればよいでしょうか。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "same-cases",
-      "kind": "board",
-      "role": "syntax",
-      "title": "前に通ったケースを試す",
-      "board": "same-evaluation",
+      "id": "compare",
+      "kind": "motion",
+      "motion": "local:compare",
+      "title": "同じケースを並べて比べる",
+      "role": "explain",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-eval-reliability-20261126",
+          "quote": "Regression evals ask, “Does the agent still handle all the tasks it used to?” and should have a nearly 100% pass rate."
+        },
+        {
+          "ref": "SRC-claude-docs-eval-reliability-20261126",
+          "quote": "They protect against backsliding, as a decline in score signals that something is broken and needs to be improved."
+        },
+        {
+          "ref": "SRC-claude-docs-choosing-start-20261031",
+          "quote": "Compare performance across models for: Accuracy of responses Response quality Handling of edge cases"
+        }
+      ],
       "beats": [
         {
-          "say": "前に通ったケースを再び確かめるのが、回帰評価です。",
+          "say": "同じ評価のセットを、現行と候補で回します。"
+        },
+        {
+          "say": "現行が通したケースを、候補も通しているかを見ます。"
+        },
+        {
+          "say": "候補の結果も、同じ表に並べます。"
+        },
+        {
+          "say": "印刷の注文票は、通ったケースが減っていません。"
+        },
+        {
+          "say": "手書きの注文票で、現行が通したケースを候補が落としました。"
+        },
+        {
+          "say": "全体の正解は増えていても、落ちたケースがあります。"
+        },
+        {
+          "say": "以前通ったケースが、いまも通るかを見る評価を、回帰評価と呼びます。",
           "term": {
             "text": "回帰評価",
             "ruby": "かいきひょうか",
-            "note": "前に通ったケースを再確認"
+            "note": "通ったケースが落ちないか"
           }
         },
         {
-          "say": "今のモデルと候補に、同じケースを同じ回数渡します。",
-          "show": ["cases", "results", "compare"],
-          "travel": {
-            "along": ["compare"],
-            "icon": "file"
-          }
+          "say": "落ちたケースは、何かが壊れた合図です。"
         },
         {
-          "say": "結果はケースの ID ごとに突き合わせましょう。",
-          "speech": "結果はケースのアイディーごとに突き合わせましょう。",
-          "pulse": ["results"],
-          "tag": {
-            "results": "ケースごと"
-          }
-        },
-        {
-          "say": "正解と判断する条件が、合否の基準です。",
-          "term": {
-            "text": "合否の基準",
-            "ruby": "ごうひのきじゅん",
-            "note": "正解と判断する条件"
-          }
-        },
-        {
-          "say": "使う指示とデータをそろえ、同じ基準で採点します。",
-          "show": ["criteria", "judge"],
-          "tag": {
-            "criteria": "同じ基準"
-          }
+          "say": "直してから、同じ評価のセットで測り直します。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "measure-three",
-      "kind": "board",
-      "role": "syntax",
-      "title": "記録するものをそろえる",
-      "board": "measure",
-      "beats": [
-        {
-          "say": "重要なケースが通ったかを、一件ずつ記録します。",
-          "show": ["quality"]
-        },
-        {
-          "say": "応答が返るまでの時間も、比較の対象です。",
-          "show": ["speed"]
-        },
-        {
-          "say": "仕事一件の費用は、実際の使用量から求めます。",
-          "term": {
-            "text": "仕事一件の費用",
-            "ruby": "しごといっけんのひよう",
-            "note": "仕事を終えるまでの費用"
-          }
-        },
-        {
-          "say": "失敗した試行の費用も、含めておきましょう。",
-          "show": ["cost"],
-          "tag": {
-            "cost": "失敗分も含む"
-          }
-        }
-      ]
-    },
-    {
-      "id": "find-regression",
-      "kind": "board",
+      "id": "measure",
+      "kind": "motion",
+      "motion": "local:measure",
+      "title": "時間と費用も記録する",
       "role": "apply",
-      "title": "全体の改善と必須の失敗",
-      "board": "results",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-eval-reliability-20261126",
+          "quote": "latency, token usage, cost per task, and error rates can be tracked on a static bank of tasks"
+        },
+        {
+          "ref": "SRC-claude-docs-cost-per-task-20261126",
+          "quote": "Compare models on cost per completed task, not per token, because you pay for completed tasks."
+        },
+        {
+          "ref": "SRC-claude-docs-token-counting-20261031",
+          "quote": "The same input text produces approximately 30 percent more tokens than on earlier models. The exact increase depends on the content and workload shape. Recount prompts against the model you plan to use rather than reusing counts measured against earlier models."
+        }
+      ],
       "beats": [
         {
-          "say": "納品書を百件ずつ試すと、現行は九十二件正解でした。",
-          "show": ["old"],
-          "tag": {
-            "old": "92件正解"
-          }
+          "say": "品質を確かめたら、応答時間と費用も同じケースで記録します。"
         },
         {
-          "say": "候補の正解は、九十五件に増えています。",
-          "show": ["new"],
-          "tag": {
-            "new": "95件正解"
-          }
+          "say": "費用は、仕事 1 件を終える費用で比べます。"
         },
         {
-          "say": "百件に含まれる手書き二十件は、全問正解が条件です。",
-          "show": ["required"],
-          "tag": {
-            "required": "20件必須"
-          }
+          "say": "入力のトークン数は、候補のモデル ID で数え直します。"
         },
         {
-          "say": "現行は、この二十件をすべて読めていました。",
-          "show": ["old-hand"],
-          "tag": {
-            "old-hand": "20件正解"
-          },
-          "mark": [
-            {
-              "on": "old-hand",
-              "kind": "check"
-            }
-          ]
+          "say": "同じ注文で、現行は2100、候補は2480でした。",
+          "speech": "同じ注文で、現行は二千百、候補は二千四百八十でした。"
         },
         {
-          "say": "候補は十七件なので、必須の三件が通りません。",
-          "show": ["new-hand"],
-          "tag": {
-            "new-hand": "17件正解"
-          },
-          "mark": [
-            {
-              "on": "new-hand",
-              "kind": "cross"
-            }
-          ]
+          "say": "新しいモデルでは、同じ文章でもトークン数が増えることがあります。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "adjust-retest",
-      "kind": "board",
-      "role": "apply",
-      "title": "失敗を調べて再評価する",
-      "board": "retry",
-      "beats": [
+      "id": "settings",
+      "kind": "motion",
+      "motion": "local:settings",
+      "title": "候補の設定で測る",
+      "role": "usage",
+      "sources": [
         {
-          "say": "まず、候補が落とした納品書を調べます。",
-          "show": ["failed"]
+          "ref": "SRC-claude-docs-opus-5-5-migration-20261126",
+          "quote": "Set effort explicitly: the default is medium, where Claude Opus 5’s is high."
         },
         {
-          "say": "候補で対応する effort の値を、明示しましょう。",
-          "speech": "候補で対応するエフォートの値を、明示しましょう。",
-          "show": ["setting", "inspect"],
-          "tag": {
-            "setting": "値を明示"
-          }
+          "ref": "SRC-claude-docs-opus-5-5-migration-20261126",
+          "quote": "Re-baseline cost and latency at your chosen effort level."
         },
         {
-          "say": "設定と合わせて見直すのは、実際に使う指示です。",
-          "show": ["prompt", "revise"]
-        },
-        {
-          "say": "指示を直したら、同じケースと合否の基準で再評価します。",
-          "show": ["again", "run"],
-          "travel": {
-            "along": ["run"],
-            "icon": "repeat"
-          }
+          "ref": "SRC-claude-docs-opus-5-5-migration-20261126",
+          "quote": "Test in a development environment before switching production traffic."
         }
-      ]
-    },
-    {
-      "id": "remeasure-cost",
-      "kind": "board",
-      "role": "apply",
-      "title": "候補の費用と速度を測る",
-      "board": "cost-speed",
+      ],
       "beats": [
         {
-          "say": "候補の countTokens で、入力を数え直します。",
-          "speech": "候補のカウントトークンズで、入力を数え直します。",
-          "show": ["tokens"]
+          "say": "候補では、effort の値を決めて指定します。"
         },
         {
-          "say": "同じ文章でも、モデルが替われば同じ数とは限りません。",
-          "pulse": ["tokens"],
-          "tag": {
-            "tokens": "候補で数える"
-          }
+          "say": "費用と応答時間は、その値で測り直します。"
         },
         {
-          "say": "採用の判断には、実測から求めた一件の費用を使います。",
-          "show": ["cost"],
-          "tag": {
-            "cost": "実測で比較"
-          }
-        },
-        {
-          "say": "速度も、実際に使う設定で測り直しましょう。",
-          "show": ["speed"],
-          "tag": {
-            "speed": "使う設定"
-          }
+          "say": "本番の通信を切り替えるのは、開発の環境で試したあとです。",
+          "pause": 1
         }
       ]
     },
     {
       "id": "quiz",
-      "kind": "board",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "切り替えの判断に使う比べ方",
       "role": "quiz",
-      "title": "入会案内の候補を選ぶ",
-      "board": "gym",
-      "think": 8,
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-cost-per-task-20261126",
+          "quote": "Compare models on cost per completed task, not per token, because you pay for completed tasks."
+        },
+        {
+          "ref": "SRC-claude-docs-token-counting-20261031",
+          "quote": "The same input text produces approximately 30 percent more tokens than on earlier models. The exact increase depends on the content and workload shape. Recount prompts against the model you plan to use rather than reusing counts measured against earlier models."
+        },
+        {
+          "ref": "SRC-claude-docs-eval-reliability-20261126",
+          "quote": "They protect against backsliding, as a decline in score signals that something is broken and needs to be improved."
+        }
+      ],
       "beats": [
         {
-          "say": "スポーツジムで、入会の案内をするモデルを替えます。",
-          "show": ["request"]
+          "say": "候補のモデルは、トークンの単価が現行より安くなっています。"
         },
         {
-          "say": "同じ評価では、候補のほうが全体で正確で、速くて安い結果です。",
-          "show": ["total"],
-          "tag": {
-            "total": "全体は改善"
-          }
+          "say": "同じ注文の入力は、現行で2100、候補で2480トークンでした。",
+          "speech": "同じ注文の入力は、現行で二千百、候補で二千四百八十トークンでした。"
         },
         {
-          "say": "このジムでは、必要な書類を必ず案内すると決めました。",
-          "show": ["must"],
-          "tag": {
-            "must": "必須の案内"
-          }
-        },
-        {
-          "say": "現行が通った一件で、候補は書類を案内していません。",
-          "show": ["missing"],
-          "tag": {
-            "missing": "書類が抜ける"
-          }
-        },
-        {
-          "say": "この結果で、候補への切り替えに進んでよいでしょうか。",
-          "show": ["decision"],
-          "mark": [
-            {
-              "on": "decision",
-              "kind": "question"
-            }
-          ]
+          "say": "切り替えの判断に、適切な比べ方はどれでしょうか。"
         }
       ]
     },
     {
       "id": "answer",
-      "kind": "board",
+      "kind": "motion",
+      "motion": "local:answer",
+      "title": "同じ評価のセットで並べる",
       "role": "answer",
-      "title": "切り替えは保留する",
-      "board": "gym",
-      "beats": [
+      "sources": [
         {
-          "say": "答えは、切り替えを保留することです。",
-          "mark": [
-            {
-              "on": "decision",
-              "kind": "cross"
-            }
-          ],
-          "tag": {
-            "decision": "保留"
-          },
-          "pulse": ["decision"]
+          "ref": "SRC-claude-docs-cost-per-task-20261126",
+          "quote": "Compare models on cost per completed task, not per token, because you pay for completed tasks."
         },
         {
-          "say": "必要な書類の案内という、必須の条件を満たしていません。",
-          "pulse": ["missing"],
-          "mark": [
-            {
-              "on": "missing",
-              "kind": "cross"
-            }
-          ]
+          "ref": "SRC-claude-docs-token-counting-20261031",
+          "quote": "The same input text produces approximately 30 percent more tokens than on earlier models. The exact increase depends on the content and workload shape. Recount prompts against the model you plan to use rather than reusing counts measured against earlier models."
+        },
+        {
+          "ref": "SRC-claude-docs-eval-reliability-20261126",
+          "quote": "They protect against backsliding, as a decline in score signals that something is broken and needs to be improved."
         }
-      ]
-    },
-    {
-      "id": "why-hold",
-      "kind": "board",
-      "role": "explain",
-      "title": "全体だけでは判断できない",
-      "board": "gym",
+      ],
       "beats": [
         {
-          "say": "全体の成績が良くても、この一件の抜けは残ります。",
-          "pulse": ["total"]
+          "say": "答えは B です。"
         },
         {
-          "say": "合格に必要なのは、書類の案内があることです。",
-          "pulse": ["must"],
-          "mark": [
-            {
-              "on": "must",
-              "kind": "check"
-            }
-          ]
+          "say": "候補でも同じ評価のセットを回し、現行と並べて判断します。"
         },
         {
-          "say": "失敗した入力と指示、候補の設定を調べましょう。",
-          "pulse": ["missing"],
-          "tag": {
-            "missing": "原因を調べる"
-          }
+          "say": "A は、トークン数が変わるので、単価だけでは費用が決まりません。"
         },
         {
-          "say": "修正後も同じ評価を回し、必須の条件が通るか確かめます。",
-          "pulse": ["decision"],
-          "tag": {
-            "decision": "再評価"
-          },
-          "mark": [
-            {
-              "on": "decision",
-              "kind": "redo"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "limited-traffic",
-      "kind": "board",
-      "role": "usage",
-      "title": "評価後は一部の通信で試す",
-      "board": "parallel",
-      "beats": [
-        {
-          "say": "評価を通った構成は、一部の本番リクエストでも試します。",
-          "show": ["request"]
-        },
-        {
-          "say": "利用者に返すのは、現行のモデルの結果です。",
-          "show": ["current", "user", "serve", "reply"],
-          "travel": {
-            "along": ["serve", "reply"],
-            "icon": "send"
-          }
-        },
-        {
-          "say": "候補にも同じ依頼を渡して、並行して動かしましょう。",
-          "show": ["candidate", "try-candidate"],
-          "travel": {
-            "along": ["try-candidate"],
-            "icon": "send"
-          },
-          "tag": {
-            "current": "同じ依頼",
-            "candidate": "同じ依頼"
-          }
-        },
-        {
-          "say": "ここでも、品質と速度と費用を確かめます。",
-          "show": ["measure", "observe"],
-          "tag": {
-            "measure": "基準と照合"
-          }
-        },
-        {
-          "say": "基準に収まったら、候補に切り替える範囲を広げましょう。",
-          "show": ["switch", "adopt"],
-          "mark": [
-            {
-              "on": "switch",
-              "kind": "check"
-            }
-          ]
+          "say": "C は、全体の正解数だけでは、落ちたケースも時間も費用も分かりません。"
         }
       ]
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "f3576cadb03b78471d7305cc06e4908e935acf286a24233ec843faf1b9dc6851"
+    "sayHash": "da1d5a94790edaa0f6307fd7dcd81ead2194110104830969b1c7a50ae55fcdca"
   }
 }
