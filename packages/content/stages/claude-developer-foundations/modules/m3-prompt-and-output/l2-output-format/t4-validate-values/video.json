@@ -1,0 +1,197 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "スキーマに合った JSON でも、業務の決まりに合う値だけを次の処理に渡せる。",
+    "stuck": "スキーマに合っていれば中身も正しいと思い込み、存在しない注文や買った数を超える個数をそのまま次の処理へ渡す。",
+    "points": ["スキーマに合った JSON でも、業務の決まりに合う値だけを次の処理に渡します。"],
+    "leaveOut": [
+      "止まった理由を先に確かめる手順 (3-2-2)",
+      "スキーマに書ける制限の一覧",
+      "値が合わなかったときの作り直しの回数",
+      "自由文からの読み取り (3-2-5)",
+      "課題の答えのコード"
+    ]
+  },
+  "summary": [
+    "スキーマに合っていても、値が正しいとは限らない",
+    "台帳と照らして、決まりに合う値だけを渡す",
+    "合わない値は、書き換えずに止める"
+  ],
+  "scenes": [
+    {
+      "id": "want",
+      "kind": "motion",
+      "motion": "local:want",
+      "role": "example",
+      "title": "取り出した値を受付に渡す",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-structured-outputs-20261031",
+          "quote": "Structured outputs constrain Claude’s responses to follow a specific schema, ensuring valid, parseable output for downstream processing."
+        },
+        {
+          "ref": "SRC-claude-docs-structured-outputs-20261031",
+          "quote": "Type safe: Guaranteed field types and required fields"
+        }
+      ],
+      "beats": [
+        {
+          "say": "注文サポートは、返品の問い合わせから、注文番号と個数を取り出します。"
+        },
+        {
+          "say": "構造化出力なので、形は毎回スキーマに合っています。"
+        },
+        {
+          "say": "決まりに合う値だけを、返品の受付に渡したいと思います。"
+        },
+        {
+          "say": "どうすればよいでしょうか。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "guess",
+      "kind": "motion",
+      "motion": "local:guess",
+      "role": "example",
+      "title": "渡してよい値を当てる",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-structured-outputs-20261031",
+          "quote": "Always valid: No JSON parsing errors Type safe: Guaranteed field types and required fields"
+        },
+        {
+          "ref": "SRC-claude-docs-structured-outputs-20261031",
+          "quote": "Remove unsupported constraints (for example, minimum, maximum, minLength, maxLength)"
+        }
+      ],
+      "beats": [
+        {
+          "say": "3 件の JSON は、どれもスキーマに合っています。"
+        },
+        {
+          "say": "台帳には、注文 A-1042 の購入が 2 個と記録されています。"
+        },
+        {
+          "say": "スキーマでは、数の範囲までは決められません。"
+        },
+        {
+          "say": "受付に渡してよいのは、どれでしょうか。",
+          "pause": 5
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "kind": "motion",
+      "motion": "local:check",
+      "role": "syntax",
+      "title": "台帳と照らして確かめる",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-structured-outputs-20261031",
+          "quote": "A helper that validates responses still checks the response against minimum: 100."
+        },
+        {
+          "ref": "SRC-claude-docs-structured-outputs-20261031",
+          "quote": "Claude receives a simplified schema, but a helper that validates responses still enforces every constraint in your code."
+        }
+      ],
+      "beats": [
+        {
+          "say": "まず、台帳に、その注文番号があるかを調べます。"
+        },
+        {
+          "say": "Z-9999 は台帳になく、ここで止まります。"
+        },
+        {
+          "say": "次に、個数が 1 以上で、買った数以下かを確かめます。"
+        },
+        {
+          "say": "5 個は、買った 2 個を超えるので、止まります。"
+        },
+        {
+          "say": "このように、値が決まりに合うかを確かめることを、値の検証と呼びます。",
+          "term": {
+            "text": "値の検証",
+            "ruby": "あたいのけんしょう",
+            "note": "決まりに合うか確かめる"
+          }
+        },
+        {
+          "say": "どちらも通った 1 個だけが、受付に渡ります。"
+        },
+        {
+          "say": "最初の 3 件のうち、受付に渡るのは 1 件だけです。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "role": "quiz",
+      "title": "多すぎる返品の個数",
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-structured-outputs-20261031",
+          "quote": "Remove unsupported constraints (for example, minimum, maximum, minLength, maxLength)"
+        },
+        {
+          "ref": "SRC-claude-docs-structured-outputs-20261031",
+          "quote": "A helper that validates responses still checks the response against minimum: 100."
+        }
+      ],
+      "beats": [
+        {
+          "say": "返品の JSON が、スキーマに合ったまま、届きました。"
+        },
+        {
+          "say": "購入が 2 個の注文に、5 個の返品が入っています。"
+        },
+        {
+          "say": "最も適切な処理は、どれでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "role": "answer",
+      "title": "照合して止める",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-structured-outputs-20261031",
+          "quote": "Claude receives a simplified schema, but a helper that validates responses still enforces every constraint in your code."
+        },
+        {
+          "ref": "SRC-claude-docs-structured-outputs-20261031",
+          "quote": "Remove unsupported constraints (for example, minimum, maximum, minLength, maxLength)"
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは A です。"
+        },
+        {
+          "say": "台帳と照らせば、決まりに合わない値を止められます。"
+        },
+        {
+          "say": "B は、お客様の意図を確かめず、値を書き換えてしまいます。"
+        },
+        {
+          "say": "C は、個数の上限をスキーマに書けないので、違います。",
+          "pause": 1
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "bfbd5028c0f76c4c2c2c41616dda9b65edf2a9f6ed0456a51e4265ad9c9c731b"
+  }
+}
