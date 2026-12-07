@@ -5,7 +5,7 @@ title: 値に配列を持たせる
 takeaway: "インデックスシグネチャの値の型には、配列の型も書けます。"
 introduces: []
 requires: ["インデックスシグネチャ", "string[]", "スプレッド構文", "??"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: as const の配列に文字列があるかを調べる
 takeaway: "some で各候補と入力を比べると、一つでも一致したときに true を返せます。"
 introduces: ["some"]
 requires: ["as const","リテラル型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 元の例外を残して伝える
 takeaway: "案内用の Error を作るときに cause を渡すと、読み取りで受け取った元の例外を残せます。"
 introduces: [Error.cause]
 requires: [try・catch, JSON.parse, unknown, instanceof・Error.message]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: オブジェクトに as const を付ける
 takeaway: "オブジェクトリテラルに as const を付けると、プロパティが読み取り専用になり、値がリテラル型に保たれます。"
 introduces: []
 requires: ["as const","リテラル型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

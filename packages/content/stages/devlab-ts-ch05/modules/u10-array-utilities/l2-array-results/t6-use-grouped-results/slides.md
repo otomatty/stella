@@ -5,7 +5,7 @@ title: グループを次の集計へ渡す
 takeaway: "部屋ごとにまとめた閲覧記録を Object.entries で取り出し、その部屋の平均閲覧時間を求めます。"
 introduces: []
 requires: [コールバック関数, 残余引数, ??=]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

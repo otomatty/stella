@@ -5,7 +5,7 @@ title: 1 件失敗しても次の記録を読む
 takeaway: "貸出記録を読む try・catch はループの内側に置き、失敗を控えて次の記録へ進みます。"
 introduces: []
 requires: [try・catch, JSON.parse, entries, instanceof・Error.message]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

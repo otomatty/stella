@@ -5,7 +5,7 @@ title: 一定の間隔で進む
 takeaway: "棚を 3 つおきに点検するには、for 文の更新式で添字に 3 を足します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 計算した結果を入れる
 takeaway: "イコールの右側が先に計算され、その結果が変数に入ります。"
 introduces: ["式", "足し算"]
 requires: ["const", "変数", "代入"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

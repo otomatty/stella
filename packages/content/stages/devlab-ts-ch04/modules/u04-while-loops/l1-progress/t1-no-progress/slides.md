@@ -5,7 +5,7 @@ title: 更新が止まる初期値を先に扱う
 takeaway: "返却箱が空なら、冊数を割って仕分けるループに入る前に 0 を返します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

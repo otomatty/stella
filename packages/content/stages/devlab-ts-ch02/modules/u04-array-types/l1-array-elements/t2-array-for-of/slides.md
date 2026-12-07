@@ -5,7 +5,7 @@ title: 配列の要素を順に取り出す
 takeaway: "for-of は、配列の要素を先頭から 1 つずつ取り出します。"
 introduces: ["要素"]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

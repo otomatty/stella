@@ -5,7 +5,7 @@ title: null と配列を除く
 takeaway: "蔵書情報として扱う候補は、typeof が object で、null でも配列でもない値に絞ります。"
 introduces: []
 requires: [unknown, Array.isArray, JSON.parse, try・catch]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

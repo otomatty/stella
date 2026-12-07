@@ -5,7 +5,7 @@ title: クラスから値を作る
 takeaway: "クラス名の前に new を書いて呼ぶと、呼ぶたびに別のインスタンスができます。"
 introduces: [クラス, インスタンス]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

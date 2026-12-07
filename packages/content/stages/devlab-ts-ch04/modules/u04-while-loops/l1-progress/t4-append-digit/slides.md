@@ -5,7 +5,7 @@ title: 数の末尾に桁を足す
 takeaway: "整理番号の末尾に数字を足すには、これまでの値を 10 倍して次の 1 桁を足します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

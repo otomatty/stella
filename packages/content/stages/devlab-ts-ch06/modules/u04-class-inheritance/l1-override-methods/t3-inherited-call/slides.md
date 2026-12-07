@@ -5,7 +5,7 @@ title: 親の処理から子の動きを呼ぶ
 takeaway: "子の値で親から引き継いだ処理を呼ぶと、その中の this は子の値を指します。"
 introduces: []
 requires: [親クラス, 子クラス, extends, this, override]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

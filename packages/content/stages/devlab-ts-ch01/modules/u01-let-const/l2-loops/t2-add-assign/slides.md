@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "+= は足して入れ直し、++ は 1 増やします。"
 introduces: ["+=", "++"]
 requires: ["let", "再代入", "足し算", "変数"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 配列を何個でも受け取る
 takeaway: "残余引数の要素型を配列にすると、閲覧室ごとの棚札の配列を必要な数だけ受け取れます。"
 introduces: []
 requires: [残余引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

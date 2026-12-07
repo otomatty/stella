@@ -5,7 +5,7 @@ title: undefined を渡して既定値を使う
 takeaway: "デフォルト引数に undefined を渡すと、引数を省略したときと同じ既定値が使われます。"
 introduces: []
 requires: [デフォルト引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

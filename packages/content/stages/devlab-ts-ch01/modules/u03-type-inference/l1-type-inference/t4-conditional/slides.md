@@ -5,7 +5,7 @@ title: 条件で値を選ぶ
 takeaway: "条件 ? A : B で、条件に合えば A、合わなければ B になります。"
 introduces: ["条件演算子"]
 requires: ["if", "else", "ユニオン型", "return", "true", "false"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

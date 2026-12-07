@@ -6,7 +6,7 @@ title: 関数を呼び出す
 takeaway: "関数は、名前の後ろのかっこに値を書いて呼び出すと動きます。"
 introduces: ["呼び出す", "export"]
 requires: ["関数", "引数", "戻り値", "型注釈"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

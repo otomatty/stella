@@ -5,7 +5,7 @@ title: 同じキーを別々の変数で受ける
 takeaway: "分割代入でキーの右に別名を書くと、同じキーの値を引数ごとに区別できます。"
 introduces: []
 requires: [分割代入引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

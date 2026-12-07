@@ -5,7 +5,7 @@ title: すべての要素を変える
 takeaway: "map は、要素を 1 つずつ変えた新しい配列を作ります。"
 introduces: ["map"]
 requires: ["アロー関数", "要素"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

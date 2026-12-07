@@ -5,7 +5,7 @@ title: 決めた値を分岐のあとで使う
 takeaway: "会員区分ごとに貸出上限を変数へ入れると、分岐のあとで貸出中の冊数と比べられます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 合わせた型を配列の要素にする
 takeaway: "readonly (Titled & Shelved)[] は、各要素が両方の型を満たす読み取り専用の配列です。"
 introduces: []
 requires: ["インターセクション型","&"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

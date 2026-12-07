@@ -5,7 +5,7 @@ title: 外側の反復ごとに集計し直す
 takeaway: "部屋が変わるたびに、内側の while で調べた棚の数を 0 から数え直します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

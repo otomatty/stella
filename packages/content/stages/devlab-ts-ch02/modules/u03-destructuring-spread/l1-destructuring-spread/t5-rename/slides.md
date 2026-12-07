@@ -5,7 +5,7 @@ title: 取り出すときに名前を付け替える
 takeaway: "分割代入でコロンの後ろに名前を書くと、その名前の変数に取り出せます。"
 introduces: []
 requires: ["分割代入"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

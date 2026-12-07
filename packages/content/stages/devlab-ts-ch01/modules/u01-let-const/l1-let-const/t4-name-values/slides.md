@@ -6,7 +6,7 @@ title: 値に名前を付ける
 takeaway: "const で変数を作ると、値に名前が付き、その名前で値を使えます。"
 introduces: ["const", "変数", "代入"]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

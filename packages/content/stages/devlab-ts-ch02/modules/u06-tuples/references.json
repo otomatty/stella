@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u06-tuples@8",
-  "contentHash": "a3f6edda3c2f7cdf8784fab836a365df7d415c1c1ae1f78425ee63b64af3186e",
+  "unitId": "devlab-ts-ch02/u06-tuples@9",
+  "contentHash": "ad4cc373801bbe713e4bd66edf471477d11b8cb80b4fa90443ea4a10e6a37ad3",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

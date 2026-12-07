@@ -5,7 +5,7 @@ title: URL からホスト名を読む
 takeaway: "読み取った案内リンクから、hostname でホスト名を取り出します。"
 introduces: [hostname]
 requires: [URL]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: すべての要素が条件に合うかを調べる
 takeaway: "every に真偽値を返す関数を渡すと、すべての要素で true を返すときだけ true になります。"
 introduces: ["every"]
 requires: ["アロー関数", "要素"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

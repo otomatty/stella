@@ -5,7 +5,7 @@ title: 数の大小で並べる
 takeaway: "sort に比較関数を渡すと、数の大小で並べ替えられます。"
 introduces: ["比較関数"]
 requires: ["sort","アロー関数"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

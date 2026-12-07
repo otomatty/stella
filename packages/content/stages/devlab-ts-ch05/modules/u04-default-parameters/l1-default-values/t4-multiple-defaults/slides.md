@@ -5,7 +5,7 @@ title: 引数ごとに既定値を書く
 takeaway: "既定値を引数ごとに書くと、変えたい位置にだけ値を渡せます。"
 introduces: []
 requires: [デフォルト引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

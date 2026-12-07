@@ -5,7 +5,7 @@ title: 解析と処理の失敗を同じ形で返す
 takeaway: "読み取りと処理を一つの try に入れ、どちらの例外も catch で同じ形の結果にします。"
 introduces: []
 requires: ["try・catch", "instanceof・Error.message", "RangeError", "アンカー"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

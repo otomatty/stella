@@ -5,7 +5,7 @@ title: 更新したかどうかを返す
 takeaway: "記録を更新したときは true、更新せず終えたときは false を返すと、呼び出し元で結果を判定できます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

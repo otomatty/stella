@@ -5,7 +5,7 @@ title: 比較で選んだオブジェクトを残す
 takeaway: "冊数が最大の棚札をあとで読めるように、比較で選んだ返却記録を丸ごと残します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

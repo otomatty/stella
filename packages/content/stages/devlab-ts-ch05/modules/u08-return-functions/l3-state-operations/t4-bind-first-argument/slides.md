@@ -5,7 +5,7 @@ title: 最初の引数の値を先に固定する
 takeaway: "最初の引数を固定した関数を返すと、残りの引数だけで元の処理を呼べます。"
 introduces: [部分適用]
 requires: [クロージャ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

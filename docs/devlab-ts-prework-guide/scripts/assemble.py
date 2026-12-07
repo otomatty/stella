@@ -86,7 +86,7 @@ def assemble_first(CH):
     )
 
     # ---- 見出し ----
-    once("<title>TS事前課題 初出の解説 01章q01</title>", "<title>TS事前課題 書き方ガイド 01章</title>")
+    once("<title>TS課題 初出の解説 01章q01</title>", "<title>TS課題 書き方ガイド 01章</title>")
     once("<h1>書き方ガイド<br>前提と 01章 q01「letとconst」</h1>", "<h1>書き方ガイド<br>01章 値・型・変数</h1>")
 
     # ---- 出典（教材のリンク） ----
@@ -173,7 +173,7 @@ def assemble_chapter(CH):
 
     # ---- 見出しと、01章の前提への案内 ----
     num, rest = chapter_name.split(" ", 1)
-    once("<title>TS事前課題 初出の解説 01章q01</title>", f"<title>TS事前課題 書き方ガイド {num}</title>")
+    once("<title>TS課題 初出の解説 01章q01</title>", f"<title>TS課題 書き方ガイド {num}</title>")
     once("<h1>書き方ガイド<br>前提と 01章 q01「letとconst」</h1>", f"<h1>書き方ガイド<br>{html.escape(chapter_name)}</h1>")
     once(
         '<p class="rules"><b>ルール</b>',

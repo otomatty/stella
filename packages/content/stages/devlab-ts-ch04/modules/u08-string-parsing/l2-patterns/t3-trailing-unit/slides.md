@@ -5,7 +5,7 @@ title: 末尾 1 文字を分ける
 takeaway: "末尾の区分符号を slice(-1) で取り、手前の文字列を slice(0, -1) で取り出します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

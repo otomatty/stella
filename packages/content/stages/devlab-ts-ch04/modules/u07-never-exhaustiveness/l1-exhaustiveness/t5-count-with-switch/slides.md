@@ -5,7 +5,7 @@ title: 分岐を確認しながら分類ごとに数える
 takeaway: "貸出経路ごとに switch で数え、break で次の資料へ進み、残った経路は default で確かめます。"
 introduces: []
 requires: [never, JSON.stringify, switch, case, default, break, 網羅性のチェック]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

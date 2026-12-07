@@ -5,7 +5,7 @@ title: 四捨五入する
 takeaway: "Math.round は、小数点以下を四捨五入して整数にします。"
 introduces: ["Math.round"]
 requires: ["Math.floor", "小数", "整数", "引数", "戻り値", "const", "for", "+="]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

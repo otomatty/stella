@@ -5,7 +5,7 @@ title: 配列に as const を付ける
 takeaway: "配列リテラルに as const を付けると、各要素の値を保った読み取り専用のタプルになります。"
 introduces: ["as const"]
 requires: ["リテラル型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

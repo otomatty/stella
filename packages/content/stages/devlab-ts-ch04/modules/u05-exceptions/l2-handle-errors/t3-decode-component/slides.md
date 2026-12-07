@@ -5,7 +5,7 @@ title: URL の一部を元の文字に戻す
 takeaway: "URL に埋めた書名の一部は decodeURIComponent で元に戻し、読めないときは予備の表示にします。"
 introduces: [decodeURIComponent]
 requires: [URL, try・catch]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

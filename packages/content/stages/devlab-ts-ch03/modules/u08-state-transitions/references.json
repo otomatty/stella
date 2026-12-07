@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u08-state-transitions@7",
-  "contentHash": "0d988265756c13485a42de06f2f6d556dd0842690df4fb8290236a92452ba473",
+  "unitId": "devlab-ts-ch03/u08-state-transitions@8",
+  "contentHash": "1bd65f9511e3c86bd8a406f854c3f75953bfc4b87659f8dc992da9bc311c0dbe",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

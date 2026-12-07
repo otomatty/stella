@@ -5,7 +5,7 @@ title: 省略できる項目に既定値を使う
 takeaway: "型のプロパティに ? を付け、取り出す変数に = で既定値を指定します。"
 introduces: []
 requires: [分割代入引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

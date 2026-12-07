@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "10 で割った余りが 1 の位、10 で割って切り捨てると残りの桁になります。"
 introduces: []
 requires: ["%", "Math.floor", "切り捨て", "割り算", "整数", "let", "const", "再代入", "while"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

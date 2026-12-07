@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "文字列.startsWith(文字) は、その文字で始まっていれば true です。"
 introduces: ["startsWith"]
 requires: ["const", "文字列", "メソッド", "引数", "boolean"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

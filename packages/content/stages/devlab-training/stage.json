@@ -7,7 +7,7 @@
   "header": "開発ラボG 研修",
   "tenantId": "ses",
   "audience": "granted",
-  "prerequisites": [],
+  "prerequisites": ["devlab-ts-ch09"],
   "parent": "devlab-ts-ch09",
   "plannedHours": 30,
   "environment": "ts-test-01",

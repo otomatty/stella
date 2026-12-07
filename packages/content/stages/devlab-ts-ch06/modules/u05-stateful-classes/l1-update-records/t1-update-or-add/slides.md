@@ -5,7 +5,7 @@ title: 記録を更新するか追加する
 takeaway: "同じ棚の記録があれば冊数を足し、無ければ棚の記録を追加します。"
 introduces: []
 requires: [フィールド, this, private]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

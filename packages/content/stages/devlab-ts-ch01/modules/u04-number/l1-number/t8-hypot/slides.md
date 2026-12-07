@@ -5,7 +5,7 @@ title: 斜めの長さを求める
 takeaway: "Math.hypot(a, b) で、直角三角形の斜めの辺の長さになります。"
 introduces: ["Math.hypot"]
 requires: ["const", "関数", "カンマ", "平方根", "累乗", "テンプレートリテラル", "length", "Math.round"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

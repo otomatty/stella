@@ -5,7 +5,7 @@ title: 複数の case から同じ処理へ進む
 takeaway: "同じ案内を返す候補は、空の case を続けて書き、最後の候補に処理をまとめます。"
 introduces: [case, フォールスルー]
 requires: [switch, default]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 条件に合う記録だけを更新する
 takeaway: "map で条件に合う記録をコピーして差し替えると、元の記録を保ったまま新しい一覧を作れます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

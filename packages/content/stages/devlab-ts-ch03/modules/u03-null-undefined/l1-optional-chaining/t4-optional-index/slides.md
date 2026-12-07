@@ -5,7 +5,7 @@ title: 無いかもしれない文字列の添字を読む
 takeaway: "?.[添字] と書くと、文字列が無いときは読み取りを止められます。"
 introduces: []
 requires: ["?.","オプショナルチェーン","null"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

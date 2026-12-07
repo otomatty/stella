@@ -5,7 +5,7 @@ title: 既定値から引数の型を決める
 takeaway: "数値の既定値を書いた引数は、関数の中で number として使えます。"
 introduces: []
 requires: [デフォルト引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

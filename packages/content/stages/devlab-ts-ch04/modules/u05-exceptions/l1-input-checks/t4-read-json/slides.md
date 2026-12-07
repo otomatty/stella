@@ -5,7 +5,7 @@ title: JSON の文字列から値を読み取る
 takeaway: "保存した棚の情報は JSON.parse で値に戻し、JSON の形が崩れていたら catch で扱います。"
 introduces: [JSON.parse]
 requires: [try・catch]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

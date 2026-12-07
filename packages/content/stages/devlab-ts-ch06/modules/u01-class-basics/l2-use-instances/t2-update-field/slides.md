@@ -5,7 +5,7 @@ title: 更新した値を次に使う
 takeaway: "メソッドでフィールドを更新すると、同じインスタンスの次の呼び出しでその値を使えます。"
 introduces: []
 requires: [クラス, インスタンス, フィールド, this]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 文字列全体を照合する
 takeaway: "棚札が A と数字 1 桁だけでできているかは、^ と $ で両端を指定して調べます。"
 introduces: [アンカー]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

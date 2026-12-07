@@ -5,7 +5,7 @@ title: 定数の型を型の位置で参照する
 takeaway: "型を書く位置の typeof SHELVES は、定数 SHELVES の型を参照します。"
 introduces: ["typeof 型演算子"]
 requires: ["as const","typeof"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

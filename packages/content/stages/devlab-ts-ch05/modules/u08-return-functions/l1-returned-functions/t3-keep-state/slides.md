@@ -5,7 +5,7 @@ title: 呼び出したあとも更新を覚える
 takeaway: "更新する変数を外側で用意すると、返した関数の次の呼び出しに更新が引き継がれます。"
 introduces: []
 requires: [クロージャ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

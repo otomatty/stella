@@ -5,7 +5,7 @@ title: 次の開始位置まで切り出す
 takeaway: "予約一覧をページに分けるには、次の開始位置を slice の終端に指定します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

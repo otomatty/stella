@@ -5,7 +5,7 @@ title: 逆向きに数える
 takeaway: "i-- で 1 ずつ減らし、>= で終わりを決めると、大きい数から数えられます。"
 introduces: ["--", ">="]
 requires: ["let", "for", "true", "false", "+=", "変数"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

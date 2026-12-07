@@ -5,7 +5,7 @@ title: true と false で見分ける
 takeaway: "true と false を判別用の型にすると、if で分けて各形のプロパティを読めます。"
 introduces: []
 requires: ["判別可能なユニオン型","リテラル型","型の絞り込み"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

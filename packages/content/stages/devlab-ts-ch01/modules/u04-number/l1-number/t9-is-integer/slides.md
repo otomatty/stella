@@ -5,7 +5,7 @@ title: 整数かどうか確かめる
 takeaway: "Number.isInteger(数) で整数か確かめ、! で「そうでない」を表します。"
 introduces: ["Number.isInteger", "!"]
 requires: ["const", "整数", "小数", "number", "boolean", "true", "false", "Number.isFinite", "Math.round", "throw", "new Error", "**", "||"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: アロー関数の戻り値に型を書く
 takeaway: "アロー関数は、引数のかっこの後ろに戻り値の型を書けます。"
 introduces: []
 requires: ["アロー関数", "map", "タプル"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

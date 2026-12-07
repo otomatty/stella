@@ -5,7 +5,7 @@ title: 3 つの型を合わせる
 takeaway: "Titled & Shelved & Paged は、3 つの型の条件をすべて満たす値を表します。"
 introduces: []
 requires: ["インターセクション型","&"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

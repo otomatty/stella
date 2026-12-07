@@ -5,7 +5,7 @@ title: 偽の分岐の型を確かめる
 takeaway: "型述語の判定が false なら、呼び出し側の型からその候補が外れます。"
 introduces: []
 requires: [型述語, 型ガード関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

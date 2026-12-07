@@ -5,7 +5,7 @@ title: URL に入れる値を符号化する
 takeaway: "クエリに検索語を入れるときは、値を encodeURIComponent で符号化します。"
 introduces: [encodeURIComponent]
 requires: [分割代入引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

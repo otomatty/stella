@@ -5,7 +5,7 @@ title: 割った結果を同じ変数へ入れる
 takeaway: "1 台あたりの冊数を 3 分の 1 に更新するときは copiesPerCart /= 3 と書けます。"
 introduces: ["/="]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 先に記録した値を見分ける
 takeaway: "結果の配列に会員番号があるかを調べ、初めて見る番号だけを末尾に追加します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->
