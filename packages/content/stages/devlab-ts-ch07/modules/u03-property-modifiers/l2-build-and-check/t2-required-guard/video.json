@@ -1,0 +1,253 @@
+{
+  "schema": 2,
+  "summary": [
+    "確認の結果は、型述語で型にも伝えます。",
+    "戻り値の型に、Required で包んだ型を書きます。",
+    "true の分岐で、mail を string として読めます。"
+  ],
+  "brief": {
+    "goal": "isFull(contact): contact is Required<Contact> が mail と phone の両方があるときだけ true を返し、真の分岐で contact.mail を string として読める。",
+    "stuck": "戻り値の型を boolean にすると、確認が true でも contact は Contact のままで、contact.mail は string | undefined のまま返せない。",
+    "points": [
+      "戻り値の型に contact is Required<Contact> と書くと、判定が true の分岐で contact.mail を string として読めます。"
+    ],
+    "leaveOut": ["Readonly", "Required の実装 (マップ型)", "型述語を使わない絞り込み"]
+  },
+  "scenes": [
+    {
+      "id": "contact-check-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "そろった用紙だけを扱う",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-required",
+          "quote": "Required<T>は、Tのすべてのプロパティからオプショナルであることを意味する?を取り除くユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "ユーザー定義の型ガード関数を作るためには型述語(type predicate)と呼ばれる特殊な注釈を使用します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、連絡先の用紙が 2 枚あります。"
+        },
+        {
+          "say": "右の用紙は、メールと電話が空いています。"
+        },
+        {
+          "say": "全項目が書いてある用紙だけを、そろった連絡先として扱いたいと思います。"
+        },
+        {
+          "say": "そろっているかを確かめた結果を、型にも伝えるには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:contact-check-story"
+    },
+    {
+      "id": "guard-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "型述語に Required",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-logical-and-20261119",
+          "quote": "The logical AND (&&) (logical conjunction) operator for a set of boolean operands will be true if and only if all the operands are true."
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "A predicate takes the form parameterName is Type, where parameterName must be the name of a parameter from the current function signature."
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、連絡先は Contact 型です。",
+          "speech": "コードでは、連絡先はコンタクト型です。"
+        },
+        {
+          "say": "isFull は、mail と phone がそろうと true を返します。",
+          "speech": "イズフルは、メールとフォンがそろうと、トゥルーを返します。"
+        },
+        {
+          "say": "型述語は、contact is Required Contact と書きます。",
+          "speech": "型述語は、コンタクト イズ リクワイアード コンタクトと書きます。"
+        },
+        {
+          "say": "確認が true なら、contact はこの型として扱われます。",
+          "speech": "確認がトゥルーなら、コンタクトはこの型として扱われます。"
+        },
+        {
+          "say": "前に学んだ input is number と、型の部分だけが違います。",
+          "speech": "前に学んだ、インプット イズ ナンバーと、型の部分だけが違います。"
+        }
+      ],
+      "motion": "local:guard-how"
+    },
+    {
+      "id": "guard-use",
+      "kind": "motion",
+      "role": "apply",
+      "title": "true の分岐で返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "A predicate takes the form parameterName is Type, where parameterName must be the name of a parameter from the current function signature."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "Type 'null' is not assignable to type 'number | undefined'."
+        }
+      ],
+      "beats": [
+        {
+          "say": "mailForList は、まず isFull で確かめます。",
+          "speech": "メールフォーリストは、まずイズフルで確かめます。"
+        },
+        {
+          "say": "true の分岐では、contact は Required で包んだ型です。",
+          "speech": "トゥルーの分岐では、コンタクトは、リクワイアードで包んだ型です。"
+        },
+        {
+          "say": "だから、contact.mail は string として返せます。",
+          "speech": "だから、コンタクトのメールは、ストリングとして返せます。"
+        },
+        {
+          "say": "そろっていないときは、「未記入」を返します。"
+        }
+      ],
+      "motion": "local:guard-use"
+    },
+    {
+      "id": "choose-guard-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "型を伝える戻り値を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "単にboolean型を返すという注釈がなされた関数ではそのように型の絞り込みができません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "const userId: string = maybeUserId; // nullかもしれないので、代入できない。"
+        }
+      ],
+      "code": [
+        "type Contact = { fullName: string; mail?: string; phone?: string };",
+        "if (isFull(contact)) {",
+        "  return contact.mail; // string として返したい",
+        "}",
+        "// A",
+        "function isFull(contact: Contact): boolean {",
+        "// B",
+        "function isFull(contact: Contact): contact is Contact {",
+        "// C",
+        "function isFull(contact: Contact): contact is Required<Contact> {"
+      ],
+      "show": [0, 1, 2, 3],
+      "think": 5,
+      "beats": [
+        {
+          "say": "if の中で contact.mail を返せる戻り値の型はどれでしょうか。",
+          "speech": "イフの中で、コンタクトのメールを返せる戻り値の型はどれでしょうか。",
+          "type": [4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-guard-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "型を伝える戻り値の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "単にboolean型を返すという注釈がなされた関数ではそのように型の絞り込みができません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "const userId: string = maybeUserId; // nullかもしれないので、代入できない。"
+        }
+      ],
+      "code": [
+        "type Contact = { fullName: string; mail?: string; phone?: string };",
+        "if (isFull(contact)) {",
+        "  return contact.mail; // string として返したい",
+        "}",
+        "// A",
+        "function isFull(contact: Contact): boolean {",
+        "// B",
+        "function isFull(contact: Contact): contact is Contact {",
+        "// C",
+        "function isFull(contact: Contact): contact is Required<Contact> {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、boolean を返す注釈なので、型は絞れません。",
+          "speech": "エーは、ブーリアンを返す注釈なので、型は絞れません。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、型が Contact のままなので、mail は省略できます。",
+          "speech": "ビーは、型がコンタクトのままなので、メールは省略できます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、Required で包んでいるので、mail は string です。",
+          "speech": "シーは、リクワイアードで包んでいるので、メールはストリングです。",
+          "focus": [8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
