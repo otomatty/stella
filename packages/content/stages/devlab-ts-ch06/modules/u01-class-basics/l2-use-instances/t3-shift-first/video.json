@@ -12,155 +12,76 @@
   ],
   "scenes": [
     {
-      "id": "create-return-basket",
-      "kind": "code",
+      "id": "take-from-basket-wish",
+      "kind": "motion",
       "role": "example",
-      "title": "返却かごを作る",
+      "title": "かごから番号を取り出したい",
+      "motion": "local:basket-wish-story",
       "sources": [
-        {
-          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
-          "quote": "JavaScript classes are instantiated with the new operator."
-        }
-      ],
-      "code": ["const basket = new ReturnBasket();"],
-      "show": true,
-      "beats": [
-        {
-          "say": "返却かごを一つ作ります。",
-          "part": {
-            "line": 0,
-            "text": "new ReturnBasket()"
-          }
-        }
-      ]
-    },
-    {
-      "id": "queued-shelf-code",
-      "kind": "code",
-      "role": "example",
-      "title": "残った一件の返却先",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
-          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
-        },
-        {
-          "ref": "SRC-mdn-js-array-push",
-          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
-        },
         {
           "ref": "SRC-mdn-js-array-shift-20261206",
           "quote": "shift() は Array インスタンスのメソッドで、配列から最初の要素を取り除き、その要素を返します。"
-        }
-      ],
-      "code": [
-        "const basket = new ReturnBasket();",
-        "basket.shelfCodes.push(\"B2\");",
-        "basket.takeNext();",
-        "basket.takeNext();"
-      ],
-      "show": [0, 1],
-      "panel": {
-        "kind": "values",
-        "items": ["shelfCodes"]
-      },
-      "beats": [
-        {
-          "say": "返却かごの記録には、棚番号 B2 が一件あります。",
-          "speech": "返却かごの記録には、棚番号ビーにがいっけんあります。",
-          "part": {
-            "line": 1,
-            "text": "push(\"B2\")"
-          },
-          "set": {
-            "shelfCodes": "[\"B2\"]"
-          }
         },
         {
-          "say": "同じかごから続けて取り出すと、何が返るでしょうか。",
-          "part": {
-            "line": 2,
-            "text": "takeNext()"
-          },
-          "type": [2, 3],
-          "set": {
-            "shelfCodes": "​"
-          }
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "shift() メソッドは変更メソッドです。長さと this の内容を変更します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "返却かごに、本を戻す棚の番号が一件入っています。"
+        },
+        {
+          "say": "係は、かごの先頭から番号を取り出したいと思います。"
+        },
+        {
+          "say": "取り出した番号は、かごに残しません。"
+        },
+        {
+          "say": "どう書けばよいでしょうか。"
         }
       ]
     },
     {
-      "id": "remove-first-code",
-      "kind": "code",
+      "id": "shift-first-code",
+      "kind": "motion",
       "role": "syntax",
       "title": "先頭を除いて返す",
+      "motion": "local:basket-shift-first",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-values-types-variables-union",
-          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+          "ref": "SRC-mdn-js-array-shift-20261206",
+          "quote": "shift() は Array インスタンスのメソッドで、配列から最初の要素を取り除き、その要素を返します。"
         },
         {
           "ref": "SRC-mdn-js-array-shift-20261206",
           "quote": "配列から取り除かれた要素を返します。配列が空の場合は、undefined を返します。"
         },
         {
-          "ref": "SRC-typescriptbook-object-oriented-class-methods",
-          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
         }
       ],
-      "code": [
-        "class ReturnBasket {",
-        "  shelfCodes: string[] = [];",
-        "  takeNext(): string | undefined {",
-        "    return this.shelfCodes.shift();",
-        "  }",
-        "}"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["shelfCodes", "戻り値"]
-      },
       "beats": [
         {
-          "say": "取り出しの対象は、かごが持つ配列です。",
-          "part": {
-            "line": 3,
-            "text": "this.shelfCodes"
-          },
-          "set": {
-            "shelfCodes": "[\"B2\"]"
-          }
+          "say": "コードでは、かごの番号は配列 shelfCodes です。",
+          "speech": "コードでは、かごの番号は配列シェルフコーズです。"
         },
         {
-          "say": "配列の先頭にある B2 を取り除きます。",
-          "speech": "配列の先頭にあるビーにを取り除きます。",
-          "part": {
-            "line": 3,
-            "text": "shift()"
-          },
-          "set": {
-            "shelfCodes": "[]"
-          }
+          "say": "push で、棚番号 B2 を入れてあります。",
+          "speech": "プッシュで、棚番号ビーツーを入れてあります。"
         },
         {
-          "say": "取り除いた B2 は、呼び出し元に返ります。",
-          "speech": "取り除いたビーには、呼び出し元に返ります。",
-          "part": {
-            "line": 3,
-            "text": "return"
-          },
-          "set": {
-            "戻り値": "\"B2\""
-          }
+          "say": "takeNext は、shift で配列の先頭を取り除きます。",
+          "speech": "テイクネクストは、シフトで配列の先頭を取り除きます。"
+        },
+        {
+          "say": "取り除いた B2 が、戻り値になります。",
+          "speech": "取り除いたビーツーが、戻り値になります。"
         },
         {
           "say": "先頭を取り除いて返すメソッドが shift です。",
-          "speech": "先頭を取り除いて返すメソッドが、シフトです。",
-          "part": {
-            "line": 3,
-            "text": "shift()"
-          },
+          "speech": "先頭を取り除いて返すメソッドがシフトです。",
           "term": {
             "text": "shift",
             "ruby": "シフト",
@@ -168,23 +89,7 @@
           }
         },
         {
-          "say": "空の配列では undefined が返ります。",
-          "speech": "空の配列では、アンディファインドが返ります。",
-          "part": {
-            "line": 2,
-            "text": "undefined"
-          },
-          "set": {
-            "戻り値": "undefined"
-          }
-        },
-        {
-          "say": "戻り値の型には、文字列と undefined の両方を書きます。",
-          "speech": "戻り値の型には、文字列とアンディファインドの両方を書きます。",
-          "part": {
-            "line": 2,
-            "text": "string | undefined"
-          }
+          "say": "かごの配列は、空になりました。"
         }
       ]
     },
@@ -262,7 +167,7 @@
         },
         {
           "say": "A は、B2 がかごに残ると考えた結果です。",
-          "speech": "エーは、ビーにがかごに残ると考えた結果です。",
+          "speech": "エーは、ビーツーがかごに残ると考えた結果です。",
           "focus": [4],
           "mark": [
             {
@@ -273,7 +178,7 @@
         },
         {
           "say": "B では、B2 を取り除いたあとの二回目が undefined です。",
-          "speech": "ビーでは、ビーにを取り除いたあとの二回目がアンディファインドです。",
+          "speech": "ビーでは、ビーツーを取り除いたあとの二回目がアンディファインドです。",
           "focus": [5],
           "mark": [
             {
@@ -296,84 +201,43 @@
       ]
     },
     {
-      "id": "check-two-takes",
-      "kind": "code",
-      "role": "apply",
-      "title": "同じかごから二回取り出す",
+      "id": "second-take-undefined",
+      "kind": "motion",
+      "role": "explain",
+      "title": "空のかごから取り出す",
+      "motion": "local:basket-shift-empty",
       "sources": [
-        {
-          "ref": "SRC-mdn-js-array-shift-20261206",
-          "quote": "shift() は Array インスタンスのメソッドで、配列から最初の要素を取り除き、その要素を返します。"
-        },
         {
           "ref": "SRC-mdn-js-array-shift-20261206",
           "quote": "配列から取り除かれた要素を返します。配列が空の場合は、undefined を返します。"
         },
         {
-          "ref": "SRC-mdn-js-array-shift-20261206",
-          "quote": "shift() メソッドは変更メソッドです。長さと this の内容を変更します。"
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-methods",
+          "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
         }
       ],
-      "code": [
-        "class ReturnBasket {",
-        "  shelfCodes: string[] = [];",
-        "  takeNext(): string | undefined {",
-        "    return this.shelfCodes.shift();",
-        "  }",
-        "}",
-        "const basket = new ReturnBasket();",
-        "basket.shelfCodes.push(\"B2\");",
-        "basket.takeNext();",
-        "basket.takeNext();"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "basket.takeNext()",
-            "result": "\"B2\"",
-            "note": "一回目"
-          },
-          {
-            "call": "basket.takeNext()",
-            "result": "undefined",
-            "note": "二回目"
-          }
-        ]
-      },
       "beats": [
         {
-          "say": "最初の呼び出しは、先頭の B2 を返します。",
-          "speech": "最初の呼び出しは、先頭のビーにを返します。",
-          "part": {
-            "line": 8,
-            "text": "basket.takeNext()"
-          },
-          "row": [0]
+          "say": "二回目の takeNext も、同じ配列に shift を使います。",
+          "speech": "二回目のテイクネクストも、同じ配列にシフトを使います。"
         },
         {
-          "say": "取り出しに使った shift で、かごの配列が空になります。",
-          "speech": "取り出しに使ったシフトで、かごの配列が空になります。",
-          "part": {
-            "line": 3,
-            "text": "shift()"
-          }
+          "say": "空の配列では、shift は undefined を返します。",
+          "speech": "空の配列では、シフトはアンディファインドを返します。"
         },
         {
-          "say": "二回目の呼び出しは、undefined を返します。",
-          "speech": "二回目の呼び出しは、アンディファインドを返します。",
-          "part": {
-            "line": 9,
-            "text": "basket.takeNext()"
-          },
-          "row": [1]
+          "say": "そのため、戻り値の型に undefined も書きます。",
+          "speech": "そのため、戻り値の型にアンディファインドも書きます。"
         }
       ]
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "87688621939981bfb4970b31d548bc52205b3696df5b6bc3842ef6d4afee903a"
+    "sayHash": "230dcf5aedd78fda21f2edca00255c312d3679ffe57740b26741a182d6e4f7e6"
   }
 }
