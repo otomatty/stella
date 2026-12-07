@@ -214,7 +214,7 @@ profiles ──< books ──< book_chapters (要点・設問・選択肢は JSO
 
 ### 5.3 migration
 
-D1 は外部キーを常に有効にします。`quizzes.lesson_id` を NULL 可にするために表を作り直すと、`DROP TABLE quizzes` で CASCADE が走ります。`defer_foreign_keys` を付けても既存の設問・受験・復習カードが消えるため、migration 0118 は本の専用表と `profiles.books_enabled` を追加します。移行前からあるクイズ・設問・復習カードの行がそのまま残ることは upgrade テストで確かめます。
+D1 は外部キーを常に有効にします。`quizzes.lesson_id` を NULL 可にするために表を作り直すと、`DROP TABLE quizzes` で CASCADE が走ります。`defer_foreign_keys` を付けても既存の設問・受験・復習カードが消えるため、migration 0119 は本の専用表と `profiles.books_enabled` を追加します。移行前からあるクイズ・設問・復習カードの行がそのまま残ることは upgrade テストで確かめます。
 
 段階 3 の migration では `review_cards` と `review_logs` を作り直します。`defer_foreign_keys` を付けても親の表を消すと子の行が CASCADE で消えるため、次の手順で全行を引き継ぎます。
 

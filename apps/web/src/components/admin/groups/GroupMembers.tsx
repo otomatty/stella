@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { toast } from "sonner";
 import { Notice } from "@/components/common/Notice";
 import { UserAvatar } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -24,12 +25,14 @@ export function GroupMembers({
   request,
   onMembersChanged,
   onPeerNameChanged,
+  onHiddenChanged,
 }: {
   members: GroupMember[];
   editable: boolean;
   request: GroupRequest;
   onMembersChanged: () => Promise<void>;
   onPeerNameChanged: (id: string, peerName: string | null) => void;
+  onHiddenChanged: (id: string, hidden: boolean) => void;
 }) {
   const searchId = useId();
   const [search, setSearch] = useState("");
@@ -42,6 +45,7 @@ export function GroupMembers({
   const [editing, setEditing] = useState<string | null>(null);
   const [peerName, setPeerName] = useState("");
   const [peerError, setPeerError] = useState<string | null>(null);
+  const [hiddenError, setHiddenError] = useState<string | null>(null);
   const memberIds = new Set(members.map((member) => member.id));
   const candidates = results?.filter((profile) => !memberIds.has(profile.id));
 
@@ -112,6 +116,24 @@ export function GroupMembers({
       toast.success(value === null ? "呼び名を解除しました" : "呼び名を保存しました");
     } catch (err) {
       setPeerError(err instanceof Error ? err.message : "呼び名を変更できませんでした");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveHidden(id: string, hidden: boolean) {
+    if (busy) return;
+    setBusy(true);
+    setHiddenError(null);
+    try {
+      await request(`/members/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        body: { hidden },
+      });
+      onHiddenChanged(id, hidden);
+      toast.success(hidden ? "仲間から隠しました" : "仲間に表示しました");
+    } catch (err) {
+      setHiddenError(err instanceof Error ? err.message : "表示設定を変更できませんでした");
     } finally {
       setBusy(false);
     }
@@ -219,6 +241,7 @@ export function GroupMembers({
             </Button>
           </div>
         )}
+        {hiddenError && <Notice role="alert">{hiddenError}</Notice>}
         {members.length === 0 ? (
           <p className="text-sm text-ink-2">メンバーはいません。</p>
         ) : (
@@ -229,6 +252,7 @@ export function GroupMembers({
                 {["表示名", "メール", "呼び名", "外部 ID", "参加日（日本時間）"].map((label) => (
                   <TableHead key={label}>{label}</TableHead>
                 ))}
+                <TableHead>仲間への表示</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -338,6 +362,21 @@ export function GroupMembers({
                   <TableCell className="max-w-44 break-all">{member.externalId ?? "—"}</TableCell>
                   <TableCell className="whitespace-nowrap">
                     <GroupTime value={member.joinedAt} />
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {member.hidden && <Badge>仲間に非表示</Badge>}
+                      <Button
+                        type="button"
+                        className="min-h-11"
+                        variant="ghost"
+                        aria-label={`${member.displayName}を${member.hidden ? "仲間に表示する" : "仲間から隠す"}`}
+                        disabled={busy}
+                        onClick={() => void saveHidden(member.id, !member.hidden)}
+                      >
+                        {member.hidden ? "仲間に表示する" : "仲間から隠す"}
+                      </Button>
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}

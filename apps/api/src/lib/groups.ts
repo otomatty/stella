@@ -118,6 +118,23 @@ export async function setGroupPeerName(
   if (!member) throw new ApiError("Not found", 404);
 }
 
+export async function setGroupMemberHidden(
+  db: Db,
+  groupId: string,
+  profileId: string,
+  hidden: boolean,
+  peerName?: string | null,
+) {
+  const membership = and(eq(groupMembers.groupId, groupId), eq(groupMembers.profileId, profileId));
+  // 同時に設定が変わっても、更新直前の値と比較して監査対象を判定する。
+  const [[member]] = await db.batch([
+    db.select({ hidden: groupMembers.hidden }).from(groupMembers).where(membership),
+    db.update(groupMembers).set({ hidden, peerName }).where(membership),
+  ]);
+  if (!member) throw new ApiError("Not found", 404);
+  return member.hidden !== hidden;
+}
+
 export async function patchAdminGroupMembers(
   db: Db,
   groupId: string,
@@ -152,7 +169,7 @@ export async function patchAdminGroupMembers(
     db
       .insert(groupMembers)
       .select(
-        sql`select ${groupId}, value, null, null, ${Date.now()} from ${addedIds} where ${valid}`,
+        sql`select ${groupId}, value, null, null, 0, ${Date.now()} from ${addedIds} where ${valid}`,
       )
       .onConflictDoNothing({ target: [groupMembers.groupId, groupMembers.profileId] })
       .returning({ id: groupMembers.profileId }),
@@ -169,26 +186,29 @@ export function addGroupMemberStatement(
   binding: Env["DB"],
   groupId: string,
   profileId: string,
-  fields: { externalId?: string | null; peerName?: string | null },
+  fields: { externalId?: string | null; peerName?: string | null; hidden?: boolean },
 ) {
   // 招待やプロフィール検索の後で無効化・昇格されたアカウントも追加しない。
   return monitorD1Binds(binding)
     .prepare(
-      `INSERT INTO group_members (group_id, profile_id, external_id, peer_name, joined_at)
-      SELECT ?, id, ?, ?, ? FROM profiles WHERE id = ? AND role = 'student' AND disabled = 0
+      `INSERT INTO group_members (group_id, profile_id, external_id, peer_name, hidden, joined_at)
+      SELECT ?, id, ?, ?, ?, ? FROM profiles WHERE id = ? AND role = 'student' AND disabled = 0
       ON CONFLICT(group_id, profile_id) DO UPDATE SET
         external_id = CASE WHEN ? THEN excluded.external_id ELSE group_members.external_id END,
-        peer_name = CASE WHEN ? THEN excluded.peer_name ELSE group_members.peer_name END
+        peer_name = CASE WHEN ? THEN excluded.peer_name ELSE group_members.peer_name END,
+        hidden = CASE WHEN ? THEN excluded.hidden ELSE group_members.hidden END
       RETURNING profile_id`,
     )
     .bind(
       groupId,
       fields.externalId ?? null,
       fields.peerName ?? null,
+      fields.hidden ? 1 : 0,
       Date.now(),
       profileId,
       fields.externalId !== undefined ? 1 : 0,
       fields.peerName !== undefined ? 1 : 0,
+      fields.hidden !== undefined ? 1 : 0,
     );
 }
 

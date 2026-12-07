@@ -6,6 +6,7 @@ import type {
   GroupReflections,
   GroupTimeline,
   GroupTimelineEvent,
+  LearnerGroup,
 } from "@stella/shared/groups/types";
 import type { IntegrationProgress } from "@stella/shared/integrations/types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -928,6 +929,38 @@ describe("グループ API (実 SQLite)", () => {
       expect(await getDb(env).select().from(notifications)).toEqual([]);
     });
 
+    it("隠したメンバーの合格をどちらの API でも数えず、達成の通知は送る", async () => {
+      await seedProgress();
+      fixture.sqlite.exec(`
+        update group_members set hidden = 1 where group_id = 'shared' and profile_id = 'profile-peer-a';
+        update task_progress set passed_at = null;
+        update task_progress set passed_at = ${start}
+          where user_id in ('profile-me', 'profile-peer-a') and task_id = 'task-one';
+      `);
+      const hidden = await signAccessToken(SECRET, "profile-peer-a", "peer-a@example.test");
+      const saved = await put(2);
+      expect(saved.status).toBe(200);
+      const expected = { target: 2, count: 1, achieved: false };
+      expect(await saved.json()).toMatchObject(expected);
+      expect(await read()).toMatchObject(expected);
+      expect(await read(hidden)).toMatchObject(expected);
+      expect(await read(admin, adminPath)).toMatchObject(expected);
+
+      const db = getDb(env);
+      await runGroupWeeklyGoals(db, now);
+      expect(await db.select().from(notifications)).toEqual([]);
+      expect((await put(1)).status).toBe(200);
+      const notices = await db.select().from(notifications);
+      expect(notices).toContainEqual(
+        expect.objectContaining({ userId: "profile-peer-a", type: "group_goal_achieved" }),
+      );
+      expect(
+        fixture.sqlite
+          .prepare("select count from group_weekly_goal_results where group_id = 'shared'")
+          .get(),
+      ).toEqual({ count: 1 });
+    });
+
     it("cron は現在の有効な受講者全員に一度だけ通知し、先週の最終値を固定する", async () => {
       await seedProgress();
       addRoster();
@@ -1176,6 +1209,72 @@ describe("グループ API (実 SQLite)", () => {
     function shareTimeline() {
       fixture.sqlite.exec("update groups set share_activity = 1 where id = 'shared'");
     }
+
+    it("隠したメンバーの人数・進捗・節目・スタンプは本人にだけ表示する", async () => {
+      shareTimeline();
+      await seedProgress();
+      await getDb(env).insert(enrollments).values({ userId: "profile-peer-a", stageId: "stage-a" });
+      fixture.sqlite.exec(`
+        update group_members set peer_name = 'Subaru'
+          where group_id = 'shared' and profile_id = 'profile-peer-a';
+        update task_progress set passed_at = 200 where task_id = 'task-one';
+      `);
+      const hidden = await signAccessToken(SECRET, "profile-peer-a", "peer-a@example.test");
+      const before = await readTimeline();
+      const peerEvent = before.events.find(
+        (event) => event.member?.name === "Subaru" && event.kind === "task_pass",
+      );
+      const ownEvent = before.events.find(
+        (event) => event.kind === "task_pass" && event.member?.isMe,
+      );
+      if (!peerEvent || !ownEvent) throw new Error("テストに必要な節目がありません");
+      expect((await stamp(ownEvent.key, "👏", hidden)).status).toBe(200);
+      fixture.sqlite.exec(`
+        update group_members set hidden = 1 where group_id = 'shared' and profile_id = 'profile-peer-a';
+      `);
+
+      for (const [token, memberCount, expectedNames] of [
+        [learner, 2, ["Amy", "Zoe"]],
+        [hidden, 3, ["Amy", "Subaru", "Zoe"]],
+      ] as const) {
+        const mine = await call(token, `${LEARNER}/mine`);
+        expect(mine.status).toBe(200);
+        const { groups } = await json<{ groups: LearnerGroup[] }>(mine);
+        expect(groups).toContainEqual(expect.objectContaining({ id: "shared", memberCount }));
+        const peers = await call(token, `${LEARNER}/shared/peers`);
+        expect(peers.status).toBe(200);
+        const data = await json<GroupPeerProgress>(peers);
+        expect(data.members.map(({ name }) => name)).toEqual(expectedNames);
+        expect(data.members.find(({ isMe }) => isMe)?.name).toBe(
+          token === learner ? "Zoe" : "Subaru",
+        );
+      }
+      const timeline = await readTimeline();
+      expect(timeline.events.some((event) => event.member?.name === "Subaru")).toBe(false);
+      expect(timeline.events.find((event) => event.key === ownEvent.key)?.reactions).toEqual([]);
+      expect((await stamp(peerEvent.key, "👏")).status).toBe(404);
+      const hiddenTimeline = await call(hidden, path);
+      expect(hiddenTimeline.status).toBe(200);
+      expect((await json<GroupTimeline>(hiddenTimeline)).events).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            key: peerEvent.key,
+            member: expect.objectContaining({ name: "Subaru", isMe: true }),
+          }),
+          expect.objectContaining({
+            key: ownEvent.key,
+            reactions: [
+              {
+                emoji: "👏",
+                count: 1,
+                mine: true,
+                reactors: [{ name: "Subaru", avatarUrl: GOOGLE_AVATAR }],
+              },
+            ],
+          }),
+        ]),
+      );
+    });
 
     it("公開オフ・所属外・不存在は同じ 404。有効な受講者だけが使える", async () => {
       fixture.sqlite.exec("update groups set share_activity = 1 where id = 'outside'");
@@ -1849,7 +1948,7 @@ describe("グループ API (実 SQLite)", () => {
       expect((await call(learner, ADMIN + suffix, method)).status).toBe(403);
   });
 
-  it("連携グループでは公開と呼び名だけを変更できる", async () => {
+  it("連携グループの公開と呼び名を変更できる", async () => {
     for (const [method, path, body] of [
       ["PATCH", "/shared", { name: "Do not replace", shareProgress: false }],
       ["PATCH", "/shared/members", { add: ["profile-outside"] }],
@@ -1921,6 +2020,60 @@ describe("グループ API (実 SQLite)", () => {
     expect(audit).not.toMatch(/Chosen name|@example\.test/);
   });
 
+  it.each(["another", "shared"])("管理者は %s のメンバーの非表示設定を変更できる", async (id) => {
+    const groupPath = `${ADMIN}/${id}`;
+    const memberPath = `${groupPath}/members/profile-me`;
+    const read = async () => {
+      const response = await call(admin, groupPath);
+      expect(response.status).toBe(200);
+      return json<{
+        group: { memberCount: number };
+        members: { id: string; peerName: string | null; hidden: boolean }[];
+      }>(response);
+    };
+    const before = await read();
+    expect(before.members).toContainEqual(
+      expect.objectContaining({ id: "profile-me", peerName: null, hidden: false }),
+    );
+    for (const body of [
+      {},
+      { hidden: null },
+      { hidden: "true", peerName: "変更しない" },
+      { hidden: true, peerName: " " },
+    ]) {
+      expect((await call(admin, memberPath, "PATCH", body)).status).toBe(400);
+    }
+    expect(
+      (await call(admin, `${groupPath}/members/profile-outside`, "PATCH", { hidden: true })).status,
+    ).toBe(404);
+    expect(await read()).toEqual(before);
+    expect((await call(admin, memberPath, "PATCH", { hidden: true })).status).toBe(200);
+    const after = await read();
+    expect(after.group.memberCount).toBe(before.group.memberCount);
+    expect(after.members).toContainEqual(
+      expect.objectContaining({ id: "profile-me", peerName: null, hidden: true }),
+    );
+    expect((await call(admin, memberPath, "PATCH", { hidden: true })).status).toBe(200);
+    const combined = await call(admin, memberPath, "PATCH", {
+      peerName: " すばる ",
+      hidden: false,
+    });
+    expect(combined.status).toBe(200);
+    expect((await read()).members).toContainEqual(
+      expect.objectContaining({ id: "profile-me", peerName: "すばる", hidden: false }),
+    );
+    const changes = fixture.sqlite
+      .prepare(
+        "select metadata from audit_logs where action = 'group_member_hidden_update' and target_id = ? order by rowid",
+      )
+      .all(id)
+      .map(({ metadata }) => JSON.parse(String(metadata)));
+    expect(changes).toEqual([
+      { profileId: "profile-me", hidden: true },
+      { profileId: "profile-me", hidden: false },
+    ]);
+  });
+
   it("管理者のグループを作成し、両種の概要と詳細を読み、名前変更と削除ができる", async () => {
     await seedStages();
     expect((await call(admin, ADMIN, "POST", { name: " " })).status).toBe(400);
@@ -1960,6 +2113,7 @@ describe("グループ API (実 SQLite)", () => {
       avatarUrl: GOOGLE_AVATAR,
       email: "peer-a@example.test",
       peerName: "Amy",
+      hidden: false,
       externalId: "external-other",
       joinedAt: new Date(1).toISOString(),
     });

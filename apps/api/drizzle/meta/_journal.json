@@ -811,7 +811,14 @@
       "idx": 116,
       "version": "6",
       "when": 1795046400034,
-      "tag": "0118_books",
+      "tag": "0118_group_member_hidden",
+      "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "6",
+      "when": 1795046400035,
+      "tag": "0119_books",
       "breakpoints": true
     }
   ]

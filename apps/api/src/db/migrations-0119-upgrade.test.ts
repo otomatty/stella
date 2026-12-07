@@ -3,9 +3,9 @@ import { URL } from "node:url";
 import { expect, it } from "vitest";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 
-const TAG = "0118_books";
+const TAG = "0119_books";
 
-it("0118 は既存のクイズと復習を保ち、本の一意性と連鎖削除を強制する", () => {
+it("0119 は既存のクイズと復習を保ち、本の一意性と連鎖削除を強制する", () => {
   const { sqlite } = sqliteD1({ beforeMigration: TAG });
   try {
     sqlite.exec(`

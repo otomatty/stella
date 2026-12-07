@@ -58,7 +58,13 @@ Content-Type は `application/json`、本文は `{"name":"サンプルのグル�
 ```json
 {
   "members": [
-    { "email": "applicant@example.test", "displayName": "応募者の例", "externalId": "applicant-001", "peerName": "すばる" }
+    {
+      "email": "applicant@example.test",
+      "displayName": "応募者の例",
+      "externalId": "applicant-001",
+      "peerName": "すばる",
+      "hidden": true
+    }
   ]
 }
 ```
@@ -69,6 +75,7 @@ Content-Type は `application/json`、本文は `{"name":"サンプルのグル�
 - `externalId` は省略可能、前後の空白を除いて1〜200文字、同一グループ内で一意です。省略は現在値を保ち、指定は更新、`null` は解除します。別の人が持つ ID を奪うことはできません。
 - 無効なアカウントと管理者のアカウントは追加しません。
 - `peerName` はグループ内の呼び名です。前後の空白を除いて1〜50文字で、省略時は現在値を保ち、`null` で解除します。プロフィールの表示名は変わりません。
+- `hidden` は真偽値です。`true` にすると、同じグループのほかの受講者にそのメンバーを表示しません。省略時は現在値を保ち、新規メンバーの既定値は `false` です。連携 API の進み具合の取得には引き続き含まれます。
 - 新しく参加した有効な受講者にも、現在のグループのステージ設定が効きます。
 
 全体は200、入力順の `index` と各人の結果を返します。失敗した行があっても他の行を処理します。
@@ -87,13 +94,13 @@ Content-Type は `application/json`、本文は `{"name":"サンプルのグル�
 | --- | --- |
 | `invited` | 新規招待しグループへ追加した |
 | `existing` | 既存アカウントをグループへ追加した |
-| `already_member` | 既にグループにいる (外部 ID や呼び名の更新もこの結果) |
+| `already_member` | 既にグループにいる (外部 ID・呼び名・非表示設定の更新もこの結果) |
 | `failed` | この行は失敗、`code` を確認 |
 
 | code | 意味 |
 | --- | --- |
 | `invalid_email` | メールの形式が不正 |
-| `invalid_member` | 表示名・外部 ID・グループ内の呼び名の形式や長さが不正 |
+| `invalid_member` | 表示名・外部 ID・グループ内の呼び名の形式や長さが不正、または `hidden` が真偽値でない |
 | `external_id_conflict` | 同じグループの別の人が外部 ID を使用している |
 | `not_invitable` | 無効なアカウント、または受講者以外 |
 | `invite_failed` | 招待の作成に失敗。時間を空けて再送できる |

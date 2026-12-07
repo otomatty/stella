@@ -43,7 +43,7 @@ export async function notifyGroupReactionDigests(db: Db, now = new Date()): Prom
         join profiles sender on sender.id = sender_member.profile_id
         where recipient.disabled = 0 and recipient.hide_group_activity = 0
           and ${learnerOnly(sql`recipient.id`)}
-          and sender.disabled = 0 and ${learnerOnly(sql`sender.id`)}
+          and sender_member.hidden = 0 and sender.disabled = 0 and ${learnerOnly(sql`sender.id`)}
           and recipient.id <> sender.id
           and not exists (
             select 1 from notifications n

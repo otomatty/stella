@@ -32,7 +32,7 @@ function groupPassesInWeek(groupId: string, week: string, projection: SQL) {
     with members as (
       select p.id, m.joined_at
       from group_members m join profiles p on p.id = m.profile_id
-      where m.group_id = ${groupId} and p.disabled = 0 and ${learnerOnly(sql`p.id`)}
+      where m.group_id = ${groupId} and m.hidden = 0 and p.disabled = 0 and ${learnerOnly(sql`p.id`)}
     ), published_stages as (
       select s.id from group_stages gs join stages s on s.id = gs.stage_id
       where gs.group_id = ${groupId} and s.status = 'published'

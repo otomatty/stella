@@ -124,6 +124,24 @@ describe("notifyGroupReactionDigests (実 SQLite)", () => {
     });
   });
 
+  it("隠したメンバーのスタンプは、そのグループのまとめ通知に数えない", async () => {
+    react({ emoji: "👏" });
+    react({ group: "other", emoji: "🎉" });
+    database.sqlite.exec(`
+      update group_members set hidden = 1
+      where group_id = 'main' and profile_id = 'sender-private-id';
+    `);
+
+    await notifyGroupReactionDigests(db, now);
+    const rows = await db.select().from(notifications);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({
+      userId: "target",
+      body: "11月30日 に 1 件のスタンプが届きました: 🎉×1",
+      payload: { date: "2026-11-30", group_id: "other", count: 1 },
+    });
+  });
+
   it("件数順・最初に押された順で絵文字を 5 種類まで出す", async () => {
     react({ emoji: "👍", createdAt: yesterdayStart + 4 });
     react({ emoji: "🔥", createdAt: yesterdayStart + 3 });

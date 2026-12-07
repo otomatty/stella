@@ -691,6 +691,37 @@ describe("外部連携の境界 (実 SQLite)", () => {
     expect((await send({ peerName: null })).status).toBe(200);
     expect(saved()).toEqual({ peer_name: null, external_id: "app-1" });
   });
+
+  it("hidden は真偽値で切り替え、省略時は現在値を保つ。進捗には隠したメンバーも含める", async () => {
+    const a = await create(["groups:write", "members:write", "progress:read"]);
+    expect((await put(a.token)).status).toBe(200);
+    const email = "inside@example.test";
+    const send = (member: object) => write(a.token, "members", { members: [{ email, ...member }] });
+    const saved = () =>
+      db.sqlite.prepare("select hidden from group_members where profile_id = 'inside'").get()
+        ?.hidden;
+    expect((await send({})).status).toBe(200);
+    expect(saved()).toBe(0);
+    expect((await send({ hidden: true })).status).toBe(200);
+    expect(saved()).toBe(1);
+    expect((await send({ peerName: "すばる" })).status).toBe(200);
+    expect(saved()).toBe(1);
+
+    for (const hidden of [null, 0, "true"]) {
+      const response = await send({ hidden });
+      expect(response.status).toBe(200);
+      expect(await response.json()).toEqual({
+        results: [{ index: 0, id: null, status: "failed", code: "invalid_member" }],
+      });
+      expect(saved()).toBe(1);
+    }
+    const progress = await write(a.token, "progress", undefined, "GET");
+    expect(progress.status).toBe(200);
+    expect(await progress.json()).toMatchObject({ members: [{ id: "inside" }] });
+    expect((await send({ hidden: false })).status).toBe(200);
+    expect(saved()).toBe(0);
+  });
+
   it("ステージの設定・更新・後からの参加・互換項目の読み取り", async () => {
     const a = await setupWrite();
     await write(a.token, "members", { members: [{ email: "inside@example.test" }] });
