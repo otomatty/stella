@@ -1,0 +1,208 @@
+{
+  "schema": 2,
+  "summary": [
+    "二つの束は、一つのタプルで返す",
+    "戻り値の型は、T の配列を二つ並べる",
+    "受け取る側は、分割代入で分ける"
+  ],
+  "brief": {
+    "goal": "twoPiles<T>(items, predicate): [T[], T[]] で、320・250・410 ページの 3 冊を 300 ページ以上の [320, 410] とそれ未満の [250] に分け、const [thick, thin] = … で受け取れる。",
+    "stuck": "戻り値を T[] とだけ書くと二つの束を返せず、二つの配列を 1 つの戻り値にまとめる型が分からない。",
+    "points": [
+      "T の配列を二つ並べたタプル [T[], T[]] を戻り値の型にすると、二つの束を 1 つの戻り値で返せます。"
+    ],
+    "leaveOut": ["先頭から条件が続くあいだだけ集める書き方", "タプルのラベル", "reduce での書き方"]
+  },
+  "scenes": [
+    {
+      "id": "books-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "本を二つの束に分ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "TypeScriptの関数は1値のみ返却できます。ですが実際は複数の値を返したくなる時もあります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "そんな時は配列に返したいすべての値を入れて返すことがあります。"
+        }
+      ],
+      "beats": [
+        { "say": "町の図書室に、本が三冊あります。" },
+        { "say": "本ごとに、ページ数が違います。" },
+        {
+          "say": "300 ページ以上の本と、それ未満の本の、二つの束に分けたいと思います。",
+          "speech": "三百ページ以上の本と、それ未満の本の、二つの束に分けたいと思います。"
+        },
+        { "say": "どちらの束も、本の配列です。" },
+        { "say": "二つの配列を、一つの戻り値で返すには、どう書けばよいでしょうか。" }
+      ],
+      "motion": "local:books-story"
+    },
+    {
+      "id": "pair-return",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "タプルで二つ返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "タプルの型は簡単で[]を書いて中に型を書くだけです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "<T>が型変数名を決めている部分でvalueの型に使われているTと戻り値に書かれているTは変数を利用している部分、つまり、参照している部分です。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、本の一覧は引数 items です。",
+          "speech": "コードでは、本の一覧は引数アイテムズです。"
+        },
+        {
+          "say": "条件に合う本は matched、合わない本は rest に集めます。",
+          "speech": "条件に合う本はマッチド、合わない本はレストに集めます。"
+        },
+        { "say": "この二つを、角かっこに並べて返します。" },
+        { "say": "戻り値の型は、T の配列を二つ並べたタプルです。" },
+        { "say": "どちらも同じ T なので、入れた本の型のまま返ります。" }
+      ],
+      "motion": "local:pair-return"
+    },
+    {
+      "id": "pair-call",
+      "kind": "motion",
+      "role": "apply",
+      "title": "3 冊を二つの束に分ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。型引数推論(type argument inference)と言われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "変数の123から型変数Tの型はnumber型になることがコンパイラからは推測可能なので、次のコードのように型引数の記述を省略することもできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "上記関数tuple()の戻り値は分割代入を使うと次のように受けることができます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "三冊の本と、300 ページ以上かの判定を渡します。",
+          "speech": "三冊の本と、三百ページ以上かの判定を渡します。"
+        },
+        { "say": "型引数を書かなくても、T は Book になります。" },
+        {
+          "say": "300 ページ以上の二冊が、一つ目の枠に入ります。",
+          "speech": "三百ページ以上の二冊が、一つ目の枠に入ります。"
+        },
+        {
+          "say": "250 ページの一冊が、二つ目の枠に入ります。",
+          "speech": "二百五十ページの一冊が、二つ目の枠に入ります。"
+        },
+        {
+          "say": "返った二つの束を、分割代入で thick と thin に受け取ります。",
+          "speech": "返った二つの束を、分割代入でシックとシンに受け取ります。"
+        }
+      ],
+      "motion": "local:pair-call"
+    },
+    {
+      "id": "choose-pair-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "二つの束を返す型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "タプルの型は簡単で[]を書いて中に型を書くだけです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "同様に関数の戻り値にも書くことができます。"
+        }
+      ],
+      "code": [
+        "function twoPiles<T>(",
+        "  items: readonly T[],",
+        "  predicate: (item: T) => boolean,",
+        "// A",
+        "): T[] {",
+        "// B",
+        "): [T, T] {",
+        "// C",
+        "): [T[], T[]] {"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "二つの束を返す関数の戻り値の型は、どれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-pair-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "二つの束を返す型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "タプルの型は簡単で[]を書いて中に型を書くだけです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "そんな時は配列に返したいすべての値を入れて返すことがあります。"
+        }
+      ],
+      "code": [
+        "function twoPiles<T>(",
+        "  items: readonly T[],",
+        "  predicate: (item: T) => boolean,",
+        "// A",
+        "): T[] {",
+        "// B",
+        "): [T, T] {",
+        "// C",
+        "): [T[], T[]] {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [{ "line": 8, "kind": "check" }]
+        },
+        {
+          "say": "A は、配列が一つなので、二つの束は入りません。",
+          "speech": "エーは、配列が一つなので、二つの束は入りません。",
+          "focus": [3, 4],
+          "mark": [{ "line": 4, "kind": "cross" }]
+        },
+        {
+          "say": "B は、T を二つ並べた型で、束ではなく本二冊の組です。",
+          "speech": "ビーは、ティーを二つ並べた型で、束ではなく本二冊の組です。",
+          "focus": [5, 6],
+          "mark": [{ "line": 6, "kind": "cross" }]
+        },
+        {
+          "say": "C は、T の配列を二つ並べるので、二つの束を返せます。",
+          "speech": "シーは、ティーの配列を二つ並べるので、二つの束を返せます。",
+          "focus": [7, 8],
+          "mark": [{ "line": 8, "kind": "check" }]
+        }
+      ]
+    }
+  ]
+}
