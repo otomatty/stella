@@ -1173,7 +1173,7 @@
       "ref": "SRC-claude-code-best-practices-extension-20261126",
       "url": "https://code.claude.com/docs/en/best-practices",
       "quoteHash": "b65171922a73f77533480db2c8a46ad072dc84ac2a16e49c8c46f3154792fcef",
-      "checkedAt": "2026-12-07T15:24:49.405Z",
+      "checkedAt": "2026-12-07T16:11:41.492Z",
       "method": "browser",
       "result": "found"
     },
@@ -1229,7 +1229,7 @@
       "ref": "SRC-claude-code-extensions-20261118",
       "url": "https://code.claude.com/docs/en/features-overview",
       "quoteHash": "84013664d37f8c2f218aa068a9b7507cced0b0c4c09d757a1ebe917603f4a97f",
-      "checkedAt": "2026-12-07T15:24:49.079Z",
+      "checkedAt": "2026-12-07T16:11:40.820Z",
       "method": "browser",
       "result": "found"
     },
@@ -1237,7 +1237,7 @@
       "ref": "SRC-claude-code-extensions-20261118",
       "url": "https://code.claude.com/docs/en/features-overview",
       "quoteHash": "96a6335645c9226b7a7a597362e565467cb81fd75aef291d84454a075277d531",
-      "checkedAt": "2026-12-07T15:24:49.078Z",
+      "checkedAt": "2026-12-07T16:11:40.819Z",
       "method": "browser",
       "result": "found"
     },
@@ -1245,7 +1245,7 @@
       "ref": "SRC-claude-code-extensions-20261118",
       "url": "https://code.claude.com/docs/en/features-overview",
       "quoteHash": "d68855c3f1ecf54fe5b6effeff73d1f79f11e71e3c8dbbf98f8f1cfd0e134fb9",
-      "checkedAt": "2026-12-07T15:55:30.613Z",
+      "checkedAt": "2026-12-07T16:11:40.818Z",
       "method": "browser",
       "result": "found"
     },
@@ -1901,7 +1901,7 @@
       "ref": "SRC-claude-code-memory-load-20261126",
       "url": "https://code.claude.com/docs/en/memory",
       "quoteHash": "9d0df7883feebe14776480d61733473e626e3c8e66aa177d995fc2d1921a1b88",
-      "checkedAt": "2026-12-07T15:55:30.805Z",
+      "checkedAt": "2026-12-07T16:11:41.684Z",
       "method": "browser",
       "result": "found"
     },
@@ -1925,7 +1925,7 @@
       "ref": "SRC-claude-code-memory-rules-20261126",
       "url": "https://code.claude.com/docs/en/memory",
       "quoteHash": "3a9f7ed07a3a87de919e80f407947425f52f377650ae84d9fec1f769f54f9357",
-      "checkedAt": "2026-12-07T15:24:49.326Z",
+      "checkedAt": "2026-12-07T16:11:41.684Z",
       "method": "browser",
       "result": "found"
     },
@@ -3261,7 +3261,7 @@
       "ref": "SRC-claude-code-skill-config-20261126",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "598d2a5ee3794092f3518e0a4333448a49c31bd5312bbacad9ddb1379f3ec45f",
-      "checkedAt": "2026-12-07T15:24:49.442Z",
+      "checkedAt": "2026-12-07T16:11:41.895Z",
       "method": "browser",
       "result": "found"
     },
@@ -3269,7 +3269,7 @@
       "ref": "SRC-claude-code-skill-config-20261126",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "9175fb1482eaf9c0b8193af36c0edabdc4d8a2942862c893b368d0455fd385c5",
-      "checkedAt": "2026-12-07T15:24:49.441Z",
+      "checkedAt": "2026-12-07T16:11:41.894Z",
       "method": "browser",
       "result": "found"
     },
@@ -3277,7 +3277,7 @@
       "ref": "SRC-claude-code-skills-20261118",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "08ee07d302f488293be57d0d18f8d61d4ba797bd3482c814c53027ac0f07873d",
-      "checkedAt": "2026-12-07T15:24:49.438Z",
+      "checkedAt": "2026-12-07T16:11:41.885Z",
       "method": "browser",
       "result": "found"
     },
@@ -3293,7 +3293,7 @@
       "ref": "SRC-claude-code-skills-20261118",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "15c91ad34841231f1e95bc3e96506079994f86b06f95ba7b8ad9f580bc0c6375",
-      "checkedAt": "2026-12-07T15:24:49.439Z",
+      "checkedAt": "2026-12-07T16:11:41.885Z",
       "method": "browser",
       "result": "found"
     },
@@ -3317,7 +3317,7 @@
       "ref": "SRC-claude-code-skills-20261118",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "3d10fe7bec02fb2ae0f4f1488bb7c732b53c9ca6524134b3f0df68deb6506246",
-      "checkedAt": "2026-12-07T15:24:49.445Z",
+      "checkedAt": "2026-12-07T16:11:41.897Z",
       "method": "browser",
       "result": "found"
     },
@@ -3357,7 +3357,7 @@
       "ref": "SRC-claude-code-skills-20261118",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "81864220fbc59d66d57a94870f381459c462dc3d2872ab098163a07c9f61896f",
-      "checkedAt": "2026-12-07T15:24:49.443Z",
+      "checkedAt": "2026-12-07T16:11:41.896Z",
       "method": "browser",
       "result": "found"
     },
@@ -3373,7 +3373,7 @@
       "ref": "SRC-claude-code-skills-20261118",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "9b1c43bef92c980856807cc5fab996c35ce4ec7c7cf9e022cadbbfe2b6843340",
-      "checkedAt": "2026-12-07T15:24:49.439Z",
+      "checkedAt": "2026-12-07T16:11:41.886Z",
       "method": "browser",
       "result": "found"
     },
@@ -3389,7 +3389,7 @@
       "ref": "SRC-claude-code-skills-20261118",
       "url": "https://code.claude.com/docs/en/skills",
       "quoteHash": "f62e299a3ede340e010abafdc0899a6cfcd8048927df1bb5078e7a299347cf6b",
-      "checkedAt": "2026-12-07T15:24:49.445Z",
+      "checkedAt": "2026-12-07T16:11:41.898Z",
       "method": "browser",
       "result": "found"
     },
@@ -22971,8 +22971,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m6-claude-code-and-mcp/l4-extensions/t1-skills/video.json",
       "scene": "want",
-      "contentHash": "02a6e775978367c2e59f3bf57a74747e449aeef443dc8564e3fd8551a486db17",
-      "checkedAt": "2026-12-07T15:04:21.002Z",
+      "contentHash": "726dd9c5591c1da68b89e80b3fc306ba9d441a9726dd97bdd81d62b253c75a26",
+      "checkedAt": "2026-12-07T16:11:41.996Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -23657,6 +23657,60 @@
       "scene": "situation",
       "contentHash": "70d3216b09eeac4003fda7d1a0cac5e4d85f16f76f960c2d2503114bdfbba334",
       "checkedAt": "2026-12-07T16:09:21.246Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m7-evals-and-debugging/l1-build-evals/t1-success-criteria/video.json",
+      "scene": "answer",
+      "contentHash": "06731327b5212905f50447b2447369296242d4135c0d010b34b0b0a83f4a603a",
+      "checkedAt": "2026-12-07T16:11:27.871Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m7-evals-and-debugging/l1-build-evals/t1-success-criteria/video.json",
+      "scene": "conditions",
+      "contentHash": "f96cb1ef28222c8cd8317e809329b02f0e4aa83e1919adef19a29dc0521b5a57",
+      "checkedAt": "2026-12-07T16:11:00.460Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m7-evals-and-debugging/l1-build-evals/t1-success-criteria/video.json",
+      "scene": "quiz",
+      "contentHash": "3e8729080e11bd4dfbf250c8a4b004fe09b154dd11122c37d341315bc314dc30",
+      "checkedAt": "2026-12-07T16:11:22.096Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m7-evals-and-debugging/l1-build-evals/t1-success-criteria/video.json",
+      "scene": "rewrite",
+      "contentHash": "d8662dc26c84048d2c105d707b95d1e68b8b01c6d54c87eb497d123e980c5b0e",
+      "checkedAt": "2026-12-07T16:10:51.444Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m7-evals-and-debugging/l1-build-evals/t1-success-criteria/video.json",
+      "scene": "situation",
+      "contentHash": "d884c598089f0cce58d2c09a67f0d434080c860cc52895dcb8865b228214b23b",
+      "checkedAt": "2026-12-07T16:10:33.302Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/claude-developer-foundations/modules/m7-evals-and-debugging/l1-build-evals/t1-success-criteria/video.json",
+      "scene": "vague",
+      "contentHash": "52f36babd8b030ca4d53f30f59951f6260d14c92585be51c73da0719d5df77e8",
+      "checkedAt": "2026-12-07T16:10:40.142Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
