@@ -677,7 +677,7 @@
       "ref": "SRC-claude-docs-errors-20261031",
       "url": "https://platform.claude.com/docs/en/api/errors",
       "quoteHash": "26767796ba136555372eec8ae53e238e18867956ad80efcfe0d95cf39ba5a62b",
-      "checkedAt": "2026-12-07T09:23:55.510Z",
+      "checkedAt": "2026-12-07T09:30:47.740Z",
       "method": "browser",
       "result": "found"
     },
@@ -709,7 +709,7 @@
       "ref": "SRC-claude-docs-errors-20261031",
       "url": "https://platform.claude.com/docs/en/api/errors",
       "quoteHash": "81143c1899cf31b9df3451c4d032742e21772c254efc3df12bd0bb3ecda7c932",
-      "checkedAt": "2026-12-07T09:23:55.510Z",
+      "checkedAt": "2026-12-07T09:30:47.740Z",
       "method": "browser",
       "result": "found"
     },
@@ -726,6 +726,14 @@
       "url": "https://platform.claude.com/docs/en/api/errors",
       "quoteHash": "935ca2f1c14b0a5eb5c6ba239a05e5a547d2f7e13e0805faab14049ea0a2bceb",
       "checkedAt": "2026-12-07T09:09:55.950Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-errors-20261031",
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "quoteHash": "96ce9135dccdfb31c58f0361da47342e466062e5dac6d7eb09ef05dc79d5ea15",
+      "checkedAt": "2026-12-07T09:30:47.735Z",
       "method": "browser",
       "result": "found"
     },
@@ -781,7 +789,7 @@
       "ref": "SRC-claude-docs-errors-20261031",
       "url": "https://platform.claude.com/docs/en/api/errors",
       "quoteHash": "d3c44e6ef5ce3bc2118c64acf2fb6146899bc2c262739c2babf6741ade1d3b7a",
-      "checkedAt": "2026-12-07T09:23:55.505Z",
+      "checkedAt": "2026-12-07T09:30:47.734Z",
       "method": "browser",
       "result": "found"
     },
@@ -797,7 +805,7 @@
       "ref": "SRC-claude-docs-errors-20261031",
       "url": "https://platform.claude.com/docs/en/api/errors",
       "quoteHash": "eff43eae31f064d7724997a05d5fbba253e37b86fb16bb48058cd9e6c63528b7",
-      "checkedAt": "2026-12-07T09:23:55.504Z",
+      "checkedAt": "2026-12-07T09:30:47.735Z",
       "method": "browser",
       "result": "found"
     },
@@ -1557,7 +1565,7 @@
       "ref": "SRC-claude-docs-streaming-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "quoteHash": "02bc2d53545d44537368e532a74d9847ac258f4c5ce8e523066652adcaa10577",
-      "checkedAt": "2026-12-07T09:14:21.409Z",
+      "checkedAt": "2026-12-07T09:30:37.801Z",
       "method": "browser",
       "result": "found"
     },
@@ -1580,8 +1588,16 @@
     {
       "ref": "SRC-claude-docs-streaming-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "quoteHash": "40a54dc9b8ff7bee6f70035b5c1250fa4edb19ab2cf8fee2bb984850fdd2b2c1",
+      "checkedAt": "2026-12-07T09:30:37.804Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-streaming-20261031",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "quoteHash": "41cf80ef4f0242c0003044380625c69bd3dfbad13f734d604cf5a0a0ab05ca3c",
-      "checkedAt": "2026-12-07T09:14:21.411Z",
+      "checkedAt": "2026-12-07T09:30:37.803Z",
       "method": "browser",
       "result": "found"
     },
@@ -1613,7 +1629,7 @@
       "ref": "SRC-claude-docs-streaming-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "quoteHash": "5ae611c961674d83c99b8010be47fe07fce2aeef759691baf57bf13bc30dc3ef",
-      "checkedAt": "2026-12-07T09:14:21.410Z",
+      "checkedAt": "2026-12-07T09:30:37.801Z",
       "method": "browser",
       "result": "found"
     },
@@ -1621,7 +1637,7 @@
       "ref": "SRC-claude-docs-streaming-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "quoteHash": "5e35f38ab34c7a2f634bd5ac951c4af0d2917aa607b32ff42b62b2aa00fa4756",
-      "checkedAt": "2026-12-07T09:14:21.414Z",
+      "checkedAt": "2026-12-07T09:30:37.804Z",
       "method": "browser",
       "result": "found"
     },
@@ -1637,7 +1653,7 @@
       "ref": "SRC-claude-docs-streaming-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "quoteHash": "80c2f376545360ffca0b19ed96c89ba102db777cdb98cbe1c67b51e39592e6db",
-      "checkedAt": "2026-12-07T09:25:21.624Z",
+      "checkedAt": "2026-12-07T09:30:37.802Z",
       "method": "browser",
       "result": "found"
     },
@@ -1653,7 +1669,7 @@
       "ref": "SRC-claude-docs-streaming-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "quoteHash": "882021467d9e9d30d33b8e2080ce5418682e3cb2114e8d4326f386efbd8d7ebf",
-      "checkedAt": "2026-12-07T09:20:06.221Z",
+      "checkedAt": "2026-12-07T09:30:37.804Z",
       "method": "browser",
       "result": "found"
     },
@@ -1661,7 +1677,7 @@
       "ref": "SRC-claude-docs-streaming-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "quoteHash": "9542e3d722ed6c7e14032b91f3a7ea2dad5c1cec4690a016ac4d4fc433bbd79d",
-      "checkedAt": "2026-12-07T09:20:06.220Z",
+      "checkedAt": "2026-12-07T09:30:37.803Z",
       "method": "browser",
       "result": "found"
     },
@@ -1669,7 +1685,7 @@
       "ref": "SRC-claude-docs-streaming-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "quoteHash": "b9d8842473b1a4ba5e6582eb64da1b00fa33e0e57c007eca9c0a6afc06cc9a2e",
-      "checkedAt": "2026-12-07T09:14:21.415Z",
+      "checkedAt": "2026-12-07T09:30:37.803Z",
       "method": "browser",
       "result": "found"
     },
@@ -1685,7 +1701,7 @@
       "ref": "SRC-claude-docs-streaming-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "quoteHash": "d07835f79c1412c30f9a31f752f445875d7480e2b317934896d8b3163c622612",
-      "checkedAt": "2026-12-07T09:14:21.413Z",
+      "checkedAt": "2026-12-07T09:30:37.804Z",
       "method": "browser",
       "result": "found"
     },
@@ -1701,7 +1717,7 @@
       "ref": "SRC-claude-docs-streaming-20261031",
       "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
       "quoteHash": "ecc84a33a48f208934c8867b167ad42cba5e378597590af4d934ce188fb536a0",
-      "checkedAt": "2026-12-07T09:29:25.045Z",
+      "checkedAt": "2026-12-07T09:30:37.800Z",
       "method": "browser",
       "result": "found"
     },
@@ -1717,7 +1733,7 @@
       "ref": "SRC-claude-docs-ts-sdk-20261031",
       "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
       "quoteHash": "04aa8d5884fc6f4bfc5f1cc4676273c128035eeae3ac00a3260f2e2b4269018c",
-      "checkedAt": "2026-12-07T09:14:21.185Z",
+      "checkedAt": "2026-12-07T09:30:37.696Z",
       "method": "browser",
       "result": "found"
     },
@@ -1765,7 +1781,7 @@
       "ref": "SRC-claude-docs-ts-sdk-20261031",
       "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
       "quoteHash": "5b8e084b31fbcc6dcaf84f2930f544cc3a25b848e0afd8a8349d39967f607f1a",
-      "checkedAt": "2026-12-07T09:23:55.552Z",
+      "checkedAt": "2026-12-07T09:30:47.654Z",
       "method": "browser",
       "result": "found"
     },
@@ -1861,7 +1877,7 @@
       "ref": "SRC-claude-docs-ts-sdk-20261031",
       "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
       "quoteHash": "d84c224f5cea42c4a5722b6d67f5ebc6e95cac66e988fc5723dc8fa42f28d113",
-      "checkedAt": "2026-12-07T09:23:55.552Z",
+      "checkedAt": "2026-12-07T09:30:47.655Z",
       "method": "browser",
       "result": "found"
     },
@@ -11726,8 +11742,8 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l3-errors-and-retries/t3-request-id/video.json",
       "scene": "no-trace",
-      "contentHash": "6996a1ae7fe909de6bd0a6ae84f001d7d8dca7014cd4139361a479cf87914614",
-      "checkedAt": "2026-12-07T09:15:47.496Z",
+      "contentHash": "53f955b832f1a3939e0e0334b3873c0367f2050fb797a2937b883f8407d35164",
+      "checkedAt": "2026-12-07T09:30:47.831Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []
@@ -11799,13 +11815,13 @@
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l3-errors-and-retries/t5-do-not-retry/video.json",
       "scene": "answer",
       "contentHash": "792555ee509088a630eb5aa4dba05b41ac865a1eee1641207f462ce28f4214ac",
-      "checkedAt": "2026-12-07T09:22:33.676Z",
+      "checkedAt": "2026-12-07T09:30:02.984Z",
       "model": "gemini-4-neon",
       "result": "failed",
       "unsupported": [
         {
-          "claim": "max_tokens（C）は出力の上限である",
-          "reason": "sources と previousSources のいずれの引用にも max_tokens の仕様や出力の上限であることは記載されていない。"
+          "claim": "max_tokens は出力の上限である（C は、出力の上限なので、送る写真の大きさには関係しません。）",
+          "reason": "sources および previousSources の引用に、max_tokens が出力の上限であるという記述がない。"
         }
       ]
     },
@@ -11911,16 +11927,11 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l4-streaming/t2-delta-events/video.json",
       "scene": "answer",
-      "contentHash": "37446c665419a4476f2409bc0aee3731ab6f21d04a34e85c9a41858fd0282f9b",
-      "checkedAt": "2026-12-07T09:15:28.006Z",
+      "contentHash": "85897bdb78f291a26b8cd7906fc5f9e35ccbd010692d94b3dcb52ffddd2688f5",
+      "checkedAt": "2026-12-07T09:30:37.904Z",
       "model": "gemini-4-neon",
-      "result": "failed",
-      "unsupported": [
-        {
-          "claim": "C の ping は、本文を運ばないので、違います。",
-          "reason": "引用には「Event streams might also include any number of ping events.」とあるだけで、ping イベントが本文を運ばないことやその中身については書かれていません。"
-        }
-      ]
+      "result": "passed",
+      "unsupported": []
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m2-messages-api/l4-streaming/t2-delta-events/video.json",
