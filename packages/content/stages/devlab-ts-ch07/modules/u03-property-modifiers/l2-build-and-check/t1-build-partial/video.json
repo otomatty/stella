@@ -81,7 +81,7 @@
           "speech": "集める箱は、変数リザルトです。"
         },
         {
-          "say": "型は Partial で、最初は空っぽのオブジェクトです。"
+          "say": "Partial の型を付けて、空っぽのオブジェクトを入れます。"
         },
         {
           "say": "seat は同じなので、足しません。",
@@ -241,5 +241,9 @@
         }
       ]
     }
-  ]
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "1e43b69458abcb5e9a183528eb3ab832ad3d6b3edaa0f161e5fe84e2e139777e"
+  }
 }

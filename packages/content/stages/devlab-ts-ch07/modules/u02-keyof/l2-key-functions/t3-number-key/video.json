@@ -48,7 +48,7 @@
       "id": "gap-wrong",
       "kind": "motion",
       "role": "example",
-      "title": "引き算が通らない書き方",
+      "title": "文字列の項目名も入る書き方",
       "motion": "local:gap-wrong",
       "sources": [
         {
