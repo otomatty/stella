@@ -12,63 +12,43 @@
   ],
   "scenes": [
     {
-      "id": "make-two-baskets",
-      "kind": "code",
+      "id": "two-baskets-wish",
+      "kind": "motion",
       "role": "example",
-      "title": "二つの返却かご",
+      "title": "かごごとに一覧を持たせたい",
+      "motion": "local:two-baskets-wish-story",
       "sources": [
-        {
-          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
-          "quote": "JavaScript classes are instantiated with the new operator."
-        },
         {
           "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
           "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
         },
         {
           "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
-          "quote": "A field declaration creates a public writeable property on a class:"
+          "quote": "JavaScript classes are instantiated with the new operator."
         }
       ],
-      "code": [
-        "class ReturnBasket {",
-        "  shelfCodes: string[] = [];",
-        "}",
-        "const first = new ReturnBasket();",
-        "const second = new ReturnBasket();"
-      ],
-      "show": [0, 1, 2],
       "beats": [
         {
-          "say": "返却された本の棚番号を、かごに記録します。",
-          "part": {
-            "line": 1,
-            "text": "shelfCodes"
-          }
+          "say": "返却窓口に、返却かごを二つ置きます。"
         },
         {
-          "say": "返却かごを一つ作ります。",
-          "part": {
-            "line": 3,
-            "text": "new ReturnBasket()"
-          },
-          "type": [3]
+          "say": "一つ目のかごにだけ、棚番号 B2 を入れたいと思います。",
+          "speech": "一つ目のかごにだけ、棚番号ビーツーを入れたいと思います。"
         },
         {
-          "say": "同じクラスから、もう一つ作ります。",
-          "part": {
-            "line": 4,
-            "text": "new ReturnBasket()"
-          },
-          "type": [4]
+          "say": "二つ目のかごは、空のままにしておきます。"
+        },
+        {
+          "say": "かごごとの一覧は、どう用意すればよいでしょうか。"
         }
       ]
     },
     {
       "id": "initialize-per-basket",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "かごごとの空配列",
+      "motion": "local:baskets-own-array",
       "sources": [
         {
           "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
@@ -77,62 +57,39 @@
         {
           "ref": "SRC-mdn-js-array-push",
           "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "A field declaration creates a public writeable property on a class:"
         }
       ],
-      "code": [
-        "class ReturnBasket {",
-        "  shelfCodes: string[] = [];",
-        "}",
-        "const first = new ReturnBasket();",
-        "const second = new ReturnBasket();",
-        "first.shelfCodes.push(\"B2\");"
-      ],
-      "show": [0, 1, 2, 3, 4],
-      "panel": {
-        "kind": "values",
-        "items": ["first.shelfCodes", "second.shelfCodes"]
-      },
       "beats": [
         {
-          "say": "棚番号の一覧の初期値は、空の配列です。",
-          "part": {
-            "line": 1,
-            "text": "= []"
-          }
+          "say": "コードでは、かごは ReturnBasket クラスです。",
+          "speech": "コードでは、かごはリターンバスケットクラスです。"
         },
         {
-          "say": "一つ目を作ると、first に空の一覧ができます。",
-          "speech": "一つ目を作ると、ファーストに空の一覧ができます。",
-          "part": {
-            "line": 3,
-            "text": "first"
-          },
-          "set": {
-            "first.shelfCodes": "[]"
-          }
+          "say": "一覧 shelfCodes の初期値に、空の配列を書きます。",
+          "speech": "一覧シェルフコーズの初期値に、空の配列を書きます。"
         },
         {
-          "say": "二つ目を作ると、second にも空の一覧ができます。",
-          "speech": "二つ目を作ると、セカンドにも空の一覧ができます。",
-          "part": {
-            "line": 4,
-            "text": "second"
-          },
-          "set": {
-            "second.shelfCodes": "[]"
-          }
+          "say": "一つ目を作ると、first に空の配列ができます。",
+          "speech": "一つ目を作ると、ファーストに空の配列ができます。"
         },
         {
-          "say": "B2 を、一つ目のかごの配列に足します。",
-          "speech": "ビーにを、ひとつめのかごの配列に足します。",
-          "part": {
-            "line": 5,
-            "text": "first.shelfCodes"
-          },
-          "type": [5],
-          "set": {
-            "first.shelfCodes": "[\"B2\"]"
-          }
+          "say": "二つ目を作るときも、もう一度、空の配列を用意します。"
+        },
+        {
+          "say": "second の配列は、first の配列とは別のものです。",
+          "speech": "セカンドの配列は、ファーストの配列とは別のものです。"
+        },
+        {
+          "say": "B2 を、first の配列に足します。",
+          "speech": "ビーツーを、ファーストの配列に足します。"
+        },
+        {
+          "say": "second の配列は、空のままです。",
+          "speech": "セカンドの配列は、空のままです。"
         }
       ]
     },
@@ -206,7 +163,7 @@
         },
         {
           "say": "A は、一つ目の一覧なので、B2 が入っています。",
-          "speech": "エーは、一つ目の一覧なので、ビーにが入っています。",
+          "speech": "エーは、一つ目の一覧なので、ビーツーが入っています。",
           "focus": [6],
           "mark": [
             {
@@ -228,7 +185,7 @@
         },
         {
           "say": "C は、B2 が入った配列を、その場で作っています。",
-          "speech": "シーは、ビーにが入った配列を、その場で作っています。",
+          "speech": "シーは、ビーツーが入った配列を、その場で作っています。",
           "focus": [8],
           "mark": [
             {
@@ -238,70 +195,10 @@
           ]
         }
       ]
-    },
-    {
-      "id": "compare-baskets",
-      "kind": "code",
-      "role": "apply",
-      "title": "追加のあとで見比べる",
-      "sources": [
-        {
-          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
-          "quote": "初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
-        },
-        {
-          "ref": "SRC-mdn-js-array-push",
-          "quote": "push() メソッドは変更メソッドです。これは、 this の長さとコンテンツを変更します。"
-        }
-      ],
-      "code": [
-        "const first = new ReturnBasket();",
-        "const second = new ReturnBasket();",
-        "first.shelfCodes.push(\"B2\");",
-        "first.shelfCodes;",
-        "second.shelfCodes;"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["first.shelfCodes", "second.shelfCodes"]
-      },
-      "beats": [
-        {
-          "say": "B2 を足したあとの二つの一覧を読みます。",
-          "speech": "ビーにを足したあとの、二つの一覧を読みます。",
-          "part": {
-            "line": 2,
-            "text": ".push(\"B2\")"
-          }
-        },
-        {
-          "say": "first の一覧には、B2 が一件入っています。",
-          "speech": "ファーストの一覧には、ビーにがいっけん入っています。",
-          "part": {
-            "line": 3,
-            "text": "first.shelfCodes"
-          },
-          "set": {
-            "first.shelfCodes": "[\"B2\"]"
-          }
-        },
-        {
-          "say": "second の一覧は、空のままです。",
-          "speech": "セカンドの一覧は、空のままです。",
-          "part": {
-            "line": 4,
-            "text": "second.shelfCodes"
-          },
-          "set": {
-            "second.shelfCodes": "[]"
-          }
-        }
-      ]
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "5dc0cfe05839b9d5b974df2a2a1546c994b46b380b171eacf7e48a5810fccf8c"
+    "sayHash": "988f0ba46047363583d04f9267942a5317c6b583fec652a5bc3ca122c805c7f3"
   }
 }
