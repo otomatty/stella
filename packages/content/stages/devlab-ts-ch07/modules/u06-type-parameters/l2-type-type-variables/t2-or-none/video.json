@@ -63,12 +63,12 @@
           "quote": "It is worth noting that type aliases can also be generic."
         },
         {
-          "ref": "SRC-typescriptbook-generics-type-variables",
-          "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "type OrNull<Type> = Type | null;"
         },
         {
-          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
-          "quote": "type NumberOrNull = number | null;"
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Later on, when we refer to Box, we have to give a type argument in place of Type."
         }
       ],
       "beats": [
