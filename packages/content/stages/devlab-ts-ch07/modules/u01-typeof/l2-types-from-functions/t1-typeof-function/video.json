@@ -1,0 +1,243 @@
+{
+  "schema": 2,
+  "summary": [
+    "typeof に関数の名前を書くと関数の型になる",
+    "Lender は lendBook と同じ形の関数の型",
+    "同じ形の関数を stub に入れられる"
+  ],
+  "brief": {
+    "goal": "type Lender = typeof lendBook と書き、lendBook(bookId: number, days: number): string と同じ形の関数を const stub: Lender = … に入れられる。",
+    "stuck": "関数の型を使いたいとき、引数と戻り値の型を手で書き写してしまう。lendBook を型の位置に直接書くとコンパイルエラーになる。",
+    "points": ["typeof に関数の名前を書くと、その関数と同じ形の型を作れます。"],
+    "leaveOut": [
+      "ReturnType と Parameters",
+      "関数の型を手で書く書き方 (型エイリアスの関数型)",
+      "オーバーロード関数の型"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "lend-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "貸出の関数と同じ形を用意したい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-type-declaration",
+          "quote": "関数の型の宣言とは、関数の実装を示さずに、関数のインターフェースを定義することです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "貸出の窓口に、本を貸し出す関数があります。"
+        },
+        {
+          "say": "この関数は、本の番号と日数を受け取り、控えの文字を返します。",
+          "speech": "この関数は、本の番号とにっすうを受け取り、控えの文字を返します。"
+        },
+        {
+          "say": "この関数と同じ形の関数を、別の場所で差し替えたいと思います。"
+        },
+        {
+          "say": "引数と戻り値の型を書き写さずに、型にするには、どう書けばよいでしょうか。",
+          "speech": "ひきすうともどりちの型を書き写さずに、型にするには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:lend-story"
+    },
+    {
+      "id": "typeof-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "typeof で関数の型を作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+          "quote": "To refer to the type that the value f has, we use typeof:"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-type-declaration",
+          "quote": "関数の型宣言は、型エイリアスを用います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-type-declaration",
+          "quote": "定義した関数の型宣言は、アロー関数の型注釈に使えます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、貸出の関数は lendBook です。",
+          "speech": "コードでは、貸出の関数は レンドブック です。"
+        },
+        {
+          "say": "引数の型は二つで、戻り値の型は string です。",
+          "speech": "ひきすうの型は二つで、もどりちの型は ストリング です。"
+        },
+        {
+          "say": "型の位置で、typeof のあとに lendBook を書きます。",
+          "speech": "型の位置で、タイプオブ のあとに レンドブック を書きます。"
+        },
+        {
+          "say": "取り出した関数の型に、Lender と名前を付けます。",
+          "speech": "取り出した関数の型に、レンダー と名前を付けます。"
+        },
+        {
+          "say": "stub の型に、Lender を書きます。",
+          "speech": "スタブ の型に、レンダー を書きます。"
+        },
+        {
+          "say": "Lender と同じ形の関数を、stub に入れられます。",
+          "speech": "レンダー と同じ形の関数を、スタブ に入れられます。"
+        }
+      ],
+      "motion": "local:typeof-how"
+    },
+    {
+      "id": "typeof-check",
+      "kind": "motion",
+      "role": "explain",
+      "title": "stub を呼んで確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-function-type-declaration",
+          "quote": "定義した関数の型宣言は、アロー関数の型注釈に使えます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "stub を、七番と十四日で呼びます。",
+          "speech": "スタブ を、七番と十四日で呼びます。"
+        },
+        {
+          "say": "返る値は、仮の控えの文字です。"
+        },
+        {
+          "say": "型を書き写さずに、同じ形の関数を用意できました。"
+        }
+      ],
+      "motion": "local:typeof-check"
+    },
+    {
+      "id": "choose-typeof-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "関数の型を作る書き方を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+          "quote": "To refer to the type that the value f has, we use typeof:"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+          "quote": "'f' refers to a value, but is being used as a type here. Did you mean 'typeof f'?"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+          "quote": "it’s only legal to use typeof on identifiers (i.e. variable names) or their properties."
+        }
+      ],
+      "code": [
+        "function lendBook(bookId: number, days: number): string {",
+        "  return bookId + \"番 \" + days + \"日\";",
+        "}",
+        "// A",
+        "type Lender = lendBook;",
+        "// B",
+        "type Lender = typeof lendBook();",
+        "// C",
+        "type Lender = typeof lendBook;"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "lendBook と同じ形の関数の型 Lender は、どれで作れるでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8],
+          "speech": "レンドブック と同じ形の関数の型 レンダー は、どれで作れるでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "choose-typeof-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "関数の型を作る書き方の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+          "quote": "To refer to the type that the value f has, we use typeof:"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+          "quote": "'f' refers to a value, but is being used as a type here. Did you mean 'typeof f'?"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-typeof-types-20261201",
+          "quote": "it’s only legal to use typeof on identifiers (i.e. variable names) or their properties."
+        }
+      ],
+      "code": [
+        "function lendBook(bookId: number, days: number): string {",
+        "  return bookId + \"番 \" + days + \"日\";",
+        "}",
+        "// A",
+        "type Lender = lendBook;",
+        "// B",
+        "type Lender = typeof lendBook();",
+        "// C",
+        "type Lender = typeof lendBook;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、値の名前を型の位置に書いているので、コンパイルエラーになります。",
+          "speech": "エーは、値の名前を型の位置に書いているので、コンパイルエラーになります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、typeof に呼び出しを書くので、コンパイルエラーになります。",
+          "speech": "ビーは、タイプオブ に呼び出しを書くので、コンパイルエラーになります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、lendBook の型を取り出して、Lender と名前を付けます。",
+          "speech": "シーは、レンドブック の型を取り出して、レンダー と名前を付けます。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

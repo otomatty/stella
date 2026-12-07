@@ -1,0 +1,202 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "type DeskHours = (typeof DESK)[\"hours\"] と書き、受付表 DESK の hours の部分だけの型 { open: number; close: number } を作って、関数の引数の型に使える。",
+    "stuck": "typeof DESK では受付表全体の型になるので、hours の部分だけの型をどう取り出すか分からない。",
+    "points": ["(typeof 値)[\"プロパティ名\"] と書くと、その項目の部分だけの型を取り出せます。"],
+    "leaveOut": ["keyof との組み合わせ", "配列の [number]", "入れ子の 2 段目以降の取り出し"]
+  },
+  "summary": [
+    "typeof で、値の型を取る",
+    "角かっこに hours を書くと、その部分の型になる",
+    "取り出した型を、引数の型に使える"
+  ],
+  "scenes": [
+    {
+      "id": "desk-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "開館時間の型がほしい",
+      "motion": "local:desk-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "TypeScriptのインデックスアクセス型(indexed access type)は、プロパティの型や配列要素の型を参照する方法を提供します。"
+        }
+      ],
+      "beats": [
+        { "say": "受付の机に、受付表があります。" },
+        { "say": "受付表には、開館時間の項目があります。" },
+        { "say": "開館時間の部分だけを受け取る関数の、引数の型を作りたいと思います。" },
+        { "say": "大きな値の中の一つの項目の型だけを取り出すには、どう書けばよいでしょうか。" }
+      ]
+    },
+    {
+      "id": "desk-type",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "hours の型を取り出す",
+      "motion": "local:desk-type",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "オブジェクト型[\"プロパティ名\"];"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "typeof型演算子と組み合わせると、配列の値から要素の型を導くこともできます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、受付表は定数 DESK です。",
+          "speech": "コードでは、受付表は定数デスクです。"
+        },
+        {
+          "say": "まず、typeof DESK で、受付表全体の型を取ります。",
+          "speech": "まず、タイプオブ デスクで、受付表全体の型を取ります。"
+        },
+        {
+          "say": "続けて、角かっこに、プロパティ名の hours を文字列で書きます。",
+          "speech": "続けて、角かっこに、プロパティ名のアワーズを文字列で書きます。"
+        },
+        {
+          "say": "取り出した型に、DeskHours と名前を付けます。",
+          "speech": "取り出した型に、デスクアワーズと名前を付けます。"
+        }
+      ]
+    },
+    {
+      "id": "desk-check",
+      "kind": "motion",
+      "role": "explain",
+      "title": "取り出した型を引数に使う",
+      "motion": "local:desk-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "type Foo = A[\"foo\"];"
+        }
+      ],
+      "beats": [
+        {
+          "say": "この型を、引数 h の型に使います。",
+          "speech": "この型を、引数エイチの型に使います。"
+        },
+        {
+          "say": "呼ぶときは、DESK の hours の部分だけを渡します。",
+          "speech": "呼ぶときは、デスクのアワーズの部分だけを渡します。"
+        },
+        {
+          "say": "関数の中では、close の値を読みます。",
+          "speech": "関数の中では、クローズの値を読みます。"
+        },
+        { "say": "返る値は、十七です。" }
+      ]
+    },
+    {
+      "id": "choose-hours-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "hours の型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "インデックスアクセス型は、型に対してブラケット表記法を使います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "type Foo = A[\"foo\"];"
+        }
+      ],
+      "code": [
+        "const DESK = { place: \"中央\", hours: { open: 9, close: 17 }, staff: 2 };",
+        "// A",
+        "type DeskHours = typeof DESK;",
+        "// B",
+        "type DeskHours = DESK[\"hours\"];",
+        "// C",
+        "type DeskHours = (typeof DESK)[\"hours\"];"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "hours の部分だけの型は、どれでしょうか。",
+          "speech": "アワーズの部分だけの型は、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-hours-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "hours の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "インデックスアクセス型は、型に対してブラケット表記法を使います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "type Foo = A[\"foo\"];"
+        }
+      ],
+      "code": [
+        "const DESK = { place: \"中央\", hours: { open: 9, close: 17 }, staff: 2 };",
+        "// A",
+        "type DeskHours = typeof DESK;",
+        "// B",
+        "type DeskHours = DESK[\"hours\"];",
+        "// C",
+        "type DeskHours = (typeof DESK)[\"hours\"];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [5, 6],
+          "mark": [{ "line": 6, "kind": "check" }]
+        },
+        {
+          "say": "A は、受付表全体の型です。",
+          "focus": [1, 2],
+          "mark": [{ "line": 2, "kind": "cross" }]
+        },
+        {
+          "say": "B は、型ではなく、値の DESK に角かっこを付けています。",
+          "speech": "ビーは、型ではなく、値のデスクに角かっこを付けています。",
+          "focus": [3, 4],
+          "mark": [{ "line": 4, "kind": "cross" }]
+        },
+        {
+          "say": "C は、DESK の型の、hours の部分です。",
+          "speech": "シーは、デスクの型の、アワーズの部分です。",
+          "focus": [5, 6],
+          "mark": [{ "line": 6, "kind": "check" }]
+        }
+      ]
+    }
+  ]
+}
