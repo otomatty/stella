@@ -10,9 +10,9 @@
   "scenes": [
     {
       "id": "west-desk-inputs",
-      "kind": "code",
+      "kind": "motion",
       "role": "example",
-      "title": "西棟の端末で棚番号を変える",
+      "title": "棟を渡して棚札を作る",
       "sources": [
         {
           "ref": "SRC-mdn-js-closures-20261205",
@@ -23,40 +23,22 @@
           "quote": "The instance of displayName maintains a reference to its lexical environment, within which the variable name exists. For this reason, when myFunc is invoked, the variable name remains available for use, and \"Mozilla\" is passed to console.log."
         }
       ],
-      "code": [
-        "const west = makeShelfStamp(\"西\");",
-        "console.log(west(3));",
-        "console.log(west(8));"
-      ],
-      "show": [],
       "beats": [
         {
-          "say": "西棟の端末を開くときに、棟を渡します。",
-          "part": {
-            "line": 0,
-            "text": "\"西\""
-          },
-          "type": [0]
+          "say": "西棟の端末で、棚札を作ります。"
         },
         {
-          "say": "最初の印刷では、棚番号の 3 を渡します。",
-          "speech": "最初の印刷では、棚番号のさんを渡します。",
-          "part": {
-            "line": 1,
-            "text": "3"
-          },
-          "type": [1]
+          "say": "棚札には、棟と棚番号を並べます。"
         },
         {
-          "say": "棚番号が 8 に変わっても、どこから西を読めるでしょうか。",
-          "speech": "棚番号がはちに変わっても、どこから西を読めるでしょうか。",
-          "part": {
-            "line": 2,
-            "text": "8"
-          },
-          "type": [2]
+          "say": "棟は最初に 1 回だけ渡し、あとは棚番号だけを渡したいと思います。",
+          "speech": "棟は最初に一回だけ渡し、あとは棚番号だけを渡したいと思います。"
+        },
+        {
+          "say": "棚番号だけを受け取る関数は、どこから西を読めばよいでしょうか。"
         }
-      ]
+      ],
+      "motion": "local:shelf-label-story"
     },
     {
       "id": "read-outer-wing",
@@ -79,7 +61,7 @@
       ],
       "beats": [
         {
-          "say": "棟は外側の関数を呼ぶときに渡します。"
+          "say": "コードでは、棟は外側の関数を呼ぶときに渡します。"
         },
         {
           "say": "外側の引数 wing に西が入ります。",
@@ -309,9 +291,5 @@
       ],
       "motion": "local:stamp-again"
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "bbfd34f3ce4af2c54f44ec6a361257cf1449e153363d2160367454e54d9e4ead"
-  }
+  ]
 }
