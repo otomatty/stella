@@ -148,8 +148,8 @@
       "title": "期限で残す条件の答え",
       "sources": [
         {
-          "ref": "SRC-mdn-js-array-filter",
-          "quote": "filter() は Array インスタンスのメソッドで、指定された配列の中から指定された関数で実装されているテストに合格した要素だけを抽出したシャローコピーを作成します。"
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Greater than or equal (>=)\tReturns true if the left operand is greater than or equal to the right operand."
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
