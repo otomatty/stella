@@ -2,7 +2,7 @@
   "schema": 2,
   "summary": [
     "Partial は全項目を省略できる型にする",
-    "引数の型を Partial<SeatPlan> と書く",
+    "引数の型は、SeatPlan を Partial で包む",
     "後ろの patch が標準の設定を上書きする"
   ],
   "brief": {
