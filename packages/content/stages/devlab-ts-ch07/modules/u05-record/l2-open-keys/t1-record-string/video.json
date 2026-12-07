@@ -59,8 +59,8 @@
       "motion": "local:same-shape",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
-          "quote": "キーがstringで値がnumberのインデックス型を定義する。"
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "フィールド名の表現部分が[K: string]です。このKの部分は型変数です。任意の型変数名にできます。Kやkeyにするのが一般的です。stringの部分はフィールド名の型を表します。"
         },
         {
           "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
