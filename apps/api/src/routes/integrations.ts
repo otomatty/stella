@@ -104,7 +104,9 @@ integrationsRoute.put(
         continue;
       }
       const peerName = typeof row.peerName === "string" ? row.peerName.trim() : row.peerName;
+      const { hidden } = row;
       if (
+        (hidden !== undefined && typeof hidden !== "boolean") ||
         (peerName !== undefined &&
           peerName !== null &&
           (typeof peerName !== "string" ||
@@ -198,6 +200,7 @@ integrationsRoute.put(
         statement: addGroupMemberStatement(c.env.DB, group.id, id, {
           externalId: row.externalId === undefined ? undefined : externalId,
           peerName,
+          hidden,
         }),
       });
       results.push({

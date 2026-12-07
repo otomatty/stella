@@ -21,6 +21,7 @@ import {
   deleteAdminGroup,
   patchAdminGroupMembers,
   replaceGroupStages,
+  setGroupMemberHidden,
   setGroupPeerName,
 } from "../lib/groups.js";
 import { readGroupProgress } from "../lib/integration-read.js";
@@ -163,6 +164,7 @@ adminGroupsRoute.get(`${ROOT}/:id`, async (c) => {
         avatarUrl: profiles.avatarUrl,
         email: profiles.email,
         peerName: groupMembers.peerName,
+        hidden: groupMembers.hidden,
         externalId: groupMembers.externalId,
         joinedAt: groupMembers.joinedAt,
       })
@@ -255,10 +257,20 @@ adminGroupsRoute.patch(`${ROOT}/:id/members/:profileId`, async (c) => {
   const db = c.get("db");
   const id = c.req.param("id");
   const profileId = c.req.param("profileId");
-  const body = await readBody(c);
-  const peerName = body.peerName === null ? null : readName(body.peerName, 50, "呼び名");
-  await setGroupPeerName(db, id, profileId, peerName);
-  await auditGroup(c, "group_peer_name_update", id, { profileId, cleared: peerName === null });
+  const { peerName: name, hidden } = await readBody(c);
+  if (hidden !== undefined && typeof hidden !== "boolean")
+    throw new ApiError("hidden は真偽値で指定してください", 400);
+  const peerName = name === undefined || name === null ? name : readName(name, 50, "呼び名");
+  if (hidden !== undefined) {
+    const changed = await setGroupMemberHidden(db, id, profileId, hidden, peerName);
+    if (changed) await auditGroup(c, "group_member_hidden_update", id, { profileId, hidden });
+  } else if (peerName !== undefined) {
+    await setGroupPeerName(db, id, profileId, peerName);
+  } else {
+    throw new ApiError("変更内容を指定してください", 400);
+  }
+  if (peerName !== undefined)
+    await auditGroup(c, "group_peer_name_update", id, { profileId, cleared: peerName === null });
   return c.json({ ok: true });
 });
 

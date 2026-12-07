@@ -21,6 +21,7 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
   const [attempt, setAttempt] = useState(0);
   const [tab, setTab] = useState("overview");
   const [progressVersion, setProgressVersion] = useState(0);
+  const [weeklyGoalRefreshKey, setWeeklyGoalRefreshKey] = useState(0);
   const [stagesOpened, setStagesOpened] = useState(false);
   const [membersOpened, setMembersOpened] = useState(false);
   const [reflectionsOpened, setReflectionsOpened] = useState(false);
@@ -79,7 +80,7 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
       <PageHeader title={group.name} back={back} eyebrow={<GroupKind group={group} />} />
       {!editable && (
         <Notice tone="info" className="mb-4">
-          メンバーとステージは連携元のアプリで管理しています
+          メンバーの追加・削除とステージ設定は連携元のアプリで管理しています
         </Notice>
       )}
       <Tabs
@@ -112,6 +113,7 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
           <GroupOverview
             group={group}
             request={request}
+            weeklyGoalRefreshKey={weeklyGoalRefreshKey}
             onChange={(changes) =>
               setDetail(
                 (current) =>
@@ -150,6 +152,18 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
                     },
                 )
               }
+              onHiddenChanged={(id, hidden) => {
+                setDetail(
+                  (current) =>
+                    current && {
+                      ...current,
+                      members: current.members.map((member) =>
+                        member.id === id ? { ...member, hidden } : member,
+                      ),
+                    },
+                );
+                setWeeklyGoalRefreshKey((key) => key + 1);
+              }}
             />
           )}
         </TabsContent>

@@ -52,6 +52,7 @@ groupsRoute.get("/api/groups/mine", async (c) => {
     join profiles p on p.id = m.profile_id
     where mine.profile_id = ${caller.id} and (g.share_progress = 1 or g.share_activity = 1)
       and p.disabled = 0 and ${learnerOnly(sql`p.id`)}
+      and (m.hidden = 0 or p.id = mine.profile_id)
     group by g.id
     order by g.name, g.id
   `);
@@ -282,6 +283,7 @@ groupsRoute.get("/api/groups/:id/peers", async (c) => {
       join group_members m on m.group_id = g.id
       join profiles p on p.id = m.profile_id
       where p.disabled = 0 and ${learnerOnly(sql`p.id`)}
+        and (m.hidden = 0 or p.id = ${caller.id})
       order by name, p.id
       limit 200
     ), published_stages as (

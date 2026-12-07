@@ -2152,6 +2152,7 @@ export const groupMembers = sqliteTable(
       .references(() => profiles.id, { onDelete: "cascade" }),
     externalId: text("external_id"),
     peerName: text("peer_name"),
+    hidden: integer("hidden", { mode: "boolean" }).notNull().default(false),
     joinedAt: tsNow("joined_at"),
   },
   (t) => [
@@ -2159,6 +2160,7 @@ export const groupMembers = sqliteTable(
     index("group_members_profile").on(t.profileId),
     uniqueIndex("group_members_external_unique").on(t.groupId, t.externalId),
     check("group_members_peer_name_check", sql`length(${t.peerName}) BETWEEN 1 AND 50`),
+    check("group_members_hidden_check", sql`${t.hidden} IN (0, 1)`),
   ],
 );
 

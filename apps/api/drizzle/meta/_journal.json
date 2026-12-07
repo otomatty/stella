@@ -806,6 +806,13 @@
       "when": 1795046400033,
       "tag": "0117_placement_tests",
       "breakpoints": true
+    },
+    {
+      "idx": 116,
+      "version": "6",
+      "when": 1795046400034,
+      "tag": "0118_group_member_hidden",
+      "breakpoints": true
     }
   ]
 }

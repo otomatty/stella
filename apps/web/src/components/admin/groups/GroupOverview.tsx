@@ -46,11 +46,13 @@ type GroupChanges = Partial<Pick<GroupSummary, "name" | ShareField>>;
 export function GroupOverview({
   group,
   request,
+  weeklyGoalRefreshKey,
   onChange,
   onDelete,
 }: {
   group: GroupSummary;
   request: GroupRequest;
+  weeklyGoalRefreshKey?: number;
   onChange: (changes: GroupChanges) => void;
   onDelete: () => Promise<void>;
 }) {
@@ -226,7 +228,7 @@ export function GroupOverview({
             </div>
           );
         })}
-        <GroupWeeklyGoalAdmin key={group.id} request={request} />
+        <GroupWeeklyGoalAdmin key={group.id} request={request} refreshKey={weeklyGoalRefreshKey} />
         {group.kind === "admin" && (
           <Dialog
             open={dialog === "delete"}

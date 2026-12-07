@@ -136,6 +136,7 @@ function timelineEvents(
       join group_members m on m.group_id = g.id
       join profiles p on p.id = m.profile_id
       where p.disabled = 0 and p.hide_group_activity = 0 and ${learnerOnly(sql`p.id`)}
+        and (m.hidden = 0 or p.id = ${viewerId})
         ${targetId === undefined ? sql`` : sql`and p.id = ${targetId}`}
     ), published_stages as (
       select s.id, s.title, s.color, s.thumbnail_path,
@@ -195,7 +196,7 @@ async function eventReactions(db: Db, groupId: string, viewerId: string, events:
       and r.ref = json_extract(requested.value, '$[2]')
     join group_members m on m.group_id = r.group_id and m.profile_id = r.from_profile_id
     join profiles p on p.id = m.profile_id and p.disabled = 0
-    where ${learnerOnly(sql`p.id`)}
+    where ${learnerOnly(sql`p.id`)} and (m.hidden = 0 or p.id = ${viewerId})
     order by r.created_at, r.rowid
   `);
   for (const row of rows) {

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { formatGoalWeek, goalProgressPercent, isWeeklyGoalTarget } from "./group-weekly-goal";
+import {
+  createGoalResponseGate,
+  formatGoalWeek,
+  goalProgressPercent,
+  isWeeklyGoalTarget,
+} from "./group-weekly-goal";
 
 describe("formatGoalWeek", () => {
   it.each([
@@ -28,5 +33,41 @@ describe("isWeeklyGoalTarget", () => {
 
   it.each([0, 1001, 1.5, Number.NaN])("%s 件を受け付けない", (target) => {
     expect(isWeeklyGoalTarget(target)).toBe(false);
+  });
+});
+
+describe("createGoalResponseGate", () => {
+  it("新しい応答の後に届いた古い応答は捨てる", () => {
+    const gate = createGoalResponseGate();
+    const first = gate.start();
+    const second = gate.start();
+    expect(gate.accept(second)).toBe(true);
+    expect(gate.accept(first)).toBe(false);
+  });
+
+  it("取り直しが失敗しても、前に始めた最初の読み込みの成功は反映する", () => {
+    const gate = createGoalResponseGate();
+    const initial = gate.start();
+    const refresh = gate.start();
+    expect(gate.acceptFailure(refresh)).toBe(true);
+    expect(gate.accept(initial)).toBe(true);
+  });
+
+  it("新しい取得が成功した後では、古い取得の失敗を表示しない", () => {
+    const gate = createGoalResponseGate();
+    const first = gate.start();
+    const second = gate.start();
+    expect(gate.accept(second)).toBe(true);
+    expect(gate.acceptFailure(first)).toBe(false);
+  });
+
+  it("保存の成功後は、保存より前に始まった取得を捨て、後に始まった取得は反映する", () => {
+    const gate = createGoalResponseGate();
+    const before = gate.start();
+    gate.acceptSave();
+    expect(gate.accept(before)).toBe(false);
+    expect(gate.acceptFailure(before)).toBe(false);
+    const after = gate.start();
+    expect(gate.accept(after)).toBe(true);
   });
 });

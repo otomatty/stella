@@ -22,6 +22,7 @@ export interface GroupMember {
   avatarUrl: string | null;
   email: string | null;
   peerName: string | null;
+  hidden: boolean;
   externalId: string | null;
   joinedAt: string;
 }
