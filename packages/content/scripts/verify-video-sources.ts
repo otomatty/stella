@@ -153,6 +153,7 @@ export async function verifyVideoSources(
   const key = process.env.GEMINI_API_KEY;
   const totalUsage = readUsage();
   let usageCalls = 0;
+  let usageSucceeded = 0;
   const judge =
     options.judge ??
     (key
@@ -160,6 +161,7 @@ export async function verifyVideoSources(
           const thinking = process.env.VIDEO_POLISH_THINKING ?? "low";
           if (!["minimal", "low", "medium", "high"].includes(thinking))
             throw new Error("VIDEO_POLISH_THINKING が不正です");
+          usageCalls += 1;
           const response = await generate(
             model,
             key,
@@ -170,7 +172,7 @@ export async function verifyVideoSources(
             supportResponseSchema,
             request.images,
           );
-          usageCalls += 1;
+          usageSucceeded += 1;
           for (const field of USAGE_FIELDS) totalUsage[field] += response.usage[field];
           return response.rawResponse;
         }
@@ -246,7 +248,14 @@ export async function verifyVideoSources(
         writeQuoteChecks(recordFile, checks);
       }
   } finally {
-    if (usageCalls > 0) log(`AI の判定 ${usageCalls} 回: ${formatUsage(model, totalUsage)}`);
+    if (usageCalls > 0) {
+      const failures = usageCalls - usageSucceeded;
+      const label =
+        failures > 0
+          ? `${usageCalls} 回 (うち失敗 ${failures} 回。使用量は成功したぶんだけ)`
+          : `${usageCalls} 回`;
+      log(`AI の判定 ${label}: ${formatUsage(model, totalUsage)}`);
+    }
   }
   return failed ? 1 : 0;
 }
