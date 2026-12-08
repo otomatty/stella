@@ -1,30 +1,24 @@
 /**
  * スキルツリーの星座レイアウト — 純関数。React も DOM も知らない (単体で試せる)。
  *
- * ## 決めたレイアウト: 本土は「枝の腕」、島は錨のそば
+ * ## 決めたレイアウト: 本土も島も星座の折れ線
  *
- * 本土 (島でないカテゴリ) は、入口を根にした 1 本の木なら **枝の腕** で置く。
- * 線 1 本の長さは `BRANCH_STEP`。子は部分木の星が多い順 (同数は表示名、さらに id)
- * に並び、根の子は扇状に開く。その先の一人っ子は、直前の枝分かれから数えた歩数
- * `run` が `STRAIGHT` 以上のときだけ `CURL` だけ折れ、枝分かれは `SPLIT` で開く。
+ * 入口を根にした木を、星の id のハッシュで長さと曲がり角を不揃いにした折れ線でつなぐ。
+ * 根と枝分かれからは子ごとに本筋を作り、左右の枝は外側へ丸まる。一人っ子は本筋を
+ * 引き継ぎ、深さに応じて向きを鉤にまとめる。兄弟は表示名、同名なら id で並べるので、
+ * 霧が晴れて枝の先に星が増えても、部分木の大きさで手前の枝が入れ替わらない。
  * 画面の y は下向きなので、正の角は時計回り。乱数も現在時刻も使わない。
  *
- * 角度の組は GAP {90, 110, 130, 150, 180}°、SPLIT {40, 50, 60}°、
- * CURL {20, 30, 40}°、STRAIGHT {0, 1} の順で全部試し、星が `BRANCH_MIN_DIST`
- * 以上離れ、線分が端点以外で交差しない候補だけ残す。スコアは根からいちばん遠い
- * 星までの距離 R に、根と全星の重心のずれ off の 0.8 倍を足したもの。最小の組を
- * 採り、同点は列挙の先を採る。
- *
- * 次のどれかなら枝の腕は使わず、従来の放射 (`layoutCluster`。深さ = 半径、
+ * 星と線の間隔を保って置けない本土は、長さ `BRANCH_STEP` の線でつなぐ枝の腕を試す。
+ * 角度の組ごとに星の間隔と線の交差を確かめ、根から最も遠い星までの距離と、
+ * 根から重心までの距離の 0.8 倍の和が最小の組を採る。同点は列挙の先を採る。
+ * 木が組めないか、枝の腕でも置けないときは放射 (`layoutCluster`。深さ = 半径、
  * カテゴリ = 扇) に戻す。
- * - 星団の中に親を持たない星がちょうど 1 つでない。
- * - 同じステージの複製がある (id が重複する)。
- * - 上の条件を満たす角度の組が 1 つも無い。
  *
  * ## 島 — 錨にした星の外側
  *
- * `SKILL_MAP_ISLANDS` のカテゴリは本土の木に混ぜない。島の中は根から星座の折れ線でつなぐ。
- * 星の id のハッシュで線の長さと曲がり角を不揃いにし、深さに応じて向きを鉤にまとめる。
+ * `SKILL_MAP_ISLANDS` のカテゴリは本土の木に混ぜない。島の中も同じ星座の折れ線でつなぐ。
+ * 一本道の島は根で決めた本筋を最後まで引き継ぐ。
  * 先に置いた星は動かさないので、鎖の末尾に星を足しても手前の並びは変わらない。
  * 星と線の間隔を保って置けない島は放射 (余った角度は兄弟の間) に戻す。
  * 置き場所は島の根の親 (錨) で決める。
@@ -44,7 +38,7 @@
  *
  * ## 霧の星と幽霊ノードの置き場
  *
- * 枝の腕にならない入力は放射に戻る。どの線にも触れていない「霧より先」の星だけを
+ * 放射では、どの線にも触れていない「霧より先」の星だけを
  * 最外の深さの 1 つ先へ送る (前提の線が来ない星は深さ 0 になり、中心に居座って
  * しまうため)。見えている星の前提として参照されている星は、線に従って本来の深さに
  * 置く。
@@ -1113,20 +1107,34 @@ function distanceToSegment(point: { x: number; y: number }, edge: Segment): numb
   return Math.hypot(point.x - (edge.x1 + t * dx), point.y - (edge.y1 + t * dy));
 }
 
+interface ConstellationFrame {
+  dir: number;
+  ring: number;
+  hook: number;
+}
+
+/**
+ * 根と枝分かれで子ごとの本筋を作り、一本道ではその本筋を引き継ぐ。
+ * 兄弟を名前順にたどり、置いた星と線の間隔を保てる折れ線を選ぶ。
+ */
 function layoutConstellation(nodes: SkillMapStageNode[]): RadialLayout | null {
   const tree = branchTreeOf(nodes);
   if (!tree) return null;
 
   const { childrenOf } = tree;
   const root: DraftStar = { node: tree.root, x: 0, y: 0, dir: 0, curl: 1, run: null, ring: 0 };
-  const hook = hash01(root.node.id, 7) < 0.5 ? -1 : 1;
   const placed = [root];
   const edges: Segment[] = [];
 
-  function placeChild(parent: DraftStar, child: SkillMapStageNode, base: number): DraftStar | null {
+  function placeChild(
+    parent: DraftStar,
+    child: SkillMapStageNode,
+    base: number,
+    frame: ConstellationFrame,
+  ): DraftStar | null {
     const mag = MIN_TURN + hash01(child.id, 1) * (MAX_TURN - MIN_TURN);
     const len = MIN_LEN + hash01(child.id, 2) * (MAX_LEN - MIN_LEN);
-    const target = Math.min(parent.ring * BEND, BEND_MAX) * hook;
+    const target = frame.dir + Math.min((parent.ring - frame.ring) * BEND, BEND_MAX) * frame.hook;
     const rel = wrapAngle(base - target);
     let sign = hash01(child.id, 3) < 0.5 ? -1 : 1;
     if (Math.abs(rel) > DRIFT) sign = rel > 0 ? -1 : 1;
@@ -1184,13 +1192,26 @@ function layoutConstellation(nodes: SkillMapStageNode[]): RadialLayout | null {
     return null;
   }
 
-  function placeChildren(parent: DraftStar): boolean {
+  function placeChildren(parent: DraftStar, parentFrame?: ConstellationFrame): boolean {
     const children = childrenOf.get(parent.node.id) ?? [];
+    children.sort(
+      (a, b) => sortKeyOf(a).localeCompare(sortKeyOf(b), "ja") || a.id.localeCompare(b.id),
+    );
     const middle = (children.length - 1) / 2;
     const split = parent.ring === 0 ? SPLIT * 1.6 : SPLIT;
     for (const [i, child] of children.entries()) {
-      const draft = placeChild(parent, child, parent.dir + (i - middle) * split);
-      if (!draft || !placeChildren(draft)) return false;
+      const base = parent.dir + (i - middle) * split;
+      const side = Math.sign(i - middle);
+      const frame =
+        children.length === 1 && parentFrame
+          ? parentFrame
+          : {
+              dir: base,
+              ring: parent.ring,
+              hook: side || (hash01(parent.node.id, 7) < 0.5 ? -1 : 1),
+            };
+      const draft = placeChild(parent, child, base, frame);
+      if (!draft || !placeChildren(draft, frame)) return false;
     }
     return true;
   }
@@ -1806,7 +1827,7 @@ function packBoard(main: RadialLayout, islands: readonly IslandPlaced[]): Radial
 }
 
 /**
- * 盤面全体を組み立てる: 本土 (枝の腕、または放射) + 錨のそばの島。
+ * 盤面全体を組み立てる: 本土 (星座、枝の腕、または放射) + 錨のそばの島。
  *
  * 放射に戻り、島も回転も無いときは、放射の結果をそのまま返す。
  */
@@ -1828,13 +1849,13 @@ export function layoutRadialSkillTree(
     }
   }
 
-  const branched = layoutBranch(mainlandNodes);
-  const main = branched ?? layoutCluster(mainlandNodes);
+  const treeLayout = layoutConstellation(mainlandNodes) ?? layoutBranch(mainlandNodes);
+  const main = treeLayout ?? layoutCluster(mainlandNodes);
   const keys = [...islandGroups.keys()].sort((a, b) => a.localeCompare(b, "ja"));
   const drafts = islandDrafts(keys, islandGroups);
   classifyIslands(drafts, main.nodes);
   if (!focus) {
-    if (!branched && keys.length === 0) return main;
+    if (!treeLayout && keys.length === 0) return main;
     return packBoard(main, layoutIslands(main, drafts));
   }
 
@@ -1842,7 +1863,7 @@ export function layoutRadialSkillTree(
     draft.nodes.some((node) => node.node.id === focus.activeStageId),
   );
   const oriented = orientMainland(main, focus.activeStageId, activeIsland, drafts, nodes);
-  if (!branched && keys.length === 0 && oriented.heading === "original") return main;
+  if (!treeLayout && keys.length === 0 && oriented.heading === "original") return main;
   return packBoard(
     oriented.main,
     layoutIslands(oriented.main, drafts, {

@@ -4,7 +4,6 @@ import type { SkillMapStageNode } from "@/lib/skill-map-api";
 
 import {
   BRANCH_MIN_DIST,
-  BRANCH_STEP,
   DEPTH_STEP,
   type LayoutFocus,
   MIN_SEPARATION,
@@ -771,7 +770,7 @@ describe("layoutRadialSkillTree", () => {
     expect(layout.bounds.maxX).toBeLessThan(layout.width);
   });
 
-  describe("枝の腕と、前提の星のそばの島", () => {
+  describe("星座の折れ線と、前提の星のそばの島", () => {
     /** 本番の現行の木 (18 ステージ + 島 13)。id・カテゴリ・線の親だけを写す。 */
     const currentCurriculum = (): SkillMapStageNode[] => {
       const rows: readonly (readonly [string, string, string?])[] = [
@@ -824,6 +823,13 @@ describe("layoutRadialSkillTree", () => {
     const mainlandOf = (layout: ReturnType<typeof layoutRadialSkillTree>) => {
       const islandKeys = new Set(layout.islands.map((island) => island.key));
       return layout.nodes.filter((n) => !islandKeys.has(n.sector));
+    };
+
+    const mainlandEdgesOf = (layout: ReturnType<typeof layoutRadialSkillTree>) => {
+      const mainlandIds = new Set(mainlandOf(layout).map((n) => n.instanceId));
+      return layout.edges.filter(
+        (edge) => mainlandIds.has(edge.fromId) && mainlandIds.has(edge.toId),
+      );
     };
 
     /** 端点を共有しない線分が途中で交わるか。 */
@@ -1006,7 +1012,7 @@ describe("layoutRadialSkillTree", () => {
       expect(layoutRadialSkillTree([...nodes].reverse())).toEqual(layout);
     });
 
-    it("本土は枝の腕になり、根が中心、ring 0 は本土に 1 つ", () => {
+    it("本土の星座は根が中心にあり、ring 0 は 1 つ", () => {
       const layout = layoutRadialSkillTree(currentCurriculum());
       const roots = mainlandOf(layout).filter((n) => n.ring === 0);
       expect(roots.map((n) => n.node.id)).toEqual(["dev-env-basics"]);
@@ -1014,17 +1020,14 @@ describe("layoutRadialSkillTree", () => {
       expect(roots[0]?.y).toBe(layout.centerY);
     });
 
-    it("本土の線は長さ 100 で交差せず、星は 85px 以上離れる", () => {
+    it("本土の線は 80〜135px で交差せず、星は 75px 以上離れる", () => {
       const layout = layoutRadialSkillTree(currentCurriculum());
-      const mainlandIds = new Set(mainlandOf(layout).map((n) => n.instanceId));
-      const edges = layout.edges.filter(
-        (edge) => mainlandIds.has(edge.fromId) && mainlandIds.has(edge.toId),
-      );
+      const edges = mainlandEdgesOf(layout);
       expect(edges.length).toBeGreaterThan(0);
       for (const edge of edges) {
-        const len = Math.hypot(edge.x2 - edge.x1, edge.y2 - edge.y1);
-        expect(len).toBeGreaterThanOrEqual(BRANCH_STEP - 1);
-        expect(len).toBeLessThanOrEqual(BRANCH_STEP + 1);
+        const len = edgeLength(edge);
+        expect(len).toBeGreaterThanOrEqual(MIN_LEN - EPSILON);
+        expect(len).toBeLessThanOrEqual(MAX_LEN + EPSILON);
       }
       for (let i = 0; i < edges.length; i++) {
         for (let j = i + 1; j < edges.length; j++) {
@@ -1040,23 +1043,61 @@ describe("layoutRadialSkillTree", () => {
           expect(crosses(a, b), `${a.fromId}->${a.toId} × ${b.fromId}->${b.toId}`).toBe(false);
         }
       }
-      const stars = mainlandOf(layout);
-      for (let i = 0; i < stars.length; i++) {
-        for (let j = i + 1; j < stars.length; j++) {
-          const a = stars[i];
-          const b = stars[j];
-          if (!a || !b) continue;
-          expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(BRANCH_MIN_DIST);
+      expect(closestPair({ nodes: mainlandOf(layout) })).toBeGreaterThanOrEqual(MIN_DIST - EPSILON);
+    });
+
+    it("本土の星座は線の長さと曲がり角が不揃い", () => {
+      const edges = mainlandEdgesOf(layoutRadialSkillTree(currentCurriculum()));
+      const lengths = edges.map(edgeLength);
+      expect(Math.max(...lengths) - Math.min(...lengths)).toBeGreaterThanOrEqual(20);
+
+      const incoming = new Map(edges.map((edge) => [edge.toId, edge]));
+      const turns = edges.flatMap((edge) => {
+        const parent = incoming.get(edge.fromId);
+        return parent ? [turnBetween(parent, edge)] : [];
+      });
+      expect(Math.max(...turns) - Math.min(...turns)).toBeGreaterThan(EPSILON);
+    });
+
+    it("霧が晴れても本土の星は根からの相対位置を保つ", () => {
+      const nodes = currentCurriculum();
+      const full = layoutRadialSkillTree(nodes);
+      const stars = mainlandOf(full);
+      const root = posOf(full, "dev-env-basics");
+      for (let depth = 2; depth <= 6; depth++) {
+        const visible = stars.filter((star) => star.ring <= depth);
+        const ids = new Set(visible.map((star) => star.node.id));
+        const partial = layoutRadialSkillTree(nodes.filter((stage) => ids.has(stage.id)));
+        const partialRoot = posOf(partial, root.node.id);
+        for (const star of visible) {
+          const placed = posOf(partial, star.node.id);
+          const dx = placed.x - partialRoot.x - (star.x - root.x);
+          const dy = placed.y - partialRoot.y - (star.y - root.y);
+          expect(Math.hypot(dx, dy), `深さ ${depth}: ${star.node.id}`).toBeLessThanOrEqual(0.01);
         }
       }
     });
 
-    it("本土の外接矩形は幅・高さとも 800px 以下", () => {
+    it("本土は兄弟の名前を入れ替えると枝の並びも入れ替わる", () => {
+      const layout = (a: string, b: string) =>
+        layoutRadialSkillTree([
+          node({ id: "root" }),
+          node({ id: "a", title: a, parent_id: "root" }),
+          node({ id: "b", title: b, parent_id: "root" }),
+          node({ id: "a2", parent_id: "a" }),
+        ]);
+      const original = layout("あ", "い");
+      expect(posOf(original, "a").y).toBeLessThan(posOf(original, "b").y);
+      const swapped = layout("い", "あ");
+      expect(posOf(swapped, "b").y).toBeLessThan(posOf(swapped, "a").y);
+    });
+
+    it("本土の星座の外接矩形は幅 800px・高さ 1000px 以下", () => {
       const box = layoutRadialSkillTree(currentCurriculum()).mainlandBounds;
       expect(box).not.toBeNull();
       if (!box) return;
       expect(box.maxX - box.minX).toBeLessThanOrEqual(800);
-      expect(box.maxY - box.minY).toBeLessThanOrEqual(800);
+      expect(box.maxY - box.minY).toBeLessThanOrEqual(1000);
     });
 
     it("Python は Node.js のそば、Salesforce案件は SQL のそばに置かれる", () => {
@@ -1161,7 +1202,7 @@ describe("layoutRadialSkillTree", () => {
         expect(Math.abs(angleFrom(root, { x: label.labelX, y: label.labelY }))).toBeLessThan(10);
       });
 
-      it("同じカテゴリに上下の枝があっても、いまここの枝を右へ向ける", () => {
+      it("同じカテゴリに名前順で上下に分かれた枝があっても、いまここの枝を右へ向ける", () => {
         const branch = (id: string, title: string) => [
           node({ id, title, category: "フロントエンド", parent_id: "root" }),
           node({ id: `${id}2`, category: "フロントエンド", parent_id: id }),
@@ -1182,8 +1223,8 @@ describe("layoutRadialSkillTree", () => {
 
         const original = layoutRadialSkillTree(nodes);
         const root = posOf(original, "root");
-        expect(branchCenter(original, "a").y).toBeLessThan(root.y);
-        expect(branchCenter(original, "b").y).toBeGreaterThan(root.y);
+        expect(branchCenter(original, "b").y).toBeLessThan(root.y);
+        expect(branchCenter(original, "a").y).toBeGreaterThan(root.y);
 
         const onB = focused("b2");
         expect(Math.abs(angleOfBranch(onB, "b"))).toBeLessThan(10);
