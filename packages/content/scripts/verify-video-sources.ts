@@ -7,14 +7,16 @@ import {
   checkSceneSources,
   closestSentence,
   containsQuote,
-  judgeSceneSupport,
+  MAX_SCENES_PER_SUPPORT_REQUEST,
+  parseSupportBatchResponse,
   quoteHash,
   quoteIsVerified,
   readQuoteChecks,
   sceneSupportHash,
   sceneSupportInput,
-  SUPPORT_SYSTEM,
-  supportResponseSchema,
+  SUPPORT_BATCH_SYSTEM,
+  supportBatchInput,
+  supportBatchResponseSchema,
   writeQuoteChecks,
   type QuoteCheck,
   type SceneCheck,
@@ -154,6 +156,7 @@ export async function verifyVideoSources(
   const totalUsage = readUsage();
   let usageCalls = 0;
   let usageSucceeded = 0;
+  let judgedScenes = 0;
   const judge =
     options.judge ??
     (key
@@ -169,7 +172,7 @@ export async function verifyVideoSources(
             supportsThinkingLevel(model)
               ? (thinking as "minimal" | "low" | "medium" | "high")
               : undefined,
-            supportResponseSchema,
+            supportBatchResponseSchema,
             request.images,
           );
           usageSucceeded += 1;
@@ -178,12 +181,23 @@ export async function verifyVideoSources(
         }
       : undefined);
   try {
-    for (const job of jobs)
+    for (const job of jobs) {
+      const pending: {
+        scene: (typeof job.sb.scenes)[number];
+        base: Pick<SceneCheck, "storyboard" | "scene" | "contentHash" | "checkedAt">;
+      }[] = [];
+      const save = (check: SceneCheck) => {
+        checks.scenes = checks.scenes.filter(
+          (s) => !(s.storyboard === job.file && s.scene === check.scene),
+        );
+        checks.scenes.push(check);
+        writeQuoteChecks(recordFile, checks);
+      };
       for (const scene of job.sb.scenes) {
         const input = sceneSupportInput(job.sb, scene, registry, job.evidence[scene.id]);
         const contentHash = sceneSupportHash(job.sb, scene, registry, job.evidence[scene.id]);
         const base = { storyboard: job.file, scene: scene.id, contentHash, checkedAt: now() };
-        let check: SceneCheck = { ...base, result: "unjudged", unsupported: [] };
+        const check: SceneCheck = { ...base, result: "unjudged", unsupported: [] };
         const sources = scene.sources ?? [];
         const previous = checks.scenes.findLast(
           (s) => s.storyboard === job.file && s.scene === scene.id,
@@ -206,54 +220,70 @@ export async function verifyVideoSources(
           continue;
         } else if (!judge) check.reason = "GEMINI_API_KEY がありません";
         else {
-          try {
-            log(`${job.file}:${scene.id}: ${model} で根拠を判定`);
-            const images: SupportRequest["images"] = sources.flatMap((s) =>
-              "capture" in s && s.capture.startsWith("shot:")
-                ? [
-                    {
-                      mimeType: "image/png" as const,
-                      data: job.captureImages.get(s.capture) as string,
-                    },
-                  ]
-                : [],
-            );
-            const judgment = await judgeSceneSupport(
-              {
-                system: SUPPORT_SYSTEM,
-                user: JSON.stringify(input),
-                images,
-              },
-              judge,
-            );
-            check = { ...base, model, ...judgment };
+          pending.push({ scene, base });
+          continue;
+        }
+        if (check.result === "unjudged")
+          log(`${job.file}:${scene.id}: 判定していない (${check.reason})`);
+        save(check);
+      }
+      if (!judge) continue;
+      for (let offset = 0; offset < pending.length; offset += MAX_SCENES_PER_SUPPORT_REQUEST) {
+        const chunk = pending.slice(offset, offset + MAX_SCENES_PER_SUPPORT_REQUEST);
+        const judgeSceneIds = chunk.map((item) => item.scene.id);
+        const batch = supportBatchInput(job.sb, judgeSceneIds, registry, job.evidence);
+        log(`${job.file}: ${model} で ${chunk.length} 場面の根拠をまとめて判定`);
+        const images: SupportRequest["images"] = batch.images.map((name) => ({
+          mimeType: "image/png" as const,
+          data: job.captureImages.get(name) as string,
+        }));
+        judgedScenes += chunk.length;
+        try {
+          const judged = parseSupportBatchResponse(
+            await judge({ system: SUPPORT_BATCH_SYSTEM, user: JSON.stringify(batch), images }),
+            judgeSceneIds,
+          );
+          for (const item of chunk) {
+            const unsupported = judged.get(item.scene.id);
+            if (!unsupported) throw new Error(`AI の応答に場面がありません: ${item.scene.id}`);
+            const check: SceneCheck = {
+              ...item.base,
+              model,
+              result: unsupported.length ? "failed" : "passed",
+              unsupported,
+            };
             if (check.result === "failed") {
               failed = true;
               for (const claim of check.unsupported)
                 log(
-                  `${job.file}:${scene.id}: 支えられていない主張: ${claim.claim}\n理由: ${claim.reason}`,
+                  `${job.file}:${item.scene.id}: 支えられていない主張: ${claim.claim}\n理由: ${claim.reason}`,
                 );
             }
-          } catch (error) {
-            failed = true;
-            check.reason = `AI の判定に失敗: ${(error as Error).message}`;
+            save(check);
+          }
+        } catch (error) {
+          failed = true;
+          const reason = `AI の判定に失敗: ${(error as Error).message}`;
+          for (const item of chunk) {
+            const check: SceneCheck = {
+              ...item.base,
+              result: "unjudged",
+              unsupported: [],
+              reason,
+            };
+            log(`${job.file}:${item.scene.id}: 判定していない (${check.reason})`);
+            save(check);
           }
         }
-        if (check.result === "unjudged")
-          log(`${job.file}:${scene.id}: 判定していない (${check.reason})`);
-        checks.scenes = checks.scenes.filter(
-          (s) => !(s.storyboard === job.file && s.scene === scene.id),
-        );
-        checks.scenes.push(check);
-        writeQuoteChecks(recordFile, checks);
       }
+    }
   } finally {
     if (usageCalls > 0) {
       const failures = usageCalls - usageSucceeded;
       const label =
         failures > 0
-          ? `${usageCalls} 回 (うち失敗 ${failures} 回。使用量は成功したぶんだけ)`
-          : `${usageCalls} 回`;
+          ? `${usageCalls} 回 (${judgedScenes} 場面、うち失敗 ${failures} 回。使用量は成功したぶんだけ)`
+          : `${usageCalls} 回 (${judgedScenes} 場面)`;
       log(`AI の判定 ${label}: ${formatUsage(model, totalUsage)}`);
     }
   }

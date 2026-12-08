@@ -34,6 +34,8 @@ export function videoSourceEvidence(
   sb: VideoStoryboard,
   captureImages = new Map<string, string>(),
 ): Record<string, SceneEvidence> {
+  const textFiles = new Map<string, string>();
+  const binaryFiles = new Map<string, string>();
   return Object.fromEntries(
     sb.scenes.map((scene) => {
       if (!scene.sources?.length) return [scene.id, {}];
@@ -55,12 +57,22 @@ export function videoSourceEvidence(
       if (scene.kind === "motion" && scene.motion.startsWith("local:")) {
         const source = localMotionSource(root, topic, scene.motion.slice(6));
         for (const file of source.files) {
-          if (/\.[cm]?[jt]sx?$/i.test(file))
-            motionSources[relative(root, file).replaceAll("\\", "/")] = readFileSync(file, "utf8");
-          else
-            captureHashes[relative(root, file).replaceAll("\\", "/")] = quoteHash(
-              readFileSync(file).toString("base64"),
-            );
+          const key = relative(root, file).replaceAll("\\", "/");
+          if (/\.[cm]?[jt]sx?$/i.test(file)) {
+            let text = textFiles.get(file);
+            if (text === undefined) {
+              text = readFileSync(file, "utf8");
+              textFiles.set(file, text);
+            }
+            motionSources[key] = text;
+          } else {
+            let encoded = binaryFiles.get(file);
+            if (encoded === undefined) {
+              encoded = readFileSync(file).toString("base64");
+              binaryFiles.set(file, encoded);
+            }
+            captureHashes[key] = quoteHash(encoded);
+          }
         }
       }
       return [
