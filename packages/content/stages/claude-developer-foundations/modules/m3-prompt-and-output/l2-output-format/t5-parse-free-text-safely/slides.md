@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-claude-developer-guide-v11-20261118]
+sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-claude-developer-guide-v11-20261118, SRC-claude-developer-guide-v11-ja-20261126]
 id: 3-2-5
 title: 自由文から決まった形で読む
 takeaway: "自由文は決めた形だけを読み、使えない応答は推測せずに作り直すか人に回します。"

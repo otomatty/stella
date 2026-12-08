@@ -1,0 +1,241 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "Claude に届く指示の出どころが使う場所ごとに違うことを挙げ、自作アプリでは必要な指示を system に入れられる。",
+    "stuck": "Claude Code や claude.ai で守られていた決まりは、自作アプリの API 呼び出しでも守られると思い込む。決まりを書いたファイルや会話は、自作アプリのリクエストには付かない。",
+    "points": [
+      "Claude に届く指示の出どころを確かめ、自作アプリでは業務に必要な指示をリクエストに入れます。"
+    ],
+    "leaveOut": [
+      "CLAUDE.md の書き方や置き場所の使い分け (第 6 章)",
+      "claude.ai のシステムプロンプトの中身",
+      "会話の途中で足す system の発言"
+    ]
+  },
+  "summary": [
+    "指示が届く場所は、使う場所ごとに違う",
+    "CLAUDE.md を読むのは、Claude Code",
+    "自作アプリは、必要な決まりを system に入れる"
+  ],
+  "scenes": [
+    {
+      "id": "rule-works",
+      "kind": "motion",
+      "motion": "local:rule-works",
+      "role": "example",
+      "title": "守られていた決まり",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "CLAUDE.md and CLAUDE.local.md files in the directory hierarchy above the working directory are loaded at launch."
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "CLAUDE.md files: instructions you write to give Claude persistent context."
+        }
+      ],
+      "beats": [
+        {
+          "say": "チームは、返品の連絡文の決まりを CLAUDE.md に書いています。"
+        },
+        {
+          "say": "Claude Code で試すと、先頭に注文番号が付きます。"
+        },
+        {
+          "say": "同じ決まりを、自作の Messages API のアプリでも使いたいと思います。"
+        },
+        {
+          "say": "決まりは、どこで渡せばよいでしょうか。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "three-paths",
+      "kind": "motion",
+      "motion": "local:three-paths",
+      "role": "explain",
+      "title": "指示が届く場所の違い",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-app-system-prompts-20261126",
+          "quote": "web interface (claude.ai), desktop apps, and mobile apps use a system prompt at the start of every conversation."
+        },
+        {
+          "ref": "SRC-claude-docs-app-system-prompts-20261126",
+          "quote": "These updates do not apply to the Claude API."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Describe the format in the system prompt, which is the request’s system field"
+        }
+      ],
+      "beats": [
+        {
+          "say": "claude.ai では、アプリが会話の開始時に、指示を付けます。"
+        },
+        {
+          "say": "この指示を、システムプロンプトと呼びます。",
+          "term": {
+            "text": "システムプロンプト",
+            "ruby": "システムプロンプト",
+            "note": "振る舞いを決める指示"
+          }
+        },
+        {
+          "say": "Messages API では、アプリがリクエストの system に書きます。"
+        },
+        {
+          "say": "Claude Code は、CLAUDE.md を読み込みます。"
+        },
+        {
+          "say": "指示が届く場所は、使う場所ごとに違います。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "api-no-file",
+      "kind": "motion",
+      "motion": "local:api-no-file",
+      "role": "example",
+      "title": "CLAUDE.md は届かない",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "messages=[{\"role\": \"user\", \"content\": \"Hello, Claude\"}],"
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "CLAUDE.md and CLAUDE.local.md files in the directory hierarchy above the working directory are loaded at launch."
+        }
+      ],
+      "beats": [
+        {
+          "say": "自作アプリのリクエストには、messages だけがあります。"
+        },
+        {
+          "say": "CLAUDE.md は、リポジトリに置かれたままです。"
+        },
+        {
+          "say": "このファイルを読むのは、Claude Code です。"
+        },
+        {
+          "say": "自作アプリの呼び出しには、決まりが届きません。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "kind": "motion",
+      "motion": "local:move",
+      "role": "apply",
+      "title": "決まりを system に移す",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Describe the format in the system prompt, which is the request’s system field"
+        },
+        {
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "system=\"Answer with only the letter of the correct option.\","
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "messages=[{\"role\": \"user\", \"content\": \"Hello, Claude\"}],"
+        }
+      ],
+      "beats": [
+        {
+          "say": "決まりを、リクエストの system に書きます。"
+        },
+        {
+          "say": "自作アプリの運用者が、必要な決まりを選んで入れます。"
+        },
+        {
+          "say": "下書きの文は、user の発言に入れます。"
+        },
+        {
+          "say": "実際に送った内容を見て、決まりが入っているか確かめます。"
+        },
+        {
+          "say": "先頭に注文番号が付いた連絡文が返ります。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "role": "quiz",
+      "title": "3 行を超える連絡文",
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "CLAUDE.md and CLAUDE.local.md files in the directory hierarchy above the working directory are loaded at launch."
+        },
+        {
+          "ref": "SRC-claude-docs-app-system-prompts-20261126",
+          "quote": "These updates do not apply to the Claude API."
+        }
+      ],
+      "beats": [
+        {
+          "say": "Claude Code では、連絡文が 3 行以内に収まっていました。"
+        },
+        {
+          "say": "自作アプリでは、同じ決まりが守られません。"
+        },
+        {
+          "say": "決まりは、どこで渡すのが最も適切でしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "role": "answer",
+      "title": "決まりは system で渡す",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Describe the format in the system prompt, which is the request’s system field"
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "CLAUDE.md and CLAUDE.local.md files in the directory hierarchy above the working directory are loaded at launch."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "By default, the Messages API is stateless, so you send the full conversation history with each request."
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは B です。"
+        },
+        {
+          "say": "運用者が選んだ決まりは、リクエストの system で渡します。"
+        },
+        {
+          "say": "自作アプリが送る内容に、決まりが入ります。"
+        },
+        {
+          "say": "A は、CLAUDE.md は Claude Code が読むので、違います。"
+        },
+        {
+          "say": "C は、claude.ai の会話は API に付かないので、違います。",
+          "pause": 1
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "33e9333286165f9dd5642aaedc49345f4fb92257d0fc15ed87beb8fe27bce946"
+  }
+}

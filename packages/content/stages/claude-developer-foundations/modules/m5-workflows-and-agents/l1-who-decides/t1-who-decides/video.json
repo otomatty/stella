@@ -1,713 +1,240 @@
 {
   "schema": 2,
   "brief": {
-    "goal": "手順を決める側を根拠に、ワークフローとエージェントを見分けられる。",
-    "stuck": "Claude が文章を作ったりツールを使ったりすれば、すべてエージェントだと思ってしまう。",
+    "goal": "ワークフローとエージェントを、手順をコードが決めるか Claude が決めるかで見分けられる。",
+    "stuck": "どちらも Claude とツールを使うので、ツールを使っているかで見分けようとして、手順を決める側を見落とす。",
     "points": [
       "手順をコードで決める仕組みがワークフローで、手順を Claude に任せる仕組みがエージェントです。"
     ],
     "leaveOut": [
-      "一回の呼び出しから始める設計の選び方",
-      "ワークフローの個別のパターン",
-      "ループを実装するコードや終了条件",
-      "フレームワークや実行環境の選択",
-      "費用と安全対策の詳細"
+      "ワークフローの形 (プロンプトの連鎖・ルーティング) の見分け方 (5-1-3)",
+      "単純な作りから始める考え方 (5-1-2)",
+      "監査が要る業務で手順を固定する理由 (5-1-4)",
+      "ループの止め方と上限の設定",
+      "Agent SDK の使い方"
     ]
   },
-  "art": {
-    "shipping-parcel": {
-      "prompt": "An open light grey cardboard shipping box with white packing paper and a blue tape dispenser beside it. One flap has a small visible tear. The box is light grey, never brown. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "packing-instructions": {
-      "prompt": "A white clipboard holding a white sheet with a small pictorial drawing of an open light grey parcel above a drawing of a closed light grey parcel. Blue clips hold the sheet. The drawings suggest checking and packing a parcel without writing or symbols. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "shop-worker": {
-      "prompt": "A service worker in a plain blue shirt, with simple facial features, inspecting a light grey shipping parcel with a torn flap while holding its edge. The parcel is light grey, never brown. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "claude-robot": {
-      "prompt": "A friendly small robot with a rounded white body, blue accents and a dark screen face with a simple smile, holding one hand up as if choosing its next action. No other characters. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "record-search": {
-      "prompt": "A large blue magnifying glass over an open light grey file folder holding several blank white record sheets with blue tabs. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "result-slip": {
-      "prompt": "A single blank white report sheet held by a large blue paper clip, with one small violet tab at its top edge. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "lost-umbrella": {
-      "prompt": "A closed violet umbrella with a curved blue handle and a plain light grey luggage tag tied around its strap, representing an umbrella reported lost. Objects only. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "program-laptop": {
-      "prompt": "An open violet laptop with a completely blank dark screen, beside a small stack of blank white instruction cards held by a blue clip. A conceptual object illustration, with no application interface or readable code. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    }
-  },
-  "boards": {
-    "goal": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "parcel",
-          "label": "発送する荷物",
-          "art": "shipping-parcel",
-          "at": [1, 1]
-        },
-        {
-          "id": "code",
-          "label": "決めた手順",
-          "art": "program-laptop",
-          "at": [3, 1]
-        },
-        {
-          "id": "claude",
-          "label": "次の手順を選ぶ",
-          "art": "claude-robot",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "packing": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "instructions",
-          "label": "手順の紙",
-          "art": "packing-instructions",
-          "at": [1, 1]
-        },
-        {
-          "id": "worker",
-          "label": "店員",
-          "art": "shop-worker",
-          "at": [3, 1]
-        },
-        {
-          "id": "parcel",
-          "label": "用意する荷物",
-          "art": "shipping-parcel",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "read",
-          "from": "instructions",
-          "to": "worker",
-          "label": "読む"
-        },
-        {
-          "id": "prepare",
-          "from": "worker",
-          "to": "parcel",
-          "label": "準備"
-        }
-      ]
-    },
-    "workflow": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "code",
-          "label": "コード",
-          "art": "program-laptop",
-          "at": [1, 1]
-        },
-        {
-          "id": "claude",
-          "label": "Claude",
-          "art": "claude-robot",
-          "at": [3, 1]
-        },
-        {
-          "id": "tool",
-          "label": "ツール",
-          "art": "record-search",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "call-claude",
-          "from": "code",
-          "to": "claude",
-          "label": "決めた順"
-        },
-        {
-          "id": "call-tool",
-          "from": "claude",
-          "to": "tool",
-          "label": "決めた順"
-        }
-      ]
-    },
-    "agent-loop": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "choose",
-          "label": "次を決める",
-          "art": "claude-robot",
-          "at": [1, 1]
-        },
-        {
-          "id": "tool",
-          "label": "ツールを使う",
-          "art": "record-search",
-          "at": [5, 1]
-        },
-        {
-          "id": "result",
-          "label": "返った結果",
-          "art": "result-slip",
-          "at": [5, 2]
-        },
-        {
-          "id": "read",
-          "label": "結果を見る",
-          "art": "claude-robot",
-          "at": [1, 2]
-        }
-      ],
-      "links": [
-        {
-          "id": "use",
-          "from": "choose",
-          "to": "tool",
-          "label": "選ぶ"
-        },
-        {
-          "id": "receive",
-          "from": "tool",
-          "to": "result",
-          "label": "結果"
-        },
-        {
-          "id": "inspect",
-          "from": "result",
-          "to": "read",
-          "label": "確かめる"
-        },
-        {
-          "id": "repeat",
-          "from": "read",
-          "to": "choose",
-          "label": "次の判断"
-        }
-      ]
-    },
-    "fixed-shipping": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "search",
-          "label": "発送記録を検索",
-          "art": "record-search",
-          "at": [1, 1]
-        },
-        {
-          "id": "write",
-          "label": "返信文を作る",
-          "art": "claude-robot",
-          "at": [3, 1]
-        },
-        {
-          "id": "reply",
-          "label": "返信案",
-          "art": "result-slip",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "search-write",
-          "from": "search",
-          "to": "write",
-          "label": "決めた順"
-        },
-        {
-          "id": "write-reply",
-          "from": "write",
-          "to": "reply",
-          "label": "文章"
-        }
-      ]
-    },
-    "lost-inquiry": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "umbrella",
-          "label": "忘れた傘",
-          "art": "lost-umbrella",
-          "at": [1, 1]
-        },
-        {
-          "id": "code",
-          "label": "コード",
-          "art": "program-laptop",
-          "at": [3, 1]
-        },
-        {
-          "id": "search",
-          "label": "記録を検索",
-          "art": "record-search",
-          "at": [5, 1]
-        },
-        {
-          "id": "write",
-          "label": "返信文を作る",
-          "art": "claude-robot",
-          "at": [5, 2]
-        },
-        {
-          "id": "reply",
-          "label": "返信案",
-          "art": "result-slip",
-          "at": [3, 2]
-        }
-      ],
-      "links": [
-        {
-          "id": "request",
-          "from": "umbrella",
-          "to": "code",
-          "label": "問い合わせ"
-        },
-        {
-          "id": "search-step",
-          "from": "code",
-          "to": "search",
-          "label": "最初"
-        },
-        {
-          "id": "write-step",
-          "from": "search",
-          "to": "write",
-          "label": "その後"
-        },
-        {
-          "id": "reply-step",
-          "from": "write",
-          "to": "reply",
-          "label": "文章"
-        }
-      ]
-    },
-    "uses": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "workflow",
-          "label": "ワークフロー",
-          "art": "program-laptop",
-          "at": [1, 1]
-        },
-        {
-          "id": "agent",
-          "label": "エージェント",
-          "art": "claude-robot",
-          "at": [5, 1]
-        }
-      ]
-    }
-  },
+  "summary": [
+    "手順をコードで決める仕組みが、ワークフロー",
+    "手順を Claude に任せる仕組みが、エージェント",
+    "見分ける手がかりは、手順を決める側"
+  ],
   "scenes": [
     {
-      "id": "goal",
-      "kind": "board",
-      "role": "goal",
-      "title": "手順を決める側を見る",
-      "board": "goal",
-      "beats": [
-        {
-          "say": "店から荷物を発送する場面を考えます。",
-          "show": ["parcel"]
-        },
-        {
-          "say": "一方は、コードで決めた手順をたどる仕組みです。",
-          "show": ["code"]
-        },
-        {
-          "say": "もう一方では、Claude が次の手順を決めます。",
-          "speech": "もう一方では、クロードが次の手順を決めます。",
-          "show": ["claude"]
-        },
-        {
-          "say": "違いを見分ける手がかりは、手順を決める側です。",
-          "pulse": ["code", "claude"],
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "packing",
-      "kind": "board",
+      "id": "ask",
+      "kind": "motion",
+      "motion": "local:ask",
       "role": "example",
-      "title": "店員に荷物の準備を頼む",
-      "board": "packing",
+      "title": "届かない注文の問い合わせ",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-tool-use-20261031",
+          "quote": "lets Claude call functions that you define or that Anthropic provides."
+        },
+        {
+          "ref": "SRC-claude-docs-define-tools-20261031",
+          "quote": "Client tools are specified in the tools top-level parameter of the API request."
+        },
+        {
+          "ref": "SRC-claude-docs-handle-tool-calls-20261031",
+          "quote": "When Claude’s response contains tool_use blocks, your code runs each tool and sends back tool_result blocks, including any errors."
+        }
+      ],
       "beats": [
         {
-          "say": "荷物を用意する店員に、手順を書いた紙を渡しました。",
-          "show": ["instructions", "worker", "read"]
+          "say": "利用者が、注文サポートに、注文が届かないと問い合わせました。"
         },
         {
-          "say": "紙には、中身を確かめてから包むと書いてあります。",
-          "pulse": ["instructions"],
-          "tag": {
-            "instructions": "確認して包む"
-          }
+          "say": "答えるには、注文の状況を調べてから、返信を作ります。"
         },
         {
-          "say": "店員は、書かれた順番に従って進める役です。",
-          "show": ["parcel", "prepare"],
-          "travel": {
-            "along": ["read", "prepare"],
-            "icon": "file"
-          }
+          "say": "調べる機能は、ツールとして用意してあります。"
         },
         {
-          "say": "箱の傷みを見て、作業の順番を店員が選ぶ場合もあります。",
-          "pulse": ["worker"],
-          "tag": {
-            "worker": "順番を選ぶ"
-          }
+          "say": "この 2 つを順に進める仕組みを、作りたいと思います。"
         },
         {
-          "say": "同じ荷物でも、順番を決める役が違う点に注目しましょう。",
-          "pulse": ["instructions", "worker"],
+          "say": "調べる順番は、誰が決めればよいでしょうか。",
           "pause": 1
         }
       ]
     },
     {
       "id": "workflow",
-      "kind": "board",
+      "kind": "motion",
+      "motion": "local:workflow",
       "role": "syntax",
-      "title": "コードが順番を決める",
-      "board": "workflow",
+      "title": "順番をコードに書く",
+      "sources": [
+        {
+          "ref": "SRC-anthropic-effective-agents-defs-20261031",
+          "quote": "Workflows are systems where LLMs and tools are orchestrated through predefined code paths."
+        },
+        {
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "Prompt chaining decomposes a task into a sequence of steps, where each LLM call processes the output of the previous one."
+        }
+      ],
       "beats": [
         {
-          "say": "この進め方を、Claude を使う仕組みに当てはめます。",
-          "speech": "この進め方を、クロードを使う仕組みに当てはめます。",
-          "show": ["code"]
+          "say": "コードでは、調べる処理と返信を作る処理を、順番に書きます。"
         },
         {
-          "say": "手順をコードで決める仕組みが、ワークフローです。",
+          "say": "手順をコードで決める仕組みを、ワークフローと呼びます。",
           "term": {
             "text": "ワークフロー",
-            "note": "コードで決めた手順をたどる"
+            "note": "手順をコードで決める仕組み"
           }
         },
         {
-          "say": "図のコードが、呼び出す順番を前もって決めています。",
-          "pulse": ["code"],
-          "tag": {
-            "code": "順番を決める"
-          }
+          "say": "最初の行で、注文の状況を調べます。"
         },
         {
-          "say": "Claude も、その順番で呼ばれる部品です。",
-          "speech": "クロードも、その順番で呼ばれる部品です。",
-          "show": ["claude", "call-claude"],
-          "pulse": ["claude"]
+          "say": "次の行で、その結果を Claude に渡して、返信を作らせます。"
         },
         {
-          "say": "ツールも、コードで決めた手順に沿って呼び出します。",
-          "show": ["tool", "call-tool"],
-          "travel": {
-            "along": ["call-claude", "call-tool"],
-            "icon": "flag"
-          },
-          "pulse": ["tool"],
+          "say": "順番を決めているのは、コードです。",
           "pause": 1
         }
       ]
     },
     {
       "id": "agent",
-      "kind": "board",
+      "kind": "motion",
+      "motion": "local:agent",
       "role": "syntax",
-      "title": "結果を見て次を決める",
-      "board": "agent-loop",
+      "title": "手順を Claude に任せる",
+      "sources": [
+        {
+          "ref": "SRC-anthropic-effective-agents-defs-20261031",
+          "quote": "Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks."
+        },
+        {
+          "ref": "SRC-claude-docs-stop-reasons-20261031",
+          "quote": "if response.stop_reason == \"tool_use\":"
+        },
+        {
+          "ref": "SRC-claude-docs-stop-reasons-20261031",
+          "quote": "end_turn Claude completed its response naturally."
+        }
+      ],
       "beats": [
         {
-          "say": "手順を Claude に任せる仕組みを、エージェントと呼びます。",
-          "speech": "手順をクロードに任せる仕組みを、エージェントと呼びます。",
-          "term": {
-            "text": "エージェント",
-            "note": "Claudeが手順を選ぶ仕組み"
-          }
+          "say": "手順を Claude に任せる仕組みを、エージェントと呼びます。"
         },
         {
-          "say": "何をどの順に行うか、決めるのは Claude 自身です。",
-          "speech": "何をどの順に行うか、決めるのはクロード自身です。",
-          "show": ["choose"],
-          "tag": {
-            "choose": "Claude"
-          }
+          "say": "Claude は、使いたいツールを、応答で求めます。"
         },
         {
-          "say": "使うツールも、Claude が選びます。",
-          "speech": "使うツールも、クロードが選びます。",
-          "show": ["tool", "use"],
-          "travel": {
-            "along": ["use"],
-            "icon": "search"
-          }
+          "say": "stop_reason が tool_use の間、ループが続きます。"
         },
         {
-          "say": "結果を見て次へ進む繰り返しが、ここでいうループです。",
-          "term": {
-            "text": "ループ",
-            "note": "結果を見て次の手順へ進む"
-          },
-          "show": ["result", "read", "receive", "inspect"]
+          "say": "アプリがツールを実行し、結果を Claude に返します。"
         },
         {
-          "say": "結果を受け取り、次に使うツールをまた選びます。",
-          "show": ["repeat"],
-          "travel": {
-            "along": ["inspect", "repeat", "use"],
-            "icon": "file"
-          },
-          "pulse": ["read", "choose"],
+          "say": "コードには、どのツールを何回使うかが書かれていません。"
+        },
+        {
+          "say": "次に何をするかを、Claude が決めています。"
+        },
+        {
+          "say": "stop_reason が end_turn になると、ループが終わります。",
           "pause": 1
         }
       ]
     },
     {
-      "id": "fixed-shipping",
-      "kind": "board",
-      "role": "apply",
-      "title": "発送記録から返信を作る",
-      "board": "fixed-shipping",
-      "beats": [
+      "id": "compare",
+      "kind": "motion",
+      "motion": "local:compare",
+      "role": "explain",
+      "title": "問い合わせで手順が変わるか",
+      "sources": [
         {
-          "say": "発送状況への返信を、決まった手順で作ってみましょう。",
-          "show": ["search"]
+          "ref": "SRC-anthropic-effective-agents-20261031",
+          "quote": "workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale."
         },
         {
-          "say": "最初にツールで発送記録を調べる、とコードに書きました。",
-          "tag": {
-            "search": "コードの指示"
-          }
-        },
-        {
-          "say": "次は、Claude がその記録から返信文を作る番です。",
-          "speech": "次は、クロードがその記録から返信文を作る番です。",
-          "show": ["write", "search-write"],
-          "travel": {
-            "along": ["search-write"],
-            "icon": "file"
-          }
-        },
-        {
-          "say": "この順番をコードで決めたので、ワークフローと分かります。",
-          "show": ["reply", "write-reply"],
-          "pulse": ["search-write"],
-          "pause": 1
+          "ref": "SRC-anthropic-effective-agents-defs-20261031",
+          "quote": "Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks."
         }
-      ]
-    },
-    {
-      "id": "investigate-shipping",
-      "kind": "board",
-      "role": "apply",
-      "title": "発送できない理由を調べる",
-      "board": "agent-loop",
-      "reset": true,
+      ],
       "beats": [
         {
-          "say": "今度は、発送できない理由を調べるよう Claude に頼みます。",
-          "speech": "今度は、発送できない理由を調べるようクロードに頼みます。",
-          "show": ["choose"],
-          "tag": {
-            "choose": "理由を調べる"
-          }
+          "say": "同じ 2 つの問い合わせを、2 つの作りに通します。"
         },
         {
-          "say": "この例で最初に選んだのは、在庫を調べるツールです。",
-          "show": ["tool", "use"],
-          "tag": {
-            "tool": "在庫を調べる"
-          }
+          "say": "コードで決める作りは、どちらも、調べてから返信します。"
         },
         {
-          "say": "ツールから、在庫はあるという結果が返ってきました。",
-          "show": ["result", "receive"],
-          "tag": {
-            "result": "在庫あり"
-          },
-          "travel": {
-            "along": ["receive"],
-            "icon": "file"
-          }
+          "say": "Claude に任せる作りも、A は、調べてから返信します。"
         },
         {
-          "say": "Claude は結果を見て、次は発送記録を調べると決めます。",
-          "speech": "クロードは結果を見て、次は発送記録を調べると決めます。",
-          "show": ["read", "inspect", "repeat"],
-          "hide": ["receive"],
-          "tag": {
-            "tool": "発送記録",
-            "result": "前回在庫あり"
-          },
-          "travel": {
-            "along": ["inspect", "repeat", "use"],
-            "icon": "search"
-          }
+          "say": "B は、別の商品が届いたという相談なので、履歴も探します。"
         },
         {
-          "say": "結果に応じて次の手順を選ぶ、この作りがエージェントです。",
-          "pulse": ["read", "choose"],
+          "say": "手順が変わるのは、Claude に任せる作りだけです。",
           "pause": 1
         }
       ]
     },
     {
       "id": "quiz",
-      "kind": "board",
+      "kind": "motion",
+      "motion": "local:quiz",
       "role": "quiz",
-      "title": "忘れ物の問い合わせ",
-      "board": "lost-inquiry",
-      "think": 8,
+      "title": "順番が決まった返品の処理",
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-anthropic-effective-agents-defs-20261031",
+          "quote": "Workflows are systems where LLMs and tools are orchestrated through predefined code paths."
+        },
+        {
+          "ref": "SRC-anthropic-effective-agents-defs-20261031",
+          "quote": "Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks."
+        }
+      ],
       "beats": [
         {
-          "say": "忘れた傘を問い合わせる仕組みを考えます。",
-          "show": ["umbrella", "code", "request"]
+          "say": "注文サポートで、返品の相談は、注文の確認、規約の検索、返信の順に処理します。"
         },
         {
-          "say": "最初に、コードが届け出の記録を検索する決まりです。",
-          "show": ["search", "search-step"]
+          "say": "この順番はコードに書かれていて、それぞれの手順でツールを使います。"
         },
         {
-          "say": "その後で、Claude が返信文を作ります。",
-          "speech": "その後で、クロードが返信文を作ります。",
-          "show": ["write", "reply", "write-step", "reply-step"]
-        },
-        {
-          "say": "検索してから返信する順番も、コードで決めました。",
-          "pulse": ["code"],
-          "tag": {
-            "code": "順番を決める"
-          }
-        },
-        {
-          "say": "この仕組みは、ワークフローとエージェントのどちらでしょうか。",
-          "mark": [
-            {
-              "on": "code",
-              "kind": "question"
-            }
-          ],
-          "pulse": []
+          "say": "この作りを表すものとして、最も適切なのは、どれでしょうか。"
         }
       ]
     },
     {
       "id": "answer",
-      "kind": "board",
+      "kind": "motion",
+      "motion": "local:answer",
       "role": "answer",
-      "title": "決まった順ならワークフロー",
-      "board": "lost-inquiry",
-      "beats": [
+      "title": "順番を決めているのはコード",
+      "sources": [
         {
-          "say": "答えは、ワークフローです。",
-          "mark": [
-            {
-              "on": "code",
-              "kind": "check"
-            }
-          ],
-          "tag": {
-            "code": "ワークフロー"
-          },
-          "pulse": ["code"],
-          "pause": 1
+          "ref": "SRC-anthropic-effective-agents-defs-20261031",
+          "quote": "Workflows are systems where LLMs and tools are orchestrated through predefined code paths."
         },
         {
-          "say": "記録を検索してから返信する順番を、コードで決めています。",
-          "travel": {
-            "along": ["search-step", "write-step"],
-            "icon": "flag"
-          },
-          "pulse": ["search", "write"]
+          "ref": "SRC-anthropic-effective-agents-defs-20261031",
+          "quote": "Agents, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks."
         }
-      ]
-    },
-    {
-      "id": "why",
-      "kind": "board",
-      "role": "explain",
-      "title": "返信の担当と手順の決定役",
-      "board": "lost-inquiry",
+      ],
       "beats": [
         {
-          "say": "記録を探すのは、ツールの役目です。",
-          "pulse": ["search"]
+          "say": "答えは A です。"
         },
         {
-          "say": "返信文は、Claude が作ります。",
-          "speech": "返信文は、クロードが作ります。",
-          "pulse": ["write"]
+          "say": "順番をコードが決めているので、ワークフローです。"
         },
         {
-          "say": "それでも、次の手順を Claude が決めているわけではありません。",
-          "speech": "それでも、次の手順をクロードが決めているわけではありません。",
-          "tag": {
-            "write": "返信を担当"
-          }
+          "say": "ツールを使うかどうかは、見分ける手がかりではないので、B は違います。"
         },
         {
-          "say": "検索の後に返信を作る順番は、コードに書かれています。",
-          "pulse": ["code"],
-          "travel": {
-            "along": ["search-step", "write-step"],
-            "icon": "flag"
-          }
-        },
-        {
-          "say": "この例では、手順を決めるコードが見分ける手がかりです。",
-          "tag": {
-            "code": "手順の決定役"
-          },
-          "pulse": ["code", "search-step", "write-step"],
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "uses",
-      "kind": "board",
-      "role": "usage",
-      "title": "仕事の手順に合わせる",
-      "board": "uses",
-      "beats": [
-        {
-          "say": "毎回の手順が決まった仕事には、ワークフローが向きます。",
-          "show": ["workflow"]
-        },
-        {
-          "say": "動きを予想しやすく、手順がそろう作りです。",
-          "tag": {
-            "workflow": "決まった手順"
-          }
-        },
-        {
-          "say": "調べながら必要な手順を決める仕事には、エージェントを使います。",
-          "show": ["agent"],
-          "tag": {
-            "agent": "結果から判断"
-          }
-        },
-        {
-          "say": "仕事を整理するときは、手順を誰が決めるか確かめましょう。",
-          "pulse": ["workflow", "agent"],
+          "say": "ワークフローも、ツールを使えるので、C は違います。",
           "pause": 1
         }
       ]
@@ -715,6 +242,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "208d2e47e6a99594ce8928c4846485961686cc5ba0a05837c7b0f60fc76ac718"
+    "sayHash": "934673efbf8861ef06380b3d389765218b1962f0f48525482b206a6b0b9b1773"
   }
 }

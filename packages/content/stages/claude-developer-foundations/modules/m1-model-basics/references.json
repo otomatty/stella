@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m1-model-basics@6",
-  "contentHash": "f964576f2009e21824972b3fd061d7767b793024ee7da33fb2afa3dfebbba32a",
+  "unitId": "claude-developer-foundations/m1-model-basics@7",
+  "contentHash": "e3817aede770aa9d7dd20671bd12d1563f3cba32e6f03f5b6abaef3e69f75d83",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -25,7 +25,8 @@
         "SRC-claude-docs-messages-20261031",
         "SRC-claude-api-messages-create-20261031",
         "SRC-claude-docs-messages-system-20261031",
-        "SRC-claude-docs-stop-reasons-20261031"
+        "SRC-claude-docs-stop-reasons-20261031",
+        "SRC-claude-academy-working-memory-20261129"
       ],
       "usedFor": "コンテキストウィンドウに数えるもの(system・messages・ツールの定義・出力、キャッシュした前半)と、超えたときの 400 エラーと model_context_window_exceeded。チャット・トークン・system・messages・max_tokens・stop_reason の導入説明",
       "authorship": "summary",
@@ -60,7 +61,11 @@
     },
     {
       "contentId": "l2-models-and-sdk/t1-model-id/slides.md",
-      "sourceRefs": ["SRC-claude-docs-model-ids-20261031", "SRC-claude-docs-messages-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-model-ids-20261031",
+        "SRC-claude-docs-messages-20261031",
+        "SRC-claude-academy-making-a-request-20261129"
+      ],
       "usedFor": "4.6 世代以降のモデル ID が固定のスナップショットを指し、新しい版が別の ID で出ること。リクエストの導入説明",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -68,7 +73,7 @@
     },
     {
       "contentId": "l2-models-and-sdk/t3-official-sdk/slides.md",
-      "sourceRefs": ["SRC-claude-docs-ts-sdk-20261031"],
+      "sourceRefs": ["SRC-claude-docs-ts-sdk-20261031", "SRC-claude-docs-api-overview-20261129"],
       "usedFor": "TypeScript の SDK の使い方と、既定で 2 回まで自動で送り直すエラーの種類",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -76,7 +81,12 @@
     },
     {
       "contentId": "l2-models-and-sdk/t4-api-key/slides.md",
-      "sourceRefs": ["SRC-claude-docs-api-key-20261031", "SRC-claude-docs-ts-sdk-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-api-key-20261031",
+        "SRC-claude-docs-ts-sdk-20261031",
+        "SRC-claude-docs-api-overview-20261129",
+        "SRC-claude-help-api-key-best-practices-20261130"
+      ],
       "usedFor": "API キーを環境変数 ANTHROPIC_API_KEY に入れ、SDK が自動で読むこと",
       "authorship": "summary",
       "reuse": "concept-reference",

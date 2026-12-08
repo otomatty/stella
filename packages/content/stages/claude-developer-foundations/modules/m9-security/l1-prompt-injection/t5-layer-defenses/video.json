@@ -1,0 +1,219 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "入口・処理・出口に守りを重ね、一つをすり抜けられても注文情報が外へ出ない構成を組み立てられます。",
+    "stuck": "入口のふるい分けだけで安全だと考え、すり抜けた指示への備えを置かない。",
+    "points": ["入口・処理・出口に守りを重ね、1 つをすり抜けても情報が外へ出るのを防ぎます。"],
+    "leaveOut": [
+      "各段の細かい設定やコード",
+      "認証情報の渡し方",
+      "通信を中継する仕組みの作り方",
+      "攻撃の手順や、攻撃文の作り方"
+    ]
+  },
+  "summary": [
+    "守りは入口・処理・出口に分けて置く",
+    "一つをすり抜けても、次の段で止める",
+    "普通の問い合わせと、紛れた指示の両方で確かめる"
+  ],
+  "scenes": [
+    {
+      "id": "situation",
+      "kind": "motion",
+      "motion": "local:situation",
+      "title": "すり抜けた指示",
+      "role": "example",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-jailbreaks-20261031",
+          "quote": "Indirect prompt injection, where the user is trusted but Claude processes third-party content (webpages, emails, documents, tool results) that contains adversarial instructions."
+        },
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "if an agent processes a malicious file that instructs it to send customer data to an external server, network controls can block that request entirely."
+        }
+      ],
+      "beats": [
+        {
+          "say": "注文サポートの要約で、ふるい分けが、紛れた指示を見落としました。"
+        },
+        {
+          "say": "その指示は、注文情報を外へ送らせようとします。"
+        },
+        {
+          "say": "一つの守りをすり抜けられても、情報が外へ出ないようにしたいと思います。"
+        },
+        {
+          "say": "どうすればよいでしょうか。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "kind": "motion",
+      "motion": "local:build",
+      "title": "入口と処理を作る",
+      "role": "explain",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-jailbreaks-20261031",
+          "quote": "Harmlessness screens: Use a lightweight model such as Claude Haiku 5.5 to pre-screen user input before it reaches your main conversation. Use structured outputs to constrain the response to a simple classification."
+        },
+        {
+          "ref": "SRC-claude-docs-jailbreaks-20261031",
+          "quote": "Deliver third-party content to Claude inside tool_result blocks, never in system prompts or plain user text blocks."
+        },
+        {
+          "ref": "SRC-claude-docs-jailbreaks-20261031",
+          "quote": "Apply the principle of least privilege so that a successful injection can do minimal damage"
+        }
+      ],
+      "beats": [
+        {
+          "say": "守りを、入口、処理、出口の三つに分けて組み立てます。"
+        },
+        {
+          "say": "入口では、ふるい分けで、危ない入力を止めます。"
+        },
+        {
+          "say": "処理では、外の文章を tool_result に入れ、権限を絞ります。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "exit",
+      "kind": "motion",
+      "motion": "local:exit",
+      "title": "出口を作る",
+      "role": "explain",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "Within your proxy’s allowlist, the agent can send data to any allowed domain. Allow only the domains the agent needs."
+        },
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "if an agent processes a malicious file that instructs it to send customer data to an external server, network controls can block that request entirely."
+        },
+        {
+          "ref": "SRC-claude-docs-jailbreaks-20261031",
+          "quote": "By layering these strategies, you create a robust defense against jailbreaking and prompt injections, ensuring your Claude-powered applications maintain the highest standards of safety and compliance."
+        }
+      ],
+      "beats": [
+        {
+          "say": "出口では、許可リストで、送る先を絞ります。"
+        },
+        {
+          "say": "三つを重ねる考え方を、多層防御と呼びます。",
+          "term": {
+            "text": "多層防御",
+            "ruby": "たそうぼうぎょ",
+            "note": "守りを重ねる考え方"
+          }
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "kind": "motion",
+      "motion": "local:test",
+      "title": "二通りで確かめる",
+      "role": "explain",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-jailbreaks-20261031",
+          "quote": "Red-team your own agent. Before deploying, test your workflow with documents, emails, and tool outputs that deliberately contain injection attempts, and confirm that Claude ignores them and that your screening and confirmation steps catch the rest."
+        },
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "if an agent processes a malicious file that instructs it to send customer data to an external server, network controls can block that request entirely."
+        }
+      ],
+      "beats": [
+        {
+          "say": "守りができたら、普通の問い合わせで確かめます。"
+        },
+        {
+          "say": "注文を読んで、要約できれば正しく動いています。"
+        },
+        {
+          "say": "次に、紛れた指示を入れた文章で、確かめます。"
+        },
+        {
+          "say": "ふるい分けを通っても、出口で送信が止まれば成功です。"
+        },
+        {
+          "say": "公式の文書も、攻撃を入れた文章で、試すことを勧めています。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "出口で止める守り",
+      "role": "quiz",
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "if an agent processes a malicious file that instructs it to send customer data to an external server, network controls can block that request entirely."
+        },
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "Within your proxy’s allowlist, the agent can send data to any allowed domain. Allow only the domains the agent needs."
+        }
+      ],
+      "beats": [
+        {
+          "say": "入口の守りを、紛れた指示がすり抜けました。"
+        },
+        {
+          "say": "指示は、処理にも届いています。"
+        },
+        {
+          "say": "ここで、注文情報が外へ出ない守りは、どれでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "title": "出口で止める守り",
+      "role": "answer",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-sdk-secure-deployment-20261031",
+          "quote": "Within your proxy’s allowlist, the agent can send data to any allowed domain. Allow only the domains the agent needs."
+        },
+        {
+          "ref": "SRC-claude-docs-jailbreaks-20261031",
+          "quote": "Deliver third-party content to Claude inside tool_result blocks, never in system prompts or plain user text blocks."
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは B です。"
+        },
+        {
+          "say": "出口の許可リストが、許可していない宛先への送信を止めます。"
+        },
+        {
+          "say": "A は、すでに入口をすり抜けたので、ここでは働きません。"
+        },
+        {
+          "say": "C は、外の文章をデータとして扱う守りで、送信そのものは止めません。"
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "c5b8aa1cf783a188d4154c504f98904cadccd959547fb657b6d2b1c7305fbc06"
+  }
+}

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-prompting-20261031]
+sourceRefs: [SRC-claude-docs-prompting-20261031, SRC-claude-docs-messages-system-20261031]
 id: 3-1-2
 title: 例で形を伝える
 takeaway: "期待する出力の形は、実際の用途に近く種類の違う例を 3〜5 個示します。"

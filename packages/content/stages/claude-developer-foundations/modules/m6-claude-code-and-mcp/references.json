@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m6-claude-code-and-mcp@8",
-  "contentHash": "89ea780191fde0ce13af4a4d4232282e2f78c70b89f2f241980237f1330ab184",
+  "unitId": "claude-developer-foundations/m6-claude-code-and-mcp@9",
+  "contentHash": "b1703fdf1b5c716e67ed4904e6c55b17046b2d88cd8faad9674c389f4767a7a3",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -159,7 +159,8 @@
       "contentId": "l1-project-instructions/t3-path-rules/slides.md",
       "sourceRefs": [
         "SRC-claude-code-memory-rules-20261126",
-        "SRC-claude-code-context-window-20261126"
+        "SRC-claude-code-context-window-20261126",
+        "SRC-claude-code-memory-20261031"
       ],
       "usedFor": "パス指定によるルールの読み込みと圧縮後にルールが戻る条件",
       "authorship": "summary",
@@ -181,7 +182,9 @@
         "SRC-claude-code-platforms-20261126",
         "SRC-claude-code-cloud-sessions-20261126",
         "SRC-claude-code-server-managed-settings-20261126",
-        "SRC-claude-code-headless-20261118"
+        "SRC-claude-code-headless-20261118",
+        "SRC-claude-code-github-actions-20261126",
+        "SRC-claude-code-hooks-guide-20261031"
       ],
       "usedFor": "リポジトリで共有する設定と端末設定の違い、クラウドに届く管理設定。CI の意味と、別の作業環境でリポジトリを取得して実行すること。",
       "authorship": "summary",
@@ -204,7 +207,8 @@
       "contentId": "l2-permissions/t2-permission-modes/slides.md",
       "sourceRefs": [
         "SRC-claude-code-permission-modes-20261126",
-        "SRC-claude-code-sdk-permissions-20261031"
+        "SRC-claude-code-sdk-permissions-20261031",
+        "SRC-claude-code-sdk-secure-deployment-20261031"
       ],
       "usedFor": "権限モードの用途と、分類による自動判断と固定の拒否との違い。作業に要るツールと権限に絞る最小権限の説明。",
       "authorship": "summary",
@@ -213,7 +217,11 @@
     },
     {
       "contentId": "l2-permissions/t3-hooks/slides.md",
-      "sourceRefs": ["SRC-claude-code-hooks-guide-20261031", "SRC-claude-code-memory-20261031"],
+      "sourceRefs": [
+        "SRC-claude-code-hooks-guide-20261031",
+        "SRC-claude-code-memory-20261031",
+        "SRC-claude-code-permission-order-20261126"
+      ],
       "usedFor": "必ず実行したい処理を CLAUDE.md ではなくフックで決めること、PreToolUse と PostToolUse、終了コード 2 で止めて理由を伝えること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -226,7 +234,8 @@
         "SRC-claude-code-headless-unattended-20261126",
         "SRC-claude-code-cli-reference-20261126",
         "SRC-claude-code-sdk-permissions-20261031",
-        "SRC-claude-code-sdk-mcp-20261031"
+        "SRC-claude-code-sdk-mcp-20261031",
+        "SRC-claude-code-permission-modes-20261126"
       ],
       "usedFor": "非対話実行の起動とツール許可、対話なしで読み込まれるリポジトリの構成。allowedTools と MCP サーバーの意味の説明。",
       "authorship": "summary",
@@ -237,7 +246,8 @@
       "contentId": "l3-run-and-sessions/t2-clear-or-resume/slides.md",
       "sourceRefs": [
         "SRC-claude-code-sessions-20261126",
-        "SRC-claude-code-best-practices-20261126"
+        "SRC-claude-code-best-practices-20261126",
+        "SRC-claude-code-cli-reference-20261126"
       ],
       "usedFor": "関係のない作業での /clear と、同じ作業を続ける再開操作",
       "authorship": "summary",
@@ -246,7 +256,14 @@
     },
     {
       "contentId": "l4-extensions/t1-skills/slides.md",
-      "sourceRefs": ["SRC-claude-code-skills-20261118", "SRC-claude-code-skill-config-20261126"],
+      "sourceRefs": [
+        "SRC-claude-code-skills-20261118",
+        "SRC-claude-code-skill-config-20261126",
+        "SRC-claude-code-memory-load-20261126",
+        "SRC-claude-code-best-practices-extension-20261126",
+        "SRC-claude-code-memory-rules-20261126",
+        "SRC-claude-code-extensions-20261118"
+      ],
       "usedFor": "Skill の配置、説明と本文を読む時点、手動呼び出しの指定",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -260,7 +277,8 @@
         "SRC-claude-code-memory-rules-20261126",
         "SRC-claude-code-best-practices-extension-20261126",
         "SRC-claude-code-hooks-guide-20261031",
-        "SRC-claude-code-hook-types-20261126"
+        "SRC-claude-code-hook-types-20261126",
+        "SRC-claude-code-skills-20261118"
       ],
       "usedFor": "作業の範囲、指示の読み込み、処理を実行する時点に応じた機能の選択",
       "authorship": "summary",
@@ -282,7 +300,11 @@
     },
     {
       "contentId": "l5-connect-mcp/t1-what-is-mcp/slides.md",
-      "sourceRefs": ["SRC-claude-code-sdk-mcp-20261031", "SRC-claude-docs-mcp-connector-20261031"],
+      "sourceRefs": [
+        "SRC-claude-code-sdk-mcp-20261031",
+        "SRC-claude-docs-mcp-connector-20261031",
+        "SRC-mcp-server-concepts-20261118"
+      ],
       "usedFor": "MCP がツールやデータを AI のアプリにつなぐ公開の共通規格であること、MCP サーバーの動かし方",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -346,7 +368,11 @@
     },
     {
       "contentId": "l6-build-mcp-server/t3-protect-remote-server/slides.md",
-      "sourceRefs": ["SRC-mcp-authorization-20261126", "SRC-claude-sdk-mcp-oauth-20261126"],
+      "sourceRefs": [
+        "SRC-mcp-authorization-20261126",
+        "SRC-claude-sdk-mcp-oauth-20261126",
+        "SRC-mcp-streamable-http-20261126"
+      ],
       "usedFor": "HTTP の認可、Bearer ヘッダー、自分あてのトークンの検査",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -358,7 +384,8 @@
         "SRC-claude-agent-skills-20261118",
         "SRC-claude-agent-skills-availability-20261126",
         "SRC-claude-code-skills-20261118",
-        "SRC-mcp-server-concepts-20261118"
+        "SRC-mcp-server-concepts-20261118",
+        "SRC-claude-code-mcp-20261126"
       ],
       "usedFor": "Skill の構成と MCP との分担、利用面ごとの配布",
       "authorship": "summary",
@@ -373,7 +400,8 @@
         "SRC-mcp-tools-spec-20260728",
         "SRC-claude-docs-tool-search-20261126",
         "SRC-claude-agent-skills-20261118",
-        "SRC-claude-code-skills-20261118"
+        "SRC-claude-code-skills-20261118",
+        "SRC-claude-code-mcp-20261126"
       ],
       "usedFor": "4 つの提供手段の実行場所、保守、見つけ方、文脈の使用量",
       "authorship": "summary",
@@ -382,7 +410,11 @@
     },
     {
       "contentId": "l8-development-workflow/t1-pin-model/slides.md",
-      "sourceRefs": ["SRC-claude-code-model-config-20261126", "SRC-claude-docs-model-ids-20261031"],
+      "sourceRefs": [
+        "SRC-claude-code-model-config-20261126",
+        "SRC-claude-docs-model-ids-20261031",
+        "SRC-claude-code-headless-unattended-20261126"
+      ],
       "usedFor": "Claude Code のモデル別名と完全なモデル ID による固定",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -392,7 +424,8 @@
       "contentId": "l8-development-workflow/t2-ci-secrets/slides.md",
       "sourceRefs": [
         "SRC-claude-code-github-actions-20261126",
-        "SRC-claude-code-headless-unattended-20261126"
+        "SRC-claude-code-headless-unattended-20261126",
+        "SRC-claude-code-model-config-20261126"
       ],
       "usedFor": "GitHub Actions の起動条件、キーを渡す入力、モデルとツールの指定",
       "authorship": "summary",
@@ -441,7 +474,9 @@
         "SRC-claude-docs-define-tools-20261031",
         "SRC-claude-docs-tool-search-20261126",
         "SRC-claude-agent-skills-20261118",
-        "SRC-mcp-tools-spec-20260728"
+        "SRC-mcp-tools-spec-20260728",
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-code-skills-20261118"
       ],
       "usedFor": "API のツール定義、Skill の説明と本文の読み込み、MCP のツール一覧を使った機能の発見",
       "authorship": "summary",

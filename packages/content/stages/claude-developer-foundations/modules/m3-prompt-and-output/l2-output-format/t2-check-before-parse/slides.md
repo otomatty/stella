@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-structured-considerations-20261031]
+sourceRefs: [SRC-claude-docs-structured-considerations-20261031, SRC-claude-docs-structured-outputs-20261031, SRC-claude-docs-stop-reasons-20261031]
 id: 3-2-2
 title: 止まった理由を先に見る
 takeaway: "構造化出力の応答は、stop_reason を確かめてから JSON として読みます。"

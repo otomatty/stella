@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-cost-intelligence-20261031]
+sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-cost-intelligence-20261031, SRC-claude-docs-parallel-tool-use-20261126]
 id: 5-2-4
 title: 指揮役が仕事を配る
 takeaway: "分け方が前もって決まらない仕事は、指揮役が分けて配ります。"

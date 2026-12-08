@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-stop-reasons-20261031, SRC-anthropic-agent-evals-20261118]
+sourceRefs: [SRC-claude-docs-stop-reasons-20261031, SRC-anthropic-agent-evals-20261118, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-result-troubleshooting-20261126]
 id: 7-3-5
 title: 原因のある場所を直す
 takeaway: "対策は、失敗の原因がある場所に合わせて選びます。"

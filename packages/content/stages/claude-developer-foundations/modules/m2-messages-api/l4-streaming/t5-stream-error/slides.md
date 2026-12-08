@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-handle-stream-errors-20261126]
+sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-handle-stream-errors-20261126, SRC-claude-docs-errors-long-requests-20261031]
 id: 2-4-5
 title: 途中で届くエラー
 takeaway: "ストリームの途中のエラーは error イベントで届くので、イベントの種類で分けます。"

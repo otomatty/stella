@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-prompt-tool-usage-20261126]
+sourceRefs: [SRC-claude-docs-prompt-tool-usage-20261126, SRC-claude-docs-handle-tool-calls-20261031]
 id: 7-3-2
 title: 提案で終わってしまう
 takeaway: "実行してほしいときは、依頼に実行する操作を明記します。"

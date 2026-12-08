@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-effort-20261031, SRC-claude-docs-effort-set-20261031]
+sourceRefs: [SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-effort-20261031, SRC-claude-docs-effort-set-20261031, SRC-claude-docs-cost-intelligence-20261031, SRC-claude-docs-stop-reasons-20261031]
 id: 8-1-2
 title: かける量を決める
 takeaway: "effort で、1 つのモデルが応答にかけるトークンの量を調整します。"

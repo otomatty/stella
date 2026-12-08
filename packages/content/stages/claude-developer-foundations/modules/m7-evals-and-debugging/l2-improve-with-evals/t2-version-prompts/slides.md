@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-evals-20261031, SRC-claude-code-memory-load-20261126, SRC-claude-code-best-practices-extension-20261126]
+sourceRefs: [SRC-claude-docs-evals-20261031, SRC-claude-code-memory-load-20261126, SRC-claude-code-best-practices-extension-20261126, SRC-anthropic-agent-evals-20261118, SRC-claude-docs-prompting-20261031, SRC-claude-code-model-config-20261126]
 id: 7-2-2
 title: プロンプトをバージョンで管理する
 takeaway: "プロンプトと設定はリポジトリでバージョンを管理し、変えるたびに同じ評価を回します。"

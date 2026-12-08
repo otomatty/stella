@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-eval-reliability-20261126, SRC-claude-docs-choosing-start-20261031, SRC-claude-docs-opus-5-5-migration-20261126, SRC-claude-docs-cost-per-task-20261126, SRC-claude-docs-token-counting-20261031]
+sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-eval-reliability-20261126, SRC-claude-docs-choosing-start-20261031, SRC-claude-docs-opus-5-5-migration-20261126, SRC-claude-docs-cost-per-task-20261126, SRC-claude-docs-token-counting-20261031, SRC-claude-docs-model-deprecations-20261126]
 id: 8-6-2
 title: 替える前に同じ評価を回す
 takeaway: "モデルを替える前に、同じ評価のセットで品質・速度・費用を比べ直します。"

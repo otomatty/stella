@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m0-exam-and-app@5",
-  "contentHash": "9e580627a0dc4c771e28f95504359e0b33cc414d2b48d4399847351ac7a9db4f",
+  "unitId": "claude-developer-foundations/m0-exam-and-app@6",
+  "contentHash": "763a1440edfacb55a3f573d5c3f43e3ad2ce9df1bb742a54849a6635c9d356ac",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -26,7 +26,8 @@
       "sourceRefs": [
         "SRC-claude-four-certs-20261031",
         "SRC-claude-docs-prompting-20261031",
-        "SRC-claude-docs-messages-20261031"
+        "SRC-claude-docs-messages-20261031",
+        "SRC-claude-code-agent-sdk-overview-20261031"
       ],
       "usedFor": "4つの資格の対象と、Developer: Foundations が Claude API・ツール使用・エージェント開発を扱うことの説明。Claude と Claude API の導入説明",
       "authorship": "summary",
@@ -55,7 +56,9 @@
         "SRC-claude-developer-guide-v11-20261118",
         "SRC-claude-docs-features-20261031",
         "SRC-claude-docs-messages-20261031",
-        "SRC-claude-code-agent-sdk-overview-20261031"
+        "SRC-claude-code-agent-sdk-overview-20261031",
+        "SRC-claude-developer-guide-v11-ja-20261126",
+        "SRC-claude-four-certs-20261031"
       ],
       "usedFor": "試験範囲・API・Agent SDK と Claude Code の仕様を確かめる公式資料の使い分け",
       "authorship": "summary",
@@ -68,15 +71,6 @@
       "usedFor": "出題目標ごとの自己評価。3 段階の評価と、弱いスキルに練習時間を配る手順は教材独自",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q01-study-plan/README.md",
-      "environmentRef": "node-test-02@1",
-      "sourceRefs": [],
-      "usedFor": "教材独自の課題。試験の範囲ごとの配点に合わせて学習時間を配る関数の受入条件",
-      "authorship": "original-exercise",
-      "reuse": "original",
       "reviewStatus": "draft"
     }
   ]

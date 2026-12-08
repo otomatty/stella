@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-authentication-keys-20261126, SRC-claude-docs-admin-api-keys-management-20261126, SRC-claude-docs-usage-cost-analytics-20261126]
+sourceRefs: [SRC-claude-docs-authentication-keys-20261126, SRC-claude-docs-admin-api-keys-management-20261126, SRC-claude-docs-usage-cost-analytics-20261126, SRC-claude-help-api-key-best-practices-20261130]
 id: 9-2-5
 title: 入れ替えて見張る
 takeaway: "キーには期限を付けて定期的に入れ替え、使用量をキーごとに見張ります。"

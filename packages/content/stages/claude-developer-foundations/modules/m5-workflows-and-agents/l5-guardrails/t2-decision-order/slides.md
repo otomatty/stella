@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-sdk-permissions-20261031, SRC-claude-code-permission-rules-20261031, SRC-claude-code-permission-modes-20261126]
+sourceRefs: [SRC-claude-code-sdk-permissions-20261031, SRC-claude-code-permission-rules-20261031, SRC-claude-code-permission-modes-20261126, SRC-claude-sdk-hooks-20261118]
 id: 5-5-2
 title: 許可は順に判定される
 takeaway: "ツールの許可は、フック・拒否・確認・権限モード・許可ルール・canUseTool の順に判定します。"

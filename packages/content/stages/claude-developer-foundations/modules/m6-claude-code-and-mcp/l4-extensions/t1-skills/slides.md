@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-skills-20261118, SRC-claude-code-skill-config-20261126]
+sourceRefs: [SRC-claude-code-skills-20261118, SRC-claude-code-skill-config-20261126, SRC-claude-code-memory-load-20261126, SRC-claude-code-best-practices-extension-20261126, SRC-claude-code-memory-rules-20261126, SRC-claude-code-extensions-20261118]
 id: 6-4-1
 title: 繰り返す手順を Skill にする
 takeaway: "繰り返し使う手順や知識は、Skill にして必要なときだけ読み込ませます。"

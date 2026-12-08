@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-anthropic-effective-agents-20261031]
+sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-parallel-tool-use-20261126]
 id: 5-2-3
 title: 並べて同時に処理する
 takeaway: "互いに独立した部分は、並べて同時に処理します。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-messages-20261031, SRC-claude-docs-files-20261031]
+sourceRefs: [SRC-claude-docs-messages-20261031, SRC-claude-docs-files-20261031, SRC-claude-docs-mid-conversation-system-20261126]
 id: 2-7-3
 title: 履歴は足すだけにする
 takeaway: "会話の履歴は書き換えずに後ろへ足し、利用者ごとに保存場所を分けます。"

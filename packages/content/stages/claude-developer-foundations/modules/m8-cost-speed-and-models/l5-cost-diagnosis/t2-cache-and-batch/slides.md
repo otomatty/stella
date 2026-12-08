@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-batch-caching-20261031, SRC-claude-docs-prompt-caching-20261031]
+sourceRefs: [SRC-claude-docs-batch-caching-20261031, SRC-claude-docs-prompt-caching-20261031, SRC-claude-docs-pricing-tokens-20261126]
 id: 8-5-2
 title: 割引を重ねる
 takeaway: "キャッシュとバッチの割引は重ねられますが、バッチの中のキャッシュは当たるとは限りません。"

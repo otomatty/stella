@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m8-cost-speed-and-models@7",
-  "contentHash": "61c43772d36d29a2e6dddd5b42753779f84c66db68fae0fbdf9cb1369e8e0e0f",
+  "unitId": "claude-developer-foundations/m8-cost-speed-and-models@8",
+  "contentHash": "82b3938ae774e3b2b4371df13d4d284529045d989c99b8773f2572bfa7e5a44f",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -87,7 +87,9 @@
       "contentId": "l1-choose-model/t1-criteria/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-choosing-model-20261031",
-        "SRC-claude-docs-choosing-start-20261031"
+        "SRC-claude-docs-choosing-start-20261031",
+        "SRC-claude-docs-effort-20261031",
+        "SRC-claude-docs-cost-intelligence-20261031"
       ],
       "usedFor": "性能・速度・費用・effort の 4 つの観点と、速度・費用から始める方法(Haiku 5.5)と性能から始める方法(Opus 5.5)",
       "authorship": "summary",
@@ -99,7 +101,9 @@
       "sourceRefs": [
         "SRC-claude-docs-choosing-model-20261031",
         "SRC-claude-docs-effort-20261031",
-        "SRC-claude-docs-effort-set-20261031"
+        "SRC-claude-docs-effort-set-20261031",
+        "SRC-claude-docs-cost-intelligence-20261031",
+        "SRC-claude-docs-stop-reasons-20261031"
       ],
       "usedFor": "output_config.effort の書き方、5 つの値、モデルごとの既定(多くは high、Opus 5.5・Haiku 5.5 は medium)、すべての出力のトークンに効くこと、モデルを替えるより effort の調整がよい手段になることが多いこと",
       "authorship": "summary",
@@ -138,7 +142,10 @@
     },
     {
       "contentId": "l2-prompt-caching/t3-check-usage/slides.md",
-      "sourceRefs": ["SRC-claude-docs-caching-structure-20261031"],
+      "sourceRefs": [
+        "SRC-claude-docs-caching-structure-20261031",
+        "SRC-claude-docs-prompt-caching-20261031"
+      ],
       "usedFor": "usage の 3 つの入力の値、入力の合計が 3 つの和であること、どちらも 0 ならキャッシュされていないこと、モデルごとの最低の長さ",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -156,7 +163,8 @@
       "contentId": "l3-cache-breakpoints/t2-rolling-breakpoint/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-cache-prefix-checking-20261126",
-        "SRC-claude-docs-cache-automatic-20261126"
+        "SRC-claude-docs-cache-automatic-20261126",
+        "SRC-claude-docs-cache-invalidation-20261126"
       ],
       "usedFor": "追記する会話での書き込み位置、20 ブロックの探索と自動キャッシュ",
       "authorship": "summary",
@@ -192,7 +200,7 @@
     },
     {
       "contentId": "l4-tokens-and-speed/t3-latency/slides.md",
-      "sourceRefs": ["SRC-claude-docs-latency-20261031"],
+      "sourceRefs": ["SRC-claude-docs-latency-20261031", "SRC-claude-docs-streaming-20261031"],
       "usedFor": "遅延と最初のトークンまでの時間、速いモデルと低い effort・短いプロンプトと出力・ストリーミングの 3 つの見直し",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -214,7 +222,8 @@
       "contentId": "l5-cost-diagnosis/t2-cache-and-batch/slides.md",
       "sourceRefs": [
         "SRC-claude-docs-batch-caching-20261031",
-        "SRC-claude-docs-prompt-caching-20261031"
+        "SRC-claude-docs-prompt-caching-20261031",
+        "SRC-claude-docs-pricing-tokens-20261126"
       ],
       "usedFor": "キャッシュとバッチの割引が重なること、バッチの中のキャッシュは当たるとは限らないこと、同じ cache_control のブロックと 1 時間のキャッシュで当たりやすくすること",
       "authorship": "summary",
@@ -240,7 +249,8 @@
         "SRC-claude-docs-choosing-start-20261031",
         "SRC-claude-docs-opus-5-5-migration-20261126",
         "SRC-claude-docs-cost-per-task-20261126",
-        "SRC-claude-docs-token-counting-20261031"
+        "SRC-claude-docs-token-counting-20261031",
+        "SRC-claude-docs-model-deprecations-20261126"
       ],
       "usedFor": "回帰評価、effort と仕事あたりの再計測、段階的な切り替え",
       "authorship": "summary",

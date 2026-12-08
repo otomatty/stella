@@ -1,11 +1,11 @@
 import { chromium, type Browser } from "playwright";
 import { beforeEach, expect, it, vi } from "vitest";
-import { fetchSourceHtml } from "../../src/source-links.js";
+import { fetchSourceDocument } from "../../src/source-links.js";
 import { createQuotePageReader } from "./source-quote-pages.js";
 
 vi.mock("playwright", () => ({ chromium: { launch: vi.fn() } }));
 vi.mock("../../src/source-links.js", () => ({
-  fetchSourceHtml: vi.fn(),
+  fetchSourceDocument: vi.fn(),
   SOURCE_TIMEOUT_MS: 10_000,
 }));
 beforeEach(() => vi.resetAllMocks());
@@ -50,7 +50,7 @@ function fixture(
     close: vi.fn(async () => undefined),
   };
   vi.mocked(chromium.launch).mockResolvedValue(browser as unknown as Browser);
-  vi.mocked(fetchSourceHtml).mockResolvedValue("<body>本文</body>");
+  vi.mocked(fetchSourceDocument).mockResolvedValue({ kind: "html", html: "<body>本文</body>" });
   return { browser, staticContext, dynamicContext, reader: createQuotePageReader() };
 }
 it("HTMLの表示本文で見つかればfetchとして記録し、ページへ移動しない", async () => {
@@ -91,9 +91,10 @@ it("scriptが非表示にする可能性のある文はHTMLの一致だけで通
 });
 it("noscript だけにある引用はブラウザーで確かめ、証拠にしない", async () => {
   const f = fixture("引用です。", "表示中の本文です。", "noscript");
-  vi.mocked(fetchSourceHtml).mockResolvedValue(
-    "<body><noscript>引用です。</noscript>表示中の本文です。</body>",
-  );
+  vi.mocked(fetchSourceDocument).mockResolvedValue({
+    kind: "html",
+    html: "<body><noscript>引用です。</noscript>表示中の本文です。</body>",
+  });
   expect(await f.reader.read("https://example.com/page", ["引用です。"])).toEqual({
     text: "表示中の本文です。",
     method: "browser",
@@ -179,11 +180,27 @@ it("ログイン先に引用と同じ文があっても取得失敗にする", a
   await f.reader.close();
 });
 it("Chromiumを起動できなければ失敗を返し、終了処理で記録を妨げない", async () => {
-  vi.mocked(fetchSourceHtml).mockResolvedValue("<body>引用です。</body>");
+  vi.mocked(fetchSourceDocument).mockResolvedValue({
+    kind: "html",
+    html: "<body>引用です。</body>",
+  });
   vi.mocked(chromium.launch).mockRejectedValue(new Error("Chromium unavailable"));
   const reader = createQuotePageReader();
   expect((await reader.read("https://example.com/page", ["引用です。"])).error).toContain(
     "Chromium unavailable",
   );
   await expect(reader.close()).resolves.toBeUndefined();
+});
+it("PDF は本文を取り出し、ブラウザーを使わない", async () => {
+  const { chromium: launcher } = await import("playwright");
+  vi.mocked(fetchSourceDocument).mockResolvedValue({
+    kind: "pdf",
+    data: new TextEncoder().encode("%PDF-bad"),
+  });
+  const reader = createQuotePageReader();
+  const page = await reader.read("https://example.com/a.pdf", ["x"]);
+  expect(page.method).toBe("pdf");
+  expect(page.error).toContain("PDF");
+  expect(launcher.launch).not.toHaveBeenCalled();
+  await reader.close();
 });

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-refusals-20261031, SRC-claude-docs-stop-reasons-20261031]
+sourceRefs: [SRC-claude-docs-refusals-20261031, SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-stop-vs-errors-20261031]
 id: 2-2-3
 title: 拒否された応答
 takeaway: "stop_reason が refusal の応答は、エラーではなく拒否として扱います。"

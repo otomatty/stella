@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-tool-use-20261031, SRC-claude-docs-define-tools-20261031, SRC-claude-docs-handle-tool-calls-20261031]
+sourceRefs: [SRC-claude-docs-tool-use-20261031, SRC-claude-docs-define-tools-20261031, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-server-tools-20261126]
 id: 4-1-1
 title: ツールを実行するのはアプリ
 takeaway: "自分で定義したツールは、Claude が呼び出しを求め、アプリが実行します。"

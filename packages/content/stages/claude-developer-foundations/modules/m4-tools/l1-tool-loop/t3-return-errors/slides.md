@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-tool-errors-20261031]
+sourceRefs: [SRC-claude-docs-tool-errors-20261031, SRC-claude-docs-handle-tool-calls-20261031]
 id: 4-1-3
 title: 失敗を返す
 takeaway: "ツールが失敗したら、is_error を付けた結果で、何が起きたかを返します。"

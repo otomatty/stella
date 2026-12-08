@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-model-config-20261126, SRC-claude-docs-model-ids-20261031]
+sourceRefs: [SRC-claude-code-model-config-20261126, SRC-claude-docs-model-ids-20261031, SRC-claude-code-headless-unattended-20261126]
 id: 6-8-1
 title: モデルを固定する
 takeaway: "再現性が要る実行では、別名ではなく完全なモデル ID で固定します。"

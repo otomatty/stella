@@ -1,0 +1,251 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "評価で落ちたケースの原因に合う場所を直し、同じ評価を全件実行し直して確かめる手順を説明できる。",
+    "stuck": "落ちたケースの記録を読まずにプロンプト全体を書き直し、どの変更が効いたのか、ほかのケースが悪くならなかったのかを言えなくなる。",
+    "points": ["評価で落ちたケースの原因に合う場所を一つずつ直し、同じ評価で確かめます。"],
+    "leaveOut": [
+      "評価のセットや採点器の作り方",
+      "例の数や書き方の詳しい基準",
+      "構造化出力のスキーマの書き方",
+      "XML タグの名前の付け方"
+    ]
+  },
+  "summary": [
+    "落ちたケースは、原因に合う場所を直す",
+    "直したら、同じ評価を全件実行し直す",
+    "前に通っていたケースも、確かめる"
+  ],
+  "scenes": [
+    {
+      "id": "situation",
+      "kind": "motion",
+      "motion": "local:situation",
+      "title": "S04 が期限を答えない",
+      "role": "example",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-evals-20261031",
+          "quote": "Define measurable success criteria for your LLM application and build evaluations to test it"
+        },
+        {
+          "ref": "SRC-anthropic-agent-evals-20261118",
+          "quote": "In reality, 20-50 simple tasks drawn from real failures is a great start."
+        }
+      ],
+      "beats": [
+        {
+          "say": "注文サポートの評価を、20 件で実行しました。"
+        },
+        {
+          "say": "17 件が合格で、S04、S09、S16 が落ちました。"
+        },
+        {
+          "say": "S04 は返品の問い合わせで、期限を答えていません。"
+        },
+        {
+          "say": "S04 も、期限を答えるようにしたいと思います。"
+        },
+        {
+          "say": "どこを直せばよいでしょうか。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "kind": "motion",
+      "motion": "local:trace",
+      "title": "落ちた回答から指示をたどる",
+      "role": "syntax",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "system=\"You are a helpful coding assistant specializing in Python.\","
+        },
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "Claude responds well to clear, explicit instructions."
+        },
+        {
+          "ref": "SRC-claude-docs-evals-20261031",
+          "quote": "Define measurable success criteria for your LLM application and build evaluations to test it"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、指示は system に書いてあります。"
+        },
+        {
+          "say": "S04 の回答は、「返品できます」だけでした。"
+        },
+        {
+          "say": "成功の基準は、返品の期限を含めることです。"
+        },
+        {
+          "say": "指示は、返品を案内する、と書いただけでした。"
+        },
+        {
+          "say": "期限を答えるよう、頼んでいなかったことが原因です。"
+        },
+        {
+          "say": "そこで、指示に、期限を含めることを書き足します。"
+        },
+        {
+          "say": "何を答えるのか、はっきり頼む指示になりました。"
+        },
+        {
+          "say": "S04 の回答にも、期限が入ります。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "rerun",
+      "kind": "motion",
+      "motion": "local:rerun",
+      "title": "同じ 20 件で確かめる",
+      "role": "apply",
+      "sources": [
+        {
+          "ref": "SRC-anthropic-agent-evals-20261118",
+          "quote": "Regression evals ask, “Does the agent still handle all the tasks it used to?”"
+        },
+        {
+          "ref": "SRC-anthropic-agent-evals-20261118",
+          "quote": "where fixing one failure creates others"
+        }
+      ],
+      "beats": [
+        {
+          "say": "直したら、同じ 20 件を、同じ採点で実行し直します。"
+        },
+        {
+          "say": "S04 は、合格になりました。"
+        },
+        {
+          "say": "前に通っていた 17 件を、あらためて見ます。"
+        },
+        {
+          "say": "17 件がいまも通るなら、ほかは壊れていません。"
+        },
+        {
+          "say": "S09 と S16 は、原因が別なので、次に直します。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "kind": "motion",
+      "motion": "local:places",
+      "title": "落ち方に合う直す場所",
+      "role": "note",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-structured-outputs-20261031",
+          "quote": "The request carries the schema in output_config.format with type: \"json_schema\"."
+        },
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "Wrapping each type of content in its own tag (for example, <instructions>, <context>, <input>) reduces misinterpretation."
+        }
+      ],
+      "beats": [
+        {
+          "say": "落ち方に合う場所は、S04 のほかにもあります。"
+        },
+        {
+          "say": "S04 の直す場所は、system の指示でした。"
+        },
+        {
+          "say": "S09 は、分類結果の前にあいさつが付きました。"
+        },
+        {
+          "say": "返す形を、構造化出力で指定します。"
+        },
+        {
+          "say": "S16 は、問い合わせ文の中の指示に従いました。"
+        },
+        {
+          "say": "問い合わせ文は、タグで囲んでデータとして渡します。"
+        },
+        {
+          "say": "落ちたケースごとに、原因に合う場所を選びます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "配送先の変更が通ってしまう",
+      "role": "quiz",
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "Claude responds well to clear, explicit instructions."
+        },
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "system=\"You are a helpful coding assistant specializing in Python.\","
+        }
+      ],
+      "beats": [
+        {
+          "say": "S12 は、配送先の変更に「変更しました」と答えました。"
+        },
+        {
+          "say": "規約では、配送先を変えられるのは発送前だけです。"
+        },
+        {
+          "say": "指示には、配送先の変更を案内する、とだけあります。"
+        },
+        {
+          "say": "最も直接に直せる変更は、どれでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "title": "条件を指示に書き足す",
+      "role": "answer",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "Claude responds well to clear, explicit instructions."
+        },
+        {
+          "ref": "SRC-anthropic-agent-evals-20261118",
+          "quote": "Regression evals ask, “Does the agent still handle all the tasks it used to?”"
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは B です。"
+        },
+        {
+          "say": "発送前だけ、という条件が指示にないことが原因です。"
+        },
+        {
+          "say": "A は、書き方の例で、条件の抜けは直りません。"
+        },
+        {
+          "say": "C は、回答の形をそろえるだけで、条件の抜けは直りません。"
+        },
+        {
+          "say": "直したら、同じ 20 件で、通っていたケースも確かめます。",
+          "pause": 1
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "7985a12e9e32f0d91aa098d8d62b581d3d0530eb64d914a80ca6d0b6fb7495ba"
+  }
+}

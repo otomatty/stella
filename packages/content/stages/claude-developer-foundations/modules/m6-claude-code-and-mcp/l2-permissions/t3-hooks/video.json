@@ -1,807 +1,299 @@
 {
   "schema": 2,
   "brief": {
-    "goal": "必ず実行する処理にフックを選び、書き換えの停止と整形を実行前後のどちらに置くか説明できる。",
-    "stuck": "CLAUDE.md に禁止を書けば必ず守られると思い、処理を止める時点と終わったあとに動く時点を混同する。",
+    "goal": "必ず実行したい処理を、CLAUDE.md の指示ではなく、PreToolUse と PostToolUse のフックに置ける。",
+    "stuck": "CLAUDE.md に書いた約束は、必ず守られると思い込む。",
     "points": ["必ず実行したい処理は、CLAUDE.md の指示ではなくフックで決めます。"],
     "leaveOut": [
-      "設定ファイルの置き場所と効く範囲の違い",
-      "フックの設定コードとコマンドの書き方",
-      "標準入力の JSON と項目の取り出し方",
-      "終了コード 0 と通常の権限確認の関係",
-      "Notification と SessionStart の使い方"
+      "JSON の出力による許可や拒否の返し方",
+      "PostToolUse での整形フックの書き方",
+      "フックの種類 (prompt や agent)",
+      "フックが失敗したときの扱い"
     ]
   },
-  "art": {
-    "instruction-note": {
-      "prompt": "A single white paper reminder held upright by a blue clip, with a violet pencil beside it. The paper is completely blank and represents a written instruction. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "protected-file": {
-      "prompt": "A light grey file folder holding a white document, with a small blue padlock attached to the folder clasp. This represents the same protected configuration file throughout the lesson. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "hook-command": {
-      "prompt": "An open violet laptop with a completely blank dark screen, connected by a short cable to a small blue mechanical timer with an unmarked dial. This conceptual object represents a command running at a chosen moment, not an actual application screen. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "archive-cabinet": {
-      "prompt": "A small light grey library cabinet with its door partly open, holding one large violet bound original manuscript with blank white pages. A blue key is inserted in the door lock. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "library-staff": {
-      "prompt": "A library staff member wearing a plain blue shirt, with simple facial features and short dark hair, holding a blue key close to their body while raising the other hand to stop a book from being taken away. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "formatting-file": {
-      "prompt": "A small stack of white document sheets with light grey edges, neatly aligned beside a violet ruler and blue binder clip. The sheets are blank. This represents the file whose formatting is adjusted after editing. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "table-tennis-book": {
-      "prompt": "An open white reservation ledger with blank pages beside two table tennis paddles, one blue and one violet, and a small white ball with a light grey edge. The ledger represents the file of confirmed table tennis reservations. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    },
-    "claude-robot": {
-      "prompt": "A friendly small robot with a rounded white body, blue accents and a dark screen face with a simple smile, looking at one empty blue speech bubble held close to its face. Flat shapes with solid fills, no gradients, no shading, no shadows. Everything sits directly on the pure white background: no desk or table surface, no floor, no wall, no background panel, no frame. Drawn large and centered. No text, no letters, no digits, no logos."
-    }
-  },
-  "boards": {
-    "goal": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "file",
-          "label": ".env",
-          "art": "protected-file",
-          "at": [1, 1]
-        },
-        {
-          "id": "note",
-          "label": "指示ファイル",
-          "art": "instruction-note",
-          "at": [3, 1]
-        },
-        {
-          "id": "claude",
-          "label": "書き換えた側",
-          "art": "claude-robot",
-          "at": [5, 1]
-        },
-        {
-          "id": "hook",
-          "label": "フック",
-          "art": "hook-command",
-          "at": [5, 2]
-        }
-      ]
-    },
-    "cabinet": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "original",
-          "label": "原本の戸棚",
-          "art": "archive-cabinet",
-          "at": [1, 1]
-        },
-        {
-          "id": "note",
-          "label": "注意書き",
-          "art": "instruction-note",
-          "at": [3, 1]
-        },
-        {
-          "id": "staff",
-          "label": "鍵を渡す係",
-          "art": "library-staff",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "hook": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "note",
-          "label": "指示ファイル",
-          "art": "instruction-note",
-          "at": [1, 1]
-        },
-        {
-          "id": "claude",
-          "label": "Claude",
-          "art": "claude-robot",
-          "at": [3, 1]
-        },
-        {
-          "id": "command",
-          "label": "フック",
-          "art": "hook-command",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "read",
-          "from": "note",
-          "to": "claude",
-          "label": "指示を読む"
-        },
-        {
-          "id": "run",
-          "from": "claude",
-          "to": "command",
-          "label": "決めた時点"
-        }
-      ]
-    },
-    "before": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "call",
-          "label": "使用の直前",
-          "art": "claude-robot",
-          "at": [1, 1]
-        },
-        {
-          "id": "check",
-          "label": "実行前フック",
-          "art": "hook-command",
-          "at": [3, 1]
-        },
-        {
-          "id": "file",
-          "label": "書き換える先",
-          "art": "protected-file",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "before-check",
-          "from": "call",
-          "to": "check",
-          "label": "使用前"
-        },
-        {
-          "id": "target",
-          "from": "check",
-          "to": "file",
-          "label": "対象を確認"
-        }
-      ]
-    },
-    "after": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "file",
-          "label": "編集済み",
-          "art": "formatting-file",
-          "at": [1, 1]
-        },
-        {
-          "id": "command",
-          "label": "実行後フック",
-          "art": "hook-command",
-          "at": [3, 1]
-        },
-        {
-          "id": "tidy",
-          "label": "整形済み",
-          "art": "formatting-file",
-          "at": [5, 1]
-        }
-      ],
-      "links": [
-        {
-          "id": "after-edit",
-          "from": "file",
-          "to": "command",
-          "label": "使用後"
-        },
-        {
-          "id": "format",
-          "from": "command",
-          "to": "tidy",
-          "label": "整形する"
-        }
-      ]
-    },
-    "protection": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "file",
-          "label": ".env",
-          "art": "protected-file",
-          "at": [1, 1]
-        },
-        {
-          "id": "check",
-          "label": "実行前フック",
-          "art": "hook-command",
-          "at": [3, 1]
-        },
-        {
-          "id": "stopped",
-          "label": "呼び出し停止",
-          "art": "protected-file",
-          "at": [5, 1]
-        },
-        {
-          "id": "claude",
-          "label": "Claude",
-          "art": "claude-robot",
-          "at": [5, 2]
-        }
-      ],
-      "links": [
-        {
-          "id": "inspect",
-          "from": "file",
-          "to": "check",
-          "label": "対象を照合"
-        },
-        {
-          "id": "stop",
-          "from": "check",
-          "to": "stopped",
-          "label": "2を返す"
-        },
-        {
-          "id": "reason",
-          "from": "stopped",
-          "to": "claude",
-          "label": "理由を伝達"
-        }
-      ]
-    },
-    "reservation": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "record",
-          "label": "確定予約",
-          "art": "table-tennis-book",
-          "at": [1, 1]
-        },
-        {
-          "id": "pre",
-          "label": "実行前フック",
-          "art": "hook-command",
-          "at": [3, 1]
-        },
-        {
-          "id": "post",
-          "label": "実行後フック",
-          "art": "hook-command",
-          "at": [5, 1]
-        }
-      ]
-    },
-    "reservation-stop": {
-      "cols": 5,
-      "rows": 2,
-      "nodes": [
-        {
-          "id": "record",
-          "label": "確定予約",
-          "art": "table-tennis-book",
-          "at": [1, 1]
-        },
-        {
-          "id": "check",
-          "label": "実行前フック",
-          "art": "hook-command",
-          "at": [3, 1]
-        },
-        {
-          "id": "stopped",
-          "label": "書き換え停止",
-          "art": "table-tennis-book",
-          "at": [5, 1]
-        },
-        {
-          "id": "claude",
-          "label": "Claude",
-          "art": "claude-robot",
-          "at": [5, 2]
-        }
-      ],
-      "links": [
-        {
-          "id": "inspect",
-          "from": "record",
-          "to": "check",
-          "label": "対象を確認"
-        },
-        {
-          "id": "stop",
-          "from": "check",
-          "to": "stopped",
-          "label": "2を返す"
-        },
-        {
-          "id": "reason",
-          "from": "stopped",
-          "to": "claude",
-          "label": "理由を伝達"
-        }
-      ]
-    },
-    "uses": {
-      "cols": 5,
-      "rows": 1,
-      "nodes": [
-        {
-          "id": "protect",
-          "label": "書き換え防止",
-          "art": "protected-file",
-          "at": [1, 1]
-        },
-        {
-          "id": "format",
-          "label": "編集後の整形",
-          "art": "formatting-file",
-          "at": [5, 1]
-        }
-      ]
-    }
-  },
+  "summary": [
+    "CLAUDE.md は指示で、必ず守られるとは限らない",
+    "PreToolUse のフックは、終了コード 2 で呼び出しを止める",
+    "フックは、設定ファイルの hooks に登録する"
+  ],
   "scenes": [
     {
-      "id": "goal",
-      "kind": "board",
-      "role": "goal",
-      "title": "禁止を書いたのに変わる",
-      "board": "goal",
-      "beats": [
-        {
-          "say": "書き換えたくないファイルが、.env です。",
-          "speech": "書き換えたくないファイルが、ドットエンブです。",
-          "show": ["file"]
-        },
-        {
-          "say": "CLAUDE.md に、書き換えないよう指示しました。",
-          "speech": "クロードエムディーに、書き換えないよう指示しました。",
-          "show": ["note"]
-        },
-        {
-          "say": "それでも書き換わったのが、教材の例です。",
-          "show": ["claude"],
-          "tag": {
-            "file": "変更された"
-          },
-          "mark": [
-            {
-              "on": "file",
-              "kind": "cross"
-            }
-          ]
-        },
-        {
-          "say": "必ず実行したい処理は、フックで決めます。",
-          "show": ["hook"],
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "library-key",
-      "kind": "board",
+      "id": "situation",
+      "kind": "motion",
+      "motion": "local:situation",
+      "title": "書き換えさせない",
       "role": "example",
-      "title": "鍵を渡す前に止める",
-      "board": "cabinet",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "Stop Claude’s Edit and Write tools from modifying sensitive files like .env, package-lock.json, or anything in .git/."
+        },
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "Exit 2: write a reason to stderr."
+        }
+      ],
       "beats": [
         {
-          "say": "図書室で、原本を保管する戸棚を考えます。",
-          "show": ["original"]
+          "say": "注文サポートのリポジトリには、.env という設定ファイルがあります。"
         },
         {
-          "say": "注意書きは、原本を持ち出さないでほしいというお願いです。",
-          "show": ["note"]
+          "say": "この .env は、Claude Code に書き換えさせたくないと思います。"
         },
         {
-          "say": "鍵を渡す前に、係が持ち出す本を確かめましょう。",
-          "show": ["staff"],
-          "tag": {
-            "staff": "渡す前"
-          }
-        },
-        {
-          "say": "原本なら鍵を渡さず、持ち出しを止めます。",
-          "pulse": ["staff"],
-          "tag": {
-            "staff": "渡さない"
-          }
+          "say": "確実に止めるには、どうすればよいでしょうか。",
+          "pause": 1
         }
       ]
     },
     {
-      "id": "hook-command",
-      "kind": "board",
+      "id": "claude-md",
+      "kind": "motion",
+      "motion": "local:claude-md",
+      "title": "CLAUDE.md の約束",
+      "role": "example",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "Claude treats CLAUDE.md files as context, not enforced configuration"
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "there’s no guarantee of strict compliance"
+        },
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "Save this to .claude/hooks/protect-files.sh"
+        }
+      ],
+      "beats": [
+        {
+          "say": "CLAUDE.md には、.env は書き換えない、と書けます。"
+        },
+        {
+          "say": "Claude は、この文章を指示として読みます。"
+        },
+        {
+          "say": "ただし、CLAUDE.md は、必ず守らせる設定ではありません。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "script-in",
+      "kind": "motion",
+      "motion": "local:script-in",
+      "title": "入力から取り出す",
       "role": "syntax",
-      "title": "決めた時点に動く処理",
-      "board": "hook",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "receives the event data as JSON on stdin"
+        },
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "FILE_PATH=$(echo \"$INPUT\" | jq -r '.tool_input.file_path // empty')"
+        },
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "Exit 0 to report no objection, or exit 2 to block the action"
+        }
+      ],
       "beats": [
         {
-          "say": "CLAUDE.md は、指示として読まれます。",
-          "speech": "クロードエムディーは、指示として読まれます。",
-          "show": ["note", "claude", "read"],
-          "travel": {
-            "along": ["read"],
-            "icon": "read"
-          }
+          "say": "呼び出しの内容は、JSON でスクリプトに届きます。"
         },
         {
-          "say": "書いた処理が、必ず実行されるとは限りません。",
-          "pulse": ["note"],
-          "mark": [
-            {
-              "on": "note",
-              "kind": "question"
-            }
-          ]
+          "say": "スクリプトは、書き換え先のファイルを取り出します。"
         },
         {
-          "say": "フックは、決めた時点に動く自作のコマンドです。",
-          "term": {
-            "text": "フック",
-            "note": "決めた時点に動かすコマンド"
-          },
-          "show": ["command"]
-        },
-        {
-          "say": "Claude Code が、その時点で必ず動かします。",
-          "speech": "クロードコードが、その時点で必ず動かします。",
-          "show": ["run"],
-          "travel": {
-            "along": ["run"],
-            "icon": "terminal"
-          },
+          "say": "そのファイルが .env かどうかを、調べます。",
           "pause": 1
         }
       ]
     },
     {
-      "id": "before-tool",
-      "kind": "board",
+      "id": "script-out",
+      "kind": "motion",
+      "motion": "local:script-out",
+      "title": "終了コードで返す",
       "role": "syntax",
-      "title": "ツールを使う前",
-      "board": "before",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "Exit 2: write a reason to stderr."
+        },
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "Claude receives feedback explaining why the edit was blocked, so it can adjust its approach."
+        },
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "Exit 0: if you exit 0 from a PreToolUse hook, the tool call still goes through the normal permission flow"
+        }
+      ],
       "beats": [
         {
-          "say": "PreToolUse は、ツールを使う前の時点です。",
-          "speech": "プレツールユースは、ツールを使う前の時点です。",
-          "term": {
-            "text": "プレツールユース",
-            "note": "PreToolUse"
-          },
-          "show": ["call", "check"]
+          "say": ".env なら、理由を標準エラーに書きます。"
         },
         {
-          "say": "この時点に、書き換え先を確かめるフックを置きます。",
-          "show": ["before-check", "file", "target"],
-          "travel": {
-            "along": ["before-check", "target"],
-            "icon": "search"
-          }
+          "say": "終了コード 2 で終わると、ツールの呼び出しは止まります。"
         },
         {
-          "say": "まだ、ツールによる書き換えは始まっていません。",
-          "pulse": ["file"],
-          "tag": {
-            "file": "実行前"
-          }
+          "say": "書いた理由は、Claude に返ります。"
         },
         {
-          "say": "守りたいファイルなら、呼び出しをここで止めます。",
-          "pulse": ["check"],
-          "tag": {
-            "check": "停止できる"
-          },
+          "say": "それ以外は、終了コード 0 で終わり、通常の確認に進みます。",
           "pause": 1
         }
       ]
     },
     {
-      "id": "after-tool",
-      "kind": "board",
-      "role": "syntax",
-      "title": "ツールを使ったあと",
-      "board": "after",
-      "beats": [
-        {
-          "say": "PostToolUse は、ツールを使ったあとの時点です。",
-          "speech": "ポストツールユースは、ツールを使ったあとの時点です。",
-          "term": {
-            "text": "ポストツールユース",
-            "note": "PostToolUse"
-          },
-          "show": ["file", "command"]
-        },
-        {
-          "say": "こちらのフックは、編集が終わってから動きます。",
-          "show": ["after-edit"],
-          "travel": {
-            "along": ["after-edit"],
-            "icon": "file"
-          }
-        },
-        {
-          "say": "書き換えたファイルの整形に使う時点です。",
-          "show": ["tidy", "format"]
-        },
-        {
-          "say": "実行前に止める処理とは、動かす位置を分けましょう。",
-          "pulse": ["command"],
-          "tag": {
-            "command": "実行後"
-          },
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "protect-env",
-      "kind": "board",
-      "role": "apply",
-      "title": "書き換えの呼び出しを止める",
-      "board": "protection",
-      "beats": [
-        {
-          "say": ".env への書き換えを、実行前のフックで調べます。",
-          "speech": "ドットエンブへの書き換えを、実行前のフックで調べます。",
-          "show": ["file", "check", "inspect"],
-          "travel": {
-            "along": ["inspect"],
-            "icon": "search"
-          }
-        },
-        {
-          "say": "処理の終わりに返す数が、終了コードです。",
-          "term": {
-            "text": "終了コード",
-            "ruby": "しゅうりょうコード",
-            "note": "次の動きを伝える数"
-          },
-          "pulse": ["check"]
-        },
-        {
-          "say": "ここで終了コード2を返すと、その呼び出しを止めます。",
-          "speech": "ここで終了コードにを返すと、その呼び出しを止めます。",
-          "show": ["stopped", "stop"],
-          "tag": {
-            "check": "終了コード2"
-          }
-        },
-        {
-          "say": "この呼び出しでは、ファイルを書き換えません。",
-          "pulse": ["stopped"],
-          "mark": [
-            {
-              "on": "stopped",
-              "kind": "check"
-            }
-          ]
-        },
-        {
-          "say": "標準エラーに書いた理由は、Claude に伝わります。",
-          "speech": "標準エラーに書いた理由は、クロードに伝わります。",
-          "show": ["claude", "reason"],
-          "travel": {
-            "along": ["reason"],
-            "icon": "send"
-          },
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "format-edited-file",
-      "kind": "board",
-      "role": "apply",
-      "title": "編集後のファイルを整える",
-      "board": "after",
-      "reset": true,
-      "beats": [
-        {
-          "say": "通常のファイルを、ツールで編集したあとの例です。",
-          "show": ["file"]
-        },
-        {
-          "say": "PostToolUse に、整形の処理を置きます。",
-          "speech": "ポストツールユースに、整形の処理を置きます。",
-          "show": ["command", "after-edit"],
-          "travel": {
-            "along": ["after-edit"],
-            "icon": "file"
-          }
-        },
-        {
-          "say": "教材で使う整形の道具は、Prettier です。",
-          "speech": "教材で使う整形の道具は、プリティアです。",
-          "tag": {
-            "command": "Prettier"
-          }
-        },
-        {
-          "say": "フックが動き、書き換えたファイルを整えます。",
-          "show": ["tidy", "format"],
-          "travel": {
-            "along": ["format"],
-            "icon": "file"
-          }
-        }
-      ]
-    },
-    {
-      "id": "reservation-quiz",
-      "kind": "board",
-      "role": "quiz",
-      "title": "予約の書き換えを防ぐ時点",
-      "board": "reservation",
-      "think": 8,
-      "beats": [
-        {
-          "say": "卓球場の予約を管理するプロジェクトを考えます。",
-          "show": ["record"]
-        },
-        {
-          "say": "確定予約のファイルを、書き換えから守りたい場面です。",
-          "tag": {
-            "record": "変更を防ぐ"
-          }
-        },
-        {
-          "say": "書き換えようとしたら止めるフックを用意しました。",
-          "show": ["pre", "post"]
-        },
-        {
-          "say": "ツールの実行前と実行後の、どちらに置くべきでしょうか。",
-          "mark": [
-            {
-              "on": "pre",
-              "kind": "question"
-            },
-            {
-              "on": "post",
-              "kind": "question"
-            }
-          ],
-          "pulse": ["pre", "post"]
-        }
-      ]
-    },
-    {
-      "id": "reservation-answer",
-      "kind": "board",
-      "role": "answer",
-      "title": "実行前に置く",
-      "board": "reservation",
-      "beats": [
-        {
-          "say": "答えは、実行前の PreToolUse です。",
-          "speech": "答えは、実行前のプレツールユースです。",
-          "mark": [
-            {
-              "on": "pre",
-              "kind": "check"
-            },
-            {
-              "on": "post",
-              "kind": "cross"
-            }
-          ],
-          "pulse": ["pre"]
-        },
-        {
-          "say": "予約を書き換える前に、その呼び出しを止めます。",
-          "pulse": ["record"],
-          "tag": {
-            "record": "変更前に停止"
-          },
-          "pause": 1
-        }
-      ]
-    },
-    {
-      "id": "reservation-reason",
-      "kind": "board",
-      "role": "explain",
-      "title": "止める位置をたどる",
-      "board": "reservation-stop",
-      "beats": [
-        {
-          "say": "まず、書き換え先が確定予約のファイルか調べます。",
-          "show": ["record", "check", "inspect"],
-          "travel": {
-            "along": ["inspect"],
-            "icon": "search"
-          }
-        },
-        {
-          "say": "その対象なら、フックが返す終了コードは2です。",
-          "speech": "その対象なら、フックが返す終了コードはにです。",
-          "tag": {
-            "check": "終了コード2"
-          }
-        },
-        {
-          "say": "書き換えの呼び出しは、実行されずに止まります。",
-          "show": ["stopped", "stop"],
-          "mark": [
-            {
-              "on": "stopped",
-              "kind": "check"
-            }
-          ]
-        },
-        {
-          "say": "実行後では、書き換える前に止められません。",
-          "pulse": ["check"],
-          "tag": {
-            "check": "実行前に判断"
-          }
-        },
-        {
-          "say": "Claude は、伝えられた理由を見てやり方を変えられます。",
-          "speech": "クロードは、伝えられた理由を見てやり方を変えられます。",
-          "show": ["claude", "reason"],
-          "travel": {
-            "along": ["reason"],
-            "icon": "send"
-          }
-        }
-      ]
-    },
-    {
-      "id": "uses",
-      "kind": "board",
+      "id": "register",
+      "kind": "motion",
+      "motion": "local:register",
+      "title": "フックを登録する",
       "role": "usage",
-      "title": "目的から動かす時点を選ぶ",
-      "board": "uses",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "\"hooks\": { \"PreToolUse\": [ { \"matcher\": \"Edit|Write\", \"hooks\": [ { \"type\": \"command\", \"command\": \"\\\"$CLAUDE_PROJECT_DIR\\\"/.claude/hooks/protect-files.sh\""
+        },
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "The \"Edit|Write\" matcher fires only when Claude uses the Edit or Write tool, not when it uses Bash, Read, or any other tool."
+        },
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": ".claude/settings.json Single project Yes, can be committed to the repo"
+        }
+      ],
       "beats": [
         {
-          "say": "守るファイルへの書き換えは、実行前に止めます。",
-          "show": ["protect"],
-          "tag": {
-            "protect": "実行前"
-          }
+          "say": "フックは、設定ファイルの hooks に登録します。"
         },
         {
-          "say": "編集したファイルの整形は、実行後の仕事です。",
-          "show": ["format"],
-          "tag": {
-            "format": "実行後"
-          }
+          "say": "PreToolUse は、ツールを使う前に動くフックです。"
         },
         {
-          "say": "必ず動かす処理は、フックとして設定します。",
-          "pulse": ["protect", "format"]
+          "say": "matcher には、対象のツールを書きます。"
         },
         {
-          "say": "動かしたい処理から、実行前後のどちらかを選びましょう。",
-          "pulse": [],
-          "mark": [
-            {
-              "on": "protect",
-              "kind": "check"
-            },
-            {
-              "on": "format",
-              "kind": "check"
-            }
-          ],
+          "say": "command には、さきほどのスクリプトを指定します。"
+        },
+        {
+          "say": "共有の設定に置けば、チーム全員に効きます。",
           "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "kind": "motion",
+      "motion": "local:timing",
+      "title": "前と後に置く",
+      "role": "explain",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "PreToolUse Before a tool call executes. Can block it"
+        },
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "PostToolUse After a tool call succeeds"
+        },
+        {
+          "ref": "SRC-claude-code-permission-order-20261126",
+          "quote": "A hook that exits with code 2 stops the tool call before permission rules are evaluated"
+        }
+      ],
+      "beats": [
+        {
+          "say": "フックは、ツールを使う前と、使ったあとに置けます。"
+        },
+        {
+          "say": "PreToolUse は、実行の前に動くので、呼び出しを止められます。"
+        },
+        {
+          "say": "PostToolUse は、実行が成功したあとに動きます。"
+        },
+        {
+          "say": "終了コード 2 の止め方は、権限のルールを見る前に効きます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "必ず止める設定",
+      "role": "quiz",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "The second runs a script that exits 2 to deny when the command contains rm -rf"
+        },
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "PreToolUse Before a tool call executes. Can block it"
+        },
+        {
+          "ref": "SRC-claude-code-memory-20261031",
+          "quote": "Claude treats CLAUDE.md files as context, not enforced configuration"
+        }
+      ],
+      "beats": [
+        {
+          "say": "Bash で、ファイルを消す rm が実行されることがあります。"
+        },
+        {
+          "say": "この呼び出しは、実行の前に、必ず止めたいと思います。"
+        },
+        {
+          "say": "最も適切な設定は、どれでしょうか。"
+        }
+      ],
+      "think": 10
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "title": "実行の前に止める",
+      "role": "answer",
+      "sources": [
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "The second runs a script that exits 2 to deny when the command contains rm -rf"
+        },
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "PreToolUse Before a tool call executes. Can block it"
+        },
+        {
+          "ref": "SRC-claude-code-hooks-guide-20261031",
+          "quote": "PostToolUse After a tool call succeeds"
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは A です。"
+        },
+        {
+          "say": "PreToolUse のフックなら、実行の前に、終了コード 2 で止められます。"
+        },
+        {
+          "say": "CLAUDE.md の約束は、必ず守られる設定ではないので、B は違います。"
+        },
+        {
+          "say": "PostToolUse は、実行のあとに動くので、C は違います。"
         }
       ]
     }
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "6c9d83789eda997ca5195674013261c5502b850cd62f9240c63bd4cc3599874d"
+    "sayHash": "305e6b7b7a75f0a013a29208c01b7ea0663dfdfbe6a30f7408566ac598d47c6e"
   }
 }

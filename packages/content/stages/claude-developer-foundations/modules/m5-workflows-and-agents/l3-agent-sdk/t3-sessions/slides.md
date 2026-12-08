@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-sdk-sessions-20261031, SRC-claude-code-agent-loop-control-20261031]
+sourceRefs: [SRC-claude-code-sdk-sessions-20261031, SRC-claude-code-agent-loop-control-20261031, SRC-claude-code-agent-loop-20261031, SRC-claude-code-sdk-subagents-20261031]
 id: 5-3-3
 title: 作業を再開する
 takeaway: "続きの作業は、セッションの ID を控えておき、resume で再開します。"

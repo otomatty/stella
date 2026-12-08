@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-errors-long-requests-20261031]
+sourceRefs: [SRC-claude-docs-streaming-20261031, SRC-claude-docs-errors-long-requests-20261031, SRC-claude-docs-ts-sdk-20261031]
 id: 2-4-1
 title: 届いた順に表示する
 takeaway: "長い応答は、ストリーミングで届いた順に表示します。"

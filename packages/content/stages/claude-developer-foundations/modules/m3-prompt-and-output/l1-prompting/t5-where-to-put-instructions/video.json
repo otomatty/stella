@@ -1,0 +1,194 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "役割や変わらない決まりは system に、その回の依頼や資料は user に置き分けられます。",
+    "stuck": "毎回の決まりも、その回だけのメモも、同じ system の欄に足してしまい、特例が決まりに混ざる。",
+    "points": ["役割や変わらない決まりは system に、その回の依頼や資料は user に置きます。"],
+    "leaveOut": [
+      "メッセージの途中に足す system の指示",
+      "プロンプトキャッシュの区切り",
+      "評価のセットの作り方",
+      "指示の具体的な書き方"
+    ]
+  },
+  "summary": [
+    "毎回変わらない決まりは、system に置く",
+    "その回のメモや資料は、user に置いてタグで包む",
+    "置き分けたら、同じ問い合わせで確かめる"
+  ],
+  "scenes": [
+    {
+      "id": "situation",
+      "kind": "motion",
+      "motion": "local:situation",
+      "title": "特例のある注文メモ",
+      "role": "example",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Use the top-level system field for instructions that should apply from the very first turn, and a mid-conversation system message for instructions that only become relevant later."
+        }
+      ],
+      "beats": [
+        {
+          "say": "注文サポートは、毎回同じ返品のルールで案内しています。"
+        },
+        {
+          "say": "注文ごとに、その注文だけの特例を書いたメモもあります。"
+        },
+        {
+          "say": "メモの特例を、ほかの注文に広げずに案内したいと思います。"
+        },
+        {
+          "say": "ルールとメモを、どこに書けばよいでしょうか。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "kind": "motion",
+      "motion": "local:build",
+      "title": "ルールとメモの置き分け",
+      "role": "syntax",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "messages=[{\"role\": \"user\", \"content\": \"Hello, Claude\"}],"
+        },
+        {
+          "ref": "SRC-claude-docs-mid-conversation-system-20261126",
+          "quote": "System instructions normally live in the top-level system field, ahead of every message in the conversation."
+        },
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "When using multiple documents, wrap each document in <document> tags with <document_content> and <source> (and other metadata) subtags for clarity."
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、ルールとメモを、どちらも system に書いています。"
+        },
+        {
+          "say": "system は、毎回のリクエストの先頭に付く欄です。"
+        },
+        {
+          "say": "そのため、メモの特例が、毎回のルールと混ざります。"
+        },
+        {
+          "say": "毎回変わらない決まりだけを、system に残します。"
+        },
+        {
+          "say": "その回のメモと質問は、messages の user に置きます。"
+        },
+        {
+          "say": "メモは、document のタグで包んで、ルールと区別します。"
+        },
+        {
+          "say": "特例のメモは、その注文の問い合わせだけに届きます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "kind": "motion",
+      "motion": "local:check",
+      "title": "同じ問い合わせで確かめる",
+      "role": "usage",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-evals-20261031",
+          "quote": "Be task-specific: Design evals that mirror your real-world task distribution. Don’t forget to factor in edge cases!"
+        }
+      ],
+      "beats": [
+        {
+          "say": "置き分けたら、同じ問い合わせで案内を確かめます。"
+        },
+        {
+          "say": "特例のあるメモでは、特例がその注文だけに案内されるかを見ます。"
+        },
+        {
+          "say": "特例のないメモでも、いつもの七日で案内できるかを見ます。"
+        },
+        {
+          "say": "改訂前と改訂後を、同じ条件で比べます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "title": "ルールとメモの置き場所",
+      "role": "quiz",
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Use the top-level system field for instructions that should apply from the very first turn, and a mid-conversation system message for instructions that only become relevant later."
+        },
+        {
+          "ref": "SRC-claude-docs-mid-conversation-system-20261126",
+          "quote": "a user message is treated as coming from the end user, whereas a system message is treated as coming from you, the application operator."
+        },
+        {
+          "ref": "SRC-claude-docs-mid-conversation-system-20261126",
+          "quote": "When the two conflict, system instructions take precedence"
+        }
+      ],
+      "beats": [
+        {
+          "say": "共通のルールは、返品を到着後七日以内に受け付けることです。"
+        },
+        {
+          "say": "今回の注文メモには、特装本の特例が書かれています。"
+        },
+        {
+          "say": "置き場所は、どれが適切でしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "title": "置き場所の答え",
+      "role": "answer",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-system-20261031",
+          "quote": "Use the top-level system field for instructions that should apply from the very first turn, and a mid-conversation system message for instructions that only become relevant later."
+        },
+        {
+          "ref": "SRC-claude-docs-mid-conversation-system-20261126",
+          "quote": "a user message is treated as coming from the end user, whereas a system message is treated as coming from you, the application operator."
+        },
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "Wrapping each type of content in its own tag (for example, <instructions>, <context>, <input>) reduces misinterpretation."
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは A です。"
+        },
+        {
+          "say": "毎回使うルールは system、その回のメモと質問は user に置きます。"
+        },
+        {
+          "say": "B は、メモがルールと同じ欄に混ざるので違います。"
+        },
+        {
+          "say": "C は、毎回使うルールが user に入ってしまうので違います。"
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "cda4bc46e66199b0e9a11fb7c619e83cee99c157fe5a5b359665be478064a4eb"
+  }
+}

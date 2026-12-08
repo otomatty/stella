@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-errors-20261031, SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-hallucinations-20261031]
+sourceRefs: [SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-errors-20261031, SRC-claude-docs-stop-reasons-20261031, SRC-claude-docs-hallucinations-20261031, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-refusals-20261031]
 id: 7-3-1
 title: どの層の失敗かを分ける
 takeaway: "失敗は、まず HTTP のエラーか、成功した応答の中身かで分けます。"

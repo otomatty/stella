@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-tool-use-20261031, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-errors-20261031]
+sourceRefs: [SRC-claude-docs-tool-use-20261031, SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-errors-20261031, SRC-claude-docs-server-tools-20261126]
 id: 4-1-4
 title: Anthropic 側で動くツール
 takeaway: "サーバーツールは Anthropic の側で実行され、アプリが結果を返す処理は要りません。"

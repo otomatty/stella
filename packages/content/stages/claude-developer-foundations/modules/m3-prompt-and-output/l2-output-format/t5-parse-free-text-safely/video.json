@@ -1,0 +1,191 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "自由文は決めた形だけを読み、使えない応答は推測せずに作り直すか人に回せる。",
+    "stuck": "自由な文章から欲しい値を探すとき、最初に見つかった語を拾い、形の崩れた返信から誤った値を次の処理へ渡す。",
+    "points": ["自由文は決めた形だけを読み、使えない応答は推測せずに作り直すか人に回します。"],
+    "leaveOut": [
+      "構造化出力でスキーマを渡す方法 (3-2-1)",
+      "止まった理由を先に確かめる手順 (3-2-2)",
+      "正規表現やパーサーの実装の細部",
+      "作り直しの回数の決め方",
+      "課題の答えのコード"
+    ]
+  },
+  "summary": [
+    "自由文は、決めたタグの中だけを読む",
+    "タグが 1 組で、一覧にある ID だけを渡す",
+    "読めない応答は、作り直すか担当者に回す"
+  ],
+  "scenes": [
+    {
+      "id": "want",
+      "kind": "motion",
+      "motion": "local:want",
+      "role": "example",
+      "title": "最初の名前を拾った",
+      "sources": [
+        {
+          "ref": "SRC-claude-developer-guide-v11-ja-20261126",
+          "quote": "自由形式テキストによるフォールバックの防御的パースを適用し、不正な形式や想定外のモデル出力から下流のコードを保護すること。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "この受付は、構造化出力を使わず、返信を文章で受け取ります。"
+        },
+        {
+          "say": "ある日、文中で最初に出た窓口に転送して、誤った窓口に届きました。"
+        },
+        {
+          "say": "どんな返信でも、正しい窓口にだけ転送したいと思います。"
+        },
+        {
+          "say": "どう読めばよいでしょうか。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "tag",
+      "kind": "motion",
+      "motion": "local:tag",
+      "role": "syntax",
+      "title": "決めた形で頼む",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "Use XML format indicators Try: “Write the prose sections of your response in <smoothly_flowing_prose_paragraphs> tags.”"
+        },
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "Wrapping each type of content in its own tag (for example, <instructions>, <context>, <input>) reduces misinterpretation."
+        }
+      ],
+      "beats": [
+        {
+          "say": "窓口の ID を、タグで一度だけ囲むように頼みます。"
+        },
+        {
+          "say": "返信の先頭に、タグで囲まれた ID が付きます。"
+        },
+        {
+          "say": "あとに続く理由の文は、読む場所に入れません。"
+        },
+        {
+          "say": "理由に別の窓口名があっても、読み間違えません。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "kind": "motion",
+      "motion": "local:trace",
+      "role": "apply",
+      "title": "3 通の返信をたどる",
+      "sources": [
+        {
+          "ref": "SRC-claude-developer-guide-v11-ja-20261126",
+          "quote": "自由形式テキストによるフォールバックの防御的パースを適用し、不正な形式や想定外のモデル出力から下流のコードを保護すること。"
+        },
+        {
+          "ref": "SRC-claude-docs-prompting-20261031",
+          "quote": "Use XML format indicators Try: “Write the prose sections of your response in <smoothly_flowing_prose_paragraphs> tags.”"
+        }
+      ],
+      "beats": [
+        {
+          "say": "1 通目は、タグが 1 組だけです。"
+        },
+        {
+          "say": "中の ID は、転送先の一覧にあります。"
+        },
+        {
+          "say": "RETURNS は一覧にあるので、返品窓口へ転送します。"
+        },
+        {
+          "say": "このように、決めた形だけを読む方法を、防御的パースと呼びます。",
+          "term": {
+            "text": "防御的パース",
+            "ruby": "ぼうぎょてきパース",
+            "note": "決めた形だけを読む"
+          }
+        },
+        {
+          "say": "2 通目は、タグが 2 組あります。"
+        },
+        {
+          "say": "どちらが担当か決められないので、作り直します。"
+        },
+        {
+          "say": "3 通目は、ID が一覧にありません。"
+        },
+        {
+          "say": "一覧にない ID は、転送せずに担当者へ回します。"
+        },
+        {
+          "say": "読めない応答は、推測せず、作り直すか担当者に回します。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "role": "quiz",
+      "title": "2 組のタグ",
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-developer-guide-v11-ja-20261126",
+          "quote": "自由形式テキストによるフォールバックの防御的パースを適用し、不正な形式や想定外のモデル出力から下流のコードを保護すること。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "返信に、窓口のタグが 2 組ありました。"
+        },
+        {
+          "say": "どちらの ID も、転送先の一覧にあります。"
+        },
+        {
+          "say": "最も適切な処理は、どれでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "role": "answer",
+      "title": "保留して作り直す",
+      "sources": [
+        {
+          "ref": "SRC-claude-developer-guide-v11-ja-20261126",
+          "quote": "自由形式テキストによるフォールバックの防御的パースを適用し、不正な形式や想定外のモデル出力から下流のコードを保護すること。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは C です。"
+        },
+        {
+          "say": "どちらが担当か決められないので、転送を保留します。"
+        },
+        {
+          "say": "A は、先頭を担当と決めつけるので、違います。"
+        },
+        {
+          "say": "B は、末尾を担当と決めつけるので、違います。",
+          "pause": 1
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "2e48f3c300a459618d907fc80a9d84a6859c5460509b8a03d009e643b25259b8"
+  }
+}

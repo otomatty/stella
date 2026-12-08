@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-workspaces-20261126, SRC-claude-docs-authentication-keys-20261126]
+sourceRefs: [SRC-claude-docs-workspaces-20261126, SRC-claude-docs-authentication-keys-20261126, SRC-claude-help-api-key-best-practices-20261130]
 id: 9-2-3
 title: 環境ごとに分ける
 takeaway: "開発と本番はワークスペースを分け、キーも使用量も別にします。"

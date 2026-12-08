@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-errors-20261031]
+sourceRefs: [SRC-claude-docs-stop-vs-errors-20261031, SRC-claude-docs-errors-20261031, SRC-claude-docs-stop-reasons-20261031]
 id: 2-2-4
 title: エラーではない止まり方
 takeaway: "stop_reason は成功した応答が止まった理由で、HTTP のエラーとは分けて扱います。"

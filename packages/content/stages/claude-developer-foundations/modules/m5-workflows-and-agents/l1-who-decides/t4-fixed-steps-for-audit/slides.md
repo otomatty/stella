@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-anthropic-multi-agent-research-20261126]
+sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-anthropic-multi-agent-research-20261126, SRC-anthropic-effective-agents-defs-20261031]
 id: 5-1-4
 title: 監査が要るなら手順を固定する
 takeaway: "監査や誤りの許容度が厳しい業務は、手順を固定したワークフローにします。"

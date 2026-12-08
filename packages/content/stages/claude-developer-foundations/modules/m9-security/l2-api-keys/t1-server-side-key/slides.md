@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-authentication-keys-20261126, SRC-claude-docs-api-key-20261031]
+sourceRefs: [SRC-claude-docs-authentication-keys-20261126, SRC-claude-docs-api-key-20261031, SRC-claude-help-api-key-best-practices-20261130, SRC-claude-code-sdk-secure-deployment-20261031, SRC-claude-docs-ts-sdk-20261031]
 id: 9-2-1
 title: キーはサーバーに置く
 takeaway: "API キーは画面のコードに入れず、自分のサーバーから Claude を呼びます。"

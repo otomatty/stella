@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-sdk-hook-failure-20261126, SRC-claude-sdk-hook-callbacks-20261126]
+sourceRefs: [SRC-claude-sdk-hook-failure-20261126, SRC-claude-sdk-hook-callbacks-20261126, SRC-claude-sdk-hooks-20261118]
 id: 5-5-3
 title: フックが失敗したとき
 takeaway: "フックが失敗しても操作を止めるには、失敗時に遮断する設定を付けます。"

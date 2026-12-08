@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-choosing-model-20261031]
+sourceRefs: [SRC-anthropic-effective-agents-20261031, SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-messages-20261031, SRC-claude-docs-model-ids-20261031, SRC-claude-docs-stop-reasons-20261031]
 id: 5-2-2
 title: 入力で振り分ける
 takeaway: "入力の種類で、扱う指示やモデルを振り分けます。"

@@ -1,8 +1,8 @@
 import { CodeLine, colors, Highlight, Label, mono } from "./shared";
 
-export const keyText = "sk-ant-api03-...";
+export const keyText = "sk-ant-...";
 export const plainClient = "const client = new Anthropic();";
-export const hardcodedClient = 'const client = new Anthropic({ apiKey: "sk-ant-api03-..." });';
+export const hardcodedClient = 'const client = new Anthropic({ apiKey: "sk-ant-..." });';
 export const officialCode = [
   "const client = new Anthropic({",
   '  apiKey: process.env["ANTHROPIC_API_KEY"], // 既定なので省ける',
@@ -171,7 +171,7 @@ export function HardcodedCode({
       <span style={{ color: colors.sdk }}>new</span>
       {" Anthropic({ apiKey: "}
       <Highlight amount={highlight} color={colors.secret}>
-        <span style={{ color: colors.secret }}>{'"sk-ant-api03-..."'}</span>
+        <span style={{ color: colors.secret }}>{'"sk-ant-..."'}</span>
       </Highlight>
       {" });"}
     </CodeLine>

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-structured-considerations-20261031]
+sourceRefs: [SRC-claude-docs-structured-considerations-20261031, SRC-claude-docs-structured-outputs-20261031]
 id: 3-2-4
 title: 受け取った値を確かめる
 takeaway: "スキーマに合った JSON でも、業務の決まりに合う値だけを次の処理に渡します。"

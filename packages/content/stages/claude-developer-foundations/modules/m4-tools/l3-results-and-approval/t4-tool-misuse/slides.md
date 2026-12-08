@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-tool-troubleshooting-20261031]
+sourceRefs: [SRC-claude-docs-tool-troubleshooting-20261031, SRC-claude-docs-strict-tool-use-20261031, SRC-anthropic-writing-tools-20261031]
 id: 4-3-4
 title: ツールの誤用を直す
 takeaway: "ツールの誤用は、ツールの説明・スキーマ・strict から直します。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-code-settings-20261031, SRC-claude-code-platforms-20261126, SRC-claude-code-cloud-sessions-20261126, SRC-claude-code-server-managed-settings-20261126, SRC-claude-code-headless-20261118]
+sourceRefs: [SRC-claude-code-settings-20261031, SRC-claude-code-platforms-20261126, SRC-claude-code-cloud-sessions-20261126, SRC-claude-code-server-managed-settings-20261126, SRC-claude-code-headless-20261118, SRC-claude-code-github-actions-20261126, SRC-claude-code-hooks-guide-20261031]
 id: 6-1-5
 title: 設定が届く範囲
 takeaway: "リポジトリに入れた設定はチームと CI に届き、端末だけの設定はその端末に残ります。"

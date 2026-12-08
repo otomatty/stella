@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-context-editing-20261126, SRC-claude-docs-manage-tool-context-20261126, SRC-claude-docs-context-windows-20261031]
+sourceRefs: [SRC-claude-docs-context-editing-20261126, SRC-claude-docs-manage-tool-context-20261126, SRC-claude-docs-context-windows-20261031, SRC-claude-docs-tool-search-20261126]
 id: 5-6-3
 title: 古いツール結果を減らす
 takeaway: "古いツール結果が溜まったら、コンテキストの編集で古い結果から外します。"

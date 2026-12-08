@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-runner-20261126, SRC-mcp-tools-spec-20260728, SRC-claude-code-sdk-permissions-20261031, SRC-claude-managed-agent-permission-policies-20261126]
+sourceRefs: [SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-runner-20261126, SRC-mcp-tools-spec-20260728, SRC-claude-code-sdk-permissions-20261031, SRC-claude-managed-agent-permission-policies-20261126, SRC-claude-docs-server-tools-20261126]
 id: 4-3-3
 title: 実行前に承認を取る
 takeaway: "取り消せない操作のツールは、実行の前にアプリが人の承認を取ります。"

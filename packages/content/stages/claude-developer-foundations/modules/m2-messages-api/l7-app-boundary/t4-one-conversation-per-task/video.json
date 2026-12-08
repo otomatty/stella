@@ -1,0 +1,213 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "用途ごとに会話の履歴を保存し、選んだ会話の発言だけを送る設計を選べる。",
+    "stuck": "同じ利用者なので履歴を 1 つにまとめてしまい、別のタブで続けている別の用件の発言が、messages に混ざる。",
+    "points": ["用途ごとに会話の履歴を保存し、選んだ会話の発言だけを送ります。"],
+    "leaveOut": [
+      "履歴の追記の仕方 (2-7-3)",
+      "保存先のデータベースの設計",
+      "履歴が長くなったときの扱い"
+    ]
+  },
+  "summary": [
+    "利用者 ID だけで選ぶと、別の用件の発言が混ざる",
+    "利用者 ID と会話 ID の組で、履歴を選ぶ",
+    "選んだ会話の発言だけを、messages に入れる"
+  ],
+  "scenes": [
+    {
+      "id": "two-tabs",
+      "kind": "motion",
+      "motion": "local:two-tabs",
+      "role": "example",
+      "title": "2 つのタブの用件",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "By default, the Messages API is stateless, so you send the full conversation history with each request."
+        }
+      ],
+      "beats": [
+        {
+          "say": "同じ利用者 U17 が、2 つのタブで注文サポートを使っています。"
+        },
+        {
+          "say": "どちらも、同じ利用者の画面です。"
+        },
+        {
+          "say": "返品のタブには、返品のやり取りだけを送りたいと思います。"
+        },
+        {
+          "say": "履歴を、どう選べばよいでしょうか。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "by-user",
+      "kind": "motion",
+      "motion": "local:by-user",
+      "role": "example",
+      "title": "利用者 ID だけで選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "By default, the Messages API is stateless, so you send the full conversation history with each request."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "messages=[{\"role\": \"user\", \"content\": \"Hello, Claude\"}],"
+        }
+      ],
+      "beats": [
+        {
+          "say": "利用者の ID だけで履歴を選ぶと、どうなるでしょうか。"
+        },
+        {
+          "say": "返品のタブで送った発言も、同じ履歴の末尾に足されます。"
+        },
+        {
+          "say": "messages には、返品と配送先の発言が混ざって入ります。"
+        },
+        {
+          "say": "そのため、返品のタブに、配送先の話が返ってきます。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "by-conversation",
+      "kind": "motion",
+      "motion": "local:by-conversation",
+      "role": "syntax",
+      "title": "会話ごとに選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "To continue a conversation, add the response’s content to messages as an assistant message. Keep it unchanged."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "messages=[{\"role\": \"user\", \"content\": \"Hello, Claude\"}],"
+        }
+      ],
+      "beats": [
+        {
+          "say": "返品と配送先で、会話を分けて保存します。"
+        },
+        {
+          "say": "会話を区別する値を、会話 ID と呼びます。",
+          "term": {
+            "text": "会話 ID",
+            "ruby": "かいわアイディー",
+            "note": "会話を区別する値"
+          }
+        },
+        {
+          "say": "返品のタブでは、U17 の return の履歴を選びます。"
+        },
+        {
+          "say": "選んだ履歴の末尾に、新しい発言を足します。"
+        },
+        {
+          "say": "messages には、返品の発言だけが入ります。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "kind": "motion",
+      "motion": "local:check",
+      "role": "note",
+      "title": "記録で確かめる",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "By default, the Messages API is stateless, so you send the full conversation history with each request."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "messages=[{\"role\": \"user\", \"content\": \"Hello, Claude\"}],"
+        }
+      ],
+      "beats": [
+        {
+          "say": "両方のタブから、続けて送信してみます。"
+        },
+        {
+          "say": "返品のタブの messages は、返品の発言だけです。"
+        },
+        {
+          "say": "配送先のタブの messages は、配送先の発言だけです。",
+          "pause": 1
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "motion",
+      "motion": "local:quiz",
+      "role": "quiz",
+      "title": "領収書の話が混ざる",
+      "think": 10,
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "By default, the Messages API is stateless, so you send the full conversation history with each request."
+        }
+      ],
+      "beats": [
+        {
+          "say": "利用者 U24 が、返品の相談と領収書の再発行を、別のタブで続けています。"
+        },
+        {
+          "say": "返品のタブに、領収書の話が混ざるようになりました。"
+        },
+        {
+          "say": "履歴は、どう選ぶのが最も適切でしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "motion",
+      "motion": "local:answer",
+      "role": "answer",
+      "title": "会話 ID も使う",
+      "sources": [
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "By default, the Messages API is stateless, so you send the full conversation history with each request."
+        },
+        {
+          "ref": "SRC-claude-docs-messages-20261031",
+          "quote": "To continue a conversation, add the response’s content to messages as an assistant message. Keep it unchanged."
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは B です。"
+        },
+        {
+          "say": "利用者 ID と会話 ID で履歴を選び、末尾に追記します。"
+        },
+        {
+          "say": "返品のタブには、返品の発言だけが送られます。"
+        },
+        {
+          "say": "A は、両方のタブの発言が同じ履歴に入るので、違います。"
+        },
+        {
+          "say": "C は、画面のタブと履歴が対応しないので、違います。",
+          "pause": 1
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "10f688e8387a900e0ef513c360a5af2003f726f07b3903f66ef28accfe2cc551"
+  }
+}

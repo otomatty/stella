@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m5-workflows-and-agents@8",
-  "contentHash": "6e63062de423f7ce4f80d65f4dfe14c70dca21824f0eb89699d5f49bfa7a96bc",
+  "unitId": "claude-developer-foundations/m5-workflows-and-agents@9",
+  "contentHash": "ba65cee4ae62183ead26ef227b7a699b2d28a21d19fc00a389c2e55818498804",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -117,7 +117,11 @@
       "contentId": "l1-who-decides/t1-who-decides/slides.md",
       "sourceRefs": [
         "SRC-anthropic-effective-agents-defs-20261031",
-        "SRC-anthropic-effective-agents-20261031"
+        "SRC-anthropic-effective-agents-20261031",
+        "SRC-claude-docs-tool-use-20261031",
+        "SRC-claude-docs-define-tools-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-docs-stop-reasons-20261031"
       ],
       "usedFor": "手順をコードで決めるワークフローと、手順を Claude が決めるエージェントの違い、エージェントがツールの結果を見ながらループで進むこと",
       "authorship": "summary",
@@ -129,7 +133,8 @@
       "sourceRefs": [
         "SRC-anthropic-effective-agents-20261031",
         "SRC-anthropic-effective-agents-defs-20261031",
-        "SRC-claude-docs-choosing-start-20261031"
+        "SRC-claude-docs-choosing-start-20261031",
+        "SRC-claude-docs-messages-system-20261031"
       ],
       "usedFor": "最も単純な作りから始め効果が確かめられたときだけ複雑にすること、速さと費用を払って性能を上げること、フレームワークがプロンプトと応答を見えにくくすること。評価が自分の課題で正しさや質を確かめることだという説明。",
       "authorship": "summary",
@@ -140,7 +145,8 @@
       "contentId": "l1-who-decides/t3-workflow-or-agent/slides.md",
       "sourceRefs": [
         "SRC-anthropic-effective-agents-20261031",
-        "SRC-anthropic-effective-agents-defs-20261031"
+        "SRC-anthropic-effective-agents-defs-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031"
       ],
       "usedFor": "手順を前もって書けるかでワークフローとエージェントを選ぶこと、仕事の形ごとの選び方、エージェントが速さと費用を性能と引き換えにすること",
       "authorship": "summary",
@@ -151,7 +157,8 @@
       "contentId": "l1-who-decides/t4-fixed-steps-for-audit/slides.md",
       "sourceRefs": [
         "SRC-anthropic-effective-agents-20261031",
-        "SRC-anthropic-multi-agent-research-20261126"
+        "SRC-anthropic-multi-agent-research-20261126",
+        "SRC-anthropic-effective-agents-defs-20261031"
       ],
       "usedFor": "監査で実行経路を示せる固定手順と、複数のエージェントが向く業務の条件",
       "authorship": "summary",
@@ -160,7 +167,10 @@
     },
     {
       "contentId": "l2-workflows/t1-chaining/slides.md",
-      "sourceRefs": ["SRC-anthropic-effective-agents-20261031"],
+      "sourceRefs": [
+        "SRC-anthropic-effective-agents-20261031",
+        "SRC-claude-docs-messages-20261031"
+      ],
       "usedFor": "プロンプトの連鎖で段の出力を次の段の入力にし、段の間のゲートで確かめること、正確さと時間の引き換え",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -170,7 +180,10 @@
       "contentId": "l2-workflows/t2-routing/slides.md",
       "sourceRefs": [
         "SRC-anthropic-effective-agents-20261031",
-        "SRC-claude-docs-choosing-model-20261031"
+        "SRC-claude-docs-choosing-model-20261031",
+        "SRC-claude-docs-messages-20261031",
+        "SRC-claude-docs-model-ids-20261031",
+        "SRC-claude-docs-stop-reasons-20261031"
       ],
       "usedFor": "ルーティングで入力を分類し種類ごとの指示・ツール・モデルへ回すこと、簡単な質問を小さいモデルへ回す例、分類を正確にできることが条件であること。モデル選択における性能・速度・費用の観点。",
       "authorship": "summary",
@@ -179,7 +192,10 @@
     },
     {
       "contentId": "l2-workflows/t3-parallel/slides.md",
-      "sourceRefs": ["SRC-anthropic-effective-agents-20261031"],
+      "sourceRefs": [
+        "SRC-anthropic-effective-agents-20261031",
+        "SRC-claude-docs-parallel-tool-use-20261126"
+      ],
       "usedFor": "並列化の分割と投票、見る点ごとに呼び出しを分けると注意を向けられること",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -189,7 +205,8 @@
       "contentId": "l2-workflows/t4-orchestrator/slides.md",
       "sourceRefs": [
         "SRC-anthropic-effective-agents-20261031",
-        "SRC-claude-docs-cost-intelligence-20261031"
+        "SRC-claude-docs-cost-intelligence-20261031",
+        "SRC-claude-docs-parallel-tool-use-20261126"
       ],
       "usedFor": "指揮役が入力に応じて仕事を分けて作業役に配り結果をまとめること、並列化との違い、作業役に安いモデルを使うこと",
       "authorship": "summary",
@@ -209,7 +226,9 @@
       "sourceRefs": [
         "SRC-claude-code-agent-loop-20261031",
         "SRC-claude-code-agent-loop-control-20261031",
-        "SRC-claude-code-agent-sdk-overview-20261031"
+        "SRC-claude-code-agent-sdk-overview-20261031",
+        "SRC-claude-docs-handle-tool-calls-20261031",
+        "SRC-claude-code-sdk-sessions-20261031"
       ],
       "usedFor": "Agent SDK がツールの実行と結果の受け渡しのループを持つこと、query と ResultMessage、maxTurns・maxBudgetUsd と止まったときの subtype",
       "authorship": "summary",
@@ -231,7 +250,9 @@
       "contentId": "l3-agent-sdk/t3-sessions/slides.md",
       "sourceRefs": [
         "SRC-claude-code-sdk-sessions-20261031",
-        "SRC-claude-code-agent-loop-control-20261031"
+        "SRC-claude-code-agent-loop-control-20261031",
+        "SRC-claude-code-agent-loop-20261031",
+        "SRC-claude-code-sdk-subagents-20261031"
       ],
       "usedFor": "セッションの ID を ResultMessage から控え resume で再開すること、continue・resume・fork の違い、セッションのファイルがマシンに保存されること",
       "authorship": "summary",
@@ -275,7 +296,12 @@
     },
     {
       "contentId": "l5-guardrails/t1-sdk-hooks/slides.md",
-      "sourceRefs": ["SRC-claude-sdk-hooks-20261118", "SRC-claude-sdk-hook-callbacks-20261126"],
+      "sourceRefs": [
+        "SRC-claude-sdk-hooks-20261118",
+        "SRC-claude-sdk-hook-callbacks-20261126",
+        "SRC-claude-code-memory-20261031",
+        "SRC-claude-code-sdk-permissions-20261031"
+      ],
       "usedFor": "SDK の実行前・実行後フック",
       "authorship": "summary",
       "reuse": "concept-reference",
@@ -286,7 +312,8 @@
       "sourceRefs": [
         "SRC-claude-code-sdk-permissions-20261031",
         "SRC-claude-code-permission-rules-20261031",
-        "SRC-claude-code-permission-modes-20261126"
+        "SRC-claude-code-permission-modes-20261126",
+        "SRC-claude-sdk-hooks-20261118"
       ],
       "usedFor": "SDK の権限判定順。権限のルールと権限モードの定義。",
       "authorship": "summary",
@@ -297,7 +324,8 @@
       "contentId": "l5-guardrails/t3-hook-failure/slides.md",
       "sourceRefs": [
         "SRC-claude-sdk-hook-failure-20261126",
-        "SRC-claude-sdk-hook-callbacks-20261126"
+        "SRC-claude-sdk-hook-callbacks-20261126",
+        "SRC-claude-sdk-hooks-20261118"
       ],
       "usedFor": "コールバック失敗時の遮断",
       "authorship": "summary",
@@ -320,7 +348,8 @@
       "sourceRefs": [
         "SRC-claude-docs-context-windows-20261031",
         "SRC-claude-docs-compaction-20261031",
-        "SRC-anthropic-context-engineering-20261031"
+        "SRC-anthropic-context-engineering-20261031",
+        "SRC-claude-docs-compaction-on-demand-20261126"
       ],
       "usedFor": "圧縮で古いやり取りをサーバー側の要約に置き換えること、自分で頼む方法としきい値で始める方法、コンテキストの編集",
       "authorship": "summary",
@@ -332,7 +361,8 @@
       "sourceRefs": [
         "SRC-claude-docs-context-editing-20261126",
         "SRC-claude-docs-manage-tool-context-20261126",
-        "SRC-claude-docs-context-windows-20261031"
+        "SRC-claude-docs-context-windows-20261031",
+        "SRC-claude-docs-tool-search-20261126"
       ],
       "usedFor": "サーバー側のツール結果削除、直近の結果の保持、ツール検索や圧縮との使い分け",
       "authorship": "summary",
@@ -382,7 +412,9 @@
         "SRC-claude-docs-handle-tool-calls-20261031",
         "SRC-claude-docs-tool-result-troubleshooting-20261126",
         "SRC-claude-docs-parallel-tool-use-20261126",
-        "SRC-claude-docs-manage-tool-context-20261126"
+        "SRC-claude-docs-manage-tool-context-20261126",
+        "SRC-claude-docs-stop-reasons-20261031",
+        "SRC-claude-code-sdk-sessions-20261031"
       ],
       "usedFor": "呼び出しと結果の対応、送信順、症状ごとに観察する実行記録",
       "authorship": "summary",

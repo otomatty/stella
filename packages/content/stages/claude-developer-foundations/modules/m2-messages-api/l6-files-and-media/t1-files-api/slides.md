@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-files-20261031]
+sourceRefs: [SRC-claude-docs-files-20261031, SRC-claude-docs-pdf-20261031]
 id: 2-6-1
 title: 何度も使うファイル
 takeaway: "何度も使うファイルは、Files API に上げて ID で指します。"

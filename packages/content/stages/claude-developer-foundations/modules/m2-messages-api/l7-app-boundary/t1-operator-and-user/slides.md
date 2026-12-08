@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-mid-conversation-system-20261126]
+sourceRefs: [SRC-claude-docs-mid-conversation-system-20261126, SRC-claude-docs-messages-system-20261031, SRC-claude-docs-messages-20261031]
 id: 2-7-1
 title: system は運用者の指示
 takeaway: "system は運用者の指示、user の発言は利用者の言葉として読まれ、食い違えば system が優先されます。"

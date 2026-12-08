@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-use-20261031]
+sourceRefs: [SRC-claude-docs-handle-tool-calls-20261031, SRC-claude-docs-tool-use-20261031, SRC-claude-docs-stop-reasons-20261031]
 id: 4-1-2
 title: 結果を返す
 takeaway: "ツールの結果は tool_result にして、次のリクエストの user の発言で返します。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-features-20261031, SRC-claude-docs-messages-20261031, SRC-claude-code-agent-sdk-overview-20261031]
+sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-features-20261031, SRC-claude-docs-messages-20261031, SRC-claude-code-agent-sdk-overview-20261031, SRC-claude-developer-guide-v11-ja-20261126, SRC-claude-four-certs-20261031]
 id: 0-1-4
 title: 範囲と仕様を公式の資料で確かめる
 takeaway: "出題の範囲は試験ガイド、API の仕様は Claude Developer Platform、Agent SDK と Claude Code の仕様は Claude Code のドキュメントで確かめます。"

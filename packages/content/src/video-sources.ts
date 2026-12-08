@@ -18,7 +18,7 @@ export interface QuoteCheck {
   url: string;
   quoteHash: string;
   checkedAt: string;
-  method: "fetch" | "browser";
+  method: "fetch" | "browser" | "pdf";
   result: "found" | "missing" | "unavailable";
 }
 export interface UnsupportedClaim {
@@ -118,7 +118,7 @@ export function parseQuoteChecks(raw: unknown): QuoteChecks {
       !nonempty(q.url) ||
       !hash(q.quoteHash) ||
       !date(q.checkedAt) ||
-      !["fetch", "browser"].includes(String(q.method)) ||
+      !["fetch", "browser", "pdf"].includes(String(q.method)) ||
       !["found", "missing", "unavailable"].includes(String(q.result))
     )
       throw new Error("引用の確認記録が不正です");

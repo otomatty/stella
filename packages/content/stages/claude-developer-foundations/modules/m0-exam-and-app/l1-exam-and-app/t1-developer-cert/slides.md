@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-four-certs-20261031, SRC-claude-docs-prompting-20261031, SRC-claude-docs-messages-20261031]
+sourceRefs: [SRC-claude-four-certs-20261031, SRC-claude-docs-prompting-20261031, SRC-claude-docs-messages-20261031, SRC-claude-code-agent-sdk-overview-20261031]
 id: 0-1-1
 title: Developer 資格が測るもの
 takeaway: "Developer: Foundations は、Claude でアプリを作るエンジニアの資格です。"

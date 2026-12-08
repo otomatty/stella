@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-structured-combined-20261031, SRC-claude-docs-strict-tool-use-20261031]
+sourceRefs: [SRC-claude-docs-structured-combined-20261031, SRC-claude-docs-strict-tool-use-20261031, SRC-claude-docs-structured-considerations-20261031]
 id: 4-2-5
 title: スキーマをかける場所
 takeaway: "応答の形は構造化出力で、ツールの入力の形は strict で決め、両方を同じリクエストで使えます。"

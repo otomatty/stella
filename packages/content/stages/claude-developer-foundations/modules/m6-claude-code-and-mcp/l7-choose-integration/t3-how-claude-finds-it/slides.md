@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-define-tools-20261031, SRC-claude-docs-tool-search-20261126, SRC-claude-agent-skills-20261118, SRC-mcp-tools-spec-20260728]
+sourceRefs: [SRC-claude-docs-define-tools-20261031, SRC-claude-docs-tool-search-20261126, SRC-claude-agent-skills-20261118, SRC-mcp-tools-spec-20260728, SRC-claude-docs-tool-use-20261031, SRC-claude-code-skills-20261118]
 id: 6-7-3
 title: 機能の見つけ方で選ぶ
 takeaway: "ツールはリクエストの定義、Skill は先に読む説明、MCP はサーバーの一覧から見つかるので、使う場面に合う方法を選びます。"

@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-choosing-start-20261031]
+sourceRefs: [SRC-claude-docs-choosing-model-20261031, SRC-claude-docs-choosing-start-20261031, SRC-claude-docs-effort-20261031, SRC-claude-docs-cost-intelligence-20261031]
 id: 8-1-1
 title: 選ぶ基準を先に決める
 takeaway: "モデルは、性能・速度・費用のどれを優先するかを決めてから選びます。"

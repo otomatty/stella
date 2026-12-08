@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-sdk-hooks-20261118, SRC-claude-sdk-hook-callbacks-20261126]
+sourceRefs: [SRC-claude-sdk-hooks-20261118, SRC-claude-sdk-hook-callbacks-20261126, SRC-claude-code-memory-20261031, SRC-claude-code-sdk-permissions-20261031]
 id: 5-5-1
 title: 必ず止めたい呼び出しはフックで止める
 takeaway: "Agent SDK でも、必ず止めたい呼び出しは PreToolUse のフックで拒否します。"

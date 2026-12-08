@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-four-certs-20261031, SRC-claude-docs-batch-20261031]
+sourceRefs: [SRC-claude-four-certs-20261031, SRC-claude-docs-batch-20261031, SRC-claude-docs-streaming-20261031]
 id: 10-4-1
 title: 場面の条件を読む
 takeaway: "本番の問題は実際の仕事を映すように作られているので、場面の条件を拾ってから選択肢を比べます。"

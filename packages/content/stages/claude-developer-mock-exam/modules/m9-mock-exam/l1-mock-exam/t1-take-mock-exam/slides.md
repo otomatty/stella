@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-claude-developer-guide-v11-20261118]
+sourceRefs: [SRC-claude-developer-guide-v11-20261118, SRC-claude-docs-tool-errors-20261031]
 id: 9-1-1
 title: 模擬試験で弱点を見つける
 takeaway: "模擬試験は時間を計って通しで解き、間違えた問題の単元に戻って直します。"
