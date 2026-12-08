@@ -1,12 +1,23 @@
-import { readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { expect, it } from "vitest";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, relative, resolve } from "node:path";
+import { expect, it, vi } from "vitest";
 import { motionText, videoSourceEvidence } from "./video-source-evidence.js";
 import { checkVideoSources } from "../check-video.js";
 import { storyboardAssets } from "./storyboard-assets.js";
 import { readSourceRegistry } from "../../src/source-references.js";
 import { emptyQuoteChecks } from "../../src/video-sources.js";
-import { parseStoryboard } from "../../src/video-storyboard.js";
+import { parseStoryboard, type VideoStoryboard } from "../../src/video-storyboard.js";
+
+const fsReads = vi.hoisted(() => ({ utf8: [] as string[] }));
+vi.mock("node:fs", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("node:fs")>();
+  const readFileSync = ((file: Parameters<typeof actual.readFileSync>[0], options?: unknown) => {
+    if (options === "utf8") fsReads.utf8.push(String(file));
+    return actual.readFileSync(file, options as Parameters<typeof actual.readFileSync>[1]);
+  }) as typeof actual.readFileSync;
+  return { ...actual, readFileSync };
+});
 
 it("JSXと選択肢の文字列を読み、importやコメントは文字に数えない", () => {
   expect(
@@ -71,4 +82,40 @@ it("1-1-3の全場面の根拠と素材が有効で、選択肢を相対import�
       emptyQuoteChecks(),
     ).filter((i) => i.level === "error"),
   ).toEqual([]);
+});
+
+it("同じ local motion のファイルは動画 1 本の中で 1 回だけ読む", () => {
+  const root = mkdtempSync(join(tmpdir(), "video-source-evidence-"));
+  const topic = join(root, "stages/example/modules/u01/l01/t01");
+  const motion = join(topic, "motions/sample.tsx");
+  mkdirSync(dirname(motion), { recursive: true });
+  const body = 'export const label = "同じ文です";\n';
+  writeFileSync(motion, body);
+  const utf8Before = fsReads.utf8.length;
+  const storyboard: VideoStoryboard = {
+    schema: 2,
+    brief: {
+      goal: "動きを書けます。",
+      stuck: "ずれます。",
+      points: ["時刻です。"],
+      leaveOut: ["立体"],
+    },
+    scenes: ["one", "two"].map((id) => ({
+      kind: "motion" as const,
+      id,
+      title: id,
+      motion: "local:sample" as const,
+      beats: [{ say: "出します。" }],
+      sources: [{ ref: "doc", quote: "引用です。" }],
+    })),
+  };
+  try {
+    const evidence = videoSourceEvidence(root, topic, storyboard);
+    expect(fsReads.utf8.slice(utf8Before).filter((file) => file === motion)).toHaveLength(1);
+    expect(evidence.one?.motionSources).toEqual(evidence.two?.motionSources);
+    const key = relative(root, motion).replaceAll("\\", "/");
+    expect(evidence.one?.motionSources?.[key]).toBe(body);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
