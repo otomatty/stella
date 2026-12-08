@@ -108,7 +108,9 @@ export function ArticleQuiz({
                   disabled
                   onToggle={() => undefined}
                 />
-                <ExplanationMarkdown bookContent>{item.explanation}</ExplanationMarkdown>
+                <ExplanationMarkdown bookContent className="pt-3">
+                  {item.explanation}
+                </ExplanationMarkdown>
               </li>
             );
           })}

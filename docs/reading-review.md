@@ -110,8 +110,16 @@
 
 1. 管理者が手元で本文を書きます。
 2. Claude のスキル `stella-article` で問題を下書きし、ファイルを検査します。記事と本にはそれぞれ `stella-article` と `stella-book` を使います。
-3. 管理画面にファイルをドロップします。`dryRun` で形式の誤りや更新の内容を確かめます。
+3. 管理画面の「記事」 (`/admin/articles`) にファイルをドロップします。`dryRun` で形式の誤りや更新の内容を確かめます。
 4. 新しい記事は下書きとして保存します。内容を読み直し、「公開する」を押します。
+
+Claude Code では STELLA のチェックアウトで `bun run skills:install stella-article` を実行します。Claude アプリでは `bun run skills:pack stella-article` でできる `dist/skills/stella-article.zip` をスキルとしてアップロードします。
+
+リポジトリでは `bun run article`、導入したスキルでは `node <スキルのフォルダー>/scripts/article.mjs` に続けて、次のコマンドを実行できます。
+
+- `new <ファイル> --title <題>` で記事のひな形を作ります。
+- `check <ファイル>` で取り込み形式を検査します。
+- `preview <ファイル> [--out <ファイル>]` で読み直し用の Markdown を書き出します。
 
 状態は「下書き」「公開中」「取り下げ」です。取り下げると、受講者の一覧・記事の画面・復習から外れます。カードと履歴は残ります。記事を削除すると、カードと復習ログも CASCADE で消えます。
 
