@@ -32,8 +32,12 @@
           "quote": "If you use the client SDK, it sends the authentication, version, and content-type headers for you."
         },
         {
-          "ref": "SRC-claude-help-api-key-best-practices-20261130",
-          "quote": "API keys enable access to the Claude API, but they can pose significant security risks if not handled properly."
+          "ref": "SRC-claude-docs-api-overview-20261129",
+          "quote": "Authorization\tBearer <token>, where <token> is an access token or a Developer API key"
+        },
+        {
+          "ref": "SRC-claude-docs-ts-sdk-20261031",
+          "quote": "const client = new Anthropic();\nconst stream = await client.messages.create({"
         }
       ],
       "beats": [
@@ -79,8 +83,8 @@
           "quote": "The SDK and the CLI read ANTHROPIC_API_KEY automatically."
         },
         {
-          "ref": "SRC-claude-help-api-key-best-practices-20261130",
-          "quote": "A best practice for safely handling API keys is to use environment variables to securely inject and share environment variables."
+          "ref": "SRC-claude-docs-api-overview-20261129",
+          "quote": "Authorization\tBearer <token>, where <token> is an access token or a Developer API key"
         }
       ],
       "beats": [
