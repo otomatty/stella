@@ -1,0 +1,153 @@
+import { describe, expect, it } from "vitest";
+import { READING_QUESTION_LIMITS as limits, readReadingQuestion } from "./question.js";
+import { ReadingValidator } from "./validator.js";
+
+const single = {
+  id: "q1",
+  kind: "single",
+  prompt: "問題文",
+  options: [{ label: "正解", correct: true }, { label: "不正解" }],
+  explanation: "解説",
+};
+const multiple = {
+  ...single,
+  kind: "multiple",
+  options: [...single.options, { label: "もう一つの正解", correct: true }],
+};
+const pageSettings = { page: { maxLength: 50 } };
+
+function read(input: unknown) {
+  const validator = new ReadingValidator("article");
+  const question = readReadingQuestion(input, "question", validator, new Set());
+  return { question, errors: validator.errors };
+}
+
+describe("readReadingQuestion", () => {
+  it.each([single, multiple])("$kind の問題を読む", (input) => {
+    expect(read(input)).toEqual({
+      question: {
+        ...input,
+        options: input.options.map(({ label, correct }) => ({ label, correct: correct === true })),
+      },
+      errors: [],
+    });
+  });
+
+  it("知らない kind を断る", () => {
+    expect(read({ ...single, kind: "other" })).toEqual({
+      question: null,
+      errors: ['question.kind: "single" か "multiple" を指定してください'],
+    });
+  });
+
+  it.each([
+    {
+      name: "single の正解が 2 つ",
+      input: { ...multiple, kind: "single" },
+      message: "single の正解は 1 個にしてください",
+    },
+    {
+      name: "multiple の正解が 1 つ",
+      input: { ...single, kind: "multiple" },
+      message: "multiple の正解は 2 個以上にしてください",
+    },
+    {
+      name: "不正解がない",
+      input: { ...multiple, options: multiple.options.filter(({ correct }) => correct) },
+      message: "不正解の選択肢を 1 個以上入れてください",
+    },
+  ])("$name 場合は誤りにする", ({ input, message }) => {
+    expect(read(input).errors).toEqual([`question.options: ${message}`]);
+  });
+
+  it("選択肢の前後の空白を除いて重複を調べる", () => {
+    const options = [single.options[0], { label: " 正解 " }];
+    expect(read({ ...single, options }).errors).toEqual([
+      'question.options[1].label: "正解" が重複しています',
+    ]);
+  });
+
+  it("問題文・選択肢・解説の順に画像の誤りを出す", () => {
+    const image = "![図](figure.png)";
+    expect(
+      read({
+        ...single,
+        prompt: image,
+        options: [single.options[0], { label: image }],
+        explanation: image,
+      }).errors,
+    ).toEqual([
+      "question.prompt: 画像の記法は使えません",
+      "question.options[1].label: 画像の記法は使えません",
+      "question.explanation: 画像の記法は使えません",
+    ]);
+  });
+
+  it("page の許可がなければ知らない項目とする", () => {
+    const { question, errors } = read({ ...single, page: "42" });
+    expect(question).not.toHaveProperty("page");
+    expect(errors).toEqual(["question.page: 知らない項目です"]);
+  });
+
+  it.each([
+    [" 42–43 ", "42–43"],
+    [undefined, null],
+    [null, null],
+  ])("page の許可があれば %s を読む", (page, expected) => {
+    const validator = new ReadingValidator("book");
+    const question = readReadingQuestion(
+      { ...single, page },
+      "question",
+      validator,
+      new Set(),
+      pageSettings,
+    );
+    expect(question?.page).toBe(expected);
+    expect(validator.errors).toEqual([]);
+  });
+
+  it("ID・問題文・選択肢・解説・page が上限ちょうどなら受け付ける", () => {
+    const validator = new ReadingValidator("book");
+    const options = Array.from({ length: limits.maxOptions }, (_, index) => ({
+      label: `${index}${"字".repeat(limits.maxLabelLength - 1)}`,
+      correct: index === 0,
+    }));
+    const input = {
+      ...single,
+      id: "a".repeat(limits.maxIdLength),
+      prompt: "字".repeat(limits.maxPromptLength),
+      options,
+      explanation: "字".repeat(limits.maxExplanationLength),
+      page: "1".repeat(pageSettings.page.maxLength),
+    };
+    expect(readReadingQuestion(input, "question", validator, new Set(), pageSettings)).toEqual(
+      input,
+    );
+    expect(validator.errors).toEqual([]);
+  });
+
+  it("上限超過の誤りを項目の検査順に出す", () => {
+    const validator = new ReadingValidator("book");
+    const options = Array.from({ length: limits.maxOptions + 1 }, (_, index) => ({
+      label: index === 0 ? "字".repeat(limits.maxLabelLength + 1) : String(index),
+      correct: index === 0,
+    }));
+    const input = {
+      ...single,
+      id: "a".repeat(limits.maxIdLength + 1),
+      prompt: "字".repeat(limits.maxPromptLength + 1),
+      options,
+      explanation: "字".repeat(limits.maxExplanationLength + 1),
+      page: "1".repeat(pageSettings.page.maxLength + 1),
+    };
+    readReadingQuestion(input, "question", validator, new Set(), pageSettings);
+    expect(validator.errors).toEqual([
+      "question.id: 英小文字・数字・-・_ の 1〜64 文字で指定してください",
+      "question.prompt: 1〜1000 文字で指定してください",
+      "question.options: 2〜6 個の配列にしてください",
+      "question.options[0].label: 1〜500 文字で指定してください",
+      "question.explanation: 1〜2000 文字で指定してください",
+      "question.page: 1〜50 文字で指定してください",
+    ]);
+  });
+});

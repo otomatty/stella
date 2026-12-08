@@ -1,3 +1,4 @@
+import type { READING_PASS_SCORE } from "../reading/grading.js";
 import type { BookQuestion } from "./book-package.js";
 
 type ChapterLink = { id: string; key: string; title: string };
@@ -52,7 +53,7 @@ export interface BookChapterView {
 export interface BookQuizResult {
   score: number;
   passed: boolean;
-  passScore: 70;
+  passScore: typeof READING_PASS_SCORE;
   results: {
     questionId: string;
     correct: boolean;

@@ -1,0 +1,126 @@
+import { READING_ENTRY_ID_LIMITS, type ReadingValidator } from "./validator.js";
+
+export const READING_QUESTION_LIMITS = {
+  ...READING_ENTRY_ID_LIMITS,
+  minQuestions: 3,
+  maxQuestions: 20,
+  maxPromptLength: 1000,
+  minOptions: 2,
+  maxOptions: 6,
+  maxLabelLength: 500,
+  maxExplanationLength: 2000,
+  singleCorrectOptions: 1,
+  minMultipleCorrectOptions: 2,
+  minIncorrectOptions: 1,
+} as const;
+
+const limits = READING_QUESTION_LIMITS;
+
+export type ReadingQuestionKind = "single" | "multiple";
+
+export interface ReadingQuestionOption {
+  label: string;
+  correct: boolean;
+}
+
+export interface ReadingQuestion {
+  id: string;
+  kind: ReadingQuestionKind;
+  prompt: string;
+  options: ReadingQuestionOption[];
+  explanation: string;
+}
+
+type PageSettings = { page: { maxLength: number } };
+
+export function readReadingQuestion(
+  input: unknown,
+  field: string,
+  validator: ReadingValidator,
+  questionIds: Set<string>,
+  settings: PageSettings,
+): (ReadingQuestion & { page: string | null }) | null;
+export function readReadingQuestion(
+  input: unknown,
+  field: string,
+  validator: ReadingValidator,
+  questionIds: Set<string>,
+): ReadingQuestion | null;
+export function readReadingQuestion(
+  input: unknown,
+  field: string,
+  validator: ReadingValidator,
+  questionIds: Set<string>,
+  settings?: PageSettings,
+): (ReadingQuestion & { page?: string | null }) | null {
+  const keys = ["id", "kind", "prompt", "options", "explanation"];
+  if (settings) keys.push("page");
+  const question = validator.record(input, field, keys);
+  if (!question) return null;
+
+  const id = validator.id(question.id, `${field}.id`, questionIds);
+  const kind = typeof question.kind === "string" ? question.kind.trim() : question.kind;
+  if (kind !== "single" && kind !== "multiple") {
+    validator.add(`${field}.kind`, '"single" か "multiple" を指定してください');
+  }
+  const prompt = validator.string(question.prompt, `${field}.prompt`, limits.maxPromptLength, true);
+  const optionsField = `${field}.options`;
+  const rawOptions = validator.list(
+    question.options,
+    optionsField,
+    limits.minOptions,
+    limits.maxOptions,
+  );
+  const options: ReadingQuestionOption[] = [];
+  const labels = new Set<string>();
+  let canCountAnswers = Array.isArray(question.options);
+  for (const [index, inputOption] of rawOptions.entries()) {
+    const at = `${optionsField}[${index}]`;
+    const option = validator.record(inputOption, at, ["label", "correct"]);
+    if (!option) {
+      canCountAnswers = false;
+      continue;
+    }
+    const label = validator.string(option.label, `${at}.label`, limits.maxLabelLength, true);
+    if (label) validator.unique(label, `${at}.label`, labels);
+    if (Object.hasOwn(option, "correct") && typeof option.correct !== "boolean") {
+      validator.add(`${at}.correct`, "true か false を指定してください");
+      canCountAnswers = false;
+    }
+    options.push({ label, correct: option.correct === true });
+  }
+  if (canCountAnswers) {
+    const correctCount = options.filter((option) => option.correct).length;
+    if (kind === "single" && correctCount !== limits.singleCorrectOptions) {
+      validator.add(
+        optionsField,
+        `single の正解は ${limits.singleCorrectOptions} 個にしてください`,
+      );
+    }
+    if (kind === "multiple" && correctCount < limits.minMultipleCorrectOptions) {
+      validator.add(
+        optionsField,
+        `multiple の正解は ${limits.minMultipleCorrectOptions} 個以上にしてください`,
+      );
+    }
+    if (options.length - correctCount < limits.minIncorrectOptions) {
+      validator.add(
+        optionsField,
+        `不正解の選択肢を ${limits.minIncorrectOptions} 個以上入れてください`,
+      );
+    }
+  }
+
+  const explanation = validator.string(
+    question.explanation,
+    `${field}.explanation`,
+    limits.maxExplanationLength,
+    true,
+  );
+  const page = settings
+    ? validator.optionalString(question.page, `${field}.page`, settings.page.maxLength)
+    : undefined;
+  if (kind !== "single" && kind !== "multiple") return null;
+  const result: ReadingQuestion = { id, kind, prompt, options, explanation };
+  return page === undefined ? result : { ...result, page };
+}

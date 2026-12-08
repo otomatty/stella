@@ -13,6 +13,11 @@ import {
   type BookQuestion,
   parseBookPackageText,
 } from "@stella/shared/books/book-package";
+import {
+  gradeReadingAnswers,
+  READING_PASS_SCORE,
+  readingScore,
+} from "@stella/shared/reading/grading";
 import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import type { Db } from "../db/client.js";
@@ -27,7 +32,6 @@ import type { Env } from "../env.js";
 import { ApiError, errorResponse, getCaller, requireReturning } from "../lib/authz.js";
 import { chunk, rowsPerInsert } from "../lib/enrollment-bulk.js";
 import { sha256Hex } from "../lib/lesson-revision.js";
-import { isExactSelection } from "../lib/quiz-grading.js";
 import { enforceBookImportRateLimit } from "../lib/rate-limit.js";
 import { notInIds } from "../lib/sql-in.js";
 
@@ -38,7 +42,6 @@ export const booksRoute = new Hono<{
 
 const BOOKS_PATH = "/api/books";
 const CHAPTER_PATH = "/api/books/:id/chapters/:chapterId";
-const PASS_SCORE = 70;
 
 function bookNotFound() {
   return new ApiError("本が見つかりません", 404);
@@ -461,59 +464,6 @@ booksRoute.get(CHAPTER_PATH, async (c) => {
   return c.json(result);
 });
 
-function gradeAnswers(raw: unknown, questions: BookQuestion[]) {
-  if (
-    !raw ||
-    typeof raw !== "object" ||
-    !("answers" in raw) ||
-    !Array.isArray(raw.answers) ||
-    raw.answers.length !== questions.length
-  ) {
-    throw new ApiError("すべての問題に回答してください", 400);
-  }
-  const byId = new Map(questions.map((question) => [question.id, question]));
-  return raw.answers.map((answer: unknown) => {
-    if (
-      !answer ||
-      typeof answer !== "object" ||
-      !("questionId" in answer) ||
-      typeof answer.questionId !== "string" ||
-      !("selected" in answer) ||
-      !Array.isArray(answer.selected) ||
-      !answer.selected.length
-    ) {
-      throw new ApiError("クイズの回答を確認してください", 400);
-    }
-    const question = byId.get(answer.questionId);
-    if (
-      !question ||
-      (question.kind === "single" && answer.selected.length !== 1) ||
-      new Set(answer.selected).size !== answer.selected.length ||
-      !answer.selected.every(
-        (index: unknown): index is number =>
-          typeof index === "number" &&
-          Number.isInteger(index) &&
-          index >= 0 &&
-          index < question.options.length,
-      )
-    ) {
-      throw new ApiError("クイズの回答を確認してください", 400);
-    }
-    byId.delete(question.id);
-    const correctOptions = question.options.flatMap(({ correct }, index) =>
-      correct ? [index] : [],
-    );
-    return {
-      questionId: question.id,
-      selected: answer.selected as number[],
-      correct: isExactSelection(new Set(correctOptions), new Set<number>(answer.selected)),
-      correctOptions,
-      explanation: question.explanation,
-      page: question.page,
-    };
-  });
-}
-
 booksRoute.post(`${CHAPTER_PATH}/quiz`, async (c) => {
   const { db, userId } = c.var;
   const { id: bookId, chapterId } = c.req.param();
@@ -534,9 +484,10 @@ booksRoute.post(`${CHAPTER_PATH}/quiz`, async (c) => {
     throw new ApiError("章が更新されました。開き直してください", 409);
   }
 
-  const graded = gradeAnswers(body, chapter.questions);
-  const score = Math.round((100 * graded.filter(({ correct }) => correct).length) / graded.length);
-  const passed = score >= PASS_SCORE;
+  const grade = gradeReadingAnswers(body, chapter.questions);
+  if (!grade.ok) throw new ApiError(grade.error, 400);
+  const graded = grade.value;
+  const { score, passed } = readingScore(graded);
   const attemptId = crypto.randomUUID();
   const now = Date.now();
   const answers = graded.map(({ questionId, selected, correct }) => ({
@@ -579,11 +530,15 @@ booksRoute.post(`${CHAPTER_PATH}/quiz`, async (c) => {
   if (!previous) throw chapterNotFound();
   if (!recorded.length) throw new ApiError("章が更新されました。開き直してください", 409);
   const nextChapterId = nextUnpassedChapter(chapters);
+  const pages = new Map(chapter.questions.map(({ id, page }) => [id, page] as const));
   const result: BookQuizResult = {
     score,
     passed,
-    passScore: PASS_SCORE,
-    results: graded.map(({ selected: _selected, ...result }) => result),
+    passScore: READING_PASS_SCORE,
+    results: graded.map(({ selected: _selected, ...result }) => ({
+      ...result,
+      page: pages.get(result.questionId) ?? null,
+    })),
     chapterPassedNow: passed && previous.passedAt === null,
     bookCompleted: nextChapterId === null,
     nextChapterId,

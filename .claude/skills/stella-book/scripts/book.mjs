@@ -1,5 +1,5 @@
 // 生成したファイルです。手で直さず、bun run book:bundle で作り直してください。
-// source-hash: fe9df832bf138d33b1218566f1ba5ce74a5d8b6651f071578591aa6748fc7052
+// source-hash: 782d1cb683d9d0f70cb09b59c6334a3ef9163bba52fd59c73464081234c65637
 // packages/shared/scripts/book-package-cli.ts
 import { dirname as dirname2, join as join2, resolve as resolve2 } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,50 +22,7 @@ import {
 } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
-// packages/shared/src/books/book-package.ts
-var BOOK_PACKAGE_FORMAT = "stella-book";
-var BOOK_PACKAGE_VERSION = 2;
-var BOOK_PACKAGE_EXTENSION = ".stellabook.json";
-var BOOK_PACKAGE_LIMITS = {
-  maxBytes: 2000000,
-  minTextLength: 1,
-  maxTitleLength: 200,
-  maxAuthors: 10,
-  maxAuthorLength: 100,
-  isbn10Length: 10,
-  isbn13Length: 13,
-  maxEditionLength: 50,
-  minChapters: 1,
-  maxChapters: 100,
-  minIdLength: 1,
-  maxIdLength: 64,
-  maxPageLength: 50,
-  minKeyPoints: 3,
-  maxKeyPoints: 5,
-  maxKeyPointLength: 200,
-  maxSummaryLength: 4000,
-  minQuestions: 3,
-  maxQuestions: 20,
-  maxPromptLength: 1000,
-  minOptions: 2,
-  maxOptions: 6,
-  maxLabelLength: 500,
-  maxExplanationLength: 2000,
-  singleCorrectOptions: 1,
-  minMultipleCorrectOptions: 2,
-  minIncorrectOptions: 1,
-  minOptionsForLengthWarning: 3,
-  minQuestionsForLengthWarning: 5,
-  longestCorrectWarningRatio: 0.7,
-  shortSummaryLength: 300
-};
-var limits = BOOK_PACKAGE_LIMITS;
-var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-var BOOK_ENTRY_ID = new RegExp(`^[a-z0-9_-]{${limits.minIdLength},${limits.maxIdLength}}$`);
-var ISBN = new RegExp(`^(?:[0-9]{${limits.isbn10Length - 1}}[0-9X]|[0-9]{${limits.isbn13Length}})$`);
-function isBookEntryId(value) {
-  return typeof value === "string" && BOOK_ENTRY_ID.test(value);
-}
+// packages/shared/src/reading/markdown-check.ts
 function fenceOpening(line) {
   const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
   if (!marker)
@@ -180,14 +137,30 @@ function hasMarkdownImage(text) {
   return false;
 }
 
-class BookValidator {
+// packages/shared/src/reading/validator.ts
+var READING_MIN_TEXT_LENGTH = 1;
+var READING_ENTRY_ID_LIMITS = {
+  minIdLength: 1,
+  maxIdLength: 64
+};
+var { minIdLength, maxIdLength } = READING_ENTRY_ID_LIMITS;
+var READING_ENTRY_ID = new RegExp(`^[a-z0-9_-]{${minIdLength},${maxIdLength}}$`);
+function isReadingEntryId(value) {
+  return typeof value === "string" && READING_ENTRY_ID.test(value);
+}
+
+class ReadingValidator {
+  rootField;
   errors = [];
+  constructor(rootField) {
+    this.rootField = rootField;
+  }
   add(field, message) {
     this.errors.push(`${field}: ${message}`);
   }
   record(input, field, keys) {
     if (typeof input !== "object" || input === null || Array.isArray(input)) {
-      this.add(field || "book", "オブジェクトにしてください");
+      this.add(field || this.rootField, "オブジェクトにしてください");
       return null;
     }
     for (const key of Object.keys(input)) {
@@ -205,8 +178,8 @@ class BookValidator {
   }
   string(input, field, max, markdown = false) {
     const value = typeof input === "string" ? input.trim() : "";
-    if (value.length < limits.minTextLength || value.length > max) {
-      this.add(field, `${limits.minTextLength}〜${max} 文字で指定してください`);
+    if (value.length < READING_MIN_TEXT_LENGTH || value.length > max) {
+      this.add(field, `${READING_MIN_TEXT_LENGTH}〜${max} 文字で指定してください`);
     }
     if (markdown && hasMarkdownImage(value))
       this.add(field, "画像の記法は使えません");
@@ -222,22 +195,34 @@ class BookValidator {
   }
   id(input, field, seen) {
     const value = typeof input === "string" ? input.trim() : "";
-    if (isBookEntryId(value))
+    if (isReadingEntryId(value))
       this.unique(value, field, seen);
     else
-      this.add(field, `英小文字・数字・-・_ の ${limits.minIdLength}〜${limits.maxIdLength} 文字で指定してください`);
+      this.add(field, `英小文字・数字・-・_ の ${minIdLength}〜${maxIdLength} 文字で指定してください`);
     return value;
   }
 }
-function readQuestion(input, field, validator, questionIds) {
-  const question = validator.record(input, field, [
-    "id",
-    "kind",
-    "prompt",
-    "options",
-    "explanation",
-    "page"
-  ]);
+
+// packages/shared/src/reading/question.ts
+var READING_QUESTION_LIMITS = {
+  ...READING_ENTRY_ID_LIMITS,
+  minQuestions: 3,
+  maxQuestions: 20,
+  maxPromptLength: 1000,
+  minOptions: 2,
+  maxOptions: 6,
+  maxLabelLength: 500,
+  maxExplanationLength: 2000,
+  singleCorrectOptions: 1,
+  minMultipleCorrectOptions: 2,
+  minIncorrectOptions: 1
+};
+var limits = READING_QUESTION_LIMITS;
+function readReadingQuestion(input, field, validator, questionIds, settings) {
+  const keys = ["id", "kind", "prompt", "options", "explanation"];
+  if (settings)
+    keys.push("page");
+  const question = validator.record(input, field, keys);
   if (!question)
     return null;
   const id = validator.id(question.id, `${field}.id`, questionIds);
@@ -280,11 +265,53 @@ function readQuestion(input, field, validator, questionIds) {
     }
   }
   const explanation = validator.string(question.explanation, `${field}.explanation`, limits.maxExplanationLength, true);
-  const page = validator.optionalString(question.page, `${field}.page`, limits.maxPageLength);
+  const page = settings ? validator.optionalString(question.page, `${field}.page`, settings.page.maxLength) : undefined;
   if (kind !== "single" && kind !== "multiple")
     return null;
-  return { id, kind, prompt, options, explanation, page };
+  const result = { id, kind, prompt, options, explanation };
+  return page === undefined ? result : { ...result, page };
 }
+
+// packages/shared/src/books/book-package.ts
+var BOOK_PACKAGE_FORMAT = "stella-book";
+var BOOK_PACKAGE_VERSION = 2;
+var BOOK_PACKAGE_EXTENSION = ".stellabook.json";
+var BOOK_PACKAGE_LIMITS = {
+  maxBytes: 2000000,
+  minTextLength: READING_MIN_TEXT_LENGTH,
+  maxTitleLength: 200,
+  maxAuthors: 10,
+  maxAuthorLength: 100,
+  isbn10Length: 10,
+  isbn13Length: 13,
+  maxEditionLength: 50,
+  minChapters: 1,
+  maxChapters: 100,
+  minIdLength: READING_QUESTION_LIMITS.minIdLength,
+  maxIdLength: READING_QUESTION_LIMITS.maxIdLength,
+  maxPageLength: 50,
+  minKeyPoints: 3,
+  maxKeyPoints: 5,
+  maxKeyPointLength: 200,
+  maxSummaryLength: 4000,
+  minQuestions: READING_QUESTION_LIMITS.minQuestions,
+  maxQuestions: READING_QUESTION_LIMITS.maxQuestions,
+  maxPromptLength: READING_QUESTION_LIMITS.maxPromptLength,
+  minOptions: READING_QUESTION_LIMITS.minOptions,
+  maxOptions: READING_QUESTION_LIMITS.maxOptions,
+  maxLabelLength: READING_QUESTION_LIMITS.maxLabelLength,
+  maxExplanationLength: READING_QUESTION_LIMITS.maxExplanationLength,
+  singleCorrectOptions: READING_QUESTION_LIMITS.singleCorrectOptions,
+  minMultipleCorrectOptions: READING_QUESTION_LIMITS.minMultipleCorrectOptions,
+  minIncorrectOptions: READING_QUESTION_LIMITS.minIncorrectOptions,
+  minOptionsForLengthWarning: 3,
+  minQuestionsForLengthWarning: 5,
+  longestCorrectWarningRatio: 0.7,
+  shortSummaryLength: 300
+};
+var limits2 = BOOK_PACKAGE_LIMITS;
+var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+var ISBN = new RegExp(`^(?:[0-9]{${limits2.isbn10Length - 1}}[0-9X]|[0-9]{${limits2.isbn13Length}})$`);
 function readBookChapter(input, field, validator, ids) {
   const chapter = validator.record(input, field, [
     "id",
@@ -297,21 +324,21 @@ function readBookChapter(input, field, validator, ids) {
   if (!chapter)
     return null;
   const id = validator.id(chapter.id, `${field}.id`, ids.chapters);
-  const title = validator.string(chapter.title, `${field}.title`, limits.maxTitleLength);
-  const pages = validator.optionalString(chapter.pages, `${field}.pages`, limits.maxPageLength);
-  const keyPoints = validator.list(chapter.keyPoints, `${field}.keyPoints`, limits.minKeyPoints, limits.maxKeyPoints).map((point, index) => validator.string(point, `${field}.keyPoints[${index}]`, limits.maxKeyPointLength, true));
-  const summary = validator.string(chapter.summary, `${field}.summary`, limits.maxSummaryLength, true);
-  const rawQuestions = validator.list(chapter.questions, `${field}.questions`, limits.minQuestions, limits.maxQuestions);
+  const title = validator.string(chapter.title, `${field}.title`, limits2.maxTitleLength);
+  const pages = validator.optionalString(chapter.pages, `${field}.pages`, limits2.maxPageLength);
+  const keyPoints = validator.list(chapter.keyPoints, `${field}.keyPoints`, limits2.minKeyPoints, limits2.maxKeyPoints).map((point, index) => validator.string(point, `${field}.keyPoints[${index}]`, limits2.maxKeyPointLength, true));
+  const summary = validator.string(chapter.summary, `${field}.summary`, limits2.maxSummaryLength, true);
+  const rawQuestions = validator.list(chapter.questions, `${field}.questions`, limits2.minQuestions, limits2.maxQuestions);
   const questions = [];
   for (const [index, rawQuestion] of rawQuestions.entries()) {
-    const question = readQuestion(rawQuestion, `${field}.questions[${index}]`, validator, ids.questions);
+    const question = readReadingQuestion(rawQuestion, `${field}.questions[${index}]`, validator, ids.questions, { page: { maxLength: limits2.maxPageLength } });
     if (question)
       questions.push(question);
   }
   return { id, title, pages, keyPoints, summary, questions };
 }
 function parseBookChapter(input, field) {
-  const validator = new BookValidator;
+  const validator = new ReadingValidator("book");
   const chapter = readBookChapter(input, field, validator, {
     chapters: new Set,
     questions: new Set
@@ -321,7 +348,7 @@ function parseBookChapter(input, field) {
   return { ok: true, value: chapter };
 }
 function parseBookPackage(input) {
-  const validator = new BookValidator;
+  const validator = new ReadingValidator("book");
   const book = validator.record(input, "", [
     "format",
     "version",
@@ -343,17 +370,17 @@ function parseBookPackage(input) {
   const id = typeof book.id === "string" ? book.id.trim().toLowerCase() : "";
   if (!UUID.test(id))
     validator.add("id", "UUID を指定してください");
-  const title = validator.string(book.title, "title", limits.maxTitleLength);
-  const authors = book.authors === undefined ? [] : validator.list(book.authors, "authors", 0, limits.maxAuthors).map((author, index) => validator.string(author, `authors[${index}]`, limits.maxAuthorLength));
+  const title = validator.string(book.title, "title", limits2.maxTitleLength);
+  const authors = book.authors === undefined ? [] : validator.list(book.authors, "authors", 0, limits2.maxAuthors).map((author, index) => validator.string(author, `authors[${index}]`, limits2.maxAuthorLength));
   let isbn = null;
   if (book.isbn !== undefined && book.isbn !== null) {
     isbn = typeof book.isbn === "string" ? book.isbn.replace(/[-\s]/g, "").toUpperCase() : "";
     if (!ISBN.test(isbn)) {
-      validator.add("isbn", `${limits.isbn10Length} 桁 (末尾は X も可) か ${limits.isbn13Length} 桁の ISBN を指定してください`);
+      validator.add("isbn", `${limits2.isbn10Length} 桁 (末尾は X も可) か ${limits2.isbn13Length} 桁の ISBN を指定してください`);
     }
   }
-  const edition = validator.optionalString(book.edition, "edition", limits.maxEditionLength);
-  const rawChapters = validator.list(book.chapters, "chapters", limits.minChapters, limits.maxChapters);
+  const edition = validator.optionalString(book.edition, "edition", limits2.maxEditionLength);
+  const rawChapters = validator.list(book.chapters, "chapters", limits2.minChapters, limits2.maxChapters);
   const chapters = [];
   const ids = { chapters: new Set, questions: new Set };
   for (const [index, rawChapter] of rawChapters.entries()) {
@@ -376,10 +403,10 @@ function parseBookPackage(input) {
   return exceedsByteLimit(JSON.stringify(value)) ? bookTooLarge() : { ok: true, value };
 }
 function exceedsByteLimit(text) {
-  return text.length > limits.maxBytes || new TextEncoder().encode(text).length > limits.maxBytes;
+  return text.length > limits2.maxBytes || new TextEncoder().encode(text).length > limits2.maxBytes;
 }
 function bookTooLarge() {
-  return { ok: false, errors: [`book: UTF-8 で ${limits.maxBytes} バイトまでです`] };
+  return { ok: false, errors: [`book: UTF-8 で ${limits2.maxBytes} バイトまでです`] };
 }
 function parseBookPackageText(text) {
   if (exceedsByteLimit(text))
@@ -397,7 +424,7 @@ function bookPackageWarnings(pkg) {
   const longestCorrect = [];
   for (const chapter of pkg.chapters) {
     for (const question of chapter.questions) {
-      if (question.kind !== "single" || question.options.length < limits.minOptionsForLengthWarning)
+      if (question.kind !== "single" || question.options.length < limits2.minOptionsForLengthWarning)
         continue;
       eligible++;
       const correct = question.options.find((option) => option.correct);
@@ -407,8 +434,8 @@ function bookPackageWarnings(pkg) {
     }
   }
   const warnings = [];
-  if (eligible >= limits.minQuestionsForLengthWarning && longestCorrect.length / eligible >= limits.longestCorrectWarningRatio) {
-    warnings.push(`本全体: 選択肢が ${limits.minOptionsForLengthWarning} 個以上の「1 つ選ぶ」問題 ${eligible} 問のうち、${longestCorrect.length} 問で正解がほかのどの選択肢よりも長いです (${longestCorrect.join("、")})`);
+  if (eligible >= limits2.minQuestionsForLengthWarning && longestCorrect.length / eligible >= limits2.longestCorrectWarningRatio) {
+    warnings.push(`本全体: 選択肢が ${limits2.minOptionsForLengthWarning} 個以上の「1 つ選ぶ」問題 ${eligible} 問のうち、${longestCorrect.length} 問で正解がほかのどの選択肢よりも長いです (${longestCorrect.join("、")})`);
   }
   for (const chapter of pkg.chapters) {
     const field = `章 ${chapter.id}「${chapter.title}」`;
@@ -416,8 +443,8 @@ function bookPackageWarnings(pkg) {
     if (missingPages.length) {
       warnings.push(`${field}: ページがない問題が ${missingPages.length} 問あります (${missingPages.map((question) => question.id).join("、")})`);
     }
-    if (chapter.summary.length < limits.shortSummaryLength) {
-      warnings.push(`${field}: 要約が ${limits.shortSummaryLength} 文字未満です`);
+    if (chapter.summary.length < limits2.shortSummaryLength) {
+      warnings.push(`${field}: 要約が ${limits2.shortSummaryLength} 文字未満です`);
     }
   }
   return warnings;
@@ -718,12 +745,12 @@ async function packBookFolder(folder, output = bookPackageOutputPath(folder)) {
       const field = `${bookPath}.chapters[${index}]`;
       chapters.push(null);
       if (index >= BOOK_PACKAGE_LIMITS.maxChapters) {
-        if (isBookEntryId(id))
+        if (isReadingEntryId(id))
           listedFiles.add(`${id}.json`);
         unavailable.add(index);
         continue;
       }
-      if (!isBookEntryId(id)) {
+      if (!isReadingEntryId(id)) {
         errors.push(`${field}: 英小文字・数字・-・_ の ${minIdLength}〜${maxIdLength} 文字の章 ID を指定してください`);
         unavailable.add(index);
         continue;

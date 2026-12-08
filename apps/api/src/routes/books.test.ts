@@ -407,6 +407,34 @@ describe("本 API", () => {
     expect(count("review_cards")).toBe(0);
   });
 
+  it("__proto__ と constructor の問題にも採点結果に元のページを返す", async () => {
+    const book = sample(1);
+    const { questions } = book.chapters[0];
+    questions[0].id = "__proto__";
+    questions[0].page = "12–13";
+    questions[1].id = "constructor";
+    questions[1].page = "24";
+
+    const imported = await send(`${PATH}/import`, "POST", book);
+    expect(imported.status).toBe(201);
+    const { id } = await json<{ id: string }>(imported);
+    const path = `${PATH}/${id}`;
+    const { chapters } = await json<BookDetail>(await send(path));
+    const chapterPath = `${path}/chapters/${chapters[0].id}`;
+    const response = await send(`${chapterPath}/quiz`, "POST", {
+      contentHash: await chapterContentHash(chapterPath),
+      answers: questions.map(({ id, kind }) => ({
+        questionId: id,
+        selected: kind === "multiple" ? [2, 0] : [0],
+      })),
+    });
+    expect(response.status).toBe(200);
+    const { results } = await json<BookQuizResult>(response);
+    expect(results.map(({ questionId, page }) => ({ questionId, page }))).toEqual(
+      questions.map(({ id, page }) => ({ questionId: id, page })),
+    );
+  });
+
   it("選択肢の並びが変わった章に古い版で送ると 409 を返し、受験と進捗を記録しない", async () => {
     const { path, chapters } = await createBook();
     const chapterPath = `${path}/chapters/${chapters[0].id}`;
