@@ -19,7 +19,7 @@ import {
   READING_PASS_SCORE,
   readingScore,
 } from "@stella/shared/reading/grading";
-import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, exists, isNull, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import type { Db } from "../db/client.js";
 import {
@@ -339,16 +339,21 @@ async function saveImport(db: Db, userId: string, book: BookPackage, chapters: I
     ),
   );
   // 問題文・選択肢・正解が変わった問題と、消えた問題の復習カードは、章の更新と同じ batch で
-  // 消す (ログは CASCADE)。解説・ページだけの変更はカードを保つ。消えた章は CASCADE で消える。
+  // 章の upsert より前に消す (ログは CASCADE)。解説・ページだけの変更はカードを保つ。消えた章は CASCADE で消える。
   const previous = await db
-    .select({ key: bookChapters.key, questions: bookChapters.questions })
+    .select({
+      key: bookChapters.key,
+      questions: bookChapters.questions,
+      contentHash: bookChapters.contentHash,
+    })
     .from(books)
     .innerJoin(bookChapters, eq(bookChapters.bookId, books.id))
     .where(ownerPackage);
-  const previousByKey = new Map(previous.map((chapter) => [chapter.key, chapter.questions]));
+  const previousByKey = new Map(previous.map((chapter) => [chapter.key, chapter]));
   const removeCards = chapters.flatMap((chapter) => {
-    const old = previousByKey.get(chapter.id);
-    if (!old) return [];
+    const before = previousByKey.get(chapter.id);
+    if (!before) return [];
+    const old = before.questions;
     const kept = keptReadingQuestionIds(old, chapter.questions);
     if (old.every(({ id }) => kept.includes(id))) return [];
     return [
@@ -370,14 +375,30 @@ async function saveImport(db: Db, userId: string, book: BookPackage, chapters: I
               ),
           ),
           notInIds(reviewCards.questionKey, kept),
+          // 差分を取った版が今も現行の章のときだけ消す。
+          exists(
+            db
+              .select({ one: sql`1` })
+              .from(bookChapters)
+              .where(
+                and(
+                  eq(
+                    bookChapters.bookId,
+                    db.select({ id: books.id }).from(books).where(ownerPackage),
+                  ),
+                  eq(bookChapters.key, chapter.id),
+                  eq(bookChapters.contentHash, before.contentHash),
+                ),
+              ),
+          ),
         ),
       ),
     ];
   });
   const [saved] = await db.batch([
     saveBook,
-    ...chunk(rows, perInsert).map(saveChapters),
     ...removeCards,
+    ...chunk(rows, perInsert).map(saveChapters),
     removeChapters,
   ]);
   const { id, revision } = requireReturning(saved, "本の取り込み");

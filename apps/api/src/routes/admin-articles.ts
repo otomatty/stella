@@ -12,7 +12,7 @@ import {
   summarizeArticlePackage,
 } from "@stella/shared/articles/article-package";
 import { keptReadingQuestionIds } from "@stella/shared/reading/question";
-import { and, desc, eq, type SQL, sql } from "drizzle-orm";
+import { and, desc, eq, exists, type SQL, sql } from "drizzle-orm";
 import { type Context, Hono } from "hono";
 import type { Db } from "../db/client.js";
 import { articleProgress, articles, reviewCards } from "../db/schema.js";
@@ -205,7 +205,7 @@ adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
   const content = { title, summary, tags, keyPoints, body, questions, contentHash };
   const now = new Date();
   const [previous] = await db
-    .select({ questions: articles.questions })
+    .select({ questions: articles.questions, contentHash: articles.contentHash })
     .from(articles)
     .where(eq(articles.packageId, pkg.id));
   const saveArticle = db
@@ -217,30 +217,33 @@ adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
     })
     .returning({ id: articles.id, revision: articles.revision });
   // 問題文・選択肢・正解が変わった問題と、消えた問題の復習カードは、記事の更新と同じ batch で
-  // 消す (ログは CASCADE)。解説だけの変更はカードを保つ。
-  const [saved] = await db.batch([
-    saveArticle,
-    ...(previous
-      ? [
+  // 消す (ログは CASCADE)。解説だけの変更はカードを保つ。差分を取った版が今も現行のときだけ、
+  // upsert より前に消す (同時の取り込みが古い差分で新しい版のカードを消さない)。
+  const [, saved] = await db.batch([
+    db.delete(reviewCards).where(
+      and(
+        eq(
+          reviewCards.articleId,
+          db.select({ id: articles.id }).from(articles).where(eq(articles.packageId, pkg.id)),
+        ),
+        notInIds(
+          reviewCards.questionKey,
+          keptReadingQuestionIds(previous?.questions ?? [], questions),
+        ),
+        exists(
           db
-            .delete(reviewCards)
+            .select({ one: sql`1` })
+            .from(articles)
             .where(
               and(
-                eq(
-                  reviewCards.articleId,
-                  db
-                    .select({ id: articles.id })
-                    .from(articles)
-                    .where(eq(articles.packageId, pkg.id)),
-                ),
-                notInIds(
-                  reviewCards.questionKey,
-                  keptReadingQuestionIds(previous.questions, questions),
-                ),
+                eq(articles.packageId, pkg.id),
+                eq(articles.contentHash, previous?.contentHash ?? ""),
               ),
             ),
-        ]
-      : []),
+        ),
+      ),
+    ),
+    saveArticle,
   ]);
   const { id, revision } = requireReturning(saved, "記事の取り込み");
   const mode = revision === 1 ? "create" : "update";

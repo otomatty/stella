@@ -2,7 +2,7 @@
  * 今日の復習 (routes/srs.ts) と特訓 (routes/srs-training.ts) が共有する読み取り。
  */
 
-import { and, asc, eq, gte, inArray, isNotNull, isNull, lt, sql } from "drizzle-orm";
+import { and, asc, eq, gte, inArray, isNotNull, isNull, lt, or, sql } from "drizzle-orm";
 import type { ReadingQuestion } from "@stella/shared/reading/question";
 import {
   SRS_CARD_QUESTION_PREFIX,
@@ -190,9 +190,13 @@ export async function loadQuestions(
           .leftJoin(books, eq(books.id, bookChapters.bookId))
           .leftJoin(articles, eq(articles.id, reviewCards.articleId))
           .where(
-            inIds(
-              reviewCards.id,
-              readingIds.map((card) => card.questionId.slice(SRS_CARD_QUESTION_PREFIX.length)),
+            and(
+              inIds(
+                reviewCards.id,
+                readingIds.map((card) => card.questionId.slice(SRS_CARD_QUESTION_PREFIX.length)),
+              ),
+              // 出題条件と同じ: 公開中の記事、「復習に入れる」がオンの本だけ。
+              or(eq(articles.status, "published"), eq(books.reviewEnabled, true)),
             ),
           ),
   ]);

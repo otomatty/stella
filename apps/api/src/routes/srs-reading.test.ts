@@ -14,6 +14,7 @@ import { type Db, getDb } from "../db/client.js";
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
 import { applyReadingOutcomesToCards } from "../lib/srs-cards.js";
+import { loadQuestions } from "../lib/srs-queries.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
 import { adminArticlesRoute } from "./admin-articles.js";
@@ -175,6 +176,31 @@ describe("本と記事の復習カード", () => {
       `INSERT INTO review_cards (id, tenant_id, user_id, question_id, due_date, last_reviewed_at, created_at)
        VALUES (?, 'ses', 'learner', ?, ?, ?, 1)`,
     ).run(`card-${id}`, id, due, dayStart - 1);
+  }
+
+  /** 取り込みの「事前の読み取り」の直後に、別の取り込みが先に版を書き換えた状況を作る。 */
+  function changeHashAfterRead(match: RegExp, update: string) {
+    const real = api.env.DB;
+    let fired = false;
+    // biome-ignore lint/suspicious/noExplicitAny: テスト用の薄い包み
+    const wrap = (statement: any, query: string): any => ({
+      bind: (...params: unknown[]) => wrap(statement.bind(...params), query),
+      all: () => statement.all(),
+      first: (...args: unknown[]) => statement.first(...args),
+      run: () => statement.run(),
+      raw: async () => {
+        const rows = await statement.raw();
+        if (!fired && /^select/i.test(query) && match.test(query)) {
+          fired = true;
+          sql().exec(update);
+        }
+        return rows;
+      },
+    });
+    api.env.DB = {
+      prepare: (query: string) => wrap(real.prepare(query), query),
+      batch: (statements: unknown[]) => real.batch(statements as never),
+    } as unknown as D1Database;
   }
 
   async function today_(user = "learner") {
@@ -518,5 +544,104 @@ describe("本と記事の復習カード", () => {
       { id: "card-0-q1" },
       { id: "card-0-q4" },
     ]);
+  });
+
+  it("取り込みの差分を取った版が現行でなくなっていたら、記事のカードを消さない", async () => {
+    const pkg: ArticlePackage = {
+      format: "stella-article",
+      version: 1,
+      id: "a111b03f-0b32-41f0-ac3c-fba07eec5501",
+      title: "資料を整理する",
+      summary: "要約",
+      keyPoints: ["1", "2", "3"],
+      body: "本文",
+      tags: [],
+      questions: ["q1", "q2", "q3", "q4"].map((id) => question(id)),
+    };
+    const imported = await json<{ id: string }>(
+      await send("/api/admin/articles/import", "POST", pkg, "admin"),
+    );
+    for (const key of ["q1", "q2", "q3", "q4"]) card(`card-${key}`, { article: imported.id }, key);
+    changeHashAfterRead(
+      /^select "questions", "content_hash" from "articles"/,
+      "UPDATE articles SET content_hash = 'concurrent'",
+    );
+    const next = {
+      ...pkg,
+      questions: ["q1", "q2", "q3", "q4"].map((id) =>
+        question(id, id === "q2" ? { prompt: "変更" } : {}),
+      ),
+    };
+    expect((await send("/api/admin/articles/import", "POST", next, "admin")).status).toBe(200);
+    expect(sql().prepare("SELECT id FROM review_cards ORDER BY id").all()).toEqual([
+      { id: "card-q1" },
+      { id: "card-q2" },
+      { id: "card-q3" },
+      { id: "card-q4" },
+    ]);
+  });
+
+  it("取り込みの差分を取った章が現行でなくなっていたら、本のカードを消さない", async () => {
+    const pkg = {
+      format: "stella-book",
+      version: 2,
+      id: "836389b4-3055-413f-b95f-af2d146590ad",
+      title: "架空の本",
+      authors: ["著者"],
+      isbn: null,
+      edition: null,
+      chapters: [
+        {
+          id: "ch-1",
+          title: "ch-1",
+          pages: null,
+          keyPoints: ["1", "2", "3"],
+          summary: "要約",
+          questions: ["q1", "q2", "q3", "q4"].map((q) => ({ ...question(q), page: "5" })),
+        },
+      ],
+    } as unknown as BookPackage;
+    expect((await send("/api/books/import", "POST", pkg)).status).toBe(201);
+    const [chapterRow] = sql().prepare("SELECT id, key FROM book_chapters").all() as {
+      id: string;
+      key: string;
+    }[];
+    for (const key of ["q1", "q2", "q3", "q4"])
+      card(`card-${key}`, { chapter: chapterRow.id }, key);
+    changeHashAfterRead(
+      /"book_chapters"\."content_hash"/,
+      "UPDATE book_chapters SET content_hash = 'concurrent'",
+    );
+    const next = JSON.parse(JSON.stringify(pkg)) as BookPackage;
+    next.chapters[0].questions[1] = { ...next.chapters[0].questions[1], prompt: "変更" };
+    expect((await send("/api/books/import", "POST", next)).status).toBe(200);
+    expect(sql().prepare("SELECT id FROM review_cards ORDER BY id").all()).toEqual([
+      { id: "card-q1" },
+      { id: "card-q2" },
+      { id: "card-q3" },
+      { id: "card-q4" },
+    ]);
+  });
+
+  it("loadQuestions は公開中の記事と「復習に入れる」オンの本の問題だけを引く", async () => {
+    article("a-pub", [question("q1")]);
+    article("a-draft", [question("q1")], "draft");
+    book("b-on", "learner", 1);
+    chapter("c-on", "b-on", 0, [question("q1")]);
+    book("b-off", "learner", 0);
+    chapter("c-off", "b-off", 0, [question("q1")]);
+    card("k-pub", { article: "a-pub" }, "q1");
+    card("k-draft", { article: "a-draft" }, "q1");
+    card("k-on", { chapter: "c-on" }, "q1");
+    card("k-off", { chapter: "c-off" }, "q1");
+    const loaded = await loadQuestions(
+      db,
+      ["k-pub", "k-draft", "k-on", "k-off"].map((id) => ({
+        questionId: `card:${id}`,
+        cardId: id,
+        trainingSince: null,
+      })),
+    );
+    expect(loaded.map((q) => q.id)).toEqual(["card:k-pub", "card:k-on"]);
   });
 });
