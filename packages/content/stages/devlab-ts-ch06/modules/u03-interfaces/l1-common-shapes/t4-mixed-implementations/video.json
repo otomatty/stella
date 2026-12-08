@@ -12,6 +12,39 @@
   ],
   "scenes": [
     {
+      "id": "two-due-days-wish",
+      "kind": "motion",
+      "role": "example",
+      "title": "二つの期日をまとめて求めたい",
+      "motion": "local:loans-wish-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-interface-implementing-interfaces",
+          "quote": "interface Human { think(): void; } class Developer implements Human { think(): void {"
+        },
+        {
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
+        }
+      ],
+      "beats": [
+        {
+          "say": "図書室の貸出には、通常貸出と短期貸出があります。"
+        },
+        {
+          "say": "通常は貸出日に 14 日、短期は 3 日を足して期日を決めます。",
+          "speech": "通常は貸出日にじゅうよっか、短期はみっかを足して期日を決めます。"
+        },
+        {
+          "say": "貸出日 3 日の本について、二つの期日をまとめて求めたいと思います。",
+          "speech": "貸出日みっかの本について、ふたつの期日をまとめて求めたいと思います。"
+        },
+        {
+          "say": "どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
       "id": "two-loan-rules",
       "kind": "code",
       "role": "example",
@@ -82,9 +115,10 @@
     },
     {
       "id": "collect-loan-policies",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "同じ要素型で並べる",
+      "motion": "local:loans-one-array",
       "sources": [
         {
           "ref": "SRC-typescriptlang-handbook-interfaces-20261206",
@@ -99,59 +133,24 @@
           "quote": "It calls a provided callbackFn function once for each element in an array and constructs a new array from the results."
         }
       ],
-      "code": [
-        "const policies: readonly LoanPolicy[] = [",
-        "  new StandardLoan(),",
-        "  new ShortLoan(),",
-        "];",
-        "const dueDays = policies.map(",
-        "  (policy) => policy.dueDay(3),",
-        ");"
-      ],
-      "show": [],
       "beats": [
         {
           "say": "配列の要素の型は LoanPolicy です。",
-          "speech": "配列の要素の型はローンポリシーです。",
-          "type": [0, 3],
-          "part": {
-            "line": 0,
-            "text": "LoanPolicy[]",
-            "note": "要素の型"
-          }
+          "speech": "配列の要素の型はローンポリシーです。"
         },
         {
-          "say": "先頭には、通常貸出の値を入れます。",
-          "type": [1],
-          "part": {
-            "line": 1,
-            "text": "new StandardLoan()"
-          }
+          "say": "先頭には、通常貸出の値を入れます。"
         },
         {
-          "say": "次に、同じ形を持つ短期貸出の値を入れます。",
-          "type": [2],
-          "part": {
-            "line": 2,
-            "text": "new ShortLoan()"
-          }
+          "say": "次に、同じ形を持つ短期貸出の値を入れます。"
         },
         {
           "say": "map で、各要素を一つずつ受け取ります。",
-          "speech": "マップで、各要素を一つずつ受け取ります。",
-          "type": [4, 5, 6],
-          "part": {
-            "line": 4,
-            "text": "map"
-          }
+          "speech": "マップで、各要素を一つずつ受け取ります。"
         },
         {
           "say": "どちらの要素にも、同じ呼び出し方で貸出日の 3 を渡します。",
-          "speech": "どちらの要素にも、同じ呼び出し方で貸出日のさんを渡します。",
-          "part": {
-            "line": 5,
-            "text": "policy.dueDay(3)"
-          }
+          "speech": "どちらの要素にも、同じ呼び出し方で貸出日のさんを渡します。"
         }
       ]
     },
@@ -275,9 +274,10 @@
     },
     {
       "id": "trace-due-days",
-      "kind": "code",
+      "kind": "motion",
       "role": "apply",
       "title": "要素ごとの期日を求める",
+      "motion": "local:loans-trace",
       "sources": [
         {
           "ref": "SRC-mdn-js-array-map-20261203",
@@ -292,84 +292,28 @@
           "quote": "The standard arithmetic operators are addition (+), subtraction (-), multiplication (*), and division (/)."
         }
       ],
-      "code": [
-        "const policies: readonly LoanPolicy[] = [",
-        "  new StandardLoan(),",
-        "  new ShortLoan(),",
-        "];",
-        "const dueDays = policies.map(",
-        "  (policy) => policy.dueDay(3),",
-        ");",
-        "dueDays;"
-      ],
-      "show": [0, 1, 2, 3, 4, 5, 6],
-      "panel": {
-        "kind": "calls",
-        "rows": [
-          {
-            "call": "StandardLoan",
-            "result": "17",
-            "note": "3 + 14"
-          },
-          {
-            "call": "ShortLoan",
-            "result": "6",
-            "note": "3 + 3"
-          },
-          {
-            "call": "dueDays",
-            "result": "[17, 6]",
-            "note": "​"
-          }
-        ]
-      },
       "beats": [
         {
           "say": "最初の要素は、通常貸出の StandardLoan です。",
-          "speech": "最初の要素は、通常貸出のスタンダードローンです。",
-          "part": {
-            "line": 1,
-            "text": "StandardLoan"
-          }
+          "speech": "最初の要素は、通常貸出のスタンダードローンです。"
         },
         {
           "say": "通常貸出では、3 に 14 を足して 17 を返します。",
-          "speech": "通常貸出では、さんにじゅうよんを足してじゅうななを返します。",
-          "part": {
-            "line": 5,
-            "text": "policy.dueDay(3)"
-          },
-          "row": [0]
+          "speech": "通常貸出では、さんにじゅうよんを足してじゅうななを返します。"
         },
         {
           "say": "次の要素は、短期貸出の ShortLoan です。",
-          "speech": "次の要素は、短期貸出のショートローンです。",
-          "part": {
-            "line": 2,
-            "text": "ShortLoan"
-          }
+          "speech": "次の要素は、短期貸出のショートローンです。"
         },
         {
           "say": "短期貸出では、3 に 3 を足して 6 を返します。",
-          "speech": "短期貸出では、さんにさんを足してろくを返します。",
-          "part": {
-            "line": 5,
-            "text": "policy.dueDay(3)"
-          },
-          "row": [1]
+          "speech": "短期貸出では、さんにさんを足してろくを返します。"
         },
         {
           "say": "二つの戻り値が、17、6 の順に並びます。",
-          "speech": "二つの戻り値が、じゅうなな、ろくの順に並びます。",
-          "type": [7],
-          "focus": [7],
-          "row": [2]
+          "speech": "二つの戻り値が、じゅうなな、ろくの順に並びます。"
         }
       ]
     }
-  ],
-  "polish": {
-    "model": "gemini-4-neon",
-    "sayHash": "61912d6b5e3074fbd49e341fcef59ba91c360adb85e03196198fba3ccdbdc268"
-  }
+  ]
 }
