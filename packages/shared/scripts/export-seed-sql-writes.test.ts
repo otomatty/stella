@@ -64,6 +64,7 @@ function stableUuid(key: string): string {
 const COURSE = "dev-env-basics";
 const LESSON = "0-1-1";
 const QUIZ_LESSON = "quiz-0-1";
+const CLAUDE_TASK_ID = "claude-developer-foundations/m2-messages-api/messages-api";
 const VIDEO_SCENES = [{ id: "intro", startSec: 2.6, durationSec: 3.125, hash: "0123456789abcdef" }];
 
 const manifestDir = mkdtempSync(join(tmpdir(), "stella-seed-writes-"));
@@ -512,7 +513,6 @@ describe("seed の書き込み行数", () => {
   const readUnitReferences = (db: DatabaseSync) =>
     db.prepare('select "references" from content_units where section_id = ?').get(referencesSection)
       ?.references;
-  const revisedTask = "claude-developer-foundations/m0-exam-and-app/q01-study-plan";
   const lessonId = stableUuid(`lesson:ses:${COURSE}:${LESSON}`);
   const questionId = stableUuid(`quiz-q:ses:${COURSE}:${QUIZ_LESSON}:0`);
   const optionId = stableUuid(`quiz-o:ses:${COURSE}:${QUIZ_LESSON}:0:0`);
@@ -534,7 +534,7 @@ describe("seed の書き込み行数", () => {
     });
     // 課題を新しい版にする: 定義 (題名とヒント・解答例の出し方) と版のハッシュを変える。
     revised = await exportSql((manifest) => {
-      const task = manifest.tasks.find((t) => t.definition.id === revisedTask);
+      const task = manifest.tasks.find((t) => t.definition.id === CLAUDE_TASK_ID);
       if (!task) throw new Error("変える課題が見つかりません");
       task.definition = {
         ...task.definition,
@@ -728,7 +728,7 @@ describe("seed の書き込み行数", () => {
   it(
     "大きな配布一式も断片から組み立て、途中で止まった seed は次の seed が続きから埋める",
     async () => {
-      const id = "claude-developer-foundations/m0-exam-and-app/q01-study-plan";
+      const id = CLAUDE_TASK_ID;
       const fixtureFile = Buffer.alloc(64_000, "a").toString("base64");
       // 教材の lockfile が小さくなっても、配布一式が複数の断片になる条件を保つ。
       const largeSql = await exportSql((manifest) => {
@@ -782,7 +782,7 @@ describe("seed の書き込み行数", () => {
       const rowOf = (db: DatabaseSync) =>
         db
           .prepare("select title, content_hash, definition from tasks where id = ?")
-          .get(revisedTask) as { title: string; content_hash: string; definition: string };
+          .get(CLAUDE_TASK_ID) as { title: string; content_hash: string; definition: string };
       const db = migratedDb();
       try {
         apply(db, sql);
@@ -942,7 +942,7 @@ describe("seed の書き込み行数", () => {
 });
 
 describe("大きな非公開素材の seed", () => {
-  const taskId = "claude-developer-foundations/m0-exam-and-app/q01-study-plan";
+  const taskId = CLAUDE_TASK_ID;
   const privateFiles = { "hints.md": "あ".repeat(30_000) };
   const changedFiles = { "hints.md": `${"あ".repeat(20_000)}い${"あ".repeat(9_999)}` };
   const privateJson = JSON.stringify(privateFiles);

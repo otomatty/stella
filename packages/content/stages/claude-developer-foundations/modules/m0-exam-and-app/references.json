@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "claude-developer-foundations/m0-exam-and-app@6",
-  "contentHash": "62d472e4f35e9c6da846018469ae5f4d38f41e93f27bf9b09a62b9a935c6d1a4",
+  "contentHash": "763a1440edfacb55a3f573d5c3f43e3ad2ce9df1bb742a54849a6635c9d356ac",
   "environmentRef": "node-test-01@1",
   "uses": [
     {
@@ -71,15 +71,6 @@
       "usedFor": "出題目標ごとの自己評価。3 段階の評価と、弱いスキルに練習時間を配る手順は教材独自",
       "authorship": "summary",
       "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "tasks/q01-study-plan/README.md",
-      "environmentRef": "node-test-02@1",
-      "sourceRefs": [],
-      "usedFor": "教材独自の課題。試験の範囲ごとの配点に合わせて学習時間を配る関数の受入条件",
-      "authorship": "original-exercise",
-      "reuse": "original",
       "reviewStatus": "draft"
     }
   ]
