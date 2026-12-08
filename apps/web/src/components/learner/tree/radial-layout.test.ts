@@ -16,7 +16,7 @@ import {
 const STAR_CORE = 32;
 
 /** 盤面の全組み合わせのうち、いちばん近い 2 星の距離。同じ id の複製どうしも測る。 */
-function closestPair(layout: ReturnType<typeof layoutRadialSkillTree>): number {
+function closestPair(layout: Pick<ReturnType<typeof layoutRadialSkillTree>, "nodes">): number {
   let min = Number.POSITIVE_INFINITY;
   for (let i = 0; i < layout.nodes.length; i++) {
     for (let j = i + 1; j < layout.nodes.length; j++) {
@@ -316,9 +316,6 @@ describe("layoutRadialSkillTree", () => {
     );
   };
 
-  /** 島の角度配りで親の反対側へ回る星 (下の「1 歩以内」の既知の例外)。 */
-  const KNOWN_ISLAND_SPREAD = new Set(["claude-cowork-basics", "claude-code-basics"]);
-
   describe("外周でもまばらにならない (星座のように詰める)", () => {
     it("本番の前提グラフで、どの星も前提の星から 1 歩ぶん以内にある", () => {
       const layout = layoutRadialSkillTree(productionGraph());
@@ -330,11 +327,6 @@ describe("layoutRadialSkillTree", () => {
         // 木の親 (同じ扇の直前の前提) からの線は 1 歩。合流の副線 (React ← TS) は
         // 木の外から来るので長くてよい。ここでは「主線の最短」ではなく「どの星も
         // 何かの前提から 1 歩以内」を見る。
-        // 島は円全体に角度を配る (fillCircle) ので、同じ親の兄弟が根の反対側へ回る
-        // ことがある — 旧 AI駆動開発の島の形 (claude-chat-basics 直下の cowork / code) が実際に
-        // そうなる (1.7〜2.6 歩)。本番の stage.json どおりの姿なので、ここでは
-        // 例外として見逃し、島の詰め方は別途扱う。
-        if (KNOWN_ISLAND_SPREAD.has(to.node.id)) continue;
         const hops = layout.edges
           .filter((e) => e.toId === to.instanceId)
           .map((e) => {
@@ -441,7 +433,7 @@ describe("layoutRadialSkillTree", () => {
       }
     });
 
-    it("島の中は本土と同じ規則 (根が島の中心、前提が深いほど外)", () => {
+    it("島の根が中心にあり、子はそこから枝の腕の 1 歩ぶん離れる", () => {
       const layout = layoutRadialSkillTree(withIslands());
       const island = layout.islands.find((i) => i.key === "Salesforce案件");
       if (!island) throw new Error("島がない");
@@ -461,13 +453,12 @@ describe("layoutRadialSkillTree", () => {
         posOf("sf-practice").x - posOf("sf-basics").x,
         posOf("sf-practice").y - posOf("sf-basics").y,
       );
-      expect(hop).toBeGreaterThanOrEqual(MIN_SEPARATION);
-      expect(hop).toBeLessThanOrEqual(DEPTH_STEP * 1.6);
+      expect(hop).toBeCloseTo(BRANCH_STEP);
       // 島の星は扇キー = 島キーを持つ (ルート色の割り当てに使う)。
       expect(posOf("sf-basics").sector).toBe("Salesforce案件");
     });
 
-    it("深い島でも根が中心、後続は同心円上 (AI 島と同じ形)", () => {
+    it("枝分かれする島も根が中心にあり、親から子へ 1 歩ずつつなぐ", () => {
       const layout = layoutRadialSkillTree([
         node({ id: "root", title: "ITのきほん", category: "基礎", state: "cleared" }),
         node({
@@ -508,18 +499,17 @@ describe("layoutRadialSkillTree", () => {
         if (!p) throw new Error(`missing node: ${id}`);
         return p;
       };
-      const dOf = (id: string) => Math.hypot(posOf(id).x - island.cx, posOf(id).y - island.cy);
-      expect(dOf("ai")).toBe(0);
-      // chat は第 1 リング、code は chat の 1 つ外 (parent = chat)。
-      expect(dOf("chat")).toBeGreaterThan(dOf("ai"));
-      expect(dOf("code")).toBeGreaterThan(dOf("chat"));
-      expect(dOf("cowork")).toBeGreaterThan(dOf("chat"));
-      expect(dOf("skills")).toBeGreaterThan(dOf("code"));
-      // 島の根 → 第 1 リングの線はデータ上ある (本土の IT → HTML/CSS と同じ)。
-      // 描画で消えるのは水平線 × SVG filter の別問題。
-      const pairs = layout.edges.map((e) => `${e.fromId}->${e.toId}`);
-      expect(pairs).toContain("ai->chat");
-      expect(pairs).toContain("chat->code");
+      expect(posOf("ai")).toMatchObject({ x: island.cx, y: island.cy, ring: 0 });
+      expect(layout.edges.map((e) => `${e.fromId}->${e.toId}`).sort()).toEqual([
+        "ai->chat",
+        "chat->code",
+        "chat->cowork",
+        "code->skills",
+      ]);
+      for (const edge of layout.edges) {
+        expect(Math.hypot(edge.x2 - edge.x1, edge.y2 - edge.y1)).toBeCloseTo(BRANCH_STEP);
+        expect(posOf(edge.toId).ring).toBe(posOf(edge.fromId).ring + 1);
+      }
     });
 
     it("島どうしも重ならない (全組み合わせで核より離れる)", () => {
@@ -840,6 +830,87 @@ describe("layoutRadialSkillTree", () => {
       const o4 = orient(b.x1, b.y1, b.x2, b.y2, a.x2, a.y2);
       return o1 * o2 < 0 && o3 * o4 < 0;
     };
+
+    const islandChain = (category: string, count: number): SkillMapStageNode[] => [
+      node({ id: "root", category: "基礎" }),
+      ...Array.from({ length: count }, (_, i) =>
+        node({ id: `step-${i}`, category, parent_id: i === 0 ? "root" : `step-${i - 1}` }),
+      ),
+    ];
+
+    const aspectRatio = (stars: readonly { x: number; y: number }[]): number => {
+      const meanX = stars.reduce((sum, star) => sum + star.x, 0) / stars.length;
+      const meanY = stars.reduce((sum, star) => sum + star.y, 0) / stars.length;
+      const xx = stars.reduce((sum, star) => sum + (star.x - meanX) ** 2, 0);
+      const yy = stars.reduce((sum, star) => sum + (star.y - meanY) ** 2, 0);
+      const xy = stars.reduce((sum, star) => sum + (star.x - meanX) * (star.y - meanY), 0);
+      const angle = Math.atan2(2 * xy, xx - yy) / 2;
+      const varianceAlong = (axis: number) =>
+        stars.reduce(
+          (sum, star) =>
+            sum + ((star.x - meanX) * Math.cos(axis) + (star.y - meanY) * Math.sin(axis)) ** 2,
+          0,
+        );
+      return Math.sqrt(varianceAlong(angle) / varianceAlong(angle + Math.PI / 2));
+    };
+
+    it("開発ラボG の 11 段は輪を作らずに曲がり、線も星も重ならない", () => {
+      const nodes = islandChain("開発ラボG", 11);
+      const layout = layoutRadialSkillTree(nodes);
+      expect(layoutRadialSkillTree(nodes)).toEqual(layout);
+
+      const stars = layout.nodes.filter((star) => star.sector === "開発ラボG");
+      expect(stars).toHaveLength(11);
+      const root = posOf(layout, "step-0");
+      const island = layout.islands.find((island) => island.key === "開発ラボG");
+      expect(island).toMatchObject({ cx: root.x, cy: root.y });
+      expect(root.ring).toBe(0);
+      const distanceFromRoot = (star: { x: number; y: number }) =>
+        Math.hypot(star.x - root.x, star.y - root.y);
+      expect(aspectRatio(stars)).toBeLessThanOrEqual(3.5);
+      expect(Math.max(...stars.map(distanceFromRoot))).toBeLessThanOrEqual(0.8 * 10 * BRANCH_STEP);
+      expect(distanceFromRoot(posOf(layout, "step-10"))).toBeGreaterThan(BRANCH_STEP);
+      expect(closestPair({ nodes: stars })).toBeGreaterThanOrEqual(BRANCH_MIN_DIST);
+
+      expect(layout.edges).toHaveLength(10);
+      const chainEdges = Array.from({ length: 10 }, (_, i) => {
+        const edge = layout.edges.find(
+          (edge) => edge.fromId === `step-${i}` && edge.toId === `step-${i + 1}`,
+        );
+        if (!edge) throw new Error(`missing step-${i} -> step-${i + 1}`);
+        return edge;
+      });
+      const maxTurn = (120 * Math.PI) / 180 + 1e-6;
+      let previousHeading: number | undefined;
+      let cumulativeTurn = 0;
+      for (const [i, edge] of chainEdges.entries()) {
+        expect(Math.hypot(edge.x2 - edge.x1, edge.y2 - edge.y1)).toBeCloseTo(BRANCH_STEP);
+        const heading = Math.atan2(edge.y2 - edge.y1, edge.x2 - edge.x1);
+        if (previousHeading !== undefined) {
+          const delta = heading - previousHeading;
+          cumulativeTurn += Math.atan2(Math.sin(delta), Math.cos(delta));
+        }
+        previousHeading = heading;
+        expect(Math.abs(cumulativeTurn), edge.toId).toBeLessThanOrEqual(maxTurn);
+        for (const other of chainEdges.slice(i + 1)) {
+          expect(
+            crosses(edge, other),
+            `${edge.fromId}->${edge.toId} × ${other.fromId}->${other.toId}`,
+          ).toBe(false);
+        }
+      }
+    });
+
+    it.each([
+      ["DevOps", 3],
+      ["Python", 4],
+      ["Anthropic認定資格", 4],
+    ] as const)("%s の %i 段の鎖も一直線に並ばない", (category, count) => {
+      const layout = layoutRadialSkillTree(islandChain(category, count));
+      const stars = layout.nodes.filter((star) => star.sector === category);
+      expect(stars).toHaveLength(count);
+      expect(aspectRatio(stars)).toBeLessThan(4);
+    });
 
     it("同じ入力でも、並べ替えても、同じ座標になる", () => {
       const nodes = currentCurriculum();

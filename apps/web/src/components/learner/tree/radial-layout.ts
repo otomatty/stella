@@ -23,8 +23,11 @@
  *
  * ## 島 — 錨にした星の外側
  *
- * `SKILL_MAP_ISLANDS` のカテゴリは本土の木に混ぜない。島の中の並びは従来どおり
- * 放射 (根が中心、余りは兄弟の間)。置き場所だけ、島の根の親 (錨) で決める。
+ * `SKILL_MAP_ISLANDS` のカテゴリは本土の木に混ぜない。島の中も根を中心に枝の腕で置く。
+ * 一人っ子の鎖は 2・3・4 歩ごとに曲げる向きを反転する候補を試し、細長い形には
+ * 罰点を足す。鎖が輪に巻かないよう、反転までに曲げる角度の合計は 120° 以下にする。
+ * 枝の腕で置けない島は放射 (余った角度は兄弟の間) に戻す。
+ * 置き場所は島の根の親 (錨) で決める。
  * 錨が本土の星 (根以外) ならその星の方向、別の島の星ならその島の角度、
  * それ以外 (本土の根・親が無い・盤面に無い) は、既に使った角度のいちばん広い
  * 隙間へキー順に等間隔で置く。使った角度が無ければ真上から時計回りに等分する。
@@ -409,7 +412,7 @@ const EMPTY_LAYOUT: RadialLayout = {
  * `fillCircle`: 余った角度を扇の外の空ではなく、木の兄弟の間に配る。島は
  * カテゴリが 1 つで扇も 1 つなので、これを立てないと星が楔に詰まる。
  *
- * 本土が枝の腕にならないときのフォールバックと、島の中の並びの両方で使う。
+ * 本土や島が枝の腕にならないときのフォールバックで使う。
  * 星の座標の決め方は変えない。
  */
 function layoutCluster(nodes: SkillMapStageNode[], opts?: { fillCircle?: boolean }): RadialLayout {
@@ -756,6 +759,14 @@ const BRANCH_GAPS = [90, 110, 130, 150, 180];
 const BRANCH_SPLITS = [40, 50, 60];
 const BRANCH_CURLS = [20, 30, 40];
 const BRANCH_STRAIGHTS = [0, 1];
+const ISLAND_CURLS = [...BRANCH_CURLS, 50, 60];
+const ISLAND_WAVES = [2, 3, 4];
+/** 反転までに曲げる角度の合計 (度)。これを超えると鎖が輪に巻く。 */
+const ISLAND_MAX_SWING = 120;
+/** 主軸比が 1 増えるごとに、枝 1 歩ぶんの距離を罰点に足す。 */
+const ISLAND_ASPECT_WEIGHT = 1;
+/** 星が 2 つ以下、または短軸がほぼ 0 の並びにも使う主軸比の上限。 */
+const ISLAND_MAX_ASPECT = 8;
 
 interface BranchTree {
   root: SkillMapStageNode;
@@ -775,7 +786,7 @@ function compareBranchChildren(
   return a.id.localeCompare(b.id);
 }
 
-/** 本土が枝の腕になれる木。なれなければ null (放射へ戻す)。 */
+/** 星団が枝の腕になれる木。なれなければ null (放射へ戻す)。 */
 function branchTreeOf(nodes: SkillMapStageNode[]): BranchTree | null {
   if (nodes.length === 0 || duplicatedIdsOf(nodes).size > 0) return null;
   const known = new Set(nodes.map((node) => node.id));
@@ -837,6 +848,7 @@ function placeBranch(
   split: number,
   curl: number,
   straight: number,
+  wave: number | undefined,
 ): DraftStar[] | null {
   const placed = new Map<string, DraftStar>();
   const root: DraftStar = {
@@ -886,7 +898,11 @@ function placeBranch(
       const child = children[0];
       if (!child) return false;
       const run = parent.run === null ? 0 : parent.run + 1;
-      const dir = parent.dir + (run >= straight ? parent.curl * curl : 0);
+      const turn = run - straight;
+      // 曲げた歩数だけを数え、枝分かれで決めた向きを wave 歩ごとに反転する。
+      const reversed = wave !== undefined && Math.floor(turn / wave) % 2 === 1;
+      const bend = reversed ? -parent.curl : parent.curl;
+      const dir = parent.dir + (turn >= 0 ? bend * curl : 0);
       return put(parent, child, dir, parent.curl, run);
     }
     for (let i = 0; i < count; i++) {
@@ -970,17 +986,53 @@ function branchScore(drafts: readonly DraftStar[]): number {
   return radius + 0.8 * Math.hypot(center.x, center.y);
 }
 
-function searchBranch(tree: BranchTree): DraftStar[] | null {
+function islandAspectPenalty(drafts: readonly DraftStar[]): number {
+  let aspect = ISLAND_MAX_ASPECT;
+  if (drafts.length > 2) {
+    const center = centroidOf(drafts);
+    let xx = 0;
+    let xy = 0;
+    let yy = 0;
+    for (const { x, y } of drafts) {
+      const dx = x - center.x;
+      const dy = y - center.y;
+      xx += dx * dx;
+      xy += dx * dy;
+      yy += dy * dy;
+    }
+    // 共分散行列の固有値の和と差 (星数で割る係数は主軸の比では相殺される)。
+    const sum = xx + yy;
+    const diff = Math.hypot(xx - yy, 2 * xy);
+    if (sum - diff > sum * 1e-9) {
+      aspect = Math.min(ISLAND_MAX_ASPECT, Math.sqrt((sum + diff) / (sum - diff)));
+    }
+  }
+  return ISLAND_ASPECT_WEIGHT * BRANCH_STEP * (aspect - 1);
+}
+
+function searchBranch(tree: BranchTree, isIsland: boolean): DraftStar[] | null {
   const deg = Math.PI / 180;
+  const curls = isIsland ? ISLAND_CURLS : BRANCH_CURLS;
+  const waves = isIsland ? ISLAND_WAVES : [undefined];
   let best: { score: number; drafts: DraftStar[] } | null = null;
   for (const gapDeg of BRANCH_GAPS) {
     for (const splitDeg of BRANCH_SPLITS) {
-      for (const curlDeg of BRANCH_CURLS) {
+      for (const curlDeg of curls) {
         for (const straight of BRANCH_STRAIGHTS) {
-          const drafts = placeBranch(tree, gapDeg * deg, splitDeg * deg, curlDeg * deg, straight);
-          if (!drafts || !branchAccepts(drafts)) continue;
-          const score = branchScore(drafts);
-          if (!best || score < best.score) best = { score, drafts };
+          for (const wave of waves) {
+            if (wave !== undefined && curlDeg * wave > ISLAND_MAX_SWING) continue;
+            const drafts = placeBranch(
+              tree,
+              gapDeg * deg,
+              splitDeg * deg,
+              curlDeg * deg,
+              straight,
+              wave,
+            );
+            if (!drafts || !branchAccepts(drafts)) continue;
+            const score = branchScore(drafts) + (isIsland ? islandAspectPenalty(drafts) : 0);
+            if (!best || score < best.score) best = { score, drafts };
+          }
         }
       }
     }
@@ -1060,10 +1112,13 @@ function draftsToLayout(drafts: readonly DraftStar[]): RadialLayout {
   };
 }
 
-function layoutBranch(nodes: SkillMapStageNode[]): RadialLayout | null {
+function layoutBranch(
+  nodes: SkillMapStageNode[],
+  group: "mainland" | "island" = "mainland",
+): RadialLayout | null {
   const tree = branchTreeOf(nodes);
   if (!tree) return null;
-  const drafts = searchBranch(tree);
+  const drafts = searchBranch(tree, group === "island");
   if (!drafts) return null;
   return draftsToLayout(drafts);
 }
@@ -1250,7 +1305,8 @@ function islandDrafts(
 ): IslandDraft[] {
   const drafts: IslandDraft[] = [];
   for (const key of keys) {
-    const layout = layoutCluster(groups.get(key) ?? [], { fillCircle: true });
+    const nodes = groups.get(key) ?? [];
+    const layout = layoutBranch(nodes, "island") ?? layoutCluster(nodes, { fillCircle: true });
     const root = layout.nodes.find((node) => node.ring === 0) ?? layout.nodes[0];
     if (!root) continue;
     drafts.push({
