@@ -5,7 +5,7 @@ title: 例外が出たときの処理を書く
 takeaway: "蔵書の読み込みを try で囲み、例外が出たときは catch で予備の案内を返します。"
 introduces: [try・catch]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

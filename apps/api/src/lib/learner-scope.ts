@@ -23,3 +23,12 @@ export function learnerOrUnknown(userId: AnyColumn | SQL): SQL {
 export function notStyleReviewAnchor(): SQL {
   return sql`${submissions.submissionMode} is not 'style-review'`;
 }
+
+/**
+ * グループのメンバーとして数える・並べる人 (`profiles.role` が受講者か管理者)。
+ * 管理者は管理画面から自分自身だけを参加させられ、同じグループの受講者から仲間として見える。
+ * 無効なアカウントの除外 (`disabled = 0`) は呼び出し側で行う。
+ */
+export function groupMemberRole(userId: AnyColumn | SQL): SQL {
+  return sql`${userId} in (select ${profiles.id} from ${profiles} where ${profiles.role} in ('student', 'admin'))`;
+}

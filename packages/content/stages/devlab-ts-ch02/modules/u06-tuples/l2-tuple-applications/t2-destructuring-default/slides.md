@@ -5,7 +5,7 @@ title: 取り出せないときの値を決める
 takeaway: "分割代入の変数に = で既定値を書くと、要素が無いときにその値が入ります。"
 introduces: ["既定値"]
 requires: ["split", "分割代入", "タプル"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 文字列か数値を受け取る
 takeaway: "引数の型を string | number にすると、文字列でも数値でも受け取れます。"
 introduces: ["ユニオン型"]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

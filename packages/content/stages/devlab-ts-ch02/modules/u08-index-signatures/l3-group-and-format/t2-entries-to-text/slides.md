@@ -5,7 +5,7 @@ title: 組を文字列にしてつなぐ
 takeaway: "Object.entries の結果に map と join を続けると、キーと値を 1 つの文字列にできます。"
 introduces: []
 requires: ["Object.entries", "map", "join", "アロー関数", "分割代入"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

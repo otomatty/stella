@@ -5,7 +5,7 @@ title: 省略できる引数を並べる
 takeaway: "途中のオプション引数だけを省くときは、その位置に `undefined` を渡します。"
 introduces: []
 requires: [オプション引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

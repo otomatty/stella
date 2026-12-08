@@ -5,7 +5,7 @@ title: 短い関数をその場で書く
 takeaway: "アロー関数は、引数・矢印・返す式の順に書きます。"
 introduces: ["アロー関数"]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

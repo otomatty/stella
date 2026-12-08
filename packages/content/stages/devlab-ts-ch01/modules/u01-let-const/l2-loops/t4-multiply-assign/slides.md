@@ -5,7 +5,7 @@ title: 掛けて入れ直す
 takeaway: "*= は掛けて入れ直します。掛け算を重ねるときは 1 から始めます。"
 introduces: ["*="]
 requires: ["let", "再代入", "掛け算", "アスタリスク", "for", "<=", "++", "関数", "引数", "export", "number", "return"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

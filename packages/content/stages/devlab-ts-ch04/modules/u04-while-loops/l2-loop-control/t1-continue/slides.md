@@ -5,7 +5,7 @@ title: その回の残りを飛ばす
 takeaway: "貸出記録の位置を先に進め、取消済みの記録は continue で集計から外します。"
 introduces: ["continue"]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

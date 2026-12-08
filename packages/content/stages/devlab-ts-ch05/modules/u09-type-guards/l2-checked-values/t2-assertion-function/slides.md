@@ -5,7 +5,7 @@ title: 正常に戻ったあとで型を絞る
 takeaway: "asserts 引数 is 型と書くと、関数が正常に戻ったあとで引数をその型として使えます。"
 introduces: [アサーション関数]
 requires: [型ガード関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

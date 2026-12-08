@@ -5,7 +5,7 @@ title: 返す関数で外側の引数を使う
 takeaway: "返した関数から外側の引数を参照すれば、あとで呼ぶときにもその引数を使えます。"
 introduces: [クロージャ]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

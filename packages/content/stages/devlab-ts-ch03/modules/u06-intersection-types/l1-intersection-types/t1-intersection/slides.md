@@ -5,7 +5,7 @@ title: & で 2 つの型を合わせる
 takeaway: "Titled & Shelved は両方の型を満たすので、title と shelf を読めます。"
 introduces: ["インターセクション型","&"]
 requires: ["ユニオン型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: null で値が無いことを表す
 takeaway: "null を型の候補に含めると、値が無いことを null で表せます。"
 introduces: ["null"]
 requires: ["ユニオン型","?.","オプショナルチェーン"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

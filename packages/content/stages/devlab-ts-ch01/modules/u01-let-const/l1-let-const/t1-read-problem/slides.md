@@ -6,7 +6,7 @@ title: 関数のしくみ
 takeaway: "関数は、値を受け取り、決まった処理をして、値を返すまとまりです。"
 introduces: ["関数", "引数", "戻り値", "return", "function"]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

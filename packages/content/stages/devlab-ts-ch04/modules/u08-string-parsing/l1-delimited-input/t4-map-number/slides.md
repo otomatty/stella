@@ -5,7 +5,7 @@ title: 分割した要素を数値に変える
 takeaway: "分割した文字列を map(Number) で数値に変え、個数と整数性を確かめます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

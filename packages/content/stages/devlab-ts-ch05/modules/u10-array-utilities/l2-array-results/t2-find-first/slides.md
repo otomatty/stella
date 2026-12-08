@@ -5,7 +5,7 @@ title: 最初に合う要素を探す
 takeaway: "窓口番号に合う最初の記録を find で探し、見つからなければ undefined を受け取ります。"
 introduces: [find]
 requires: [コールバック関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

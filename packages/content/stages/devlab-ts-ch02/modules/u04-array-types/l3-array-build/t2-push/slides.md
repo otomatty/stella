@@ -5,7 +5,7 @@ title: 空の配列に要素を足していく
 takeaway: "型を書いた空の配列を作り、push で要素を足していきます。"
 introduces: ["push"]
 requires: ["要素"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

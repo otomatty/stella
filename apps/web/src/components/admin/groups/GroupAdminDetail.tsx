@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { groupRequest, type GroupDetail } from "@/lib/admin-groups-api";
 import { GroupKind } from "./group-display";
+import { GroupSelfMembership } from "./GroupSelfMembership";
 import { GroupMembers } from "./GroupMembers";
 import { GroupOverview } from "./GroupOverview";
 import { GroupReflections } from "./GroupReflections";
@@ -73,7 +74,7 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
     );
   }
 
-  const { group, members, stages } = detail;
+  const { group, members, stages, selfMember } = detail;
   const editable = group.kind === "admin";
   return (
     <div className="min-w-0">
@@ -132,39 +133,64 @@ export function GroupAdminDetail({ groupId }: { groupId: string }) {
         </TabsContent>
         <TabsContent value="members" forceMount className="min-w-0 data-[state=inactive]:hidden">
           {membersOpened && (
-            <GroupMembers
-              members={members}
-              editable={editable}
-              request={request}
-              onMembersChanged={async () => {
-                const updated = await request<GroupDetail>();
-                setDetail((current) => current && { ...current, members: updated.members });
-                setProgressVersion((version) => version + 1);
-              }}
-              onPeerNameChanged={(id, peerName) =>
-                setDetail(
-                  (current) =>
-                    current && {
-                      ...current,
-                      members: current.members.map((member) =>
-                        member.id === id ? { ...member, peerName } : member,
-                      ),
-                    },
-                )
-              }
-              onHiddenChanged={(id, hidden) => {
-                setDetail(
-                  (current) =>
-                    current && {
-                      ...current,
-                      members: current.members.map((member) =>
-                        member.id === id ? { ...member, hidden } : member,
-                      ),
-                    },
-                );
-                setWeeklyGoalRefreshKey((key) => key + 1);
-              }}
-            />
+            <>
+              <GroupSelfMembership
+                member={selfMember}
+                request={request}
+                onChanged={async () => {
+                  const updated = await request<GroupDetail>();
+                  setDetail(
+                    (current) =>
+                      current && {
+                        ...current,
+                        members: updated.members,
+                        selfMember: updated.selfMember,
+                        group: { ...current.group, memberCount: updated.group.memberCount },
+                      },
+                  );
+                }}
+              />
+              <GroupMembers
+                members={members}
+                editable={editable}
+                request={request}
+                onMembersChanged={async () => {
+                  const updated = await request<GroupDetail>();
+                  setDetail(
+                    (current) =>
+                      current && {
+                        ...current,
+                        members: updated.members,
+                        selfMember: updated.selfMember,
+                      },
+                  );
+                  setProgressVersion((version) => version + 1);
+                }}
+                onPeerNameChanged={(id, peerName) =>
+                  setDetail(
+                    (current) =>
+                      current && {
+                        ...current,
+                        members: current.members.map((member) =>
+                          member.id === id ? { ...member, peerName } : member,
+                        ),
+                      },
+                  )
+                }
+                onHiddenChanged={(id, hidden) => {
+                  setDetail(
+                    (current) =>
+                      current && {
+                        ...current,
+                        members: current.members.map((member) =>
+                          member.id === id ? { ...member, hidden } : member,
+                        ),
+                      },
+                  );
+                  setWeeklyGoalRefreshKey((key) => key + 1);
+                }}
+              />
+            </>
           )}
         </TabsContent>
         <TabsContent value="stages" forceMount className="min-w-0 data-[state=inactive]:hidden">

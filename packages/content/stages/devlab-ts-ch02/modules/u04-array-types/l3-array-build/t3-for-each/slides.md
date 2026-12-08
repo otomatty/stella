@@ -5,7 +5,7 @@ title: 位置も受け取ってくり返す
 takeaway: "forEach は、要素とその位置を関数に渡してくり返します。"
 introduces: ["forEach"]
 requires: ["アロー関数", "要素"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

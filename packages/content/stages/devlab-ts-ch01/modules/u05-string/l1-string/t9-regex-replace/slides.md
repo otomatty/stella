@@ -5,7 +5,7 @@ title: 決まった形の文字を置き換える
 takeaway: "文字列.replace(/形/g, 新しい文字) で、正規表現に当てはまる文字をすべて置き換えます。"
 introduces: ["replace", "正規表現"]
 requires: ["const", "文字列", "メソッド", "引数", "replaceAll"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

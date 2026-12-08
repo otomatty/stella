@@ -5,7 +5,7 @@ title: 同じ位置の要素を組にする
 takeaway: "棚札と点検記録を、短い方の長さまで同じ添字で読みます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

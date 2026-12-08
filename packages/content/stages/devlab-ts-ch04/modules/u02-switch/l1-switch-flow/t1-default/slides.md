@@ -5,7 +5,7 @@ title: どの候補にも合わない値を扱う
 takeaway: "閲覧室コードを switch で調べ、どの候補にも一致しないときは default の案内を返します。"
 introduces: [switch, default]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

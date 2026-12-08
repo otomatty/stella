@@ -5,7 +5,7 @@ title: null を除いてオブジェクトに絞る
 takeaway: "蔵書情報をオブジェクトとして扱う前に、typeof の結果と null でないことを両方確かめます。"
 introduces: []
 requires: [unknown]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

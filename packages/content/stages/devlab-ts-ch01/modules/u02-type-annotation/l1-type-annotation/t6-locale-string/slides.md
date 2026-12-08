@@ -5,7 +5,7 @@ title: 3桁ごとに区切る
 takeaway: "数.toLocaleString() で、3桁ごとにカンマを入れた文字列になります。"
 introduces: ["toLocaleString"]
 requires: ["const", "number", "string", "文字列", "メソッド", "呼び出す"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

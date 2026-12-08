@@ -5,7 +5,7 @@ title: 逆順にする
 takeaway: "reverse も元の配列を変えるので、コピーしてから逆順にします。"
 introduces: ["reverse"]
 requires: ["sort","スプレッド構文"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

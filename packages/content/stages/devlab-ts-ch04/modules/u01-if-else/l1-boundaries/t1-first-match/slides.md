@@ -5,7 +5,7 @@ title: 重なる条件を順に調べる
 takeaway: "延滞日数の条件が重なるときは、30 日以上のように範囲が狭い条件を先に調べます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

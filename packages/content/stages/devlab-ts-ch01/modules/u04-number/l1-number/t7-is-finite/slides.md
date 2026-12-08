@@ -5,7 +5,7 @@ title: 計算に使える数か確かめる
 takeaway: "Number.isFinite(数) は、NaN でも Infinity でもない数なら true です。"
 introduces: ["Number.isFinite", "Infinity"]
 requires: ["const", "割り算", "number", "型注釈", "boolean", "true", "false", "NaN", "Number.parseInt", "Math.round"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 失敗はそのまま返す
 takeaway: "失敗を先に return すると、残りの処理では成功時の値を使えます。"
 introduces: []
 requires: ["Result 型","型の絞り込み"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 例外を投げずに失敗を返す
 takeaway: "条件を満たさないときは失敗の値を return し、呼び出し元で結果を扱います。"
 introduces: []
 requires: ["Result 型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -5,7 +5,7 @@ title: 必須引数を先に置く
 takeaway: "必須引数を先に置くと、最初に渡した値をいつも閲覧室のコードとして受け取れます。"
 introduces: []
 requires: [オプション引数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

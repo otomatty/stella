@@ -5,7 +5,7 @@ title: 期限切れの記録を除く
 takeaway: "期限が現在時刻より後の記録を filter で残し、その件数で空きを判定します。"
 introduces: []
 requires: [フィールド, this, private]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

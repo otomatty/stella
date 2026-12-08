@@ -5,7 +5,7 @@ title: 返す値が分かれたときの型
 takeaway: "返す値が何通りかあると、型は「または」でつながります。"
 introduces: ["ユニオン型"]
 requires: ["型推論", "リテラル型", "return", "if", "文字列"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

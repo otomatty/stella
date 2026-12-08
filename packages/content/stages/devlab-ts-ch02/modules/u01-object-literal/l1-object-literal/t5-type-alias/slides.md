@@ -5,7 +5,7 @@ title: 型に名前を付ける
 takeaway: "type で、オブジェクトの型に名前を付けられます。"
 introduces: ["型エイリアス", "type"]
 requires: ["オブジェクトの型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

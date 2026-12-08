@@ -5,7 +5,7 @@ title: 合う文字が含まれるか調べる
 takeaway: "正規表現.test(文字列) は、合う部分があれば true を返します。"
 introduces: ["test"]
 requires: ["正規表現", "文字列", "const", "メソッド", "引数", "boolean", "true", "false", ".includes()"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

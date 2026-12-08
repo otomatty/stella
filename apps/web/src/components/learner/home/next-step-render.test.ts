@@ -113,7 +113,7 @@ describe("案内されたステージの開始", () => {
     title: "00章",
     status: "available" as const,
     source_name: "開発ラボG",
-    message: "事前課題の案内文",
+    message: "課題の案内文",
     due_at: "2026-11-21T14:59:59.000Z",
     prerequisite_titles: [],
     progress: { unit: "problems" as const, passed: 0, total: 12 },

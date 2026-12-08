@@ -5,7 +5,7 @@ title: 合わせた型の値を作って返す
 takeaway: "戻り値が Titled & Shelved なら、title と shelf をそろえたオブジェクトを返します。"
 introduces: []
 requires: ["インターセクション型","&"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

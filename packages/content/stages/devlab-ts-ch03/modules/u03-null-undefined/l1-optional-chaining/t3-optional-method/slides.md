@@ -5,7 +5,7 @@ title: 値があるときだけメソッドを呼ぶ
 takeaway: "値の後ろに ?. を置くと、その値があるときだけメソッドを呼べます。"
 introduces: []
 requires: ["?.","オプショナルチェーン","null"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

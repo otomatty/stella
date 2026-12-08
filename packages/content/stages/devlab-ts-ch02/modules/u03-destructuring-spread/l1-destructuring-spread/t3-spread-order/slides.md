@@ -5,7 +5,7 @@ title: 後ろに書いたものが優先される
 takeaway: "同じ名前のプロパティは、後ろに書いた値が残ります。"
 introduces: []
 requires: ["スプレッド構文"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

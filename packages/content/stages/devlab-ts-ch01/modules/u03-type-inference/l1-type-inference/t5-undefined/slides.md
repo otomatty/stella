@@ -5,7 +5,7 @@ title: 値が無いことを返す
 takeaway: "返す値が無いときは undefined を返します。型は number | undefined のようになります。"
 introduces: ["undefined"]
 requires: ["ユニオン型", "return", "if", "number", "boolean"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

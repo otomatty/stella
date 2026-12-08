@@ -11,7 +11,7 @@ import { ApiError, type Caller } from "./authz.js";
 import { hasReflectionText } from "./group-reflections.js";
 import { groupTaskPasses } from "./group-task-passes.js";
 import { decodePosition, encodePosition } from "./integration-read.js";
-import { learnerOnly } from "./learner-scope.js";
+import { groupMemberRole } from "./learner-scope.js";
 import { loadSkillMapSource } from "./skill-map-data.js";
 
 const PAGE_SIZE = 30;
@@ -108,7 +108,9 @@ export function peerStageVisible(
   return true;
 }
 
-async function visibleStageIds(db: Db, viewer: Caller) {
+/** 見えるステージの id。管理者は全ステージを見てよいので `null` (公開中のグループのステージすべて)。 */
+async function visibleStageIds(db: Db, viewer: Caller): Promise<string[] | null> {
+  if (viewer.role === "admin") return null;
   const source = await loadSkillMapSource(db, viewer);
   const evaluated = evaluateSkillMapFor(source);
   return source.stages
@@ -119,7 +121,7 @@ async function visibleStageIds(db: Db, viewer: Caller) {
 function timelineEvents(
   groupId: string,
   viewerId: string,
-  visibleIds: string[],
+  visibleIds: string[] | null,
   targetId?: string,
 ) {
   // 過去を切り捨てずにページ化するため、非公開の節目の集約も DB で行う。
@@ -129,18 +131,18 @@ function timelineEvents(
       join group_members mine on mine.group_id = g.id
       join profiles viewer on viewer.id = mine.profile_id
       where g.id = ${groupId} and g.share_activity = 1 and mine.profile_id = ${viewerId}
-        and viewer.disabled = 0 and ${learnerOnly(sql`viewer.id`)}
+        and viewer.disabled = 0 and ${groupMemberRole(sql`viewer.id`)}
     ), members as (
       select p.id, coalesce(m.peer_name, p.display_name) name, p.avatar_url avatarUrl, m.joined_at, m.rowid memberRow
       from shared_group g
       join group_members m on m.group_id = g.id
       join profiles p on p.id = m.profile_id
-      where p.disabled = 0 and p.hide_group_activity = 0 and ${learnerOnly(sql`p.id`)}
+      where p.disabled = 0 and p.hide_group_activity = 0 and ${groupMemberRole(sql`p.id`)}
         and (m.hidden = 0 or p.id = ${viewerId})
         ${targetId === undefined ? sql`` : sql`and p.id = ${targetId}`}
     ), published_stages as (
       select s.id, s.title, s.color, s.thumbnail_path,
-        s.id in (select value from json_each(${JSON.stringify(visibleIds)})) visible
+        ${visibleIds === null ? sql`1` : sql`s.id in (select value from json_each(${JSON.stringify(visibleIds)}))`} visible
       from shared_group g
       join group_stages gs on gs.group_id = g.id
       join stages s on s.id = gs.stage_id and s.status = 'published'
@@ -196,7 +198,7 @@ async function eventReactions(db: Db, groupId: string, viewerId: string, events:
       and r.ref = json_extract(requested.value, '$[2]')
     join group_members m on m.group_id = r.group_id and m.profile_id = r.from_profile_id
     join profiles p on p.id = m.profile_id and p.disabled = 0
-    where ${learnerOnly(sql`p.id`)} and (m.hidden = 0 or p.id = ${viewerId})
+    where ${groupMemberRole(sql`p.id`)} and (m.hidden = 0 or p.id = ${viewerId})
     order by r.created_at, r.rowid
   `);
   for (const row of rows) {

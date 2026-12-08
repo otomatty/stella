@@ -130,7 +130,7 @@ PUT と GET の応答は、下の本文と同じ形 (省略した項目は `null
     {
       "slug": "devlab-ts-ch00",
       "due_at": "2026-12-10T09:00:00+09:00",
-      "message": "STELLAの使い方を終えてから事前課題に取り組んでください。",
+      "message": "STELLAの使い方を終えてから課題に取り組んでください。",
       "exempt": false
     }
   ]
@@ -140,6 +140,7 @@ PUT と GET の応答は、下の本文と同じ形 (省略した項目は `null
 - `slug` は `audience: granted` のステージだけ。クライアントの `allowedStagePrefixes` のいずれかで始まる必要があります。空の許可一覧は何も指定できません。
 - 親の鎖に `audience: granted` のステージがある場合は、その祖先もすべて同じ要求の `stages` に指定してください (順序は問いません)。`catalog` の祖先は指定不要です。親を自動では割り当てず、祖先にも接頭辞の制限が適用されます。
 - 開発ラボG の 00章 (`devlab-ts-ch00`) は、応募者が「STELLAの使い方」(`dev-env-basics`) をクリアすると始められます。`dev-env-basics` は `catalog` なので、グループのステージ設定は 00章から指定します。
+- 開発ラボG の研修 (`devlab-training`) は前提に 09章 (`devlab-ts-ch09`) を持つので、グループのステージ設定で研修を指定するときは 00〜09章も同じ要求に含めてください (含めないと `parent_not_included` になります)。
 - `due_at` は省略・`null`、タイムゾーン付き ISO 日時 (秒必須)、または日付 `YYYY-MM-DD`。日付だけなら、**日本時間のその日の 23:59:59** とし、保存・応答は UTC の ISO 日時に揃えます (例: `2026-12-04` → `2026-12-04T14:59:59.000Z`)。時刻付きは指定された時刻を保ちます。存在しない日付は拒否します。
 - `message` は省略・`null` または500文字以内。既存の案内と同じ上限です。
 - 前提の免除は 2026-12 に廃止しました (migration 0116)。受講登録済みのステージは前提が未完了でも続けられます。互換性のため `exempt` の入力は受け付けて無視し、GET と PUT の応答では常に `false` を返します。
@@ -268,7 +269,7 @@ staff のユーザー管理・成績台帳・割り当て一覧は `groupId` ク
       "startedAt": "2026-11-01T00:00:00.000Z", "clearedAt": null,
       "progressUrl": "/task-manual-completion?userId=sample-profile&stageId=sample-stage",
       "units": [{ "id": "sample-unit", "title": "はじめの単元", "tasks": [{
-        "id": "sample-task", "title": "事前課題",
+        "id": "sample-task", "title": "課題",
         "status": "passed", "pendingReview": false,
         "passed": true, "passedAt": "2026-11-16T00:00:00.000Z", "source": "tests",
         "submissionUrl": "/submissions/sample-submission",

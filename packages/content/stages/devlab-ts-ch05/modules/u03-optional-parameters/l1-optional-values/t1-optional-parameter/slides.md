@@ -5,7 +5,7 @@ title: 省略できる引数を書く
 takeaway: "引数名の後ろに `?` を付けると、呼び出すときにその引数を省略できます。"
 introduces: [オプション引数]
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

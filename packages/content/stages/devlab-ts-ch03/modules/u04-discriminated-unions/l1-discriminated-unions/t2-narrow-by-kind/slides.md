@@ -5,7 +5,7 @@ title: kind を比べてその形として使う
 takeaway: "判別用のプロパティを比べると、その種類のプロパティを使えます。"
 introduces: []
 requires: ["判別可能なユニオン型","型の絞り込み"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

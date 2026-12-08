@@ -5,7 +5,7 @@ title: 正規表現で候補を選べるようにする
 takeaway: "正規表現の括弧の中で候補を | で並べ、どれかに合う表記を受け付けます。"
 introduces: ["選言"]
 requires: ["アンカー"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

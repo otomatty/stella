@@ -1,11 +1,11 @@
 ---
-sourceRefs: [SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes, SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-fields, SRC-mdn-js-array-push]
+sourceRefs: [SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array, SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes, SRC-typescriptbook-object-oriented-class-constructor, SRC-typescriptbook-object-oriented-class-fields, SRC-mdn-js-array-push, SRC-typescriptbook-values-types-variables-array-array-as-a-object]
 id: 2-1-4
 title: 受け取った配列をコピーする
 takeaway: "受け取った配列をコピーして保存すると、元の配列への追加が保存した配列に影響しません。"
 introduces: []
 requires: [クラス, フィールド, コンストラクタ, this]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

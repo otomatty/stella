@@ -5,7 +5,7 @@ title: オブジェクト全体の候補を確かめる
 takeaway: "共通のプロパティで型を分け、default ではオブジェクト全体を never 型の引数に渡します。"
 introduces: []
 requires: [never, JSON.stringify, switch, case, default, 網羅性のチェック]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

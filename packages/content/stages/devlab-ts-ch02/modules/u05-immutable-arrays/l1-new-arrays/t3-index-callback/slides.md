@@ -5,7 +5,7 @@ title: 位置を使って除く・置き換える
 takeaway: "filter や map に渡す関数は、2 つ目の引数で要素の位置を受け取れます。"
 introduces: []
 requires: ["filter","map","アロー関数","要素"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

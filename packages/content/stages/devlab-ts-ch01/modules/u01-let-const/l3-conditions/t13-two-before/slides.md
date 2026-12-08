@@ -5,7 +5,7 @@ title: 前の2つから次を作る
 takeaway: "2 つの変数をずらしながら更新すると、前の 2 つから次の値を作れます。"
 introduces: []
 requires: ["let", "const", "足し算", "再代入", "for", "変数"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

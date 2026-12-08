@@ -5,7 +5,7 @@ title: 最初の区切りだけで分ける
 takeaway: "最初の区切りの位置を indexOf で探し、その前後を slice で取り出します。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

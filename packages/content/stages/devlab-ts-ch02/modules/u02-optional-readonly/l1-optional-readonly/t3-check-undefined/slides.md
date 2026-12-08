@@ -5,7 +5,7 @@ title: 値があるかを確かめる
 takeaway: "値があるかどうかは、undefined と比べて確かめます。"
 introduces: []
 requires: ["オプションプロパティ"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

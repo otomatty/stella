@@ -5,7 +5,7 @@ title: 配列の要素から型を作る
 takeaway: "(typeof SHELVES)[number] で、定数の配列の要素を候補にした型を作れます。"
 introduces: ["インデックスアクセス型"]
 requires: ["typeof 型演算子","as const","ユニオン型","リテラル型"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

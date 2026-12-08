@@ -5,7 +5,7 @@ title: 長さを 0 にして空にする
 takeaway: "配列の length に 0 を代入すると、呼び出し元と共有している配列の要素がすべて消えます。"
 introduces: []
 requires: []
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

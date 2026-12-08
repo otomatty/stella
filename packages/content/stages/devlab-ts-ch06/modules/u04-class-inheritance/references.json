@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch06/u04-class-inheritance@6",
-  "contentHash": "98c2db8a59027484d7cfe48bac850574d046eefe5dd6c428bf3274df0abcd637",
+  "unitId": "devlab-ts-ch06/u04-class-inheritance@9",
+  "contentHash": "00ee8f9cb6cc1f4a0a90958c32370a023c628c8957734fef54c5c753abe84206",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

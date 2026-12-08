@@ -5,7 +5,7 @@ title: プロパティの有無を確かめる
 takeaway: "蔵書情報に貸出日数のキーがあるかは、in 演算子で確かめてから値を取り出します。"
 introduces: [in 演算子]
 requires: [unknown]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

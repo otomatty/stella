@@ -5,7 +5,7 @@ title: 入力ごとの結果を覚える
 takeaway: "計算結果を入力ごとに保存すると、同じ入力が来たときに前の結果を返せます。"
 introduces: [キャッシュ]
 requires: [クロージャ]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

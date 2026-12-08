@@ -5,7 +5,7 @@ title: 型の宣言を選ぶ
 takeaway: "オブジェクトの形には interface と type の両方が使え、必要な機能やチームの決まりで選べます。"
 introduces: []
 requires: [インターフェース, implements]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

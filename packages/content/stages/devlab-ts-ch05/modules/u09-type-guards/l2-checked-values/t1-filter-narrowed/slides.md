@@ -5,7 +5,7 @@ title: 絞った要素型で配列を返す
 takeaway: "filter に型述語を持つ関数を渡すと、残した要素の型も絞り込まれます。"
 introduces: []
 requires: [型述語, 型ガード関数, コールバック関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

@@ -193,23 +193,29 @@ export const LessonNavFooter = ({
           problemLessonIds={problemLessonIds}
         />
       ) : next && neighbors.nextLocked ? (
-        <div className="flex w-full items-center gap-2.5 rounded-lg border border-border-2 bg-card px-3.5 py-2.5">
-          <Lock size={15} className="shrink-0 text-ink-3" aria-hidden="true" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-[11px] text-ink-3">次の教材</span>
-            <NextLessonInfo node={next} isProblem={problemLessonIds.has(next.lesson.id)} />
-            {neighbors.nextLockReason ? (
-              <span className="mt-1 block text-[12px] text-ink-2">{neighbors.nextLockReason}</span>
-            ) : null}
-          </span>
+        <div className="flex w-full flex-col gap-2.5 rounded-lg border border-border-2 bg-card px-3.5 py-2.5 sm:flex-row sm:items-center">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            <Lock size={15} className="shrink-0 text-ink-3" aria-hidden="true" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[11px] text-ink-3">次の教材</span>
+              <NextLessonInfo node={next} isProblem={problemLessonIds.has(next.lesson.id)} />
+              {neighbors.nextLockReason ? (
+                <span className="mt-1 block text-[12px] text-ink-2">
+                  {neighbors.nextLockReason}
+                </span>
+              ) : null}
+            </span>
+          </div>
           {neighbors.nextBlockedBy ? (
             <Button
               type="button"
               size="sm"
               variant="outline"
+              title={`「${neighbors.nextBlockedBy.lesson.title}」へ`}
+              className="w-full min-w-0 max-w-full sm:w-auto sm:max-w-[50%]"
               onClick={() => onSelectLesson(neighbors.nextBlockedBy?.lesson.id ?? "")}
             >
-              「{neighbors.nextBlockedBy.lesson.title}」へ
+              <span className="truncate">「{neighbors.nextBlockedBy.lesson.title}」へ</span>
             </Button>
           ) : null}
         </div>

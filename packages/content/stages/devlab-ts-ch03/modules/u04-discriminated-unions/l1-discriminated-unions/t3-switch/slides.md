@@ -5,7 +5,7 @@ title: switch で種類ごとに分ける
 takeaway: "switch の各 case で全候補を return すると、関数の末尾に戻り値を足す必要はありません。"
 introduces: ["switch","case"]
 requires: ["判別可能なユニオン型","型の絞り込み"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

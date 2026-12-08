@@ -5,7 +5,7 @@ title: 同じ型で別の実装を扱う
 takeaway: "共通のインターフェース型の配列に、同じメソッドを持つ別々のクラスの値を入れて扱えます。"
 introduces: []
 requires: [クラス, インターフェース, implements]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

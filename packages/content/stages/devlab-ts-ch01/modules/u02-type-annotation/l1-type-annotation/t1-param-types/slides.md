@@ -6,7 +6,7 @@ progressRevision: 2
 takeaway: "引数の名前の後ろに、コロンと型を書きます。"
 introduces: []
 requires: ["関数", "引数", "型注釈", "string", "number", "戻り値", "return", "テンプレートリテラル"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

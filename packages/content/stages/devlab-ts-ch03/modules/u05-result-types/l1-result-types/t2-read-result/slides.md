@@ -5,7 +5,7 @@ title: ok を確かめてから値を読む
 takeaway: "ok で成功か失敗かを確かめてから、その結果にあるプロパティを読みます。"
 introduces: []
 requires: ["Result 型","型の絞り込み"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

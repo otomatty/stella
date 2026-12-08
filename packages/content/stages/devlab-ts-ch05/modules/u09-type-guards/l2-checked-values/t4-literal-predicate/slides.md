@@ -5,7 +5,7 @@ title: 許可した文字列の型に絞る
 takeaway: "候補と厳密に比べる型述語で、文字列を許可した値のユニオン型に絞れます。"
 introduces: []
 requires: [型述語, 型ガード関数]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->

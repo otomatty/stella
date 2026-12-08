@@ -5,7 +5,7 @@ title: 同じ値を並べた配列を作る
 takeaway: "Array.from に長さと関数を渡すと、決まった長さの配列を作れます。"
 introduces: ["Array.from"]
 requires: ["アロー関数","要素"]
-header: "開発ラボG 事前課題 第1部"
+header: "開発ラボG 課題 第1部"
 ---
 
 <!-- _class: lead -->
