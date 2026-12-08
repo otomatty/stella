@@ -1178,9 +1178,10 @@ function layoutConstellation(nodes: SkillMapStageNode[]): RadialLayout | null {
         ) ||
         edges.some(
           (other) =>
-            other.from !== edge.from &&
-            other.to !== edge.from &&
-            (segmentsProperlyCross(edge, other) || distanceToSegment(draft, other) < LINE_GAP),
+            distanceToSegment(draft, other) < LINE_GAP ||
+            (other.from !== edge.from &&
+              other.to !== edge.from &&
+              segmentsProperlyCross(edge, other)),
         )
       ) {
         continue;

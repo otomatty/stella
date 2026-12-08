@@ -4,6 +4,7 @@ import type { SkillMapStageNode } from "@/lib/skill-map-api";
 
 import {
   BRANCH_MIN_DIST,
+  BRANCH_STEP,
   DEPTH_STEP,
   type LayoutFocus,
   MIN_SEPARATION,
@@ -1057,6 +1058,59 @@ describe("layoutRadialSkillTree", () => {
         return parent ? [turnBetween(parent, edge)] : [];
       });
       expect(Math.max(...turns) - Math.min(...turns)).toBeGreaterThan(EPSILON);
+    });
+
+    it("枝分かれする星座では星が端点を共有しない線から 40px 以上離れる", () => {
+      const cases = [
+        // 兄弟の線と星の間隔が 40px を下回っていた木。
+        { index: 3571, grandchildCounts: [0, 0, 0] },
+        ...Array.from({ length: 119 }, (_, index) => ({
+          index,
+          grandchildCounts: Array.from(
+            { length: 2 + (index % 3) },
+            (_, child) => (Math.floor(index / 3) + child) % 4,
+          ),
+        })),
+      ];
+      let checked = 0;
+      for (const { index, grandchildCounts } of cases) {
+        const root = node({ id: `root-${index}`, title: `入口 ${index}` });
+        const stages = [root];
+        for (const [child, grandchildCount] of grandchildCounts.entries()) {
+          const branch = node({
+            id: `branch-${index}-${child}`,
+            title: `枝 ${child}`,
+            parent_id: root.id,
+          });
+          stages.push(branch);
+          for (let grandchild = 0; grandchild < grandchildCount; grandchild++) {
+            stages.push(
+              node({
+                id: `leaf-${index}-${child}-${grandchild}`,
+                title: `葉 ${grandchild}`,
+                parent_id: branch.id,
+              }),
+            );
+          }
+        }
+        const { nodes, edges } = layoutRadialSkillTree(stages);
+        const lengths = edges.map(edgeLength);
+        // 放射の長い線と、全線が同じ長さの枝の腕は除く。
+        if (lengths.some((len) => len < MIN_LEN - EPSILON || len > MAX_LEN + EPSILON)) continue;
+        if (lengths.every((len) => Math.abs(len - BRANCH_STEP) <= EPSILON)) continue;
+
+        checked++;
+        for (const star of nodes) {
+          for (const edge of edges) {
+            if (star.instanceId === edge.fromId || star.instanceId === edge.toId) continue;
+            expect(
+              distanceToEdge(star, edge),
+              `木 ${index} (枝ごとの子の数: ${grandchildCounts.join(", ")}): ${star.instanceId} と ${edge.fromId}->${edge.toId}`,
+            ).toBeGreaterThanOrEqual(LINE_GAP - EPSILON);
+          }
+        }
+      }
+      expect(checked).toBeGreaterThan(0);
     });
 
     it("霧が晴れても本土の星は根からの相対位置を保つ", () => {
