@@ -1,5 +1,5 @@
 // 生成したファイルです。手で直さず、bun run book:bundle で作り直してください。
-// source-hash: 782d1cb683d9d0f70cb09b59c6334a3ef9163bba52fd59c73464081234c65637
+// source-hash: c33d772312b1f812f1d2bb8867bbad27f6628340dd7cae9fb59bc4284e014f19
 // packages/shared/scripts/book-package-cli.ts
 import { dirname as dirname2, join as join2, resolve as resolve2 } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -271,6 +271,17 @@ function readReadingQuestion(input, field, validator, questionIds, settings) {
   const result = { id, kind, prompt, options, explanation };
   return page === undefined ? result : { ...result, page };
 }
+function readReadingQuestions(input, field, validator, { min, max, questionIds = new Set, page }) {
+  const rawQuestions = validator.list(input, field, min, max);
+  const pageSettings = page ? { page } : undefined;
+  const questions = [];
+  for (const [index, rawQuestion] of rawQuestions.entries()) {
+    const question = readReadingQuestion(rawQuestion, `${field}[${index}]`, validator, questionIds, pageSettings);
+    if (question)
+      questions.push(question);
+  }
+  return questions;
+}
 
 // packages/shared/src/books/book-package.ts
 var BOOK_PACKAGE_FORMAT = "stella-book";
@@ -328,13 +339,12 @@ function readBookChapter(input, field, validator, ids) {
   const pages = validator.optionalString(chapter.pages, `${field}.pages`, limits2.maxPageLength);
   const keyPoints = validator.list(chapter.keyPoints, `${field}.keyPoints`, limits2.minKeyPoints, limits2.maxKeyPoints).map((point, index) => validator.string(point, `${field}.keyPoints[${index}]`, limits2.maxKeyPointLength, true));
   const summary = validator.string(chapter.summary, `${field}.summary`, limits2.maxSummaryLength, true);
-  const rawQuestions = validator.list(chapter.questions, `${field}.questions`, limits2.minQuestions, limits2.maxQuestions);
-  const questions = [];
-  for (const [index, rawQuestion] of rawQuestions.entries()) {
-    const question = readReadingQuestion(rawQuestion, `${field}.questions[${index}]`, validator, ids.questions, { page: { maxLength: limits2.maxPageLength } });
-    if (question)
-      questions.push(question);
-  }
+  const questions = readReadingQuestions(chapter.questions, `${field}.questions`, validator, {
+    min: limits2.minQuestions,
+    max: limits2.maxQuestions,
+    questionIds: ids.questions,
+    page: { maxLength: limits2.maxPageLength }
+  });
   return { id, title, pages, keyPoints, summary, questions };
 }
 function parseBookChapter(input, field) {

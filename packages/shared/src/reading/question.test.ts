@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { READING_QUESTION_LIMITS as limits, readReadingQuestion } from "./question.js";
+import {
+  READING_QUESTION_LIMITS as limits,
+  readReadingQuestion,
+  readReadingQuestions,
+} from "./question.js";
 import { ReadingValidator } from "./validator.js";
 
 const single = {
@@ -149,5 +153,57 @@ describe("readReadingQuestion", () => {
       "question.explanation: 1〜2000 文字で指定してください",
       "question.page: 1〜50 文字で指定してください",
     ]);
+  });
+});
+
+describe("readReadingQuestions", () => {
+  const settings = { min: 2, max: 3 };
+
+  it("同じ記事の中で前後の空白を除いた ID の重複を検出する", () => {
+    const validator = new ReadingValidator("article");
+    readReadingQuestions([single, { ...multiple, id: " q1 " }], "questions", validator, settings);
+    expect(validator.errors).toEqual(['questions[1].id: "q1" が重複しています']);
+  });
+
+  it("渡された ID の集合で呼び出しをまたいだ重複を検出する", () => {
+    const validator = new ReadingValidator("book");
+    const shared = { ...settings, questionIds: new Set<string>() };
+    readReadingQuestions(
+      [single, { ...multiple, id: "q2" }],
+      "chapters[0].questions",
+      validator,
+      shared,
+    );
+    expect(validator.errors).toEqual([]);
+    readReadingQuestions(
+      [{ ...single, id: "q3" }, multiple],
+      "chapters[1].questions",
+      validator,
+      shared,
+    );
+    expect(validator.errors).toEqual(['chapters[1].questions[1].id: "q1" が重複しています']);
+  });
+
+  it("形式違反の ID が繰り返されても形式の誤りだけを返す", () => {
+    const validator = new ReadingValidator("article");
+    const invalid = { ...single, id: "Q1" };
+    readReadingQuestions([invalid, invalid], "questions", validator, settings);
+    expect(validator.errors).toEqual([
+      "questions[0].id: 英小文字・数字・-・_ の 1〜64 文字で指定してください",
+      "questions[1].id: 英小文字・数字・-・_ の 1〜64 文字で指定してください",
+    ]);
+  });
+
+  it.each([
+    { count: 1, returned: 1, errors: ["questions: 2〜3 個の配列にしてください"] },
+    { count: 2, returned: 2, errors: [] },
+    { count: 3, returned: 3, errors: [] },
+    { count: 4, returned: 3, errors: ["questions: 2〜3 個の配列にしてください"] },
+  ])("$count 問の入力を指定された下限と上限で検査する", ({ count, returned, errors }) => {
+    const validator = new ReadingValidator("article");
+    const input = Array.from({ length: count }, (_, index) => ({ ...single, id: `q${index + 1}` }));
+    const questions = readReadingQuestions(input, "questions", validator, settings);
+    expect(questions.map(({ id }) => id)).toEqual(input.slice(0, returned).map(({ id }) => id));
+    expect(validator.errors).toEqual(errors);
   });
 });

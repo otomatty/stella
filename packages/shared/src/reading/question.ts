@@ -45,6 +45,7 @@ export function readReadingQuestion(
   field: string,
   validator: ReadingValidator,
   questionIds: Set<string>,
+  settings?: PageSettings,
 ): ReadingQuestion | null;
 export function readReadingQuestion(
   input: unknown,
@@ -123,4 +124,40 @@ export function readReadingQuestion(
   if (kind !== "single" && kind !== "multiple") return null;
   const result: ReadingQuestion = { id, kind, prompt, options, explanation };
   return page === undefined ? result : { ...result, page };
+}
+
+type QuestionListSettings = { min: number; max: number; questionIds?: Set<string> };
+
+export function readReadingQuestions(
+  input: unknown,
+  field: string,
+  validator: ReadingValidator,
+  settings: QuestionListSettings & PageSettings,
+): (ReadingQuestion & { page: string | null })[];
+export function readReadingQuestions(
+  input: unknown,
+  field: string,
+  validator: ReadingValidator,
+  settings: QuestionListSettings & Partial<PageSettings>,
+): ReadingQuestion[];
+export function readReadingQuestions(
+  input: unknown,
+  field: string,
+  validator: ReadingValidator,
+  { min, max, questionIds = new Set(), page }: QuestionListSettings & Partial<PageSettings>,
+): ReadingQuestion[] {
+  const rawQuestions = validator.list(input, field, min, max);
+  const pageSettings = page ? { page } : undefined;
+  const questions: ReadingQuestion[] = [];
+  for (const [index, rawQuestion] of rawQuestions.entries()) {
+    const question = readReadingQuestion(
+      rawQuestion,
+      `${field}[${index}]`,
+      validator,
+      questionIds,
+      pageSettings,
+    );
+    if (question) questions.push(question);
+  }
+  return questions;
 }

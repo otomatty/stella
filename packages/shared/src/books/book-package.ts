@@ -1,7 +1,7 @@
 import {
   READING_QUESTION_LIMITS,
   type ReadingQuestion,
-  readReadingQuestion,
+  readReadingQuestions,
 } from "../reading/question.js";
 import { READING_MIN_TEXT_LENGTH, ReadingValidator } from "../reading/validator.js";
 
@@ -114,23 +114,12 @@ function readBookChapter(
     limits.maxSummaryLength,
     true,
   );
-  const rawQuestions = validator.list(
-    chapter.questions,
-    `${field}.questions`,
-    limits.minQuestions,
-    limits.maxQuestions,
-  );
-  const questions: BookQuestion[] = [];
-  for (const [index, rawQuestion] of rawQuestions.entries()) {
-    const question = readReadingQuestion(
-      rawQuestion,
-      `${field}.questions[${index}]`,
-      validator,
-      ids.questions,
-      { page: { maxLength: limits.maxPageLength } },
-    );
-    if (question) questions.push(question);
-  }
+  const questions = readReadingQuestions(chapter.questions, `${field}.questions`, validator, {
+    min: limits.minQuestions,
+    max: limits.maxQuestions,
+    questionIds: ids.questions,
+    page: { maxLength: limits.maxPageLength },
+  });
   return { id, title, pages, keyPoints, summary, questions };
 }
 

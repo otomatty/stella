@@ -24,6 +24,7 @@ export function gradeReadingAnswers(
   questions: readonly ReadingQuestion[],
 ): ReadingGradeResult {
   if (
+    !questions.length ||
     !raw ||
     typeof raw !== "object" ||
     !("answers" in raw) ||
@@ -80,6 +81,7 @@ export function gradeReadingAnswers(
 }
 
 export function readingScore(results: readonly Pick<ReadingAnswerResult, "correct">[]) {
+  if (!results.length) return { score: 0, passed: false };
   const correctCount = results.filter(({ correct }) => correct).length;
   const score = Math.round((100 * correctCount) / results.length);
   return { score, passed: score >= READING_PASS_SCORE };
