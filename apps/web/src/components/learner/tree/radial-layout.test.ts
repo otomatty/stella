@@ -14,6 +14,12 @@ import {
 
 /** 星の核の直径 (`SkillTree.tsx` の `h-8 w-8`)。これより近いと円が重なる。 */
 const STAR_CORE = 32;
+const MIN_LEN = 80;
+const MAX_LEN = 135;
+const MIN_DIST = 75;
+const LINE_GAP = 40;
+/** 盤面全体の回転・平行移動で生じる丸め誤差の許容幅 (px)。 */
+const EPSILON = 1e-6;
 
 /** 盤面の全組み合わせのうち、いちばん近い 2 星の距離。同じ id の複製どうしも測る。 */
 function closestPair(layout: Pick<ReturnType<typeof layoutRadialSkillTree>, "nodes">): number {
@@ -433,7 +439,7 @@ describe("layoutRadialSkillTree", () => {
       }
     });
 
-    it("島の根が中心にあり、子はそこから枝の腕の 1 歩ぶん離れる", () => {
+    it("島の根が中心にあり、子はそこから 80〜135px 離れる", () => {
       const layout = layoutRadialSkillTree(withIslands());
       const island = layout.islands.find((i) => i.key === "Salesforce案件");
       if (!island) throw new Error("島がない");
@@ -453,7 +459,8 @@ describe("layoutRadialSkillTree", () => {
         posOf("sf-practice").x - posOf("sf-basics").x,
         posOf("sf-practice").y - posOf("sf-basics").y,
       );
-      expect(hop).toBeCloseTo(BRANCH_STEP);
+      expect(hop).toBeGreaterThanOrEqual(MIN_LEN - EPSILON);
+      expect(hop).toBeLessThanOrEqual(MAX_LEN + EPSILON);
       // 島の星は扇キー = 島キーを持つ (ルート色の割り当てに使う)。
       expect(posOf("sf-basics").sector).toBe("Salesforce案件");
     });
@@ -507,7 +514,9 @@ describe("layoutRadialSkillTree", () => {
         "code->skills",
       ]);
       for (const edge of layout.edges) {
-        expect(Math.hypot(edge.x2 - edge.x1, edge.y2 - edge.y1)).toBeCloseTo(BRANCH_STEP);
+        const length = Math.hypot(edge.x2 - edge.x1, edge.y2 - edge.y1);
+        expect(length).toBeGreaterThanOrEqual(MIN_LEN - EPSILON);
+        expect(length).toBeLessThanOrEqual(MAX_LEN + EPSILON);
         expect(posOf(edge.toId).ring).toBe(posOf(edge.fromId).ring + 1);
       }
     });
@@ -831,12 +840,43 @@ describe("layoutRadialSkillTree", () => {
       return o1 * o2 < 0 && o3 * o4 < 0;
     };
 
-    const islandChain = (category: string, count: number): SkillMapStageNode[] => [
-      node({ id: "root", category: "基礎" }),
-      ...Array.from({ length: count }, (_, i) =>
-        node({ id: `step-${i}`, category, parent_id: i === 0 ? "root" : `step-${i - 1}` }),
-      ),
+    const islandChain = (category: string, ids: readonly string[]): SkillMapStageNode[] => [
+      node({ id: "dev-env-basics", category: "基礎" }),
+      ...ids.map((id, i) => node({ id, category, parent_id: ids[i - 1] ?? "dev-env-basics" })),
     ];
+
+    const devlabIds = [
+      ...Array.from({ length: 10 }, (_, i) => `devlab-ts-ch0${i}`),
+      "devlab-training",
+    ];
+
+    type Edge = ReturnType<typeof layoutRadialSkillTree>["edges"][number];
+
+    const edgeLength = (edge: Edge) => Math.hypot(edge.x2 - edge.x1, edge.y2 - edge.y1);
+    const edgeHeading = (edge: Edge) => Math.atan2(edge.y2 - edge.y1, edge.x2 - edge.x1);
+    const turnBetween = (a: Edge, b: Edge) => {
+      const angle = edgeHeading(b) - edgeHeading(a);
+      return Math.abs(Math.atan2(Math.sin(angle), Math.cos(angle)));
+    };
+    const distanceToEdge = (star: { x: number; y: number }, edge: Edge) => {
+      const heading = edgeHeading(edge);
+      const dx = star.x - edge.x1;
+      const dy = star.y - edge.y1;
+      const ux = Math.cos(heading);
+      const uy = Math.sin(heading);
+      const along = Math.max(0, Math.min(edgeLength(edge), dx * ux + dy * uy));
+      return Math.hypot(dx - along * ux, dy - along * uy);
+    };
+
+    const chainEdgesOf = (
+      layout: ReturnType<typeof layoutRadialSkillTree>,
+      ids: readonly string[],
+    ) =>
+      ids.slice(1).map((id, i) => {
+        const edge = layout.edges.find((edge) => edge.fromId === ids[i] && edge.toId === id);
+        if (!edge) throw new Error(`missing ${ids[i]} -> ${id}`);
+        return edge;
+      });
 
     const aspectRatio = (stars: readonly { x: number; y: number }[]): number => {
       const meanX = stars.reduce((sum, star) => sum + star.x, 0) / stars.length;
@@ -854,45 +894,34 @@ describe("layoutRadialSkillTree", () => {
       return Math.sqrt(varianceAlong(angle) / varianceAlong(angle + Math.PI / 2));
     };
 
-    it("開発ラボG の 11 段は輪を作らずに曲がり、線も星も重ならない", () => {
-      const nodes = islandChain("開発ラボG", 11);
+    it("開発ラボG の 11 段は星と線の間隔を保って鉤にまとまる", () => {
+      const nodes = islandChain("開発ラボG", devlabIds);
       const layout = layoutRadialSkillTree(nodes);
-      expect(layoutRadialSkillTree(nodes)).toEqual(layout);
-
       const stars = layout.nodes.filter((star) => star.sector === "開発ラボG");
       expect(stars).toHaveLength(11);
-      const root = posOf(layout, "step-0");
+      const root = posOf(layout, "devlab-ts-ch00");
       const island = layout.islands.find((island) => island.key === "開発ラボG");
       expect(island).toMatchObject({ cx: root.x, cy: root.y });
       expect(root.ring).toBe(0);
-      const distanceFromRoot = (star: { x: number; y: number }) =>
-        Math.hypot(star.x - root.x, star.y - root.y);
-      expect(aspectRatio(stars)).toBeLessThanOrEqual(3.5);
-      expect(Math.max(...stars.map(distanceFromRoot))).toBeLessThanOrEqual(0.8 * 10 * BRANCH_STEP);
-      expect(distanceFromRoot(posOf(layout, "step-10"))).toBeGreaterThan(BRANCH_STEP);
-      expect(closestPair({ nodes: stars })).toBeGreaterThanOrEqual(BRANCH_MIN_DIST);
+      expect(closestPair({ nodes: stars })).toBeGreaterThanOrEqual(MIN_DIST - EPSILON);
+      expect(aspectRatio(stars)).toBeLessThanOrEqual(2.5);
 
       expect(layout.edges).toHaveLength(10);
-      const chainEdges = Array.from({ length: 10 }, (_, i) => {
-        const edge = layout.edges.find(
-          (edge) => edge.fromId === `step-${i}` && edge.toId === `step-${i + 1}`,
-        );
-        if (!edge) throw new Error(`missing step-${i} -> step-${i + 1}`);
-        return edge;
-      });
-      const maxTurn = (120 * Math.PI) / 180 + 1e-6;
-      let previousHeading: number | undefined;
-      let cumulativeTurn = 0;
+      const chainEdges = chainEdgesOf(layout, devlabIds);
+      const totalLength = chainEdges.reduce((sum, edge) => sum + edgeLength(edge), 0);
+      const distanceFromRoot = (star: { x: number; y: number }) =>
+        Math.hypot(star.x - root.x, star.y - root.y);
+      expect(Math.max(...stars.map(distanceFromRoot))).toBeLessThanOrEqual(0.6 * totalLength);
+
       for (const [i, edge] of chainEdges.entries()) {
-        expect(Math.hypot(edge.x2 - edge.x1, edge.y2 - edge.y1)).toBeCloseTo(BRANCH_STEP);
-        const heading = Math.atan2(edge.y2 - edge.y1, edge.x2 - edge.x1);
-        if (previousHeading !== undefined) {
-          const delta = heading - previousHeading;
-          cumulativeTurn += Math.atan2(Math.sin(delta), Math.cos(delta));
+        for (const star of stars) {
+          if (star.instanceId === edge.fromId || star.instanceId === edge.toId) continue;
+          expect(
+            distanceToEdge(star, edge),
+            `${star.instanceId}: ${edge.fromId}->${edge.toId}`,
+          ).toBeGreaterThanOrEqual(LINE_GAP - EPSILON);
         }
-        previousHeading = heading;
-        expect(Math.abs(cumulativeTurn), edge.toId).toBeLessThanOrEqual(maxTurn);
-        for (const other of chainEdges.slice(i + 1)) {
+        for (const other of chainEdges.slice(i + 2)) {
           expect(
             crosses(edge, other),
             `${edge.fromId}->${edge.toId} × ${other.fromId}->${other.toId}`,
@@ -901,15 +930,73 @@ describe("layoutRadialSkillTree", () => {
       }
     });
 
+    it("開発ラボG の線の長さは不揃いで、まっすぐに近い曲がり角は少ない", () => {
+      const layout = layoutRadialSkillTree(islandChain("開発ラボG", devlabIds));
+      const edges = chainEdgesOf(layout, devlabIds);
+      const lengths = edges.map(edgeLength);
+      expect(Math.max(...lengths) - Math.min(...lengths)).toBeGreaterThanOrEqual(20);
+      const almostStraight = edges.filter((edge, i) => {
+        const previous = edges[i - 1];
+        return previous && turnBetween(previous, edge) < (10 * Math.PI) / 180;
+      });
+      expect(almostStraight.length).toBeLessThanOrEqual(2);
+    });
+
+    it("開発ラボG の鎖の末尾に星を足しても手前の並びは変わらない", () => {
+      const normalized = (count: number) => {
+        const ids = devlabIds.slice(0, count);
+        const layout = layoutRadialSkillTree(islandChain("開発ラボG", ids));
+        const root = posOf(layout, "devlab-ts-ch00");
+        const first = posOf(layout, "devlab-ts-ch01");
+        const heading = Math.atan2(first.y - root.y, first.x - root.x);
+        const cos = Math.cos(heading);
+        const sin = Math.sin(heading);
+        return ids.map((id) => {
+          const star = posOf(layout, id);
+          const dx = star.x - root.x;
+          const dy = star.y - root.y;
+          return { x: dx * cos + dy * sin, y: dy * cos - dx * sin };
+        });
+      };
+      const full = normalized(devlabIds.length);
+      for (let count = 2; count <= devlabIds.length; count++) {
+        for (const [i, star] of normalized(count).entries()) {
+          const expected = full[i];
+          if (!expected) throw new Error(`missing star ${i}`);
+          expect(Math.hypot(star.x - expected.x, star.y - expected.y)).toBeLessThanOrEqual(0.01);
+        }
+      }
+    });
+
     it.each([
-      ["DevOps", 3],
-      ["Python", 4],
-      ["Anthropic認定資格", 4],
-    ] as const)("%s の %i 段の鎖も一直線に並ばない", (category, count) => {
-      const layout = layoutRadialSkillTree(islandChain(category, count));
-      const stars = layout.nodes.filter((star) => star.sector === category);
-      expect(stars).toHaveLength(count);
-      expect(aspectRatio(stars)).toBeLessThan(4);
+      ["DevOps", ["devops-basics", "networking-ops-basics", "kubernetes-basics"]],
+      ["Python", ["python-basics", "python-testing-ci-basics", "test-design-basics", "step-3"]],
+      [
+        "Anthropic認定資格",
+        [
+          "claude-developer-foundations",
+          "claude-developer-practice",
+          "claude-developer-mock-exam",
+          "step-3",
+        ],
+      ],
+    ] as const)("%s の短い鎖も線の長さか曲がり角が不揃い", (category, ids) => {
+      const layout = layoutRadialSkillTree(islandChain(category, ids));
+      const edges = chainEdgesOf(layout, ids);
+      const lengths = edges.map(edgeLength);
+      const turns = edges.slice(0, -1).map((edge, i) => {
+        const next = edges[i + 1];
+        if (!next) throw new Error(`missing edge ${i + 1}`);
+        return turnBetween(edge, next);
+      });
+      const lengthSpread = Math.max(...lengths) - Math.min(...lengths);
+      const turnSpread = Math.max(...turns) - Math.min(...turns);
+      expect(lengthSpread > EPSILON || turnSpread > EPSILON).toBe(true);
+    });
+
+    it("開発ラボG の 11 段は同じ入力なら同じ座標になる", () => {
+      const nodes = islandChain("開発ラボG", devlabIds);
+      expect(layoutRadialSkillTree(nodes)).toEqual(layoutRadialSkillTree(nodes));
     });
 
     it("同じ入力でも、並べ替えても、同じ座標になる", () => {
