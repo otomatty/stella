@@ -3,7 +3,7 @@ import { addStudyDays, studyDateStartMs, toStudyDate } from "@stella/shared/stud
 import { sql } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import { notifications } from "../db/schema.js";
-import { learnerOnly } from "./learner-scope.js";
+import { groupMemberRole } from "./learner-scope.js";
 
 const MAX_DIGESTS_PER_RUN = 200;
 const MAX_EMOJIS_PER_DIGEST = 5;
@@ -42,8 +42,8 @@ export async function notifyGroupReactionDigests(db: Db, now = new Date()): Prom
         join profiles recipient on recipient.id = target_member.profile_id
         join profiles sender on sender.id = sender_member.profile_id
         where recipient.disabled = 0 and recipient.hide_group_activity = 0
-          and ${learnerOnly(sql`recipient.id`)}
-          and sender_member.hidden = 0 and sender.disabled = 0 and ${learnerOnly(sql`sender.id`)}
+          and ${groupMemberRole(sql`recipient.id`)}
+          and sender_member.hidden = 0 and sender.disabled = 0 and ${groupMemberRole(sql`sender.id`)}
           and recipient.id <> sender.id
           and not exists (
             select 1 from notifications n

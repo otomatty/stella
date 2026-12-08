@@ -9,8 +9,8 @@ export const Route = createFileRoute("/_app/groups/")({
 });
 
 function GroupsPage() {
-  const { myGroups, profileRole } = useAppShell();
-  if (profileRole === "admin") return <AccessDeniedScreen allow={["learner"]} />;
+  const { myGroups, role } = useAppShell();
+  if (role === "admin") return <AccessDeniedScreen allow={["learner"]} />;
   const soleGroup =
     myGroups.status === "ready" && myGroups.groups.length === 1 ? myGroups.groups[0] : undefined;
 

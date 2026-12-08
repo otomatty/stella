@@ -38,7 +38,7 @@ const sectionScrollMargin =
 
 function GroupProgressPage() {
   const { groupId } = Route.useParams();
-  const { backendEnabled, currentUserId, myGroups, profileRole } = useAppShell();
+  const { backendEnabled, currentUserId, myGroups, role } = useAppShell();
   const page = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLElement>(null);
   const progress = useRef<HTMLElement>(null);
@@ -48,7 +48,7 @@ function GroupProgressPage() {
   const group =
     myGroups.status === "ready" ? myGroups.groups.find((group) => group.id === groupId) : undefined;
   const showBackLink = !(myGroups.status === "ready" && myGroups.groups.length === 1);
-  const unavailable = !backendEnabled || currentUserId === null || profileRole !== "student";
+  const unavailable = !backendEnabled || currentUserId === null || role !== "learner";
   const showSharedSections = !unavailable && group?.shareProgress && group.shareActivity;
 
   useEffect(() => {
@@ -89,7 +89,7 @@ function GroupProgressPage() {
     };
   }, [showSharedSections, timelineSection]);
 
-  if (profileRole === "admin") return <AccessDeniedScreen allow={["learner"]} />;
+  if (role === "admin") return <AccessDeniedScreen allow={["learner"]} />;
 
   return (
     <RoleGuard allow={["learner"]}>

@@ -19,13 +19,15 @@ import { readAdminWeeklyGoal, setGroupWeeklyGoal } from "../lib/group-weekly-goa
 import {
   createOrRenameGroup,
   deleteAdminGroup,
+  joinGroupAsAdmin,
+  leaveGroupAsAdmin,
   patchAdminGroupMembers,
   replaceGroupStages,
   setGroupMemberHidden,
   setGroupPeerName,
 } from "../lib/groups.js";
 import { readGroupProgress } from "../lib/integration-read.js";
-import { learnerOnly } from "../lib/learner-scope.js";
+import { groupMemberRole } from "../lib/learner-scope.js";
 
 type AdminGroupsEnv = { Bindings: Env; Variables: { caller: Caller; db: Db } };
 export const adminGroupsRoute = new Hono<AdminGroupsEnv>();
@@ -53,7 +55,7 @@ function groupSummaries(db: Db, filter?: SQL) {
       clientName: integrationClients.name,
       key: groups.externalKey,
       memberCount: sql<number>`(select count(*) from ${groupMembers}
-        where ${groupMembers.groupId} = ${groups.id} and ${learnerOnly(groupMembers.profileId)})`,
+        where ${groupMembers.groupId} = ${groups.id} and ${groupMemberRole(groupMembers.profileId)})`,
       stageCount: sql<number>`(select count(*) from ${groupStages} where ${groupStages.groupId} = ${groups.id})`,
       shareProgress: groups.shareProgress,
       shareActivity: groups.shareActivity,
@@ -165,12 +167,13 @@ adminGroupsRoute.get(`${ROOT}/:id`, async (c) => {
         email: profiles.email,
         peerName: groupMembers.peerName,
         hidden: groupMembers.hidden,
+        role: profiles.role,
         externalId: groupMembers.externalId,
         joinedAt: groupMembers.joinedAt,
       })
       .from(groupMembers)
       .innerJoin(profiles, eq(profiles.id, groupMembers.profileId))
-      .where(and(eq(groupMembers.groupId, id), learnerOnly(profiles.id)))
+      .where(and(eq(groupMembers.groupId, id), groupMemberRole(profiles.id)))
       .orderBy(profiles.displayName, profiles.id),
     db
       .select({
@@ -187,6 +190,8 @@ adminGroupsRoute.get(`${ROOT}/:id`, async (c) => {
   ]);
   return c.json({
     group,
+    // 呼び出した管理者自身がメンバーか (画面の「参加する」「抜ける」の切り替え)。
+    selfMember: members.some((member) => member.id === c.get("caller").id),
     members: members.map((member) => ({ ...member, avatarUrl: googleAvatarUrl(member.avatarUrl) })),
     stages: settings,
   });
@@ -271,6 +276,23 @@ adminGroupsRoute.patch(`${ROOT}/:id/members/:profileId`, async (c) => {
   }
   if (peerName !== undefined)
     await auditGroup(c, "group_peer_name_update", id, { profileId, cleared: peerName === null });
+  return c.json({ ok: true });
+});
+
+// 管理者は自分自身だけを、管理者作成・連携のどちらのグループにも参加・離脱できる。
+adminGroupsRoute.post(`${ROOT}/:id/self-membership`, async (c) => {
+  const db = c.get("db");
+  const group = await requireGroup(db, c.req.param("id"));
+  const joined = await joinGroupAsAdmin(db, group.id, c.get("caller").id);
+  if (joined) await auditGroup(c, "group_self_join", group.id);
+  return c.json({ ok: true });
+});
+
+adminGroupsRoute.delete(`${ROOT}/:id/self-membership`, async (c) => {
+  const db = c.get("db");
+  const group = await requireGroup(db, c.req.param("id"));
+  const left = await leaveGroupAsAdmin(db, group.id, c.get("caller").id);
+  if (left) await auditGroup(c, "group_self_leave", group.id);
   return c.json({ ok: true });
 });
 

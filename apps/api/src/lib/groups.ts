@@ -220,6 +220,32 @@ export async function removeGroupMember(db: Db, groupId: string, profileId: stri
   ]);
 }
 
+/**
+ * 管理者が自分自身だけをグループに加える (管理者作成・連携のどちらも)。
+ * 呼び出し直前に降格・無効化された人は SQL の条件で加えない。既にメンバーなら何もしない。
+ * 返り値は新しく加えたか。
+ */
+export async function joinGroupAsAdmin(db: Db, groupId: string, profileId: string) {
+  const added = await db
+    .insert(groupMembers)
+    .select(
+      sql`select ${groupId}, id, null, null, 0, ${Date.now()} from ${profiles}
+        where id = ${profileId} and role = 'admin' and disabled = 0`,
+    )
+    .onConflictDoNothing({ target: [groupMembers.groupId, groupMembers.profileId] })
+    .returning({ id: groupMembers.profileId });
+  return added.length > 0;
+}
+
+/** 管理者が自分自身をグループから外す。割り当ての引き継ぎは受講者だけなので行わない。返り値は外したか。 */
+export async function leaveGroupAsAdmin(db: Db, groupId: string, profileId: string) {
+  const removed = await db
+    .delete(groupMembers)
+    .where(and(eq(groupMembers.groupId, groupId), eq(groupMembers.profileId, profileId)))
+    .returning({ id: groupMembers.profileId });
+  return removed.length > 0;
+}
+
 function parseGroupStage(value: unknown): Required<GroupStageInput> {
   if (!value || typeof value !== "object" || Array.isArray(value))
     throw new ApiError("Invalid stage", 400);
