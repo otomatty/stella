@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch07/u03-property-modifiers@7",
-  "contentHash": "3f2bfb5645963031b99c79ee10d0931fe77c9987442a7b4fadf68d6bba5b7faa",
+  "contentHash": "c2889ee51b025dff065b5e05c24fea5d1384bfc34d7a295f999734b7e941221b",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

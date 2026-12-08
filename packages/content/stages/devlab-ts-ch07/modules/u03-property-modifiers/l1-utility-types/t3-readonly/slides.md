@@ -54,6 +54,8 @@ console.log(loan.days); // => 21
 # Readonly で包み、新しいカードを返す
 
 ```ts
+type LoanCard = { title: string; days: number };
+const loan: LoanCard = { title: "森の本", days: 14 };
 function renew(card: Readonly<LoanCard>): LoanCard {
   // card.days = 21;  // コンパイルエラーになる
   return { ...card, days: 21 };
@@ -64,7 +66,7 @@ console.log(loan.days, longer.days); // => 14 21
 
 参考資料は[サバイバルTypeScript「Readonly<T>」](https://typescriptbook.jp/reference/type-reuse/utility-types/readonly)、[同「オブジェクト型のreadonlyプロパティ」](https://typescriptbook.jp/reference/values-types-variables/object/readonly-property)です。説明とコード例は教材用に作成しています。
 
-<!-- ノート: 前のスライドの LoanCard と loan を使います。スプレッド構文で写し、days だけを 21 にした新しいカードを返します。元の loan は 14 日のままです。 -->
+<!-- ノート: LoanCard と 14 日の loan を、このスライドで用意し直します。スプレッド構文で写し、days だけを 21 にした新しいカードを返します。元の loan は 14 日のままです。 -->
 
 ---
 
