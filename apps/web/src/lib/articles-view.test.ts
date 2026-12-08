@@ -6,6 +6,7 @@ import { articleImportErrors } from "./articles-api";
 import {
   articleFileSizeError,
   articleImportChanges,
+  articleImportPublishedNotice,
   articleProgressLabel,
   articleStatusTargets,
   articleTags,
@@ -36,18 +37,27 @@ describe("記事の画面の表示", () => {
     });
   });
 
-  it("取り込みの更新で本文と問題の変更を案内する", () => {
+  it("取り込みの更新で本文・要点の変更と問題の追加・変更・削除を案内する", () => {
     const preview: ArticleImportPreview = {
       mode: "create",
+      published: false,
       title: "記事",
       questionCount: 3,
       bodyLength: 80,
       warnings: [],
     };
     expect(articleImportChanges(preview)).toEqual([]);
-    const changes = { bodyChanged: true, changedQuestions: 2, removedQuestions: 1 };
+    const changes = {
+      bodyChanged: true,
+      keyPointsChanged: true,
+      addedQuestions: 3,
+      changedQuestions: 2,
+      removedQuestions: 1,
+    };
     expect(articleImportChanges({ ...preview, mode: "update", changes })).toEqual([
       "本文に変更あり",
+      "要点に変更あり",
+      "追加する問題 3 問",
       "変わる問題 2 問",
       "消える問題 1 問",
     ]);
@@ -55,9 +65,22 @@ describe("記事の画面の表示", () => {
       articleImportChanges({
         ...preview,
         mode: "update",
-        changes: { ...changes, bodyChanged: false },
-      })[0],
-    ).toBe("本文に変更なし");
+        changes: { ...changes, bodyChanged: false, keyPointsChanged: false },
+      }).slice(0, 2),
+    ).toEqual(["本文に変更なし", "要点に変更なし"]);
+  });
+
+  it("公開中の記事を更新するときだけ開き直しを案内する", () => {
+    const preview = { title: "記事", questionCount: 3, bodyLength: 80, warnings: [] };
+    expect(
+      articleImportPublishedNotice({ ...preview, mode: "create", published: false }),
+    ).toBeNull();
+    expect(
+      articleImportPublishedNotice({ ...preview, mode: "update", published: false }),
+    ).toBeNull();
+    expect(articleImportPublishedNotice({ ...preview, mode: "update", published: true })).toBe(
+      "公開中の記事を更新します。開いている受講者はクイズの送信で開き直しになります",
+    );
   });
 
   it("サイズ上限を超えたファイルを止める", () => {

@@ -116,11 +116,12 @@ describe("管理者の記事 API", () => {
     expect(await json(await send(ROOT))).toEqual([]);
   });
 
-  it("確認では書き込まず、更新で同じ ID の問題の差分と削除数を返す", async () => {
+  it("確認では書き込まず、更新で公開状態と本文・要点・問題の差分を返す", async () => {
     const article = sample();
     const previewPath = `${ROOT}/import?dryRun=1`;
     expect(await json<ArticleImportPreview>(await send(previewPath, "POST", article))).toEqual({
       mode: "create",
+      published: false,
       title: article.title,
       questionCount: 4,
       bodyLength: article.body.length,
@@ -129,6 +130,17 @@ describe("管理者の記事 API", () => {
     expect(await json(await send(ROOT))).toEqual([]);
 
     const { id, path } = await createArticle();
+    expect(await json(await send(previewPath, "POST", article))).toMatchObject({
+      mode: "update",
+      published: false,
+      changes: {
+        bodyChanged: false,
+        keyPointsChanged: false,
+        addedQuestions: 0,
+        changedQuestions: 0,
+        removedQuestions: 0,
+      },
+    });
     const { publishedAt } = await json<AdminArticleSummary>(
       await send(path, "PATCH", { status: "published" }),
     );
@@ -136,6 +148,7 @@ describe("管理者の記事 API", () => {
     const original = await json<ArticleView>(await send(publicPath));
     const before = await json<AdminArticleSummary[]>(await send(ROOT));
     article.body += "\n\n分類の手順を追加します。";
+    article.keyPoints[0] = "用途ごとに分類する";
     article.questions[0].options.reverse();
     article.questions[1].explanation = "目録を使うと資料を検索できます。";
     article.questions[2].options[0].correct = false;
@@ -145,7 +158,14 @@ describe("管理者の記事 API", () => {
       await json<ArticleImportPreview>(await send(previewPath, "POST", article)),
     ).toMatchObject({
       mode: "update",
-      changes: { bodyChanged: true, changedQuestions: 2, removedQuestions: 1 },
+      published: true,
+      changes: {
+        bodyChanged: true,
+        keyPointsChanged: true,
+        addedQuestions: 1,
+        changedQuestions: 3,
+        removedQuestions: 1,
+      },
     });
     expect(await json(await send(ROOT))).toEqual(before);
     expect(await json(await send(publicPath))).toEqual(original);
@@ -228,9 +248,9 @@ describe("管理者の記事 API", () => {
     const { id, path } = await createArticle();
     const publicPath = `/api/articles/${id}`;
     expect((await send(path, "PATCH", { status: "published" })).status).toBe(200);
+    const view = await json<ArticleView>(await send(publicPath));
+    const answers = view.questions.map(({ id: questionId }) => ({ questionId, selected: [0] }));
     for (const user of ["admin", "student"]) {
-      const view = await json<ArticleView>(await send(publicPath, "GET", undefined, user));
-      const answers = view.questions.map(({ id: questionId }) => ({ questionId, selected: [0] }));
       expect(
         (await send(`${publicPath}/quiz`, "POST", { contentHash: view.contentHash, answers }, user))
           .status,

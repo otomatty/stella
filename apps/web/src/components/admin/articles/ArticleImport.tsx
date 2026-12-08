@@ -10,7 +10,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { articleImportErrors, importArticle } from "@/lib/articles-api";
-import { articleFileSizeError, articleImportChanges } from "@/lib/articles-view";
+import {
+  articleFileSizeError,
+  articleImportChanges,
+  articleImportPublishedNotice,
+} from "@/lib/articles-view";
 import { cn } from "@/lib/utils";
 
 type ImportState =
@@ -98,6 +102,7 @@ export function ArticleImport({
   }
 
   const preview = state?.status === "ready" ? state.preview : undefined;
+  const publishedNotice = preview && articleImportPublishedNotice(preview);
   const errors = state?.status === "invalid" ? state.errors : saveErrors;
 
   return (
@@ -170,6 +175,7 @@ export function ArticleImport({
                   {" · "}問題 {preview.questionCount} 問 · 本文{" "}
                   {preview.bodyLength.toLocaleString("ja-JP")} 文字
                 </p>
+                {publishedNotice && <p className="rounded-md bg-sunken p-3">{publishedNotice}</p>}
                 {preview.changes && (
                   <ul className="list-disc space-y-1 pl-5">
                     {articleImportChanges(preview).map((line) => (

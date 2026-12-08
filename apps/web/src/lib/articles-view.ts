@@ -45,12 +45,21 @@ export function filterArticles<T extends Pick<ArticleSummary, "tags">>(
 
 export function articleImportChanges(preview: ArticleImportPreview): string[] {
   if (!preview.changes) return [];
-  const { bodyChanged, changedQuestions, removedQuestions } = preview.changes;
+  const { bodyChanged, keyPointsChanged, addedQuestions, changedQuestions, removedQuestions } =
+    preview.changes;
   return [
     bodyChanged ? "本文に変更あり" : "本文に変更なし",
+    keyPointsChanged ? "要点に変更あり" : "要点に変更なし",
+    `追加する問題 ${addedQuestions} 問`,
     `変わる問題 ${changedQuestions} 問`,
     `消える問題 ${removedQuestions} 問`,
   ];
+}
+
+export function articleImportPublishedNotice(preview: ArticleImportPreview): string | null {
+  return preview.mode === "update" && preview.published
+    ? "公開中の記事を更新します。開いている受講者はクイズの送信で開き直しになります"
+    : null;
 }
 
 export function articleFileSizeError(size: number): string | null {

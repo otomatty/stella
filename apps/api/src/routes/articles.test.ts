@@ -224,6 +224,30 @@ describe("受講者の記事 API", () => {
     ]);
   });
 
+  it.each([
+    { state: "進捗がまだない", openedAt: undefined },
+    { state: "既存の進捗に閲覧日時がない", openedAt: null },
+    { state: "既存の進捗に閲覧日時がある", openedAt: 1 },
+  ])("$state とき、採点で初回の閲覧日時を記録・保持する", async ({ openedAt }) => {
+    if (openedAt !== undefined) {
+      database.sqlite
+        .prepare("INSERT INTO article_progress (article_id, user_id, opened_at) VALUES (?, ?, ?)")
+        .run("current", "student", openedAt);
+    }
+    const response = await submit(6);
+    expect(response.status).toBe(200);
+    expect(await json(response)).toMatchObject({ passed: false });
+    const attempt = database.sqlite.prepare("SELECT submitted_at FROM article_quiz_attempts").get();
+    expect(attempt?.submitted_at).toBeTypeOf("number");
+    expect(database.sqlite.prepare("SELECT opened_at FROM article_progress").get()).toEqual({
+      opened_at: openedAt ?? attempt?.submitted_at,
+    });
+    expect(await json(await send(ROOT))).toMatchObject([
+      { id: "current", progress: { status: "opened", bestScore: 60 } },
+      { id: "older", progress: { status: "new" } },
+    ]);
+  });
+
   it("古い版と不正な回答を拒否し、進み具合や受験を記録しない", async () => {
     const path = `${ROOT}/current/quiz`;
     const stale = await send(path, "POST", { contentHash: "old", answers: answers(10) });

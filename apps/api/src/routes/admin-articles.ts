@@ -138,23 +138,34 @@ async function readImportText(request: Request): Promise<string | null> {
 
 async function previewImport(db: Db, pkg: ArticlePackage): Promise<ArticleImportPreview> {
   const [previous] = await db
-    .select({ body: articles.body, questions: articles.questions })
+    .select({
+      body: articles.body,
+      keyPoints: articles.keyPoints,
+      questions: articles.questions,
+      status: articles.status,
+    })
     .from(articles)
     .where(eq(articles.packageId, pkg.id));
   const preview: ArticleImportPreview = {
     mode: previous ? "update" : "create",
+    published: previous?.status === "published",
     ...summarizeArticlePackage(pkg),
     warnings: articlePackageWarnings(pkg),
   };
   if (previous) {
     const previousById = new Map(previous.questions.map((question) => [question.id, question]));
+    let addedQuestions = 0;
     let changedQuestions = 0;
     for (const question of pkg.questions) {
       const old = previousById.get(question.id);
-      if (!old) continue;
+      if (!old) {
+        addedQuestions++;
+        continue;
+      }
       previousById.delete(question.id);
       if (
         old.prompt !== question.prompt ||
+        old.explanation !== question.explanation ||
         JSON.stringify(old.options) !== JSON.stringify(question.options)
       ) {
         changedQuestions++;
@@ -162,6 +173,8 @@ async function previewImport(db: Db, pkg: ArticlePackage): Promise<ArticleImport
     }
     preview.changes = {
       bodyChanged: previous.body !== pkg.body,
+      keyPointsChanged: JSON.stringify(previous.keyPoints) !== JSON.stringify(pkg.keyPoints),
+      addedQuestions,
       changedQuestions,
       removedQuestions: previousById.size,
     };

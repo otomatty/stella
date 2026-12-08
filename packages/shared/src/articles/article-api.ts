@@ -64,9 +64,16 @@ export interface AdminArticleSummary {
 
 export interface ArticleImportPreview {
   mode: "create" | "update";
+  published: boolean;
   title: string;
   questionCount: number;
   bodyLength: number;
   warnings: string[];
-  changes?: { bodyChanged: boolean; changedQuestions: number; removedQuestions: number };
+  changes?: {
+    bodyChanged: boolean;
+    keyPointsChanged: boolean;
+    addedQuestions: number;
+    changedQuestions: number;
+    removedQuestions: number;
+  };
 }

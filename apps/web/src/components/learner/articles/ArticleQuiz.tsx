@@ -30,8 +30,12 @@ export function ArticleQuiz({
   const [error, setError] = useState<"updated" | "failed" | null>(null);
   const [result, setResult] = useState<ArticleQuizResult | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const reloadButton = useRef<HTMLButtonElement>(null);
   const request = useRef<AbortController | null>(null);
   const group = useId();
+  const headingId = `${group}-heading`;
+  const promptId = `${group}-prompt`;
+  const legendId = `${group}-legend`;
   const position = answers.length;
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: 問題と結果を切り替えたら見出しに戻す。
@@ -39,6 +43,9 @@ export function ArticleQuiz({
     heading.current?.focus();
   }, [position, result]);
   useEffect(() => () => request.current?.abort(), []);
+  useEffect(() => {
+    if (error === "updated") reloadButton.current?.focus();
+  }, [error]);
 
   async function answer(event: FormEvent<HTMLFormElement>, questionId: string) {
     event.preventDefault();
@@ -130,12 +137,19 @@ export function ArticleQuiz({
       className="space-y-4 rounded-xl border border-border bg-card p-4 sm:p-5"
       onSubmit={(event) => void answer(event, question.id)}
     >
-      <h2 ref={heading} tabIndex={-1} className="font-semibold">
+      <h2 id={headingId} ref={heading} tabIndex={-1} className="font-semibold">
         クイズ · 問 {position + 1} / {view.questions.length}
       </h2>
-      <ExplanationMarkdown bookContent>{question.prompt}</ExplanationMarkdown>
-      <fieldset key={question.id} disabled={saving || error === "updated"} className="space-y-2">
-        <legend className="mb-2 text-sm text-ink-3">
+      <div id={promptId}>
+        <ExplanationMarkdown bookContent>{question.prompt}</ExplanationMarkdown>
+      </div>
+      <fieldset
+        key={question.id}
+        aria-labelledby={`${headingId} ${promptId} ${legendId}`}
+        disabled={saving || error === "updated"}
+        className="space-y-2"
+      >
+        <legend id={legendId} className="mb-2 text-sm text-ink-3">
           {multiple ? "当てはまるものをすべて選択" : "答えを 1 つ選択"}
         </legend>
         {options.map((option) => (
@@ -161,7 +175,7 @@ export function ArticleQuiz({
           <p role="alert" className="text-sm text-danger">
             記事が更新されました。開き直してください
           </p>
-          <Button type="button" onClick={onReload}>
+          <Button ref={reloadButton} type="button" onClick={onReload}>
             記事を読み直す
           </Button>
         </>

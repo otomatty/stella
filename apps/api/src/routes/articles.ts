@@ -183,12 +183,13 @@ articlesRoute.post(`${ROOT}/:id/quiz`, async (c) => {
     db
       .insert(articleProgress)
       .select(sql`
-        select article_id, user_id, null, case when passed then submitted_at end, score
+        select article_id, user_id, submitted_at, case when passed then submitted_at end, score
         from ${articleQuizAttempts} where ${eq(articleQuizAttempts.id, attemptId)}
       `)
       .onConflictDoUpdate({
         target: [articleProgress.articleId, articleProgress.userId],
         set: {
+          openedAt: sql`coalesce(${articleProgress.openedAt}, excluded.opened_at)`,
           passedAt: sql`coalesce(${articleProgress.passedAt}, excluded.passed_at)`,
           bestScore: sql`max(coalesce(${articleProgress.bestScore}, 0), excluded.best_score)`,
         },
