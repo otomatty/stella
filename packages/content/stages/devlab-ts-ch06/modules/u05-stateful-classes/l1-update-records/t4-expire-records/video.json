@@ -13,79 +13,48 @@
   ],
   "scenes": [
     {
-      "id": "seat-deadlines",
-      "kind": "code",
+      "id": "free-expired-seat-wish",
+      "kind": "motion",
       "role": "example",
-      "title": "二席の利用期限",
+      "title": "期限が来た席を空けたい",
+      "motion": "local:passes-wish-story",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-object-oriented-class-field-initializers",
-          "quote": "初期化子はフィールド名の右に= 値と書きます。初期化子は、クラスがインスタンス化されるときに自動的に実行されます。"
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "filter() は Array インスタンスのメソッドで、指定された配列の中から指定された関数で実装されているテストに合格した要素だけを抽出したシャローコピーを作成します。"
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
-        },
-        {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Greater than or equal (>=)\tReturns true if the left operand is greater than or equal to the right operand."
+          "quote": "Returns true if the left operand is greater than the right operand."
         }
       ],
-      "code": [
-        "class DeskPasses {",
-        "  private passes: DeskPass[] = [",
-        "    { seat: \"北\", expiresAt: 30 },",
-        "    { seat: \"南\", expiresAt: 45 },",
-        "  ];",
-        "  private readonly capacity = 2;",
-        "}"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["定員", "北の期限", "南の期限"]
-      },
       "beats": [
         {
           "say": "図書室の閲覧席は 2 席です。",
-          "speech": "図書室の閲覧席はにせきです。",
-          "part": {
-            "line": 5,
-            "text": "capacity = 2"
-          },
-          "set": {
-            "定員": "2"
-          }
+          "speech": "図書室の閲覧席はにせきです。"
         },
         {
-          "say": "北の席の期限は、開室から 30 分です。",
-          "speech": "北の席の期限は、開室からさんじゅっぷんです。",
-          "part": {
-            "line": 2,
-            "text": "expiresAt: 30"
-          },
-          "set": {
-            "北の期限": "30 分"
-          }
+          "say": "北の席の期限は 30 分、南の席の期限は 45 分です。",
+          "speech": "北の席の期限はさんじゅっぷん、南の席の期限はよんじゅうごふんです。"
         },
         {
-          "say": "南の席の期限は 45 分です。",
-          "speech": "南の席の期限はよんじゅうごふんです。",
-          "part": {
-            "line": 3,
-            "text": "expiresAt: 45"
-          },
-          "set": {
-            "南の期限": "45 分"
-          }
+          "say": "今は、開室から 30 分です。",
+          "speech": "今は、開室からさんじゅっぷんです。"
+        },
+        {
+          "say": "期限が来た席を空けて、次の人を受け付けたいと思います。"
+        },
+        {
+          "say": "どう書けばよいでしょうか。"
         }
       ]
     },
     {
       "id": "keep-active-passes",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "期限が先の記録を残す",
+      "motion": "local:passes-filter-count",
       "sources": [
         {
           "ref": "SRC-mdn-js-array-filter",
@@ -97,75 +66,41 @@
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "The simple assignment operator is equal (=), which assigns the value of its right operand to its left operand."
+          "quote": "Returns true if the left operand is less than the right operand."
         }
       ],
-      "code": [
-        "  acceptAt(now: number): boolean {",
-        "    this.passes = this.passes.filter(",
-        "      (pass) => pass.expiresAt > now,",
-        "    );",
-        "    return this.passes.length < this.capacity;",
-        "  }"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["now", "判定", "passes"]
-      },
       "beats": [
         {
+          "say": "コードでは、利用記録を配列に入れています。"
+        },
+        {
           "say": "開室から 30 分の時点で受付できるか調べます。",
-          "speech": "開室からさんじゅっぷんの時点で受付できるか調べます。",
-          "part": {
-            "line": 0,
-            "text": "now"
-          },
-          "set": {
-            "now": "30"
-          }
+          "speech": "開室からさんじゅっぷんの時点で受付できるか調べます。"
         },
         {
           "say": "filter に、期限が現在時刻より後という条件を書きます。",
-          "speech": "フィルターに、期限が現在時刻より後という条件を書きます。",
-          "part": {
-            "line": 2,
-            "text": "pass.expiresAt > now"
-          }
+          "speech": "フィルターに、期限が現在時刻より後という条件を書きます。"
         },
         {
-          "say": "北の期限は今と同じなので、この条件に当てはまりません。",
-          "part": {
-            "line": 2,
-            "text": ">"
-          },
-          "calc": {
-            "on": "判定",
-            "expr": "30 > 30",
-            "result": "false"
-          }
+          "say": "北の期限は今と同じなので、この条件に当てはまりません。"
         },
         {
-          "say": "南の期限は今より後なので、条件に当てはまります。",
-          "part": {
-            "line": 2,
-            "text": "pass.expiresAt"
-          },
-          "calc": {
-            "on": "判定",
-            "expr": "45 > 30",
-            "result": "true"
-          }
+          "say": "南の期限は今より後なので、条件に当てはまります。"
         },
         {
-          "say": "残った配列を、フィールドに入れ直します。",
-          "part": {
-            "line": 1,
-            "text": "this.passes ="
-          },
-          "set": {
-            "passes": "南"
-          }
+          "say": "残った配列を、フィールドに入れ直します。"
+        },
+        {
+          "say": "残った件数は 1 件です。",
+          "speech": "残った件数はいっけんです。"
+        },
+        {
+          "say": "定員は 2 件です。",
+          "speech": "定員はにけんです。"
+        },
+        {
+          "say": "件数が定員より少ないので、true を返します。",
+          "speech": "件数が定員より少ないので、トゥルーを返します。"
         }
       ]
     },
@@ -213,8 +148,8 @@
       "title": "期限で残す条件の答え",
       "sources": [
         {
-          "ref": "SRC-mdn-js-array-filter",
-          "quote": "filter() は Array インスタンスのメソッドで、指定された配列の中から指定された関数で実装されているテストに合格した要素だけを抽出したシャローコピーを作成します。"
+          "ref": "SRC-mdn-js-comparison-20261119",
+          "quote": "Greater than or equal (>=)\tReturns true if the left operand is greater than or equal to the right operand."
         },
         {
           "ref": "SRC-mdn-js-comparison-20261119",
@@ -270,96 +205,6 @@
               "kind": "cross"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "count-active-passes",
-      "kind": "code",
-      "role": "apply",
-      "title": "残った件数を読む",
-      "sources": [
-        {
-          "ref": "SRC-mdn-js-array-length-20261204",
-          "quote": "The length data property of an Array instance represents the number of slots in that array."
-        }
-      ],
-      "code": ["    return this.passes.length < this.capacity;"],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["件数"]
-      },
-      "beats": [
-        {
-          "say": "期限で絞り込んだあと、残った件数を読みます。",
-          "part": {
-            "line": 0,
-            "text": "this.passes.length"
-          },
-          "set": {
-            "件数": "1"
-          }
-        }
-      ]
-    },
-    {
-      "id": "compare-capacity",
-      "kind": "code",
-      "role": "apply",
-      "title": "残りの件数と定員",
-      "sources": [
-        {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Returns true if the left operand is less than the right operand."
-        },
-        {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "The property accessor syntax gets property values on objects, using either dot notation or bracket notation."
-        },
-        {
-          "ref": "SRC-mdn-js-array-push",
-          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。また返値として配列の新しい長さを返します。"
-        }
-      ],
-      "code": [
-        "  acceptAt(now: number): boolean {",
-        "    this.passes = this.passes.filter(",
-        "      (pass) => pass.expiresAt > now,",
-        "    );",
-        "    return this.passes.length < this.capacity;",
-        "  }"
-      ],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["件数", "定員", "受付できるか"]
-      },
-      "beats": [
-        {
-          "say": "定員は 2 件です。",
-          "speech": "定員はにけんです。",
-          "part": {
-            "line": 4,
-            "text": "this.capacity"
-          },
-          "set": {
-            "定員": "2",
-            "件数": "1"
-          }
-        },
-        {
-          "say": "件数が定員より少ないので、true を返します。",
-          "speech": "件数が定員より少ないので、トゥルーを返します。",
-          "part": {
-            "line": 4,
-            "text": "<"
-          },
-          "calc": {
-            "on": "受付できるか",
-            "expr": "1 < 2",
-            "result": "true"
-          }
         }
       ]
     },
@@ -435,6 +280,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "33e858f61069335585b363f06cf94313694bbe361a0df6c8e6455eeab3a4c97e"
+    "sayHash": "32fa8fe7e88c5842653710c167c3bfb906c5871df0b9dfd331eed0141e867734"
   }
 }
