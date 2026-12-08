@@ -12,49 +12,44 @@
   ],
   "scenes": [
     {
-      "id": "weekday-closing",
-      "kind": "code",
+      "id": "weekend-closing-wish",
+      "kind": "motion",
       "role": "example",
-      "title": "通常の閉館時刻",
+      "title": "週末は 1 時間延ばしたい",
+      "motion": "local:hours-wish-story",
       "sources": [
         {
           "ref": "SRC-typescriptbook-object-oriented-class-methods",
           "quote": "TypeScriptでは、メソッドの引数と戻り値に型注釈できます。"
-        }
-      ],
-      "code": ["class DeskHours {", "  closingHour(): number {", "    return 17;", "  }", "}"],
-      "show": true,
-      "panel": {
-        "kind": "values",
-        "items": ["通常"]
-      },
-      "beats": [
-        {
-          "say": "町の図書室では、閉館時刻を closingHour で返します。",
-          "speech": "町の図書室では、閉館時刻をクロージングアワーで返します。",
-          "part": {
-            "line": 1,
-            "text": "closingHour"
-          }
         },
         {
-          "say": "通常の閉館時刻は 17 時です。",
-          "speech": "通常の閉館時刻はじゅうしちじです。",
-          "part": {
-            "line": 2,
-            "text": "17"
-          },
-          "set": {
-            "通常": "17"
-          }
+          "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
+          "quote": "You can use the super. syntax to access base class methods."
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室は、通常の閉館時刻が 17 時です。",
+          "speech": "町の図書室は、通常の閉館時刻がじゅうしちじです。"
+        },
+        {
+          "say": "週末は、通常より 1 時間延ばしたいと思います。",
+          "speech": "週末は、通常よりいちじかん延ばしたいと思います。"
+        },
+        {
+          "say": "通常の時刻が変わったら、週末の時刻も一緒に変わるようにします。"
+        },
+        {
+          "say": "週末の閉館時刻は、どう書けばよいでしょうか。"
         }
       ]
     },
     {
       "id": "reuse-weekday",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "週末に親の処理を呼ぶ",
+      "motion": "local:hours-super-call",
       "sources": [
         {
           "ref": "SRC-typescriptlang-handbook-overriding-methods-20261206",
@@ -69,51 +64,30 @@
           "quote": "console.log(0 + 1);"
         }
       ],
-      "code": [
-        "class DeskHours {",
-        "  closingHour(): number {",
-        "    return 17;",
-        "  }",
-        "}",
-        "class WeekendHours extends DeskHours {",
-        "  override closingHour(): number {",
-        "    return super.closingHour() + 1;",
-        "  }",
-        "}"
-      ],
-      "show": true,
       "beats": [
         {
+          "say": "町の図書室では、閉館時刻を closingHour で返します。",
+          "speech": "町の図書室では、閉館時刻をクロージングアワーで返します。"
+        },
+        {
+          "say": "通常の閉館時刻は 17 時です。",
+          "speech": "通常の閉館時刻はじゅうしちじです。"
+        },
+        {
           "say": "週末の開館時間は WeekendHours で扱います。",
-          "speech": "週末の開館時間はウィークエンドアワーズで扱います。",
-          "part": {
-            "line": 5,
-            "text": "WeekendHours"
-          }
+          "speech": "週末の開館時間はウィークエンドアワーズで扱います。"
         },
         {
           "say": "週末用に closingHour を上書きします。",
-          "speech": "週末用にクロージングアワーを上書きします。",
-          "part": {
-            "line": 6,
-            "text": "override closingHour"
-          }
+          "speech": "週末用にクロージングアワーを上書きします。"
         },
         {
           "say": "super に続けて、呼びたいメソッドを書きます。",
-          "speech": "スーパーに続けて、呼びたいメソッドを書きます。",
-          "part": {
-            "line": 7,
-            "text": "super.closingHour()"
-          }
+          "speech": "スーパーに続けて、呼びたいメソッドを書きます。"
         },
         {
           "say": "親から受け取った時刻に 1 を足します。",
-          "speech": "親から受け取った時刻にいちを足します。",
-          "part": {
-            "line": 7,
-            "text": "+ 1"
-          }
+          "speech": "親から受け取った時刻にいちを足します。"
         }
       ]
     },
@@ -348,6 +322,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "f4ebb27550583c3432d607e6e1f4b42de557b7d32a7b54d4c355475dfc1aea13"
+    "sayHash": "d431ccffee887874ef109a91e7cf6dbcb92634068ff23558128445ffec75fdcc"
   }
 }

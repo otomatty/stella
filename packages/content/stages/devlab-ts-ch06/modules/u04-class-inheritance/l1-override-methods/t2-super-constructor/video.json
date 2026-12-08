@@ -12,10 +12,11 @@
   ],
   "scenes": [
     {
-      "id": "room-code",
-      "kind": "code",
+      "id": "group-booth-wish",
+      "kind": "motion",
       "role": "example",
-      "title": "部屋番号と定員",
+      "title": "部屋番号と定員を記録したい",
+      "motion": "local:booth-wish-story",
       "sources": [
         {
           "ref": "SRC-typescriptlang-handbook-parameter-properties-20261206",
@@ -30,49 +31,27 @@
           "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
         }
       ],
-      "code": [
-        "class BoothUse {",
-        "  constructor(",
-        "    public readonly roomCode: string,",
-        "  ) {}",
-        "}",
-        "class GroupBooth extends BoothUse {",
-        "  maxReaders: number;",
-        "}"
-      ],
-      "show": [0, 1, 2, 3, 4],
       "beats": [
         {
-          "say": "図書室では、ブースごとに部屋番号を記録します。",
-          "focus": [0]
+          "say": "図書室では、ブースごとに部屋番号を記録します。"
         },
         {
-          "say": "BoothUse は受け取った部屋番号を roomCode に保存します。",
-          "speech": "ブースユースは受け取った部屋番号をルームコードに保存します。",
-          "part": {
-            "line": 2,
-            "text": "roomCode"
-          }
+          "say": "グループ用のブースには、定員も記録したいと思います。"
         },
         {
-          "say": "GroupBooth には、定員も記録します。",
-          "type": [5, 6, 7],
-          "part": {
-            "line": 6,
-            "text": "maxReaders"
-          }
+          "say": "部屋番号は親のクラス、定員は子のクラスで設定します。"
         },
         {
-          "say": "部屋番号と定員は、どちらを先に設定するのでしょうか。",
-          "focus": [2, 6]
+          "say": "どちらを先に設定すればよいでしょうか。"
         }
       ]
     },
     {
       "id": "initialize-parent-first",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "親の初期化を先に呼ぶ",
+      "motion": "local:booth-parent-first",
       "sources": [
         {
           "ref": "SRC-typescriptbook-object-oriented-class-class-inheritance",
@@ -87,57 +66,21 @@
           "quote": "super() 呼び出し後の constructor 本体（基底クラスの場合は本体全体）が評価されます。"
         }
       ],
-      "code": [
-        "class BoothUse {",
-        "  constructor(",
-        "    public readonly roomCode: string,",
-        "  ) {}",
-        "}",
-        "class GroupBooth extends BoothUse {",
-        "  maxReaders: number;",
-        "  constructor() {",
-        "    super(\"R2\");",
-        "    this.maxReaders = 4;",
-        "  }",
-        "}"
-      ],
-      "show": [0, 1, 2, 3, 4, 5, 6, 7],
-      "panel": {
-        "kind": "values",
-        "items": ["roomCode", "maxReaders"]
-      },
       "beats": [
         {
-          "say": "GroupBooth を作ると、子のコンストラクタが動きます。",
-          "focus": [5, 7]
+          "say": "GroupBooth を作ると、子のコンストラクタが動きます。"
         },
         {
           "say": "まず、親のコンストラクタに R2 を渡します。",
-          "speech": "まず、親のコンストラクタにアールにを渡します。",
-          "type": [8],
-          "part": {
-            "line": 8,
-            "text": "\"R2\""
-          }
+          "speech": "まず、親のコンストラクタにアールにを渡します。"
         },
         {
           "say": "親の初期化で roomCode に R2 が入ります。",
-          "speech": "親の初期化でルームコードにアールにが入ります。",
-          "part": {
-            "line": 2,
-            "text": "roomCode"
-          },
-          "set": {
-            "roomCode": "\"R2\""
-          }
+          "speech": "親の初期化でルームコードにアールにが入ります。"
         },
         {
           "say": "親のコンストラクタを呼ぶときは super を使います。",
           "speech": "親のコンストラクタを呼ぶときはスーパーを使います。",
-          "part": {
-            "line": 8,
-            "text": "super"
-          },
           "term": {
             "text": "super",
             "ruby": "スーパー",
@@ -146,15 +89,7 @@
         },
         {
           "say": "親の初期化が済んでから、this.maxReaders に 4 を入れます。",
-          "speech": "親の初期化が済んでから、ディスのマックスリーダーズによんを入れます。",
-          "type": [9, 10, 11],
-          "part": {
-            "line": 9,
-            "text": "this.maxReaders"
-          },
-          "set": {
-            "maxReaders": "4"
-          }
+          "speech": "親の初期化が済んでから、ディスのマックスリーダーズによんを入れます。"
         }
       ]
     },
@@ -328,6 +263,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "3584b8be490d88cb6409f6a85d8e5d388a0b13759ce3d65a40bb7c27a61e86b8"
+    "sayHash": "186319fa5b8f3695d296752400394512b037c3e166f86319412c120a337d7b47"
   }
 }

@@ -8,15 +8,16 @@
   },
   "summary": [
     "private の日数はクラスの中で使います。",
-    "public のメソッドはクラスの外から呼べます。",
+    "外から呼ぶメソッドには public を付けます。",
     "修飾子を省いた場合も public です。"
   ],
   "scenes": [
     {
-      "id": "notice-for-desk",
-      "kind": "code",
+      "id": "only-reminder-wish",
+      "kind": "motion",
       "role": "example",
-      "title": "受付で連絡の要否を読む",
+      "title": "受付には連絡の要否だけを渡したい",
+      "motion": "local:notice-wish-story",
       "sources": [
         {
           "ref": "SRC-typescriptbook-object-oriented-class-constructor",
@@ -25,54 +26,33 @@
         {
           "ref": "SRC-typescriptbook-object-oriented-class-fields",
           "quote": "フィールドへの値代入は、コンストラクタを用いて行えます。コンストラクタの中では、thisを用いて値を代入したいフィールドにアクセスします。"
-        },
-        {
-          "ref": "SRC-mdn-js-comparison-20261119",
-          "quote": "Returns true if the left operand is greater than or equal to the right operand."
         }
       ],
-      "code": [
-        "class OverdueNotice {",
-        "  private overdueDays: number;",
-        "  constructor(days: number) {",
-        "    this.overdueDays = days;",
-        "  }",
-        "  public needsReminder(): boolean {",
-        "    return this.overdueDays >= 3;",
-        "  }",
-        "}",
-        "const notice = new OverdueNotice(3);",
-        "notice.needsReminder();"
-      ],
-      "show": [0, 8, 9],
       "beats": [
         {
           "say": "返却が 3 日遅れた人への案内を作ります。",
-          "speech": "へんきゃくがみっかおくれたひとへのあんないをつくります。",
-          "part": {
-            "line": 9,
-            "text": "3"
-          }
+          "speech": "へんきゃくがみっかおくれたひとへのあんないをつくります。"
         },
         {
-          "say": "受け取った日数をクラスの中に入れます。",
-          "speech": "うけとったにっすうをクラスのなかにいれます。",
-          "type": [1, 2, 3, 4],
-          "focus": [3]
+          "say": "延滞の日数は、案内の中だけで使います。",
+          "speech": "えんたいのにっすうは、あんないのなかだけでつかいます。"
         },
         {
-          "say": "受付では連絡が必要かをメソッドに聞きます。",
-          "speech": "うけつけではれんらくがひつようかをメソッドにききます。",
-          "type": [10],
-          "focus": [10]
+          "say": "受付には、連絡が必要かどうかだけを渡したいと思います。",
+          "speech": "うけつけには、れんらくがひつようかどうかだけをわたしたいとおもいます。"
+        },
+        {
+          "say": "日数を外から読めないようにするには、どう書けばよいでしょうか。",
+          "speech": "にっすうをそとからよめないようにするには、どうかけばよいでしょうか。"
         }
       ]
     },
     {
       "id": "choose-public-boundary",
-      "kind": "code",
+      "kind": "motion",
       "role": "syntax",
       "title": "内側の日数と外への判定",
+      "motion": "local:notice-boundary",
       "sources": [
         {
           "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
@@ -87,36 +67,18 @@
           "quote": "アクセス修飾子は、フィールド、コンストラクタ、メソッドに宣言することができます。"
         }
       ],
-      "code": [
-        "class OverdueNotice {",
-        "  private overdueDays: number;",
-        "  constructor(days: number) {",
-        "    this.overdueDays = days;",
-        "  }",
-        "  public needsReminder(): boolean {",
-        "    return this.overdueDays >= 3;",
-        "  }",
-        "}",
-        "const notice = new OverdueNotice(3);",
-        "notice.needsReminder();"
-      ],
-      "show": true,
       "beats": [
         {
+          "say": "受け取った日数をクラスの中に入れます。",
+          "speech": "うけとったにっすうをクラスのなかにいれます。"
+        },
+        {
           "say": "日数を読む処理はクラスの中にあります。",
-          "speech": "にっすうをよむしょりはクラスのなかにあります。",
-          "part": {
-            "line": 6,
-            "text": "this.overdueDays"
-          }
+          "speech": "にっすうをよむしょりはクラスのなかにあります。"
         },
         {
           "say": "private の日数は、このクラスの中で使います。",
           "speech": "プライベートのにっすうは、このクラスのなかでつかいます。",
-          "part": {
-            "line": 1,
-            "text": "private"
-          },
           "term": {
             "text": "private",
             "ruby": "プライベート",
@@ -125,21 +87,20 @@
         },
         {
           "say": "public のメソッドは、外からも呼べます。",
-          "speech": "パブリックのメソッドは、そとからもよべます。",
-          "part": {
-            "line": 5,
-            "text": "public"
-          }
+          "speech": "パブリックのメソッドは、そとからもよべます。"
         },
         {
           "say": "使える範囲を指定する語をアクセス修飾子と呼びます。",
           "speech": "つかえるはんいをしていするごをアクセスしゅうしょくしとよびます。",
-          "focus": [1, 5],
           "term": {
             "text": "アクセス修飾子",
             "ruby": "アクセスしゅうしょくし",
             "note": "使える範囲を指定する語"
           }
+        },
+        {
+          "say": "受付では、連絡が必要かをメソッドに聞きます。",
+          "speech": "うけつけでは、れんらくがひつようかをメソッドにききます。"
         }
       ]
     },
@@ -420,6 +381,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "718c02d78f1a1c0e84b3d582a3e00aa97e8e5e02b456bad9f31888dd7f6926ad"
+    "sayHash": "a33585981578456bddf632d2a99b9854b97cfbeec565a495c3bc3f412fc79f4f"
   }
 }
