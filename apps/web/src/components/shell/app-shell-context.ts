@@ -52,6 +52,7 @@ export interface AppShellValue {
   highlightStage: { id: string; seq: number } | null;
   /** 管理者が受講者画面へ切り替えて、そのステージの詳細を開く。 */
   openStageAsLearner: (stageId: string) => void;
+  openArticleAsLearner: (articleId: string) => void;
 }
 
 export const AppShellContext = createContext<AppShellValue | null>(null);
