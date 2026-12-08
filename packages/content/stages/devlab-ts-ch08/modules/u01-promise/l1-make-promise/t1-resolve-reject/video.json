@@ -1,0 +1,328 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`Promise.resolve(\"月の本\")` を `const slip: Promise<string>` に入れ、`console.log(slip)` が `Promise { '月の本' }` と出て、文字列そのものではなく「届く約束」を持っていると確かめられる。続けて `Promise.reject(new Error(\"貸出中です\"))` に戻り値の型 `Promise<never>` を書き、値が届かない約束も作れる。",
+    "stuck": "題名を包む Promise の型と、成功したときに受け取る値の型を取り違えやすい。",
+    "points": [
+      "値を受け取る約束と、失敗の理由を受け取る約束を作り分ける。"
+    ],
+    "leaveOut": [
+      "待ち時間のある Promise の作成",
+      "catch の詳しい使い方"
+    ]
+  },
+  "summary": [
+    "Promise は処理の結果を受け取る約束です。",
+    "文字列を包むと Promise<string> になります。",
+    "Promise.reject は失敗の理由を包みます。"
+  ],
+  "scenes": [
+    {
+      "id": "pickup-counter",
+      "kind": "motion",
+      "title": "分館から本を取り寄せたい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous",
+          "quote": "ノンブロッキングでは処理を受けたあと即座に処理を返し、あとで別の方法で結果を伝えます。"
+        }
+      ],
+      "motion": "local:pickup-counter",
+      "beats": [
+        {
+          "say": "月の本は、ほかの分館にあります。"
+        },
+        {
+          "say": "届いたら受け取る約束を、先に手元に置きたいと思います。"
+        },
+        {
+          "say": "貸出中なら、その知らせも呼んだ側へ渡したいと思います。"
+        },
+        {
+          "say": "あとで結果を受け取る約束は、どう書けばよいでしょうか。"
+        },
+        {
+          "say": "窓口で先に取り寄せ票を受け取れば、届いたときに本を受け取れます。"
+        }
+      ]
+    },
+    {
+      "id": "resolve-slip",
+      "kind": "motion",
+      "title": "取り寄せ票をコードで作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-resolve-20261208",
+          "quote": "otherwise the returned promise will be fulfilled with the value."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "TypeScriptでPromiseの型を指定する場合はジェネリクスを伴いPromise<T>と書きます。TにはPromiseが履行された(fulfilled)ときに返す値の型を指定します。"
+        }
+      ],
+      "motion": "local:resolve-slip",
+      "beats": [
+        {
+          "say": "コードでは、取り寄せ票に当たるのが slip です。"
+        },
+        {
+          "say": "slip の型を、取り寄せ票に重ねます。"
+        },
+        {
+          "say": "処理の結果を受け取る約束を、Promise と呼びます。",
+          "term": {
+            "text": "Promise",
+            "ruby": "プロミス",
+            "note": "処理の結果を受け取る約束"
+          }
+        },
+        {
+          "say": "山かっこの string は、成功したときに受け取る値の型です。",
+          "speech": "山かっこのストリングは、成功したときに受け取る値の型です。"
+        },
+        {
+          "say": "ここでは Promise.resolve で、用意した題名を包みます。"
+        },
+        {
+          "say": "slip は、文字列を受け取る Promise です。"
+        }
+      ]
+    },
+    {
+      "id": "read-slip-quiz",
+      "kind": "code",
+      "title": "slip の型",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-resolve-20261208",
+          "quote": "otherwise the returned promise will be fulfilled with the value."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "TypeScriptでPromiseの型を指定する場合はジェネリクスを伴いPromise<T>と書きます。TにはPromiseが履行された(fulfilled)ときに返す値の型を指定します。"
+        }
+      ],
+      "role": "quiz",
+      "think": 6,
+      "code": [
+        "const slip = Promise.resolve(\"月の本\");",
+        "// A: string",
+        "// B: Promise<string>",
+        "// C: Promise<number>"
+      ],
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "この slip の型はどれでしょうか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-slip-answer",
+      "kind": "code",
+      "title": "slip の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-resolve-20261208",
+          "quote": "otherwise the returned promise will be fulfilled with the value."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "TypeScriptでPromiseの型を指定する場合はジェネリクスを伴いPromise<T>と書きます。TにはPromiseが履行された(fulfilled)ときに返す値の型を指定します。"
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const slip = Promise.resolve(\"月の本\");",
+        "// A: string",
+        "// B: Promise<string>",
+        "// C: Promise<number>"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "B のように、文字列を受け取る Promise です。",
+          "focus": [
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A の string は、約束が届ける題名の型です。",
+          "focus": [
+            1
+          ],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ],
+          "speech": "A のストリングは、約束が届ける題名の型です。"
+        },
+        {
+          "say": "C の number は、数を受け取るときに使う型です。",
+          "focus": [
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ],
+          "speech": "C のナンバーは、数を受け取るときに使う型です。"
+        }
+      ]
+    },
+    {
+      "id": "reject-slip",
+      "kind": "motion",
+      "title": "貸出中の知らせを包む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "const promise1: Promise<number> = Promise.reject(new Error()); const promise2: Promise<string> = promise1.catch((e) => e.message);"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-never",
+          "quote": "never型は「値を持たない」を意味するTypeScriptの特別な型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "Promise.prototype.catch()はPromiseが履行されている状態だと実行されません。"
+        }
+      ],
+      "motion": "local:reject-slip",
+      "beats": [
+        {
+          "say": "貸出中なら、Promise.reject に失敗の理由を渡します。"
+        },
+        {
+          "say": "never は、成功の値が届かないことを表します。",
+          "speech": "ネバーは、成功の値が届かないことを表します。"
+        },
+        {
+          "say": "この例の最後で失敗を受け取り、動作の確認だけをします。"
+        }
+      ]
+    },
+    {
+      "id": "choose-rejection-quiz",
+      "kind": "code",
+      "title": "貸出中の約束を作る書き方",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-reject-20261208",
+          "quote": "A Promise that is rejected with the given reason."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-resolve-20261208",
+          "quote": "otherwise the returned promise will be fulfilled with the value."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-never",
+          "quote": "never型は「値を持たない」を意味するTypeScriptの特別な型です。"
+        }
+      ],
+      "role": "quiz",
+      "think": 6,
+      "code": [
+        "const reason = new Error(\"貸出中です\");",
+        "// A: Promise.resolve(reason)",
+        "// B: reason",
+        "// C: Promise.reject(reason)"
+      ],
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "失敗の知らせを Promise に包むのは、どれでしょうか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-rejection-answer",
+      "kind": "code",
+      "title": "貸出中の約束を作る書き方の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-reject-20261208",
+          "quote": "A Promise that is rejected with the given reason."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-resolve-20261208",
+          "quote": "otherwise the returned promise will be fulfilled with the value."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-never",
+          "quote": "never型は「値を持たない」を意味するTypeScriptの特別な型です。"
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const reason = new Error(\"貸出中です\");",
+        "// A: Promise.resolve(reason)",
+        "// B: reason",
+        "// C: Promise.reject(reason)"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "C の Promise.reject が失敗の理由を包みます。",
+          "focus": [
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、エラーを成功したときの値として包みます。",
+          "focus": [
+            1
+          ],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、エラーの値を作るだけです。",
+          "focus": [
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

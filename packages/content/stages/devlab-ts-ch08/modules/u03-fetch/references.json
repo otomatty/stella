@@ -1,9 +1,23 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch08/u03-fetch@5",
-  "contentHash": "bcb36b69da1943689fb0b78e0b4c742f7b039f7be32e1d61f942886befe3b3c4",
+  "unitId": "devlab-ts-ch08/u03-fetch@6",
+  "contentHash": "9de388276b50ab3827686ba343d81b431b3e1f94da2b0c39e98d935411a0e7bd",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-response/t1-status-ok/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-api-fetch-20261208",
+        "SRC-mdn-api-response-status-20261208",
+        "SRC-mdn-api-response-ok-20261208",
+        "SRC-mdn-api-response-constructor-20261208",
+        "SRC-mdn-js-globalthis-20261208"
+      ],
+      "usedFor": "スライドと絵コンテで参照。fetch が Response を返すこと、404 のときの status と ok、練習用の差し替えの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q03/README.md",
       "environmentRef": "ts-test-02@1",
