@@ -22,6 +22,7 @@
     {
       "id": "q05-01-category-count",
       "title": "型 CategoryCount を、キーが Category、値が数値の Record として作る",
+      "after": "5-1-1",
       "style": [
         {
           "kind": "use",
@@ -33,6 +34,7 @@
     {
       "id": "q05-02-schedule",
       "title": "型 Schedule を、キーが Weekday、値が文字列の配列の Record として作る",
+      "after": "5-1-1",
       "style": [
         {
           "kind": "use",
@@ -43,79 +45,98 @@
     },
     {
       "id": "q05-03-empty-counts",
-      "title": "すべてのカテゴリが 0 の Record<Category, number> を返す"
+      "title": "すべてのカテゴリが 0 の Record<Category, number> を返す",
+      "after": "5-1-1"
     },
     {
       "id": "q05-04-count-categories",
-      "title": "カテゴリの配列から、それぞれの数を Record<Category, number> で返す"
+      "title": "カテゴリの配列から、それぞれの数を Record<Category, number> で返す",
+      "after": "5-1-2"
     },
     {
       "id": "q05-05-category-name",
-      "title": "定数 CATEGORY_NAMES を Record<Category, string> として宣言して export し、categoryName でその名前を返す"
+      "title": "定数 CATEGORY_NAMES を Record<Category, string> として宣言して export し、categoryName でその名前を返す",
+      "after": "5-1-1"
     },
     {
       "id": "q05-06-empty-schedule",
-      "title": "すべての曜日が空の配列の Record<Weekday, string[]> を返す"
+      "title": "すべての曜日が空の配列の Record<Weekday, string[]> を返す",
+      "after": "5-1-3"
     },
     {
       "id": "q05-07-add-event",
-      "title": "schedule の day に event を足した、新しい Record<Weekday, string[]> を返す"
+      "title": "schedule の day に event を足した、新しい Record<Weekday, string[]> を返す",
+      "after": "5-1-3"
     },
     {
       "id": "q05-08-busiest-day",
-      "title": "予定がいちばん多い曜日を返す"
+      "title": "予定がいちばん多い曜日を返す",
+      "after": "5-1-4"
     },
     {
       "id": "q05-09-top-scorer",
-      "title": "Record<string, number> の得点表から、最高得点の人を返す"
+      "title": "Record<string, number> の得点表から、最高得点の人を返す",
+      "after": "5-2-1"
     },
     {
       "id": "q05-10-invert-record",
-      "title": "Record<string, string> のキーと値を入れ替える"
+      "title": "Record<string, string> のキーと値を入れ替える",
+      "after": "5-2-1"
     },
     {
       "id": "q05-11-sum-record",
-      "title": "Record<string, number> の値の合計"
+      "title": "Record<string, number> の値の合計",
+      "after": "5-2-1"
     },
     {
       "id": "q05-12-map-record",
-      "title": "Record<string, number> のすべての値に fn を当てはめた、新しい Record を返す"
+      "title": "Record<string, number> のすべての値に fn を当てはめた、新しい Record を返す",
+      "after": "5-2-1"
     },
     {
       "id": "q05-13-filter-record",
-      "title": "値が min 以上のものだけを残した、新しい Record<string, number> を返す"
+      "title": "値が min 以上のものだけを残した、新しい Record<string, number> を返す",
+      "after": "5-2-1"
     },
     {
       "id": "q05-14-from-pairs",
-      "title": "[キー, 値] の配列から Record<string, number> を作る"
+      "title": "[キー, 値] の配列から Record<string, number> を作る",
+      "after": "5-2-1"
     },
     {
       "id": "q05-15-to-pairs",
-      "title": "Record<string, number> を [キー, 値] の配列にする"
+      "title": "Record<string, number> を [キー, 値] の配列にする",
+      "after": "5-2-1"
     },
     {
       "id": "q05-16-price-of",
-      "title": "価格表 Record<Category, number> から、category の価格を返す"
+      "title": "価格表 Record<Category, number> から、category の価格を返す",
+      "after": "5-1-1"
     },
     {
       "id": "q05-17-order-total",
-      "title": "価格表 Record<Category, number> と、注文 Partial<Record<Category, number>>から合計金額を返す"
+      "title": "価格表 Record<Category, number> と、注文 Partial<Record<Category, number>>から合計金額を返す",
+      "after": "5-2-2"
     },
     {
       "id": "q05-18-weekday-label",
-      "title": "定数 WEEKDAY_LABELS を Record<Weekday, string> として宣言して export し、weekdayLabel でその名前を返す"
+      "title": "定数 WEEKDAY_LABELS を Record<Weekday, string> として宣言して export し、weekdayLabel でその名前を返す",
+      "after": "5-1-1"
     },
     {
       "id": "q05-19-group-by-initial",
-      "title": "単語を最初の1文字ごとにまとめた Record<string, string[]> を返す"
+      "title": "単語を最初の1文字ごとにまとめた Record<string, string[]> を返す",
+      "after": "5-2-1"
     },
     {
       "id": "q05-20-count-letters",
-      "title": "文字ごとの出てきた回数を Record<string, number> で返す"
+      "title": "文字ごとの出てきた回数を Record<string, number> で返す",
+      "after": "5-2-1"
     },
     {
       "id": "q05-record",
-      "title": "Record（応用問題）"
+      "title": "Record（応用問題）",
+      "after": "5-2-2"
     }
   ],
   "submit": {
@@ -125,7 +146,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-type-reuse-utility-types-record"
   ],

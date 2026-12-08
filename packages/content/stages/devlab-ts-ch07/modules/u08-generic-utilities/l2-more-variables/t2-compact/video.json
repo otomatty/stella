@@ -1,0 +1,283 @@
+{
+  "schema": 2,
+  "summary": [
+    "Boolean を渡しても、型から null は消えない",
+    "判定の戻り値の型に、item is T と書く",
+    "item is T があると、戻り値は T の配列になる"
+  ],
+  "brief": {
+    "goal": "present<T>(items: readonly (T | null | undefined)[]): T[] で filter((item): item is T => …) と書き、[moon, null, star] から Book[] を受け取れる。",
+    "stuck": "filter(Boolean) で値から null を除いても、結果の型には null が残り、T の配列として返せない。",
+    "points": [
+      "判定の戻り値の型に item is T と書くと、null を除いた結果を T の配列として返せます。"
+    ],
+    "leaveOut": [
+      "判定を型述語なしで書いたときの型の推論",
+      "Boolean が 0 や空文字も除くこと",
+      "型述語の定義の詳しい説明"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "stocktake-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "空欄の混じった一覧",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "undefinedとnullは大きなくくりで「値がない」ことを意味する点は共通しています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "filter() は Array インスタンスのメソッドで、指定された配列の中から指定された関数で実装されているテストに合格した要素だけを抽出したシャローコピーを作成します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "棚卸しの一覧に、三つの欄があります。"
+        },
+        {
+          "say": "二つの欄には本があり、真ん中の欄は空欄です。"
+        },
+        {
+          "say": "空欄を除いて、本だけの一覧として扱いたいと思います。"
+        },
+        {
+          "say": "空欄を除いたことを、戻り値の型にも反映するには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:stocktake-story"
+    },
+    {
+      "id": "boolean-wrong",
+      "kind": "motion",
+      "role": "example",
+      "title": "null が型に残る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "このように型述語を持つ型ガード関数は制御フローにおいて静的に型の絞り込みを行うことができますが、単にboolean型を返すという注釈がなされた関数ではそのように型の絞り込みができません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-boolean-20261207",
+          "quote": "論理値でない値を論理値に変換するには、Boolean を関数として使用するか、二重否定演算子を使用します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "本の一覧に filter を使い、判定に Boolean を渡してみます。",
+          "speech": "本の一覧にフィルターを使い、判定にブーリアンを渡してみます。"
+        },
+        {
+          "say": "Boolean は、真か偽を返すだけなので、型には null が残ります。",
+          "speech": "ブーリアンは、真か偽を返すだけなので、型には null が残ります。"
+        },
+        {
+          "say": "null が残る配列は、T の配列として返せません。"
+        }
+      ],
+      "motion": "local:boolean-wrong"
+    },
+    {
+      "id": "predicate-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "型述語で絞り込む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "checking whether something == null actually not only checks whether it is specifically the value null - it also checks whether it’s potentially undefined."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "You may use the type guard isFish to filter an array of Fish | Bird and obtain an array of Fish:"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、棚卸しの一覧は引数 items です。"
+        },
+        {
+          "say": "空欄でない本だけを残す判定を、filter に渡します。",
+          "speech": "空欄でない本だけを残す判定を、フィルターに渡します。"
+        },
+        {
+          "say": "判定の戻り値の型に、item is T と書きます。",
+          "speech": "判定の戻り値の型に、item イズ T と書きます。"
+        },
+        {
+          "say": "真を返した item は、T の型として扱われます。"
+        },
+        {
+          "say": "だから、戻り値は T の配列になります。"
+        }
+      ],
+      "motion": "local:predicate-how"
+    },
+    {
+      "id": "present-call",
+      "kind": "motion",
+      "role": "apply",
+      "title": "本だけの配列を受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。型引数推論(type argument inference)と言われます。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "You may use the type guard isFish to filter an array of Fish | Bird and obtain an array of Fish:"
+        },
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "filter() は Array インスタンスのメソッドで、指定された配列の中から指定された関数で実装されているテストに合格した要素だけを抽出したシャローコピーを作成します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "空欄の混じった一覧を、present に渡します。",
+          "speech": "空欄の混じった一覧を、プレゼントに渡します。"
+        },
+        {
+          "say": "型引数を書かなくても、T は Book になります。"
+        },
+        {
+          "say": "空欄が除かれて、本が二冊だけ残ります。"
+        },
+        {
+          "say": "戻り値は Book の配列なので、そのまま本として扱えます。"
+        }
+      ],
+      "motion": "local:present-call"
+    },
+    {
+      "id": "choose-predicate-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "型の絞り込みを選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "このように型述語を持つ型ガード関数は制御フローにおいて静的に型の絞り込みを行うことができますが、単にboolean型を返すという注釈がなされた関数ではそのように型の絞り込みができません。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "You may use the type guard isFish to filter an array of Fish | Bird and obtain an array of Fish:"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "空欄を除いて、型も T の配列にするのは、どの書き方でしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ],
+      "code": [
+        "function present<T>(items: readonly (T | null | undefined)[]): T[] {",
+        "  // A",
+        "  return items.filter(Boolean);",
+        "  // B",
+        "  return items.filter((item): boolean => item != null);",
+        "  // C",
+        "  return items.filter((item): item is T => item != null);",
+        "}"
+      ],
+      "show": [0, 7],
+      "think": 5
+    },
+    {
+      "id": "choose-predicate-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "型の絞り込みの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "このように型述語を持つ型ガード関数は制御フローにおいて静的に型の絞り込みを行うことができますが、単にboolean型を返すという注釈がなされた関数ではそのように型の絞り込みができません。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-narrowing-20261130",
+          "quote": "You may use the type guard isFish to filter an array of Fish | Bird and obtain an array of Fish:"
+        },
+        {
+          "ref": "SRC-mdn-js-boolean-20261207",
+          "quote": "論理値でない値を論理値に変換するには、Boolean を関数として使用するか、二重否定演算子を使用します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、真か偽を返すだけなので、型は絞れません。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、戻り値の型を boolean と書くので、型を絞り込めません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、item is T と書くので、T の配列になります。",
+          "speech": "C は、item イズ T と書くので、T の配列になります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "code": [
+        "function present<T>(items: readonly (T | null | undefined)[]): T[] {",
+        "  // A",
+        "  return items.filter(Boolean);",
+        "  // B",
+        "  return items.filter((item): boolean => item != null);",
+        "  // C",
+        "  return items.filter((item): item is T => item != null);",
+        "}"
+      ],
+      "show": true
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "b74f670fc09df0bbb312518f720bbefdd784470d68cdd6992ef9f653578c403d"
+  }
+}

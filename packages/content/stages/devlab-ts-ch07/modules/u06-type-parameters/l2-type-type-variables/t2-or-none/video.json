@@ -1,0 +1,256 @@
+{
+  "schema": 2,
+  "summary": [
+    "ある型か null を、名前を付けてまとめます。",
+    "型引数に number を渡すと、number か null の型になります。",
+    "null のときは、代わりの数を使います。"
+  ],
+  "brief": {
+    "goal": "type OrNone<T> = T | null と書き、pagesOr(pages: OrNone<number>, fallback: number): number で null のときに 100 を返せる。",
+    "stuck": "数か null、文字列か null と、ある型か null を型ごとに書き直してしまい、型変数つきの名前でまとめられると気づきにくい。",
+    "points": [
+      "type OrNone<T> = T | null と書くと、型引数を変えて、ある型か null を表す型を何度も使えます。"
+    ],
+    "leaveOut": ["T[] を返す形", "型引数の制約", "?? の細かい規則", "null と undefined の使い分け"]
+  },
+  "scenes": [
+    {
+      "id": "pages-unknown",
+      "kind": "motion",
+      "role": "example",
+      "title": "ページ数が分からない本",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-undefined-vs-null",
+          "quote": "nullは「代入すべき値が存在しないため、値がない」という微妙な違いです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは同じ型を再利用したいときに使うと便利です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "TypeScriptでは、型に名前をつけられます。名前のついた型を型エイリアス(タイプエイリアス; type alias)と呼びます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "蔵書には、ページ数の分かる本があります。"
+        },
+        {
+          "say": "ページ数が分からない本も、あります。"
+        },
+        {
+          "say": "分からない本のページ数は、null で表します。"
+        },
+        {
+          "say": "分からないときは、代わりの数を使いたいと思います。"
+        },
+        {
+          "say": "ある型か null を何度も書かずにまとめるには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:pages-unknown-story"
+    },
+    {
+      "id": "or-none-type",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "型変数つきの型に名前を付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型変数(type variables)は、もうひとつの便利な入れ物です。ただし、入れられるのは「値」ではなく「型」という違いがあります。"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "type OrNull<Type> = Type | null;"
+        },
+        {
+          "ref": "SRC-typescriptlang-handbook-object-types-20261205",
+          "quote": "Later on, when we refer to Box, we have to give a type argument in place of Type."
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、ある型か null に、OrNone と名前を付けます。",
+          "speech": "コードでは、ある型かヌルに、オアナンと名前を付けます。"
+        },
+        {
+          "say": "名前の後ろの T が、型変数です。",
+          "speech": "名前の後ろのティーが、かたへんすうです。"
+        },
+        {
+          "say": "ページ数なら、型引数に number を渡します。",
+          "speech": "ページ数なら、かたひきすうにナンバーを渡します。"
+        },
+        {
+          "say": "すると、number か null の型になります。"
+        },
+        {
+          "say": "副題には、string を渡します。"
+        },
+        {
+          "say": "string か null の型になります。"
+        }
+      ],
+      "motion": "local:or-none-type"
+    },
+    {
+      "id": "or-none-use",
+      "kind": "motion",
+      "role": "apply",
+      "title": "代わりの数を返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "型エイリアスは、stringなどのビルトインの型と同様に、変数や引数、戻り値の型注釈などで使えます。"
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        }
+      ],
+      "beats": [
+        {
+          "say": "この型を、ページ数の引数 pages に使います。",
+          "speech": "この型を、ページ数の引数ページズに使います。"
+        },
+        {
+          "say": "null のときの代わりの数は、引数 fallback です。",
+          "speech": "ヌルのときの代わりの数は、引数フォールバックです。"
+        },
+        {
+          "say": "この書き方は、左が null のとき、右の fallback を返します。",
+          "speech": "この書き方は、左がヌルのとき、右のフォールバックを返します。"
+        },
+        {
+          "say": "ページ数が分かる本は、320 がそのまま返ります。",
+          "speech": "ページ数が分かる本は、さんびゃくにじゅうがそのまま返ります。"
+        },
+        {
+          "say": "分からない本は、null を渡すと、100 が返ります。",
+          "speech": "分からない本は、ヌルを渡すと、ひゃくが返ります。"
+        }
+      ],
+      "motion": "local:or-none-use"
+    },
+    {
+      "id": "choose-or-none-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "null を入れられる型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "type NumberOrNull = number | null;"
+        }
+      ],
+      "code": [
+        "type OrNone<T> = T | null;",
+        "// ページ数が分からない本は、null を入れたい",
+        "// A",
+        "let pages: number = null;",
+        "// B",
+        "let pages: OrNone<number> = null;",
+        "// C",
+        "let pages: OrNone = null;"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "分からない本の pages に null を入れられる型は、どれでしょうか。",
+          "speech": "分からない本のページズにヌルを入れられる型は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-or-none-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "null を入れられる型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-tsconfig-strictnullchecks",
+          "quote": "strictNullChecksがtrueの場合、非null型へのnullの代入、非undefined型へのundefinedの代入それぞれがコンパイルエラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-type-alias",
+          "quote": "type NumberOrNull = number | null;"
+        }
+      ],
+      "code": [
+        "type OrNone<T> = T | null;",
+        "// ページ数が分からない本は、null を入れたい",
+        "// A",
+        "let pages: number = null;",
+        "// B",
+        "let pages: OrNone<number> = null;",
+        "// C",
+        "let pages: OrNone = null;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は number だけで、null を入れるとコンパイルエラーになります。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、number を渡すので、number か null の型です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、OrNone に型を渡していません。",
+          "speech": "シーは、オアナンに型を渡していません。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "41ca23698be0fc77ef34c263083b8e4efcd7dd0e39a8d351a82d6909c44fe9b9"
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "schema": 2,
+  "summary": [
+    "extends で、型変数 T を文字列か数値に限ります",
+    "value と fallback と戻り値を、同じ T にします",
+    "文字列に限った K は、Record のキーにも使えます"
+  ],
+  "brief": {
+    "goal": "valueOr<T extends string | number>(value: T | undefined, fallback: T): T で valueOr(book.author, \"不明\") を string、valueOr(book.pages, 0) を number として返せる。",
+    "stuck": "T を制約なしにすると、文字列でも数値でもない値まで渡せる。string だけに限ると 0 を渡せない。string | number と書くと文字列か数値のどちらかに限れることに気づきにくい。",
+    "points": ["型引数の制約にユニオン型を書くと、型引数を文字列か数値のどちらかに限れます。"],
+    "leaveOut": [
+      "オーバーロード",
+      "型を絞り込む処理 (typeof での分岐)",
+      "リテラル型の推論",
+      "K extends keyof T"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "library-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "空の欄に代わりの値を使いたい",
+      "motion": "local:library-intro",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室の本に、著者とページ数の欄があります。"
+        },
+        {
+          "say": "どちらも、空のことがあります。",
+          "speech": "どちらも、からのことがあります。"
+        },
+        {
+          "say": "著者が空なら不明、ページ数が空なら 0 を代わりに使いたいと思います。",
+          "speech": "著者がからならふめい、ページ数がからならゼロを、代わりに使いたいと思います。"
+        },
+        {
+          "say": "文字列か数値のどちらかに限った型引数は、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "union-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "ユニオン型で限る",
+      "motion": "local:union-how",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "関数の引数の型や戻り値の型として書かれたTは型変数を参照しています。"
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、型変数 T の後ろに、extends を書きます。"
+        },
+        {
+          "say": "string と number を、パイプ記号でつなぎます。"
+        },
+        {
+          "say": "T には、文字列か数値のどちらかの型だけが入ります。"
+        },
+        {
+          "say": "引数 value は、T か undefined です。",
+          "speech": "引数バリューは、ティーかアンディファインドです。"
+        },
+        {
+          "say": "引数 fallback は、同じ T です。",
+          "speech": "引数フォールバックは、同じティーです。"
+        },
+        {
+          "say": "戻り値も、同じ T です。"
+        },
+        {
+          "say": "value が undefined のときは、fallback を返します。",
+          "speech": "バリューがアンディファインドのときは、フォールバックを返します。"
+        }
+      ]
+    },
+    {
+      "id": "union-call",
+      "kind": "motion",
+      "role": "apply",
+      "title": "著者とページ数に使う",
+      "motion": "local:union-call",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "関数の引数の型や戻り値の型として書かれたTは型変数を参照しています。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "引数 value には、本の著者を渡します。",
+          "speech": "引数バリューには、本の著者を渡します。"
+        },
+        {
+          "say": "代わりの値には、文字列の不明を渡します。",
+          "speech": "代わりの値には、文字列のふめいを渡します。"
+        },
+        {
+          "say": "文字列を渡したので、T は string になります。"
+        },
+        {
+          "say": "戻り値も T なので、string です。"
+        },
+        {
+          "say": "ページ数も同じ形で、T は number になります。"
+        },
+        {
+          "say": "戻り値も、number です。"
+        }
+      ]
+    },
+    {
+      "id": "key-record",
+      "kind": "motion",
+      "role": "note",
+      "title": "K を Record で使う",
+      "motion": "local:key-record",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Keysに代入できる型は、string、number、symbolとそれぞれのリテラル型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "型変数を文字列に限ると、Record のキーに使えます。"
+        },
+        {
+          "say": "Record は、キーが K、値が number のオブジェクトの型です。"
+        },
+        {
+          "say": "Partial で包むと、すべての項目がオプションになります。"
+        },
+        {
+          "say": "K を小説と詩にすると、小説だけを持つ値も作れます。"
+        }
+      ]
+    },
+    {
+      "id": "choose-union-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "文字列も数値も渡せる関数を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        }
+      ],
+      "code": [
+        "// 文字列と数値の両方を渡して呼ぶ関数です",
+        "// A",
+        "function valueOr<T extends string>(value: T | undefined, fallback: T)",
+        "// B",
+        "function valueOr<T extends string | number>(value: T | undefined, fallback: T)",
+        "// C",
+        "function valueOr<T extends number>(value: T | undefined, fallback: T)"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "文字列も数値も渡せる関数は、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-union-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "文字列も数値も渡せる関数の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "ユニオン型の型注釈は、2つ以上の型をパイプ記号(|)で繋げて書きます。"
+        }
+      ],
+      "code": [
+        "// 文字列と数値の両方を渡して呼ぶ関数です",
+        "// A",
+        "function valueOr<T extends string>(value: T | undefined, fallback: T)",
+        "// B",
+        "function valueOr<T extends string | number>(value: T | undefined, fallback: T)",
+        "// C",
+        "function valueOr<T extends number>(value: T | undefined, fallback: T)"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、T が文字列に限られるので、数値を渡せません。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、T が文字列か数値に限られるので、どちらも渡せます。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、T が数値に限られるので、文字列を渡せません。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "050554d0123f2cde545cf00f4b27238d9224c6830011031ca6406ce65f09c21e"
+  }
+}

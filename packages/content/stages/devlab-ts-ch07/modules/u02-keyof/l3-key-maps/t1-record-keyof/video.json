@@ -1,0 +1,252 @@
+{
+  "schema": 2,
+  "summary": [
+    "Record は項目ごとに値を持つ型を作る",
+    "keyof Book で項目の名前を渡す",
+    "ユーティリティ型は型を作る型"
+  ],
+  "brief": {
+    "goal": "const LABELS: Record<keyof Book, string> に 4 つの項目名と見出しを書き、LABELS.pages から \"ページ数\" を読める。",
+    "stuck": "項目ごとに値を持つオブジェクトの型を、項目名を 1 つずつ書き並べずに作る方法が分からない。",
+    "points": [
+      "Record<keyof Book, string> と書くと、本の項目ごとに文字列を 1 つ持つオブジェクトの型を作れます。"
+    ],
+    "leaveOut": [
+      "項目が欠けたときのエラー",
+      "Record<string, 型> のキー",
+      "Partial などのほかのユーティリティ型"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "book-label-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "どの項目にも見出しを付けたい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "図書室の本には、番号と題名と著者とページ数の四つの項目があります。"
+        },
+        {
+          "say": "一覧に出すときは、どの項目にも日本語の見出しを付けたいと思います。"
+        },
+        {
+          "say": "項目ごとに見出しを一つずつ持つ型は、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:book-label-story"
+    },
+    {
+      "id": "record-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "Record で見出しの型を作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Keysに代入できる型は、string、number、symbolとそれぞれのリテラル型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、本の型は Book です。"
+        },
+        {
+          "say": "見出しをまとめる定数が、LABELS です。",
+          "speech": "見出しをまとめる定数が、ラベルズです。"
+        },
+        {
+          "say": "型は、Record に二つの型を渡して書きます。"
+        },
+        {
+          "say": "一つ目は、項目の名前を表す keyof Book です。"
+        },
+        {
+          "say": "二つ目は、値の型を表す string です。"
+        },
+        {
+          "say": "Record は、項目の名前と値の型を渡して、オブジェクトの型を作ります。",
+          "term": {
+            "text": "Record",
+            "note": "項目ごとに値を持つ型"
+          }
+        }
+      ],
+      "motion": "local:record-how"
+    },
+    {
+      "id": "record-read",
+      "kind": "motion",
+      "role": "explain",
+      "title": "pages を読んで確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "キーが限定されているため、存在しないキーへのアクセスはコンパイルエラーになるからです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "LABELS の pages を読んでみます。",
+          "speech": "ラベルズのページズを読んでみます。"
+        },
+        {
+          "say": "読めるのは、pages に付けた見出しです。",
+          "speech": "読めるのは、ページズに付けた見出しです。"
+        },
+        {
+          "say": "LABELS.pages の値は、ページ数です。",
+          "speech": "ラベルズのページズの値は、ページ数です。"
+        },
+        {
+          "say": "ほかの三つの項目も、同じように見出しを読めます。"
+        },
+        {
+          "say": "項目が欠けるとどうなるかは、あとで詳しく見ます。"
+        },
+        {
+          "say": "Record のように、型を作る型を、ユーティリティ型と呼びます。",
+          "term": {
+            "text": "ユーティリティ型",
+            "ruby": "ユーティリティがた",
+            "note": "Record などの型"
+          }
+        }
+      ],
+      "motion": "local:record-read"
+    },
+    {
+      "id": "choose-record-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "見出しの型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Keysに代入できる型は、string、number、symbolとそれぞれのリテラル型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; author: string; pages: number };",
+        "// どの項目にも文字列の見出しを 1 つずつ持つ型",
+        "// A",
+        "type Labels = Record<Book, string>;",
+        "// B",
+        "type Labels = Record<string, string>;",
+        "// C",
+        "type Labels = Record<keyof Book, string>;"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "本の項目ごとに文字列の見出しを持つ型は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-record-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "見出しの型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Keysに代入できる型は、string、number、symbolとそれぞれのリテラル型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "存在しないキーにアクセスしても、キーが必ずあるかのようにあつかわれるためです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; author: string; pages: number };",
+        "// どの項目にも文字列の見出しを 1 つずつ持つ型",
+        "// A",
+        "type Labels = Record<Book, string>;",
+        "// B",
+        "type Labels = Record<string, string>;",
+        "// C",
+        "type Labels = Record<keyof Book, string>;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、Book そのものを項目の名前として渡しています。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、本にない名前の項目も読めてしまう型です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、本の項目名ごとに文字列を持つ型です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "5312e6f387bcf11f20441d0ef720217540bcc5d8589cb399404e0bbc7f349457"
+  }
+}

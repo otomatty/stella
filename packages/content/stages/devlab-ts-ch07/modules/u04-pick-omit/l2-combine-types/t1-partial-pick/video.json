@@ -1,0 +1,237 @@
+{
+  "schema": 2,
+  "summary": [
+    "Pick で、必要な項目だけを取り出す",
+    "取り出した項目を、Partial で包む",
+    "渡した項目だけが、元の値を上書きする"
+  ],
+  "brief": {
+    "goal": "`Partial<Pick<Member, \"fullName\" | \"mail\">>` で、氏名とメールだけを、どちらも省略できる更新用の値として受け取れる。",
+    "stuck": "`Pick` だけでは取り出した項目が必須のまま、`Partial` だけでは更新できない項目まで省略できる型になる。",
+    "points": [
+      "`Pick` で取り出した項目を `Partial` で包むと、その項目だけを省略できる型になります。"
+    ],
+    "leaveOut": ["項目を足す交差型", "Omit との組み合わせ", "Pick と Partial の実装 (マップ型)"]
+  },
+  "scenes": [
+    {
+      "id": "member-edit-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "氏名とメールを更新したい",
+      "motion": "local:member-edit-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "Pick<T, Keys>は、型TからKeysに指定したキーだけを含むオブジェクトの型を返すユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "特定の引数だけ値を指定することもできます。findUsers({ age: 22 })がその例です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、会員の情報があります。",
+          "speech": "受付の机に、会員のじょうほうがあります。"
+        },
+        {
+          "say": "更新できるのは、氏名とメールだけです。"
+        },
+        {
+          "say": "変えたいほうだけを書いて、更新したいと思います。"
+        },
+        {
+          "say": "取り出した項目を、さらに省略できるようにするには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "pick-then-partial",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "取り出して省略可能に",
+      "motion": "local:pick-then-partial",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "型引数Tにはオブジェクトの型を渡します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "type FindUsersArgs = Partial<User>;"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、会員の情報は Member 型です。",
+          "speech": "コードでは、会員のじょうほうはメンバー型です。"
+        },
+        {
+          "say": "氏名とメールだけを、Pick で取り出します。"
+        },
+        {
+          "say": "取り出した項目を、Partial で包みます。"
+        },
+        {
+          "say": "氏名にもメールにも、省略できる印が付きます。"
+        },
+        {
+          "say": "この型に、名前 Edit を付けます。",
+          "speech": "この型に、名前エディットを付けます。"
+        }
+      ]
+    },
+    {
+      "id": "edit-check",
+      "kind": "motion",
+      "role": "apply",
+      "title": "メールだけを渡して確かめる",
+      "motion": "local:edit-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "呼ぶときは、変えたいメールだけを渡します。"
+        },
+        {
+          "say": "氏名を書かなくても、型検査は通ります。"
+        },
+        {
+          "say": "関数の中では、会員の値の上に、渡した項目を重ねます。"
+        },
+        {
+          "say": "氏名はそのまま、メールだけが新しくなりました。"
+        }
+      ]
+    },
+    {
+      "id": "choose-edit-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "省略できる更新用の型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "Pick<T, Keys>は、型TからKeysに指定したキーだけを含むオブジェクトの型を返すユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        }
+      ],
+      "code": [
+        "type Member = { id: number; fullName: string; mail: string;",
+        "  pin: string; phone: string; joinedOn: string };",
+        "// A",
+        "type Edit = Pick<Member, \"fullName\" | \"mail\">;",
+        "// B",
+        "type Edit = Partial<Member>;",
+        "// C",
+        "type Edit = Partial<Pick<Member, \"fullName\" | \"mail\">>;"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "氏名とメールだけを、どちらも省略できる型は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-edit-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "省略できる更新用の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "Pick<T, Keys>は、型TからKeysに指定したキーだけを含むオブジェクトの型を返すユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        }
+      ],
+      "code": [
+        "type Member = { id: number; fullName: string; mail: string;",
+        "  pin: string; phone: string; joinedOn: string };",
+        "// A",
+        "type Edit = Pick<Member, \"fullName\" | \"mail\">;",
+        "// B",
+        "type Edit = Partial<Member>;",
+        "// C",
+        "type Edit = Partial<Pick<Member, \"fullName\" | \"mail\">>;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、取り出すだけなので、メールだけを渡すとコンパイルエラーになります。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、全項目が省略できるので、id や pin まで渡せます。",
+          "speech": "ビーは、全項目が省略できるので、アイディーやピンまで渡せます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、取り出した氏名とメールだけを、省略できる型にします。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "408b6bfadb4a7f70c50e64a038eb48209daf4136e7fcbe00db1d0fe6e513d6de"
+  }
+}

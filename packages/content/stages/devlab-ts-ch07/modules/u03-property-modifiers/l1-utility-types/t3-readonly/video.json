@@ -1,0 +1,290 @@
+{
+  "schema": 2,
+  "summary": [
+    "Readonly は、すべての項目を読み取り専用にする",
+    "読み取り専用の項目への代入は、コンパイルエラーになる",
+    "新しいカードは、スプレッド構文で作って返す"
+  ],
+  "brief": {
+    "goal": "renew(card: Readonly<LoanCard>) の中で card.days = 21 と書くとエラーになり、{ ...card, days: 21 } で新しいカードを返せる。",
+    "stuck": "引数の型を LoanCard のままにして受け取ったカードの days を書き換えると、呼び出し元の元のカードまで変わる。",
+    "points": ["Readonly<T> を引数の型に使うと、T の項目への代入がコンパイルエラーになります。"],
+    "leaveOut": [
+      "Object.freeze (実行時に止める書き方)",
+      "入れ子のオブジェクトまでは読み取り専用にならないこと",
+      "readonly を 1 項目ずつ書く書き方"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "loan-card-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "期間を延ばしたい",
+      "motion": "local:loan-card-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-readonly",
+          "quote": "Readonly<T>は、オブジェクトの型Tのプロパティをすべて読み取り専用にするユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室には、貸出カードがあります。"
+        },
+        {
+          "say": "カードには、借りた本と貸出の期間が書いてあります。"
+        },
+        {
+          "say": "期間を延ばした新しいカードを返し、元のカードは残したいと思います。"
+        },
+        {
+          "say": "受け取った値の書き換えを、型で防ぐにはどう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "renew-wrong",
+      "kind": "motion",
+      "role": "example",
+      "title": "元まで変わる書き方",
+      "motion": "local:renew-wrong",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "共有されたオブジェクトのプロパティを変更すると他の変数にも影響します。この仕様は関数の引数も同様です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-pass-by-value",
+          "quote": "その変数を別の変数に代入したとき、オブジェクトがコピーされて新たなオブジェクトが作られるのではなく、異なる変数から同じオブジェクトを参照します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "読み取り専用にしたいプロパティにはreadonly修飾子をつけます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、貸出カードは LoanCard 型の loan です。",
+          "speech": "コードでは、貸出カードはローンカード型のローンです。"
+        },
+        {
+          "say": "renew は、LoanCard 型の card で loan を受け取ります。",
+          "speech": "リニューは、ローンカード型のカードで、ローンを受け取ります。"
+        },
+        {
+          "say": "card の days に、21 を代入します。",
+          "speech": "カードのデイズに、にじゅういちを代入します。"
+        },
+        {
+          "say": "表示すると、元の loan の days も 21 です。",
+          "speech": "表示すると、元のローンのデイズも、にじゅういちです。"
+        },
+        {
+          "say": "LoanCard には、書き換えを止める印がありません。",
+          "speech": "ローンカードには、書き換えを止めるしるしがありません。"
+        }
+      ]
+    },
+    {
+      "id": "readonly-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "Readonly で包む",
+      "motion": "local:readonly-how",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-readonly",
+          "quote": "Readonly<T>は、オブジェクトの型Tのプロパティをすべて読み取り専用にするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-readonly",
+          "quote": "型引数Tにはオブジェクトの型を代入します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "読み取り専用のプロパティに値を代入しようとすると、TypeScriptコンパイラーが代入不可の旨を警告するようになります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、貸出カードの型は LoanCard です。",
+          "speech": "コードでは、貸出カードの型は、ローンカードです。"
+        },
+        {
+          "say": "引数の型を、LoanCard を Readonly で包んだ型にします。",
+          "speech": "引数の型を、ローンカードをリードオンリーで包んだ型にします。"
+        },
+        {
+          "say": "card の days に代入すると、コンパイルエラーになります。",
+          "speech": "カードのデイズに代入すると、コンパイルエラーになります。"
+        },
+        {
+          "say": "Readonly は、すべての項目を読み取り専用にする型です。",
+          "term": {
+            "text": "Readonly",
+            "ruby": "リードオンリー",
+            "note": "全項目が読み取り専用"
+          }
+        }
+      ]
+    },
+    {
+      "id": "renew-fix",
+      "kind": "motion",
+      "role": "apply",
+      "title": "新しいカードを返す",
+      "motion": "local:renew-fix",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "あるオブジェクトにプロパティを追加して新しいオブジェクトを作成する場合に、スプレッド構文を使用すると簡潔に書けます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "書き換えをやめて、新しいカードを返します。"
+        },
+        {
+          "say": "スプレッド構文で、card の項目を写します。",
+          "speech": "スプレッド構文で、カードの項目をうつします。"
+        },
+        {
+          "say": "days だけを、21 にします。",
+          "speech": "デイズだけを、にじゅういちにします。"
+        },
+        {
+          "say": "表示すると、元のカードは 14 日のままです。",
+          "speech": "表示すると、元のカードは、じゅうよんにちのままです。"
+        }
+      ]
+    },
+    {
+      "id": "choose-readonly-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "代入を止める型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-readonly",
+          "quote": "Readonly<T>は、オブジェクトの型Tのプロパティをすべて読み取り専用にするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "読み取り専用のプロパティに値を代入しようとすると、TypeScriptコンパイラーが代入不可の旨を警告するようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        }
+      ],
+      "code": [
+        "type LoanCard = { title: string; days: number };",
+        "// card.days = 21 をエラーにしたい",
+        "// A",
+        "function renew(card: LoanCard) {",
+        "// B",
+        "function renew(card: Partial<LoanCard>) {",
+        "// C",
+        "function renew(card: Readonly<LoanCard>) {"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "card.days への代入を、エラーにできる型は、どれでしょうか。",
+          "speech": "カードのデイズへの代入を、エラーにできる型は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-readonly-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "代入を止める型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-readonly",
+          "quote": "Readonly<T>は、オブジェクトの型Tのプロパティをすべて読み取り専用にするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "読み取り専用にしたいプロパティにはreadonly修飾子をつけます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "obj.foo = 2; // コンパイルエラーになる"
+        }
+      ],
+      "code": [
+        "type LoanCard = { title: string; days: number };",
+        "// card.days = 21 をエラーにしたい",
+        "// A",
+        "function renew(card: LoanCard) {",
+        "// B",
+        "function renew(card: Partial<LoanCard>) {",
+        "// C",
+        "function renew(card: Readonly<LoanCard>) {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、LoanCard のままなので、代入できます。",
+          "speech": "エーは、ローンカードのままなので、代入できます。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、項目を省略できるだけで、代入は止まりません。",
+          "speech": "ビーは、項目を省略できるだけで、代入は止まりません。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、すべての項目を読み取り専用にした型です。",
+          "speech": "シーは、すべての項目を読み取り専用にした型です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "5e39e9a8ee789224454b3dc939dd076284d55040145a40c57a9a19782d72e4b6"
+  }
+}

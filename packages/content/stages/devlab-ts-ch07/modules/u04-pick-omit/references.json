@@ -1,9 +1,105 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch07/u04-pick-omit@6",
-  "contentHash": "535292afb2297e296f5c5c5c42d9361167122bffbfd442b9d181f98ccdc916b5",
+  "unitId": "devlab-ts-ch07/u04-pick-omit@7",
+  "contentHash": "427d8a8745446a7a190efd13b7809b44b5df6b1456407fe0f787fc014150c35d",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-pick-omit/t1-pick/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-pick",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-object-literal"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Pick<Member, ...> で必要な項目だけを取り出した型を作り、その型で値を返す書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-pick-omit/t2-omit/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-omit",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-structural-subtyping",
+        "SRC-typescriptbook-values-types-variables-object-object-literal"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Omit<Member, \"pin\"> は型だけを変え、値から項目を除くには残す項目を 1 つずつ書く、という根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-pick-omit/t3-restore-omitted/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-omit",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Omit で除いた項目を、スプレッド構文で写した値に書き足して元の型に戻す書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-pick-omit/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-pick",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-type-reuse-utility-types-omit",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-object-shorthand-property-names"
+      ],
+      "usedFor": "Pick の取り出し、Omit が値を変えないこと、除いた項目を足して戻す書き方を確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-combine-types/t1-partial-pick/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-partial",
+        "SRC-typescriptbook-type-reuse-utility-types-pick",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-object-optional-property",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Partial<Pick<Member, ...>> で、取り出した項目だけを省略できる更新用の型にする書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-combine-types/t2-intersection-add/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-values-types-variables-intersection",
+        "SRC-typescriptbook-type-reuse-utility-types-pick",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-object-literal",
+        "SRC-typescriptbook-values-types-variables-union"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Pick で取り出した型の後ろに & で項目を足す書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-combine-types/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-partial",
+        "SRC-typescriptbook-type-reuse-utility-types-pick",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-intersection",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects"
+      ],
+      "usedFor": "Partial<Pick<…>> で更新できる項目を絞る書き方と、& で項目を足す書き方を確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q04/README.md",
       "environmentRef": "ts-test-02@1",

@@ -1,0 +1,254 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`type Slip = ReturnType<typeof makeSlip>` と書き、戻り値に型を書いていない `makeSlip` の戻り値 `{ bookId: number; dueDay: number; renewed: boolean }` を取り出して、引数 `slip: Slip` に使える。",
+    "stuck": "戻り値に型を書いていない関数の、戻り値の型を取り出す書き方が分からず、型を書き写してしまう。",
+    "points": ["ReturnType<typeof 関数> と書くと、関数の戻り値の型を取り出せます。"],
+    "leaveOut": [
+      "Parameters",
+      "Awaited",
+      "infer による ReturnType の実装",
+      "引数の型を取り出す書き方"
+    ]
+  },
+  "summary": [
+    "ReturnType は、戻り値の型を取り出す型です",
+    "まず typeof で、関数の型を作ります",
+    "取り出した型に、Slip と名前を付けます"
+  ],
+  "scenes": [
+    {
+      "id": "loan-slip",
+      "kind": "motion",
+      "role": "example",
+      "title": "票の形を使い回す",
+      "motion": "local:loan-slip-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-return-type",
+          "quote": "ReturnType<T>は、関数型Tの戻り値を取得するユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-return-type",
+          "quote": "多くはtypeofと併用して実際の関数の戻り値を取得します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机で本を貸し出すと、貸出票ができます。"
+        },
+        {
+          "say": "票には、本の番号と返却日と更新の有無が書かれています。"
+        },
+        {
+          "say": "この票と同じ形を、更新の窓口が受け取る票にも使いたいと思います。"
+        },
+        {
+          "say": "戻り値に型がない関数から、票の型を取り出すには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "slip-type",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "戻り値の型を取り出す",
+      "motion": "local:slip-type",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-return-type",
+          "quote": "ReturnType<T>は、関数型Tの戻り値を取得するユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-return-type",
+          "quote": "型引数Tには、関数の型を渡します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、貸出票を作る関数は makeSlip です。",
+          "speech": "コードでは、貸出票を作る関数はメイクスリップです。"
+        },
+        {
+          "say": "この関数は、戻り値に型を書いていません。"
+        },
+        {
+          "say": "まず、typeof makeSlip で、関数全体の型を作ります。",
+          "speech": "まず、タイプオブ メイクスリップで、関数全体の型を作ります。"
+        },
+        {
+          "say": "その戻り値の部分だけを取り出して、Slip と名付けます。",
+          "speech": "その戻り値の部分だけを取り出して、スリップとなづけます。"
+        },
+        {
+          "say": "戻り値の型を取り出す型は、ReturnType です。",
+          "term": {
+            "text": "ReturnType",
+            "ruby": "リターンタイプ",
+            "note": "戻り値を取得する型"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slip-check",
+      "kind": "motion",
+      "role": "apply",
+      "title": "Slip を引数に使う",
+      "motion": "local:slip-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-return-type",
+          "quote": "type isEvenRetType = ReturnType<typeof isEven>;"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-return-type",
+          "quote": "const isEven = (num: number) => { return num % 2 === 0; };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "引数 slip の型に、Slip を使います。",
+          "speech": "引数スリップの型に、スリップを使います。"
+        },
+        {
+          "say": "makeSlip が返した値を、そのまま渡せます。",
+          "speech": "メイクスリップが返した値を、そのまま渡せます。"
+        },
+        {
+          "say": "更新すると、renewed だけが true になります。",
+          "speech": "更新すると、リニュードだけがトゥルーになります。"
+        },
+        {
+          "say": "表示すると、型の札と値が三つずつそろいました。"
+        }
+      ]
+    },
+    {
+      "id": "choose-return-type-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "取り出す書き方を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-return-type",
+          "quote": "ReturnType<T>は、関数型Tの戻り値を取得するユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-return-type",
+          "quote": "型引数Tには、関数の型を渡します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        }
+      ],
+      "code": [
+        "function makeSlip(bookId: number, today: number) {",
+        "  return { bookId, dueDay: today + 14, renewed: false };",
+        "}",
+        "// A",
+        "type Slip = typeof makeSlip;",
+        "// B",
+        "type Slip = ReturnType<makeSlip>;",
+        "// C",
+        "type Slip = ReturnType<typeof makeSlip>;"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "makeSlip の戻り値の型を取り出す書き方は、どれでしょうか。",
+          "speech": "メイクスリップの戻り値の型を取り出す書き方は、どれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-return-type-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "取り出す書き方の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-return-type",
+          "quote": "ReturnType<T>は、関数型Tの戻り値を取得するユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-return-type",
+          "quote": "型引数Tには、関数の型を渡します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        }
+      ],
+      "code": [
+        "function makeSlip(bookId: number, today: number) {",
+        "  return { bookId, dueDay: today + 14, renewed: false };",
+        "}",
+        "// A",
+        "type Slip = typeof makeSlip;",
+        "// B",
+        "type Slip = ReturnType<makeSlip>;",
+        "// C",
+        "type Slip = ReturnType<typeof makeSlip>;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、関数全体の型を作るだけで、戻り値の型ではありません。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、型引数に、関数の型ではなく名前を渡しています。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、typeof で作った関数の型から、戻り値の型を取り出します。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "b8b0397d41e58a5e4089f0417e54f0f8d5e64e7f5c95c438b44c796c279ea979"
+  }
+}

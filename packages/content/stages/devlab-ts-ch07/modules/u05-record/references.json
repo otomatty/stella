@@ -1,9 +1,119 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch07/u05-record@6",
-  "contentHash": "8f2534705e9d84138d6f9b87aaf3c2d66daaf07359c0d4c2bb3c9084ffda1a8a",
+  "unitId": "devlab-ts-ch07/u05-record@7",
+  "contentHash": "a709bce01b0ae092ddd800d2034f085c66050f414a7fdeaed32b3ff289e7464e",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-fixed-keys/t1-record-genre/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-record",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Record<Genre, number> で全ジャンルのキーを持たせ、抜けをコンパイルエラーにする書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-fixed-keys/t2-count-by-key/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-record",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-mdn-api-console-log-20261205",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-mdn-js-for-20261204",
+        "SRC-typescriptbook-values-types-variables-let-and-const",
+        "SRC-mdn-js-increment-20261207",
+        "SRC-mdn-js-nullish-coalescing-20261203",
+        "SRC-mdn-js-property-accessors"
+      ],
+      "usedFor": "スライドと絵コンテで参照。全ジャンルを 0 で用意した Record に counts[genre]++ と書いて数える方法の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-fixed-keys/t3-array-values/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-record",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-mdn-js-object-initializer-20261203",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
+      ],
+      "usedFor": "スライドと絵コンテで参照。値が配列の Record の 1 項目だけを、スプレッド構文で新しい配列に替える書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-fixed-keys/t4-own-key-order/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-record",
+        "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-mdn-js-object-keys-20261203",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-array-how-to-access-elements-in-an-array",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-values-types-variables-array-how-to-loop-an-array"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Object.keys の要素が文字列になる理由と、ジャンルの順を readonly Genre[] で持つ書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-fixed-keys/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-record",
+        "SRC-typescriptbook-statements-for-of",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object"
+      ],
+      "usedFor": "Record が全キーを要ること、数える・更新する書き方、Object.keys の要素が文字列になることを確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-open-keys/t1-record-string/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-record",
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-typescriptbook-values-types-variables-object-optional-chaining"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Record<string, number> がインデックス型と同じ形で、無いキーを読むと number | undefined になる根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-open-keys/t2-partial-record/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-partial",
+        "SRC-typescriptbook-type-reuse-utility-types-record",
+        "SRC-typescriptbook-values-types-variables-object-optional-property",
+        "SRC-mdn-js-nullish-coalescing-20261203"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Partial<Record<Genre, number>> で一部のジャンルだけを持つ記録を作る書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-open-keys/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-type-reuse-utility-types-record",
+        "SRC-typescriptbook-values-types-variables-object-index-signature",
+        "SRC-typescriptbook-type-reuse-utility-types-partial"
+      ],
+      "usedFor": "キーが決まらない Record から読むと number | undefined になることと、Partial<Record<…>> の読み方を確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q05/README.md",
       "environmentRef": "ts-test-02@1",

@@ -1,0 +1,290 @@
+{
+  "schema": 2,
+  "summary": [
+    "Readonly は、コンパイルのときだけ働く",
+    "凍結すると、実行時にも書き換えを止められる",
+    "凍結した値の日数は、14 のまま"
+  ],
+  "brief": {
+    "goal": "Object.freeze({ ...RULES }) で作った値の days を書き換えようとしても、14 のままだと確かめられる。",
+    "stuck": "型の Readonly を付けても、実行時には書き換えが通ってしまうことに気づきにくい。",
+    "points": ["Object.freeze で作った値は、実行時にも書き換えを止められます。"],
+    "leaveOut": ["深い凍結", "Object.isFrozen", "書き換えで例外が出る条件"]
+  },
+  "scenes": [
+    {
+      "id": "case-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "掲示ケースの決まりを守りたい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "readonlyはTypeScriptの型の世界だけの概念です。つまり、読み取り専用指定を受けたプロパティがチェックを受けるのはコンパイル時だけです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "実行時にエラーとして検出されることはありません。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室の掲示板に、掲示ケースがあります。"
+        },
+        {
+          "say": "ケースの中には、貸出の決まりが入っています。"
+        },
+        {
+          "say": "利用者に、この決まりを書き換えられないようにしたいと思います。"
+        },
+        {
+          "say": "型だけでなく、実行時にも書き換えを止めるには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:case-intro"
+    },
+    {
+      "id": "case-story",
+      "kind": "motion",
+      "role": "explain",
+      "title": "貼り紙のケースと鍵のケース",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "readonlyはTypeScriptの型の世界だけの概念です。つまり、読み取り専用指定を受けたプロパティがチェックを受けるのはコンパイル時だけです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "コンパイルされた後のJavaScriptとしては、readonlyがついていたプロパティも代入可能になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-object-freeze-20261207",
+          "quote": "オブジェクトを凍結すると、拡張ができなくなり、既存のプロパティは書き込みも構成も不可能になります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "掲示ケースの一つには、触らないでくださいと書いた貼り紙があります。"
+        },
+        {
+          "say": "もう一つには、鍵がかかっています。"
+        },
+        {
+          "say": "貼り紙のケースは、開けて日数を書き換えられます。"
+        },
+        {
+          "say": "鍵のかかったケースは、開けられず、日数は 14 日のままです。",
+          "speech": "鍵のかかったケースは、開けられず、日数はじゅうよんにちのままです。"
+        },
+        {
+          "say": "貼り紙は読む人に頼る約束で、鍵は開かなくする仕組みです。"
+        }
+      ],
+      "motion": "local:case-story"
+    },
+    {
+      "id": "readonly-only",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "Readonly は貼り紙だけ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-readonly",
+          "quote": "Readonly<T>は、オブジェクトの型Tのプロパティをすべて読み取り専用にするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "readonlyはTypeScriptの型の世界だけの概念です。つまり、読み取り専用指定を受けたプロパティがチェックを受けるのはコンパイル時だけです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "コンパイルされた後のJavaScriptとしては、readonlyがついていたプロパティも代入可能になります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、貸出の決まりは Rules 型の RULES です。",
+          "speech": "コードでは、貸出の決まりはルールズ型のルールズです。"
+        },
+        {
+          "say": "写した board に、貼り紙として型の Readonly を付けます。",
+          "speech": "写したボードに、貼り紙として型のリードオンリーを付けます。"
+        },
+        {
+          "say": "この貼り紙が働くのは、コンパイルのときだけです。"
+        },
+        {
+          "say": "Rules 型の loose から、days を 21 に書き換えます。",
+          "speech": "ルールズ型のルースから、デイズをにじゅういちに書き換えます。"
+        },
+        {
+          "say": "読み出すと 21 で、貼り紙は実行時の書き換えを止められません。",
+          "speech": "読み出すとにじゅういちで、貼り紙は実行時の書き換えを止められません。"
+        }
+      ],
+      "motion": "local:readonly-only"
+    },
+    {
+      "id": "freeze-lock",
+      "kind": "motion",
+      "role": "apply",
+      "title": "鍵をかける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-object-freeze-20261207",
+          "quote": "オブジェクトを凍結すると、拡張ができなくなり、既存のプロパティは書き込みも構成も不可能になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-object-freeze-20261207",
+          "quote": "これを行おうとすると、静かに、あるいは TypeError 例外が発生し、失敗します"
+        }
+      ],
+      "beats": [
+        {
+          "say": "そこで、貼り紙の行を、鍵の Object.freeze に書き換えます。",
+          "speech": "そこで、貼り紙の行を、鍵のオブジェクト フリーズに書き換えます。"
+        },
+        {
+          "say": "スプレッド構文で写した新しいオブジェクトを、凍結します。",
+          "speech": "スプレッド構文で写した新しいオブジェクトを、凍結します。"
+        },
+        {
+          "say": "同じ書き換えの行を、もう一度実行します。"
+        },
+        {
+          "say": "読み出すと、days は 14 のままです。",
+          "speech": "読み出すと、デイズはじゅうよんのままです。"
+        },
+        {
+          "say": "Object.freeze で値を凍結すると、実行時にも書き換えを止められます。",
+          "speech": "オブジェクト フリーズで値を凍結すると、実行時にも書き換えを止められます。",
+          "term": {
+            "text": "freeze",
+            "note": "実行時にも書き換えを止める"
+          }
+        }
+      ],
+      "motion": "local:freeze-lock"
+    },
+    {
+      "id": "choose-freeze-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "書き換えを止める書き方を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "読み取り専用にしたいプロパティにはreadonly修飾子をつけます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "readonlyはTypeScriptの型の世界だけの概念です。つまり、読み取り専用指定を受けたプロパティがチェックを受けるのはコンパイル時だけです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "コンパイルされた後のJavaScriptとしては、readonlyがついていたプロパティも代入可能になります。"
+        }
+      ],
+      "code": [
+        "type Rules = { days: number; limit: number };",
+        "const RULES: Rules = { days: 14, limit: 5 };",
+        "// A",
+        "const board: Readonly<Rules> = { ...RULES };",
+        "// B",
+        "const board: Rules = { ...RULES };",
+        "// C",
+        "const board = Object.freeze({ ...RULES });"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "実行時にも、決まりの書き換えを止められるのは、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-freeze-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "書き換えを止める書き方の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "読み取り専用にしたいプロパティにはreadonly修飾子をつけます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-readonly-property",
+          "quote": "コンパイルされた後のJavaScriptとしては、readonlyがついていたプロパティも代入可能になります。"
+        },
+        {
+          "ref": "SRC-mdn-js-object-freeze-20261207",
+          "quote": "オブジェクトを凍結すると、拡張ができなくなり、既存のプロパティは書き込みも構成も不可能になります。"
+        }
+      ],
+      "code": [
+        "type Rules = { days: number; limit: number };",
+        "const RULES: Rules = { days: 14, limit: 5 };",
+        "// A",
+        "const board: Readonly<Rules> = { ...RULES };",
+        "// B",
+        "const board: Rules = { ...RULES };",
+        "// C",
+        "const board = Object.freeze({ ...RULES });"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、型の貼り紙だけなので、実行時には書き換えられます。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、型にも実行時にも、書き換えを止めるものがありません。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、Object.freeze が実行時にも書き換えを止めます。",
+          "speech": "シーは、オブジェクト フリーズが実行時にも書き換えを止めます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "0e0d695ba883827c9bee2eea74a5f129ca23e3800544595621d280c99b68333d"
+  }
+}

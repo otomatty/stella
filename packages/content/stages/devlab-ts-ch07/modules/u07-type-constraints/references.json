@@ -1,9 +1,151 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch07/u07-type-constraints@5",
-  "contentHash": "6e5b13b1021c9273db7c25acd1a3242fbd988a6421e4dd3acdc4a1fe69de6c5f",
+  "unitId": "devlab-ts-ch07/u07-type-constraints@6",
+  "contentHash": "c8761149a870c0bfb5d887984987a6f2b77a2986742844d0b313b654d221d705",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-constrain-variables/t1-has-length/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics-type-parameter-constraint",
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-typescriptbook-generics",
+        "SRC-typescriptbook-statements-ternary-operator",
+        "SRC-mdn-js-string-length-20261130",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-typescriptbook-statements-unknown"
+      ],
+      "usedFor": "スライドと絵コンテで参照。型引数を length を持つ型に限る書き方と、限らないと length を読めない理由の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-constrain-variables/t2-key-of/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics-type-parameter-constraint",
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-typescriptbook-statements-unknown"
+      ],
+      "usedFor": "スライドと絵コンテで参照。K extends keyof T と戻り値 T[K] で、項目名に合う型を返す書き方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-constrain-variables/t3-object-constraint/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics-type-parameter-constraint",
+        "SRC-typescriptbook-values-types-variables-intersection",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+        "SRC-typescriptbook-values-types-variables-object-difference-among-object-and-object",
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-mdn-api-console-log-20261205"
+      ],
+      "usedFor": "スライドと絵コンテで参照。型引数をオブジェクトに限り、足した項目を交差型で戻り値に書く根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-constrain-variables/t4-value-by-key/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics-type-parameter-constraint",
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-generics",
+        "SRC-typescriptbook-generics-type-variables"
+      ],
+      "usedFor": "スライドと絵コンテで参照。value の型を T[K] にして、項目に合う値だけを受け取る根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-constrain-variables/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics-type-parameter-constraint",
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-typescriptbook-type-reuse-keyof-type-operator",
+        "SRC-typescriptbook-type-reuse-indexed-access-types",
+        "SRC-typescriptbook-values-types-variables-intersection",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-statements-unknown"
+      ],
+      "usedFor": "length を持つ型への制約、項目名と戻り値の型の対応、足した項目の読み取り、項目に合う値だけの受け取りを確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-constraint-callbacks/t1-callback-item/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-typescriptbook-generics",
+        "SRC-typescriptbook-values-types-variables-array-readonly-array",
+        "SRC-typescriptbook-statements-unknown"
+      ],
+      "usedFor": "スライドと絵コンテで参照。コールバックの引数を型変数 T にそろえ、要素の型を引き継ぐ根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-constraint-callbacks/t2-id-constraint/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics-type-parameter-constraint",
+        "SRC-typescriptbook-type-reuse-utility-types-partial",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-array-array-operations",
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-typescriptbook-values-types-variables-structural-subtyping",
+        "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects"
+      ],
+      "usedFor": "スライドと絵コンテで参照。id を持つ型に限り、Partial<T> で一部だけ上書きする根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-constraint-callbacks/t3-union-constraint/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics-type-parameter-constraint",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-type-reuse-utility-types-record",
+        "SRC-typescriptbook-generics",
+        "SRC-mdn-js-nullish-coalescing-20261203",
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-typescriptbook-type-reuse-utility-types-partial"
+      ],
+      "usedFor": "スライドと絵コンテで参照。ユニオン型で型引数を限り、型に合った代わりの値を返す根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-constraint-callbacks/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-generics-type-variables",
+        "SRC-typescriptbook-functions-callback-functions",
+        "SRC-typescriptbook-functions-function-type-declaration",
+        "SRC-typescriptbook-generics-type-parameter-constraint",
+        "SRC-typescriptbook-type-reuse-utility-types-partial",
+        "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+        "SRC-typescriptbook-values-types-variables-union",
+        "SRC-typescriptbook-type-reuse-utility-types-record"
+      ],
+      "usedFor": "コールバックの引数の型、Partial<T> による一部の上書き、ユニオン型の制約での戻り値の型を確かめる問題。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q07/README.md",
       "environmentRef": "ts-test-02@1",

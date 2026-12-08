@@ -1,0 +1,271 @@
+{
+  "schema": 2,
+  "summary": [
+    "T を、id を持つ型に限ります",
+    "patch は、T の一部の項目だけを受け取ります",
+    "番号が合う本だけを上書きした、新しい配列を返します"
+  ],
+  "brief": {
+    "goal": "replaceById<T extends { id: number }>(items: readonly T[], id: number, patch: Partial<T>): T[] で、id が 2 の本だけを { pages: 400 } で上書きした新しい配列を返せる。",
+    "stuck": "T のままでは item.id を読めない。制約を付けても、patch の型を T にすると、pages だけの値を渡せない。id を持つ型に限ることと、patch を一部の項目だけにすることは別の指定だと気づきにくい。",
+    "points": [
+      "T を id を持つ型に限り、patch の型を Partial<T> にすると、番号が合う 1 冊だけを一部の項目で上書きした新しい配列を返せます。"
+    ],
+    "leaveOut": [
+      "id 以外の制約",
+      "Partial の仕組み",
+      "map の詳しい使い方",
+      "型引数を明示して呼ぶ書き方"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "replace-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "1 冊だけ直したい",
+      "motion": "local:replace-intro",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではジェネリクスの型引数を特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室に、番号の付いた本の一覧があります。"
+        },
+        {
+          "say": "3 冊のページ数は、320 と 250 と 180 です。"
+        },
+        {
+          "say": "2 番の本だけ、ページ数を 400 に直した新しい一覧を作りたいと思います。"
+        },
+        {
+          "say": "番号を持つ型に限り、一部の項目だけで直すには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "replace-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "id を持つ型に限る",
+      "motion": "local:replace-how",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-array-operations",
+          "quote": "与えられた関数を配列のすべての要素に対して呼び出し、その結果からなる新しい配列を返す"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、本の一覧は引数 items で、要素の型は型変数 T です。",
+          "speech": "コードでは、本の一覧は引数アイテムズで、要素の型は型変数ティーです。"
+        },
+        {
+          "say": "T には、extends で、id を持つ型という条件を付けます。",
+          "speech": "ティーには、エクステンズで、アイディーを持つ型という条件を付けます。"
+        },
+        {
+          "say": "引数 id は、直す本の番号です。",
+          "speech": "引数アイディーは、直す本の番号です。"
+        },
+        {
+          "say": "引数 patch は、Partial に T を渡した型です。",
+          "speech": "引数パッチは、パーシャルにティーを渡した型です。"
+        },
+        {
+          "say": "T の項目を、一部だけ持つ型になります。",
+          "speech": "ティーの項目を、一部だけ持つ型になります。"
+        },
+        {
+          "say": "番号が合う本だけを、patch で上書きします。",
+          "speech": "番号が合う本だけを、パッチで上書きします。"
+        },
+        {
+          "say": "戻り値は、T の新しい配列です。",
+          "speech": "もどりちは、ティーの新しい配列です。"
+        }
+      ]
+    },
+    {
+      "id": "replace-call",
+      "kind": "motion",
+      "role": "apply",
+      "title": "本の一覧に当てはめる",
+      "motion": "local:replace-call",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "型Tは必ずHTMLElementまたはそのサブタイプのHTMLButtonElementやHTMLDivElementであることが保証される"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "呼ぶときは、本の一覧を渡します。"
+        },
+        {
+          "say": "Book は id を持つので、T は Book になります。",
+          "speech": "ブックはアイディーを持つので、ティーはブックになります。"
+        },
+        {
+          "say": "番号は 2 を渡して、直す本を決めます。"
+        },
+        {
+          "say": "patch には、pages だけの値を渡せます。",
+          "speech": "パッチには、ページズだけの値を渡せます。"
+        },
+        {
+          "say": "2 番の本だけが、400 ページに置き換わります。"
+        },
+        {
+          "say": "ページ数を並べると、320、400、180 です。"
+        }
+      ]
+    },
+    {
+      "id": "choose-id-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "id を持つ型と一部の項目",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "ジェネリクスの型Tは任意の型が指定可能なので、渡す型によってはstyleプロパティが存在しない場合があるからです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        }
+      ],
+      "code": [
+        "// 呼び出しは replaceById(books, 2, { pages: 400 }) です",
+        "// A",
+        "function replaceById<T>(",
+        "  items: readonly T[], id: number, patch: Partial<T>): T[]",
+        "// B",
+        "function replaceById<T extends { id: number }>(",
+        "  items: readonly T[], id: number, patch: T): T[]",
+        "// C",
+        "function replaceById<T extends { id: number }>(",
+        "  items: readonly T[], id: number, patch: Partial<T>): T[]"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "id を持つ型に限り、一部の項目だけを渡せる関数は、どれでしょうか。",
+          "speech": "アイディーを持つ型に限り、一部の項目だけを渡せる関数は、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "choose-id-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "id を持つ型と一部の項目の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "ジェネリクスの型Tは任意の型が指定可能なので、渡す型によってはstyleプロパティが存在しない場合があるからです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        }
+      ],
+      "code": [
+        "// 呼び出しは replaceById(books, 2, { pages: 400 }) です",
+        "// A",
+        "function replaceById<T>(",
+        "  items: readonly T[], id: number, patch: Partial<T>): T[]",
+        "// B",
+        "function replaceById<T extends { id: number }>(",
+        "  items: readonly T[], id: number, patch: T): T[]",
+        "// C",
+        "function replaceById<T extends { id: number }>(",
+        "  items: readonly T[], id: number, patch: Partial<T>): T[]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [7, 8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、T が何でもよい型なので、id を読めません。",
+          "speech": "エーは、ティーが何でもよい型なので、アイディーを読めません。",
+          "focus": [1, 2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、patch が T と同じ型なので、すべての項目が要ります。",
+          "speech": "ビーは、パッチがティーと同じ型なので、すべての項目が要ります。",
+          "focus": [4, 5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、T を id を持つ型に限り、patch を一部だけにしています。",
+          "speech": "シーは、ティーをアイディーを持つ型に限り、パッチを一部だけにしています。",
+          "focus": [7, 8, 9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "b4d3e3147d9e3a1c711610cc4ae5b470fd778c490c49cfc17d96b0454bf88b3e"
+  }
+}

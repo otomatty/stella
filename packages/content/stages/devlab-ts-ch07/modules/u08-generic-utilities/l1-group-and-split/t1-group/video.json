@@ -1,0 +1,284 @@
+{
+  "schema": 2,
+  "summary": [
+    "見出しを返す関数を、引数で渡します。",
+    "戻り値は、見出しごとの配列を持つ Record です。",
+    "型変数 T で、要素の型をそろえます。"
+  ],
+  "brief": {
+    "goal": "shelveBy<T>(items: readonly T[], keyFn: (item: T) => string): Record<string, T[]> で、picture と novel の本を { picture: [...], novel: [...] } にまとめられる。",
+    "stuck": "見出しを返す関数 keyFn の T と、戻り値の Record<string, T[]> の T が同じ要素の型であることが、型として結び付きにくい。",
+    "points": [
+      "見出しを返す関数を受け取り、戻り値を Record<string, T[]> と書くと、見出しごとの配列にまとめられます。"
+    ],
+    "leaveOut": ["reduce で書く形", "見出しを string 以外にする型", "Map を使う形"]
+  },
+  "scenes": [
+    {
+      "id": "cart-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "返却カートの本を棚にまとめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "ジェネリクスを用いると、型の安全性とコードの共通化を両立することができます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室の受付に、返却カートがあります。"
+        },
+        {
+          "say": "カートの本は、絵本と小説が混ざっています。"
+        },
+        {
+          "say": "返却された本を、ジャンルごとの棚にまとめたいと思います。"
+        },
+        {
+          "say": "ジャンルごとの棚にまとめるには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:cart-intro-story"
+    },
+    {
+      "id": "sorting-shelf",
+      "kind": "motion",
+      "role": "explain",
+      "title": "見出しごとに本を入れる仕分け棚",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型変数(type variables)は、もうひとつの便利な入れ物です。ただし、入れられるのは「値」ではなく「型」という違いがあります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "この仕分け棚には、並べる物の札が付いています。"
+        },
+        {
+          "say": "棚の段には、ジャンルの見出しが付いています。"
+        },
+        {
+          "say": "カートの本を、1 冊ずつ手に取ります。",
+          "speech": "カートの本を、一冊ずつ手に取ります。"
+        },
+        {
+          "say": "本のジャンルと同じ見出しの段へ、入れていきます。"
+        },
+        {
+          "say": "同じジャンルの本は、同じ段に並びます。"
+        }
+      ],
+      "motion": "local:sorting-shelf-story"
+    },
+    {
+      "id": "shelveby-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "shelveBy の型を書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "このprintAndReturn関数のTが型変数です。<T>が型変数名を決めている部分でvalueの型に使われているTと戻り値に書かれているTは変数を利用している部分、つまり、参照している部分です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数の型は(arg: [引数の型]) => [戻り値の型]と記述します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、仕分け棚は関数 shelveBy です。",
+          "speech": "コードでは、仕分け棚は関数シェルブバイです。"
+        },
+        {
+          "say": "型変数 T は、まとめる要素の型です。"
+        },
+        {
+          "say": "items は、T の読み取り専用の配列です。",
+          "speech": "アイテムズは、T の読み取り専用の配列です。"
+        },
+        {
+          "say": "keyFn は、要素から見出しの文字列を返す関数です。",
+          "speech": "キーエフエヌは、要素から見出しの文字列を返す関数です。"
+        },
+        {
+          "say": "戻り値は、見出しごとに T の配列を持つ Record です。"
+        },
+        {
+          "say": "関数の中では、要素を 1 つずつ、見出しの段へ足します。",
+          "speech": "関数の中では、要素を一つずつ、見出しの段へ足します。"
+        },
+        {
+          "say": "足し終えた shelves を返します。",
+          "speech": "足し終えたシェルブズを返します。"
+        }
+      ],
+      "motion": "local:shelveby-how"
+    },
+    {
+      "id": "shelveby-apply",
+      "kind": "motion",
+      "role": "apply",
+      "title": "本の一覧を渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。型引数推論(type argument inference)と言われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "本の一覧を渡すと、T は Book になります。"
+        },
+        {
+          "say": "見出しには、本のジャンルを返す関数を渡します。"
+        },
+        {
+          "say": "戻り値は、見出しごとに Book の配列になります。"
+        },
+        {
+          "say": "picture の段には、2 冊の本が入ります。",
+          "speech": "ピクチャーの段には、二冊の本が入ります。"
+        },
+        {
+          "say": "novel の段には、1 冊の本が入ります。",
+          "speech": "ノベルの段には、一冊の本が入ります。"
+        }
+      ],
+      "motion": "local:shelveby-apply"
+    },
+    {
+      "id": "choose-racks-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "racks の型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。型引数推論(type argument inference)と言われます。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; genre: string };",
+        "const books: Book[] = [];",
+        "const racks = shelveBy(books, (b) => b.genre);",
+        "// A",
+        "const same: Record<string, Book> = racks;",
+        "// B",
+        "const same: Record<string, Book[]> = racks;",
+        "// C",
+        "const same: Record<string, string[]> = racks;"
+      ],
+      "show": [0, 1, 2],
+      "think": 5,
+      "beats": [
+        {
+          "say": "racks の型として合っているのは、どれでしょうか。",
+          "speech": "ラックスの型として合っているのは、どれでしょうか。",
+          "type": [3, 4, 5, 6, 7, 8]
+        }
+      ]
+    },
+    {
+      "id": "choose-racks-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "racks の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "型引数(type arguments)とは、型変数に代入した型のことを言います。"
+        }
+      ],
+      "code": [
+        "type Book = { title: string; genre: string };",
+        "const books: Book[] = [];",
+        "const racks = shelveBy(books, (b) => b.genre);",
+        "// A",
+        "const same: Record<string, Book> = racks;",
+        "// B",
+        "const same: Record<string, Book[]> = racks;",
+        "// C",
+        "const same: Record<string, string[]> = racks;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、段ごとに本が 1 冊だけの型です。",
+          "speech": "A は、段ごとに本が一冊だけの型です。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、段ごとに本の配列を持つ型です。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、段ごとに文字列の配列を持つ型です。",
+          "focus": [7, 8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "317960c64059ac0f241741daa34370bb26893823f8cab4ae0049cdc8e9919e23"
+  }
+}

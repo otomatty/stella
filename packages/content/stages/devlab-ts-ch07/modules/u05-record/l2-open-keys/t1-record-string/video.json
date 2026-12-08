@@ -1,0 +1,248 @@
+{
+  "schema": 2,
+  "summary": [
+    "キーが決まらない記録も、Record で書ける",
+    "無い名前を読むと、number または undefined になる",
+    "疑問符二つの右に 0 を書くと、0 回になる"
+  ],
+  "brief": {
+    "goal": "const loans: Record<string, number> = { Aki: 3 } から loans[\"Mio\"] ?? 0 で、まだ借りていない \"Mio\" を 0 回と読める。",
+    "stuck": "無い名前を読んでも number が返ると思い込み、undefined を 0 に替える書き方を忘れる。",
+    "points": [
+      "Record<string, number> から無い名前を読むと number | undefined になるので、?? 0 で 0 回として扱えます。"
+    ],
+    "leaveOut": [
+      "Partial<Record<…>> で一部のキーだけ持つ型",
+      "Object.entries と更新の処理",
+      "in 演算子でキーの有無を確かめる書き方"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "loan-desk-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "名前ごとの貸出回数",
+      "motion": "local:loan-desk-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "TypeScriptで、オブジェクトのフィールド名をあえて指定せず、プロパティのみを指定したい場合があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付に、会員ごとの貸出回数の記録があります。"
+        },
+        {
+          "say": "Aki さんは、3 回借りています。",
+          "speech": "アキさんは、三回借りています。"
+        },
+        {
+          "say": "まだ借りていない Mio さんは、0 回として扱いたいと思います。",
+          "speech": "まだ借りていないミオさんは、ゼロ回として扱いたいと思います。"
+        },
+        {
+          "say": "キーが決まっていない記録から、無いキーを読むには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "same-shape",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "キーが決まらない型の書き方",
+      "motion": "local:same-shape",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "フィールド名の表現部分が[K: string]です。このKの部分は型変数です。任意の型変数名にできます。Kやkeyにするのが一般的です。stringの部分はフィールド名の型を表します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "インデックス型はRecord<K, T>ユーティリティ型を用いても表現できます。次の2つの型注釈は同じ意味になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-index-signature",
+          "quote": "TypeScriptで、オブジェクトのフィールド名をあえて指定せず、プロパティのみを指定したい場合があります。そのときに使えるのがこのインデックス型(index signature)です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、会員の名前ごとの回数は、loans です。",
+          "speech": "コードでは、会員の名前ごとの回数は、ローンズです。"
+        },
+        {
+          "say": "キーの型は string、値の型は number です。"
+        },
+        {
+          "say": "インデックス型で書いても、同じ意味の型です。"
+        },
+        {
+          "say": "どちらも、キーの名前を決めていません。"
+        }
+      ]
+    },
+    {
+      "id": "read-missing",
+      "kind": "motion",
+      "role": "explain",
+      "title": "無いキーを 0 回として読む",
+      "motion": "local:read-missing",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "実際のdict.bの値はundefinedになるので、もしもdict.bのメソッドを呼び出すと実行時エラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "これを有効にすると、インデックスアクセスの結果の型がT | undefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "Mio は記録にないので、読むと undefined が入ります。",
+          "speech": "ミオは記録にないので、読むとアンディファインドが入ります。"
+        },
+        {
+          "say": "課題の設定では、mio の型は number または undefined です。",
+          "speech": "課題の設定では、ミオの型はナンバーまたはアンディファインドです。"
+        },
+        {
+          "say": "疑問符二つの右に 0 を書くと、undefined を 0 に替えます。",
+          "speech": "疑問符二つの右にゼロを書くと、アンディファインドをゼロに替えます。"
+        },
+        {
+          "say": "Mio を、0 回として読めました。",
+          "speech": "ミオを、ゼロ回として読めました。"
+        }
+      ]
+    },
+    {
+      "id": "read-missing-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "0 回として読む式を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "実際のdict.bの値はundefinedになるので、もしもdict.bのメソッドを呼び出すと実行時エラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "これを有効にすると、インデックスアクセスの結果の型がT | undefinedになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        }
+      ],
+      "code": [
+        "const loans: Record<string, number> = { Aki: 3 };",
+        "// A",
+        "console.log(loans[\"Mio\"]);",
+        "// B",
+        "console.log(loans[\"Aki\"] ?? 0);",
+        "// C",
+        "console.log(loans[\"Mio\"] ?? 0);"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "Mio を 0 回として読む式は、どれでしょうか。",
+          "speech": "ミオをゼロ回として読む式は、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "read-missing-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "0 回として読む式の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "実際のdict.bの値はundefinedになるので、もしもdict.bのメソッドを呼び出すと実行時エラーになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-chaining",
+          "quote": "オプショナルチェーンがundefinedを返したときに、デフォルト値を代入したい場合があります。その際には、Null合体演算子??を用いると便利です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "これを有効にすると、インデックスアクセスの結果の型がT | undefinedになります。"
+        }
+      ],
+      "code": [
+        "const loans: Record<string, number> = { Aki: 3 };",
+        "// A",
+        "console.log(loans[\"Mio\"]);",
+        "// B",
+        "console.log(loans[\"Aki\"] ?? 0);",
+        "// C",
+        "console.log(loans[\"Mio\"] ?? 0);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、undefined になります。",
+          "speech": "エーは、アンディファインドになります。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、Aki の記録を読むので、3 になります。",
+          "speech": "ビーは、アキの記録を読むので、三になります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、記録のない Mio が 0 になります。",
+          "speech": "シーは、記録のないミオがゼロになります。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "d5fd89740ec73c3e04df678049e97eea24eb5cf4eae2036743cae9f85c296a76"
+  }
+}

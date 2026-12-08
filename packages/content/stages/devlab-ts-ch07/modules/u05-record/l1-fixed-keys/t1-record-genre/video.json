@@ -1,0 +1,279 @@
+{
+  "schema": 2,
+  "summary": [
+    "Record に Genre を渡すと、全ジャンルが要る",
+    "ジャンルが欠けると、コンパイルエラーになる",
+    "手で書いた型は、抜けに気づけない"
+  ],
+  "brief": {
+    "goal": "Record<Genre, number> に picture・novel・guide の 3 つを書き、guide を抜くとエラーになると確かめられる。",
+    "stuck": "手で書いた { picture: number; novel: number } は、ジャンルが抜けていても型検査が通り、抜けに気づけない。",
+    "points": [
+      "Record<Genre, number> と書くと、ジャンルが 1 つでも欠けた値をコンパイルエラーにできます。"
+    ],
+    "leaveOut": [
+      "キーが決まらない Record<string, number>",
+      "Partial と組み合わせた Record",
+      "キーを順に取り出す書き方"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "genre-shelf",
+      "kind": "motion",
+      "role": "example",
+      "title": "全ジャンルの蔵書数をそろえたい",
+      "motion": "local:genre-shelf-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "図書室の棚は、絵本と小説と案内書の三つのジャンルに分かれています。"
+        },
+        {
+          "say": "ジャンルごとの蔵書数を、全ジャンル分そろえて持ちたいと思います。"
+        },
+        {
+          "say": "ジャンルが一つでも抜けたら気づける型は、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "hand-type-misses",
+      "kind": "motion",
+      "role": "example",
+      "title": "手で書いた型は抜けに気づけない",
+      "motion": "local:hand-type-misses",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "TypeScriptでオブジェクトの型注釈は、JavaScriptオブジェクトリテラルのような書き方で、オブジェクトプロパティをキーと値の型のペアを書きます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "box = { width: 1080, height: 720 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "オブジェクトの型注釈をしておくと、型の誤りをコンパイラーが警告してくれるようになります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、ジャンルは Genre の型です。",
+          "speech": "コードでは、ジャンルは、ジャンルの型です。"
+        },
+        {
+          "say": "蔵書数の型は、picture と novel の二つだけを手で書きます。",
+          "speech": "蔵書数の型は、ピクチャーとノベルの二つだけを手で書きます。"
+        },
+        {
+          "say": "値も同じ二つなので、型検査は通ります。"
+        },
+        {
+          "say": "ところが、案内書の guide は、蔵書数の型にありません。",
+          "speech": "ところが、案内書のガイドは、蔵書数の型にありません。"
+        },
+        {
+          "say": "guide が抜けていても、エラーにはなりません。",
+          "speech": "ガイドが抜けていても、エラーにはなりません。"
+        }
+      ]
+    },
+    {
+      "id": "record-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "Record に替える",
+      "motion": "local:record-genre-how",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "オブジェクトのプロパティーキーを指定します。Keysに代入できる型は、string、number、symbolとそれぞれのリテラル型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "オブジェクトのプロパティの値の型を指定します。任意の型が代入できます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "手で書いた型を、Record に替えます。"
+        },
+        {
+          "say": "一つ目は、ジャンルの型です。"
+        },
+        {
+          "say": "二つ目は、蔵書数の型の number です。"
+        },
+        {
+          "say": "Record は、ジャンルの三つの項目を、それぞれ持つ型を作ります。"
+        },
+        {
+          "say": "値にも、三つのジャンルの蔵書数を書きます。"
+        }
+      ]
+    },
+    {
+      "id": "record-check",
+      "kind": "motion",
+      "role": "apply",
+      "title": "guide を抜くとエラーになる",
+      "motion": "local:record-genre-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "オブジェクトの型注釈をしておくと、型の誤りをコンパイラーが警告してくれるようになります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "表示すると、guide の蔵書数は 8 です。",
+          "speech": "表示すると、ガイドの蔵書数は、八です。"
+        },
+        {
+          "say": "ここから、guide の行を抜いてみます。",
+          "speech": "ここから、ガイドの行を抜いてみます。"
+        },
+        {
+          "say": "すると、コンパイルエラーになります。"
+        },
+        {
+          "say": "Record にすると、この抜けに気づけます。"
+        }
+      ]
+    },
+    {
+      "id": "choose-record-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "全ジャンルを持つ型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "オブジェクトのプロパティの値の型を指定します。任意の型が代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "オブジェクトの型注釈をしておくと、型の誤りをコンパイラーが警告してくれるようになります。"
+        }
+      ],
+      "code": [
+        "type Genre = \"picture\" | \"novel\" | \"guide\";",
+        "// ジャンルごとの蔵書数を、全ジャンル分持つ型",
+        "// A",
+        "type Holdings = { picture: number; novel: number };",
+        "// B",
+        "type Holdings = Record<Genre, string>;",
+        "// C",
+        "type Holdings = Record<Genre, number>;"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "ジャンルごとの蔵書数を、全ジャンル分持つ型は、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-record-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "全ジャンルを持つ型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "オブジェクトのプロパティの値の型を指定します。任意の型が代入できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "オブジェクトの型注釈をしておくと、型の誤りをコンパイラーが警告してくれるようになります。"
+        }
+      ],
+      "code": [
+        "type Genre = \"picture\" | \"novel\" | \"guide\";",
+        "// ジャンルごとの蔵書数を、全ジャンル分持つ型",
+        "// A",
+        "type Holdings = { picture: number; novel: number };",
+        "// B",
+        "type Holdings = Record<Genre, string>;",
+        "// C",
+        "type Holdings = Record<Genre, number>;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、手で書いた型なので、guide が抜けても気づけません。",
+          "speech": "エーは、手で書いた型なので、ガイドが抜けても気づけません。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、蔵書数の型が string になっています。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、ジャンルのすべてに number を持つ型です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "3cd9d6505eccd5049f94021431af71d701d28917e107053b0f2cb03f95fd633e"
+  }
+}

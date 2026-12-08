@@ -1,0 +1,304 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "戻り値を `Omit<Member, \"pin\">` にし、`return { ...member }` は型検査を通るが暗証番号 `pin` が残ることを `console.log` で確かめ、残す項目を 1 つずつ書いて `pin` のない値を返せる。",
+    "stuck": "戻り値の型を Omit にすれば、実行時の値からも pin が消えると思い込む。",
+    "points": [
+      "Omit は型から項目を除くだけなので、値から pin を除くには残す項目を 1 つずつ書きます。"
+    ],
+    "leaveOut": ["Pick との組み合わせ", "除いた項目を足して戻す書き方", "分割代入の残余パターン"]
+  },
+  "summary": [
+    "Omit は、指定した項目を除いた型です。",
+    "型が変わっても、値は変わりません。",
+    "残す項目を 1 つずつ書くと、pin のない値を返せます。"
+  ],
+  "scenes": [
+    {
+      "id": "member-card",
+      "kind": "motion",
+      "role": "example",
+      "title": "暗証番号を除きたい",
+      "motion": "local:member-card-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
+          "quote": "Omit<T, Keys>は、オブジェクトの型TからKeysで指定したプロパティを除いたobject型を返すユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、会員の情報があります。",
+          "speech": "受付の机に、会員のじょうほうがあります。"
+        },
+        {
+          "say": "情報には、暗証番号も入っています。"
+        },
+        {
+          "say": "外へ渡すときは、暗証番号だけを除きたいと思います。"
+        },
+        {
+          "say": "見せない項目を除いた型は、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "omit-type",
+      "kind": "motion",
+      "role": "example",
+      "title": "pin を除いた型",
+      "motion": "local:omit-type",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
+          "quote": "Omit<T, Keys>は、オブジェクトの型TからKeysで指定したプロパティを除いたobject型を返すユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "戻り値の型には、pin の枠がない型を使います。",
+          "speech": "もどりちの型には、ピンの枠がない型を使います。"
+        },
+        {
+          "say": "pin を除いた型は、Omit で書きます。",
+          "speech": "ピンを除いた型は、オミットで書きます。",
+          "term": {
+            "text": "Omit",
+            "ruby": "オミット",
+            "note": "指定した項目を除いた型"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spread-keeps-pin",
+      "kind": "motion",
+      "role": "example",
+      "title": "pin が残る書き方",
+      "motion": "local:omit-wrong-spread",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "JavaScriptのオブジェクトではスプレッド構文「...」を使うことで、プロパティを展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は、基本型が持つすべての性質や振る舞い(メソッドやプロパティ)を持ちつつ、加えて新たな性質や振る舞いも持つ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-structural-subtyping",
+          "quote": "部分型は基本型と互換性があります。基本型の変数に部分型の値を代入することが可能です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "本体は、スプレッド構文で会員の値を写して返します。"
+        },
+        {
+          "say": "項目が多い値は、項目が少ない型にも代入できるので、型検査は通ります。"
+        },
+        {
+          "say": "ところが、表示すると pin が残っています。",
+          "speech": "ところが、表示するとピンが残っています。"
+        },
+        {
+          "say": "Omit が変えるのは、型だけです。",
+          "speech": "オミットが変えるのは、型だけです。"
+        }
+      ]
+    },
+    {
+      "id": "write-each-kept",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "残す項目を 1 つずつ書く",
+      "motion": "local:omit-pick-each",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
+          "quote": "ここで指定したプロパティキーと一致するプロパティをTから除去します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、会員の情報は引数 member です。",
+          "speech": "コードでは、会員の情報は引数メンバーです。"
+        },
+        {
+          "say": "スプレッド構文をやめて、残す項目を 1 つずつ書きます。"
+        },
+        {
+          "say": "番号と氏名を、member から取ります。",
+          "speech": "番号と氏名を、メンバーから取ります。"
+        },
+        {
+          "say": "電話と入会日も、同じように取ります。"
+        },
+        {
+          "say": "pin は書かないので、新しい値に入りません。",
+          "speech": "ピンは書かないので、新しい値に入りません。"
+        }
+      ]
+    },
+    {
+      "id": "check-no-pin",
+      "kind": "motion",
+      "role": "apply",
+      "title": "pin のない値が出る",
+      "motion": "local:omit-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
+          "quote": "Omit<T, Keys>は、オブジェクトの型TからKeysで指定したプロパティを除いたobject型を返すユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "表示すると、pin のない値が出ます。",
+          "speech": "表示すると、ピンのない値が出ます。"
+        },
+        {
+          "say": "型の札と値が、4 つずつそろいました。"
+        }
+      ]
+    },
+    {
+      "id": "choose-no-pin-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "pin のない値を返す書き方",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
+          "quote": "Omit<T, Keys>は、オブジェクトの型TからKeysで指定したプロパティを除いたobject型を返すユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "JavaScriptのオブジェクトではスプレッド構文「...」を使うことで、プロパティを展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        }
+      ],
+      "code": [
+        "function toCard(member: Member): Omit<Member, \"pin\"> {",
+        "  // A",
+        "  return member;",
+        "  // B",
+        "  return { ...member };",
+        "  // C",
+        "  return { id: member.id, fullName: member.fullName,",
+        "    phone: member.phone, joinedOn: member.joinedOn };",
+        "}"
+      ],
+      "show": [0, 8],
+      "think": 5,
+      "beats": [
+        {
+          "say": "pin のない値を返せるのは、どの書き方でしょうか。",
+          "speech": "ピンのない値を返せるのは、どの書き方でしょうか。",
+          "type": [1, 2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-no-pin-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "pin のない値を返す答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
+          "quote": "Omit<T, Keys>は、オブジェクトの型TからKeysで指定したプロパティを除いたobject型を返すユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "JavaScriptのオブジェクトではスプレッド構文「...」を使うことで、プロパティを展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        }
+      ],
+      "code": [
+        "function toCard(member: Member): Omit<Member, \"pin\"> {",
+        "  // A",
+        "  return member;",
+        "  // B",
+        "  return { ...member };",
+        "  // C",
+        "  return { id: member.id, fullName: member.fullName,",
+        "    phone: member.phone, joinedOn: member.joinedOn };",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [5, 6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、会員の値をそのまま返すので、pin が残ります。",
+          "speech": "エーは、会員の値をそのまま返すので、ピンが残ります。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、スプレッド構文で写すので、pin が残ります。",
+          "speech": "ビーは、スプレッド構文で写すので、ピンが残ります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、残す項目だけを書くので、pin が入りません。",
+          "speech": "シーは、残す項目だけをかくので、ピンが入りません。",
+          "focus": [5, 6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "b1719a1cd2167abc21bd4ad2e68bcbd2644f3bf53f75c8c439fe3c554f55ec49"
+  }
+}

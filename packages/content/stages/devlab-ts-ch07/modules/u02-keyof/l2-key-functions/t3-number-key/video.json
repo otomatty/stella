@@ -1,0 +1,269 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`gap(a, b, key: \"id\" | \"pages\")` で `a[key] - b[key]` と書き、ページ数 320 と 250 の差 70 を求められる。",
+    "stuck": "引数 key を `keyof Book` のままにすると、値が文字列かもしれないので、引き算がコンパイルエラーになる。",
+    "points": ["引き算できる項目名だけを受け取るには、引数の型を数値の項目名 2 つに絞ります。"],
+    "leaveOut": [
+      "`keyof` の仕組みの説明",
+      "型述語による絞り込み",
+      "`Extract` などでの数値の項目名の自動抽出"
+    ]
+  },
+  "summary": [
+    "keyof Book には、文字列の項目名も入ります。",
+    "引き算するなら、数値の項目名だけに絞ります。",
+    "絞った key で、ページ数の差を求められます。"
+  ],
+  "scenes": [
+    {
+      "id": "gap-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "2 冊の本を比べたい",
+      "motion": "local:gap-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "JavaScriptのnumber型は、1や-1などの整数と0.1などの小数を含めた数値の型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、本が 2 冊あります。"
+        },
+        {
+          "say": "2 冊の本を、ページ数か番号の差で比べたいと思います。"
+        },
+        {
+          "say": "引き算できる項目名だけを受け取るには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "gap-wrong",
+      "kind": "motion",
+      "role": "example",
+      "title": "文字列の項目名も入る書き方",
+      "motion": "local:gap-wrong",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "引数 key の型は、keyof Book にしてみます。",
+          "speech": "引数キーの型は、キーオブ ブックにしてみます。"
+        },
+        {
+          "say": "本体では、a と b の key の値を、引き算します。",
+          "speech": "本体では、エーとビーのキーの値を、ひきざんします。"
+        },
+        {
+          "say": "ところが、key には文字列の項目名も入ります。",
+          "speech": "ところが、キーには文字列の項目名も入ります。"
+        },
+        {
+          "say": "key が title なら、値は文字列になります。",
+          "speech": "キーがタイトルなら、値は文字列になります。"
+        }
+      ]
+    },
+    {
+      "id": "gap-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "数値の項目名だけに絞る",
+      "motion": "local:gap-how",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-number",
+          "quote": "JavaScriptのnumber型は、1や-1などの整数と0.1などの小数を含めた数値の型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、2 冊の本は引数 a と b です。",
+          "speech": "コードでは、2冊の本は引数エーとビーです。"
+        },
+        {
+          "say": "数値の項目は、番号とページ数の二つです。"
+        },
+        {
+          "say": "そこで、key の型を、この二つの項目名にします。",
+          "speech": "そこで、キーの型を、この二つの項目名にします。"
+        },
+        {
+          "say": "これで key には、id か pages だけを渡せます。",
+          "speech": "これでキーには、アイディーか ページズだけを渡せます。"
+        }
+      ]
+    },
+    {
+      "id": "gap-check",
+      "kind": "motion",
+      "role": "apply",
+      "title": "ページ数の差を求める",
+      "motion": "local:gap-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "ページ数を比べるときは、key に pages を渡します。",
+          "speech": "ページ数を比べるときは、キーに ページズを渡します。"
+        },
+        {
+          "say": "月の本は 320 ページ、丘の本は 250 ページです。"
+        },
+        {
+          "say": "ページ数の差は、70 になりました。"
+        }
+      ]
+    },
+    {
+      "id": "choose-gap-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "引き算できる型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "object型には何のプロパティがあるかの情報がないためです。そのため、box.widthを参照するとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; author: string; pages: number };",
+        "// 本体は、どれも a[key] - b[key] と書きます",
+        "// A",
+        "function gap(a: Book, b: Book, key: keyof Book): number {",
+        "// B",
+        "function gap(a: Book, b: Book, key: \"title\" | \"pages\"): number {",
+        "// C",
+        "function gap(a: Book, b: Book, key: \"id\" | \"pages\"): number {"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "引き算が通る引数の型は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-gap-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "引き算できる型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "object型には何のプロパティがあるかの情報がないためです。そのため、box.widthを参照するとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; author: string; pages: number };",
+        "// 本体は、どれも a[key] - b[key] と書きます",
+        "// A",
+        "function gap(a: Book, b: Book, key: keyof Book): number {",
+        "// B",
+        "function gap(a: Book, b: Book, key: \"title\" | \"pages\"): number {",
+        "// C",
+        "function gap(a: Book, b: Book, key: \"id\" | \"pages\"): number {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、文字列の項目名も選べてしまいます。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、題名の項目も選べてしまいます。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、数値の項目名だけを受け取れます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "a0537633e36675a0b1dbec250316004a33073855aa4137f6364b1f4133c790ac"
+  }
+}

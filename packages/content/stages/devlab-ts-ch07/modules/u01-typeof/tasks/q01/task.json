@@ -21,47 +21,58 @@
   "problems": [
     {
       "id": "q01-01-default-user",
-      "title": "型 DefaultUser を DEFAULT_USER から作る"
+      "title": "型 DefaultUser を DEFAULT_USER から作る",
+      "after": "1-1-1"
     },
     {
       "id": "q01-02-point",
-      "title": "型 Point を ORIGIN から作る"
+      "title": "型 Point を ORIGIN から作る",
+      "after": "1-1-1"
     },
     {
       "id": "q01-03-settings",
-      "title": "型 Settings を SETTINGS から作る"
+      "title": "型 Settings を SETTINGS から作る",
+      "after": "1-1-1"
     },
     {
       "id": "q01-04-notifications",
-      "title": "型 Notifications を、SETTINGS の notifications プロパティの型として作る"
+      "title": "型 Notifications を、SETTINGS の notifications プロパティの型として作る",
+      "after": "1-1-2"
     },
     {
       "id": "q01-05-color",
-      "title": "型 Color を、COLORS の要素の型として作る"
+      "title": "型 Color を、COLORS の要素の型として作る",
+      "after": "1-1-3"
     },
     {
       "id": "q01-06-level",
-      "title": "型 Level を、LEVELS の要素の型として作る"
+      "title": "型 Level を、LEVELS の要素の型として作る",
+      "after": "1-1-3"
     },
     {
       "id": "q01-07-role-labels",
-      "title": "型 RoleLabels を ROLE_LABELS から作る"
+      "title": "型 RoleLabels を ROLE_LABELS から作る",
+      "after": "1-1-3"
     },
     {
       "id": "q01-08-endpoint",
-      "title": "型 Endpoint を、ENDPOINTS のすべての値のユニオン型として作る"
+      "title": "型 Endpoint を、ENDPOINTS のすべての値のユニオン型として作る",
+      "after": "1-1-3"
     },
     {
       "id": "q01-09-version",
-      "title": "型 Version を VERSION から作る"
+      "title": "型 Version を VERSION から作る",
+      "after": "1-1-1"
     },
     {
       "id": "q01-10-max-size",
-      "title": "型 MaxSize を MAX_SIZE から作る"
+      "title": "型 MaxSize を MAX_SIZE から作る",
+      "after": "1-1-1"
     },
     {
       "id": "q01-11-tag",
-      "title": "型 Tag を、TAGS の要素の型として作る"
+      "title": "型 Tag を、TAGS の要素の型として作る",
+      "after": "1-1-1"
     },
     {
       "id": "q01-12-item",
@@ -72,43 +83,53 @@
           "target": "ReturnType",
           "description": "関数の戻り値の型を ReturnType で取り出します"
         }
-      ]
+      ],
+      "after": "1-2-2"
     },
     {
       "id": "q01-13-click-handler",
-      "title": "型 ClickHandler を、関数 handleClick の型として作る"
+      "title": "型 ClickHandler を、関数 handleClick の型として作る",
+      "after": "1-2-1"
     },
     {
       "id": "q01-14-clone-user",
-      "title": "DEFAULT_USER のコピーを返す関数 cloneUser を書く"
+      "title": "DEFAULT_USER のコピーを返す関数 cloneUser を書く",
+      "after": "1-1-1"
     },
     {
       "id": "q01-15-move-point",
-      "title": "点を dx、dy だけ動かした新しい点を返す"
+      "title": "点を dx、dy だけ動かした新しい点を返す",
+      "after": "1-1-1"
     },
     {
       "id": "q01-16-with-font-size",
-      "title": "settings の fontSize だけを変えた新しい設定を返す"
+      "title": "settings の fontSize だけを変えた新しい設定を返す",
+      "after": "1-1-1"
     },
     {
       "id": "q01-17-is-color",
-      "title": "文字列が COLORS のどれかなら true"
+      "title": "文字列が COLORS のどれかなら true",
+      "after": "1-1-3"
     },
     {
       "id": "q01-18-next-level",
-      "title": "1 → 2 → 3 の順に次のレベルを返す"
+      "title": "1 → 2 → 3 の順に次のレベルを返す",
+      "after": "1-1-3"
     },
     {
       "id": "q01-19-role-label",
-      "title": "ROLE_LABELS からラベルを返す"
+      "title": "ROLE_LABELS からラベルを返す",
+      "after": "1-1-3"
     },
     {
       "id": "q01-20-endpoint-of",
-      "title": "ENDPOINTS から URL を返す"
+      "title": "ENDPOINTS から URL を返す",
+      "after": "1-1-3"
     },
     {
       "id": "q01-typeof",
-      "title": "typeof 型演算子（応用問題）"
+      "title": "typeof 型演算子（応用問題）",
+      "after": "1-2-2"
     }
   ],
   "submit": {
@@ -118,7 +139,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-type-reuse-typeof-type-operator",
     "SRC-typescriptbook-type-reuse-indexed-access-types"

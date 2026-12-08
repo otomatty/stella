@@ -1,0 +1,251 @@
+{
+  "schema": 2,
+  "summary": [
+    "Partial は全項目を省略できる型にする",
+    "引数の型は、SeatPlan を Partial で包む",
+    "後ろの patch が標準の設定を上書きする"
+  ],
+  "brief": {
+    "goal": "planFor(patch: Partial<SeatPlan>) で { ...STANDARD_PLAN, ...patch } と書き、planFor({ hours: 3 }) から { seat: 1, lamp: false, hours: 3 } を返せる。",
+    "stuck": "引数の型を SeatPlan のままにすると、変えたい項目だけを渡す呼び出しがコンパイルエラーになる。",
+    "points": ["Partial<T> を引数の型に使うと、T の項目を一部だけ渡せます。"],
+    "leaveOut": ["Required と Readonly", "Partial の実装 (マップ型)", "デフォルト引数 = {}"]
+  },
+  "scenes": [
+    {
+      "id": "seat-plan-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "標準の設定から一部だけ変える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "特定の引数だけ値を指定することもできます。findUsers({ age: 22 })がその例です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "閲覧席の予約には、番号とランプと時間の設定があります。"
+        },
+        {
+          "say": "ふだんは、標準の設定で予約します。"
+        },
+        {
+          "say": "変えたい利用時間だけを伝え、残りは標準の設定にしたいと思います。"
+        },
+        {
+          "say": "一部の項目だけを渡せる引数の型は、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:seat-plan-story"
+    },
+    {
+      "id": "partial-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "Partial で包む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "?はオプション修飾子と呼ばれるもので、この修飾子をつけることでプロパティがオプショナルになります。Partial<T>は、Tのすべてのプロパティにこの修飾子をつけた型を生成します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "型引数Tにはオブジェクトの型を渡します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、閲覧席の設定は SeatPlan 型です。",
+          "speech": "コードでは、閲覧席の設定はシートプラン型です。"
+        },
+        {
+          "say": "標準の設定は、STANDARD_PLAN です。",
+          "speech": "標準の設定は、スタンダードプランです。"
+        },
+        {
+          "say": "引数 patch の型は、SeatPlan を Partial で包みます。",
+          "speech": "引数パッチの型は、シートプランをパーシャルで包みます。"
+        },
+        {
+          "say": "Partial は、すべての項目を省略できる型にします。",
+          "speech": "パーシャルは、すべての項目を省略できる型にします。",
+          "term": {
+            "text": "Partial",
+            "note": "全項目を省略できる型"
+          }
+        },
+        {
+          "say": "三つの項目のどれにも、省略できる印が付きます。"
+        }
+      ],
+      "motion": "local:partial-how"
+    },
+    {
+      "id": "partial-call",
+      "kind": "motion",
+      "role": "explain",
+      "title": "hours だけを渡して確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "特定の引数だけ値を指定することもできます。findUsers({ age: 22 })がその例です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "あるオブジェクトにプロパティを追加して新しいオブジェクトを作成する場合に、スプレッド構文を使用すると簡潔に書けます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "呼ぶときは、変えたい hours だけを渡します。",
+          "speech": "呼ぶときは、変えたいアワーズだけを渡します。"
+        },
+        {
+          "say": "関数の中では、標準の設定の上に、渡した項目を重ねます。"
+        },
+        {
+          "say": "後ろに書いた patch の hours が、標準の 1 を上書きします。",
+          "speech": "後ろに書いたパッチのアワーズが、標準のいちを上書きします。"
+        },
+        {
+          "say": "seat と lamp はそのまま、hours だけ 3 になりました。",
+          "speech": "シートとランプはそのまま、アワーズだけさんになりました。"
+        }
+      ],
+      "motion": "local:partial-call"
+    },
+    {
+      "id": "choose-partial-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "一部だけ渡せる型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "型引数Tにはオブジェクトの型を渡します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        }
+      ],
+      "code": [
+        "type SeatPlan = { seat: number; lamp: boolean; hours: number };",
+        "planFor({ hours: 3 });",
+        "// A",
+        "function planFor(patch: SeatPlan): SeatPlan {",
+        "// B",
+        "function planFor(patch: Partial): SeatPlan {",
+        "// C",
+        "function planFor(patch: Partial<SeatPlan>): SeatPlan {"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "hours だけを渡せる引数の型は、どれでしょうか。",
+          "speech": "アワーズだけを渡せる引数の型は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-partial-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "一部だけ渡せる型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "型引数Tにはオブジェクトの型を渡します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        }
+      ],
+      "code": [
+        "type SeatPlan = { seat: number; lamp: boolean; hours: number };",
+        "planFor({ hours: 3 });",
+        "// A",
+        "function planFor(patch: SeatPlan): SeatPlan {",
+        "// B",
+        "function planFor(patch: Partial): SeatPlan {",
+        "// C",
+        "function planFor(patch: Partial<SeatPlan>): SeatPlan {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、三つの項目がすべて必須の型です。",
+          "speech": "エーは、三つの項目がすべて必須の型です。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、Partial に型を渡していません。",
+          "speech": "ビーは、パーシャルに型を渡していません。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、SeatPlan のすべての項目を省略できる型です。",
+          "speech": "シーは、シートプランのすべての項目を省略できる型です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "723d7e8ce71894b8a7b3690a4ce3b6eccefc9cec2fd72d3f6af6b7293e68ba7b"
+  }
+}

@@ -2063,6 +2063,23 @@
       }
     },
     {
+      "id": "SRC-typescriptbook-values-types-variables-object-difference-among-object-and-object",
+      "title": "サバイバルTypeScript: object、Object、{}の違い (difference-among-object-and-object)",
+      "publisher": "サバイバルTypeScript",
+      "url": "https://typescriptbook.jp/reference/values-types-variables/object/difference-among-object-and-object",
+      "section": "/reference/values-types-variables/object/difference-among-object-and-object",
+      "kind": "explanation",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-07",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-typescriptbook-values-types-variables-array-type-annotation-of-array",
       "title": "サバイバルTypeScript: 配列の型 (type-annotation-of-array)",
       "publisher": "サバイバルTypeScript",
@@ -7791,6 +7808,23 @@
       }
     },
     {
+      "id": "SRC-mdn-js-boolean-20261207",
+      "title": "Boolean",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Boolean",
+      "section": "Boolean の説明 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-07",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-mdn-js-array-join",
       "title": "Array.prototype.join()",
       "publisher": "MDN Web Docs contributors",
@@ -9151,6 +9185,23 @@
       }
     },
     {
+      "id": "SRC-github-typescript-pr-30769-20261207",
+      "title": "Fix unsound writes to indexed access types (microsoft/TypeScript#30769)",
+      "publisher": "Microsoft",
+      "url": "https://github.com/microsoft/TypeScript/pull/30769",
+      "section": "Pull request description",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-07",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
       "id": "SRC-typescriptlang-release-notes-4-9-20261204",
       "title": "TypeScript 4.9 Release Notes",
       "publisher": "Microsoft",
@@ -9690,6 +9741,57 @@
         "revision": null
       },
       "checkedAt": "2026-12-06",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-string-localecompare-20261207",
+      "title": "String.prototype.localeCompare()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare",
+      "section": "構文 / 返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-07",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-object-freeze-20261207",
+      "title": "Object.freeze()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze",
+      "section": "構文 / 返値 / 解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-07",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-increment-20261207",
+      "title": "Increment (++)",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Increment",
+      "section": "Description",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-07",
       "review": {
         "status": "draft"
       }

@@ -1,0 +1,288 @@
+{
+  "schema": 2,
+  "summary": [
+    "一覧の要素の型を、型変数 T にします",
+    "コールバックの引数も、同じ T にします",
+    "取り出す処理は、呼ぶ側が渡します"
+  ],
+  "brief": {
+    "goal": "totalBy<T>(items: readonly T[], fn: (item: T) => number): number で totalBy(books, (book) => book.pages) と書き、book が Book と推論されて 320 + 250 = 570 を返せる。",
+    "stuck": "コールバックの引数の型を unknown や別の型変数にすると、要素のプロパティを読めない。items の T と同じ T を書くと、要素の型がそのまま引数の型になることに気づきにくい。",
+    "points": [
+      "コールバックの引数を型変数 T にすると、一覧の要素の型がそのまま引数の型になります。"
+    ],
+    "leaveOut": [
+      "extends による制約",
+      "reduce などの標準メソッド",
+      "型引数を明示して呼ぶ書き方",
+      "id を持つ型に限る書き方"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "library-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "合計を出したい",
+      "motion": "local:library-intro",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "ジェネリクスを用いると、型の安全性とコードの共通化を両立することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "コールバック関数とは、関数の引数として渡される関数です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-callback-functions",
+          "quote": "関数の中で引数で指定した関数を呼び出す（コールバックする）ことで関数の振る舞いを制御したり、非同期な結果を受け取ることができます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室に、本の一覧があります。"
+        },
+        {
+          "say": "会員の一覧も、あります。"
+        },
+        {
+          "say": "ページ数の合計も、年数の合計も、同じ関数で出したいと思います。"
+        },
+        {
+          "say": "要素から数を取り出す処理を、呼ぶ側に任せるには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "totalby-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "コールバックの引数も T にする",
+      "motion": "local:totalby-how",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "関数の引数の型や戻り値の型として書かれたTは型変数を参照しています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-readonly-array",
+          "quote": "配列の型注釈T[]の前にreadonlyキーワードを添えると、読み取り専用の配列型にできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-type-declaration",
+          "quote": "type 型の名前 = (引数名: 引数の型) => 戻り値の型;"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、一覧は、引数 items で受けます。",
+          "speech": "コードでは、一覧は、引数アイテムズで受けます。"
+        },
+        {
+          "say": "一覧の要素の型は、型変数 T です。"
+        },
+        {
+          "say": "もう 1 つの引数 fn は、要素から数を取り出す関数です。",
+          "speech": "もうひとつの引数エフエヌは、要素から数を取り出す関数です。"
+        },
+        {
+          "say": "fn の引数 item も、同じ T です。",
+          "speech": "エフエヌの引数アイテムも、同じティーです。"
+        },
+        {
+          "say": "fn が返した数を足して、合計を返します。",
+          "speech": "エフエヌが返した数を足して、合計を返します。"
+        }
+      ]
+    },
+    {
+      "id": "totalby-call",
+      "kind": "motion",
+      "role": "explain",
+      "title": "本のページ数を合計する",
+      "motion": "local:totalby-call",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-function-type-declaration",
+          "quote": "関数の型宣言を型注釈に使った場合、関数の実装側の引数と戻り値の型注釈は省略できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "関数の引数の型や戻り値の型として書かれたTは型変数を参照しています。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "呼ぶときは、本の一覧を渡します。"
+        },
+        {
+          "say": "一覧の要素は Book なので、T は Book になります。"
+        },
+        {
+          "say": "コールバックの引数 book も、同じ T なので Book です。",
+          "speech": "コールバックの引数ブックも、同じティーなのでブックです。"
+        },
+        {
+          "say": "だから、book.pages から、ページ数を読めます。",
+          "speech": "だから、ブックのページズから、ページ数を読めます。"
+        },
+        {
+          "say": "320 と 250 を足して、合計は 570 です。"
+        }
+      ]
+    },
+    {
+      "id": "member-call",
+      "kind": "motion",
+      "role": "apply",
+      "title": "会員の年数を合計する",
+      "motion": "local:member-call",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "関数の引数の型や戻り値の型として書かれたTは型変数を参照しています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "ジェネリクスを用いると、型の安全性とコードの共通化を両立することができます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "会員の一覧にも、同じ totalBy を使います。",
+          "speech": "会員の一覧にも、同じトータルバイを使います。"
+        },
+        {
+          "say": "一覧の要素は Member なので、T は Member になります。",
+          "speech": "一覧の要素はメンバーなので、ティーはメンバーになります。"
+        },
+        {
+          "say": "member の years を読んで、年数の合計は 8 です。",
+          "speech": "メンバーのイヤーズを読んで、年数の合計は 8 です。"
+        }
+      ]
+    },
+    {
+      "id": "choose-callback-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "ページ数を読める型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "単純なジェネリクスで、型変数が2つある場合は、TとUが用いられることがあり、その理由はアルファベット順でTの次がUだからです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "関数の引数の型や戻り値の型として書かれたTは型変数を参照しています。"
+        }
+      ],
+      "code": [
+        "// 呼び出しは totalBy(books, (book) => book.pages) です",
+        "// A",
+        "function totalBy<T>(items: readonly T[], fn: (item: unknown) => number)",
+        "// B",
+        "function totalBy<T, U>(items: readonly T[], fn: (item: U) => number)",
+        "// C",
+        "function totalBy<T>(items: readonly T[], fn: (item: T) => number)"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "コールバックで、本のページ数を読める関数は、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-callback-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "ページ数を読める型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "単純なジェネリクスで、型変数が2つある場合は、TとUが用いられることがあり、その理由はアルファベット順でTの次がUだからです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "関数の引数の型や戻り値の型として書かれたTは型変数を参照しています。"
+        }
+      ],
+      "code": [
+        "// 呼び出しは totalBy(books, (book) => book.pages) です",
+        "// A",
+        "function totalBy<T>(items: readonly T[], fn: (item: unknown) => number)",
+        "// B",
+        "function totalBy<T, U>(items: readonly T[], fn: (item: U) => number)",
+        "// C",
+        "function totalBy<T>(items: readonly T[], fn: (item: T) => number)"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、コールバックの引数が unknown なので、ページ数を読めません。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、コールバックの引数が U で、一覧の T とは別の型変数です。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、コールバックの引数も T なので、一覧の要素と同じ型です。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "798cfb778ce25c18973057abc76dd688f479f13ef7f42744dec7fd3ea3c9ff0a"
+  }
+}

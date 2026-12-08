@@ -1,0 +1,260 @@
+{
+  "schema": 2,
+  "summary": [
+    "型変数は、A と B の二つ書きます。",
+    "引数ごとに、別の型変数で型を受けます。",
+    "戻り値のタプルに、それぞれの型が残ります。"
+  ],
+  "brief": {
+    "goal": "tag<A, B>(item: A, label: B): [A, B] で tag(book, \"貸出中\") を [Book, string] として受け取れる。",
+    "stuck": "型変数を 1 つしか知らないと、型の違う 2 つの値を組にするときに、片方の型が合わなくなる。",
+    "points": [
+      "型変数を A と B の 2 つ書くと、2 つの引数の型を別々に受けて、戻り値のタプルに残せます。"
+    ],
+    "leaveOut": [
+      "型変数への制約",
+      "型引数を <Book, string> と明示して呼ぶ書き方",
+      "タプルの分割代入"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "shelf-intro",
+      "kind": "motion",
+      "role": "example",
+      "title": "本と札を組にして返したい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "TypeScriptの関数は1値のみ返却できます。ですが実際は複数の値を返したくなる時もあります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "あらゆる型で同じコードを使おうとすると、型の安全性が犠牲になります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "町の図書室の受付に、本が一冊あります。"
+        },
+        {
+          "say": "その本に、貸出中と書いた札を付けます。",
+          "speech": "その本に、かしだしちゅうと書いた札を付けます。"
+        },
+        {
+          "say": "本と札を、一組にして返します。",
+          "speech": "本と札を、ひとくみにして返します。"
+        },
+        {
+          "say": "本は本の型、札の文字は文字列の型のまま扱いたいと思います。"
+        },
+        {
+          "say": "型の違う二つの値を、それぞれの型のまま組にするには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:shelf-intro-story"
+    },
+    {
+      "id": "tag-signature",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "型変数を 2 つ書く",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "単純なジェネリクスで、型変数が2つある場合は、TとUが用いられることがあり、その理由はアルファベット順でTの次がUだからです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "慣習としてTがよく使われますが、AでもTypeでも構いません。関数の引数の型や戻り値の型として書かれたTは型変数を参照しています。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "タプルの型は簡単で[]を書いて中に型を書くだけです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、本と札を組にする関数は tag です。",
+          "speech": "コードでは、本と札を組にする関数はタグです。"
+        },
+        {
+          "say": "型変数は、A と B の二つ書きます。"
+        },
+        {
+          "say": "item の型は A、label の型は B です。",
+          "speech": "アイテムの型はエー、ラベルの型はビーです。"
+        },
+        {
+          "say": "戻り値は、A と B を並べたタプルです。"
+        }
+      ],
+      "motion": "local:tag-signature"
+    },
+    {
+      "id": "tag-call",
+      "kind": "motion",
+      "role": "apply",
+      "title": "本と札を渡して呼ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "変数の123から型変数Tの型はnumber型になることがコンパイラからは推測可能なので、次のコードのように型引数の記述を省略することもできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "タプルを受けた変数はそのまま中の型が持っているプロパティ、メソッドを使用できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "引数に渡した順番のとおりにタプルtupleの要素の型は決まります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "本の変数 book と、札の文字を、tag に渡します。",
+          "speech": "本の変数ブックと、札の文字を、タグに渡します。"
+        },
+        {
+          "say": "本を渡すと、A は Book になります。"
+        },
+        {
+          "say": "札の文字を渡すと、B は string になります。"
+        },
+        {
+          "say": "戻り値は、Book と string を並べたタプルになります。"
+        },
+        {
+          "say": "title も、札の文字も、それぞれ読めます。",
+          "speech": "タイトルも、札の文字も、それぞれ読めます。"
+        }
+      ],
+      "motion": "local:tag-call"
+    },
+    {
+      "id": "choose-tag-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "二つの型を残す関数を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "単純なジェネリクスで、型変数が2つある場合は、TとUが用いられることがあり、その理由はアルファベット順でTの次がUだからです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "chooseRandomlyString()は文字列にしか対応していないので、数値用の関数を新設しないとなりません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "慣習としてTがよく使われますが、AでもTypeでも構いません。関数の引数の型や戻り値の型として書かれたTは型変数を参照しています。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string };",
+        "// A",
+        "function tag<T>(item: T, label: T): [T, T] {",
+        "  return [item, label];",
+        "}",
+        "// B",
+        "function tag(item: Book, label: string): [Book, string] {",
+        "  return [item, label];",
+        "}",
+        "// C",
+        "function tag<A, B>(item: A, label: B): [A, B] {",
+        "  return [item, label];",
+        "}"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "どんな二つの値でも、それぞれの型のまま組にする関数はどれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        }
+      ]
+    },
+    {
+      "id": "choose-tag-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "二つの型を残す関数の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "単純なジェネリクスで、型変数が2つある場合は、TとUが用いられることがあり、その理由はアルファベット順でTの次がUだからです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "chooseRandomlyString()は文字列にしか対応していないので、数値用の関数を新設しないとなりません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics",
+          "quote": "慣習としてTがよく使われますが、AでもTypeでも構いません。関数の引数の型や戻り値の型として書かれたTは型変数を参照しています。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string };",
+        "// A",
+        "function tag<T>(item: T, label: T): [T, T] {",
+        "  return [item, label];",
+        "}",
+        "// B",
+        "function tag(item: Book, label: string): [Book, string] {",
+        "  return [item, label];",
+        "}",
+        "// C",
+        "function tag<A, B>(item: A, label: B): [A, B] {",
+        "  return [item, label];",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [9, 10, 11, 12],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "選択肢 A は、型変数が T だけなので、二つの値が同じ型になります。",
+          "focus": [1, 2, 3, 4],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "選択肢 B は、本と文字列にしか対応しません。",
+          "focus": [5, 6, 7, 8],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "選択肢 C は、A と B で、二つの値の型を別々に残します。",
+          "focus": [9, 10, 11, 12],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "efe5f531b1a31cc9a40ea3b27958dbf462adab86b51b97770b589a40c9fe7049"
+  }
+}

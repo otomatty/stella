@@ -1,0 +1,271 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`Pick<Member, \"id\" | \"fullName\">` で貸出カード用の型を作り、`{ id: 7, fullName: \"山田\" }` を返せる。",
+    "stuck": "元の型の項目をいくつも書き写して小さい型を作ってしまい、元の型が変わったときに食い違う。",
+    "points": ["Pick は、型から指定した項目だけを取り出した型です。"],
+    "leaveOut": ["Omit", "取り出した型に項目を足す書き方", "Partial との組み合わせ"]
+  },
+  "summary": [
+    "Pick は、指定した項目だけを取り出した型です。",
+    "取り出す項目の名前は、縦棒でつなぎます。",
+    "返す値には、取り出した項目だけを書きます。"
+  ],
+  "scenes": [
+    {
+      "id": "member-card",
+      "kind": "motion",
+      "role": "example",
+      "title": "番号と氏名だけを扱いたい",
+      "motion": "local:member-card-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "Pick<T, Keys>は、型TからKeysに指定したキーだけを含むオブジェクトの型を返すユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、会員の情報があります。",
+          "speech": "受付の机に、会員のじょうほうがあります。"
+        },
+        {
+          "say": "貸出カードに印字するのは、番号と氏名です。",
+          "speech": "かしだしカードに印字するのは、番号と氏名です。"
+        },
+        {
+          "say": "この二つの項目だけを扱いたいと思います。"
+        },
+        {
+          "say": "必要な項目だけを取り出した型は、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "pick-type",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "Member から取り出した型",
+      "motion": "local:pick-type",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "Pick<T, Keys>は、型TからKeysに指定したキーだけを含むオブジェクトの型を返すユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "型引数Tにはオブジェクトの型を代入します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "type Person = Pick<User, \"surname\" | \"middleName\" | \"givenName\">;"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、会員の情報は Member 型で、項目が五つあります。",
+          "speech": "コードでは、会員のじょうほうはメンバー型で、項目が五つあります。"
+        },
+        {
+          "say": "貸出カードの型には、番号と氏名の枠だけを使います。",
+          "speech": "かしだしカードの型には、番号と氏名の枠だけを使います。"
+        },
+        {
+          "say": "取り出す項目の名前は、縦棒でつないで書きます。"
+        },
+        {
+          "say": "Member から二つの項目を取り出した型は、Pick で書きます。",
+          "speech": "メンバーから二つの項目を取り出した型は、ピックで書きます。",
+          "term": {
+            "text": "Pick",
+            "ruby": "ピック",
+            "note": "指定した項目だけの型"
+          }
+        }
+      ]
+    },
+    {
+      "id": "return-picked",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "取り出した型で値を返す",
+      "motion": "local:pick-return",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-object-literal",
+          "quote": "const person = { name: \"Bob\", age: 25 };"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "Pick<T, Keys>は、型TからKeysに指定したキーだけを含むオブジェクトの型を返すユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、会員の情報は引数 member です。",
+          "speech": "コードでは、会員のじょうほうは引数メンバーです。"
+        },
+        {
+          "say": "戻り値の型は、貸出カード用の型です。",
+          "speech": "もどりちの型は、かしだしカード用の型です。"
+        },
+        {
+          "say": "番号と氏名を、member から取って返します。",
+          "speech": "番号と氏名を、メンバーから取って返します。"
+        }
+      ]
+    },
+    {
+      "id": "check-two",
+      "kind": "motion",
+      "role": "apply",
+      "title": "二つだけの値が出る",
+      "motion": "local:pick-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "Pick<T, Keys>は、型TからKeysに指定したキーだけを含むオブジェクトの型を返すユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "表示すると、番号と氏名だけの値が出ます。"
+        },
+        {
+          "say": "型の札と値が、二つずつそろいました。"
+        }
+      ]
+    },
+    {
+      "id": "choose-pick-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "番号と氏名だけの型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "Pick<T, Keys>は、型TからKeysに指定したキーだけを含むオブジェクトの型を返すユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "Keysにはオブジェクトの型Tのプロパティキーを指定します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "object型Tに存在しないプロパティーキーを指定するとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "type Member = { id: number; fullName: string; pin: string;",
+        "  phone: string; joinedOn: string };",
+        "// A",
+        "type LoanCard = Pick<Member>;",
+        "// B",
+        "type LoanCard = Pick<Member, \"id\" | \"name\">;",
+        "// C",
+        "type LoanCard = Pick<Member, \"id\" | \"fullName\">;"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "番号と氏名だけの型は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-pick-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "番号と氏名だけの型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "Pick<T, Keys>は、型TからKeysに指定したキーだけを含むオブジェクトの型を返すユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "Keysにはオブジェクトの型Tのプロパティキーを指定します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-pick",
+          "quote": "object型Tに存在しないプロパティーキーを指定するとコンパイルエラーになります。"
+        }
+      ],
+      "code": [
+        "type Member = { id: number; fullName: string; pin: string;",
+        "  phone: string; joinedOn: string };",
+        "// A",
+        "type LoanCard = Pick<Member>;",
+        "// B",
+        "type LoanCard = Pick<Member, \"id\" | \"name\">;",
+        "// C",
+        "type LoanCard = Pick<Member, \"id\" | \"fullName\">;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "speech": "答えはシーです。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、取り出す項目の名前を書いていません。",
+          "speech": "エーは、取り出す項目の名前を書いていません。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、name が Member にないので、コンパイルエラーになります。",
+          "speech": "ビーは、ネームがメンバーにないので、コンパイルエラーになります。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、番号と氏名の名前を、縦棒でつないで指定しています。",
+          "speech": "シーは、番号と氏名の名前を、縦棒でつないで指定しています。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "3ddbf3b6e58320110a13737b603a5b921e5fcd6e26f49627fd1dc3a3700cba49"
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "schema": 2,
+  "summary": [
+    "K は T の項目名のどれかに限る",
+    "戻り値の型 T[K] は項目の型になる",
+    "pages なら number、isbn は K に入らない"
+  ],
+  "brief": {
+    "goal": "fieldOf<T, K extends keyof T>(item: T, key: K): T[K] で fieldOf(book, \"pages\") を number として受け取り、isbn のような Book に無い項目名は K に入らないと確かめられる。",
+    "stuck": "2-1-2 の keyof Book と Book[keyof Book] は Book だけに使え、戻り値も string | number で項目ごとの型にならない。",
+    "points": [
+      "K extends keyof T と書くと、T の項目名だけを受け取り、戻り値の型を T[K] で項目に合わせられます。"
+    ],
+    "leaveOut": [
+      "型引数を省略せず <Book, \"pages\"> と書く形",
+      "キーの配列を受け取る形",
+      "値を書き込む setField"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "shelf-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "どの本からでも項目の値を取り出す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "TypeScriptのインデックスアクセス型(indexed access type)は、プロパティの型や配列要素の型を参照する方法を提供します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではジェネリクスの型引数を特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "図書室の本には、番号、題名、著者、ページ数の項目があります。"
+        },
+        {
+          "say": "受付では、項目の名前を書いた紙を渡されます。"
+        },
+        {
+          "say": "ページ数なら、240 を数値として受け取りたいと思います。",
+          "speech": "ページ数なら、二百四十を数値として受け取りたいと思います。"
+        },
+        {
+          "say": "ISBN の紙は、この本の項目にはありません。",
+          "speech": "アイエスビーエヌの紙は、この本の項目にはありません。"
+        },
+        {
+          "say": "本が持つ項目名に限り、値の型も項目に合わせるには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:shelf-story"
+    },
+    {
+      "id": "key-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "K を T に結んで返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-variables",
+          "quote": "TypeScriptでは、型引数にも型推論が行われます。型引数推論(type argument inference)と言われます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "インデックスアクセス型は、型に対してブラケット表記法を使います。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、本の型は Book です。"
+        },
+        {
+          "say": "受け取る本 item の型は、型変数 T にします。",
+          "speech": "受け取る本アイテムの型は、型変数ティーにします。"
+        },
+        {
+          "say": "Book の本を渡すと、T は Book になります。"
+        },
+        {
+          "say": "項目名 key の型は、型変数 K にします。",
+          "speech": "項目名キーの型は、型変数ケーにします。"
+        },
+        {
+          "say": "K は、T の項目名のどれかに限ります。"
+        },
+        {
+          "say": "前に見た keyof Book を、keyof T に置き換えます。"
+        },
+        {
+          "say": "戻り値の型は、T の角かっこに K を入れて書きます。"
+        }
+      ],
+      "motion": "local:key-how"
+    },
+    {
+      "id": "key-call",
+      "kind": "motion",
+      "role": "explain",
+      "title": "pages を渡して確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "TypeScriptのインデックスアクセス型(indexed access type)は、プロパティの型や配列要素の型を参照する方法を提供します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "呼ぶときは、項目名に pages を渡します。",
+          "speech": "呼ぶときは、項目名にページズを渡します。"
+        },
+        {
+          "say": "pages は、Book の項目名のどれかです。",
+          "speech": "ページズは、ブックの項目名のどれかです。"
+        },
+        {
+          "say": "戻り値の型は、Book の pages の型です。",
+          "speech": "戻り値の型は、ブックのページズの型です。"
+        },
+        {
+          "say": "pages の型は number なので、240 を数値として受け取れます。",
+          "speech": "ページズの型はナンバーなので、二百四十を数値として受け取れます。"
+        },
+        {
+          "say": "isbn は keyof T のどれでもないので、K に入りません。",
+          "speech": "アイエスビーエヌはキーオブ ティーのどれでもないので、ケーに入りません。"
+        }
+      ],
+      "motion": "local:key-call"
+    },
+    {
+      "id": "choose-field-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "項目に合わせて返す関数を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "一方、unknown型の値は具体的な型へ代入できません。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; author: string; pages: number };",
+        "// 本体は省略します",
+        "// A",
+        "function fieldOf<T>(item: T, key: string): unknown {",
+        "// B",
+        "function fieldOf<T, K extends keyof T>(item: T, key: K): T[keyof T] {",
+        "// C",
+        "function fieldOf<T, K extends keyof T>(item: T, key: K): T[K] {"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "本が持つ項目名に限り、値の型も項目に合わせる関数は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-field-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "項目に合わせて返す関数の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "一方、unknown型の値は具体的な型へ代入できません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-generics-type-parameter-constraint",
+          "quote": "TypeScriptではextendsキーワードを用いることでジェネリクスの型Tを特定の型に限定することができます。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; author: string; pages: number };",
+        "// 本体は省略します",
+        "// A",
+        "function fieldOf<T>(item: T, key: string): unknown {",
+        "// B",
+        "function fieldOf<T, K extends keyof T>(item: T, key: K): T[keyof T] {",
+        "// C",
+        "function fieldOf<T, K extends keyof T>(item: T, key: K): T[K] {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、戻り値が unknown なので、number として受け取れません。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、戻り値が全項目の型を集めたユニオン型です。",
+          "speech": "ビーは、戻り値が全項目の型を集めたユニオン型です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、K で選んだ項目の型が、そのまま戻り値の型になります。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "d68e3adacd80ad06550394e2dec0ed1327ed3c8caaf236962f20f27a278bda6e"
+  }
+}

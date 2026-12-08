@@ -21,87 +21,108 @@
   "problems": [
     {
       "id": "q06-01-identity",
-      "title": "受け取った値をそのまま返す"
+      "title": "受け取った値をそのまま返す",
+      "after": "6-1-1"
     },
     {
       "id": "q06-02-first-of",
-      "title": "最初の要素を返す"
+      "title": "最初の要素を返す",
+      "after": "6-1-2"
     },
     {
       "id": "q06-03-last-of",
-      "title": "最後の要素を返す"
+      "title": "最後の要素を返す",
+      "after": "6-1-2"
     },
     {
       "id": "q06-04-wrap-in-array",
-      "title": "値を1つだけ持つ配列にする"
+      "title": "値を1つだけ持つ配列にする",
+      "after": "6-1-2"
     },
     {
       "id": "q06-05-repeat-value",
-      "title": "value を times 個並べた配列"
+      "title": "value を times 個並べた配列",
+      "after": "6-1-2"
     },
     {
       "id": "q06-06-make-pair",
-      "title": "2つの値を [a, b] のタプルにする"
+      "title": "2つの値を [a, b] のタプルにする",
+      "after": "6-1-3"
     },
     {
       "id": "q06-07-swap-pair",
-      "title": "タプル [a, b] を [b, a] にする"
+      "title": "タプル [a, b] を [b, a] にする",
+      "after": "6-1-3"
     },
     {
       "id": "q06-08-box-of",
-      "title": "型 Box<T>を定義して export し、boxOf で Box を作る"
+      "title": "型 Box<T>を定義して export し、boxOf で Box を作る",
+      "after": "6-2-1"
     },
     {
       "id": "q06-09-unboxed",
-      "title": "{ value: T } から value を取り出す"
+      "title": "{ value: T } から value を取り出す",
+      "after": "6-2-1"
     },
     {
       "id": "q06-10-reversed-copy",
-      "title": "逆順にした新しい配列"
+      "title": "逆順にした新しい配列",
+      "after": "6-1-2"
     },
     {
       "id": "q06-11-nth",
-      "title": "index 番目の要素を返す"
+      "title": "index 番目の要素を返す",
+      "after": "6-1-2"
     },
     {
       "id": "q06-12-take-first",
-      "title": "先頭から n 個の新しい配列"
+      "title": "先頭から n 個の新しい配列",
+      "after": "6-1-2"
     },
     {
       "id": "q06-13-count-of",
-      "title": "target と同じ要素の数"
+      "title": "target と同じ要素の数",
+      "after": "6-1-2"
     },
     {
       "id": "q06-14-includes-value",
-      "title": "value が含まれていれば true"
+      "title": "value が含まれていれば true",
+      "after": "6-1-2"
     },
     {
       "id": "q06-15-without-value",
-      "title": "value と同じ要素をすべて除いた新しい配列"
+      "title": "value と同じ要素をすべて除いた新しい配列",
+      "after": "6-1-2"
     },
     {
       "id": "q06-16-last-index-of-value",
-      "title": "value が最後に出てくる番号"
+      "title": "value が最後に出てくる番号",
+      "after": "6-1-2"
     },
     {
       "id": "q06-17-filled-with",
-      "title": "value を length 個並べた新しい配列"
+      "title": "value を length 個並べた新しい配列",
+      "after": "6-1-2"
     },
     {
       "id": "q06-18-or-else",
-      "title": "型 Maybe<T>を定義して export し、orElse で null なら fallback を返す"
+      "title": "型 Maybe<T>を定義して export し、orElse で null なら fallback を返す",
+      "after": "6-2-2"
     },
     {
       "id": "q06-19-zip",
-      "title": "2つの配列の同じ番号どうしを [a, b] のタプルにした配列"
+      "title": "2つの配列の同じ番号どうしを [a, b] のタプルにした配列",
+      "after": "6-1-3"
     },
     {
       "id": "q06-20-toggle-item",
-      "title": "item が含まれていれば除き、なければ末尾に足した新しい配列"
+      "title": "item が含まれていれば除き、なければ末尾に足した新しい配列",
+      "after": "6-1-2"
     },
     {
       "id": "q06-type-variables",
-      "title": "型変数（ジェネリクス）（応用問題）"
+      "title": "型変数（ジェネリクス）（応用問題）",
+      "after": "6-2-2"
     }
   ],
   "submit": {

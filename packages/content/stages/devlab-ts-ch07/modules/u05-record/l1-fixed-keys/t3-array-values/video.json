@@ -1,0 +1,247 @@
+{
+  "schema": 2,
+  "summary": [
+    "元の予定の棚を、スプレッドでそのまま入れる",
+    "替える棚は、ジャンルの値で指す",
+    "棚には、今の題名に足した新しい配列を入れる"
+  ],
+  "brief": {
+    "goal": "add(plan, genre, title) で { ...plan, [genre]: [...plan[genre], title] } と書き、Record<Genre, string[]> の novel にだけ月の本を足した新しい配架予定を返せる。",
+    "stuck": "スプレッドを忘れて他の棚を失ったり、novel の棚を新しい題名だけの配列で上書きしたりする。",
+    "points": [
+      "{ ...plan, [genre]: [...plan[genre], title] } と書くと、値が配列の Record の 1 項目だけを、新しい配列に替えた記録を作れます。"
+    ],
+    "leaveOut": [
+      "push で元の配列を書き換える書き方",
+      "Record<string, string[]> のように、キーが決まらない記録",
+      "Object.keys で棚を順に見る書き方"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "shelf-plan-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "題名の予定から新しい予定",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文で作成されたコピーは、元のオブジェクトとは異なる実体を持ちます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "図書室の配架予定には、棚ごとに本の題名が並んでいます。",
+          "speech": "図書室のはいかよていには、棚ごとに本の題名が並んでいます。"
+        },
+        {
+          "say": "小説の棚に、月の本を足した予定を作ります。",
+          "speech": "小説の棚に、つきのほんを足した予定を作ります。"
+        },
+        {
+          "say": "元の予定は、書き換えずに残したいと思います。",
+          "speech": "もとの予定は、書き換えずに残したいと思います。"
+        },
+        {
+          "say": "小説の棚だけを替えた予定は、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:shelf-plan-story"
+    },
+    {
+      "id": "add-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "棚を新しい配列に替える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-initializer-20261203",
+          "quote": "That allows you to put an expression in square brackets [], that will be computed and used as the property name."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "const arr = [1, 2, 3]; const arr2 = [...arr, 4];"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "キーがリテラル型(またはリテラル型のユニオン)のときは、コンパイラーはundefinedを含めないようになります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、配架予定 plan は、ジャンルごとに題名の配列を持ちます。",
+          "speech": "コードでは、はいか予定プランは、ジャンルごとに題名の配列を持ちます。"
+        },
+        {
+          "say": "まず、スプレッドで、plan の棚をそのまま入れます。",
+          "speech": "まず、スプレッドで、プランの棚をそのまま入れます。"
+        },
+        {
+          "say": "次に、角かっこの genre で、替える棚を指します。",
+          "speech": "次に、かくかっこのジャンルで、替える棚を指します。"
+        },
+        {
+          "say": "その棚には、今の題名に title を足した、新しい配列を入れます。",
+          "speech": "その棚には、今の題名にタイトルを足した、新しい配列を入れます。"
+        }
+      ],
+      "motion": "local:add-how"
+    },
+    {
+      "id": "add-check",
+      "kind": "motion",
+      "role": "explain",
+      "title": "元と新しい予定を読み比べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文で作成されたコピーは、元のオブジェクトとは異なる実体を持ちます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "キーがリテラル型(またはリテラル型のユニオン)のときは、コンパイラーはundefinedを含めないようになります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "呼び出すと、novel の棚だけが替わった新しい予定が、next に入ります。",
+          "speech": "呼び出すと、ノベルの棚だけが替わった新しい予定が、ネクストに入ります。"
+        },
+        {
+          "say": "元の予定の novel の棚は、雨の本だけのままです。",
+          "speech": "もとの予定のノベルの棚は、あめのほんだけのままです。"
+        },
+        {
+          "say": "新しい予定の novel の棚には、月の本も入っています。",
+          "speech": "新しい予定のノベルの棚には、つきのほんも入っています。"
+        },
+        {
+          "say": "genre は Genre 型なので、plan の棚は必ず配列です。",
+          "speech": "ジャンルは、ジャンル型なので、プランの棚は必ず配列です。"
+        }
+      ],
+      "motion": "local:add-check"
+    },
+    {
+      "id": "choose-add-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "棚を替える式を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        }
+      ],
+      "code": [
+        "function add(plan: Plan, genre: Genre, title: string): Plan {",
+        "  // A",
+        "  return { [genre]: [...plan[genre], title] };",
+        "  // B",
+        "  return { ...plan, [genre]: [title] };",
+        "  // C",
+        "  return { ...plan, [genre]: [...plan[genre], title] };"
+      ],
+      "show": [0],
+      "think": 5,
+      "beats": [
+        {
+          "say": "genre の棚に title を足した、新しい予定を返す式は、どれでしょうか。",
+          "speech": "ジャンルの棚にタイトルを足した、新しい予定を返す式は、どれでしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-add-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "棚を替える式の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "スプレッド構文を使うと、既存のプロパティを上書きした新しいオブジェクトを作成できます。後に書いたプロパティが優先されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+          "quote": "const arr = [1, 2, 3]; const arr2 = [...arr, 4];"
+        }
+      ],
+      "code": [
+        "function add(plan: Plan, genre: Genre, title: string): Plan {",
+        "  // A",
+        "  return { [genre]: [...plan[genre], title] };",
+        "  // B",
+        "  return { ...plan, [genre]: [title] };",
+        "  // C",
+        "  return { ...plan, [genre]: [...plan[genre], title] };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、plan の棚を入れていないので、コンパイルエラーになります。",
+          "speech": "エーは、プランの棚を入れていないので、コンパイルエラーになります。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、genre の棚が、新しい題名だけの配列に置き換わります。",
+          "speech": "ビーは、ジャンルの棚が、新しい題名だけの配列に置き換わります。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、今の題名に title を足した配列で、その棚だけを替えます。",
+          "speech": "シーは、今の題名にタイトルを足した配列で、その棚だけを替えます。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "55391fc6a74e0e0ca2702c76655f3c915f31116b1e6f0dc8a54c837332570e90"
+  }
+}

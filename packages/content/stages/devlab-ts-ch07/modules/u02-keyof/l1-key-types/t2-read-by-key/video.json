@@ -1,0 +1,260 @@
+{
+  "schema": 2,
+  "summary": [
+    "key は項目名のどれか 1 つ",
+    "読んだ値の型は string か number",
+    "戻り値は全項目の値の型を集めたユニオン型"
+  ],
+  "brief": {
+    "goal": "readField(book, \"pages\") で book[key] を読み、戻り値の型を Book[keyof Book]、つまり string | number と書ける。",
+    "stuck": "戻り値の型を number や string のどれか 1 つにすると、key が項目名のどれかである book[key] の戻り値に合わず、コンパイルエラーになる。",
+    "points": [
+      "項目名で値を読む関数の戻り値には、Book[keyof Book] と書き、全項目の値の型を集めたユニオン型を使います。"
+    ],
+    "leaveOut": [
+      "型変数 K extends keyof T",
+      "switch で項目ごとに分ける書き方",
+      "noUncheckedIndexedAccess"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "reader-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "項目の名前から値を答える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "図書室の本には、番号、題名、著者、ページ数の項目があります。"
+        },
+        {
+          "say": "受付では、項目の名前を書いた紙を渡されます。"
+        },
+        {
+          "say": "例えば、ページ数と書いてあれば、240 と答えたいと思います。",
+          "speech": "例えば、ページ数と書いてあれば、二百四十と答えたいと思います。"
+        },
+        {
+          "say": "渡される紙は、四つの項目のどれかです。"
+        },
+        {
+          "say": "どの項目か分からないとき、戻り値にはどんな型を書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:reader-story"
+    },
+    {
+      "id": "read-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "キーで読んで値の型を集める",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "インデックスアクセス型にはユニオン型も使えます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、本の項目は Book 型です。"
+        },
+        {
+          "say": "項目の名前を受け取る引数 key は、keyof Book 型です。",
+          "speech": "項目の名前を受け取る引数キーは、キーオブ ブック型です。"
+        },
+        {
+          "say": "book の角かっこに key を入れて、その名前の項目を読みます。",
+          "speech": "ブックの角かっこにキーを入れて、その名前の項目を読みます。"
+        },
+        {
+          "say": "key が四つのどれかなので、値の型も四つのどれかになります。",
+          "speech": "キーが四つのどれかなので、値の型も四つのどれかになります。"
+        },
+        {
+          "say": "同じ型をまとめると、string と number の二種類です。"
+        },
+        {
+          "say": "戻り値の型は、Book の角かっこに keyof Book を書きます。"
+        },
+        {
+          "say": "これで、string か number のユニオン型になります。"
+        },
+        {
+          "say": "値の型を集める書き方は、前に見た形と同じです。"
+        }
+      ],
+      "motion": "local:read-how"
+    },
+    {
+      "id": "read-check",
+      "kind": "motion",
+      "role": "explain",
+      "title": "項目を変えて確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "インデックスアクセス型にはユニオン型も使えます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "呼ぶときは、項目の名前に pages を渡します。",
+          "speech": "呼ぶときは、項目の名前にページズを渡します。"
+        },
+        {
+          "say": "pages の項目は、数値の 240 です。",
+          "speech": "ページズの項目は、数値の二百四十です。"
+        },
+        {
+          "say": "戻り値の型は、string か number のユニオン型です。"
+        },
+        {
+          "say": "title を渡しても、戻り値の型は同じです。",
+          "speech": "タイトルを渡しても、戻り値の型は同じです。"
+        }
+      ],
+      "motion": "local:read-check"
+    },
+    {
+      "id": "choose-return-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "戻り値の型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "const userId: string = maybeUserId; // nullかもしれないので、代入できない。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; author: string; pages: number };",
+        "// 本体は return book[key]; です",
+        "// A",
+        "function readField(book: Book, key: keyof Book): number {",
+        "// B",
+        "function readField(book: Book, key: keyof Book): string {",
+        "// C",
+        "function readField(book: Book, key: keyof Book): Book[keyof Book] {"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "どの項目を読んでも返せる戻り値の型は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-return-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "戻り値の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "const userId: string = maybeUserId; // nullかもしれないので、代入できない。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "Type 'string | null' is not assignable to type 'string'."
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; author: string; pages: number };",
+        "// 本体は return book[key]; です",
+        "// A",
+        "function readField(book: Book, key: keyof Book): number {",
+        "// B",
+        "function readField(book: Book, key: keyof Book): string {",
+        "// C",
+        "function readField(book: Book, key: keyof Book): Book[keyof Book] {"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は number だけで、文字列を返すとコンパイルエラーになります。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は string だけで、数値を返すとコンパイルエラーになります。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、どの項目の値も返せる、string か number の型です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "f2c95952caf09e2e88d138be96f883bacc6bd1e9dae7aadfe86bf7afb31a1f69"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "schema": 2,
+  "summary": [
+    "Partial で Record を包むと、ジャンルを省ける",
+    "書かなかったジャンルを読むと、undefined になる",
+    "値が無いときは、右の 0 で 0 冊にする"
+  ],
+  "brief": {
+    "goal": "Partial<Record<Genre, number>> の注文 { novel: 2 } から、order.picture ?? 0 で picture を 0 冊、order.novel ?? 0 で 2 冊と読める。",
+    "stuck": "全ジャンルをそろえる Record のままでは、冊数を決めたジャンルだけを書く注文を作れない。",
+    "points": ["Partial<Record<Genre, number>> と書くと、一部のジャンルだけを持つ記録を作れます。"],
+    "leaveOut": [
+      "キーが決まらない Record<string, number>",
+      "Object.entries での走査",
+      "Partial の実装 (マップ型)"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "order-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "決めたジャンルだけ注文したい",
+      "motion": "local:order-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "取り寄せの注文には、絵本と小説と案内書の三つの欄があります。"
+        },
+        {
+          "say": "冊数を決めたジャンルだけを、注文に書きます。"
+        },
+        {
+          "say": "書かないジャンルは、0 冊として扱いたいと思います。"
+        },
+        {
+          "say": "一部のジャンルだけを持てる記録は、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "order-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "Partial で包む",
+      "motion": "local:order-how",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、ジャンルは Genre の型です。",
+          "speech": "コードでは、ジャンルは、ジャンルの型です。"
+        },
+        {
+          "say": "全ジャンルの冊数の型は、Record で作ります。"
+        },
+        {
+          "say": "Record を Partial で包むと、どの項目も省略できます。"
+        },
+        {
+          "say": "注文には、novel の 2 冊だけを書きます。",
+          "speech": "注文には、ノベルの二冊だけを書きます。"
+        }
+      ]
+    },
+    {
+      "id": "order-read",
+      "kind": "motion",
+      "role": "explain",
+      "title": "0 冊として読む",
+      "motion": "local:order-read",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "surname?: string | undefined;"
+        },
+        {
+          "ref": "SRC-mdn-js-nullish-coalescing-20261203",
+          "quote": "The nullish coalescing (??) operator is a logical operator that returns its right-hand side operand when its left-hand side operand is null or undefined, and otherwise returns its left-hand side operand."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "また、オプションプロパティの値がundefinedのオブジェクトも代入できます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "書かない picture を読むと、number か undefined です。",
+          "speech": "書かないピクチャーを読むと、ナンバーかアンディファインドです。"
+        },
+        {
+          "say": "値が無いときは、右の 0 を使います。"
+        },
+        {
+          "say": "picture は書いていないので、0 冊です。",
+          "speech": "ピクチャーは書いていないので、ゼロ冊です。"
+        },
+        {
+          "say": "novel は書いてあるので、2 冊です。",
+          "speech": "ノベルは書いてあるので、二冊です。"
+        }
+      ]
+    },
+    {
+      "id": "choose-order-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "一部のジャンルだけを持つ型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "型引数Tにはオブジェクトの型を渡します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-record",
+          "quote": "Record<Keys, Type>はプロパティのキーがKeysであり、プロパティの値がTypeであるオブジェクトの型を作るユーティリティ型です。"
+        }
+      ],
+      "code": [
+        "type Genre = \"picture\" | \"novel\" | \"guide\";",
+        "const order: Order = { novel: 2 };",
+        "// A",
+        "type Order = Record<Genre, number>;",
+        "// B",
+        "type Order = Partial<number>;",
+        "// C",
+        "type Order = Partial<Record<Genre, number>>;"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "novel だけを書ける注文の型は、どれでしょうか。",
+          "speech": "ノベルだけを書ける注文の型は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-order-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "一部のジャンルだけを持つ型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "Partial<T>は、オブジェクトの型Tのすべてのプロパティをオプションプロパティにするユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-partial",
+          "quote": "型引数Tにはオブジェクトの型を渡します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-optional-property",
+          "quote": "オプションプロパティを持ったオブジェクトの型には、そのオプションプロパティを持たないオブジェクトを代入できます。"
+        }
+      ],
+      "code": [
+        "type Genre = \"picture\" | \"novel\" | \"guide\";",
+        "const order: Order = { novel: 2 };",
+        "// A",
+        "type Order = Record<Genre, number>;",
+        "// B",
+        "type Order = Partial<number>;",
+        "// C",
+        "type Order = Partial<Record<Genre, number>>;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、三つのジャンルがすべて必要な型です。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、Partial にジャンルの記録ではなく、number を渡しています。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、Record で作った型を Partial で包んでいます。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "3f4c9788889cb3b067c5127dba368cc0c7fa6be0c9e0a2cd8330a2c687190f3c"
+  }
+}

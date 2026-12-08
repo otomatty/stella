@@ -1,0 +1,241 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`register(draft: Omit<Member, \"id\">, id: number): Member` で `{ ...draft, id }` と書き、受付番号 7 を足して `Member` を返せる。",
+    "stuck": "除いた項目を足す書き方が分からず、申込をそのまま返したり、入れ子にしたりして Member に戻せない。",
+    "points": ["Omit で除いた項目は、スプレッド構文で写した値に書き足すと、元の型に戻ります。"],
+    "leaveOut": ["Pick との組み合わせ", "交差型で項目を足す書き方", "分割代入の残余パターン"]
+  },
+  "summary": [
+    "スプレッド構文で、申込の項目を写します。",
+    "番号を書き足すと、5 つの札がそろいます。",
+    "そろった値は、元の型として返せます。"
+  ],
+  "scenes": [
+    {
+      "id": "draft-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "番号の無い申込に番号を足したい",
+      "motion": "local:draft-story",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-properties-of-objects",
+          "quote": "プロパティはキーと値の対です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
+          "quote": "Omit<T, Keys>は、オブジェクトの型TからKeysで指定したプロパティを除いたobject型を返すユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "受付の机に、番号の無い入会申込があります。"
+        },
+        {
+          "say": "番号の欄は、空いています。"
+        },
+        {
+          "say": "受付番号の 7 を足して、会員にしたいと思います。"
+        },
+        {
+          "say": "除いた項目を足して、元の型に戻すには、どう書けばよいでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "add-id",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "写して番号を足す",
+      "motion": "local:restore-add-id",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
+          "quote": "Omit<T, Keys>は、オブジェクトの型TからKeysで指定したプロパティを除いたobject型を返すユーティリティ型です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "JavaScriptのオブジェクトではスプレッド構文「...」を使うことで、プロパティを展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "あるオブジェクトにプロパティを追加して新しいオブジェクトを作成する場合に、スプレッド構文を使用すると簡潔に書けます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、入会申込は引数 draft です。",
+          "speech": "コードでは、入会申込は引数ドラフトです。"
+        },
+        {
+          "say": "型は Omit で、番号の枠を除いてあります。",
+          "speech": "型はオミットで、番号の枠を除いてあります。"
+        },
+        {
+          "say": "番号は、別の引数 id で受け取ります。",
+          "speech": "番号は、別の引数アイディーで受け取ります。"
+        },
+        {
+          "say": "返す値には、スプレッド構文で申込の項目を写します。"
+        },
+        {
+          "say": "そのあとに、番号 id を書き足します。",
+          "speech": "そのあとに、番号アイディーを書き足します。"
+        },
+        {
+          "say": "5 つそろうので、戻り値は Member として返せます。",
+          "speech": "5 つそろうので、戻り値はメンバーとして返せます。"
+        }
+      ]
+    },
+    {
+      "id": "check-member",
+      "kind": "motion",
+      "role": "apply",
+      "title": "5 つそろった会員の値",
+      "motion": "local:restore-check",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "あるオブジェクトにプロパティを追加して新しいオブジェクトを作成する場合に、スプレッド構文を使用すると簡潔に書けます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-utility-types-omit",
+          "quote": "Omit<T, Keys>は、オブジェクトの型TからKeysで指定したプロパティを除いたobject型を返すユーティリティ型です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "表示すると、番号の 7 が入った値が出ます。"
+        },
+        {
+          "say": "型の札と値が、5 つずつそろいました。"
+        }
+      ]
+    },
+    {
+      "id": "choose-register-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "会員を返す書き方",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "JavaScriptのオブジェクトではスプレッド構文「...」を使うことで、プロパティを展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        }
+      ],
+      "code": [
+        "function register(draft: Omit<Member, \"id\">, id: number): Member {",
+        "  // A",
+        "  return draft;",
+        "  // B",
+        "  return { ...draft, id };",
+        "  // C",
+        "  return { id, draft };",
+        "}"
+      ],
+      "show": [0, 7],
+      "think": 5,
+      "beats": [
+        {
+          "say": "受付番号を足して会員を返せるのは、どの書き方でしょうか。",
+          "type": [1, 2, 3, 4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "choose-register-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "会員を返す答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
+          "quote": "Property 'height' is missing in type '{ width: number; }' but required in type '{ width: number; height: number; }'."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-spread-syntax-for-object",
+          "quote": "JavaScriptのオブジェクトではスプレッド構文「...」を使うことで、プロパティを展開することができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-object-shorthand-property-names",
+          "quote": "オブジェクトのキーと変数名が同じ時にかぎり、オブジェクトに値を代入するときも同様にShorthand property namesを使うことができます。"
+        }
+      ],
+      "code": [
+        "function register(draft: Omit<Member, \"id\">, id: number): Member {",
+        "  // A",
+        "  return draft;",
+        "  // B",
+        "  return { ...draft, id };",
+        "  // C",
+        "  return { id, draft };",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "speech": "答えはビーです。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、番号が足りないので、コンパイルエラーになります。",
+          "speech": "エーは、番号が足りないので、コンパイルエラーになります。",
+          "focus": [1, 2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、申込を写して、番号を書き足します。",
+          "speech": "ビーは、申込を写して、番号を書き足します。",
+          "focus": [3, 4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、申込が 1 つの項目になるので、会員の形になりません。",
+          "speech": "シーは、申込が 1 つの項目になるので、会員の形になりません。",
+          "focus": [5, 6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "fae0771b5d0638391b576faf9a960292e02b4f49c703d7539a3e243d040eced0"
+  }
+}

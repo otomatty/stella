@@ -1,0 +1,241 @@
+{
+  "schema": 2,
+  "summary": [
+    "keyof は型の項目名をユニオン型にする",
+    "本の項目名だけを受け取る型を作れる",
+    "本にない名前はコンパイルエラーになる"
+  ],
+  "brief": {
+    "goal": "type BookKey = keyof Book と書き、\"id\" | \"title\" | \"author\" | \"pages\" を作り、\"isbn\" を代入するとエラーになると確かめられる。",
+    "stuck": "項目名を string で受けると、本にない名前も通る。項目名を手で書き写すと、項目が増えたときに書き漏れる。",
+    "points": ["keyof Book と書くと、Book の項目名だけを受け取る型を作れます。"],
+    "leaveOut": ["Book[keyof Book]", "keyof typeof の詳しい使い方", "インデックス型への keyof"]
+  },
+  "scenes": [
+    {
+      "id": "book-fields-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "本の項目名だけを受け取りたい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "図書室の本には、番号と題名と著者とページ数の四つの項目があります。"
+        },
+        {
+          "say": "項目の名前を一つ受け取る関数を作るとします。"
+        },
+        {
+          "say": "受け取る名前は、本にある項目の名前だけに限りたいと思います。"
+        },
+        {
+          "say": "本にある項目名だけを受け取る型は、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:book-fields-story"
+    },
+    {
+      "id": "keyof-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "keyof で項目名の型を作る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、本の型は Book です。"
+        },
+        {
+          "say": "keyof を付けて、BookKey という型を作ります。",
+          "speech": "キーオブを付けて、ブックキーという型を作ります。"
+        },
+        {
+          "say": "Book の四つの項目名が、札になって取り出されます。"
+        },
+        {
+          "say": "札は、縦棒でつながったユニオン型になります。"
+        },
+        {
+          "say": "値ではなく、型に直接 keyof を付けます。"
+        }
+      ],
+      "motion": "local:keyof-how"
+    },
+    {
+      "id": "keyof-check",
+      "kind": "motion",
+      "role": "explain",
+      "title": "項目名を代入して確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "2つ以上のプロパティがあるオブジェクトの型にkeyofを使うと、各プロパティ名の文字列リテラル型が|で結合されたユニオン型が返されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "Type '100' is not assignable to type '1'."
+        }
+      ],
+      "beats": [
+        {
+          "say": "BookKey の型の変数に、title を入れます。",
+          "speech": "ブックキーの型の変数に、タイトルを入れます。"
+        },
+        {
+          "say": "title は四つの名前のひとつなので、そのまま入ります。",
+          "speech": "タイトルは四つの名前のひとつなので、そのまま入ります。"
+        },
+        {
+          "say": "本にない isbn を入れると、コンパイルエラーになります。",
+          "speech": "本にない、アイエスビーエヌを入れると、コンパイルエラーになります。"
+        },
+        {
+          "say": "項目名の型は、この四つの名前だけを受け取ります。"
+        }
+      ],
+      "motion": "local:keyof-check"
+    },
+    {
+      "id": "choose-key-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "項目名の型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "keyofはオブジェクトの型からプロパティ名を型として返す型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "プロパティ名をすべて転記するとなると、転記漏れや書き間違いもあるでしょう。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; author: string; pages: number };",
+        "const last: BookKey = \"pages\";",
+        "// A",
+        "type BookKey = \"id\" | \"title\" | \"author\";",
+        "// B",
+        "type BookKey = string;",
+        "// C",
+        "type BookKey = keyof Book;"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "本の項目名をすべて受け取れる型は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-key-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "項目名の型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-keyof-type-operator",
+          "quote": "プロパティ名をすべて転記するとなると、転記漏れや書き間違いもあるでしょう。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-string",
+          "quote": "string型 (文字列型)"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; author: string; pages: number };",
+        "const last: BookKey = \"pages\";",
+        "// A",
+        "type BookKey = \"id\" | \"title\" | \"author\";",
+        "// B",
+        "type BookKey = string;",
+        "// C",
+        "type BookKey = keyof Book;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、pages の名前が抜けています。",
+          "speech": "エーは、ページズの名前が抜けています。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、どんな文字列も入る string 型です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ],
+          "speech": "ビーは、どんな文字列も入るストリング型です。"
+        },
+        {
+          "say": "C は、Book の項目名をすべて受け取れる型です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "4d2b17ecb742ff1729a801be58f4e947611d05995b197bddc2434e63e7f47af6"
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "schema": 2,
+  "summary": [
+    "keyof typeof で、一覧のキーを集める",
+    "キーで一覧を読み、値の型を集める",
+    "配列は number で全要素の型を集める"
+  ],
+  "brief": {
+    "goal": "const AREAS = { quiet: \"静読室\", group: \"会話室\", kids: \"こども室\" } as const に type AreaName = (typeof AREAS)[keyof typeof AREAS] と書き、\"静読室\" | \"会話室\" | \"こども室\" を作れる。",
+    "stuck": "typeof AREAS だけではオブジェクト全体の型、keyof typeof AREAS だけではキーの名前の型になり、値の型だけを 1 つのユニオンに集める形を書けない。",
+    "points": [
+      "(typeof 値)[keyof typeof 値] と書くと、オブジェクトの値の型をすべて集めた 1 つのユニオン型を作れます。"
+    ],
+    "leaveOut": ["keyof の詳しい使い方", "as const の詳しい説明", "配列のタプル型の添字"]
+  },
+  "scenes": [
+    {
+      "id": "area-intro-story",
+      "kind": "motion",
+      "role": "example",
+      "title": "一覧にある名前だけを受け付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-tips-generates-type-from-object-key",
+          "quote": "keyofはオブジェクトの型に使うとそのオブジェクトのキーをユニオン型にして返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tips-generates-type-from-object-key",
+          "quote": "一方typeofは値から型を生成するのでこの順番で使用する必要があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-const-assertion",
+          "quote": "変数宣言のときに、末尾にas constをつけるとその値をreadonlyにした上で、リテラル型にしてくれます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "図書室の掲示板に、閲覧室の名前の一覧があります。"
+        },
+        {
+          "say": "受付では、この名前を書いた案内票を渡します。"
+        },
+        {
+          "say": "案内票には、一覧にある名前だけを受け付けたいと思います。"
+        },
+        {
+          "say": "一覧の名前だけを、引数の型にするには、どう書けばよいでしょうか。"
+        }
+      ],
+      "motion": "local:area-intro-story"
+    },
+    {
+      "id": "area-how",
+      "kind": "motion",
+      "role": "syntax",
+      "title": "キーで値を読んで集める",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "コードでは、閲覧室の一覧は AREAS です。",
+          "speech": "コードでは、閲覧室の一覧は、エリアズです。"
+        },
+        {
+          "say": "as const を付けるので、値は文字列そのものの型です。",
+          "speech": "アズ コンストを付けるので、値は文字列そのものの型です。"
+        },
+        {
+          "say": "keyof typeof AREAS で、三つのキーの名前を集めます。",
+          "speech": "キーオブ タイプオブ エリアズで、三つのキーの名前を集めます。"
+        },
+        {
+          "say": "それぞれのキーで AREAS を読み、値の型を取り出します。",
+          "speech": "それぞれのキーでエリアズを読み、値の型を取り出します。"
+        },
+        {
+          "say": "取り出した三つの型が、一つのユニオン型 AreaName になります。",
+          "speech": "取り出した三つの型が、一つのユニオン型エリアネームになります。"
+        }
+      ],
+      "motion": "local:area-how"
+    },
+    {
+      "id": "area-check",
+      "kind": "motion",
+      "role": "apply",
+      "title": "一覧にある名前だけを入れられる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-union",
+          "quote": "TypeScriptのユニオン型(union type)は「いずれかの型」を表現するものです。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "TypeScriptではプリミティブ型の特定の値だけを代入可能にする型を表現できます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-literal-types",
+          "quote": "Type '100' is not assignable to type '1'."
+        }
+      ],
+      "beats": [
+        {
+          "say": "変数 room には、一覧にある会話室を入れられます。",
+          "speech": "変数ルームには、一覧にある会話室を入れられます。"
+        },
+        {
+          "say": "一覧にない読書室を入れると、コンパイルエラーになります。"
+        },
+        {
+          "say": "一覧の名前だけが、AreaName の型として使えます。",
+          "speech": "一覧の名前だけが、エリアネームの型として使えます。"
+        }
+      ],
+      "motion": "local:area-check"
+    },
+    {
+      "id": "choose-area-quiz",
+      "kind": "code",
+      "role": "quiz",
+      "title": "名前だけを入れられる型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tips-generates-type-from-object-key",
+          "quote": "keyofはオブジェクトの型に使うとそのオブジェクトのキーをユニオン型にして返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        }
+      ],
+      "code": [
+        "const AREAS = { quiet: \"静読室\", group: \"会話室\", kids: \"こども室\" } as const;",
+        "const room: AreaName = \"静読室\";",
+        "// A",
+        "type AreaName = typeof AREAS;",
+        "// B",
+        "type AreaName = keyof typeof AREAS;",
+        "// C",
+        "type AreaName = (typeof AREAS)[keyof typeof AREAS];"
+      ],
+      "show": [0, 1],
+      "think": 5,
+      "beats": [
+        {
+          "say": "一覧の名前だけを入れられる型は、どれでしょうか。",
+          "type": [2, 3, 4, 5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "choose-area-answer",
+      "kind": "code",
+      "role": "answer",
+      "title": "名前だけを入れられる型の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-typeof-type-operator",
+          "quote": "TypeScriptのtypeofは変数から型を抽出する型演算子です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tips-generates-type-from-object-key",
+          "quote": "keyofはオブジェクトの型に使うとそのオブジェクトのキーをユニオン型にして返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "keyof型演算子と組み合わせると、オブジェクトの全プロパティの型がユニオン型で得られます。"
+        }
+      ],
+      "code": [
+        "const AREAS = { quiet: \"静読室\", group: \"会話室\", kids: \"こども室\" } as const;",
+        "const room: AreaName = \"静読室\";",
+        "// A",
+        "type AreaName = typeof AREAS;",
+        "// B",
+        "type AreaName = keyof typeof AREAS;",
+        "// C",
+        "type AreaName = (typeof AREAS)[keyof typeof AREAS];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、名前ではなく、一覧のオブジェクト全体の型です。",
+          "focus": [2, 3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、値ではなく、キーの名前のユニオン型です。",
+          "focus": [4, 5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、値の型を集めたユニオン型です。",
+          "focus": [6, 7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rooms-array",
+      "kind": "motion",
+      "role": "usage",
+      "title": "配列でも全要素の型を集める",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "要素の型を参照するには、配列型に[number]をつけます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-type-reuse-indexed-access-types",
+          "quote": "typeof型演算子と組み合わせると、タプル型の値から要素の型を導くこともできます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tips-generates-type-of-element-from-array",
+          "quote": "List型からList[number]という書き方ですべての要素の型であるstring | number | booleanが生成できました。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "名前の一覧が配列のときも、考え方は同じです。"
+        },
+        {
+          "say": "角かっこに number を書くと、全要素の型を集められます。"
+        },
+        {
+          "say": "RoomName は、三つの名前のユニオン型になります。",
+          "speech": "ルームネームは、三つの名前のユニオン型になります。"
+        }
+      ],
+      "motion": "local:rooms-array"
+    }
+  ],
+  "polish": {
+    "model": "gemini-4-neon",
+    "sayHash": "2203b12e8ae29c7406c8027354aaba9c036fa962a3ff71ba499321b1cfa03a51"
+  }
+}
