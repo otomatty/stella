@@ -404,7 +404,8 @@ describe("本 API", () => {
       { chapterCount: 2, passedChapterCount: 2, nextChapter: null },
     ]);
     expect(count("book_quiz_attempts")).toBe(5);
-    expect(count("review_cards")).toBe(0);
+    // 2 章 × 10 問。受験を記録できた章の問題は復習カードになる。
+    expect(count("review_cards")).toBe(20);
   });
 
   it("__proto__ と constructor の問題にも採点結果に元のページを返す", async () => {

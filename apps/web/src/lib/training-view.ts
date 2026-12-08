@@ -7,6 +7,7 @@
 import { MASTERY_STREAK_DAYS } from "@stella/shared/srs/training";
 import type {
   SrsAnswerResult,
+  SrsQuestionSource,
   SrsTrainingPlanItem,
   SrsTrainingSummary,
 } from "@stella/shared/srs/types";
@@ -32,9 +33,18 @@ export function dueLabel(item: Pick<SrsTrainingPlanItem, "status" | "due_date">,
   return item.due_date;
 }
 
-/** 札に出す短い名前。設問文より、教材の題名のほうが何の問題か分かりやすい。 */
-export function trainingTopic(item: Pick<SrsTrainingPlanItem, "materials" | "prompt">) {
-  return item.materials[0]?.title ?? item.prompt;
+/**
+ * 札に出す短い名前。設問文より、教材の題名のほうが何の問題か分かりやすい。
+ * 教材が無ければ本の章の題・記事の題、それも無ければ設問文。
+ */
+export function trainingTopic(
+  item: Pick<SrsTrainingPlanItem, "materials" | "prompt"> & { source?: SrsQuestionSource },
+) {
+  const material = item.materials[0];
+  if (material) return material.title;
+  if (item.source?.kind === "book") return item.source.chapter_title;
+  if (item.source?.kind === "article") return item.source.title;
+  return item.prompt;
 }
 
 /** 1 問 1 分の目安。 */

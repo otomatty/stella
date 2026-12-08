@@ -11,6 +11,8 @@ export const TRAINING_DAILY_SHARE = 0.4;
 export const SLOT_MAX = 10;
 export const SLOT_MIN = 5;
 export const EVENING_START_HOUR = 15;
+/** 本と記事の問題を、今日の復習の各回に合わせて出す上限。ステージの問題が足りない回は超えて埋める。 */
+export const READING_SLOT_MAX = 4;
 
 export function reviewSlotOf(at: Date): {
   slot: SrsReviewSlot;
@@ -90,15 +92,45 @@ export function allocateDailyReview<T>({
   otherDue,
   capacity,
   trainingMax,
+  isReading,
+  readingMax = READING_SLOT_MAX,
 }: {
   trainingDue: T[];
   otherDue: T[];
   capacity: number;
   trainingMax: number;
+  /** 本・記事のカードか。指定すると、本・記事は `readingMax` 件までを通常の割り当てに使う。 */
+  isReading?: (card: T) => boolean;
+  readingMax?: number;
 }): T[] {
   const limit = Math.floor(capacity);
   if (limit <= 0) return [];
-  const priority = trainingDue.slice(0, Math.min(limit, Math.max(0, Math.floor(trainingMax))));
-  const others = otherDue.slice(0, limit - priority.length);
-  return [...priority, ...others, ...trainingDue.slice(priority.length, limit - others.length)];
+  const overflow: T[] = [];
+  let eligible = { trainingDue, otherDue };
+  if (isReading) {
+    // [特訓中の期日切れ…, それ以外…] の順で数え、最初の readingMax 件の本・記事だけを通す。
+    let remaining = Math.max(0, Math.floor(readingMax));
+    const within = (card: T) => {
+      if (!isReading(card)) return true;
+      if (remaining > 0) {
+        remaining--;
+        return true;
+      }
+      overflow.push(card);
+      return false;
+    };
+    eligible = { trainingDue: trainingDue.filter(within), otherDue: otherDue.filter(within) };
+  }
+  const priority = eligible.trainingDue.slice(
+    0,
+    Math.min(limit, Math.max(0, Math.floor(trainingMax))),
+  );
+  const others = eligible.otherDue.slice(0, limit - priority.length);
+  const picked = [
+    ...priority,
+    ...others,
+    ...eligible.trainingDue.slice(priority.length, limit - others.length),
+  ];
+  // ステージの問題が足りない回は、外した本・記事の問題で残りの枠を埋める。
+  return [...picked, ...overflow.slice(0, limit - picked.length)];
 }

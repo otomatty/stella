@@ -1,5 +1,5 @@
 // 生成したファイルです。手で直さず、bun run article:bundle で作り直してください。
-// source-hash: 5c926bc2b87290b9f6bb29331ce22536050589c5598a93e212985ece7635e72f
+// source-hash: 50c3fcfa52319f02c10990b8518d101337a3299d1ff1e2ce6f735f1abb9b938c
 // biome-ignore-all format: Bun の生成物です。
 // biome-ignore-all lint: 生成元の TypeScript を検査します。
 // packages/shared/scripts/article-package-cli.ts

@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { ExplanationMarkdown } from "./ExplanationMarkdown";
+import { SrsSourceLine, SrsSourceReviewLink } from "./SrsSourceLink";
 import { InlineMarkdown } from "./InlineMarkdown";
 import { LessonMarkdown } from "./MarkdownSlides";
 import { QuizChoices, toggleChoice } from "./QuizChoices";
@@ -147,6 +148,7 @@ export function ReviewQuestionRunner({
           {entry.mode === "retry" ? <Badge>もう一度</Badge> : null}
           {(feedback?.in_training ?? question.in_training) ? <Badge>特訓中</Badge> : null}
         </div>
+        <SrsSourceLine source={feedback?.source ?? question.source} />
         <CardTitle>
           <InlineMarkdown>{question.prompt}</InlineMarkdown>
         </CardTitle>
@@ -190,6 +192,14 @@ export function ReviewQuestionRunner({
               materials={feedback.materials ?? []}
               label="この問題の教材を見直す"
             />
+            {feedback.source && feedback.source.kind !== "stage" ? (
+              <div className="mt-2 text-sm">
+                <p className="font-medium">この問題の出どころを見直す</p>
+                <p className="mt-1">
+                  <SrsSourceReviewLink source={feedback.source} />
+                </p>
+              </div>
+            ) : null}
             <Button variant="accent" className="mt-4" onClick={next}>
               {index + 1 < queue.length ? "次の問題へ" : "結果を見る"}
             </Button>

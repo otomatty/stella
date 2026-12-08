@@ -11,10 +11,11 @@ import {
   parseArticlePackageText,
   summarizeArticlePackage,
 } from "@stella/shared/articles/article-package";
-import { desc, eq, type SQL, sql } from "drizzle-orm";
+import { keptReadingQuestionIds } from "@stella/shared/reading/question";
+import { and, desc, eq, type SQL, sql } from "drizzle-orm";
 import { type Context, Hono } from "hono";
 import type { Db } from "../db/client.js";
-import { articleProgress, articles } from "../db/schema.js";
+import { articleProgress, articles, reviewCards } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { clientIp, recordAudit } from "../lib/audit.js";
 import {
@@ -27,6 +28,7 @@ import {
 } from "../lib/authz.js";
 import { learnerOnly } from "../lib/learner-scope.js";
 import { sha256Hex } from "../lib/lesson-revision.js";
+import { notInIds } from "../lib/sql-in.js";
 
 type AdminArticlesEnv = { Bindings: Env; Variables: { db: Db; caller: Caller } };
 export const adminArticlesRoute = new Hono<AdminArticlesEnv>();
@@ -202,7 +204,11 @@ adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
   const contentHash = await sha256Hex(JSON.stringify({ keyPoints, body, questions }));
   const content = { title, summary, tags, keyPoints, body, questions, contentHash };
   const now = new Date();
-  const saved = await db
+  const [previous] = await db
+    .select({ questions: articles.questions })
+    .from(articles)
+    .where(eq(articles.packageId, pkg.id));
+  const saveArticle = db
     .insert(articles)
     .values({ ...content, packageId: pkg.id, createdBy: caller.id, createdAt: now, updatedAt: now })
     .onConflictDoUpdate({
@@ -210,6 +216,32 @@ adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
       set: { ...content, revision: sql`${articles.revision} + 1`, updatedAt: now },
     })
     .returning({ id: articles.id, revision: articles.revision });
+  // 問題文・選択肢・正解が変わった問題と、消えた問題の復習カードは、記事の更新と同じ batch で
+  // 消す (ログは CASCADE)。解説だけの変更はカードを保つ。
+  const [saved] = await db.batch([
+    saveArticle,
+    ...(previous
+      ? [
+          db
+            .delete(reviewCards)
+            .where(
+              and(
+                eq(
+                  reviewCards.articleId,
+                  db
+                    .select({ id: articles.id })
+                    .from(articles)
+                    .where(eq(articles.packageId, pkg.id)),
+                ),
+                notInIds(
+                  reviewCards.questionKey,
+                  keptReadingQuestionIds(previous.questions, questions),
+                ),
+              ),
+            ),
+        ]
+      : []),
+  ]);
   const { id, revision } = requireReturning(saved, "記事の取り込み");
   const mode = revision === 1 ? "create" : "update";
   await auditArticle(c, "article_import", id, { mode, revision });

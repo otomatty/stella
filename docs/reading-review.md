@@ -1,6 +1,6 @@
 # 本と記事の復習クイズ (共通設計)
 
-作成日 2026-12-08 / 状態: 段階 1 を実装済み。段階 2 を実装中
+作成日 2026-12-08 / 状態: 段階 1 と段階 3 (復習カードの共通化) を実装済み。段階 2 を実装中
 
 ## 1. 位置づけ
 
@@ -186,11 +186,21 @@ Claude Code では STELLA のチェックアウトで `bun run skills:install st
 | --- | --- |
 | `srs-access.ts` の `selectAccessibleCards` | 出どころごとに出題条件を確かめます。本と記事の問題は、対応する章・記事の JSON から `question_key` で引きます |
 | `srs-cards.ts` の `applyOutcomesToCards` | 本人と出どころごとの条件を確かめ、クイズの正誤を既存のカードの更新処理に渡します。復習の解答を受けるときも、出題時と同じ条件を確かめます |
-| `srs-queries.ts` の `loadMaterials` | ステージのレッスンに加え、本では本と章の ID・章の題・その問題のページ番号、記事では記事の ID と題を返します |
-| `SrsMaterialLink` と復習・特訓の画面 | 本の章へのリンク `/books/$bookId/$chapterId` とページ番号、記事へのリンク `/articles/$articleId` を扱えるようにします。古い画面への応答方法は段階 3 で決めます |
-| 復習・特訓の出どころの表示 | ステージ名、「本: 〈書名〉 第 n 章」、「記事: 〈題〉」のいずれかを出します |
+| `srs-queries.ts` の `loadMaterials` / `loadQuestions` | `loadMaterials` はステージのレッスンだけを返します (変更なし)。本と記事の出どころ (章の ID・題・ページ番号、記事の ID と題) は `loadQuestions` と解答の応答が `source` として返します |
+| `SrsMaterialLink` と復習・特訓の画面 | `SrsMaterialLink` (ステージのレッスン) は変えません。本と記事の問題では `materials` は空配列で、見直す先は `source` から作ります (本の章 `/books/$bookId/$chapterId` とページ番号、記事 `/articles/$articleId`)。古い画面は `materials` が空なので教材のリンクを出さないだけで壊れません |
+| 復習・特訓の出どころの表示 | ステージ名、「本: 〈書名〉 第 n 章」、「記事: 〈題〉」のいずれかを `srsSourceLabel` で 1 行にして出します |
 
-問題の `id` は章や記事をまたいで重複し得ます。復習の出題と解答では、カードの ID などでどの問題かを特定できるようにします。
+問題の `id` は章や記事をまたいで重複し得ます。復習の出題と解答は、カードの ID でどの問題かを特定します。
+
+#### 実装した API の形 (段階 3、2026-12-08)
+
+- 出題の ID は、ステージの問題は従来どおり `quiz_questions.id`、本と記事の問題は `card:<review_cards.id>` です。選択肢の ID は 0 始まりの添え字の文字列 (`"0"`、`"1"`、…) です。`POST /api/srs/answer` は `question_id` が `card:` で始まればカード ID で本人のカードを引き、章・記事の JSON から `question_key` の問題を取り出して採点します (正解は `correct` の添え字、解説は `explanation`)。古い画面も受け取った ID をそのまま送るので互換です。
+- 出どころは `SrsQuestionSource` (`kind: "stage" | "book" | "article"`) で、`SrsTrainingQuestion.source` (出題)・`SrsAnswerResult.source`・`SrsTrainingPlanItem.source` に入ります。本は書名・章の題・章の番号 (`book_chapters.order + 1`)・ページを持ちます。
+- `SrsTrainingPlanItem` の `quiz_lesson_id`・`quiz_lesson_title`・`stage_id`・`stage_title` は、本と記事の問題では null です。
+- 出題の条件 (`selectAccessibleCards`) は 1 つのクエリで 3 つの出どころを扱います。本は本人の本で `review_enabled = 1` かつ本人の `books_enabled = 1`、記事は公開中で、どちらも `question_key` の問題が今の JSON にあることを `json_each` で確かめます。
+- カードは、本と記事のクイズで受験を記録できたあとに、採点した版 (`content_hash`) が今の章・記事と同じときだけ作る・更新します (取り込み直しと競合して古い採点でカードを作らないため)。過去の受験からのカードの補完はしません (本の受験は版を記録していないため)。
+- 取り込み直しでは、同じ問題 ID で問題の種類・問題文・選択肢 (文言と正解) が同じカードを保ちます。解説・ページだけの変更は保ちます。変わった問題と消えた問題のカードは、章・記事の更新と同じ batch で削除します (ログは CASCADE)。
+- 「今日の復習」の枠は、本と記事を合わせて各回 4 問 (`READING_SLOT_MAX`、その回にすでに解いた本・記事の数を引く) までです。[特訓中の期日切れ…、それ以外…] の順で数え、ステージの問題が足りない回は外した本・記事で残りの枠を埋めます。前倒しの補充 (`SLOT_MIN`) は変えません。
 
 ### 5.3 migration
 
@@ -230,7 +240,7 @@ upgrade テストでは `node:sqlite` で直前の migration まで適用し、�
 | --- | --- | --- |
 | 1 | 共通の問題の形と採点を切り出す。本の挙動は保つ | なし |
 | 2 | 記事の取り込み・管理画面・受講者の一覧と記事の画面・クイズ | `articles`・`article_progress`・`article_quiz_attempts` |
-| 3 | 復習カードの共通化。本の段階 3 と記事の復習を一緒に作る | `review_cards`・`review_logs` の作り直し |
+| 3 | 復習カードの共通化。本の段階 3 と記事の復習を一緒に作る (実装済み、migration 0121) | `review_cards`・`review_logs` の作り直し |
 | 4 | 通知・ミッション・XP・ホーム | なし |
 
 本の設計書の 11 節にある段階 3 は、この文書の段階 3 と同じものです。

@@ -2,15 +2,25 @@
  * 今日の復習 (routes/srs.ts) と特訓 (routes/srs-training.ts) が共有する読み取り。
  */
 
-import { and, asc, eq, gte, inArray, isNotNull, isNull, lt } from "drizzle-orm";
-import type { SrsMaterialLink, SrsTrainingQuestion } from "@stella/shared/srs/types";
+import { and, asc, eq, gte, inArray, isNotNull, isNull, lt, sql } from "drizzle-orm";
+import type { ReadingQuestion } from "@stella/shared/reading/question";
+import {
+  SRS_CARD_QUESTION_PREFIX,
+  type SrsMaterialLink,
+  type SrsQuestionSource,
+  type SrsTrainingQuestion,
+} from "@stella/shared/srs/types";
 import { addStudyDays, studyDateStartMs } from "@stella/shared/study/activity";
 
 import type { Db } from "../db/client.js";
 import {
+  articles,
+  bookChapters,
+  books,
   enrollments,
   lessons,
   quizOptions,
+  quizzes,
   quizQuestions,
   reviewCards,
   reviewLogs,
@@ -31,10 +41,82 @@ export const lessonOrder = [
   asc(lessons.id),
 ];
 
+/**
+ * カードの出題 ID。ステージの問題は `quiz_questions.id`、本と記事の問題は `card:<カード ID>`。
+ * 章や記事をまたぐと問題の `id` は重複し得るので、カード ID で特定する。
+ */
+export const cardQuestionId = sql<string>`coalesce(${reviewCards.questionId}, ${SRS_CARD_QUESTION_PREFIX} || ${reviewCards.id})`;
+
 export const queueCardFields = {
-  questionId: reviewCards.questionId,
+  questionId: cardQuestionId,
+  cardId: reviewCards.id,
   trainingSince: reviewCards.trainingSince,
 };
+
+export function isReadingQuestionId(questionId: string) {
+  return questionId.startsWith(SRS_CARD_QUESTION_PREFIX);
+}
+
+/** 本・記事の出どころの列。 */
+const readingSourceFields = {
+  questionKey: reviewCards.questionKey,
+  bookId: books.id,
+  bookTitle: books.title,
+  chapterId: bookChapters.id,
+  chapterTitle: bookChapters.title,
+  chapterOrder: bookChapters.order,
+  chapterQuestions: bookChapters.questions,
+  articleId: articles.id,
+  articleTitle: articles.title,
+  articleQuestions: articles.questions,
+};
+
+/** 出どころの列。`selectAccessibleCards` の選択に足し、`sourceOf` / `readingQuestionOf` に渡す。 */
+export const sourceFields = {
+  ...readingSourceFields,
+  stageId: stages.id,
+  stageTitle: stages.title,
+};
+
+export interface SourceRow {
+  questionKey: string | null;
+  stageId?: string | null;
+  stageTitle?: string | null;
+  bookId: string | null;
+  bookTitle: string | null;
+  chapterId: string | null;
+  chapterTitle: string | null;
+  chapterOrder: number | null;
+  chapterQuestions: Array<ReadingQuestion & { page?: string | null }> | null;
+  articleId: string | null;
+  articleTitle: string | null;
+  articleQuestions: ReadingQuestion[] | null;
+}
+
+/** 章・記事の JSON から、カードの問題を取り出す。ステージのカードでは null。 */
+export function readingQuestionOf(row: SourceRow) {
+  const questions = row.chapterQuestions ?? row.articleQuestions;
+  return questions?.find((question) => question.id === row.questionKey) ?? null;
+}
+
+export function sourceOf(row: SourceRow): SrsQuestionSource {
+  if (row.bookId !== null && row.chapterId !== null) {
+    const question = readingQuestionOf(row) as { page?: string | null } | null;
+    return {
+      kind: "book",
+      book_id: row.bookId,
+      book_title: row.bookTitle ?? "",
+      chapter_id: row.chapterId,
+      chapter_title: row.chapterTitle ?? "",
+      chapter_number: (row.chapterOrder ?? 0) + 1,
+      page: question?.page ?? null,
+    };
+  }
+  if (row.articleId !== null) {
+    return { kind: "article", article_id: row.articleId, title: row.articleTitle ?? "" };
+  }
+  return { kind: "stage", stage_id: row.stageId ?? "", stage_title: row.stageTitle ?? "" };
+}
 
 /** カードを進める解答の種類。解き直し (`retry` / `relearn`) はカードを変えない。 */
 export const COUNTED_SOURCES = ["daily", "training"] as const;
@@ -57,36 +139,62 @@ export function countedAnswersOn(db: Db, studyDate: string) {
     );
 }
 
-/** 出題順を保ち、選択肢から正解を除く。 */
+/** 出題順を保ち、選択肢から正解を除く。本と記事の問題の ID は `card:<カード ID>`、選択肢の ID は添え字。 */
 export async function loadQuestions(
   db: Db,
-  cards: Array<{ questionId: string; trainingSince: Date | null }>,
+  cards: Array<{ questionId: string; cardId: string; trainingSince: Date | null }>,
 ): Promise<SrsTrainingQuestion[]> {
   if (cards.length === 0) return [];
-  const ids = cards.map((card) => card.questionId);
-  const [questionRows, optionRows] = await Promise.all([
-    db
-      .select({
-        id: quizQuestions.id,
-        kind: quizQuestions.kind,
-        skills: quizQuestions.skills,
-        prompt: quizQuestions.prompt,
-        body: quizQuestions.body,
-        points: quizQuestions.points,
-        order: quizQuestions.order,
-      })
-      .from(quizQuestions)
-      .where(inIds(quizQuestions.id, ids)),
-    db
-      .select({
-        id: quizOptions.id,
-        questionId: quizOptions.questionId,
-        label: quizOptions.label,
-        order: quizOptions.order,
-      })
-      .from(quizOptions)
-      .where(inIds(quizOptions.questionId, ids))
-      .orderBy(asc(quizOptions.order), asc(quizOptions.id)),
+  const stageIds = cards.filter((card) => !isReadingQuestionId(card.questionId));
+  const readingIds = cards.filter((card) => isReadingQuestionId(card.questionId));
+  const ids = stageIds.map((card) => card.questionId);
+  const [questionRows, optionRows, readingRows] = await Promise.all([
+    ids.length === 0
+      ? []
+      : db
+          .select({
+            id: quizQuestions.id,
+            kind: quizQuestions.kind,
+            skills: quizQuestions.skills,
+            prompt: quizQuestions.prompt,
+            body: quizQuestions.body,
+            points: quizQuestions.points,
+            order: quizQuestions.order,
+            stageId: stages.id,
+            stageTitle: stages.title,
+          })
+          .from(quizQuestions)
+          .innerJoin(quizzes, eq(quizzes.id, quizQuestions.quizId))
+          .innerJoin(lessons, eq(lessons.id, quizzes.lessonId))
+          .innerJoin(sections, eq(sections.id, lessons.sectionId))
+          .innerJoin(stages, eq(stages.id, sections.stageId))
+          .where(inIds(quizQuestions.id, ids)),
+    ids.length === 0
+      ? []
+      : db
+          .select({
+            id: quizOptions.id,
+            questionId: quizOptions.questionId,
+            label: quizOptions.label,
+            order: quizOptions.order,
+          })
+          .from(quizOptions)
+          .where(inIds(quizOptions.questionId, ids))
+          .orderBy(asc(quizOptions.order), asc(quizOptions.id)),
+    readingIds.length === 0
+      ? []
+      : db
+          .select({ cardId: reviewCards.id, ...readingSourceFields })
+          .from(reviewCards)
+          .leftJoin(bookChapters, eq(bookChapters.id, reviewCards.bookChapterId))
+          .leftJoin(books, eq(books.id, bookChapters.bookId))
+          .leftJoin(articles, eq(articles.id, reviewCards.articleId))
+          .where(
+            inIds(
+              reviewCards.id,
+              readingIds.map((card) => card.questionId.slice(SRS_CARD_QUESTION_PREFIX.length)),
+            ),
+          ),
   ]);
 
   const byId = new Map(questionRows.map((question) => [question.id, question]));
@@ -96,14 +204,38 @@ export async function loadQuestions(
     options.push({ id, label, order });
     optionsByQuestion.set(questionId, options);
   }
-  return cards.flatMap(({ questionId, trainingSince }) => {
+  const readingByCard = new Map(readingRows.map((row) => [row.cardId, row]));
+  return cards.flatMap(({ questionId, trainingSince }): SrsTrainingQuestion[] => {
+    if (isReadingQuestionId(questionId)) {
+      const row = readingByCard.get(questionId.slice(SRS_CARD_QUESTION_PREFIX.length));
+      const question = row && readingQuestionOf(row);
+      if (!row || !question) return [];
+      return [
+        {
+          id: questionId,
+          kind: question.kind,
+          prompt: question.prompt,
+          points: 1,
+          order: 0,
+          in_training: trainingSince !== null,
+          options: question.options.map(({ label }, index) => ({
+            id: String(index),
+            label,
+            order: index,
+          })),
+          source: sourceOf(row),
+        },
+      ];
+    }
     const question = byId.get(questionId);
     if (!question) return [];
+    const { stageId, stageTitle, ...fields } = question;
     return [
       {
-        ...question,
+        ...fields,
         in_training: trainingSince !== null,
         options: optionsByQuestion.get(questionId) ?? [],
+        source: { kind: "stage" as const, stage_id: stageId, stage_title: stageTitle },
       },
     ];
   });

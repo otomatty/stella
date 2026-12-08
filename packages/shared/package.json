@@ -42,6 +42,7 @@
     "./study/week": "./src/study/week.ts",
     "./study/progress-sync": "./src/study/progress-sync.ts",
     "./srs/sm2": "./src/srs/sm2.ts",
+    "./srs/source": "./src/srs/source.ts",
     "./srs/training": "./src/srs/training.ts",
     "./srs/training-plan": "./src/srs/training-plan.ts",
     "./srs/types": "./src/srs/types.ts",

@@ -1,5 +1,5 @@
 // 生成したファイルです。手で直さず、bun run book:bundle で作り直してください。
-// source-hash: 486e095193a0a948a452cc9945a41dfe0ed5e150e59104f2b733f5aadf09509a
+// source-hash: 4530e50fe57462059dd14e315d449914171f2a5cd7abd44f74c350b1e56b251d
 // packages/shared/scripts/book-package-cli.ts
 import { dirname as dirname2, join as join2, resolve as resolve2 } from "node:path";
 import { fileURLToPath } from "node:url";

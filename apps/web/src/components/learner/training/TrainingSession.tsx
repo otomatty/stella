@@ -17,6 +17,7 @@ import { shuffleLearnerQuizQuestions } from "@stella/shared/quiz/shuffle";
 import type {
   SrsAnswerResult,
   SrsMaterialLink,
+  SrsQuestionSource,
   SrsTrainingPlanItem,
   SrsTrainingQuestion,
 } from "@stella/shared/srs/types";
@@ -30,12 +31,14 @@ import {
   type TrainingAnswerEffect,
   type TrainingAnswerRecord,
 } from "@/lib/training-view";
+import { srsReviewTarget } from "@/lib/srs-source-link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ExplanationMarkdown } from "../ExplanationMarkdown";
 import { InlineMarkdown } from "../InlineMarkdown";
 import { LessonMarkdown } from "../MarkdownSlides";
 import { QuizChoices, toggleChoice } from "../QuizChoices";
+import { SrsSourceLine, SrsSourceReviewLink } from "../SrsSourceLink";
 import { MasteredStar, StreakDots } from "./StreakDots";
 
 type Step = "review" | "answer" | "result";
@@ -63,7 +66,9 @@ export function TrainingSession({
   const question = queue[index];
   const item = question ? items.get(question.id) : undefined;
   const materials = item?.materials ?? [];
-  const [step, setStep] = useState<Step>(() => firstStep(items.get(queue[0]?.id ?? "")));
+  const source = question?.source ?? item?.source;
+  const hasReview = materials.length > 0 || srsReviewTarget(source) !== null;
+  const [step, setStep] = useState<Step>(() => firstStep(queue[0], items.get(queue[0]?.id ?? "")));
   const [selected, setSelected] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<SrsAnswerResult | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -73,7 +78,9 @@ export function TrainingSession({
 
   if (!question) return null;
   const streakBefore = item?.streak_days ?? 0;
-  const topic = item ? trainingTopic(item) : question.prompt;
+  const topic = item
+    ? trainingTopic({ ...item, source })
+    : trainingTopic({ materials: [], prompt: question.prompt, source });
 
   async function submit() {
     if (!question || feedback || pending.current) return;
@@ -103,7 +110,7 @@ export function TrainingSession({
       return;
     }
     setIndex(index + 1);
-    setStep(firstStep(items.get(queue[index + 1]?.id ?? "")));
+    setStep(firstStep(queue[index + 1], items.get(queue[index + 1]?.id ?? "")));
     setSelected([]);
     setFeedback(null);
   }
@@ -112,7 +119,7 @@ export function TrainingSession({
   return (
     <div className="mx-auto w-full max-w-3xl space-y-5">
       <SessionProgress total={queue.length} index={index} records={records} />
-      <Stepper step={step} hasReview={materials.length > 0} />
+      <Stepper step={step} hasReview={hasReview} />
 
       {step === "review" ? (
         <section
@@ -123,7 +130,9 @@ export function TrainingSession({
             <h2 className="text-lg font-semibold">{topic}</h2>
             <StreakDots dots={streakDots(streakBefore, "today")} />
           </div>
+          <SrsSourceLine source={source} />
           <MaterialLinks materials={materials} />
+          <SourceLink source={source} />
           <div className="flex justify-center pt-2">
             <Button
               variant="accent"
@@ -143,6 +152,7 @@ export function TrainingSession({
             aria-label="問題"
             className="flex flex-col gap-4 rounded-2xl border border-border-2 bg-card p-6"
           >
+            <SrsSourceLine source={feedback?.source ?? source} />
             <h2 className="text-[17px] font-semibold leading-relaxed">
               <InlineMarkdown>{question.prompt}</InlineMarkdown>
             </h2>
@@ -167,7 +177,10 @@ export function TrainingSession({
             ) : null}
           </section>
           {effect === "reset" ? (
-            <MaterialLinks materials={feedback?.materials ?? materials} />
+            <>
+              <MaterialLinks materials={feedback?.materials ?? materials} />
+              <SourceLink source={feedback?.source ?? source} />
+            </>
           ) : null}
           {submitError ? (
             <p role="alert" className="text-center text-sm text-destructive">
@@ -199,8 +212,13 @@ export function TrainingSession({
   );
 }
 
-function firstStep(item: SrsTrainingPlanItem | undefined): Step {
-  return item?.materials.length ? "review" : "answer";
+function firstStep(
+  question: SrsTrainingQuestion | undefined,
+  item: SrsTrainingPlanItem | undefined,
+): Step {
+  const hasReview =
+    (item?.materials.length ?? 0) > 0 || srsReviewTarget(question?.source ?? item?.source) !== null;
+  return hasReview ? "review" : "answer";
 }
 
 function SessionProgress({
@@ -356,6 +374,16 @@ function ResultBanner({
   return (
     <p role="status" className="text-center text-sm text-ink-3">
       今日の分は解答済みです
+    </p>
+  );
+}
+
+/** 本の章・記事の見直し先。特訓を続けられるよう、別のタブで開く。 */
+function SourceLink({ source }: { source: SrsQuestionSource | undefined }) {
+  if (!srsReviewTarget(source)) return null;
+  return (
+    <p className="rounded-xl border-[1.5px] border-brand/45 bg-brand-soft px-4 py-3 font-semibold">
+      <SrsSourceReviewLink source={source} newTab className="text-brand-ink no-underline" />
     </p>
   );
 }

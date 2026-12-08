@@ -17,6 +17,8 @@ import { addStudyDays, toStudyDate } from "@stella/shared/study/activity";
 import {
   reviewCards,
   reviewLogs,
+  bookChapters,
+  articles,
   quizQuestions,
   quizzes,
   lessons,
@@ -115,7 +117,7 @@ export async function applyOutcomesToCards(
         .where(and(eq(reviewCards.userId, userId), inIds(reviewCards.questionId, ids)))),
     );
   }
-  const byQuestion = new Map(existing.map((c) => [c.questionId, c]));
+  const byQuestion = new Map(existing.flatMap((c) => (c.questionId ? [[c.questionId, c]] : [])));
 
   const statements = [];
   for (const o of outcomes) {
@@ -149,6 +151,82 @@ export async function applyOutcomesToCards(
     else await db.batch([first, ...rest]);
   }
   return updated;
+}
+
+export interface ReadingOutcome {
+  /** 章・記事の JSON にある問題の `id`。 */
+  questionKey: string;
+  correct: boolean;
+}
+
+export type ReadingCardSource =
+  | { kind: "book"; chapterId: string }
+  | { kind: "article"; articleId: string };
+
+/**
+ * 本の章・記事のクイズの正誤をカードに反映する (無ければ新規作成)。ステージの
+ * `applyOutcomesToCards` と同じく SM-2 と特訓の判定 (`nextCard`) を通す。
+ *
+ * 書き込みは INSERT … SELECT の upsert で、章・記事の `content_hash` が採点した版と同じ
+ * ときだけ書く (取り込み直しと競合して、古い採点でカードを作らない)。本の「復習に入れる」が
+ * オフでもカードは作る (出題から外すだけ)。
+ */
+export async function applyReadingOutcomesToCards(
+  db: Db,
+  userId: string,
+  source: ReadingCardSource,
+  contentHash: string,
+  outcomes: readonly ReadingOutcome[],
+  at: Date,
+): Promise<void> {
+  if (outcomes.length === 0) return;
+  const book = source.kind === "book";
+  const sourceColumn = book ? reviewCards.bookChapterId : reviewCards.articleId;
+  const sourceId = book ? source.chapterId : source.articleId;
+  const existing = await db
+    .select()
+    .from(reviewCards)
+    .where(
+      and(
+        eq(reviewCards.userId, userId),
+        eq(sourceColumn, sourceId),
+        inIds(
+          reviewCards.questionKey,
+          outcomes.map((o) => o.questionKey),
+        ),
+      ),
+    );
+  const byKey = new Map(existing.flatMap((c) => (c.questionKey ? [[c.questionKey, c]] : [])));
+  const target = book
+    ? sql`${bookChapters} where ${bookChapters.id} = ${sourceId} and ${bookChapters.contentHash} = ${contentHash}`
+    : sql`${articles} where ${articles.id} = ${sourceId} and ${articles.contentHash} = ${contentHash}`;
+
+  const statements = outcomes.map((o) => {
+    const prev = byKey.get(o.questionKey) ?? null;
+    const { changes } = nextCard(prev, o.correct, at);
+    const time = (date: Date | null) => date?.getTime() ?? null;
+    return (
+      db
+        .insert(reviewCards)
+        // 列の並びは schema.ts の reviewCards の定義順。
+        .select(sql`
+        select ${prev?.id ?? crypto.randomUUID()}, ${LEGACY_TENANT_ID}, ${userId}, null,
+          ${book ? sourceId : null}, ${book ? null : sourceId}, ${o.questionKey},
+          ${changes.ease}, ${changes.intervalDays}, ${changes.reps}, ${changes.dueDate},
+          ${at.getTime()}, ${changes.lapses}, ${time(changes.lastLapseAt)},
+          ${changes.recentOutcomes}, ${changes.streakDays}, ${changes.lastCorrectDate},
+          ${time(changes.trainingSince)}, ${time(changes.masteredAt)}, ${at.getTime()}
+        from ${target}
+      `)
+        .onConflictDoUpdate({
+          target: [reviewCards.userId, sourceColumn, reviewCards.questionKey],
+          set: changes,
+        })
+    );
+  });
+  const [first, ...rest] = statements;
+  if (rest.length === 0) await first;
+  else await db.batch([first, ...rest]);
 }
 
 export interface AnsweredCard {

@@ -15,6 +15,7 @@ import type { Db } from "../db/client.js";
 import { articleProgress, articleQuizAttempts, articles } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { ApiError, errorResponse, getCaller } from "../lib/authz.js";
+import { applyReadingOutcomesToCards } from "../lib/srs-cards.js";
 
 export const articlesRoute = new Hono<{
   Bindings: Env;
@@ -197,6 +198,15 @@ articlesRoute.post(`${ROOT}/:id/quiz`, async (c) => {
   ]);
   if (!previous) throw articleNotFound();
   if (!recorded.length) throw articleUpdated();
+  // 受験を記録できた版の正誤を復習カードに反映する (版が変わっていれば書かない)。
+  await applyReadingOutcomesToCards(
+    db,
+    userId,
+    { kind: "article", articleId: c.req.param("id") },
+    contentHash,
+    grade.value.map(({ questionId, correct }) => ({ questionKey: questionId, correct })),
+    new Date(now),
+  );
 
   const result: ArticleQuizResult = {
     score,

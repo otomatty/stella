@@ -1288,9 +1288,14 @@ export const reviewCards = sqliteTable(
     userId: text("user_id")
       .notNull()
       .references(() => profiles.id, { onDelete: "cascade" }),
-    questionId: text("question_id")
-      .notNull()
-      .references(() => quizQuestions.id, { onDelete: "cascade" }),
+    /** ステージの問題。本・記事の問題では null (`bookChapterId` / `articleId` と `questionKey` を使う)。 */
+    questionId: text("question_id").references(() => quizQuestions.id, { onDelete: "cascade" }),
+    bookChapterId: text("book_chapter_id").references(() => bookChapters.id, {
+      onDelete: "cascade",
+    }),
+    articleId: text("article_id").references(() => articles.id, { onDelete: "cascade" }),
+    /** 章・記事の JSON にある問題の `id`。 */
+    questionKey: text("question_key"),
     ease: real("ease").notNull().default(2.5),
     intervalDays: integer("interval_days").notNull().default(1),
     reps: integer("reps").notNull().default(0),
@@ -1307,9 +1312,27 @@ export const reviewCards = sqliteTable(
   },
   (t) => ({
     userQuestionUnique: uniqueIndex("review_cards_user_question_uq").on(t.userId, t.questionId),
+    userChapterQuestionUnique: uniqueIndex("review_cards_user_chapter_question_uq").on(
+      t.userId,
+      t.bookChapterId,
+      t.questionKey,
+    ),
+    userArticleQuestionUnique: uniqueIndex("review_cards_user_article_question_uq").on(
+      t.userId,
+      t.articleId,
+      t.questionKey,
+    ),
     userDueIdx: index("review_cards_user_due_idx").on(t.userId, t.dueDate),
     userTrainingIdx: index("review_cards_user_training_idx").on(t.userId, t.trainingSince),
     questionIdx: index("review_cards_question_id_idx").on(t.questionId),
+    bookChapterIdx: index("review_cards_book_chapter_id_idx").on(t.bookChapterId),
+    articleIdx: index("review_cards_article_id_idx").on(t.articleId),
+    sourceCheck: check(
+      "review_cards_source_ck",
+      sql`(${t.questionId} IS NOT NULL AND ${t.bookChapterId} IS NULL AND ${t.articleId} IS NULL AND ${t.questionKey} IS NULL)
+        OR (${t.questionId} IS NULL AND ${t.bookChapterId} IS NOT NULL AND ${t.articleId} IS NULL AND ${t.questionKey} IS NOT NULL)
+        OR (${t.questionId} IS NULL AND ${t.bookChapterId} IS NULL AND ${t.articleId} IS NOT NULL AND ${t.questionKey} IS NOT NULL)`,
+    ),
   }),
 );
 
@@ -1332,7 +1355,8 @@ export const reviewLogs = sqliteTable(
     cardId: text("card_id")
       .notNull()
       .references(() => reviewCards.id, { onDelete: "cascade" }),
-    questionId: text("question_id").notNull(),
+    /** ステージの問題。本・記事の問題では null で、`cardId` からカードをたどる。 */
+    questionId: text("question_id"),
     correct: integer("correct", { mode: "boolean" }).notNull(),
     answeredAt: tsNow("answered_at"),
     source: text("source", { enum: ["daily", "training", "retry", "relearn"] })

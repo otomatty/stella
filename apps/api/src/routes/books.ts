@@ -13,6 +13,7 @@ import {
   type BookQuestion,
   parseBookPackageText,
 } from "@stella/shared/books/book-package";
+import { keptReadingQuestionIds } from "@stella/shared/reading/question";
 import {
   gradeReadingAnswers,
   READING_PASS_SCORE,
@@ -27,10 +28,12 @@ import {
   bookQuizAttempts,
   books,
   profiles,
+  reviewCards,
 } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { ApiError, errorResponse, getCaller, requireReturning } from "../lib/authz.js";
 import { chunk, rowsPerInsert } from "../lib/enrollment-bulk.js";
+import { applyReadingOutcomesToCards } from "../lib/srs-cards.js";
 import { sha256Hex } from "../lib/lesson-revision.js";
 import { enforceBookImportRateLimit } from "../lib/rate-limit.js";
 import { notInIds } from "../lib/sql-in.js";
@@ -335,9 +338,46 @@ async function saveImport(db: Db, userId: string, book: BookPackage, chapters: I
       ),
     ),
   );
+  // 問題文・選択肢・正解が変わった問題と、消えた問題の復習カードは、章の更新と同じ batch で
+  // 消す (ログは CASCADE)。解説・ページだけの変更はカードを保つ。消えた章は CASCADE で消える。
+  const previous = await db
+    .select({ key: bookChapters.key, questions: bookChapters.questions })
+    .from(books)
+    .innerJoin(bookChapters, eq(bookChapters.bookId, books.id))
+    .where(ownerPackage);
+  const previousByKey = new Map(previous.map((chapter) => [chapter.key, chapter.questions]));
+  const removeCards = chapters.flatMap((chapter) => {
+    const old = previousByKey.get(chapter.id);
+    if (!old) return [];
+    const kept = keptReadingQuestionIds(old, chapter.questions);
+    if (old.every(({ id }) => kept.includes(id))) return [];
+    return [
+      db.delete(reviewCards).where(
+        and(
+          eq(
+            reviewCards.bookChapterId,
+            db
+              .select({ id: bookChapters.id })
+              .from(bookChapters)
+              .where(
+                and(
+                  eq(
+                    bookChapters.bookId,
+                    db.select({ id: books.id }).from(books).where(ownerPackage),
+                  ),
+                  eq(bookChapters.key, chapter.id),
+                ),
+              ),
+          ),
+          notInIds(reviewCards.questionKey, kept),
+        ),
+      ),
+    ];
+  });
   const [saved] = await db.batch([
     saveBook,
     ...chunk(rows, perInsert).map(saveChapters),
+    ...removeCards,
     removeChapters,
   ]);
   const { id, revision } = requireReturning(saved, "本の取り込み");
@@ -529,6 +569,15 @@ booksRoute.post(`${CHAPTER_PATH}/quiz`, async (c) => {
   ]);
   if (!previous) throw chapterNotFound();
   if (!recorded.length) throw new ApiError("章が更新されました。開き直してください", 409);
+  // 受験を記録できた版の正誤を復習カードに反映する。「復習に入れる」がオフでも作る。
+  await applyReadingOutcomesToCards(
+    db,
+    userId,
+    { kind: "book", chapterId },
+    contentHash,
+    graded.map(({ questionId, correct }) => ({ questionKey: questionId, correct })),
+    new Date(now),
+  );
   const nextChapterId = nextUnpassedChapter(chapters);
   const pages = new Map(chapter.questions.map(({ id, page }) => [id, page] as const));
   const result: BookQuizResult = {

@@ -31,6 +31,41 @@ export interface ReadingQuestion {
   explanation: string;
 }
 
+/**
+ * 取り込み直しで、復習カードを保てる問題か。同じ ID で kind・問題文・選択肢 (文言と正解) が
+ * 同じなら true。解説・ページだけの変更は問題の中身を変えないので true になる。
+ */
+export function isSameReadingQuestion(
+  previous: Pick<ReadingQuestion, "kind" | "prompt" | "options">,
+  next: Pick<ReadingQuestion, "kind" | "prompt" | "options">,
+): boolean {
+  return (
+    previous.kind === next.kind &&
+    previous.prompt === next.prompt &&
+    previous.options.length === next.options.length &&
+    previous.options.every(
+      (option, index) =>
+        option.label === next.options[index]?.label &&
+        Boolean(option.correct) === Boolean(next.options[index]?.correct),
+    )
+  );
+}
+
+/**
+ * 取り込み直しのあとも復習カードを保つ問題の ID。新しい問題のうち、同じ ID の旧問題と
+ * `isSameReadingQuestion` で一致するものだけ。これ以外の ID のカードは削除する。
+ */
+export function keptReadingQuestionIds(
+  previous: readonly Pick<ReadingQuestion, "id" | "kind" | "prompt" | "options">[],
+  next: readonly Pick<ReadingQuestion, "id" | "kind" | "prompt" | "options">[],
+): string[] {
+  const byId = new Map(previous.map((question) => [question.id, question]));
+  return next.flatMap((question) => {
+    const old = byId.get(question.id);
+    return old && isSameReadingQuestion(old, question) ? [question.id] : [];
+  });
+}
+
 export const READING_QUESTION_WARNING_LIMITS = {
   minOptionsForLengthWarning: 3,
   minQuestionsForLengthWarning: 5,

@@ -31,6 +31,28 @@ describe("特訓の表示", () => {
     const material = { lesson_id: "l", stage_id: "s", title: "型は形で決まる", type: "slides" };
     expect(trainingTopic({ materials: [material], prompt: "設問" })).toBe("型は形で決まる");
     expect(trainingTopic({ materials: [], prompt: "設問" })).toBe("設問");
+    expect(
+      trainingTopic({
+        materials: [],
+        prompt: "設問",
+        source: {
+          kind: "book",
+          book_id: "b",
+          book_title: "本",
+          chapter_id: "c",
+          chapter_title: "章の題",
+          chapter_number: 2,
+          page: null,
+        },
+      }),
+    ).toBe("章の題");
+    expect(
+      trainingTopic({
+        materials: [],
+        prompt: "設問",
+        source: { kind: "article", article_id: "a", title: "記事の題" },
+      }),
+    ).toBe("記事の題");
   });
 
   it("目安の時間と今日の進み具合", () => {

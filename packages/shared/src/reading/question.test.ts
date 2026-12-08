@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   READING_QUESTION_LIMITS as limits,
+  isSameReadingQuestion,
+  keptReadingQuestionIds,
   readReadingQuestion,
   readReadingQuestions,
 } from "./question.js";
@@ -205,5 +207,60 @@ describe("readReadingQuestions", () => {
     const questions = readReadingQuestions(input, "questions", validator, settings);
     expect(questions.map(({ id }) => id)).toEqual(input.slice(0, returned).map(({ id }) => id));
     expect(validator.errors).toEqual(errors);
+  });
+});
+
+describe("isSameReadingQuestion / keptReadingQuestionIds", () => {
+  const base = {
+    id: "q1",
+    kind: "single" as const,
+    prompt: "問題文",
+    options: [
+      { label: "正解", correct: true },
+      { label: "不正解", correct: false },
+    ],
+    explanation: "解説",
+  };
+
+  it("解説とページだけの変更は同じ問題とみなす", () => {
+    expect(
+      isSameReadingQuestion(base, { ...base, explanation: "別の解説", page: "12" } as never),
+    ).toBe(true);
+  });
+
+  it.each([
+    ["kind", { kind: "multiple" as const }],
+    ["問題文", { prompt: "別の問題文" }],
+    [
+      "選択肢の文言",
+      {
+        options: [
+          { label: "正解", correct: true },
+          { label: "別", correct: false },
+        ],
+      },
+    ],
+    [
+      "正解",
+      {
+        options: [
+          { label: "正解", correct: false },
+          { label: "不正解", correct: true },
+        ],
+      },
+    ],
+    ["選択肢の数", { options: [{ label: "正解", correct: true }] }],
+  ])("%s が変わると別の問題とみなす", (_name, change) => {
+    expect(isSameReadingQuestion(base, { ...base, ...change })).toBe(false);
+  });
+
+  it("保つ問題の ID だけを返す", () => {
+    const other = { ...base, id: "q2" };
+    expect(
+      keptReadingQuestionIds(
+        [base, other, { ...base, id: "gone" }],
+        [base, { ...other, prompt: "変更" }, { ...base, id: "new" }],
+      ),
+    ).toEqual(["q1"]);
   });
 });
