@@ -134,9 +134,13 @@ export interface SkillProfileMine {
     completed_lessons: number;
     passed_quizzes: number;
     cleared_stages: number;
+    passed_reading_quizzes: number;
+    completed_books: number;
     from_lessons: number;
     from_quizzes: number;
     from_stages: number;
+    from_reading_quizzes: number;
+    from_books: number;
   };
   level: {
     level: number;

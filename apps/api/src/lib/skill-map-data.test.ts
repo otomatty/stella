@@ -462,6 +462,43 @@ function clearedRowsDb(): { db: Db; all: () => RecordedQuery[] } {
   };
 }
 
+describe("スキルプロフィールの本・記事の合格 (実 SQLite)", () => {
+  it("合格した章・記事を数え、全章に合格した本だけを読了にする。本の利用設定は見ない", async () => {
+    const fixture = sqliteD1();
+    const db = getDb({ DB: fixture.binding } as Env);
+    try {
+      fixture.sqlite.exec(`
+        INSERT INTO tenants (id, name, created_at, updated_at) VALUES ('ses', 'テスト', 1, 1);
+        INSERT INTO profiles (id, tenant_id, display_name, email, role, books_enabled, created_at)
+          VALUES ('learner', 'ses', '受講者', 'l@example.com', 'student', 0, 1);
+        INSERT INTO books (id, owner_id, package_id, title, authors, created_at, updated_at) VALUES
+          ('done', 'learner', 'p1', '読了', '[]', 1, 1),
+          ('half', 'learner', 'p2', '途中', '[]', 1, 1),
+          ('empty', 'learner', 'p3', '章なし', '[]', 1, 1);
+        INSERT INTO book_chapters (id, book_id, key, "order", title, key_points, summary, questions, content_hash, updated_at) VALUES
+          ('d1', 'done', 'c1', 1, '1', '[]', '', '[]', 'h', 1),
+          ('d2', 'done', 'c2', 2, '2', '[]', '', '[]', 'h', 1),
+          ('h1', 'half', 'c1', 1, '1', '[]', '', '[]', 'h', 1),
+          ('h2', 'half', 'c2', 2, '2', '[]', '', '[]', 'h', 1);
+        INSERT INTO book_chapter_progress (chapter_id, user_id, passed_at, best_score) VALUES
+          ('d1', 'learner', 5, 100), ('d2', 'learner', 6, 100), ('h1', 'learner', 7, 100), ('h2', 'learner', NULL, 50);
+        INSERT INTO articles (id, package_id, title, summary, key_points, body, questions, content_hash, status, created_at, updated_at) VALUES
+          ('a1', 'ap1', '記事1', '', '[]', '', '[]', 'h', 'published', 1, 1),
+          ('a2', 'ap2', '記事2', '', '[]', '', '[]', 'h', 'published', 1, 1);
+        INSERT INTO article_progress (article_id, user_id, passed_at, best_score) VALUES
+          ('a1', 'learner', 8, 100), ('a2', 'learner', NULL, 20);
+      `);
+      const counts = (await loadSkillProfileCountsByUser(db, ["learner", "nobody"])).get("learner");
+      expect(counts).toMatchObject({ passedReadingQuizzes: 4, completedBooks: 1 });
+      expect(
+        computeXp(counts ?? { completedLessons: 0, passedQuizzes: 0, clearedStages: 0 }).total,
+      ).toBe(4 * 30 + 100);
+    } finally {
+      fixture.sqlite.close();
+    }
+  });
+});
+
 describe("スキルプロフィールの問題レッスン (実 SQLite)", () => {
   const caller: Caller = { id: "learner", role: "student", name: "受講者", email: null };
 

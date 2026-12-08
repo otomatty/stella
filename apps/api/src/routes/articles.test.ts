@@ -248,6 +248,24 @@ describe("受講者の記事 API", () => {
     ]);
   });
 
+  it("記事に初めて合格した受験だけを、日別・時間帯別の学習ログの完了レッスンに足す", async () => {
+    const logged = () =>
+      [
+        database.sqlite
+          .prepare("SELECT sum(completed_lessons) AS n FROM study_activity WHERE user_id = ?")
+          .get("student") as { n: number | null },
+        database.sqlite
+          .prepare("SELECT sum(completed_lessons) AS n FROM study_activity_hours WHERE user_id = ?")
+          .get("student") as { n: number | null },
+      ].map(({ n }) => n);
+    expect((await submit(6)).status).toBe(200);
+    expect(logged()).toEqual([null, null]);
+    expect((await submit(7)).status).toBe(200);
+    expect(logged()).toEqual([1, 1]);
+    for (const correct of [10, 5]) expect((await submit(correct)).status).toBe(200);
+    expect(logged()).toEqual([1, 1]);
+  });
+
   it("古い版と不正な回答を拒否し、進み具合や受験を記録しない", async () => {
     const path = `${ROOT}/current/quiz`;
     const stale = await send(path, "POST", { contentHash: "old", answers: answers(10) });

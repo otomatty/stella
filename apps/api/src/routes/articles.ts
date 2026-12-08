@@ -15,6 +15,7 @@ import type { Db } from "../db/client.js";
 import { articleProgress, articleQuizAttempts, articles } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { ApiError, errorResponse, getCaller } from "../lib/authz.js";
+import { buildFirstPassStudyActivity } from "../lib/study-activity.js";
 import { applyReadingOutcomesToCards } from "../lib/srs-cards.js";
 
 export const articlesRoute = new Hono<{
@@ -181,6 +182,20 @@ articlesRoute.post(`${ROOT}/:id/quiz`, async (c) => {
         from ${articles} where ${scope} and ${eq(articles.contentHash, contentHash)}
       `)
       .returning({ id: articleQuizAttempts.id }),
+    // 記事に初めて合格した受験なら、日別・時間帯別の学習ログに 1 件足す (進捗の upsert より前)。
+    ...buildFirstPassStudyActivity(
+      db,
+      userId,
+      sql`exists (
+        select 1 from ${articleQuizAttempts} a
+        where a.id = ${attemptId} and a.passed = 1
+          and not exists (
+            select 1 from ${articleProgress} p
+            where p.article_id = a.article_id and p.user_id = a.user_id and p.passed_at is not null
+          )
+      )`,
+      now,
+    ),
     db
       .insert(articleProgress)
       .select(sql`

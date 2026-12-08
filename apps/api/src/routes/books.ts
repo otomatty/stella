@@ -33,6 +33,7 @@ import {
 import type { Env } from "../env.js";
 import { ApiError, errorResponse, getCaller, requireReturning } from "../lib/authz.js";
 import { chunk, rowsPerInsert } from "../lib/enrollment-bulk.js";
+import { buildFirstPassStudyActivity } from "../lib/study-activity.js";
 import { applyReadingOutcomesToCards } from "../lib/srs-cards.js";
 import { sha256Hex } from "../lib/lesson-revision.js";
 import { enforceBookImportRateLimit } from "../lib/rate-limit.js";
@@ -152,6 +153,7 @@ booksRoute.get(`${BOOKS_PATH}/mine`, async (c) => {
       reviewEnabled: books.reviewEnabled,
       updatedAt: books.updatedAt,
       chapter: { id: bookChapters.id, key: bookChapters.key, title: bookChapters.title },
+      openedAt: bookChapterProgress.openedAt,
       passedAt: bookChapterProgress.passedAt,
     })
     .from(books)
@@ -161,7 +163,8 @@ booksRoute.get(`${BOOKS_PATH}/mine`, async (c) => {
     .orderBy(desc(books.updatedAt), asc(books.id), asc(bookChapters.order));
 
   const summaries = new Map<string, BookSummary>();
-  for (const { chapter, passedAt, updatedAt, ...book } of rows) {
+  const lastOpened = new Map<string, number>();
+  for (const { chapter, openedAt, passedAt, updatedAt, ...book } of rows) {
     let summary = summaries.get(book.id);
     if (!summary) {
       summary = {
@@ -175,9 +178,21 @@ booksRoute.get(`${BOOKS_PATH}/mine`, async (c) => {
     }
     summary.chapterCount++;
     if (passedAt) summary.passedChapterCount++;
-    else summary.nextChapter ??= chapter;
+    else if (!summary.nextChapter) {
+      summary.nextChapter = chapter;
+      summary.nextChapterNumber = summary.chapterCount;
+    }
+    const at = Math.max(openedAt?.getTime() ?? 0, passedAt?.getTime() ?? 0);
+    if (at > (lastOpened.get(book.id) ?? 0)) lastOpened.set(book.id, at);
   }
-  return c.json([...summaries.values()]);
+  return c.json(
+    [...summaries.values()].map((summary) => ({
+      ...summary,
+      lastOpenedAt: lastOpened.has(summary.id)
+        ? new Date(lastOpened.get(summary.id) ?? 0).toISOString()
+        : null,
+    })),
+  );
 });
 
 async function readImportText(request: Request): Promise<string | null> {
@@ -557,7 +572,7 @@ booksRoute.post(`${CHAPTER_PATH}/quiz`, async (c) => {
     correct,
   }));
   // 採点中に章が更新された場合は保存しない。初回合格と最高点も同じ batch 内で決める。
-  const [[previous], recorded, , chapters] = await db.batch([
+  const [[previous], recorded, , , , chapters] = await db.batch([
     db
       .select({ passedAt: bookChapterProgress.passedAt })
       .from(books)
@@ -573,6 +588,20 @@ booksRoute.post(`${CHAPTER_PATH}/quiz`, async (c) => {
       where ${scope} and ${eq(bookChapters.contentHash, contentHash)}
     `)
       .returning({ id: bookQuizAttempts.id }),
+    // 章に初めて合格した受験なら、日別・時間帯別の学習ログに 1 件足す (進捗の upsert より前)。
+    ...buildFirstPassStudyActivity(
+      db,
+      userId,
+      sql`exists (
+        select 1 from ${bookQuizAttempts} a
+        where a.id = ${attemptId} and a.passed = 1
+          and not exists (
+            select 1 from ${bookChapterProgress} p
+            where p.chapter_id = a.chapter_id and p.user_id = a.user_id and p.passed_at is not null
+          )
+      )`,
+      now,
+    ),
     db
       .insert(bookChapterProgress)
       .select(sql`

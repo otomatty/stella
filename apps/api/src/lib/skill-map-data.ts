@@ -22,6 +22,10 @@ import { toStudyDate } from "@stella/shared/study/activity";
 
 import type { Db } from "../db/client.js";
 import {
+  articleProgress,
+  bookChapterProgress,
+  bookChapters,
+  books,
   certificates,
   enrollments,
   learnerFocus,
@@ -716,7 +720,19 @@ export interface SkillProfileCounts {
   completedLessons: number;
   passedQuizzes: number;
   clearedStages: number;
+  /** 合格した本の章と記事のクイズの数。 */
+  passedReadingQuizzes: number;
+  /** 全章に合格した本の数。 */
+  completedBooks: number;
 }
+
+const NO_SKILL_PROFILE_COUNTS: SkillProfileCounts = {
+  completedLessons: 0,
+  passedQuizzes: 0,
+  clearedStages: 0,
+  passedReadingQuizzes: 0,
+  completedBooks: 0,
+};
 
 /** XP の材料 (完了レッスン数 / 合格クイズ数 / クリアステージ数)。 */
 export async function loadSkillProfileCountsByUser(
@@ -730,7 +746,7 @@ export async function loadSkillProfileCountsByUser(
 ): Promise<Map<string, SkillProfileCounts>> {
   const ids = [...new Set(userIds)];
   const byUser = new Map<string, SkillProfileCounts>(
-    ids.map((id) => [id, { completedLessons: 0, passedQuizzes: 0, clearedStages: 0 }]),
+    ids.map((id) => [id, { ...NO_SKILL_PROFILE_COUNTS }]),
   );
   if (ids.length === 0) return byUser;
 
@@ -760,7 +776,8 @@ export async function loadSkillProfileCountsByUser(
   }
 
   for (const users of chunk(ids, CLEARED_USER_IDS_PER_QUERY)) {
-    const [lessonRows, quizRows] = await Promise.all([
+    // 本の章・記事の合格は、本の利用設定がオフになっても過去の分を数える。
+    const [lessonRows, quizRows, readingRows] = await Promise.all([
       db
         .select({ userId: lessonProgress.userId, n: count() })
         .from(lessonProgress)
@@ -779,7 +796,34 @@ export async function loadSkillProfileCountsByUser(
         .from(quizAttempts)
         .where(and(inIds(quizAttempts.userId, users), eq(quizAttempts.passed, true)))
         .groupBy(quizAttempts.userId),
+      // 本の章・記事の合格と読了した本は、問い合わせを増やさないよう 1 文にまとめる。
+      // 読了は、章が 1 つ以上あり、全章に合格した本。
+      db.all<{ kind: "chapter" | "article" | "book"; user_id: string; n: number }>(sql`
+        select 'chapter' as kind, user_id, count(*) as n from ${bookChapterProgress}
+        where ${inIds(bookChapterProgress.userId, users)} and passed_at is not null
+        group by user_id
+        union all
+        select 'article', user_id, count(*) from ${articleProgress}
+        where ${inIds(articleProgress.userId, users)} and passed_at is not null
+        group by user_id
+        union all
+        select 'book', b.owner_id, count(*) from ${books} b
+        where ${inIds(sql`b.owner_id`, users)}
+          and exists (select 1 from ${bookChapters} c where c.book_id = b.id)
+          and not exists (
+            select 1 from ${bookChapters} c
+            left join ${bookChapterProgress} p on p.chapter_id = c.id and p.user_id = b.owner_id
+            where c.book_id = b.id and p.passed_at is null
+          )
+        group by b.owner_id
+      `),
     ]);
+    for (const row of readingRows) {
+      const entry = byUser.get(row.user_id);
+      if (!entry) continue;
+      if (row.kind === "book") entry.completedBooks = row.n;
+      else entry.passedReadingQuizzes += row.n;
+    }
     for (const row of lessonRows) {
       const entry = byUser.get(row.userId);
       if (entry) entry.completedLessons += row.n;
@@ -794,7 +838,7 @@ export async function loadSkillProfileCountsByUser(
 
 export async function loadSkillProfileCounts(db: Db, caller: Caller): Promise<SkillProfileCounts> {
   const byUser = await loadSkillProfileCountsByUser(db, [caller.id]);
-  return byUser.get(caller.id) ?? { completedLessons: 0, passedQuizzes: 0, clearedStages: 0 };
+  return byUser.get(caller.id) ?? { ...NO_SKILL_PROFILE_COUNTS };
 }
 
 /** ストリーク要約のための日別ログ (既存の `/api/study-activity/mine` と同じ読み方)。 */

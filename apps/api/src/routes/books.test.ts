@@ -408,6 +408,37 @@ describe("本 API", () => {
     expect(count("review_cards")).toBe(20);
   });
 
+  it("章に初めて合格した受験だけを、日別・時間帯別の学習ログの完了レッスンに足す", async () => {
+    const { path, chapters } = await createBook();
+    const chapterPaths = chapters.map(({ id }) => `${path}/chapters/${id}`);
+    const hashes = await Promise.all(chapterPaths.map(chapterContentHash));
+    const submit = (chapter: number, correct: number) =>
+      send(`${chapterPaths[chapter]}/quiz`, "POST", {
+        contentHash: hashes[chapter],
+        answers: answers(chapter, correct),
+      });
+    const logged = () => ({
+      days: database.sqlite
+        .prepare("SELECT sum(completed_lessons) AS n FROM study_activity WHERE user_id = ?")
+        .get("owner") as { n: number | null },
+      hours: database.sqlite
+        .prepare("SELECT sum(completed_lessons) AS n FROM study_activity_hours WHERE user_id = ?")
+        .get("owner") as { n: number | null },
+    });
+    expect((await submit(0, 6)).status).toBe(200);
+    expect(logged()).toEqual({ days: { n: null }, hours: { n: null } });
+    expect((await submit(0, 7)).status).toBe(200);
+    expect(logged()).toEqual({ days: { n: 1 }, hours: { n: 1 } });
+    // ホームの「本の続き」用に、次の章の番号と最後に開いた日時を返す。
+    expect(await json(await send(`${PATH}/mine`))).toMatchObject([
+      { nextChapterNumber: 2, lastOpenedAt: expect.any(String) },
+    ]);
+    for (const correct of [10, 5]) expect((await submit(0, correct)).status).toBe(200);
+    expect(logged()).toEqual({ days: { n: 1 }, hours: { n: 1 } });
+    expect((await submit(1, 10)).status).toBe(200);
+    expect(logged()).toEqual({ days: { n: 2 }, hours: { n: 2 } });
+  });
+
   it("__proto__ と constructor の問題にも採点結果に元のページを返す", async () => {
     const book = sample(1);
     const { questions } = book.chapters[0];

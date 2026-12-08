@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 
+import type { BookSummary } from "@stella/shared/books/book-api";
 import type { SkillMapMine, SkillMapStageNode } from "@/lib/skill-map-api";
 
 import {
   buildHomeGuide,
   homeGuideStageInput,
   isGuidedStageStep,
+  pickBookContinue,
   pickGuidedStage,
   startableStageIds,
 } from "./home-guide";
@@ -369,4 +371,59 @@ it("案内されたステージだけを始めた人にも、最初の研修とV
     { kind: "first-stage", stageId: "sample-basic" },
     { kind: "setup-vscode" },
   ]);
+});
+
+describe("本の続き", () => {
+  const book = (id: string, over: Partial<BookSummary> = {}): BookSummary => ({
+    id,
+    title: `本 ${id}`,
+    authors: [],
+    chapterCount: 5,
+    passedChapterCount: 2,
+    nextChapter: { id: `${id}-c3`, key: "c3", title: "第3章" },
+    nextChapterNumber: 3,
+    lastOpenedAt: "2026-12-01T00:00:00.000Z",
+    reviewEnabled: true,
+    updatedAt: "2026-11-01T00:00:00.000Z",
+    ...over,
+  });
+
+  it("読了した本と、まだ開いていない本は選ばず、最後に開いた 1 冊を選ぶ", () => {
+    expect(
+      pickBookContinue([
+        book("done", { nextChapter: null, nextChapterNumber: undefined }),
+        book("new", { lastOpenedAt: null }),
+        book("old"),
+        book("recent", { lastOpenedAt: "2026-12-05T00:00:00.000Z" }),
+      ]),
+    ).toEqual({ bookId: "recent", title: "本 recent", chapterId: "recent-c3", chapterNumber: 3 });
+    expect(pickBookContinue([])).toBeUndefined();
+  });
+
+  it("古い API の応答 (lastOpenedAt なし) は更新日時の新しい本を選ぶ", () => {
+    expect(
+      pickBookContinue([
+        book("a", { lastOpenedAt: undefined, updatedAt: "2026-12-02T00:00:00.000Z" }),
+        book("b", { lastOpenedAt: undefined, updatedAt: "2026-12-03T00:00:00.000Z" }),
+      ])?.bookId,
+    ).toBe("b");
+  });
+
+  it("ほかの手順の最後に 1 行だけ足し、主ボタンの手順にはしない", () => {
+    const bookContinue = { bookId: "b", title: "本", chapterId: "c", chapterNumber: 2 };
+    const withPlan = buildHomeGuide({
+      ...base,
+      plan: buildTodayPlan({ srsDueCount: 3, activeStage: ACTIVE }),
+      bookContinue,
+    });
+    expect(withPlan.steps.map((step) => step.kind)).toEqual(["plan", "plan", "book-continue"]);
+    expect(withPlan.steps[0]?.kind).toBe("plan");
+    expect(buildHomeGuide({ ...base, bookContinue }).steps).toEqual([]);
+    expect(
+      buildHomeGuide({
+        ...base,
+        plan: buildTodayPlan({ srsDueCount: 3, activeStage: ACTIVE }),
+      }).steps.some((step) => step.kind === "book-continue"),
+    ).toBe(false);
+  });
 });

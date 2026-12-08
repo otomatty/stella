@@ -494,7 +494,9 @@ export type NotificationType =
   | "lesson_comment_reply"
   | "lesson_comment_mention"
   | "group_reactions"
-  | "group_goal_achieved";
+  | "group_goal_achieved"
+  // 記事を初めて公開した。payload に article_id と title。
+  | "article_published";
 
 /**
  * ユーザ個人宛のイベント通知。 本人のみ read/既読化できる。

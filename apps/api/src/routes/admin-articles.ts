@@ -11,11 +11,12 @@ import {
   parseArticlePackageText,
   summarizeArticlePackage,
 } from "@stella/shared/articles/article-package";
+import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { keptReadingQuestionIds } from "@stella/shared/reading/question";
 import { and, desc, eq, exists, type SQL, sql } from "drizzle-orm";
 import { type Context, Hono } from "hono";
 import type { Db } from "../db/client.js";
-import { articleProgress, articles, reviewCards } from "../db/schema.js";
+import { articleProgress, articles, notifications, reviewCards } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { clientIp, recordAudit } from "../lib/audit.js";
 import {
@@ -260,7 +261,22 @@ adminArticlesRoute.patch(`${ROOT}/:id`, async (c) => {
   const id = c.req.param("id");
   const scope = eq(articles.id, id);
   const now = new Date();
-  const [, [row]] = await db.batch([
+  // 初めて公開するとき (更新前の published_at が NULL) だけ、有効な受講者全員へ 1 人 1 通送る。
+  // 1 文の INSERT ... SELECT にしてバインド数を人数に比例させず、状態の UPDATE より前に置く。
+  // 通知 ID は記事と宛先から決まるので、競合しても重複しない。
+  const announce = db
+    .insert(notifications)
+    .select(sql`
+      select 'article-published:' || a.id || ':' || p.id, p.id, ${LEGACY_TENANT_ID},
+        'article_published', '新しい記事が公開されました', a.title,
+        json_object('article_id', a.id, 'title', a.title), 0, ${now.getTime()}
+      from ${articles} a, profiles p
+      where a.id = ${id} and a.published_at is null and ${Number(status === "published")} = 1
+        and p.role = 'student' and p.disabled = 0
+    `)
+    .onConflictDoNothing({ target: notifications.id });
+  const [, , [row]] = await db.batch([
+    announce,
     db
       .update(articles)
       .set({

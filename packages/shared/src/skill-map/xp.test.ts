@@ -11,6 +11,24 @@ describe("computeXp", () => {
     expect(xp.total).toBe(300);
   });
 
+  it("本の章と記事のクイズの合格は 30、読了した本は 100 を足す", () => {
+    const xp = computeXp({
+      completedLessons: 1,
+      passedQuizzes: 0,
+      clearedStages: 0,
+      passedReadingQuizzes: 5,
+      completedBooks: 2,
+    });
+    expect(xp.fromReadingQuizzes).toBe(150);
+    expect(xp.fromBooks).toBe(200);
+    expect(xp.total).toBe(360);
+    expect(computeXp({ completedLessons: 1, passedQuizzes: 0, clearedStages: 0 })).toMatchObject({
+      passedReadingQuizzes: 0,
+      completedBooks: 0,
+      total: 10,
+    });
+  });
+
   it("何もしていなければ 0", () => {
     expect(computeXp({ completedLessons: 0, passedQuizzes: 0, clearedStages: 0 }).total).toBe(0);
   });

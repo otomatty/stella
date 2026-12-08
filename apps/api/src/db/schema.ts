@@ -1554,6 +1554,8 @@ export const notifications = sqliteTable("notifications", {
       "lesson_comment_mention",
       "group_reactions",
       "group_goal_achieved",
+      // 記事を初めて公開した (段階 4)。受講者宛て。text 列なのでマイグレーション不要。
+      "article_published",
     ],
   }).notNull(),
   title: text("title").notNull().default(""),
