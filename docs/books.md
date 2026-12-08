@@ -1,6 +1,6 @@
 # 本 (手元の書籍から作る要約とクイズ)
 
-作成日 2026-12-06 / 状態: 段階 1 (形式とスキル) と段階 2 の D1・API を実装済み。段階 2 の画面と段階 3 以降は未実装
+作成日 2026-12-06 / 状態: 段階 1 (形式とスキル) と段階 2 の D1・API を実装済み。段階 2 の画面と段階 3 以降は未実装。記事と復習カードの共通設計は [本と記事の復習クイズ](reading-review.md#1-位置づけ)。
 
 自分で買った書籍の PDF を、手元の Claude で章ごとの要約と知識問題にし、STELLA に取り込んで読む・解く・復習する機能です。STELLA は PDF を受け取らず、要約と問題の文字だけを本人の領域に保管します。
 
@@ -183,30 +183,9 @@ profiles ──< books ──< book_chapters (要点・設問・選択肢は JSO
 
 ### 5.1 段階 3 で復習に混ぜる
 
-段階 3 では、ステージと本の復習カードと解答ログを、出どころにかかわらず同じ表に記録します (案 B)。カードは、ある人がある問題をどれだけ覚えているかを表します。表を共通にすると、カードやログを読む 9 ファイルで本の専用表を個別に扱う場合に起きる、出題や集計の漏れを防げます。
+復習カードと解答ログの共通設計は [本と記事の復習クイズの 5 節](reading-review.md#5-復習カードの共通化) に置きます。本のカードは `book_chapter_id` と章の問題の `question_key` で参照します。
 
-| 表 | 列・制約 | 変更 |
-| --- | --- | --- |
-| `review_cards` | `question_id` | NULL 可にします。`quiz_questions` への参照と削除時の CASCADE を保ちます |
-| `review_cards` | `book_chapter_id`・`book_question_key` | どちらも NULL 可です。`book_chapter_id` は `book_chapters` を参照し、削除時は CASCADE します。`book_question_key` は章の JSON にある問題の `id` です |
-| `review_cards` | CHECK | `question_id` だけに値があるか、`book_chapter_id` と `book_question_key` の両方だけに値があることを強制します |
-| `review_cards` | 一意索引 | 既存の (`user_id`, `question_id`) を保ち、(`user_id`, `book_chapter_id`, `book_question_key`) を足します。SQLite の一意索引は NULL を重複とみなさないため、両方を置けます |
-| `review_cards` | 既存の定義 | `question_id` を NULL 可にする変更を除き、既存の列・既定値・索引をすべて保ちます |
-| `review_logs` | `card_id` | 作り直した `review_cards` を参照します。削除時の CASCADE を保ちます |
-| `review_logs` | `question_id` | NULL 可にします。本の問題では NULL を入れ、`card_id` からカードをたどって問題を特定します |
-| `review_logs` | 既存の定義 | `question_id` を NULL 可にする変更を除き、`source` などの既存の列・既定値・索引を保ちます |
-
-章キーで既存の章を更新するため、取り込み直しても章の行の ID は同じです。問題文・選択肢・正解が同じ問題のカードは保ちます。6 節の決まりに従い、これらが変わった問題は、取り込み時に対応する (`book_chapter_id`, `book_question_key`) のカードを削除して作り直します。カードを削除すると解答ログも CASCADE で消えます。ファイルから章が消えたときは、`book_chapter_id` の CASCADE でカードが消え、そのログも消えます。
-
-| 変える場所 | 変更 |
-| --- | --- |
-| `apps/api/src/lib/srs-access.ts` の `selectAccessibleCards` | 同じ `review_cards` の出題 SQL を `book_chapter_id` の有無で分けます。ステージの問題は既存の条件を使います。本の問題は、利用設定がオンの本人の本で `review_enabled = 1` の場合に、章の JSON から `book_question_key` で引きます |
-| `apps/api/src/lib/srs-cards.ts` の `applyOutcomesToCards` | 同じ `review_cards` の採点 SQL を `book_chapter_id` の有無で分けます。本のカードは本人・利用設定・復習設定を確かめてから更新します |
-| `apps/api/src/lib/srs-queries.ts` の `loadMaterials` | `book_chapter_id` があるときは、本と章の ID・章の題・ページ番号を本人に返します |
-| `SrsMaterialLink` と復習・特訓の画面 | 本の章へのリンク `/books/$bookId/$chapterId` とページ番号を返して表示する。古い画面への応答方法は段階 3 で決める |
-| 復習・特訓の出題元の表示 | 本の問題では「本: 〈書名〉 第 n 章」を返す |
-
-`review_logs` を読む `points.ts`・`last-learning-date.ts`・`admin-users.ts` の集計は、今のまま本の復習も数えられます。
+同じ章キーで取り込み直すと、章の行の ID は変わりません。ファイルから章が消えたときは、章のカードと解答ログも CASCADE で消えます。
 
 ### 5.2 本人の範囲
 
@@ -216,26 +195,13 @@ profiles ──< books ──< book_chapters (要点・設問・選択肢は JSO
 
 D1 は外部キーを常に有効にします。`quizzes.lesson_id` を NULL 可にするために表を作り直すと、`DROP TABLE quizzes` で CASCADE が走ります。`defer_foreign_keys` を付けても既存の設問・受験・復習カードが消えるため、migration 0119 は本の専用表と `profiles.books_enabled` を追加します。移行前からあるクイズ・設問・復習カードの行がそのまま残ることは upgrade テストで確かめます。
 
-段階 3 の migration では `review_cards` と `review_logs` を作り直します。`defer_foreign_keys` を付けても親の表を消すと子の行が CASCADE で消えるため、次の手順で全行を引き継ぎます。
-
-1. 仮の名前で新しい `review_cards` と `review_logs` を作ります。新しいログの `card_id` は新しいカードの表を参照します。
-2. カード、ログの順に、ID と各列の値を保って全行を写します。
-3. **旧 `review_logs` を先に消してから**、旧 `review_cards` を消します。
-4. `ALTER TABLE` で新しいカードとログの表を元の名前に戻し、索引を作ります。カードの表の名前を戻すと、ログの外部キーの参照先も新しい名前に書き換わります。
-
-upgrade テストでは `node:sqlite` で直前の migration まで適用し、行を用意してから段階 3 の migration を適用します。両表の行数・ID・各列の値・既存の索引と、既存のクイズの行が変わらないことを確かめます。CHECK と 2 つの一意制約が効くことも確かめます。
-
-本番では全行を写すため、書き込みは表ごとに「行数 × (1 + 索引の数)」です。D1 の無料枠 (1 日 10 万行の書き込み) を超えてもよいとオーナーが決めています。
+段階 3 の migration は、記事の復習カードの追加と一緒に行います。作り直しの手順は [共通設計の 5.3 節](reading-review.md#53-migration) に置きます。
 
 ## 6. 復習に混ぜる
 
-- 章のクイズで解いた問題が、その利用者の復習カードになります (既存の知識問題と同じ)。
-- 「今日の復習」は、既存の順 (期限の順、特訓中を各回 4 問まで優先) で、ステージの問題と本の問題を区別せずに出します。各回の最大 10 問は増やしません。
-- 出題には出どころを 1 行で出します (「本: 〈書名〉 第 3 章」)。ステージの問題では今までどおりステージ名です。
-- 見直しの教材は、ステージの問題ではレッスン、本の問題では章の要約 (`/books/$bookId/$chapterId`) とページ番号です。
-- 本ごとに「復習に入れる」を切り替えられます (`books.review_enabled`)。オフにしてもカードと履歴は残ります (`stage.json` の `"review": false` と同じ扱い)。
-- ファイルを取り込み直したとき、問題文・選択肢・正解が同じ問題はカードを保ちます。変わった問題はカードを作り直します (seed が教材の問題を更新するときと同じ扱い)。
-- 本を削除すると、章・問題・カードは CASCADE で消えます。復習ログ (`review_logs`) の行は、カードの削除と一緒に消えます。
+出題と取り込み直しの決まりは [共通設計の 6 節](reading-review.md#6-復習に混ぜる決まり) に置きます。
+
+本ごとに「復習に入れる」を切り替えられます (`books.review_enabled`)。オフにしてもカードと履歴は残ります。見直しでは章の要約 (`/books/$bookId/$chapterId`) と本のページ番号へ戻れます。
 
 ## 7. ゲーミフィケーションとの連携
 
@@ -317,7 +283,7 @@ upgrade テストでは `node:sqlite` で直前の migration まで適用し、�
 | --- | --- | --- |
 | 1 | 形式 (`parseBookPackage`) とスキル `stella-book`。手元でファイルを作って検査できる | 変更なし |
 | 2 | 取り込み・本の一覧・章の画面・章のクイズ・有効にする印 | `profiles.books_enabled`・`books`・`book_chapters`・`book_chapter_progress`・`book_quiz_attempts` |
-| 3 | 復習に混ぜる (出題・出どころの表示・見直しのリンク・本ごとの切り替え) | `review_cards`・`review_logs` の作り直し (本の問題の列を足す) |
+| 3 | 復習に混ぜる。[共通設計の 8 節](reading-review.md#8-段階) の段階 3 と同じ | `review_cards`・`review_logs` の作り直し (本と記事の列を同時に足す) |
 | 4 | ミッション・連続学習・ホームのガイド | 変更なし (読了のポイントを入れる場合は台帳の作り直し) |
 | 5 | 輪読会 (12 節から選んだもの。別の設計書に書く) | 未定 |
 
@@ -392,9 +358,9 @@ A → B → D の順に作り、C と E は使ってみてから決めます。A
 1. 機能の名前。案は「本」(`/books`)。
 2. 決定 (2026-12-06)。本の専用表を追加し、問題と選択肢を章の JSON に持ちます (5 節)。
 3. 章のクイズの合格点。案は 70 点。
-4. 本の問題が「今日の復習」の枠を占めすぎる場合の上限 (例: 各回 5 問まで)。まず上限なしで使い、様子を見て決めます。
+4. 本と記事を合わせた復習の枠の上限。[共通設計の 9 節](reading-review.md#9-未決) で扱います。
 5. 決定 (2026-12-06)。管理者の「ユーザー」画面に利用設定の切り替えを置きます。API は 8 節。
-6. 決定 (2026-12-06)。復習カードは既存の表を作り直して共通にします (5.1 節)。
+6. 決定 (2026-12-06)。復習カードは既存の表を作り直して共通にします ([共通設計の 5.1 節](reading-review.md#51-列と制約))。
 
 ## 15. 参照
 
