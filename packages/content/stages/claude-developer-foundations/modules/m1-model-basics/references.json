@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "claude-developer-foundations/m1-model-basics@6",
-  "contentHash": "f964576f2009e21824972b3fd061d7767b793024ee7da33fb2afa3dfebbba32a",
+  "unitId": "claude-developer-foundations/m1-model-basics@7",
+  "contentHash": "a0899f4466fd801e268d09e940a95fbaf58660ac3bef3852c374c36ebcd55a70",
   "environmentRef": "node-test-01@1",
   "uses": [
     {

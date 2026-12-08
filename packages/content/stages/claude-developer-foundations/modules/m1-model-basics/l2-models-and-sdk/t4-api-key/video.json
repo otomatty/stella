@@ -29,11 +29,7 @@
       "sources": [
         {
           "ref": "SRC-claude-docs-api-overview-20261129",
-          "quote": "If you are using the Client SDKs, the SDK sends the authentication, version, and content-type headers automatically"
-        },
-        {
-          "ref": "SRC-claude-docs-api-key-20261031",
-          "quote": "Direct HTTP requests send the key as Authorization: Bearer <key>."
+          "quote": "If you use the client SDK, it sends the authentication, version, and content-type headers for you."
         },
         {
           "ref": "SRC-claude-help-api-key-best-practices-20261130",
@@ -76,11 +72,11 @@
       "sources": [
         {
           "ref": "SRC-claude-docs-api-key-20261031",
-          "quote": "Set the key as an environment variable: export ANTHROPIC_API_KEY=\"sk-ant-api03-...\""
+          "quote": "export ANTHROPIC_API_KEY=\"sk-ant-...\""
         },
         {
           "ref": "SRC-claude-docs-api-key-20261031",
-          "quote": "The client SDK reads ANTHROPIC_API_KEY automatically."
+          "quote": "The SDK and the CLI read ANTHROPIC_API_KEY automatically."
         },
         {
           "ref": "SRC-claude-help-api-key-best-practices-20261130",
@@ -122,7 +118,7 @@
         },
         {
           "ref": "SRC-claude-docs-api-key-20261031",
-          "quote": "The client SDK reads ANTHROPIC_API_KEY automatically."
+          "quote": "The SDK and the CLI read ANTHROPIC_API_KEY automatically."
         }
       ],
       "beats": [
@@ -260,7 +256,7 @@
         },
         {
           "ref": "SRC-claude-docs-api-key-20261031",
-          "quote": "The client SDK reads ANTHROPIC_API_KEY automatically."
+          "quote": "The SDK and the CLI read ANTHROPIC_API_KEY automatically."
         }
       ],
       "beats": [

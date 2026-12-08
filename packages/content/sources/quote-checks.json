@@ -4196,24 +4196,8 @@
     {
       "ref": "SRC-claude-docs-api-key-20261031",
       "url": "https://platform.claude.com/docs/en/get-api-key",
-      "quoteHash": "103133c39756cf327637db33ad1e75e1710f02ca31f67488cce17e563e935da7",
-      "checkedAt": "2026-11-29T17:01:36.240Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-api-key-20261031",
-      "url": "https://platform.claude.com/docs/en/get-api-key",
-      "quoteHash": "131b365bffcb2b1f3cfb3329d07b90cb3fac4e0859c8ef285b5c7733f8c9ce69",
-      "checkedAt": "2026-11-29T17:01:36.240Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-api-key-20261031",
-      "url": "https://platform.claude.com/docs/en/get-api-key",
       "quoteHash": "47a4d9ea1559d90cbf6d5f5983be2312040b8910eb0b0b7476861756310d03cf",
-      "checkedAt": "2026-12-07T18:09:52.977Z",
+      "checkedAt": "2026-12-07T23:59:36.841Z",
       "method": "browser",
       "result": "found"
     },
@@ -4221,7 +4205,7 @@
       "ref": "SRC-claude-docs-api-key-20261031",
       "url": "https://platform.claude.com/docs/en/get-api-key",
       "quoteHash": "93bd00ba6915cc2c903d28ed0c55c25d2f2eb9d8c7ff0a4d212dc813a107ff59",
-      "checkedAt": "2026-12-07T18:09:52.977Z",
+      "checkedAt": "2026-12-07T23:59:36.842Z",
       "method": "browser",
       "result": "found"
     },
@@ -4230,14 +4214,6 @@
       "url": "https://platform.claude.com/docs/en/get-api-key",
       "quoteHash": "b19aa19b7309f7448022a863c3386432bc2921bcfd115fe970f71409b2e87d36",
       "checkedAt": "2026-12-07T17:39:26.524Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-api-key-20261031",
-      "url": "https://platform.claude.com/docs/en/get-api-key",
-      "quoteHash": "c8ca0131120cf94a82fd21efbf43af8387b1a6cfc1a447d20482f38391799c30",
-      "checkedAt": "2026-11-29T17:01:36.240Z",
       "method": "browser",
       "result": "found"
     },
@@ -4300,6 +4276,14 @@
     {
       "ref": "SRC-claude-docs-api-overview-20261129",
       "url": "https://platform.claude.com/docs/en/api/overview",
+      "quoteHash": "c85e3124fdf3add4a43b80f9e51528a0fdf5eaf173cb10f342a77306195670ac",
+      "checkedAt": "2026-12-07T23:59:37.216Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-claude-docs-api-overview-20261129",
+      "url": "https://platform.claude.com/docs/en/api/overview",
       "quoteHash": "c8f595063ca980bf6ff15dd493c35b509e2ac47aa1fc4490a67c68046a6fc7cd",
       "checkedAt": "2026-11-29T13:43:07.526Z",
       "method": "browser",
@@ -4310,14 +4294,6 @@
       "url": "https://platform.claude.com/docs/en/api/overview",
       "quoteHash": "d025e755e0b3b12e5618a90f2812d9f2f06b21977dbd39bddaefb60372c43794",
       "checkedAt": "2026-11-29T13:43:07.528Z",
-      "method": "browser",
-      "result": "found"
-    },
-    {
-      "ref": "SRC-claude-docs-api-overview-20261129",
-      "url": "https://platform.claude.com/docs/en/api/overview",
-      "quoteHash": "e7096a38b97f9b6c0282985b54025c9d4c31919c5957d3a874ae32e8c9407155",
-      "checkedAt": "2026-11-29T17:01:36.678Z",
       "method": "browser",
       "result": "found"
     },
@@ -10309,7 +10285,7 @@
       "ref": "SRC-claude-docs-ts-sdk-20261031",
       "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript",
       "quoteHash": "807419181ebe74bc111c06dfceee88f7c2ca209b267677a2b66b12e0172a955c",
-      "checkedAt": "2026-11-29T17:01:36.855Z",
+      "checkedAt": "2026-12-07T23:59:37.253Z",
       "method": "browser",
       "result": "found"
     },
@@ -10749,7 +10725,7 @@
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "13775a527412e0510fb693abcc44e40d5a47e2752f98406ef9f144606fa39411",
-      "checkedAt": "2026-11-29T17:01:37.907Z",
+      "checkedAt": "2026-12-07T23:59:37.698Z",
       "method": "browser",
       "result": "found"
     },
@@ -10765,7 +10741,7 @@
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "4adb4c77e256886ada872c9d7213f06f747b2b0eb0b729bb479bed938ec90733",
-      "checkedAt": "2026-11-29T17:01:37.907Z",
+      "checkedAt": "2026-12-07T23:59:37.698Z",
       "method": "browser",
       "result": "found"
     },
@@ -10789,7 +10765,7 @@
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "604186e53be7ffe0dfddcd9803ef446380b8131da6bc60cbaaea96609bb8f8ac",
-      "checkedAt": "2026-11-29T17:01:37.907Z",
+      "checkedAt": "2026-12-07T23:59:37.698Z",
       "method": "browser",
       "result": "found"
     },
@@ -10797,7 +10773,7 @@
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "65d8948da9bd11d61359924620b675f18dbfd30be8c8dbcee44cf074c72a710e",
-      "checkedAt": "2026-11-29T17:01:37.908Z",
+      "checkedAt": "2026-12-07T23:59:37.699Z",
       "method": "browser",
       "result": "found"
     },
@@ -10805,7 +10781,7 @@
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "787eace3d514bc586afee4d90554c99e110980fa84bf0cf0b8fb41010b23c840",
-      "checkedAt": "2026-12-07T18:20:57.187Z",
+      "checkedAt": "2026-12-07T23:59:37.699Z",
       "method": "browser",
       "result": "found"
     },
@@ -10813,7 +10789,7 @@
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "8b57749e3078e0144d5fdbeb86062f7dff755198dbb84a29a87b8350ae331b62",
-      "checkedAt": "2026-11-29T17:01:37.907Z",
+      "checkedAt": "2026-12-07T23:59:37.698Z",
       "method": "browser",
       "result": "found"
     },
@@ -10821,7 +10797,7 @@
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "a7c3ab06e59d14af0ca288041e518ee979070b375073fdb522d1901eeb0d888d",
-      "checkedAt": "2026-11-29T17:01:37.908Z",
+      "checkedAt": "2026-12-07T23:59:37.699Z",
       "method": "browser",
       "result": "found"
     },
@@ -10837,7 +10813,7 @@
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "d84e29df72b7d4d29da71f82e995025cfa2ed5f3f0f74bf9612eb1ca6d3c5773",
-      "checkedAt": "2026-11-29T17:01:37.906Z",
+      "checkedAt": "2026-12-07T23:59:37.697Z",
       "method": "browser",
       "result": "found"
     },
@@ -10845,7 +10821,7 @@
       "ref": "SRC-claude-help-api-key-best-practices-20261130",
       "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure",
       "quoteHash": "e1f6710923634b041c514fabaea28ad57815b1b0b6595313e9035cb3b4c2b137",
-      "checkedAt": "2026-11-29T17:01:37.906Z",
+      "checkedAt": "2026-12-07T23:59:37.697Z",
       "method": "browser",
       "result": "found"
     },
@@ -20566,65 +20542,65 @@
     {
       "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
       "scene": "answer",
-      "contentHash": "0010a763413a2330e6ff1fb7db6d49ace502dcd739b9353dbde042ebc0c45bc5",
-      "checkedAt": "2026-11-29T16:58:19.090Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "1ba5d670865d7e24bfa6e2ef647816927ef8e7044b064df3b7d7719524527068",
+      "checkedAt": "2026-12-07T23:59:38.395Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
       "scene": "default",
-      "contentHash": "be4b354acd91a56b8974b4373192956273dbef75be5ab87429ba0a86084b67d6",
-      "checkedAt": "2026-11-29T16:57:49.713Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "65620d79fe1d94e79c051f74a55c07be39d2bf6756436cd2b6d301954aada0af",
+      "checkedAt": "2026-12-07T23:59:38.005Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
       "scene": "env-var",
-      "contentHash": "3bbd5d77549a46f46662ae364306bf791185b5eb0ada411093e249e55fa561e0",
-      "checkedAt": "2026-11-29T16:57:39.211Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "b1d59dd40e4bde24ae5839ac3f069704bae683deeae69e53614d80a2fa45f6cd",
+      "checkedAt": "2026-12-07T23:59:37.913Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
       "scene": "hardcoded",
-      "contentHash": "1d13e8ab3b6fa2f51643f23fdd8c1f730d655b03c235a28b800cbc6eb4304907",
-      "checkedAt": "2026-11-29T17:01:38.068Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "ae5f4a96b5b771aaafb9a660a5946745ef87b1b5dc3e74275558ae464890d486",
+      "checkedAt": "2026-12-07T23:59:38.096Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
       "scene": "leaked",
-      "contentHash": "de626be437cda1088bfe5ee36848aff068d7e7d3e4c933e6ad53f6f601dd0af7",
-      "checkedAt": "2026-11-29T16:58:06.326Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "1c8a31f70ce203c8aa8992c1ca590804bb60cac05833bc216ecbb7f4b630daf5",
+      "checkedAt": "2026-12-07T23:59:38.208Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
       "scene": "quiz",
-      "contentHash": "858ed60d4a1781d6a2707e2f3180e1c9d91fcdb97f2de9b4a330304b9bb24ca4",
-      "checkedAt": "2026-11-29T16:58:13.274Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "4e8923cfd0e5b75226e11700180a39befad0f9384d111e755d4121c3b88fa1c1",
+      "checkedAt": "2026-12-07T23:59:38.304Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m1-model-basics/l2-models-and-sdk/t4-api-key/video.json",
       "scene": "where-key",
-      "contentHash": "e500c4237d2e8375c662d320163bf896dc9aa579cad924367c467f5e7d89d7c8",
-      "checkedAt": "2026-11-29T16:57:27.529Z",
-      "model": "gemini-4-neon",
-      "result": "passed",
-      "unsupported": []
+      "contentHash": "67d7c6b6e3b41165cd94b7f4749eda4e6fffd5e7ceb9d2abf3675b0d59aa3e8a",
+      "checkedAt": "2026-12-07T23:59:37.786Z",
+      "result": "unjudged",
+      "unsupported": [],
+      "reason": "AI の判定に失敗: Gemini API の残高がありません (HTTP 402) (Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. )。残高を補充するか、ローカルで動画を確かめるなら --tts openjtalk を使ってください"
     },
     {
       "storyboard": "stages/claude-developer-foundations/modules/m10-final-review/l1-finish-support/t1-choose-platform/video.json",
