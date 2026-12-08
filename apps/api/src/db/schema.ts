@@ -21,10 +21,12 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 import type { AnySQLiteColumn } from "drizzle-orm/sqlite-core";
+import type { ArticleStatus } from "@stella/shared/articles/article-api";
 import type { BookQuestion } from "@stella/shared/books/book-package";
 import type { VideoScene } from "@stella/shared/lessons/comments";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { POINT_LEDGER_KINDS } from "@stella/shared/points";
+import type { ReadingQuestion } from "@stella/shared/reading/question";
 
 const uuid = () =>
   text("id")
@@ -2091,6 +2093,9 @@ export const APP_TABLES = [
   "book_chapters",
   "book_chapter_progress",
   "book_quiz_attempts",
+  "articles",
+  "article_progress",
+  "article_quiz_attempts",
   "review_cards",
   "review_logs",
   "enrollments",
@@ -2473,5 +2478,77 @@ export const bookQuizAttempts = sqliteTable(
     index("book_quiz_attempts_user_idx").on(t.userId, t.submittedAt),
     index("book_quiz_attempts_chapter_idx").on(t.chapterId),
     check("book_quiz_attempts_passed_check", sql`${t.passed} in (0, 1)`),
+  ],
+);
+
+// ---------------------------------------------------------------
+// 記事
+// ---------------------------------------------------------------
+
+export const articles = sqliteTable(
+  "articles",
+  {
+    id: uuid(),
+    packageId: text("package_id").notNull().unique(),
+    title: text("title").notNull(),
+    summary: text("summary").notNull(),
+    keyPoints: text("key_points", { mode: "json" }).$type<string[]>().notNull(),
+    body: text("body").notNull(),
+    tags: json<string[]>("tags", []),
+    questions: text("questions", { mode: "json" }).$type<ReadingQuestion[]>().notNull(),
+    contentHash: text("content_hash").notNull(),
+    status: text("status").$type<ArticleStatus>().notNull().default("draft"),
+    publishedAt: ts("published_at"),
+    revision: integer("revision").notNull().default(1),
+    createdBy: text("created_by").references(() => profiles.id, { onDelete: "set null" }),
+    createdAt: tsNow("created_at"),
+    updatedAt: tsNowUpd("updated_at"),
+  },
+  (t) => [
+    index("articles_status_published_idx").on(t.status, t.publishedAt),
+    check("articles_status_check", sql`${t.status} in ('draft', 'published', 'withdrawn')`),
+  ],
+);
+
+export const articleProgress = sqliteTable(
+  "article_progress",
+  {
+    articleId: text("article_id")
+      .notNull()
+      .references(() => articles.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    openedAt: ts("opened_at"),
+    passedAt: ts("passed_at"),
+    bestScore: integer("best_score"),
+  },
+  (t) => [
+    primaryKey({ columns: [t.articleId, t.userId] }),
+    index("article_progress_user_idx").on(t.userId),
+  ],
+);
+
+export const articleQuizAttempts = sqliteTable(
+  "article_quiz_attempts",
+  {
+    id: uuid(),
+    articleId: text("article_id")
+      .notNull()
+      .references(() => articles.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    score: integer("score").notNull(),
+    passed: integer("passed", { mode: "boolean" }).notNull(),
+    answers: text("answers", { mode: "json" })
+      .$type<{ questionId: string; selected: number[]; correct: boolean }[]>()
+      .notNull(),
+    submittedAt: tsNow("submitted_at"),
+  },
+  (t) => [
+    index("article_quiz_attempts_user_idx").on(t.userId, t.submittedAt),
+    index("article_quiz_attempts_article_idx").on(t.articleId),
+    check("article_quiz_attempts_passed_check", sql`${t.passed} in (0, 1)`),
   ],
 );

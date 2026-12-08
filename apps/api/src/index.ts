@@ -42,6 +42,7 @@ import { reviewDeskRoute } from "./routes/review-desk.js";
 import { searchRoute } from "./routes/search.js";
 import { skillMapRoute } from "./routes/skill-map.js";
 import { booksRoute } from "./routes/books.js";
+import { articlesRoute } from "./routes/articles.js";
 import { placementRoute } from "./routes/placement.js";
 import { stageStartRoute } from "./routes/stage-start.js";
 import { taskManualCompletionRoute } from "./routes/task-manual-completion.js";
@@ -57,6 +58,7 @@ import { supportRoute } from "./routes/support.js";
 
 import { integrationsRoute } from "./routes/integrations.js";
 import { adminGroupsRoute } from "./routes/admin-groups.js";
+import { adminArticlesRoute } from "./routes/admin-articles.js";
 import { groupsRoute } from "./routes/groups.js";
 import { adminIntegrationsRoute } from "./routes/admin-integrations.js";
 
@@ -77,6 +79,7 @@ app.use("/api/*", async (c, next) => {
 app.route("/", integrationsRoute);
 app.route("/", adminIntegrationsRoute);
 app.route("/", adminGroupsRoute);
+app.route("/", adminArticlesRoute);
 app.route("/", groupsRoute);
 app.route("/", healthzRoute);
 app.route("/", authRoute);
@@ -97,6 +100,7 @@ app.route("/", skillMapRoute);
 app.route("/", stageStartRoute);
 app.route("/", placementRoute);
 app.route("/", booksRoute);
+app.route("/", articlesRoute);
 app.route("/", stageGrantsRoute);
 app.route("/", taskManualCompletionRoute);
 app.route("/", auditLogsRoute);
