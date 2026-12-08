@@ -31,6 +31,44 @@ export interface ReadingQuestion {
   explanation: string;
 }
 
+export const READING_QUESTION_WARNING_LIMITS = {
+  minOptionsForLengthWarning: 3,
+  minQuestionsForLengthWarning: 5,
+  longestCorrectWarningRatio: 0.7,
+} as const;
+
+export function longestCorrectAnswerWarning(
+  field: string,
+  groups: readonly { questions: readonly ReadingQuestion[]; idPrefix?: string }[],
+): string | undefined {
+  const { minOptionsForLengthWarning, minQuestionsForLengthWarning, longestCorrectWarningRatio } =
+    READING_QUESTION_WARNING_LIMITS;
+  let eligible = 0;
+  const longestCorrect: string[] = [];
+  for (const { questions, idPrefix = "" } of groups) {
+    for (const question of questions) {
+      if (question.kind !== "single" || question.options.length < minOptionsForLengthWarning)
+        continue;
+      eligible++;
+      const correct = question.options.find((option) => option.correct);
+      if (
+        correct &&
+        question.options.every(
+          (option) => option.correct || option.label.length < correct.label.length,
+        )
+      ) {
+        longestCorrect.push(`${idPrefix}${question.id}`);
+      }
+    }
+  }
+  if (
+    eligible >= minQuestionsForLengthWarning &&
+    longestCorrect.length / eligible >= longestCorrectWarningRatio
+  ) {
+    return `${field}: 選択肢が ${minOptionsForLengthWarning} 個以上の「1 つ選ぶ」問題 ${eligible} 問のうち、${longestCorrect.length} 問で正解がほかのどの選択肢よりも長いです (${longestCorrect.join("、")})`;
+  }
+}
+
 type PageSettings = { page: { maxLength: number } };
 
 export function readReadingQuestion(

@@ -1,5 +1,5 @@
 // 生成したファイルです。手で直さず、bun run book:bundle で作り直してください。
-// source-hash: c33d772312b1f812f1d2bb8867bbad27f6628340dd7cae9fb59bc4284e014f19
+// source-hash: 486e095193a0a948a452cc9945a41dfe0ed5e150e59104f2b733f5aadf09509a
 // packages/shared/scripts/book-package-cli.ts
 import { dirname as dirname2, join as join2, resolve as resolve2 } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,6 +28,20 @@ function fenceOpening(line) {
   if (!marker)
     return;
   return !marker[1].startsWith("`") || !marker[2].includes("`") ? marker[1] : undefined;
+}
+function closeOpenFence(text) {
+  let fence;
+  for (const line of text.split(/\r?\n/)) {
+    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if (fence) {
+      if (marker?.[1].startsWith(fence) && !marker[2].trim())
+        fence = undefined;
+      continue;
+    }
+    fence = fenceOpening(line);
+  }
+  return fence ? `${text}
+${fence}` : text;
 }
 function stripFencedCode(text) {
   let fence;
@@ -218,6 +232,30 @@ var READING_QUESTION_LIMITS = {
   minIncorrectOptions: 1
 };
 var limits = READING_QUESTION_LIMITS;
+var READING_QUESTION_WARNING_LIMITS = {
+  minOptionsForLengthWarning: 3,
+  minQuestionsForLengthWarning: 5,
+  longestCorrectWarningRatio: 0.7
+};
+function longestCorrectAnswerWarning(field, groups) {
+  const { minOptionsForLengthWarning, minQuestionsForLengthWarning, longestCorrectWarningRatio } = READING_QUESTION_WARNING_LIMITS;
+  let eligible = 0;
+  const longestCorrect = [];
+  for (const { questions, idPrefix = "" } of groups) {
+    for (const question of questions) {
+      if (question.kind !== "single" || question.options.length < minOptionsForLengthWarning)
+        continue;
+      eligible++;
+      const correct = question.options.find((option) => option.correct);
+      if (correct && question.options.every((option) => option.correct || option.label.length < correct.label.length)) {
+        longestCorrect.push(`${idPrefix}${question.id}`);
+      }
+    }
+  }
+  if (eligible >= minQuestionsForLengthWarning && longestCorrect.length / eligible >= longestCorrectWarningRatio) {
+    return `${field}: 選択肢が ${minOptionsForLengthWarning} 個以上の「1 つ選ぶ」問題 ${eligible} 問のうち、${longestCorrect.length} 問で正解がほかのどの選択肢よりも長いです (${longestCorrect.join("、")})`;
+  }
+}
 function readReadingQuestion(input, field, validator, questionIds, settings) {
   const keys = ["id", "kind", "prompt", "options", "explanation"];
   if (settings)
@@ -315,9 +353,7 @@ var BOOK_PACKAGE_LIMITS = {
   singleCorrectOptions: READING_QUESTION_LIMITS.singleCorrectOptions,
   minMultipleCorrectOptions: READING_QUESTION_LIMITS.minMultipleCorrectOptions,
   minIncorrectOptions: READING_QUESTION_LIMITS.minIncorrectOptions,
-  minOptionsForLengthWarning: 3,
-  minQuestionsForLengthWarning: 5,
-  longestCorrectWarningRatio: 0.7,
+  ...READING_QUESTION_WARNING_LIMITS,
   shortSummaryLength: 300
 };
 var limits2 = BOOK_PACKAGE_LIMITS;
@@ -430,23 +466,10 @@ function parseBookPackageText(text) {
   return parseBookPackage(input);
 }
 function bookPackageWarnings(pkg) {
-  let eligible = 0;
-  const longestCorrect = [];
-  for (const chapter of pkg.chapters) {
-    for (const question of chapter.questions) {
-      if (question.kind !== "single" || question.options.length < limits2.minOptionsForLengthWarning)
-        continue;
-      eligible++;
-      const correct = question.options.find((option) => option.correct);
-      if (correct && question.options.every((option) => option.correct || option.label.length < correct.label.length)) {
-        longestCorrect.push(`${chapter.id}/${question.id}`);
-      }
-    }
-  }
   const warnings = [];
-  if (eligible >= limits2.minQuestionsForLengthWarning && longestCorrect.length / eligible >= limits2.longestCorrectWarningRatio) {
-    warnings.push(`本全体: 選択肢が ${limits2.minOptionsForLengthWarning} 個以上の「1 つ選ぶ」問題 ${eligible} 問のうち、${longestCorrect.length} 問で正解がほかのどの選択肢よりも長いです (${longestCorrect.join("、")})`);
-  }
+  const lengthWarning = longestCorrectAnswerWarning("本全体", pkg.chapters.map(({ id, questions }) => ({ questions, idPrefix: `${id}/` })));
+  if (lengthWarning)
+    warnings.push(lengthWarning);
   for (const chapter of pkg.chapters) {
     const field = `章 ${chapter.id}「${chapter.title}」`;
     const missingPages = chapter.questions.filter((question) => question.page === null);
@@ -479,20 +502,6 @@ function inline(text) {
 function listItem(text) {
   return `- ${text.replace(/\r?\n/g, `
   `)}`;
-}
-function closeOpenFence(text) {
-  let fence;
-  for (const line of text.split(/\r?\n/)) {
-    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
-    if (fence) {
-      if (marker?.[1].startsWith(fence) && !marker[2].trim())
-        fence = undefined;
-      continue;
-    }
-    fence = fenceOpening(line);
-  }
-  return fence ? `${text}
-${fence}` : text;
 }
 function summaryBelowHeading(summary) {
   const lines = summary.split(/\r?\n/);

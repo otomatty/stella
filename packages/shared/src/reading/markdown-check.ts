@@ -5,6 +5,20 @@ export function fenceOpening(line: string): string | undefined {
   return !marker[1].startsWith("`") || !marker[2].includes("`") ? marker[1] : undefined;
 }
 
+// 開いたままのコードフェンスを閉じる。後ろの項目がコードブロックに入らないようにする。
+export function closeOpenFence(text: string): string {
+  let fence: string | undefined;
+  for (const line of text.split(/\r?\n/)) {
+    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if (fence) {
+      if (marker?.[1].startsWith(fence) && !marker[2].trim()) fence = undefined;
+      continue;
+    }
+    fence = fenceOpening(line);
+  }
+  return fence ? `${text}\n${fence}` : text;
+}
+
 function stripFencedCode(text: string): string {
   let fence: string | undefined;
   return text

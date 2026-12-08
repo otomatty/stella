@@ -1,5 +1,7 @@
 import {
+  longestCorrectAnswerWarning,
   READING_QUESTION_LIMITS,
+  READING_QUESTION_WARNING_LIMITS,
   type ReadingQuestion,
   readReadingQuestions,
 } from "../reading/question.js";
@@ -44,9 +46,7 @@ export const BOOK_PACKAGE_LIMITS = {
   singleCorrectOptions: READING_QUESTION_LIMITS.singleCorrectOptions,
   minMultipleCorrectOptions: READING_QUESTION_LIMITS.minMultipleCorrectOptions,
   minIncorrectOptions: READING_QUESTION_LIMITS.minIncorrectOptions,
-  minOptionsForLengthWarning: 3,
-  minQuestionsForLengthWarning: 5,
-  longestCorrectWarningRatio: 0.7,
+  ...READING_QUESTION_WARNING_LIMITS,
   shortSummaryLength: 300,
 } as const;
 
@@ -220,33 +220,12 @@ export function parseBookPackageText(text: string): BookParseResult<BookPackage>
 }
 
 export function bookPackageWarnings(pkg: BookPackage): string[] {
-  let eligible = 0;
-  const longestCorrect: string[] = [];
-  for (const chapter of pkg.chapters) {
-    for (const question of chapter.questions) {
-      if (question.kind !== "single" || question.options.length < limits.minOptionsForLengthWarning)
-        continue;
-      eligible++;
-      const correct = question.options.find((option) => option.correct);
-      if (
-        correct &&
-        question.options.every(
-          (option) => option.correct || option.label.length < correct.label.length,
-        )
-      ) {
-        longestCorrect.push(`${chapter.id}/${question.id}`);
-      }
-    }
-  }
   const warnings: string[] = [];
-  if (
-    eligible >= limits.minQuestionsForLengthWarning &&
-    longestCorrect.length / eligible >= limits.longestCorrectWarningRatio
-  ) {
-    warnings.push(
-      `本全体: 選択肢が ${limits.minOptionsForLengthWarning} 個以上の「1 つ選ぶ」問題 ${eligible} 問のうち、${longestCorrect.length} 問で正解がほかのどの選択肢よりも長いです (${longestCorrect.join("、")})`,
-    );
-  }
+  const lengthWarning = longestCorrectAnswerWarning(
+    "本全体",
+    pkg.chapters.map(({ id, questions }) => ({ questions, idPrefix: `${id}/` })),
+  );
+  if (lengthWarning) warnings.push(lengthWarning);
   for (const chapter of pkg.chapters) {
     const field = `章 ${chapter.id}「${chapter.title}」`;
     const missingPages = chapter.questions.filter((question) => question.page === null);

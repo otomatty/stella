@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./articles/article-api": "./src/articles/article-api.ts",
+    "./articles/article-package": "./src/articles/article-package.ts",
+    "./articles/article-preview": "./src/articles/article-preview.ts",
     "./books/book-api": "./src/books/book-api.ts",
     "./books/book-package": "./src/books/book-package.ts",
     "./books/book-preview": "./src/books/book-preview.ts",
