@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch06/u03-interfaces@8",
-  "contentHash": "51147269aa925b2b2db91ba8a83f784a6855e036e89ffa4fd02c47fab1d5fa2b",
+  "contentHash": "761155fb5e59dd53bc1873432dfbc901031719da2dd4fc52748ad0b6a709f1b0",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

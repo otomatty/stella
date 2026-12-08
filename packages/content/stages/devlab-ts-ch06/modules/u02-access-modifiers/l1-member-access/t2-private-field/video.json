@@ -8,7 +8,7 @@
   },
   "summary": [
     "private の日数はクラスの中で使います。",
-    "public のメソッドはクラスの外から呼べます。",
+    "public のメソッドは、外からも呼べます。",
     "修飾子を省いた場合も public です。"
   ],
   "scenes": [
@@ -381,6 +381,6 @@
   ],
   "polish": {
     "model": "gemini-4-neon",
-    "sayHash": "d248f404b3e4f9e46b67bb874fb00fd36651c7f2ea09aec1a709f43b148b1444"
+    "sayHash": "3a715dbddb6f0d38c402fda45f21edfc006b10ac45844094c80359aeee4007b8"
   }
 }
