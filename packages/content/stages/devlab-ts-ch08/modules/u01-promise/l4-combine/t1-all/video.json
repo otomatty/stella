@@ -1,0 +1,445 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`Promise.all([stockAt(1), stockAt(2), stockAt(3)])` で 3 つの分館の冊数 `[3, 2, 5]` をまとめて受け取り、出す順は依頼した順のままになる。`Promise.all([findTitle(1), stockAt(1)])` の型は `Promise<[string, number]>` で、`.then(([title, copies]) => …)` で題名と冊数を別々の型で受け取れる。",
+    "stuck": "先に届いた分館の値が、配列の先頭になると思いやすい。",
+    "points": ["Promise.all で全件の成功を待ち、届いた値を依頼した順に受け取ります。"],
+    "leaveOut": ["失敗も含めて全件を集める方法"]
+  },
+  "summary": [
+    "全件が成功すると値が依頼順に並びます。",
+    "分割代入で、題名と冊数を別々の変数で受け取れます。"
+  ],
+  "boards": {
+    "refused": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "分館 2 の返事",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "全体が失敗",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "失敗の理由",
+          "icon": "result",
+          "at": [1, 3]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    },
+    "tuple": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "1 番目の題名",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "2 番目の冊数",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "まとめた約束",
+          "icon": "result",
+          "at": [1, 3]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "branch-requests",
+      "kind": "motion",
+      "title": "分館へ一斉に依頼する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all waits for all fulfillments (or the first rejection)."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        }
+      ],
+      "motion": "local:branch-requests",
+      "beats": [
+        {
+          "say": "3 つの分館に同時に在庫を問い合わせたいと思います。"
+        },
+        {
+          "say": "全部の返事がそろってから集計したいと思います。"
+        },
+        {
+          "say": "本の題名と冊数を、別々に問い合わせます。"
+        },
+        {
+          "say": "2 つがそろったら、1 行にしたいと思います。"
+        },
+        {
+          "say": "複数の約束が全部決まるまで、どう待てばよいでしょうか。"
+        },
+        {
+          "say": "型の違う値は、別々の型のまま受け取れるでしょうか。"
+        },
+        {
+          "say": "窓口から 3 つの分館へ、一斉に依頼を出します。"
+        },
+        {
+          "say": "全部の返事がそろったところで、集計に進みます。"
+        },
+        {
+          "say": "分館 2 が断る場合は、その返事が来た時点で集計をやめます。"
+        }
+      ]
+    },
+    {
+      "id": "collect-stock",
+      "kind": "motion",
+      "title": "分館の返事を依頼した順に集める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all waits for all fulfillments (or the first rejection)."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        }
+      ],
+      "motion": "local:collect-stock",
+      "beats": [
+        {
+          "say": "3 つの依頼は、stockAt を呼んだところで始まります。"
+        },
+        {
+          "say": "全部の返事を待つ約束は、Promise.all で作ります。"
+        },
+        {
+          "say": "分館 2 の 2 冊が、約 0.1 秒で先に届きます。"
+        },
+        {
+          "say": "分館 3 の 5 冊が、約 0.2 秒で届きます。"
+        },
+        {
+          "say": "分館 1 の 3 冊が、約 0.3 秒で届きます。"
+        },
+        {
+          "say": "配列には、依頼した順に 3、2、5 が並びます。"
+        },
+        {
+          "say": "全件の成功を待つときは、Promise.all を使います。",
+          "term": {
+            "text": "Promise.all",
+            "ruby": "プロミスオール",
+            "note": "全件の成功を待つ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "input-order-quiz",
+      "kind": "code",
+      "title": "返事がそろったときの配列",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all waits for all fulfillments (or the first rejection)."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        }
+      ],
+      "code": [
+        "const started = Date.now();",
+        "const slips = [stockAt(1), stockAt(2), stockAt(3)];",
+        "const stocks = Promise.all(slips);",
+        "stocks.then((counts) => {",
+        "  console.log(counts, Date.now() - started);",
+        "  // [3, 2, 5]、約 0.3 秒",
+        "});",
+        "// A: [2, 5, 3]",
+        "// B: [3, 2, 5]",
+        "// C: [5, 2, 3]"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "beats": [
+        {
+          "say": "この例で、3 つの冊数はどの順になるでしょうか。",
+          "type": [7, 8, 9]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "input-order-answer",
+      "kind": "code",
+      "title": "返事がそろったときの配列の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all waits for all fulfillments (or the first rejection)."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        }
+      ],
+      "code": [
+        "const started = Date.now();",
+        "const slips = [stockAt(1), stockAt(2), stockAt(3)];",
+        "const stocks = Promise.all(slips);",
+        "stocks.then((counts) => {",
+        "  console.log(counts, Date.now() - started);",
+        "  // [3, 2, 5]、約 0.3 秒",
+        "});",
+        "// A: [2, 5, 3]",
+        "// B: [3, 2, 5]",
+        "// C: [5, 2, 3]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [8],
+          "part": {
+            "line": 8,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A は、こちらは返事が着いた順です。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、配列には依頼した順で入ります。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、分館 1 の依頼が配列の先頭です。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "refused",
+      "kind": "code",
+      "title": "分館が一つ断ったら全体が失敗する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all() will reject immediately upon any of the input promises rejecting."
+        }
+      ],
+      "code": [
+        "const refused = Promise.reject(new Error(\"照会できません\"));",
+        "const started = Date.now();",
+        "Promise.all([stockAt(1), refused, stockAt(3)])",
+        "  .catch((reason: unknown) => {",
+        "    console.log(String(reason), Date.now() - started);",
+        "  });"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "今回は分館 2 だけが、照会を断ります。",
+          "focus": [0],
+          "figure": {
+            "pulse": ["n0"],
+            "show": ["n0"]
+          }
+        },
+        {
+          "say": "ほかの分館の返事を待つ前に、全体が失敗します。",
+          "focus": [2],
+          "figure": {
+            "pulse": ["n1"],
+            "show": ["n1"]
+          }
+        },
+        {
+          "say": "呼び出した側には、先に届いた失敗の理由が渡ります。",
+          "focus": [4],
+          "figure": {
+            "pulse": ["n2"],
+            "show": ["n2"]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "refused"
+      },
+      "reset": true
+    },
+    {
+      "id": "total-copies",
+      "kind": "code",
+      "title": "冊数の配列を足す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all waits for all fulfillments (or the first rejection)."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        }
+      ],
+      "code": [
+        "Promise.all([1, 2, 3].map(stockAt)).then((counts) => {",
+        "  let totalCopies = 0;",
+        "  for (const copies of counts) totalCopies += copies;",
+        "  console.log(totalCopies); // 10",
+        "});"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "届いた冊数は、依頼した順に配列に入ります。",
+          "focus": [0]
+        },
+        {
+          "say": "届いた冊数は、for で一つずつ足せます。",
+          "focus": [2]
+        },
+        {
+          "say": "この例では合わせて 10 冊です。",
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "title-and-count",
+      "kind": "code",
+      "title": "題名と冊数を組で受け取る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "Promise.all([request1(), request2(), request3()]).then(([num1, num2, num3]) => {"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "// request1が一番終了するまで遅いが結果の順番は保持され、num1がrequest1の結果になる"
+        }
+      ],
+      "code": [
+        "const findTitle = (id: number) =>",
+        "  Promise.resolve(id === 1 ? \"月の本\" : \"題名不明\");",
+        "const catalog =",
+        "  Promise.all([findTitle(1), stockAt(1)]);",
+        "catalog.then(([title, copies]) => {",
+        "  console.log(title, copies); // 月の本 3",
+        "});"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "題名と冊数を、この順で問い合わせます。",
+          "focus": [3],
+          "figure": {
+            "pulse": ["n0"],
+            "tag": {
+              "n0": "月の本"
+            },
+            "show": ["n0"]
+          }
+        },
+        {
+          "say": "最初に題名、二つ目に冊数が入ります。",
+          "focus": [3],
+          "figure": {
+            "pulse": ["n1"],
+            "tag": {
+              "n1": "3"
+            },
+            "show": ["n1"]
+          }
+        },
+        {
+          "say": "二つの値を、まとめた約束から受け取ります。",
+          "focus": [2],
+          "figure": {
+            "pulse": ["n2"],
+            "show": ["n2"]
+          }
+        },
+        {
+          "say": "分割代入で、題名と冊数を別々の変数で受け取れます。",
+          "focus": [4]
+        },
+        {
+          "say": "「月の本」と 3 冊を、同じ行で確認できます。",
+          "focus": [5]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "tuple"
+      },
+      "reset": true
+    }
+  ]
+}

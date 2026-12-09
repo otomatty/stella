@@ -1,0 +1,688 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`setTimeout(() => console.log(\"3 届いた\"), 300)` の前後に `console.log(\"1 注文\")`・`console.log(\"2 次の人へ\")` を置いて出力が 1 → 2 → 3 の順になると確かめ、`new Promise<string>((resolve) => setTimeout(() => resolve(\"月の本\"), ms))` で ms ミリ秒あとに値つきで解決する Promise を作り、`resolve` の隣に `reject` を足した `(resolve, reject) => setTimeout(() => reject(new Error(\"時間切れ\")), ms)` で ms ミリ秒あとに失敗する Promise も作れる。",
+    "stuck": "タイマーのある行で、次の行も 300 ミリ秒待つと思いやすい。",
+    "points": ["new Promise の中で、待ったあとに resolve か reject を呼んで結果を伝えます。"],
+    "leaveOut": ["async と await", "タイマーの解除"]
+  },
+  "summary": ["待ち時間の間も次の行に進みます。", "待ったあとに解決か失敗の合図を出します。"],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "本の取り寄せ",
+          "icon": "read",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "次の来館者",
+          "icon": "person",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "返事を待つ窓口",
+          "icon": "clock",
+          "at": [3, 1]
+        }
+      ]
+    },
+    "arrival": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "取り寄せ票",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "約 0.3 秒",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "届いた題名",
+          "icon": "result",
+          "at": [1, 3]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    },
+    "expires": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "取り寄せ票",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "時間切れ",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "結果はそのまま",
+          "icon": "result",
+          "at": [1, 3]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "返事を待つ窓口",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "setTimeout() is an asynchronous function, meaning that it returns immediately after scheduling the callback function or code to run."
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "本が届くまで 300 ミリ秒かかります。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "そのあいだ次の来館者の受付を進めたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "届いたら取り寄せ票として呼び出し側へ渡します。",
+          "show": ["n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "返事が来なければ時間で依頼をあきらめたいと思います。",
+          "pulse": ["n2"],
+          "mark": [
+            {
+              "on": "n0",
+              "kind": "question"
+            }
+          ]
+        },
+        {
+          "say": "待ってから成功や失敗を伝えるには、どう書けばよいでしょうか。",
+          "pulse": ["n2"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timer-order",
+      "kind": "motion",
+      "title": "コードの行と出力の順",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "setTimeout() is an asynchronous function, meaning that it returns immediately after scheduling the callback function or code to run."
+        },
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "The actual delay may be longer than set."
+        },
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "A non-negative integer indicating how long the timer should wait before the specified function or code is executed, in milliseconds."
+        }
+      ],
+      "motion": "local:timer-order",
+      "beats": [
+        {
+          "say": "注文を受けたときに、経過時間を測り始めます。"
+        },
+        {
+          "say": "注文の記録が、ほぼゼロ秒で出ます。"
+        },
+        {
+          "say": "setTimeout は、後で動く関数を予約します。"
+        },
+        {
+          "say": "待っている間も処理が進む形を、非同期と呼びます。",
+          "term": {
+            "text": "非同期",
+            "ruby": "ひどうき",
+            "note": "待つ間に処理が進む"
+          }
+        },
+        {
+          "say": "次の人の受付も、ほぼゼロ秒で記録されます。"
+        },
+        {
+          "say": "約 0.3 秒後に、本が届いた記録が出ます。"
+        }
+      ]
+    },
+    {
+      "id": "timer-quiz",
+      "kind": "code",
+      "title": "次に出る記録",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "setTimeout() is an asynchronous function, meaning that it returns immediately after scheduling the callback function or code to run."
+        }
+      ],
+      "code": [
+        "const started = Date.now();",
+        "console.log(\"1 注文\", Date.now() - started);",
+        "setTimeout(() => {",
+        "  console.log(\"3 届いた\", Date.now() - started);",
+        "}, 300);",
+        "console.log(\"2 次の人へ\", Date.now() - started);",
+        "// A: 届いた",
+        "// B: 次の人へ",
+        "// C: もう一度注文"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "beats": [
+        {
+          "say": "注文の直後に出る記録はどれでしょうか。",
+          "type": [6, 7, 8]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "timer-answer",
+      "kind": "code",
+      "title": "次に出る記録の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "setTimeout() is an asynchronous function, meaning that it returns immediately after scheduling the callback function or code to run."
+        }
+      ],
+      "code": [
+        "const started = Date.now();",
+        "console.log(\"1 注文\", Date.now() - started);",
+        "setTimeout(() => {",
+        "  console.log(\"3 届いた\", Date.now() - started);",
+        "}, 300);",
+        "console.log(\"2 次の人へ\", Date.now() - started);",
+        "// A: 届いた",
+        "// B: 次の人へ",
+        "// C: もう一度注文"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [7],
+          "part": {
+            "line": 7,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A は、予約した時間が過ぎたあとです。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、待たずに進む最後の行で出ます。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、注文の行は一度だけ動きます。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "arrival",
+      "kind": "code",
+      "title": "届いた合図を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "If it's called with a non-thenable value (a primitive, or an object whose then property is not callable, including when the property is not present), the promise is immediately fulfilled with that value."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "Once the promise settles, it (asynchronously) invokes any further handlers associated through then(), catch(), or finally(). The eventual fulfillment value or rejection reason is passed to the invocation of fulfillment and rejection handlers as an input parameter (see Chained Promises)."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "TにはPromiseが履行された(fulfilled)ときに返す値の型を指定します。"
+        }
+      ],
+      "code": [
+        "const ms = 300;",
+        "const slip = new Promise<string>((resolve) => {",
+        "  setTimeout(() => resolve(\"月の本\"), ms);",
+        "});",
+        "slip.then((title) => console.log(title)); // 月の本"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "取り寄せ票を受け取る変数が slip です。",
+          "focus": [1],
+          "figure": {
+            "pulse": ["n0"],
+            "show": ["n0"]
+          }
+        },
+        {
+          "say": "予約した関数が、約 0.3 秒後に resolve を呼びます。",
+          "focus": [2],
+          "figure": {
+            "pulse": ["n1"],
+            "show": ["n1"]
+          }
+        },
+        {
+          "say": "then に渡した関数が「月の本」を受け取ります。",
+          "focus": [4],
+          "figure": {
+            "pulse": ["n2"],
+            "tag": {
+              "n2": "月の本"
+            },
+            "show": ["n2"]
+          }
+        },
+        {
+          "say": "このように new Promise で、結果を待つ約束を作れます。",
+          "term": {
+            "text": "new Promise",
+            "ruby": "ニュープロミス",
+            "note": "結果を待つ約束を作る"
+          },
+          "focus": [1]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "arrival"
+      },
+      "reset": true
+    },
+    {
+      "id": "resolve-quiz",
+      "kind": "code",
+      "title": "成功の合図",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "If it's called with a non-thenable value (a primitive, or an object whose then property is not callable, including when the property is not present), the promise is immediately fulfilled with that value."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "Once the promise settles, it (asynchronously) invokes any further handlers associated through then(), catch(), or finally(). The eventual fulfillment value or rejection reason is passed to the invocation of fulfillment and rejection handlers as an input parameter (see Chained Promises)."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "TにはPromiseが履行された(fulfilled)ときに返す値の型を指定します。"
+        }
+      ],
+      "code": [
+        "const ms = 300;",
+        "const slip = new Promise<string>((resolve) => {",
+        "  setTimeout(() => resolve(\"月の本\"), ms);",
+        "});",
+        "slip.then((title) => console.log(title)); // 月の本",
+        "// A: resolve に題名を渡す",
+        "// B: タイマーに題名を返す",
+        "// C: 型に題名を書き足す"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "何が、届いた題名を約束に渡すのでしょうか。",
+          "type": [5, 6, 7]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "resolve-answer",
+      "kind": "code",
+      "title": "成功の合図の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "If it's called with a non-thenable value (a primitive, or an object whose then property is not callable, including when the property is not present), the promise is immediately fulfilled with that value."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "Once the promise settles, it (asynchronously) invokes any further handlers associated through then(), catch(), or finally(). The eventual fulfillment value or rejection reason is passed to the invocation of fulfillment and rejection handlers as an input parameter (see Chained Promises)."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "TにはPromiseが履行された(fulfilled)ときに返す値の型を指定します。"
+        }
+      ],
+      "code": [
+        "const ms = 300;",
+        "const slip = new Promise<string>((resolve) => {",
+        "  setTimeout(() => resolve(\"月の本\"), ms);",
+        "});",
+        "slip.then((title) => console.log(title)); // 月の本",
+        "// A: resolve に題名を渡す",
+        "// B: タイマーに題名を返す",
+        "// C: 型に題名を書き足す"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [5],
+          "part": {
+            "line": 5,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A の呼び出しで、題名がこの約束の成功の値になります。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B のタイマーは、後で動く関数を予約します。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C の型に書くのは、受け取る値の種類です。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "no-value",
+      "kind": "code",
+      "title": "待ち終わる合図だけを渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "If either value or reason is omitted, the promise is fulfilled/rejected with undefined."
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "Did you forget to include 'void' in your type argument to 'Promise'?"
+        }
+      ],
+      "code": [
+        "function pause(ms: number): Promise<void> {",
+        "  return new Promise<void>((resolve) => {",
+        "    setTimeout(() => resolve(), ms);",
+        "  });",
+        "}",
+        "pause(300).then(() => console.log(\"受付を再開\")); // 約 0.3 秒"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "待ち終わる合図だけなら、Promise の型引数に void を書きます。",
+          "focus": [1]
+        },
+        {
+          "say": "時間が来たら、値を渡さず resolve を呼びます。",
+          "focus": [2],
+          "part": {
+            "line": 2,
+            "text": "resolve()"
+          }
+        },
+        {
+          "say": "約 0.3 秒後に、受付を再開します。",
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "expires",
+      "kind": "code",
+      "title": "時間切れの合図を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "If rejectFunc is called first, the promise instantly becomes rejected."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "Once one of the resolving functions (resolveFunc or rejectFunc) is called, the promise stays resolved."
+        }
+      ],
+      "code": [
+        "const ms = 300;",
+        "const slip = new Promise<string>((resolve, reject) => {",
+        "  setTimeout(() => {",
+        "    reject(new Error(\"時間切れ\")); // 最初の合図",
+        "    resolve(\"月の本\"); // 結果は変わらない",
+        "  }, ms);",
+        "});",
+        "slip.catch((reason: unknown) => console.log(String(reason)));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "二つ目の引数に、失敗を伝える reject を受け取ります。",
+          "focus": [1],
+          "figure": {
+            "pulse": ["n0"],
+            "show": ["n0"]
+          }
+        },
+        {
+          "say": "時間が来たら、まず時間切れの理由を渡します。",
+          "focus": [3],
+          "figure": {
+            "pulse": ["n1"],
+            "show": ["n1"]
+          }
+        },
+        {
+          "say": "あとで resolve を呼んでも、結果は変わりません。",
+          "focus": [4],
+          "figure": {
+            "pulse": ["n2"],
+            "show": ["n2"]
+          }
+        },
+        {
+          "say": "呼び出した側には、時間切れの失敗が届きます。",
+          "focus": [7]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "expires"
+      },
+      "reset": true
+    },
+    {
+      "id": "first-signal-quiz",
+      "kind": "code",
+      "title": "最初の合図の結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "If rejectFunc is called first, the promise instantly becomes rejected."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "Once one of the resolving functions (resolveFunc or rejectFunc) is called, the promise stays resolved."
+        }
+      ],
+      "code": [
+        "const ms = 300;",
+        "const slip = new Promise<string>((resolve, reject) => {",
+        "  setTimeout(() => {",
+        "    reject(new Error(\"時間切れ\")); // 最初の合図",
+        "    resolve(\"月の本\"); // 結果は変わらない",
+        "  }, ms);",
+        "});",
+        "slip.catch((reason: unknown) => console.log(String(reason)));",
+        "// A: 月の本が届く",
+        "// B: 結果が決まらない",
+        "// C: 時間切れになる"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
+      "beats": [
+        {
+          "say": "この順に二つの合図を出すと、結果はどうなるでしょうか。",
+          "type": [8, 9, 10]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "first-signal-answer",
+      "kind": "code",
+      "title": "最初の合図の結果の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "If rejectFunc is called first, the promise instantly becomes rejected."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "Once one of the resolving functions (resolveFunc or rejectFunc) is called, the promise stays resolved."
+        }
+      ],
+      "code": [
+        "const ms = 300;",
+        "const slip = new Promise<string>((resolve, reject) => {",
+        "  setTimeout(() => {",
+        "    reject(new Error(\"時間切れ\")); // 最初の合図",
+        "    resolve(\"月の本\"); // 結果は変わらない",
+        "  }, ms);",
+        "});",
+        "slip.catch((reason: unknown) => console.log(String(reason)));",
+        "// A: 月の本が届く",
+        "// B: 結果が決まらない",
+        "// C: 時間切れになる"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [10],
+          "part": {
+            "line": 10,
+            "text": "C:"
+          }
+        },
+        {
+          "say": "A は、二つ目の合図では結果は変わりません。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、最初の合図で結果は決まります。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、最初に失敗の合図が届きます。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    }
+  ]
+}

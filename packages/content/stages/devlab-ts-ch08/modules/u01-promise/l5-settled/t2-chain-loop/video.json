@@ -1,0 +1,349 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`let current = Promise.resolve(start); for (const step of steps) { current = current.then(step); }` で、`[(n) => n + 1, (n) => n * 2]` を前から順に当てて、`start` が 3 なら 8 を受け取れる。",
+    "stuck": "ループのたびに最初の約束へつなぐと、直前の処理の結果を使えない。",
+    "points": ["for で手続きを一つずつ then につなぎ、最後の Promise から結果を受け取ります。"],
+    "leaveOut": ["同時に複数の手続きを始める方法"]
+  },
+  "summary": ["最初の値を約束に包みます。", "直前の約束に次の手続きをつなぎます。"],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "貸出の手続き",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "順番の決まった列",
+          "icon": "result",
+          "at": [2, 1]
+        }
+      ]
+    },
+    "chain": {
+      "cols": 2,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "最初の冊数",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "1 冊足す",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "2 倍にする",
+          "icon": "result",
+          "at": [1, 3]
+        },
+        {
+          "id": "n3",
+          "label": "最後の冊数",
+          "icon": "check",
+          "at": [2, 3]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "id": "p2",
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "順番の決まった列",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "A common need is to execute two or more asynchronous operations back to back, where each subsequent operation starts when the previous operation succeeds, with the result from the previous step."
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "貸出の手続きを、決まった順に 1 つずつ通したいと思います。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "手続きの数は決まっていません。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "関数の配列を、どうすれば順に Promise でつなげるでしょうか。",
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n0",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chain-steps",
+      "kind": "code",
+      "title": "一つ前から次の約束へつなぐ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "A common need is to execute two or more asynchronous operations back to back, where each subsequent operation starts when the previous operation succeeds, with the result from the previous step."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "Its return value becomes the fulfillment value of the promise returned by then()."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-resolve-20261208",
+          "quote": "otherwise the returned promise will be fulfilled with the value."
+        }
+      ],
+      "code": [
+        "const steps: ((copies: number) => number)[] = [",
+        "  (copies) => copies + 1,",
+        "  (copies) => copies * 2,",
+        "];",
+        "const start = 3;",
+        "let current = Promise.resolve(start);",
+        "for (const step of steps) {",
+        "  current = current.then(step);",
+        "}",
+        "current.then((copies) => console.log(copies)); // 8"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "最初の冊数を受け取る票を、current に入れます。",
+          "focus": [5],
+          "figure": {
+            "pulse": ["n0"],
+            "tag": {
+              "n0": "3"
+            },
+            "show": ["n0"]
+          }
+        },
+        {
+          "say": "一周目は、元の票に一冊足す手続きをつなぎます。",
+          "focus": [7],
+          "figure": {
+            "pulse": ["n1"],
+            "tag": {
+              "n1": "4"
+            },
+            "show": ["n1"]
+          }
+        },
+        {
+          "say": "二周目は、次の票に二倍にする手続きをつなぎます。",
+          "focus": [7],
+          "figure": {
+            "pulse": ["n2"],
+            "tag": {
+              "n2": "8"
+            },
+            "show": ["n2"]
+          }
+        },
+        {
+          "say": "最後の約束を読むと、八冊を受け取れます。",
+          "focus": [9],
+          "figure": {
+            "pulse": ["n3"],
+            "tag": {
+              "n3": "8"
+            },
+            "show": ["n3"]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "chain"
+      },
+      "reset": true
+    },
+    {
+      "id": "chain-value-quiz",
+      "kind": "code",
+      "title": "手続きを通った冊数",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "A common need is to execute two or more asynchronous operations back to back, where each subsequent operation starts when the previous operation succeeds, with the result from the previous step."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "Its return value becomes the fulfillment value of the promise returned by then()."
+        }
+      ],
+      "code": [
+        "const steps: ((copies: number) => number)[] = [",
+        "  (copies) => copies + 1,",
+        "  (copies) => copies * 2,",
+        "];",
+        "const start = 3;",
+        "let current = Promise.resolve(start);",
+        "for (const step of steps) {",
+        "  current = current.then(step);",
+        "}",
+        "current.then((copies) => console.log(copies)); // 8",
+        "// A: 6 冊",
+        "// B: 7 冊",
+        "// C: 8 冊"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "beats": [
+        {
+          "say": "最後の約束で受け取る冊数は、どれでしょうか。",
+          "type": [10, 11, 12]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "chain-value-answer",
+      "kind": "code",
+      "title": "手続きを通った冊数の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "A common need is to execute two or more asynchronous operations back to back, where each subsequent operation starts when the previous operation succeeds, with the result from the previous step."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "Its return value becomes the fulfillment value of the promise returned by then()."
+        }
+      ],
+      "code": [
+        "const steps: ((copies: number) => number)[] = [",
+        "  (copies) => copies + 1,",
+        "  (copies) => copies * 2,",
+        "];",
+        "const start = 3;",
+        "let current = Promise.resolve(start);",
+        "for (const step of steps) {",
+        "  current = current.then(step);",
+        "}",
+        "current.then((copies) => console.log(copies)); // 8",
+        "// A: 6 冊",
+        "// B: 7 冊",
+        "// C: 8 冊"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [12],
+          "part": {
+            "line": 12,
+            "text": "C:"
+          }
+        },
+        {
+          "say": "A は、最初の三冊を二倍にした値です。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、二倍にしてから一冊足した値です。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、先に四冊にしてから二倍にします。",
+          "focus": [12],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "keep-last",
+      "kind": "code",
+      "title": "手続きの数が変わってもつなげる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "A common need is to execute two or more asynchronous operations back to back, where each subsequent operation starts when the previous operation succeeds, with the result from the previous step."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "Its return value becomes the fulfillment value of the promise returned by then()."
+        }
+      ],
+      "code": [
+        "const steps: ((copies: number) => number)[] = [",
+        "  (copies) => copies + 1,",
+        "  (copies) => copies * 2,",
+        "];",
+        "const start = 3;",
+        "let current = Promise.resolve(start);",
+        "for (const step of steps) {",
+        "  current = current.then(step);",
+        "}",
+        "current.then((copies) => console.log(copies)); // 8"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "配列に手続きが増えれば、ループの回数が増えます。",
+          "focus": [6]
+        },
+        {
+          "say": "current を更新するたびに、続きの処理がつながります。",
+          "focus": [7]
+        },
+        {
+          "say": "ループの外で、最後の約束から値を受け取ります。",
+          "focus": [9]
+        }
+      ]
+    }
+  ]
+}
