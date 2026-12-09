@@ -244,39 +244,24 @@ describe("管理者の記事 API", () => {
     ]);
   });
 
-  it("初めて公開したときだけ、有効な受講者へ記事の公開を 1 通ずつ知らせる", async () => {
-    database.sqlite.exec(`
-      INSERT INTO profiles (id, tenant_id, display_name, email, role, disabled, created_at) VALUES
-        ('student2', 'ses', '受講者2', 'student2@example.com', 'student', 0, 1),
-        ('gone', 'ses', '無効な受講者', 'gone@example.com', 'student', 1, 1);
-    `);
-    const { id, path } = await createArticle();
+  it("記事を公開しても、公開の通知は作らない", async () => {
+    const { path } = await createArticle();
     const sent = () =>
       database.sqlite
-        .prepare(
-          "SELECT id, user_id, payload FROM notifications WHERE type = 'article_published' ORDER BY user_id",
-        )
-        .all() as { id: string; user_id: string; payload: string }[];
+        .prepare("SELECT id FROM notifications WHERE type = 'article_published'")
+        .all();
 
-    // 公開以外の状態の変更では送らない。
     expect((await send(path, "PATCH", { status: "withdrawn" })).status).toBe(200);
-    expect(sent()).toEqual([]);
-
-    expect((await send(path, "PATCH", { status: "published" })).status).toBe(200);
-    const notices = sent();
-    expect(notices.map((row) => row.user_id)).toEqual(["student", "student2"]);
-    expect(notices[0]?.id).toBe(`article-published:${id}:student`);
-    expect(JSON.parse(notices[0]?.payload ?? "{}")).toEqual({
-      article_id: id,
-      title: sample().title,
-    });
-
-    // 取り下げ後の再公開と取り込み直しでは送らない。
+    const published = await json<AdminArticleSummary>(
+      await send(path, "PATCH", { status: "published" }),
+    );
+    expect(published.status).toBe("published");
+    expect(published.publishedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     for (const status of ["withdrawn", "published"]) {
       expect((await send(path, "PATCH", { status })).status).toBe(200);
     }
     expect((await send(`${ROOT}/import`, "POST", sample())).status).toBe(200);
-    expect(sent()).toHaveLength(2);
+    expect(sent()).toEqual([]);
   });
 
   it("受講者だけを集計し、記事の削除で進み具合と受験を消す", async () => {

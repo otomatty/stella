@@ -26,6 +26,7 @@ import { DevModeFab } from "@/components/common/DevModeFab";
 import { TweaksPanel } from "@/components/common/TweaksPanel";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { usePendingReviewCount, useSubmissionsAutoRefresh } from "@/hooks/useSubmissions";
+import { useArticleUnreadCount } from "@/hooks/useArticleUnreadCount";
 import { useTrainingCount } from "@/hooks/useTrainingCount";
 import { useStageOffers } from "@/hooks/useStageOffers";
 import { useMyGroups } from "@/hooks/useMyGroups";
@@ -269,15 +270,22 @@ export function AppShell() {
     page,
   );
   const { hasStageOffers, refetch: stageOffersRefetch } = stageOffers;
+  const learnerNavEnabled = backendEnabled && effectiveRole === "learner" && Boolean(profile);
   const { count: trainingCount, refetch: refetchTrainingCount } = useTrainingCount(
     session?.user.id ?? null,
-    backendEnabled && effectiveRole === "learner" && Boolean(profile),
+    learnerNavEnabled,
+    pathname,
+  );
+  const { count: articleUnreadCount } = useArticleUnreadCount(
+    session?.user.id ?? null,
+    learnerNavEnabled,
     pathname,
   );
   const sidebarCounts =
     effectiveRole === "learner"
       ? {
           training: trainingCount?.today_remaining ?? 0,
+          articles: articleUnreadCount ?? 0,
           cert: backendEnabled
             ? myCertificates.certificates.length
             : stages.filter((c) => c.completed).length,

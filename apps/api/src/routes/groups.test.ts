@@ -2084,6 +2084,74 @@ describe("グループ API (実 SQLite)", () => {
     expect(audit).not.toMatch(/Chosen name|@example\.test/);
   });
 
+  it("管理者は連携グループでも記事の投稿を切り替えられ、真偽値以外は拒否する", async () => {
+    const detail = async (id: string) =>
+      json<{ group: { allowArticles: boolean; shareProgress: boolean } }>(
+        await call(admin, `${ADMIN}/${id}`),
+      );
+    const listed = async () => {
+      const body = await json<{ groups: { id: string; allowArticles: boolean }[] }>(
+        await call(admin, ADMIN),
+      );
+      return body.groups.find((group) => group.id === "shared");
+    };
+
+    expect((await listed())?.allowArticles).toBe(false);
+    expect((await detail("shared")).group.allowArticles).toBe(false);
+    expect((await detail("another")).group.allowArticles).toBe(false);
+
+    const created = await call(admin, ADMIN, "POST", {
+      name: "No articles",
+      allowArticles: true,
+    });
+    expect(created.status).toBe(201);
+    expect(await json(created)).toMatchObject({ group: { allowArticles: false } });
+
+    expect(
+      (await call(admin, `${ADMIN}/shared`, "PATCH", { name: "Keep", allowArticles: true })).status,
+    ).toBe(403);
+    expect((await detail("shared")).group.allowArticles).toBe(false);
+    for (const allowArticles of ["true", 1, null]) {
+      expect((await call(admin, `${ADMIN}/shared`, "PATCH", { allowArticles })).status).toBe(400);
+    }
+    expect((await detail("shared")).group.allowArticles).toBe(false);
+
+    expect((await call(admin, `${ADMIN}/shared`, "PATCH", { allowArticles: true })).status).toBe(
+      200,
+    );
+    expect((await listed())?.allowArticles).toBe(true);
+    expect((await detail("shared")).group.allowArticles).toBe(true);
+
+    expect(
+      (
+        await call(admin, `${ADMIN}/another`, "PATCH", {
+          shareProgress: false,
+          allowArticles: true,
+        })
+      ).status,
+    ).toBe(200);
+    expect(await detail("another")).toMatchObject({
+      group: { shareProgress: false, allowArticles: true },
+    });
+
+    expect((await call(admin, `${ADMIN}/shared`, "PATCH", { allowArticles: false })).status).toBe(
+      200,
+    );
+    expect((await detail("shared")).group.allowArticles).toBe(false);
+
+    const updates = fixture.sqlite
+      .prepare("select metadata from audit_logs where action = 'group_update' order by rowid")
+      .all()
+      .map((row) => JSON.parse(String(row.metadata)));
+    expect(updates).toContainEqual({ renamed: false, allowArticles: true });
+    expect(updates).toContainEqual({
+      renamed: false,
+      shareProgress: false,
+      allowArticles: true,
+    });
+    expect(updates).toContainEqual({ renamed: false, allowArticles: false });
+  });
+
   it.each(["another", "shared"])("管理者は %s のメンバーの非表示設定を変更できる", async (id) => {
     const groupPath = `${ADMIN}/${id}`;
     const memberPath = `${groupPath}/members/profile-me`;
@@ -2165,6 +2233,7 @@ describe("グループ API (実 SQLite)", () => {
       stageCount: 3,
       shareProgress: true,
       shareActivity: false,
+      allowArticles: false,
       updatedAt: new Date(1).toISOString(),
     };
     expect(await filtered.json()).toEqual({ groups: [expected] });

@@ -2,6 +2,7 @@ import type {
   ArticleProgress,
   ArticleQuizResult,
   ArticleSummary,
+  ArticleUnreadCount,
   ArticleView,
 } from "@stella/shared/articles/article-api";
 import {
@@ -14,7 +15,7 @@ import { Hono } from "hono";
 import type { Db } from "../db/client.js";
 import { articleProgress, articleQuizAttempts, articles } from "../db/schema.js";
 import type { Env } from "../env.js";
-import { readablePublishedArticle } from "../lib/article-access.js";
+import { newArticleFor, readablePublishedArticle } from "../lib/article-access.js";
 import { ApiError, errorResponse, getCaller } from "../lib/authz.js";
 import { buildFirstPassStudyActivity } from "../lib/study-activity.js";
 import { buildReadingCardStatements, loadReadingCards } from "../lib/srs-cards.js";
@@ -83,8 +84,13 @@ function progressFor(userId: string) {
 
 articlesRoute.get(ROOT, async (c) => {
   const { db, userId } = c.var;
+  const now = new Date();
   const rows = await db
-    .select({ ...heading, ...progressColumns })
+    .select({
+      ...heading,
+      ...progressColumns,
+      isNew: sql`${newArticleFor(userId, now)}`.mapWith(Boolean),
+    })
     .from(articles)
     .leftJoin(articleProgress, progressFor(userId))
     .where(readablePublishedArticle(userId))
@@ -93,6 +99,17 @@ articlesRoute.get(ROOT, async (c) => {
     ...article,
     progress: progressOf({ openedAt, passedAt, bestScore }),
   }));
+  return c.json(result);
+});
+
+// `:id` より先に登録する。後だと unread-count が記事 ID として読まれる。
+articlesRoute.get(`${ROOT}/unread-count`, async (c) => {
+  const { db, userId } = c.var;
+  const [row] = await db
+    .select({ count: sql<number>`count(*)`.mapWith(Number) })
+    .from(articles)
+    .where(and(readablePublishedArticle(userId), newArticleFor(userId, new Date())));
+  const result: ArticleUnreadCount = { count: row?.count ?? 0 };
   return c.json(result);
 });
 

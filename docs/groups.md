@@ -49,6 +49,7 @@
 | `external_key` | 連携 API のグループキー。`client_id` と両方が `NULL` か、両方が非 `NULL` になるよう CHECK |
 | `share_progress` | 仲間への進捗公開。必須、`0` / `1`、既定は `0` |
 | `share_activity` | 節目のタイムラインの公開。必須、`0` / `1`、既定は `0` |
+| `allow_articles` | 記事の投稿。必須、`0` / `1`、既定は `0` |
 | `created_by` | 作成した管理者の `profiles.id`。連携グループは `NULL`。プロフィールの削除で `NULL` |
 | `created_at` | 作成日時 |
 | `updated_at` | 更新日時 |
@@ -103,7 +104,7 @@
 | 連携クライアント | 持ち主のクライアントが連携 API で編集します。管理画面では読み取りのみです |
 | 管理者 | 管理者が管理画面 (管理 API) で編集します |
 
-管理者はどちらの種類のグループでも `share_progress`、`share_activity`、`peer_name`、`hidden` を変更できます。
+管理者はどちらの種類のグループでも `share_progress`、`share_activity`、`allow_articles`、`peer_name`、`hidden` を変更できます。
 持ち主の連携クライアントも、メンバー追加の任意項目 `peerName` と `hidden` を指定できます。
 省略時は現在値を保ちます。呼び名は `null` で解除します。
 
@@ -121,10 +122,10 @@
 
 | API | 応答・操作 |
 | --- | --- |
-| `GET /api/admin/groups` | 管理者作成と連携のグループ一覧 (`shareProgress`、`shareActivity` を含む)。 `clientId` で連携クライアントを絞り込めます |
+| `GET /api/admin/groups` | 管理者作成と連携のグループ一覧 (`shareProgress`、`shareActivity`、`allowArticles` を含む)。 `clientId` で連携クライアントを絞り込めます |
 | `POST /api/admin/groups` | `{ name }` で管理者のグループを作成します |
-| `GET /api/admin/groups/:id` | グループの概要 (`shareProgress`、`shareActivity` を含む)・メンバー (`hidden` を含む)・ステージ設定を返します |
-| `PATCH /api/admin/groups/:id` | `{ name?, shareProgress?, shareActivity? }` で名前・進捗公開・タイムライン公開を変更します |
+| `GET /api/admin/groups/:id` | グループの概要 (`shareProgress`、`shareActivity`、`allowArticles` を含む)・メンバー (`hidden` を含む)・ステージ設定を返します |
+| `PATCH /api/admin/groups/:id` | `{ name?, shareProgress?, shareActivity?, allowArticles? }` で名前・進捗公開・タイムライン公開・記事の投稿を変更します。`allowArticles` は連携のグループでも変更できます |
 | `DELETE /api/admin/groups/:id` | 管理者のグループを削除します |
 | `PATCH /api/admin/groups/:id/members` | `{ add?, remove? }` にプロフィール ID を合計 100 件まで指定し、所属を変更します (追加は受講者だけ) |
 | `POST /api/admin/groups/:id/self-membership` | 呼び出した管理者本人をメンバーに加えます (既に加入済みなら何もしません。連携のグループでも可) |

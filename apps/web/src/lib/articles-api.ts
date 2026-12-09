@@ -4,6 +4,7 @@ import type {
   ArticleQuizResult,
   ArticleStatus,
   ArticleSummary,
+  ArticleUnreadCount,
   ArticleView,
 } from "@stella/shared/articles/article-api";
 import { ApiClientError, apiFetch, apiFetchRaw } from "@/lib/api-client";
@@ -20,6 +21,10 @@ export interface ArticleAnswer {
 
 export function listArticles(signal?: AbortSignal): Promise<ArticleSummary[]> {
   return apiFetch(ARTICLES, { signal });
+}
+
+export function getArticleUnreadCount(signal?: AbortSignal): Promise<ArticleUnreadCount> {
+  return apiFetch(`${ARTICLES}/unread-count`, { signal });
 }
 
 export function fetchArticle(id: string, signal?: AbortSignal): Promise<ArticleView> {

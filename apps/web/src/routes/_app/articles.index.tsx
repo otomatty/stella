@@ -81,9 +81,12 @@ function ArticlesPage() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h2 className="min-w-0 font-semibold">{article.title}</h2>
-                  <Badge variant={article.progress.status === "passed" ? "success" : "default"}>
-                    {articleProgressLabel[article.progress.status]}
-                  </Badge>
+                  <div className="flex flex-wrap items-center gap-1">
+                    {article.isNew ? <Badge>新着</Badge> : null}
+                    <Badge variant={article.progress.status === "passed" ? "success" : "default"}>
+                      {articleProgressLabel[article.progress.status]}
+                    </Badge>
+                  </div>
                 </div>
                 <p className="text-sm">{article.summary}</p>
                 <p className="text-xs text-ink-3">

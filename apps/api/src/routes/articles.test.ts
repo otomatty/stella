@@ -117,6 +117,7 @@ describe("受講者の記事 API", () => {
         tags: ["資料"],
         publishedAt: new Date(date).toISOString(),
         progress: { status: "new", bestScore: null },
+        isNew: false,
       })),
     );
     for (const id of ["draft", "withdrawn", "missing"]) {
@@ -289,6 +290,122 @@ describe("受講者の記事 API", () => {
     }
     expect(database.sqlite.prepare("SELECT * FROM article_progress").all()).toEqual([]);
     expect(database.sqlite.prepare("SELECT * FROM article_quiz_attempts").all()).toEqual([]);
+  });
+
+  it("未読の数は、他人の未開封で読める記事のうち、登録以降かつ 30 日以内だけを数える", async () => {
+    const now = Date.now();
+    const day = 24 * 60 * 60 * 1000;
+    // 受講者は 10 日前の登録 (30 日より新しいので、登録日時が境界)。
+    // 管理者は 100 日前の登録 (30 日が境界)。
+    const createdAt = now - 10 * day;
+    database.sqlite
+      .prepare("UPDATE profiles SET created_at = ? WHERE id = ?")
+      .run(createdAt, "student");
+    database.sqlite
+      .prepare("UPDATE profiles SET created_at = ? WHERE id = ?")
+      .run(now - 100 * day, "admin");
+    database.sqlite.exec(`
+      INSERT INTO groups (id, name, allow_articles, created_at, updated_at) VALUES
+        ('open-group', '記事を許可', 1, 1, 1),
+        ('closed-group', '記事を不許可', 0, 1, 1),
+        ('other-group', '別のグループ', 1, 1, 1);
+      INSERT INTO group_members (group_id, profile_id, joined_at) VALUES
+        ('open-group', 'student', 1),
+        ('closed-group', 'student', 1);
+    `);
+    const insert = database.sqlite.prepare(`
+      INSERT INTO articles (
+        id, package_id, title, summary, key_points, body, tags, questions,
+        content_hash, status, audience, author_id, published_at, created_at, updated_at
+      ) VALUES (
+        ?, ?, '記事の題', '記事の要約', '[]', '本文', '[]', '[]',
+        ?, ?, ?, ?, ?, 1, 2
+      )
+    `);
+    const cases: [string, string, string, number][] = [
+      ["recent", "published", "app", now - day],
+      ["mine", "published", "app", now - day],
+      ["opened", "published", "app", now - day],
+      ["unopened-row", "published", "app", now - day],
+      ["inside-window", "published", "app", now - 29 * day],
+      ["old", "published", "app", now - 31 * day],
+      ["before-signup", "published", "app", createdAt - 1],
+      ["at-signup", "published", "app", createdAt],
+      ["group-open", "published", "groups", now - day],
+      ["group-closed", "published", "groups", now - day],
+      ["group-outsider", "published", "groups", now - day],
+      ["draft-recent", "draft", "app", now - day],
+      ["null-author", "published", "app", now - day],
+    ];
+    const authoredByStudent = new Set(["mine", "inside-window", "old"]);
+    for (const [id, status, audience, publishedAt] of cases) {
+      const authorId =
+        id === "null-author" ? null : authoredByStudent.has(id) ? "student" : "admin";
+      insert.run(id, `pkg-${id}`, CONTENT_HASH, status, audience, authorId, publishedAt);
+    }
+    database.sqlite.exec(`
+      INSERT INTO article_groups (article_id, group_id) VALUES
+        ('group-open', 'open-group'),
+        ('group-closed', 'closed-group'),
+        ('group-outsider', 'other-group');
+      INSERT INTO article_progress (article_id, user_id, opened_at) VALUES
+        ('opened', 'student', ${now}),
+        ('unopened-row', 'student', NULL);
+    `);
+
+    const unread = await send(`${ROOT}/unread-count`);
+    expect(unread.status).toBe(200);
+    expect(unread.headers.get("Cache-Control")).toBe("no-store");
+    expect(await json(unread)).toEqual({ count: 5 });
+    expect((await send(`${ROOT}/unread-count`, "GET", undefined, "anonymous")).status).toBe(401);
+
+    const flags = Object.fromEntries(
+      (await json<ArticleSummary[]>(await send(ROOT))).map((article) => [
+        article.id,
+        article.isNew,
+      ]),
+    );
+    expect(flags.recent).toBe(true);
+    expect(flags["unopened-row"]).toBe(true);
+    expect(flags["at-signup"]).toBe(true);
+    expect(flags["group-open"]).toBe(true);
+    expect(flags["null-author"]).toBe(true);
+    expect(flags.mine).toBe(false);
+    expect(flags["inside-window"]).toBe(false);
+    expect(flags.opened).toBe(false);
+    expect(flags.old).toBe(false);
+    expect(flags["before-signup"]).toBe(false);
+    expect(flags.current).toBe(false);
+    expect(flags["group-closed"]).toBeUndefined();
+    expect(flags["group-outsider"]).toBeUndefined();
+    expect(flags["draft-recent"]).toBeUndefined();
+
+    // 登録が 30 日より前の管理者は、30 日より前の他人の記事を数えない。
+    const adminFlags = Object.fromEntries(
+      (await json<ArticleSummary[]>(await send(ROOT, "GET", undefined, "admin"))).map((article) => [
+        article.id,
+        article.isNew,
+      ]),
+    );
+    expect(await json(await send(`${ROOT}/unread-count`, "GET", undefined, "admin"))).toEqual({
+      count: 3,
+    });
+    expect(adminFlags["inside-window"]).toBe(true);
+    expect(adminFlags.mine).toBe(true);
+    expect(adminFlags["null-author"]).toBe(true);
+    expect(adminFlags.old).toBe(false);
+    expect(adminFlags.recent).toBe(false);
+
+    expect((await send(`${ROOT}/recent`)).status).toBe(200);
+    expect(await json(await send(`${ROOT}/unread-count`))).toEqual({ count: 4 });
+    const afterOpen = Object.fromEntries(
+      (await json<ArticleSummary[]>(await send(ROOT))).map((article) => [
+        article.id,
+        article.isNew,
+      ]),
+    );
+    expect(afterOpen.recent).toBe(false);
+    expect(afterOpen["null-author"]).toBe(true);
   });
 
   it("採点後に記事が更新された場合も記録せず 409 を返す", async () => {

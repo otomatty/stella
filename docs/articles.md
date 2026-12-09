@@ -1,6 +1,6 @@
 # 記事
 
-作成日 2026-12-09 / 状態: 設計の見直し中 (未実装)。今の実装は、管理者だけが書き、受講者全員に公開する形です ([本と記事の復習クイズ](reading-review.md) の 8 節の段階 1〜4)
+作成日 2026-12-09 / 状態: 段階 A を実装済み (読める範囲の判定、公開時の通知は作らない、未読のバッジ)。段階 B 以降は未実装。今の実装は、管理者だけが書き、受講者に公開する形です ([本と記事の復習クイズ](reading-review.md) の 8 節の段階 1〜4)
 
 ## 1. 位置づけ
 
@@ -37,7 +37,7 @@
 | 書く人 | 有効な利用者全員 (受講者・管理者) |
 | 公開範囲 | 下書き (作者だけ)・グループ・全体 |
 | 公開前の確認 | 管理者の確認は挟みません。問題のある記事は、読者の報告と管理者の取り下げで扱います |
-| グループに出せる人 | そのグループのメンバー全員。管理者はグループごとに記事を止められます (`allow_articles`) |
+| グループに出せる人 | そのグループのメンバー全員。管理者はグループごとに記事を止められます (`allow_articles`)。グループを作ったときはオフ。連携 API で作った選考のグループも、管理者がオンにできる |
 | 新着の知らせ方 | 通知ベルは使いません。サイドバーの「記事」に未読の数をバッジで出します |
 | 本文 | 作者が自分の言葉で書きます。AI で本文を書きません |
 | 問題 | 作者が作ります。スキルで問題の案を作り、作者が直して採用できます |
@@ -64,6 +64,7 @@
 | `app` (全体) | 有効な利用者全員 |
 | `groups` (グループ) | `article_groups` で指定したグループのうち、`allow_articles = 1` のグループのメンバー |
 
+- `allow_articles` は、グループを作ったときはオフです。管理者が管理画面でオンにします (連携のグループも同じ)。
 - 作者は、自分がメンバーで `allow_articles = 1` のグループだけを選べます。1 本の記事に複数のグループを選べます。
 - 作者がグループを抜けても、記事の公開範囲はそのまま残ります。そのグループを公開範囲に足し直すことはできません。
 - メンバーがグループを抜けると、そのグループ向けの記事は読めなくなります。記事の復習カードも出題から外します (カードと履歴は残します)。
@@ -218,7 +219,7 @@ select coalesce(sum(min(n, 3)), 0) from (
 | --- | --- |
 | `articles` | `author_id` (`profiles` を参照、削除時 CASCADE、NULL 可)・`audience` (`app` / `groups`、既定 `app`)・`withdrawn_by` (`profiles` を参照、削除時 SET NULL)・`withdraw_reason` (500 文字まで)・`own_words_confirmed_at` を足します。`created_by` は使わなくなります |
 | `article_groups` (新規) | `article_id` (CASCADE)・`group_id` (CASCADE)。主キーは 2 列の組。`group_id` に索引を付けます |
-| `groups` | `allow_articles` (0 / 1、既定 1) を足します |
+| `groups` | `allow_articles` (0 / 1、**既定 0**) を足します |
 | `article_reports` (新規) | `article_id` (CASCADE)・`reporter_id` (CASCADE)・`reason`・`resolved_at`・`created_at`。主キーは (`article_id`, `reporter_id`) |
 
 - `author_id` は `ALTER TABLE ADD COLUMN` で足します。D1 は外部キーを常に有効にするので、`articles` を作り直すと進み具合・受験記録・復習カードが CASCADE で消えます。そのため作り直しません。既存の行は `created_by` の値を写します。作成者が消えて `NULL` の記事は、作者のいない記事として管理者だけが編集・削除できます。
@@ -229,7 +230,7 @@ select coalesce(sum(min(n, 3)), 0) from (
 
 | 対象 | API | 動き |
 | --- | --- | --- |
-| 全員 | `GET /api/articles` | 読める公開中の記事。作者名を足します |
+| 全員 | `GET /api/articles` | 読める公開中の記事。各項目に `isNew` を足します。作者名を足します |
 | 全員 | `GET /api/articles/unread-count` | 未読の数 (6 節) |
 | 全員 | `GET /api/articles/mine` | 自分の記事 (全状態) |
 | 全員 | `POST /api/articles` | 下書きを作ります |
@@ -242,7 +243,7 @@ select coalesce(sum(min(n, 3)), 0) from (
 | 管理者 | `GET /api/admin/articles` | 全記事と報告の数 |
 | 管理者 | `PATCH /api/admin/articles/:id` | 取り下げ (理由を付ける) |
 | 管理者 | `DELETE /api/admin/articles/:id` | 削除します |
-| 管理者 | `PATCH /api/admin/groups/:id` | `allowArticles` を足します |
+| 管理者 | `PATCH /api/admin/groups/:id` | `allowArticles` を足します。連携のグループでも変更できます |
 
 管理者の `POST /api/admin/articles/import` は、エディターができた段階で退役します。
 
@@ -261,7 +262,6 @@ select coalesce(sum(min(n, 3)), 0) from (
 
 | 項目 | 決めること |
 | --- | --- |
-| 連携グループの既定 | 選考のグループ (連携 API) でも `allow_articles` の既定を 1 にするか |
 | 記事からステージへまとめる手順 | タグを目印にまとめるときの手順 (2026-12-08 から持ち越し) |
 
 ## 11. 参照

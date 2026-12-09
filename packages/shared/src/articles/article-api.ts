@@ -15,6 +15,12 @@ export interface ArticleSummary {
   tags: string[];
   publishedAt: string;
   progress: ArticleProgress;
+  /** 未読の新着 (サイドバーの数と同じ条件)。 */
+  isNew: boolean;
+}
+
+export interface ArticleUnreadCount {
+  count: number;
 }
 
 export interface ArticleView {
