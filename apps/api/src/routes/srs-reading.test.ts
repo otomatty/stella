@@ -301,6 +301,27 @@ describe("本と記事の復習カード", () => {
     );
     await db.batch([first, ...rest]);
     expect(sql().prepare("SELECT reps FROM review_cards").get()).toEqual({ reps: 7 });
+
+    // 読んだ reps = 0 のカードに、同じ時刻で先に誤答が反映された (reps・時刻は同じで lapses だけ増える)
+    // あとは、古い状態から計算した正答の文を流しても上書きしない。
+    sql().prepare("UPDATE review_cards SET reps = 0, lapses = 0").run();
+    const stale = await loadReadingCards(db, "learner", source, ["q1"]);
+    sql().prepare("UPDATE review_cards SET lapses = 1").run();
+    const [again, ...others] = buildReadingCardStatements(
+      db,
+      "learner",
+      source,
+      HASH,
+      "att",
+      outcomes,
+      stale,
+      new Date(),
+    );
+    await db.batch([again, ...others]);
+    expect(sql().prepare("SELECT reps, lapses FROM review_cards").get()).toEqual({
+      reps: 0,
+      lapses: 1,
+    });
   });
 
   it("カードの書き込みが失敗したら受験も残らない (同じ batch で確定する)", async () => {
@@ -704,7 +725,8 @@ describe("本と記事の復習カード", () => {
       card(`card-${key}`, { chapter: chapterRow.id }, key);
     changeAfterRead(
       /^select "revision" from "books"/,
-      "UPDATE books SET revision = revision + 1, updated_at = 99",
+      // 別の取り込みが同じ旧版から先に確定した状態 (更新時刻が同じミリ秒でも、印が違えば後の取り込みは効かない)。
+      "UPDATE books SET revision = revision + 1, import_token = 'other-import'",
     );
     const next = JSON.parse(JSON.stringify(pkg)) as BookPackage;
     next.chapters[0].questions[1] = { ...next.chapters[0].questions[1], prompt: "変更" };

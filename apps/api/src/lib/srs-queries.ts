@@ -73,12 +73,21 @@ export function isReadingQuestionId(questionId: string) {
  * 章・記事の問題 JSON のうち、カードの `question_key` に一致する問題だけを、同じ形 (要素 1 つの
  * 配列) で返す。問題の配列全体を毎行取らないため。章・記事が無い行 (ステージのカード) は NULL。
  */
-function ownQuestion<T>(ownerId: AnyColumn, questions: AnyColumn) {
+function ownQuestion<T>(ownerId: AnyColumn, questions: AnyColumn, brief = false) {
+  // brief: 一覧用に id・問題文・ページだけを取り出す (選択肢・解説を読み出さない)。
+  const picked = brief
+    ? sql`json_object('id', json_extract(q.value, '$.id'), 'prompt', json_extract(q.value, '$.prompt'), 'page', json_extract(q.value, '$.page'))`
+    : sql`json(q.value)`;
   return sql<T[] | null>`case when ${ownerId} is null then null else (
-    select json_group_array(json(q.value)) from json_each(${questions}) as q
+    select json_group_array(${picked}) from json_each(${questions}) as q
     where json_extract(q.value, '$.id') = ${reviewCards.questionKey}
   ) end`.mapWith((value: string | null) => (value === null ? null : (JSON.parse(value) as T[])));
 }
+
+/** 特訓の一覧が使う問題の項目 (問題文と本のページ)。 */
+export type BriefReadingQuestion = Pick<ReadingQuestion, "id" | "prompt"> & {
+  page?: string | null;
+};
 
 /** 本・記事の出どころの列。 */
 const readingSourceFields = {
@@ -104,7 +113,20 @@ export const sourceFields = {
   stageTitle: stages.title,
 };
 
-export interface SourceRow {
+/** 一覧用の出どころの列。章・記事の問題は id・問題文・ページだけを取り出す。 */
+export const briefSourceFields = {
+  ...sourceFields,
+  chapterQuestions: ownQuestion<BriefReadingQuestion>(
+    bookChapters.id,
+    bookChapters.questions,
+    true,
+  ),
+  articleQuestions: ownQuestion<BriefReadingQuestion>(articles.id, articles.questions, true),
+};
+
+export interface SourceRow<
+  Q extends BriefReadingQuestion = ReadingQuestion & { page?: string | null },
+> {
   questionKey: string | null;
   stageId?: string | null;
   stageTitle?: string | null;
@@ -113,19 +135,19 @@ export interface SourceRow {
   chapterId: string | null;
   chapterTitle: string | null;
   chapterOrder: number | null;
-  chapterQuestions: Array<ReadingQuestion & { page?: string | null }> | null;
+  chapterQuestions: Q[] | null;
   articleId: string | null;
   articleTitle: string | null;
-  articleQuestions: ReadingQuestion[] | null;
+  articleQuestions: Q[] | null;
 }
 
 /** 章・記事の JSON から、カードの問題を取り出す。ステージのカードでは null。 */
-export function readingQuestionOf(row: SourceRow) {
+export function readingQuestionOf<Q extends BriefReadingQuestion>(row: SourceRow<Q>) {
   const questions = row.chapterQuestions ?? row.articleQuestions;
   return questions?.find((question) => question.id === row.questionKey) ?? null;
 }
 
-export function sourceOf(row: SourceRow): SrsQuestionSource {
+export function sourceOf(row: SourceRow<BriefReadingQuestion>): SrsQuestionSource {
   if (row.bookId !== null && row.chapterId !== null) {
     const question = readingQuestionOf(row) as { page?: string | null } | null;
     return {

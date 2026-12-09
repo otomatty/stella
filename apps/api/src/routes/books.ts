@@ -299,6 +299,8 @@ async function previewImport(
 
 async function saveImport(db: Db, userId: string, book: BookPackage, chapters: ImportedChapter[]) {
   const now = new Date();
+  // この取り込みだけの印。同じ旧版・同じ時刻で始まった別の取り込みと、保存の成否を区別する。
+  const importToken = crypto.randomUUID();
   const details = {
     title: book.title,
     authors: book.authors,
@@ -320,20 +322,26 @@ async function saveImport(db: Db, userId: string, book: BookPackage, chapters: I
   ]);
   const saveBook = db
     .insert(books)
-    .values({ ownerId: userId, packageId: book.id, ...details, createdAt: now, updatedAt: now })
+    .values({
+      ownerId: userId,
+      packageId: book.id,
+      ...details,
+      importToken,
+      createdAt: now,
+      updatedAt: now,
+    })
     .onConflictDoUpdate({
       target: [books.ownerId, books.packageId],
-      set: { ...details, revision: sql`${books.revision} + 1`, updatedAt: now },
+      set: { ...details, importToken, revision: sql`${books.revision} + 1`, updatedAt: now },
       // 読んだ版が今も現行のときだけ上書きする。新規 (読んだときは行が無い) なのに
       // 先に別の取り込みが作っていた場合も上書きしない (戻りが空になり 409)。
       setWhere: before ? eq(books.revision, before.revision) : sql`0`,
     })
     .returning({ id: books.id, revision: books.revision });
-  // 後続の文は、先頭の saveBook がこの取り込みで本の行を書いたとき (版が 1 つ進み、更新時刻が
-  // この取り込みの now) だけ効く。D1 の batch は 1 つのトランザクションなので、競合したときは
+  // 後続の文は、先頭の saveBook がこの取り込みで本の行を書いたとき (行の取り込みの印が
+  // この取り込みのもの) だけ効く。D1 の batch は 1 つのトランザクションなので、競合したときは
   // 何も書かれない。
-  const savedByThisImport = sql`${books.revision} = ${before ? before.revision + 1 : 1}
-    and ${books.updatedAt} = ${now.getTime()}`;
+  const savedByThisImport = eq(books.importToken, importToken);
   const bookSaved = exists(
     db.select({ one: sql`1` }).from(books).where(and(ownerPackage, savedByThisImport)),
   );

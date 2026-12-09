@@ -2435,6 +2435,7 @@ export const books = sqliteTable(
     edition: text("edition"),
     reviewEnabled: integer("review_enabled", { mode: "boolean" }).notNull().default(true),
     revision: integer("revision").notNull().default(1),
+    importToken: text("import_token"),
     createdAt: tsNow("created_at"),
     updatedAt: tsNowUpd("updated_at"),
   },

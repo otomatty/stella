@@ -200,7 +200,8 @@ export async function loadReadingCards(
  * 各文は INSERT … SELECT の upsert で、(1) 章・記事の `content_hash` が採点した版と同じ、
  * (2) この受験 (`attemptId`) が記録されている、ときだけ書く (取り込み直しと競合したり、受験が
  * 入らなかったときにカードだけ書かない)。既存カードの更新は、読んだときから変わっていない
- * (`last_reviewed_at` と `reps` が同じ) ときだけ。同時の採点が先に進めたカードは、この
+ * (`last_reviewed_at`・`reps`・`lapses` が同じ) ときだけ。1 回の解答で reps か lapses の
+ * どちらかが必ず増えるので、読んだあとの解答 (同じ時刻の誤答を含む) を見分けられる。同時の採点が先に進めたカードは、この
  * 受験の分を飛ばす (再計算はしない)。読んだときに無かったカードを別の受験が先に作った
  * 場合も更新しない。
  */
@@ -247,6 +248,7 @@ export function buildReadingCardStatements(
             ? and(
                 eq(reviewCards.lastReviewedAt, prev.lastReviewedAt),
                 eq(reviewCards.reps, prev.reps),
+                eq(reviewCards.lapses, prev.lapses),
               )
             : sql`0`,
         })

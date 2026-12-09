@@ -841,6 +841,13 @@
       "when": 1795046400038,
       "tag": "0122_book_chapter_last_opened",
       "breakpoints": true
+    },
+    {
+      "idx": 121,
+      "version": "6",
+      "when": 1795046400039,
+      "tag": "0123_book_import_token",
+      "breakpoints": true
     }
   ]
 }

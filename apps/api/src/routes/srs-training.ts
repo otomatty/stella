@@ -35,8 +35,8 @@ import {
   mastered,
   materialsInQuestionOrder,
   queueCardFields,
+  briefSourceFields,
   readingQuestionOf,
-  sourceFields,
   sourceOf,
   cardQuestionId,
 } from "../lib/srs-queries.js";
@@ -87,7 +87,7 @@ srsTrainingRoute.get("/api/srs/training", async (c) => {
           question_id: cardQuestionId,
           prompt: quizQuestions.prompt,
           materialIds: quizQuestions.materialLessonIds,
-          ...sourceFields,
+          ...briefSourceFields,
           lapses: reviewCards.lapses,
           streak_days: reviewCards.streakDays,
           due_date: reviewCards.dueDate,
