@@ -1,0 +1,448 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const calendarMark = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());` を使い、`(calendarMark(b) - calendarMark(a)) / (24 * 60 * 60 * 1000)` で 5 月 12 日 23 時から翌日 1 時までを `1` 日、逆順を `-1` 日とできる。",
+    "stuck": "時刻の差を 24 時間で割って、日付をまたいだ日数と食い違う。",
+    "points": [
+      "Date.UTC で年月日を共通の目盛りに置き、1 日分のミリ秒で割って暦の日数を数えます。"
+    ],
+    "leaveOut": [
+      "時間単位の差の計算"
+    ]
+  },
+  "summary": [
+    "年月日を取り出して、UTC の目盛りに置きます。",
+    "目盛りの差を 1 日分で割ると、暦の日数です。",
+    "順番を逆にすると、日数は負になります。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "予約の日付",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "またいだ日数",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "mark": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "ローカルの年月日",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "UTC の目盛り",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "同じ日は同じ数",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "予約の場面でしたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-time-20261209",
+          "quote": "Subtracting two subsequent getTime() calls on newly generated Date objects gives the time span between these two calls."
+        }
+      ],
+      "beats": [
+        {
+          "say": "二十三時から翌日の一時までの予約があります。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "過ぎた時間は二時間ですが、日付は一日またいでいます。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "過ぎた時間の長さと分けて、暦の日数をどう数えればよいでしょうか。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n0"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elapsed",
+      "kind": "code",
+      "title": "時間の差と日付の差は別",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-time-20261209",
+          "quote": "Subtracting two subsequent getTime() calls on newly generated Date objects gives the time span between these two calls."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-time-20261209",
+          "quote": "A number representing the timestamp, in milliseconds, of this date."
+        }
+      ],
+      "code": [
+        "const start = new Date(2026, 5 - 1, 12, 23);",
+        "const end = new Date(2026, 5 - 1, 13, 1);",
+        "console.log((end.getTime() - start.getTime()) / (60 * 60 * 1000)); // 2"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "予約は、十二日の二十三時から、翌日の一時までです。",
+          "focus": [
+            0,
+            1
+          ]
+        },
+        {
+          "say": "getTime の差から、過ぎた時間は二時間です。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "でも、暦の日付は、十二日から十三日へ変わっています。",
+          "focus": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mark",
+      "kind": "code",
+      "title": "年月日を UTC の目盛りに置く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-utc-20261209",
+          "quote": "The Date.UTC() static method accepts parameters representing the date and time components similar to the Date constructor, but treats them as UTC."
+        },
+        {
+          "ref": "SRC-mdn-js-date-utc-20261209",
+          "quote": "Date.UTC() returns a time value as a number instead of creating a Date object."
+        },
+        {
+          "ref": "SRC-mdn-js-date-utc-20261209",
+          "quote": "Integer value between 0 and 23 representing the hour of the day. Defaults to 0."
+        }
+      ],
+      "code": [
+        "const start = new Date(2026, 5 - 1, 12, 23);",
+        "const calendarMark = (d: Date): number =>",
+        "  Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());",
+        "console.log(calendarMark(start)); // 1778544000000"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "暦の日数は、年月日だけを取り出して数えます。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "取り出した部品を、Date.UTC に渡します。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          },
+          "term": {
+            "text": "Date.UTC",
+            "ruby": "デイトユーティーシー",
+            "note": "UTC の時点の数を返す"
+          }
+        },
+        {
+          "say": "UTC の零時を表す、ミリ秒の数が返ります。",
+          "focus": [
+            3
+          ],
+          "figure": {
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "時刻は渡さないので、同じ日はいつでも同じ数です。",
+          "focus": [
+            0,
+            3
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "mark"
+      },
+      "reset": true
+    },
+    {
+      "id": "diff",
+      "kind": "code",
+      "title": "目盛りの差を日数にする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-utc-20261209",
+          "quote": "The Date.UTC() static method accepts parameters representing the date and time components similar to the Date constructor, but treats them as UTC."
+        },
+        {
+          "ref": "SRC-mdn-js-date-utc-20261209",
+          "quote": "Date.UTC() returns a time value as a number instead of creating a Date object."
+        }
+      ],
+      "code": [
+        "const calendarMark = (d: Date): number =>",
+        "  Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());",
+        "const dayLength = 24 * 60 * 60 * 1000;",
+        "const start = new Date(2026, 5 - 1, 12, 23);",
+        "const end = new Date(2026, 5 - 1, 13, 1);",
+        "console.log((calendarMark(end) - calendarMark(start)) / dayLength); // 1",
+        "console.log((calendarMark(start) - calendarMark(end)) / dayLength); // -1"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一日の長さは、二十四時間のミリ秒です。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "終わりの数から始まりの数を引いて、一日分で割ります。",
+          "focus": [
+            5
+          ]
+        },
+        {
+          "say": "日付が一つ進んだので、答えは一日です。",
+          "part": {
+            "line": 5,
+            "text": "// 1"
+          }
+        },
+        {
+          "say": "順番を逆にすると、答えはマイナス一日です。",
+          "part": {
+            "line": 6,
+            "text": "// -1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "日付が同じときの日数",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-utc-20261209",
+          "quote": "The Date.UTC() static method accepts parameters representing the date and time components similar to the Date constructor, but treats them as UTC."
+        },
+        {
+          "ref": "SRC-mdn-js-date-utc-20261209",
+          "quote": "Integer value between 0 and 23 representing the hour of the day. Defaults to 0."
+        }
+      ],
+      "code": [
+        "const calendarMark = (d: Date): number =>",
+        "  Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());",
+        "const dayLength = 24 * 60 * 60 * 1000;",
+        "const a = new Date(2026, 5 - 1, 12, 8);",
+        "const b = new Date(2026, 5 - 1, 12, 20);",
+        "console.log((calendarMark(b) - calendarMark(a)) / dayLength);",
+        "// A: 0",
+        "// B: 0.5",
+        "// C: 1"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "beats": [
+        {
+          "say": "表示される日数は、どれでしょうか。",
+          "type": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "日付が同じときの日数の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-utc-20261209",
+          "quote": "The Date.UTC() static method accepts parameters representing the date and time components similar to the Date constructor, but treats them as UTC."
+        },
+        {
+          "ref": "SRC-mdn-js-date-utc-20261209",
+          "quote": "Integer value between 0 and 23 representing the hour of the day. Defaults to 0."
+        }
+      ],
+      "code": [
+        "const calendarMark = (d: Date): number =>",
+        "  Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());",
+        "const dayLength = 24 * 60 * 60 * 1000;",
+        "const a = new Date(2026, 5 - 1, 12, 8);",
+        "const b = new Date(2026, 5 - 1, 12, 20);",
+        "console.log((calendarMark(b) - calendarMark(a)) / dayLength);",
+        "// A: 0",
+        "// B: 0.5",
+        "// C: 1"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [
+            6
+          ],
+          "part": {
+            "line": 6,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、同じ日付なので、暦の日数は零です。",
+          "focus": [
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、時刻の差の半日で、暦の日数ではありません。",
+          "focus": [
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、日付が変わったと読んだ数です。",
+          "focus": [
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    }
+  ]
+}
