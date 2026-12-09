@@ -16,6 +16,9 @@ import {
   type VideoStoryboard,
 } from "./video-storyboard.js";
 const stages = resolve(import.meta.dirname, "../stages");
+const storyboardRoot = resolve(stages, "..");
+const assetFiles = storyboardAssetFiles(storyboardRoot);
+const videoFiles = globSync("**/video.json", { cwd: stages }).sort();
 const sample = JSON.parse(
   readFileSync(resolve(import.meta.dirname, "__fixtures__/board-video.json"), "utf8"),
 ) as BoardStoryboard;
@@ -92,26 +95,25 @@ describe("絵コンテ", () => {
       expect.objectContaining({ level: "error", path: "boards.main.zones[0].tone" }),
     );
   });
-  it("全ステージのvideo.jsonにエラーがない", () => {
-    const root = resolve(stages, "..");
-    const files = storyboardAssetFiles(root);
-    for (const file of globSync("**/video.json", { cwd: stages })) {
-      const json = JSON.parse(readFileSync(resolve(stages, file), "utf8"));
-      const { context } = storyboardAssets(root, dirname(resolve(stages, file)), json, {
-        allowMissingClips: true,
-        files,
-        hashes: false,
-      });
-      expect(
-        parseStoryboard(json, context).issues.filter(
-          (i) =>
-            i.level === "error" &&
-            !i.message.startsWith("ショットがありません:") &&
-            !i.message.startsWith("クリップがありません:"),
-        ),
-        file,
-      ).toEqual([]);
-    }
+  it("video.json が見つかる", () => {
+    expect(videoFiles.length).toBeGreaterThan(0);
+  });
+  it.each(videoFiles)("%s にエラーがない", (file) => {
+    const json = JSON.parse(readFileSync(resolve(stages, file), "utf8"));
+    const { context } = storyboardAssets(storyboardRoot, dirname(resolve(stages, file)), json, {
+      allowMissingClips: true,
+      files: assetFiles,
+      hashes: false,
+    });
+    expect(
+      parseStoryboard(json, context).issues.filter(
+        (i) =>
+          i.level === "error" &&
+          !i.message.startsWith("ショットがありません:") &&
+          !i.message.startsWith("クリップがありません:"),
+      ),
+      file,
+    ).toEqual([]);
   });
   it("未知の値や必須項目を複数集める", () => {
     expect(parseStoryboard(null).issues.length).toBeGreaterThan(5);
