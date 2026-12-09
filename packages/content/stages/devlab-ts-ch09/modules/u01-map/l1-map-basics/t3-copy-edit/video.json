@@ -1,0 +1,298 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const revised = new Map(capacityByRoom); revised.set(\"A1\", 8); revised.delete(\"B2\");` で、変更後は `A1` が `8`、`B2` は無し、元の定員は `6` と `10` のままにできる。",
+    "stuck": "同じ Map を直接変えて、現行の一覧まで書き換えてしまう。",
+    "points": ["new Map で複製し、複製に対して set と delete で内容を変える。"],
+    "leaveOut": ["Map の深いコピー", "clear で全件を消す書き方"]
+  },
+  "summary": [
+    "new Map で台帳を複製します。",
+    "set でキーの値を上書き・追加します。",
+    "delete でキーを取り除きます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "現行の部屋一覧",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "改修後の案",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "今の表を残して案を作りたい",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "Mapオブジェクトを複製(シャローコピー)するには、MapオブジェクトをMapコンストラクタに渡します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "今の部屋一覧は、そのまま残したいと思います。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "改修後の案は、定員を変え、部屋を取り除いて作ります。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "今の表を残して変更するには、どう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copy",
+      "kind": "code",
+      "title": "Map を複製する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "Mapオブジェクトを複製(シャローコピー)するには、MapオブジェクトをMapコンストラクタに渡します。"
+        },
+        {
+          "ref": "SRC-mdn-js-map-constructor-20261209",
+          "quote": "If an iterable object (such as an array) is passed, all of its elements will be added to the new Map."
+        }
+      ],
+      "code": [
+        "const capacityByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 10]]);",
+        "const revised = new Map(capacityByRoom);",
+        "console.log(revised.size, capacityByRoom.size); // 2 2"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "改修後の案は、今の台帳を複製して作ります。",
+          "type": [1]
+        },
+        {
+          "say": "new Map に Map を渡すと、別の Map ができます。",
+          "part": {
+            "line": 1,
+            "text": "new Map(capacityByRoom)"
+          }
+        },
+        {
+          "say": "複製は 2 部屋で、元の台帳も 2 部屋のままです。",
+          "type": [2]
+        }
+      ]
+    },
+    {
+      "id": "set-value",
+      "kind": "code",
+      "title": "set で上書きと追加をする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-set-20261209",
+          "quote": "The set() method of Map instances adds a new entry with a specified key and value to this Map, or updates an existing entry if the key already exists."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "すでにキーがある場合は、値を上書きします。"
+        }
+      ],
+      "code": [
+        "const capacityByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 10]]);",
+        "const revised = new Map(capacityByRoom);",
+        "revised.set(\"A1\", 8);",
+        "revised.set(\"C3\", 4);",
+        "console.log(revised.get(\"A1\"), capacityByRoom.get(\"A1\")); // 8 6",
+        "console.log(revised.has(\"C3\"), capacityByRoom.has(\"C3\")); // true false"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "A1 の定員を 8 に変えるには、set を使います。",
+          "type": [2],
+          "term": {
+            "text": "Map.set",
+            "note": "キーに値を設定する"
+          }
+        },
+        {
+          "say": "すでにあるキーに set すると、値を上書きします。",
+          "focus": [2]
+        },
+        {
+          "say": "まだ無いキー C3 なら、組が追加されます。",
+          "type": [3]
+        },
+        {
+          "say": "複製の A1 は 8 で、元の台帳は 6 のままです。",
+          "type": [4]
+        },
+        {
+          "say": "C3 は、複製にだけあります。",
+          "type": [5]
+        }
+      ]
+    },
+    {
+      "id": "delete-key",
+      "kind": "code",
+      "title": "delete でキーを取り除く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-delete-20261209",
+          "quote": "The delete() method of Map instances removes the entry specified by the key from this Map."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "deleteの戻り値は、キーが存在した場合true、そうでない場合falseになります。"
+        }
+      ],
+      "code": [
+        "const capacityByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 10]]);",
+        "const revised = new Map(capacityByRoom);",
+        "console.log(revised.delete(\"B2\")); // true",
+        "console.log(revised.has(\"B2\"), capacityByRoom.has(\"B2\")); // false true"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "B2 を取り除くには、delete を使います。",
+          "type": [2],
+          "term": {
+            "text": "Map.delete",
+            "note": "キーの組を消す"
+          }
+        },
+        {
+          "say": "消せたときは、true を返します。",
+          "focus": [2]
+        },
+        {
+          "say": "複製に B2 はなく、元の台帳には残っています。",
+          "type": [3]
+        }
+      ]
+    },
+    {
+      "id": "copy-set-quiz",
+      "kind": "code",
+      "title": "複製への set",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "Mapオブジェクトを複製(シャローコピー)するには、MapオブジェクトをMapコンストラクタに渡します。"
+        },
+        {
+          "ref": "SRC-mdn-js-map-set-20261209",
+          "quote": "The set() method of Map instances adds a new entry with a specified key and value to this Map, or updates an existing entry if the key already exists."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const base = new Map<string, number>([[\"A1\", 6]]);",
+        "const draft = new Map(base);",
+        "draft.set(\"A1\", 9);",
+        "console.log(base.get(\"A1\"));",
+        "// A: 9",
+        "// B: undefined",
+        "// C: 6"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "draft の A1 を変えたとき、base の A1 はどれでしょうか。",
+          "type": [4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "copy-set-answer",
+      "kind": "code",
+      "title": "複製への setの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "Mapオブジェクトを複製(シャローコピー)するには、MapオブジェクトをMapコンストラクタに渡します。"
+        },
+        {
+          "ref": "SRC-mdn-js-map-set-20261209",
+          "quote": "The set() method of Map instances adds a new entry with a specified key and value to this Map, or updates an existing entry if the key already exists."
+        },
+        {
+          "ref": "SRC-mdn-js-map-get-20261209",
+          "quote": "The get() method of Map instances returns the value corresponding to the key in this Map, or undefined if there is none."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const base = new Map<string, number>([[\"A1\", 6]]);",
+        "const draft = new Map(base);",
+        "draft.set(\"A1\", 9);",
+        "console.log(base.get(\"A1\"));",
+        "// A: 9",
+        "// B: undefined",
+        "// C: 6"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [0, 1, 2, 3]
+        },
+        {
+          "say": "9 になるのは draft の A1 で、base ではありません。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "undefined は get の未登録の結果で、A1 は登録済みです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "draft は別の Map なので、base は 6 のままです。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const draft = new Set(fixtureCodes); if (draft.has(\"画面\")) draft.delete(\"画面\"); else draft.add(\"画面\");` で、元が `[\"画面\", \"机\"]` なら変更後は `[\"机\"]`、元が `[\"机\"]` なら `[\"机\", \"画面\"]` になる。",
+    "stuck": "入っているかを確かめずに足し外しすると、選択の切り替えを書き分けられない。",
+    "points": ["Set のコピーに has で有無を調べ、delete と add を分岐で使い分けます。"],
+    "leaveOut": ["clear での全削除", "削除の戻り値"]
+  },
+  "summary": [
+    "コピーした Set を編集し、元の一覧を残します。",
+    "has の結果で delete と add を切り替えます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "確定済み",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "予約案",
+          "icon": "repeat",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "選択の切り替え",
+          "icon": "result",
+          "at": [3, 1]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "予約案の設備を切り替えたい",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "確定済みの設備の一覧は、そのまま残したいと思います。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "予約案では、設備の選択を切り替えたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "選ばれていたら外し、無ければ足したいと思います。",
+          "show": ["n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "この切り替えは、どう書けばよいでしょうか。",
+          "pulse": ["n2"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copy-has",
+      "kind": "code",
+      "title": "コピーして入っているかを調べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-constructor-20261209",
+          "quote": "all of its elements will be added to the new Set."
+        },
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        }
+      ],
+      "code": [
+        "const fixtureCodes = new Set<string>([\"画面\", \"机\"]);",
+        "const draft = new Set(fixtureCodes);",
+        "console.log(draft.has(\"画面\")); // true"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "確定済みの設備は、fixtureCodes に入っています。",
+          "type": [0],
+          "focus": [0]
+        },
+        {
+          "say": "予約案 draft は、new Set でコピーして作ります。",
+          "type": [1],
+          "focus": [1]
+        },
+        {
+          "say": "入っているかは、has で調べます。",
+          "type": [2],
+          "focus": [2],
+          "term": {
+            "text": "has",
+            "ruby": "ハズ",
+            "note": "入っているか調べる"
+          }
+        },
+        {
+          "say": "画面は入っているので、結果は true です。",
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toggle",
+      "kind": "code",
+      "title": "入っていれば外し、無ければ足す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-delete-20261209",
+          "quote": "The delete() method of Set instances removes the specified value from this set, if it is in the set."
+        },
+        {
+          "ref": "SRC-mdn-js-set-add-20261209",
+          "quote": "The add() method of Set instances inserts the specified value into this set, if it is not already present."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "追加した値は最後に足されます。"
+        }
+      ],
+      "code": [
+        "const fixtureCodes = new Set<string>([\"画面\", \"机\"]);",
+        "const draft = new Set(fixtureCodes);",
+        "if (draft.has(\"画面\")) {",
+        "  draft.delete(\"画面\");",
+        "} else {",
+        "  draft.add(\"画面\");",
+        "}",
+        "console.log([...draft]); // [ '机' ]"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "入っているときは、delete で取り除きます。",
+          "type": [2, 3],
+          "focus": [3]
+        },
+        {
+          "say": "入っていないときは、add で足します。",
+          "type": [4, 5, 6],
+          "focus": [5]
+        },
+        {
+          "say": "足した値は、Set の最後に並びます。",
+          "part": {
+            "line": 5,
+            "text": "add"
+          }
+        },
+        {
+          "say": "画面は入っていたので、机だけが残ります。",
+          "type": [7],
+          "focus": [7]
+        },
+        {
+          "say": "確定済みの fixtureCodes には、手を付けていません。",
+          "focus": [0]
+        }
+      ]
+    },
+    {
+      "id": "toggle-check-quiz",
+      "kind": "code",
+      "title": "切り替えた結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-add-20261209",
+          "quote": "The add() method of Set instances inserts the specified value into this set, if it is not already present."
+        },
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "追加した値は最後に足されます。"
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const draft = new Set<string>([\"机\"]);",
+        "if (draft.has(\"画面\")) {",
+        "  draft.delete(\"画面\");",
+        "} else {",
+        "  draft.add(\"画面\");",
+        "}",
+        "console.log([...draft]);",
+        "// A: [ '机' ]",
+        "// B: [ '机', '画面' ]",
+        "// C: [ '画面' ]"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "beats": [
+        {
+          "say": "この結果は、どれでしょうか。",
+          "type": [7, 8, 9]
+        }
+      ]
+    },
+    {
+      "id": "toggle-check-answer",
+      "kind": "code",
+      "title": "切り替えた結果の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-add-20261209",
+          "quote": "The add() method of Set instances inserts the specified value into this set, if it is not already present."
+        },
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "追加した値は最後に足されます。"
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const draft = new Set<string>([\"机\"]);",
+        "if (draft.has(\"画面\")) {",
+        "  draft.delete(\"画面\");",
+        "} else {",
+        "  draft.add(\"画面\");",
+        "}",
+        "console.log([...draft]);",
+        "// A: [ '机' ]",
+        "// B: [ '机', '画面' ]",
+        "// C: [ '画面' ]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B で、画面が無いので add で足されます。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、画面を足さなかった場合です。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、机が消えた場合です。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`String(bookingAt.getMinutes()).padStart(2, \"0\")` で分の `5` を `\"05\"` にし、5 月 12 日 9 時 5 分から `\"2026-05-12\"`・`\"09:05\"`・`\"2026年5月12日（火）\"` の表示を作れる。",
+    "stuck": "分や月が 1 桁のまま並び、09:05 のような桁のそろった表示にならない。",
+    "points": ["getMinutes などの部品を padStart で桁をそろえ、決めた書式に組み立てます。"],
+    "leaveOut": ["Intl による書式の自動化"]
+  },
+  "summary": [
+    "分は getMinutes で読めます。",
+    "padStart で、足りない桁に 0 を足します。",
+    "部品を並べて、一覧や札の書式にします。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "予約の日時",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "一覧と案内札",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "予約の場面でしたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-minutes-20261209",
+          "quote": "The getMinutes() method of Date instances returns the minutes for this date according to local time."
+        }
+      ],
+      "beats": [
+        {
+          "say": "予約の日時が、五月十二日の九時五分に入っています。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "予約一覧には、年月日と時分を決まった桁で出したいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "案内札には、曜日つきの日付を出したいと思います。",
+          "show": ["n1"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "必要な部品を取り出し、指定の桁や曜日で表示するにはどう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minutes",
+      "kind": "code",
+      "title": "分を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-minutes-20261209",
+          "quote": "The getMinutes() method of Date instances returns the minutes for this date according to local time."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-hours-20261209",
+          "quote": "The getHours() method of Date instances returns the hours for this date according to local time."
+        }
+      ],
+      "code": [
+        "const bookingAt = new Date(2026, 5 - 1, 12, 9, 5);",
+        "console.log(bookingAt.getHours(), bookingAt.getMinutes()); // 9 5"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "予約は、五月十二日の九時五分です。",
+          "focus": [0]
+        },
+        {
+          "say": "分は、getMinutes で読みます。",
+          "part": {
+            "line": 1,
+            "text": "getMinutes()"
+          },
+          "term": {
+            "text": "getMinutes",
+            "ruby": "ゲットミニッツ",
+            "note": "分を読む"
+          }
+        },
+        {
+          "say": "時と分を並べると、九と五が出ます。",
+          "focus": [1]
+        },
+        {
+          "say": "このままでは、五分の分が一桁になります。",
+          "part": {
+            "line": 1,
+            "text": "bookingAt.getMinutes()"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pad",
+      "kind": "code",
+      "title": "桁をそろえる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-pad-start-20261209",
+          "quote": "The padStart() method of String values pads this string with a given string (repeated and/or truncated, if needed) so that the resulting string has a given length."
+        },
+        {
+          "ref": "SRC-mdn-js-string-function",
+          "quote": "String() が関数として（new なしで）呼び出された場合、 value が文字列プリミティブに変換されたものを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-string-pad-start-20261209",
+          "quote": "The padding is applied from the start of this string."
+        }
+      ],
+      "code": [
+        "const minutes = 5;",
+        "console.log(String(minutes).padStart(2, \"0\")); // 05",
+        "console.log(String(12).padStart(2, \"0\")); // 12"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "数は、String で文字列に変えます。",
+          "focus": [1]
+        },
+        {
+          "say": "padStart は、文字列の先頭に文字を足します。",
+          "part": {
+            "line": 1,
+            "text": "padStart"
+          },
+          "term": {
+            "text": "padStart",
+            "ruby": "パッドスタート",
+            "note": "先頭に足して桁をそろえる"
+          }
+        },
+        {
+          "say": "一つ目の二は、そろえたい長さです。",
+          "part": {
+            "line": 1,
+            "text": "2"
+          }
+        },
+        {
+          "say": "二つ目の零は、足りない分に足す文字です。",
+          "part": {
+            "line": 1,
+            "text": "\"0\""
+          }
+        },
+        {
+          "say": "五は、零を足して零五になります。",
+          "part": {
+            "line": 1,
+            "text": "String(minutes)"
+          }
+        },
+        {
+          "say": "十二は、すでに二桁なので変わりません。",
+          "focus": [2]
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "桁をそろえた結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-pad-start-20261209",
+          "quote": "The padStart() method of String values pads this string with a given string (repeated and/or truncated, if needed) so that the resulting string has a given length."
+        },
+        {
+          "ref": "SRC-mdn-js-string-pad-start-20261209",
+          "quote": "If the value is less than or equal to str.length, then str is returned as-is."
+        }
+      ],
+      "code": [
+        "const minute = 10;",
+        "console.log(String(minute).padStart(3, \"0\"));",
+        "// A: 10",
+        "// B: 010",
+        "// C: 100"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "表示される文字は、どれでしょうか。",
+          "type": [2, 3, 4]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "桁をそろえた結果の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-string-pad-start-20261209",
+          "quote": "The padding is applied from the start of this string."
+        },
+        {
+          "ref": "SRC-mdn-js-string-pad-start-20261209",
+          "quote": "A String of the specified targetLength with padString applied at the start."
+        }
+      ],
+      "code": [
+        "const minute = 10;",
+        "console.log(String(minute).padStart(3, \"0\"));",
+        "// A: 10",
+        "// B: 010",
+        "// C: 100"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [3],
+          "part": {
+            "line": 3,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A は、長さが三にそろっていません。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、先頭に零を足した三桁です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、零を後ろに足しています。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "hour-minute",
+      "kind": "code",
+      "title": "時分の札を作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-hours-20261209",
+          "quote": "The getHours() method of Date instances returns the hours for this date according to local time."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-minutes-20261209",
+          "quote": "The getMinutes() method of Date instances returns the minutes for this date according to local time."
+        },
+        {
+          "ref": "SRC-mdn-js-string-pad-start-20261209",
+          "quote": "The padStart() method of String values pads this string with a given string (repeated and/or truncated, if needed) so that the resulting string has a given length."
+        }
+      ],
+      "code": [
+        "const bookingAt = new Date(2026, 5 - 1, 12, 9, 5);",
+        "const pad = (n: number): string => String(n).padStart(2, \"0\");",
+        "const hours = pad(bookingAt.getHours());",
+        "const minutes = pad(bookingAt.getMinutes());",
+        "console.log(`${hours}:${minutes}`); // 09:05"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "桁をそろえる関数を、先に用意します。",
+          "focus": [1]
+        },
+        {
+          "say": "時と分を、それぞれ二桁にします。",
+          "focus": [2, 3]
+        },
+        {
+          "say": "コロンでつなぐと、九時五分の札ができます。",
+          "focus": [4]
+        }
+      ]
+    },
+    {
+      "id": "iso-date",
+      "kind": "code",
+      "title": "年月日の札を作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-full-year-20261209",
+          "quote": "The getFullYear() method of Date instances returns the year for this date according to local time."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-date",
+          "quote": "月を取得しますが、0-11を返すため実際の月にするためには1を加算してください。"
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-date-20261209",
+          "quote": "The getDate() method of Date instances returns the day of the month for this date according to local time."
+        }
+      ],
+      "code": [
+        "const bookingAt = new Date(2026, 5 - 1, 12, 9, 5);",
+        "const pad = (n: number): string => String(n).padStart(2, \"0\");",
+        "const month = pad(bookingAt.getMonth() + 1);",
+        "const day = pad(bookingAt.getDate());",
+        "console.log(`${bookingAt.getFullYear()}-${month}-${day}`); // 2026-05-12"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "月は、月番号に一を足して、二桁にします。",
+          "focus": [2]
+        },
+        {
+          "say": "日も、二桁にそろえます。",
+          "focus": [3]
+        },
+        {
+          "say": "年はそのままで、ハイフンでつなぎます。",
+          "focus": [4]
+        }
+      ]
+    },
+    {
+      "id": "jp-card",
+      "kind": "code",
+      "title": "曜日つきの札を作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-day-20261209",
+          "quote": "The getDay() method of Date instances returns the day of the week for this date according to local time, where 0 represents Sunday."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-day-20261209",
+          "quote": "The return value of getDay() is zero-based, which is useful for indexing into arrays of days, for example:"
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-date",
+          "quote": "月を取得しますが、0-11を返すため実際の月にするためには1を加算してください。"
+        }
+      ],
+      "code": [
+        "const bookingAt = new Date(2026, 5 - 1, 12, 9, 5);",
+        "const days = [\"日\", \"月\", \"火\", \"水\", \"木\", \"金\", \"土\"];",
+        "const year = bookingAt.getFullYear();",
+        "const month = bookingAt.getMonth() + 1;",
+        "const date = bookingAt.getDate();",
+        "const weekday = days[bookingAt.getDay()] ?? \"\";",
+        "console.log(`${year}年${month}月${date}日（${weekday}）`);",
+        "// 2026年5月12日（火）"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "曜日の文字は、番号を添字にして取り出します。",
+          "focus": [1, 5]
+        },
+        {
+          "say": "年と月と日は、二桁にせず、そのまま使います。",
+          "focus": [2, 3, 4]
+        },
+        {
+          "say": "曜日を括弧で囲んで、日付の札にします。",
+          "focus": [6]
+        }
+      ]
+    }
+  ]
+}

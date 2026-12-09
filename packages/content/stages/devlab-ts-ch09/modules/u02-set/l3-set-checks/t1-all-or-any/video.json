@@ -1,0 +1,369 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "設備が `[\"画面\", \"机\"]` のとき、`[\"画面\", \"マイク\"].every((code) => roomFixtures.has(code))` は `false`、同じ条件の `some` は `true`。別の集合と `size` が同じで全要素が入っていれば同じ集まりと判定できる。",
+    "stuck": "every と some の違いと、空の配列での結果を取り違えやすい。",
+    "points": ["has の結果に every と some を使い、全部・どれか・同じを判定します。"],
+    "leaveOut": ["Set.prototype.isSubsetOf", "並べ替えを使う比較"]
+  },
+  "summary": [
+    "every は全部、some はどれかを調べます。",
+    "件数と全件の確認で同じ集まりを判定します。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "必須の設備",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "候補の設備",
+          "icon": "file",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "別の部屋",
+          "icon": "repeat",
+          "at": [3, 1]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "設備の一覧どうしを比べたい",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "会議室には、設備の一覧があります。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "必須の設備が、全部あるかを調べたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "候補の設備が、一つでもあるかも調べたいと思います。",
+          "show": ["n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "別の部屋と同じ設備かも、調べたいと思います。",
+          "pulse": ["n0"]
+        },
+        {
+          "say": "設備の一覧どうしを比べるには、どう書けばよいでしょうか。",
+          "pulse": ["n2"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "every-some",
+      "kind": "code",
+      "title": "全部あるか、どれかあるか",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-mdn-js-array-every-20261209",
+          "quote": "The every() method of Array instances returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true."
+        },
+        {
+          "ref": "SRC-mdn-js-array-some-20261209",
+          "quote": "The some() method of Array instances returns true if it finds an element in the array that satisfies the provided testing function. Otherwise, it returns false."
+        }
+      ],
+      "code": [
+        "const roomFixtures = new Set<string>([\"画面\", \"机\"]);",
+        "const wanted = [\"画面\", \"マイク\"];",
+        "console.log(wanted.every((code) => roomFixtures.has(code)));",
+        "console.log(wanted.some((code) => roomFixtures.has(code)));"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "部屋の設備は roomFixtures、候補は wanted です。",
+          "type": [0, 1]
+        },
+        {
+          "say": "まず、候補を 1 つずつ has で調べます。",
+          "row": [0],
+          "focus": [0]
+        },
+        {
+          "say": "画面は入っていますが、マイクは入っていません。",
+          "row": [1],
+          "focus": [1]
+        },
+        {
+          "say": "全部が true かを調べるのが、every です。",
+          "type": [2],
+          "row": [2],
+          "part": {
+            "line": 2,
+            "text": "every"
+          }
+        },
+        {
+          "say": "一つでも true があるかを調べるのが、some です。",
+          "type": [3],
+          "row": [3],
+          "part": {
+            "line": 3,
+            "text": "some"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "has(\"画面\")",
+            "result": "true"
+          },
+          {
+            "call": "has(\"マイク\")",
+            "result": "false"
+          },
+          {
+            "call": "every",
+            "result": "false",
+            "note": "全部あるか"
+          },
+          {
+            "call": "some",
+            "result": "true",
+            "note": "どれかあるか"
+          }
+        ]
+      }
+    },
+    {
+      "id": "every-some-quiz",
+      "kind": "code",
+      "title": "全部とどれか",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-every-20261209",
+          "quote": "The every() method of Array instances returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true."
+        },
+        {
+          "ref": "SRC-mdn-js-array-some-20261209",
+          "quote": "The some() method of Array instances returns true if it finds an element in the array that satisfies the provided testing function. Otherwise, it returns false."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const roomFixtures = new Set<string>([\"画面\", \"机\"]);",
+        "const wanted = [\"マイク\", \"机\"];",
+        "console.log(wanted.every((code) => roomFixtures.has(code)));",
+        "console.log(wanted.some((code) => roomFixtures.has(code)));",
+        "// A: false, false",
+        "// B: false, true",
+        "// C: true, true"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "この 2 行の結果は、どれでしょうか。",
+          "type": [4, 5, 6]
+        }
+      ]
+    },
+    {
+      "id": "every-some-answer",
+      "kind": "code",
+      "title": "全部とどれかの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-every-20261209",
+          "quote": "The every() method of Array instances returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true."
+        },
+        {
+          "ref": "SRC-mdn-js-array-some-20261209",
+          "quote": "The some() method of Array instances returns true if it finds an element in the array that satisfies the provided testing function. Otherwise, it returns false."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const roomFixtures = new Set<string>([\"画面\", \"机\"]);",
+        "const wanted = [\"マイク\", \"机\"];",
+        "console.log(wanted.every((code) => roomFixtures.has(code)));",
+        "console.log(wanted.some((code) => roomFixtures.has(code)));",
+        "// A: false, false",
+        "// B: false, true",
+        "// C: true, true"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B で、机があるので some は true です。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、some も false と考えた場合です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、every も true と考えた場合です。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "same-set",
+      "kind": "code",
+      "title": "別の部屋と同じ設備か",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-size-20261209",
+          "quote": "The size accessor property of Set instances returns the number of (unique) elements in this set."
+        },
+        {
+          "ref": "SRC-mdn-js-array-every-20261209",
+          "quote": "The every() method of Array instances returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true."
+        }
+      ],
+      "code": [
+        "const roomFixtures = new Set<string>([\"画面\", \"机\"]);",
+        "const other = new Set<string>([\"机\", \"画面\"]);",
+        "const sameSize = other.size === roomFixtures.size;",
+        "const sameAll = [...other].every((code) => roomFixtures.has(code));",
+        "console.log(sameSize && sameAll); // true"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "別の部屋 other が、同じ設備かを調べます。",
+          "focus": [1]
+        },
+        {
+          "say": "まず、件数が同じかを size で比べます。",
+          "type": [2],
+          "focus": [2]
+        },
+        {
+          "say": "次に、other の全部が入っているかを調べます。",
+          "type": [3],
+          "focus": [3]
+        },
+        {
+          "say": "件数が同じで全部入っていれば、同じ設備です。",
+          "type": [4],
+          "focus": [4]
+        }
+      ]
+    },
+    {
+      "id": "same-set-term",
+      "kind": "code",
+      "title": "部分集合という呼び名",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-is-subset-of-ja-20261209",
+          "quote": "数学的な記法では、部分集合は次のように定義されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-is-subset-of-ja-20261209",
+          "quote": "isSubsetOf() は Set インスタンスのメソッドで、集合を取り、この Set のすべての要素が与えられた集合にあることを示す論理値を返します。"
+        }
+      ],
+      "code": [
+        "const roomFixtures = new Set<string>([\"画面\", \"机\"]);",
+        "const other = new Set<string>([\"机\", \"画面\"]);",
+        "const sameSize = other.size === roomFixtures.size;",
+        "const sameAll = [...other].every((code) => roomFixtures.has(code));",
+        "console.log(sameSize && sameAll); // true"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "全部入っている関係を、部分集合と呼びます。",
+          "term": {
+            "text": "部分集合",
+            "ruby": "ぶぶんしゅうごう",
+            "note": "全部が相手に入る集まり"
+          },
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "kind": "code",
+      "title": "候補が空のとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-every-20261209",
+          "quote": "for an empty array, it returns true"
+        }
+      ],
+      "code": [
+        "const roomFixtures = new Set<string>([\"画面\", \"机\"]);",
+        "const none: string[] = [];",
+        "console.log(none.every((code) => roomFixtures.has(code))); // true"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "候補が空の配列でも、every は true を返します。",
+          "type": [1, 2],
+          "focus": [2]
+        },
+        {
+          "say": "外れる設備が 1 つも無いので、全部あると数えます。",
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

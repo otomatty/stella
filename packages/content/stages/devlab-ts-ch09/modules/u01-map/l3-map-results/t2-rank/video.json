@@ -1,0 +1,259 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const ordered = [...capacityByRoom].sort((a, b) => b[1] - a[1]);` で `A1 → 6, B2 → 10, C3 → 10` を `B2, C3, A1` の順にし、`ordered[0]?.[0]` で `\"B2\"`、空なら `undefined` を得られる。",
+    "stuck": "同じ定員の部屋の順が入れ替わると思い、上位の選び方に迷う。",
+    "points": ["比較結果が 0 の組は元の順を保つので、台帳の順を同点の決め手にして上位を選べる。"],
+    "leaveOut": ["比較関数の満たすべき条件", "toSorted"]
+  },
+  "summary": [
+    "追加順の組を、定員の大きい順に並べ替えます。",
+    "比較が 0 の組は、元の順を保ちます。",
+    "先頭の組から上位の部屋を取ります。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "部屋の台帳",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "上位の部屋",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "定員の多い部屋を先に出したい",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-20261209",
+          "quote": "Iteration happens in insertion order, which corresponds to the order in which each key-value pair was first inserted into the map by the set() method"
+        }
+      ],
+      "beats": [
+        {
+          "say": "定員の多い部屋を、優先して出したいと思います。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "同じ定員なら、台帳で先の部屋を先に出したいです。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "台帳の順を同点の決め手にするには、どう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rank-cards",
+      "kind": "motion",
+      "title": "同点の組は元の順のまま",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is supplied, all non-undefined array elements are sorted according to the return value of the compare function"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "Since version 10 (or ECMAScript 2019), the specification dictates that Array.prototype.sort is stable."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "It's important to note that students that have the same grade (for example, Alex and Devlin), will remain in the same order as before calling the sort. This is what a stable sorting algorithm guarantees."
+        }
+      ],
+      "motion": "local:rank-cards",
+      "beats": [
+        {
+          "say": "台帳の組を、追加した順に配列へ取り出します。"
+        },
+        {
+          "say": "定員の大きい順に並べ替えます。"
+        },
+        {
+          "say": "B2 と C3 は同じ定員で、比較の結果は 0 です。"
+        },
+        {
+          "say": "こうした並べ替えを、安定ソートと呼びます。",
+          "term": {
+            "text": "安定ソート",
+            "ruby": "あんていソート",
+            "note": "同点は元の順のまま"
+          }
+        },
+        {
+          "say": "同点の C3 は、B2 の後ろに残ります。"
+        },
+        {
+          "say": "先頭の組の番号が、定員の多い部屋です。"
+        }
+      ]
+    },
+    {
+      "id": "empty-rank",
+      "kind": "code",
+      "title": "空の台帳の先頭",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "The sort() method of Array instances sorts the elements of an array in place and returns the reference to the same array, now sorted."
+        },
+        {
+          "ref": "SRC-mdn-js-optional-chaining-20261130",
+          "quote": "obj または func が null または undefined の場合は undefined です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "noUncheckedIndexedAccessはインデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にするコンパイラオプションです。"
+        }
+      ],
+      "code": [
+        "const empty = new Map<string, number>();",
+        "const ordered = [...empty].sort((a, b) => b[1] - a[1]);",
+        "console.log(ordered[0]?.[0]); // undefined"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "部屋が 1 つもない台帳でも、同じ書き方です。",
+          "part": {
+            "line": 0,
+            "text": "new Map<string, number>()"
+          }
+        },
+        {
+          "say": "並べ替えた配列は、空のままです。",
+          "type": [1]
+        },
+        {
+          "say": "先頭の組がないので、読むと undefined になります。",
+          "type": [2]
+        }
+      ]
+    },
+    {
+      "id": "stable-second-quiz",
+      "kind": "code",
+      "title": "同点の順",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is supplied, all non-undefined array elements are sorted according to the return value of the compare function"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "This is what a stable sorting algorithm guarantees."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const seatsByRoom = new Map<string, number>([",
+        "  [\"D4\", 8], [\"E5\", 8], [\"F6\", 12],",
+        "]);",
+        "const ordered = [...seatsByRoom].sort((a, b) => b[1] - a[1]);",
+        "console.log(ordered[1]?.[0]);",
+        "// A: \"D4\"",
+        "// B: \"E5\"",
+        "// C: \"F6\""
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "D4 と E5 が同じ定員のとき、二番目の部屋はどれでしょうか。",
+          "type": [5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "stable-second-answer",
+      "kind": "code",
+      "title": "同点の順の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "If compareFn is supplied, all non-undefined array elements are sorted according to the return value of the compare function"
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "Since version 10 (or ECMAScript 2019), the specification dictates that Array.prototype.sort is stable."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "It's important to note that students that have the same grade (for example, Alex and Devlin), will remain in the same order as before calling the sort. This is what a stable sorting algorithm guarantees."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const seatsByRoom = new Map<string, number>([",
+        "  [\"D4\", 8], [\"E5\", 8], [\"F6\", 12],",
+        "]);",
+        "const ordered = [...seatsByRoom].sort((a, b) => b[1] - a[1]);",
+        "console.log(ordered[1]?.[0]);",
+        "// A: \"D4\"",
+        "// B: \"E5\"",
+        "// C: \"F6\""
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [0, 1, 2, 3, 4]
+        },
+        {
+          "say": "同じ定員なら台帳で先の D4 が先なので、D4 です。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "E5 は三番目で、同点では台帳の順を保ちます。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "F6 は定員が最も多いので、先頭です。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

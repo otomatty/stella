@@ -1,0 +1,370 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`new Set<string>([\"画面\", \"机\", \"画面\"])` の `.size` は `2` で、元の `.length` の `3` より少ないので重複ありと分かる。",
+    "stuck": "同じ値を Set に入れても件数が増えないことを、配列と同じ数え方で見てしまいやすい。",
+    "points": ["Set は同じ値を 1 件にまとめ、size で重複を除いた件数を数えます。"],
+    "leaveOut": ["値の追加と削除", "配列への取り出し"]
+  },
+  "summary": ["Set は同じ値を 1 件にまとめます。", "size を元の件数と比べて重複を確かめます。"],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "設備の希望",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "同じ項目あり",
+          "icon": "repeat",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "種類数",
+          "icon": "result",
+          "at": [3, 1]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "設備の種類数を知りたい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "Setには重複する値が格納できません。"
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "設備の希望が、同じ項目を含んで何件か届きます。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "同じ項目は 1 つと数えて、種類数を知りたいと思います。",
+          "show": ["n1", "n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "同じ項目が重なっていたかも、確かめたいと思います。",
+          "pulse": ["n1"]
+        },
+        {
+          "say": "まとめて数え、重複も確かめるには、どう書けばよいでしょうか。",
+          "pulse": ["n2"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "request-cards",
+      "kind": "motion",
+      "title": "配列を Set に渡して数える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "コンストラクタに配列を渡すと、値がSetに格納されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-size-20261209",
+          "quote": "The size accessor property of Set instances returns the number of (unique) elements in this set."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "TypeScriptでSetの型注釈をする場合は、Set<string>のようにSet要素の型を型変数に指定します。"
+        }
+      ],
+      "motion": "local:request-cards",
+      "beats": [
+        {
+          "say": "希望の一覧は、配列 requests です。"
+        },
+        {
+          "say": "同じ値を重ねずに持つ入れ物を、Set と呼びます。",
+          "term": {
+            "text": "Set",
+            "ruby": "セット",
+            "note": "重複のない値の集まり"
+          }
+        },
+        {
+          "say": "new Set に配列を渡すと、要素が Set に入ります。"
+        },
+        {
+          "say": "山かっこの string は、Set の要素の型です。",
+          "speech": "山かっこのストリングは、Set の要素の型です。"
+        },
+        {
+          "say": "画面と机の札が、順に Set へ入ります。"
+        },
+        {
+          "say": "もう 1 枚の画面は、枠を増やしません。"
+        },
+        {
+          "say": "size は Set に入った件数で、2 です。"
+        }
+      ]
+    },
+    {
+      "id": "request-compare",
+      "kind": "code",
+      "title": "配列と Set の件数を比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-size-20261209",
+          "quote": "The size accessor property of Set instances returns the number of (unique) elements in this set."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": [
+        "const requests = [\"画面\", \"机\", \"画面\"];",
+        "const fixtureCodes = new Set<string>(requests);",
+        "console.log(requests.length, fixtureCodes.size); // 3 2"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "コードのとおり、配列は 3 要素で、Set は 2 件です。",
+          "type": [2],
+          "focus": [2]
+        }
+      ]
+    },
+    {
+      "id": "size-quiz",
+      "kind": "code",
+      "title": "Set の件数",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-size-20261209",
+          "quote": "The size accessor property of Set instances returns the number of (unique) elements in this set."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "Setには重複する値が格納できません。"
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const picks = new Set<string>([\"机\", \"机\", \"マイク\"]);",
+        "console.log(picks.size);",
+        "// A: 3",
+        "// B: 2",
+        "// C: 1"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "この picks の size は、いくつでしょうか。",
+          "type": [2, 3, 4]
+        }
+      ]
+    },
+    {
+      "id": "size-answer",
+      "kind": "code",
+      "title": "Set の件数の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-size-20261209",
+          "quote": "The size accessor property of Set instances returns the number of (unique) elements in this set."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "Setには重複する値が格納できません。"
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const picks = new Set<string>([\"机\", \"机\", \"マイク\"]);",
+        "console.log(picks.size);",
+        "// A: 3",
+        "// B: 2",
+        "// C: 1"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B の 2 です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A の 3 は、机を 2 回数えた件数です。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C の 1 は、机だけを数えた件数です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repeat-check",
+      "kind": "code",
+      "title": "重複があったかを確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-size-20261209",
+          "quote": "The size accessor property of Set instances returns the number of (unique) elements in this set."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": [
+        "const requests = [\"画面\", \"机\", \"画面\"];",
+        "const fixtureCodes = new Set<string>(requests);",
+        "const repeated = fixtureCodes.size < requests.length;",
+        "console.log(repeated); // true"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "Set の件数が元の配列より少なければ、重複があったと分かります。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "fixtureCodes.size < requests.length"
+          }
+        },
+        {
+          "say": "size と length を比べるだけです。",
+          "focus": [2]
+        },
+        {
+          "say": "結果は true で、重複がありました。",
+          "type": [3],
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "repeat-quiz",
+      "kind": "code",
+      "title": "重複の確かめ方",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-size-20261209",
+          "quote": "The size accessor property of Set instances returns the number of (unique) elements in this set."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const base = [\"画面\", \"机\"];",
+        "const codes = new Set<string>(base);",
+        "console.log(codes.size < base.length);",
+        "// A: true",
+        "// B: false",
+        "// C: 2"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "この結果は、どれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "repeat-answer",
+      "kind": "code",
+      "title": "重複の確かめ方の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-size-20261209",
+          "quote": "The size accessor property of Set instances returns the number of (unique) elements in this set."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const base = [\"画面\", \"机\"];",
+        "const codes = new Set<string>(base);",
+        "console.log(codes.size < base.length);",
+        "// A: true",
+        "// B: false",
+        "// C: 2"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B の false で、件数が同じなので重複はありません。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A の true は、重複があるときの結果です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C の 2 は、比べる前の size の値です。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

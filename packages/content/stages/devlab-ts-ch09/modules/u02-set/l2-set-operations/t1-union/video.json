@@ -1,0 +1,242 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`new Set([...morning, ...afternoon])` で、`[\"画面\", \"机\"]` と `[\"マイク\", \"画面\"]` から `[\"画面\", \"机\", \"マイク\"]` の順で得られる。",
+    "stuck": "2 つの配列をつなぐだけだと、同じ設備が 2 回並ぶことを見落としやすい。",
+    "points": ["スプレッドでつないだ配列を Set に渡し、どちらかにある値を 1 回ずつ集めます。"],
+    "leaveOut": ["共通の値の選び方", "Set.prototype.union"]
+  },
+  "summary": ["2 つの配列をスプレッドでつなぎます。", "Set に渡して同じ設備を 1 回にします。"],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "午前の設備",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "午後の設備",
+          "icon": "file",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "準備する設備",
+          "icon": "result",
+          "at": [3, 1]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "準備する設備の一覧を作りたい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "Setには重複する値が格納できません。"
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "午前の予約で使う設備が、一覧で分かっています。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "午後の予約で使う設備も、一覧で分かっています。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "両方をまとめて、準備する設備の一覧を作りたいと思います。",
+          "show": ["n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "同じ設備を 1 回だけ並べるには、どう書けばよいでしょうか。",
+          "pulse": ["n2"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "union-cards",
+      "kind": "motion",
+      "title": "両方の設備を 1 回ずつ集める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-spread-syntax-20261209",
+          "quote": "elements (for array literals) are expected"
+        },
+        {
+          "ref": "SRC-mdn-js-set-union-ja-20261209",
+          "quote": "数学的な記法では、和集合 (union) は次のように定義されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-20261209",
+          "quote": "You can iterate through the elements of a set in insertion order."
+        }
+      ],
+      "motion": "local:union-cards",
+      "beats": [
+        {
+          "say": "午前の設備は morning、午後の設備は afternoon です。"
+        },
+        {
+          "say": "スプレッドで、2 つの配列を 1 つに並べます。"
+        },
+        {
+          "say": "その配列を Set に渡すと、重なった設備は 1 つです。"
+        },
+        {
+          "say": "午前の画面と机が、先に Set へ入ります。"
+        },
+        {
+          "say": "午後の画面は、すでにあるので増えません。"
+        },
+        {
+          "say": "マイクだけが、後ろに足されます。"
+        },
+        {
+          "say": "午前の設備と、午後だけの設備が、1 つの配列に並びます。"
+        }
+      ]
+    },
+    {
+      "id": "union-term",
+      "kind": "code",
+      "title": "和集合という呼び名",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-union-ja-20261209",
+          "quote": "数学的な記法では、和集合 (union) は次のように定義されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-union-ja-20261209",
+          "quote": "union() は Set インスタンスのメソッドで、集合を受け取り、この Set と与えられた集合のどちらかまたは両方にある要素の入った新しい Set を返します"
+        }
+      ],
+      "code": [
+        "const morning = [\"画面\", \"机\"];",
+        "const afternoon = [\"マイク\", \"画面\"];",
+        "const prepared = new Set([...morning, ...afternoon]);",
+        "console.log([...prepared]); // [ '画面', '机', 'マイク' ]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "どちらかにある値の集まりを、和集合と呼びます。",
+          "term": {
+            "text": "和集合",
+            "ruby": "わしゅうごう",
+            "note": "どちらかにある値の集まり"
+          },
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "union-quiz",
+      "kind": "code",
+      "title": "つないだ設備の並び",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-20261209",
+          "quote": "You can iterate through the elements of a set in insertion order."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "Setには重複する値が格納できません。"
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const early = [\"R1\", \"R2\"];",
+        "const late = [\"R2\", \"R3\"];",
+        "console.log([...new Set([...early, ...late])]);",
+        "// A: [ 'R1', 'R2', 'R2', 'R3' ]",
+        "// B: [ 'R1', 'R2', 'R3' ]",
+        "// C: [ 'R3', 'R1', 'R2' ]"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "この結果は、どれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "union-answer",
+      "kind": "code",
+      "title": "つないだ設備の並びの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-20261209",
+          "quote": "You can iterate through the elements of a set in insertion order."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "Setには重複する値が格納できません。"
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const early = [\"R1\", \"R2\"];",
+        "const late = [\"R2\", \"R3\"];",
+        "console.log([...new Set([...early, ...late])]);",
+        "// A: [ 'R1', 'R2', 'R2', 'R3' ]",
+        "// B: [ 'R1', 'R2', 'R3' ]",
+        "// C: [ 'R3', 'R1', 'R2' ]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B で、R2 は 1 回だけ並びます。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、R2 が重複したままです。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、遅い枠の設備が先に並んでいます。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

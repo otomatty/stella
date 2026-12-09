@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch09/u05-modules@6",
-  "contentHash": "fc5ae48af29c3a3b3d98f32a985682e1744047bff1ef691746d307e84ce3621d",
+  "unitId": "devlab-ts-ch09/u05-modules@7",
+  "contentHash": "3c0fca2a51e7190f72c350a093bfbf28b4b2503e0e081f73d524dbf89920bb2b",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -9,6 +9,183 @@
       "environmentRef": "ts-test-02@1",
       "sourceRefs": ["SRC-typescriptbook-import-export-require"],
       "usedFor": "教材独自の課題。サバイバルTypeScript の組み込みの API とモジュールの範囲の書き方を、ドリルと応用問題で書く受入条件",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-named-exports/t1-named-values/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-import-export-require",
+        "SRC-mdn-js-import-20261209",
+        "SRC-mdn-js-modules-guide-20261209",
+        "SRC-mdn-js-export-20261209"
+      ],
+      "usedFor": "公開した値を名前付きで読み込むこと、モジュールと相対パス、公開できる宣言の範囲を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-named-exports/t2-export-list/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-import-export-require",
+        "SRC-mdn-js-export-20261209",
+        "SRC-mdn-js-modules-guide-20261209",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203"
+      ],
+      "usedFor": "公開する名前をまとめて書く書き方と、公開されない値の扱いを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-named-exports/t3-alias/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-modules-guide-20261209",
+        "SRC-mdn-js-import-20261209",
+        "SRC-typescriptbook-import-export-require"
+      ],
+      "usedFor": "公開側と読み込み側の as による別名の付け方を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-import-forms/t1-default/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-import-export-require",
+        "SRC-mdn-js-modules-guide-20261209",
+        "SRC-mdn-js-import-20261209",
+        "SRC-mdn-js-export-20261209"
+      ],
+      "usedFor": "既定の公開と、波かっこなしの読み込みを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-import-forms/t2-namespace/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-modules-guide-20261209",
+        "SRC-mdn-js-import-20261209",
+        "SRC-mdn-js-export-20261209"
+      ],
+      "usedFor": "名前空間として読み込む書き方を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-import-forms/t3-types/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-import-export-require",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+        "SRC-mdn-js-import-20261209"
+      ],
+      "usedFor": "型だけを公開して読み込む書き方と、値として使ったときの型検査の診断を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-re-export/t1-values/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-export-20261209",
+        "SRC-mdn-js-modules-guide-20261209",
+        "SRC-mdn-js-import-20261209"
+      ],
+      "usedFor": "元の値を公開口から再公開する書き方と、既定の値の扱いを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-re-export/t2-types/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-export-20261209",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+        "SRC-mdn-js-modules-guide-20261209",
+        "SRC-mdn-js-import-20261209"
+      ],
+      "usedFor": "型だけを再公開する書き方と、値と型を並べる書き方を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-split-module/t1-namespace/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-export-20261209",
+        "SRC-mdn-js-import-20261209",
+        "SRC-mdn-js-modules-guide-20261209"
+      ],
+      "usedFor": "名前空間の再公開と、名前付きでの読み込みを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-split-module/t2-keep-entry/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-export-20261209",
+        "SRC-mdn-js-modules-guide-20261209",
+        "SRC-mdn-js-import-20261209"
+      ],
+      "usedFor": "定義を移して元の公開口を保つ書き方と、読み込み先の選び方を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-named-exports/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-import-export-require",
+        "SRC-mdn-js-import-20261209",
+        "SRC-mdn-js-modules-guide-20261209",
+        "SRC-mdn-js-export-20261209",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-import-forms/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-import-export-require",
+        "SRC-mdn-js-modules-guide-20261209",
+        "SRC-mdn-js-import-20261209",
+        "SRC-mdn-js-export-20261209",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-re-export/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-export-20261209",
+        "SRC-mdn-js-modules-guide-20261209",
+        "SRC-mdn-js-import-20261209",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-split-module/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-export-20261209",
+        "SRC-mdn-js-import-20261209",
+        "SRC-mdn-js-modules-guide-20261209"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

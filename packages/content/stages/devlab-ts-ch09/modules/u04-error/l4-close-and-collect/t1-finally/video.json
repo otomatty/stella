@@ -1,0 +1,309 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`try { return readCapacity(); } finally { bookingLog.push(\"受付終了\"); }` で、成功時は定員 `6`、失敗時は同じ例外が外へ届き、どちらでもログに `\"受付終了\"` が 1 件残る。",
+    "stuck": "return や throw のあとには処理が動かないと思い、終了の記録を書き忘れやすい。",
+    "points": ["finally に終了処理を書くと、結果や例外を渡す前に必ず動きます。"],
+    "leaveOut": ["finally の中での return", "非同期の finally"]
+  },
+  "summary": ["成功しても失敗しても finally は動きます。", "結果や例外は、そのあと外へ届きます。"],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "定員の確認",
+          "icon": "search",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "終わりの記録",
+          "icon": "result",
+          "at": [2, 1]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "確認の終わりを記録する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "finallyは例外が発生しようがしまいが必ず実行される処理です。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "The finally block will always execute before control flow exits the try...catch...finally construct."
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "定員の確認は、成功することも失敗することもあります。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "どちらでも、確認が終わったことを記録したいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "結果を呼び出し元に渡す前に、同じ終了処理をどう書きますか。",
+          "pulse": ["n0", "n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finally",
+      "kind": "code",
+      "title": "finally に終了を書く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "The finally block will always execute before control flow exits the try...catch...finally construct."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "finallyは例外が発生しようがしまいが必ず実行される処理です。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        }
+      ],
+      "code": [
+        "function readCapacity(room: string): number {",
+        "  if (room !== \"A1\") throw new RangeError(`${room} は未登録です`);",
+        "  return 6;",
+        "}",
+        "const bookingLog: string[] = [];",
+        "function checkedCapacity(room: string): number {",
+        "  try {",
+        "    return readCapacity(room);",
+        "  } finally {",
+        "    bookingLog.push(\"受付終了\");",
+        "  }",
+        "}",
+        "console.log(checkedCapacity(\"A1\")); // 6"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "記録は、受付終了の文字を足す配列 bookingLog に残します。",
+          "focus": [4]
+        },
+        {
+          "say": "定員を返す処理は、try の中に書きます。",
+          "focus": [6, 7]
+        },
+        {
+          "say": "終了の記録は、finally の中に書きます。",
+          "focus": [8, 9]
+        },
+        {
+          "say": "A1 では、定員の 6 が返ります。",
+          "focus": [12]
+        }
+      ]
+    },
+    {
+      "id": "finally-route",
+      "kind": "motion",
+      "title": "どちらも finally を通る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "the effect of any return statement in the try block is deferred at the end of the finally block, although the return value expression is evaluated before entering the finally block."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "if an exception is thrown from the try block, even when there's no catch block to handle the exception, the finally block still executes, and the exception is thrown immediately after the finally block finishes executing."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "If a return statement is executed within a try block, its finally block, if present, is first executed, before the value is actually returned."
+        }
+      ],
+      "motion": "local:finally-route",
+      "beats": [
+        {
+          "say": "A1 のときは、try の中で 6 を返そうとします。"
+        },
+        {
+          "say": "Z9 のときは、try の中で例外が投げられます。"
+        },
+        {
+          "say": "どちらも、外へ出る前に finally を通ります。"
+        },
+        {
+          "say": "finally では、受付終了を記録します。"
+        },
+        {
+          "say": "そのあと、6 が返るか、同じ例外が外へ届きます。"
+        }
+      ]
+    },
+    {
+      "id": "log-quiz",
+      "kind": "code",
+      "title": "返す前の記録",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "the effect of any return statement in the try block is deferred at the end of the finally block, although the return value expression is evaluated before entering the finally block."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "If a return statement is executed within a try block, its finally block, if present, is first executed, before the value is actually returned."
+        }
+      ],
+      "code": [
+        "const bookingLog: string[] = [];",
+        "function checkedCapacity(): number {",
+        "  try {",
+        "    return 6;",
+        "  } finally {",
+        "    bookingLog.push(\"受付終了\");",
+        "  }",
+        "}",
+        "const capacity = checkedCapacity();",
+        "console.log(capacity, bookingLog.length);",
+        "// A: 6 0",
+        "// B: 6 1",
+        "// C: 6 2"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+      "beats": [
+        {
+          "say": "最後の行で記録される値は、どれでしょうか。",
+          "type": [10, 11, 12]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "log-answer",
+      "kind": "code",
+      "title": "返す前の記録の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "the effect of any return statement in the try block is deferred at the end of the finally block, although the return value expression is evaluated before entering the finally block."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "If a return statement is executed within a try block, its finally block, if present, is first executed, before the value is actually returned."
+        }
+      ],
+      "code": [
+        "const bookingLog: string[] = [];",
+        "function checkedCapacity(): number {",
+        "  try {",
+        "    return 6;",
+        "  } finally {",
+        "    bookingLog.push(\"受付終了\");",
+        "  }",
+        "}",
+        "const capacity = checkedCapacity();",
+        "console.log(capacity, bookingLog.length); // 6 1",
+        "// A: 6 0",
+        "// B: 6 1",
+        "// C: 6 2"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [11],
+          "part": {
+            "line": 11,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "finally は動くので、記録は 0 件になりません。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "6 を返す前に finally が動き、記録は 1 件です。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "checkedCapacity は 1 回だけ呼ばれています。",
+          "focus": [12],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "failure",
+      "kind": "code",
+      "title": "失敗のときの終了",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "if an exception is thrown from the try block, even when there's no catch block to handle the exception, the finally block still executes, and the exception is thrown immediately after the finally block finishes executing."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "The finally block will always execute before control flow exits the try...catch...finally construct."
+        }
+      ],
+      "code": [
+        "try {",
+        "  checkedCapacity(\"Z9\");",
+        "} catch (failure) {",
+        "  console.log(failure instanceof RangeError); // true",
+        "}",
+        "console.log(bookingLog.length); // 2"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "Z9 では、同じ例外が外へ届き、catch で受けられます。",
+          "focus": [1, 2, 3]
+        },
+        {
+          "say": "例外のときも、finally が動いています。",
+          "focus": [5]
+        },
+        {
+          "say": "成功と失敗で、終了の記録は 2 件になります。",
+          "focus": [5]
+        }
+      ]
+    }
+  ]
+}

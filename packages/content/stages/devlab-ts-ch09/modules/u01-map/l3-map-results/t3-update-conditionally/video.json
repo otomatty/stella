@@ -1,0 +1,314 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const previous = checkInByRoom.get(room); if (previous === undefined || minute > previous) checkInByRoom.set(room, minute);` で、同じ部屋に `510, 490, 540` が来たとき `540` を残せる。最初の位置を残すなら `!map.has(room)` で初回だけ書ける。",
+    "stuck": "同じキーに何度も set して、残したい値を上書きして消してしまう。",
+    "points": ["書き換える条件を決め、has や get で今の記録を確かめてから set する。"],
+    "leaveOut": ["getOrInsert", "Map.groupBy"]
+  },
+  "summary": [
+    "has で、初回だけ書きます。",
+    "get で古い記録と比べて、新しい値だけ書きます。",
+    "入力の Map は ReadonlyMap で読むだけにできます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "予約の記録",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "部屋ごとの印",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "残したい値だけ台帳に書きたい",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-20261209",
+          "quote": "Iteration happens in insertion order, which corresponds to the order in which each key-value pair was first inserted into the map by the set() method"
+        }
+      ],
+      "beats": [
+        {
+          "say": "部屋ごとに、最初に現れた位置を残したいと思います。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "いちばん新しい受付時刻も、残したいです。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "いつ台帳を書き換えるかを、部屋ごとにどう決めればよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-only",
+      "kind": "code",
+      "title": "初回だけ書く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-has-20261209",
+          "quote": "The has() method of Map instances returns a boolean indicating whether an entry with the specified key exists in this Map or not."
+        },
+        {
+          "ref": "SRC-mdn-js-map-set-20261209",
+          "quote": "The set() method of Map instances adds a new entry with a specified key and value to this Map, or updates an existing entry if the key already exists."
+        },
+        {
+          "ref": "SRC-mdn-js-map-20261209",
+          "quote": "Iteration happens in insertion order, which corresponds to the order in which each key-value pair was first inserted into the map by the set() method"
+        }
+      ],
+      "code": [
+        "const firstIndex = new Map<string, number>();",
+        "[\"A1\", \"B2\", \"A1\"].forEach((room, index) => {",
+        "  if (!firstIndex.has(room)) firstIndex.set(room, index);",
+        "});",
+        "console.log(firstIndex.get(\"A1\"), firstIndex.get(\"B2\")); // 0 1"
+      ],
+      "show": [0, 1, 3],
+      "beats": [
+        {
+          "say": "最初の位置を残すなら、まだ無い部屋だけを書きます。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "!firstIndex.has(room)"
+          }
+        },
+        {
+          "say": "A1 の 2 回目は、すでにあるので書きません。",
+          "focus": [2]
+        },
+        {
+          "say": "A1 は 0、B2 は 1 のまま残ります。",
+          "type": [4]
+        }
+      ]
+    },
+    {
+      "id": "latest",
+      "kind": "code",
+      "title": "古い記録と比べて書く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-get-20261209",
+          "quote": "The get() method of Map instances returns the value corresponding to the key in this Map, or undefined if there is none."
+        },
+        {
+          "ref": "SRC-mdn-js-map-set-20261209",
+          "quote": "The set() method of Map instances adds a new entry with a specified key and value to this Map, or updates an existing entry if the key already exists."
+        },
+        {
+          "ref": "SRC-mdn-js-map-has-20261209",
+          "quote": "The has() method of Map instances returns a boolean indicating whether an entry with the specified key exists in this Map or not."
+        }
+      ],
+      "code": [
+        "const checkInByRoom = new Map<string, number>();",
+        "const logs: [string, number][] = [[\"A1\", 510], [\"A1\", 490], [\"A1\", 540]];",
+        "for (const [room, minute] of logs) {",
+        "  const previous = checkInByRoom.get(room);",
+        "  if (previous === undefined || minute > previous) {",
+        "    checkInByRoom.set(room, minute);",
+        "  }",
+        "}",
+        "console.log(checkInByRoom.get(\"A1\")); // 540"
+      ],
+      "show": [0, 1, 2, 7],
+      "beats": [
+        {
+          "say": "いちばん新しい時刻を残すなら、古い記録と比べます。",
+          "type": [3]
+        },
+        {
+          "say": "記録が無いか、新しい時刻が大きいときだけ書きます。",
+          "type": [4, 5, 6]
+        },
+        {
+          "say": "510 のあとの 490 は、小さいので書きません。",
+          "focus": [4]
+        },
+        {
+          "say": "540 が来たときに、510 を置き換えます。",
+          "focus": [5]
+        },
+        {
+          "say": "A1 には、540 が残りました。",
+          "type": [8]
+        }
+      ]
+    },
+    {
+      "id": "overwrite-last-quiz",
+      "kind": "code",
+      "title": "条件なしの set",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-set-20261209",
+          "quote": "The set() method of Map instances adds a new entry with a specified key and value to this Map, or updates an existing entry if the key already exists."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "すでにキーがある場合は、値を上書きします。"
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const lastIndex = new Map<string, number>();",
+        "[\"A1\", \"B2\", \"A1\"].forEach((room, index) => {",
+        "  lastIndex.set(room, index);",
+        "});",
+        "console.log(lastIndex.get(\"A1\"));",
+        "// A: 0",
+        "// B: undefined",
+        "// C: 2"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "条件を付けずに set すると、A1 に残る位置はどれでしょうか。",
+          "type": [5, 6, 7]
+        }
+      ]
+    },
+    {
+      "id": "overwrite-last-answer",
+      "kind": "code",
+      "title": "条件なしの setの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-set-20261209",
+          "quote": "The set() method of Map instances adds a new entry with a specified key and value to this Map, or updates an existing entry if the key already exists."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "すでにキーがある場合は、値を上書きします。"
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const lastIndex = new Map<string, number>();",
+        "[\"A1\", \"B2\", \"A1\"].forEach((room, index) => {",
+        "  lastIndex.set(room, index);",
+        "});",
+        "console.log(lastIndex.get(\"A1\"));",
+        "// A: 0",
+        "// B: undefined",
+        "// C: 2"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [0, 1, 2, 3, 4]
+        },
+        {
+          "say": "0 は、まだ無いときだけ書いた場合の値です。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "undefined は、A1 が台帳にないときです。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "同じキーへの set は上書きするので、最後の 2 が残ります。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-only",
+      "kind": "code",
+      "title": "入力を読むだけの関数",
+      "sources": [
+        {
+          "ref": "SRC-typescript-lib-es2015-collection-6-0-2-20261209",
+          "quote": "interface ReadonlyMap<K, V> {"
+        },
+        {
+          "ref": "SRC-typescript-lib-es2015-collection-6-0-2-20261209",
+          "quote": "get(key: K): V | undefined;"
+        },
+        {
+          "ref": "SRC-typescript-lib-es2015-collection-6-0-2-20261209",
+          "quote": "has(key: K): boolean;"
+        }
+      ],
+      "code": [
+        "const checkInByRoom = new Map<string, number>([[\"A1\", 540]]);",
+        "function minuteIn(table: ReadonlyMap<string, number>, room: string) {",
+        "  return table.get(room) ?? 0;",
+        "}",
+        "console.log(minuteIn(checkInByRoom, \"A1\")); // 540"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "この関数は、部屋の表から値を読むだけです。",
+          "part": {
+            "line": 0,
+            "text": "checkInByRoom"
+          }
+        },
+        {
+          "say": "引数の型を、ReadonlyMap にします。",
+          "type": [1, 2, 3],
+          "term": {
+            "text": "ReadonlyMap",
+            "note": "get と has がある型"
+          }
+        },
+        {
+          "say": "ReadonlyMap には get があるので、値を読めます。",
+          "type": [4]
+        }
+      ]
+    }
+  ]
+}

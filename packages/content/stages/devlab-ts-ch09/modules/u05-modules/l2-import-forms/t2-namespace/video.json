@@ -1,0 +1,220 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`import * as roomRules from \"./room-rules\"` で読み、`roomRules.FLOOR_LABEL` が `\"東棟\"`、`roomRules.seatsPerRow()` が `6` になる。",
+    "stuck": "まとめた名前を付けたあとも、公開した名前だけを書いてしまう。",
+    "points": [
+      "import * as 名前 from で、公開された値を一つの名前にまとめ、ドットで一つずつ使えます。"
+    ],
+    "leaveOut": ["まとまりの中の値を波かっこで選ぶこと"]
+  },
+  "summary": [
+    "アスタリスクと as で、公開された値を一つにまとめます。",
+    "まとめた名前に続けて、ドットで値を選びます。",
+    "どのファイルの値かが、名前で分かります。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "部屋の決まり",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "どのファイルの値か",
+          "icon": "result",
+          "at": [2, 1]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "This grabs all the exports available inside module.js, and makes them available as members of an object Module, effectively giving it its own namespace."
+        }
+      ],
+      "beats": [
+        {
+          "say": "部屋の決まりが、少しずつ増えていきます。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "予約画面で、どのファイルの値かが分かるようにしたいと思います。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "公開された値を、一つのまとまりとして使うには、どう書けばよいでしょうか。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "namespace-import",
+      "kind": "motion",
+      "title": "公開された値をまとめて読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "This grabs all the exports available inside module.js, and makes them available as members of an object Module, effectively giving it its own namespace."
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Namespace import: import * as name from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "myModule represents a namespace object which contains all exports as properties."
+        }
+      ],
+      "motion": "local:namespace-import",
+      "beats": [
+        {
+          "say": "左は、部屋の決まりを書いたファイルです。"
+        },
+        {
+          "say": "右では、import の後ろにアスタリスクと as を書きます。"
+        },
+        {
+          "say": "公開された値をまとめた名前を、名前空間と呼びます。",
+          "term": {
+            "text": "名前空間",
+            "ruby": "なまえくうかん",
+            "note": "値をまとめた名前"
+          }
+        },
+        {
+          "say": "as の後ろに、まとまりの名前を自由に決めます。"
+        },
+        {
+          "say": "左の二つの値は、roomRules の中にまとまります。"
+        },
+        {
+          "say": "使うときは、まとまりの名前に続けて、ドットで値を選びます。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "まとまりからの読み方",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "myModule represents a namespace object which contains all exports as properties."
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Namespace import: import * as name from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "When importing this module, named exports must be referred to by the exact same name (optionally renaming it with as), but the default export can be imported with any name."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "import * as roomRules from \"./room-rules\";",
+        "// A: console.log(roomRules.FLOOR_LABEL);",
+        "// B: console.log(FLOOR_LABEL);",
+        "// C: console.log(roomRules.floorLabel);"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "FLOOR_LABEL を読むには、どう書けばよいでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "まとまりからの読み方の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "myModule represents a namespace object which contains all exports as properties."
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Namespace import: import * as name from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "When importing this module, named exports must be referred to by the exact same name (optionally renaming it with as), but the default export can be imported with any name."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "import * as roomRules from \"./room-rules\";",
+        "// A: console.log(roomRules.FLOOR_LABEL);",
+        "// B: console.log(FLOOR_LABEL);",
+        "// C: console.log(roomRules.floorLabel);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [1],
+          "part": {
+            "line": 1,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、まとまりの名前に続けて、公開した名前を選びます。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、まとまりの名前が無いので見つかりません。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、公開した名前と綴りが違います。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

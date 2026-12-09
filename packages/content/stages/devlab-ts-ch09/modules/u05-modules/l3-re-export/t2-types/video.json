@@ -1,0 +1,285 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`export type { BookingSlot } from \"./booking-types\"` と書くと、使う側が公開口から `import type { BookingSlot }` で読み込め、予約枠の `roomCode` が `\"A1\"` の値を検査できる。",
+    "stuck": "値の再公開と同じ書き方で、型を渡そうとして迷う。",
+    "points": [
+      "型は export type { 名前 } from で公開口から渡せます。値と一緒なら export { type 名前, 値の名前 } from と書きます。"
+    ],
+    "leaveOut": ["値だけの再公開"]
+  },
+  "summary": [
+    "型だけを渡すときは、export type と書きます。",
+    "使う側は、公開口から import type で読みます。",
+    "値と並べるときは、型の前に type を付けます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "予約画面の公開口",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "予約枠の型",
+          "icon": "result",
+          "at": [2, 1]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "A module can also \"relay\" values exported from other modules without the hassle of writing two separate import/export statements."
+        }
+      ],
+      "beats": [
+        {
+          "say": "予約画面の公開口から、値を使えるようにしてあります。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "同じ公開口で、予約枠の形も使えるようにしたいと思います。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "型だけを、定義元から公開口へ渡すには、どう書けばよいでしょうか。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reexport-type",
+      "kind": "motion",
+      "title": "型だけを再公開する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "Most of the \"import from\" syntaxes have \"export from\" counterparts."
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"'{0}' cannot be used as a value because it was exported using 'export type'.\": { \"category\": \"Error\", \"code\": 1362"
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "You can use the export ... from syntax to directly import and re-export in one line."
+        }
+      ],
+      "motion": "local:reexport-type",
+      "beats": [
+        {
+          "say": "左は、予約枠の型を定義したファイルです。"
+        },
+        {
+          "say": "右は、予約画面の公開口です。"
+        },
+        {
+          "say": "export type の後ろの波かっこに、型の名前を書きます。"
+        },
+        {
+          "say": "from の後ろには、型を定義したファイルを書きます。"
+        },
+        {
+          "say": "型だけを公開口から渡す書き方を、型の再エクスポートと呼びます。",
+          "term": {
+            "text": "型の再エクスポート",
+            "ruby": "かたのさいエクスポート",
+            "note": "型だけ公開し直す"
+          }
+        }
+      ]
+    },
+    {
+      "id": "use-type-entry",
+      "kind": "motion",
+      "title": "公開口から型を使う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Named import: import { export1, export2 } from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "A module can also \"relay\" values exported from other modules without the hassle of writing two separate import/export statements."
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"'{0}' cannot be used as a value because it was imported using 'import type'.\": { \"category\": \"Error\", \"code\": 1361"
+        }
+      ],
+      "motion": "local:use-type-entry",
+      "beats": [
+        {
+          "say": "左は公開口、右は予約の画面です。"
+        },
+        {
+          "say": "予約の画面は、公開口から型を読み込みます。"
+        },
+        {
+          "say": "読み込んだ型で、予約枠の値を確かめられます。"
+        },
+        {
+          "say": "部屋の番号は、A1 と出力されます。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "型の再公開",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "Most of the \"import from\" syntaxes have \"export from\" counterparts."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "You can use the export ... from syntax to directly import and re-export in one line."
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"'{0}' cannot be used as a value because it was exported using 'export type'.\": { \"category\": \"Error\", \"code\": 1362"
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "export type BookingSlot = { roomCode: string };  // booking-types.ts",
+        "// A: export type { BookingSlot } from \"./booking-types\";",
+        "// B: import type { BookingSlot } from \"./booking-types\";",
+        "// C: export type BookingSlot from \"./booking-types\";"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "型だけを公開口から渡すのは、どれでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "型の再公開の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "Most of the \"import from\" syntaxes have \"export from\" counterparts."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "You can use the export ... from syntax to directly import and re-export in one line."
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"'{0}' cannot be used as a value because it was exported using 'export type'.\": { \"category\": \"Error\", \"code\": 1362"
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "export type BookingSlot = { roomCode: string };  // booking-types.ts",
+        "// A: export type { BookingSlot } from \"./booking-types\";",
+        "// B: import type { BookingSlot } from \"./booking-types\";",
+        "// C: export type BookingSlot from \"./booking-types\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [1],
+          "part": {
+            "line": 1,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、型の名前を波かっこに書き、from で元を指します。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、読み込むだけで、公開口からは渡しません。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、波かっこが無く、書き方が合いません。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "value-with-type",
+      "kind": "code",
+      "title": "値と型を一緒に渡す",
+      "sources": [
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"The 'type' modifier cannot be used on a named import when 'import type' is used on its import statement.\": { \"category\": \"Error\", \"code\": 2206"
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "You can use the export ... from syntax to directly import and re-export in one line."
+        }
+      ],
+      "code": ["export {", "  type BookingSlot,", "  FIRST_SLOT,", "} from \"./booking-types\";"],
+      "show": true,
+      "beats": [
+        {
+          "say": "値も同じ元にあるときは、一つの波かっこに並べます。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "型の名前の前にだけ、type を付けます。",
+          "part": {
+            "line": 1,
+            "text": "type"
+          }
+        },
+        {
+          "say": "値は、これまでと同じように再公開されます。",
+          "focus": [2]
+        }
+      ]
+    }
+  ]
+}

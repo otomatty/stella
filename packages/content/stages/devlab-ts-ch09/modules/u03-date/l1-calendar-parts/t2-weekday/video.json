@@ -1,0 +1,206 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`new Date(2026, 4, 16).getDay()` は `6` なので、曜日の配列から `\"土\"` を読み、`day === 0 || day === 6` で週末と判定できる。",
+    "stuck": "getDate の日付と getDay の曜日の番号を取り違える。",
+    "points": ["getDay の番号から曜日の文字を取り出し、0 と 6 を週末と判定します。"],
+    "leaveOut": ["曜日の表示の言語切り替え"]
+  },
+  "summary": [
+    "getDay は、日曜日を 0 とする番号を返します。",
+    "番号を添字にして、曜日の文字を取り出します。",
+    "0 と 6 なら、週末と判定できます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "予約票",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "曜日と週末の印",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "予約の場面でしたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-day-20261209",
+          "quote": "The getDay() method of Date instances returns the day of the week for this date according to local time, where 0 represents Sunday."
+        }
+      ],
+      "beats": [
+        {
+          "say": "予約票に、日付だけでなく曜日も出したいと思います。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "土曜日と日曜日の予約には、印を付けたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "日付から、曜日を表示や判定に使える形で得るにはどう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n0"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "week",
+      "kind": "motion",
+      "title": "週の七つの枠に番号を付ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-day-20261209",
+          "quote": "The getDay() method of Date instances returns the day of the week for this date according to local time, where 0 represents Sunday."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-day-20261209",
+          "quote": "An integer, between 0 and 6, representing the day of the week for the given date according to local time: 0 for Sunday, 1 for Monday, 2 for Tuesday, and so on."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-day-20261209",
+          "quote": "The return value of getDay() is zero-based, which is useful for indexing into arrays of days, for example:"
+        }
+      ],
+      "motion": "local:weekday-grid",
+      "beats": [
+        {
+          "say": "カレンダーの一週間は、日曜日から始まる七つの枠です。"
+        },
+        {
+          "say": "枠の番号は、日曜日が零で、土曜日が六です。"
+        },
+        {
+          "say": "予約の五月十六日は、この枠にあります。"
+        },
+        {
+          "say": "getDay は、その枠の番号を返します。"
+        },
+        {
+          "say": "番号を添字にして、曜日の文字を取り出します。"
+        },
+        {
+          "say": "零か六なら、土曜日か日曜日の週末です。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "曜日の番号を求める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-day-20261209",
+          "quote": "An integer, between 0 and 6, representing the day of the week for the given date according to local time: 0 for Sunday, 1 for Monday, 2 for Tuesday, and so on."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-day-20261209",
+          "quote": "The getDay() method of Date instances returns the day of the week for this date according to local time, where 0 represents Sunday."
+        }
+      ],
+      "code": [
+        "const reviewAt = new Date(2026, 5 - 1, 20);",
+        "console.log(reviewAt.getDay());",
+        "// A: 3",
+        "// B: 4",
+        "// C: 20"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "二十日の getDay の値は、どれでしょうか。",
+          "type": [2, 3, 4]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "曜日の番号を求めるの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-day-20261209",
+          "quote": "An integer, between 0 and 6, representing the day of the week for the given date according to local time: 0 for Sunday, 1 for Monday, 2 for Tuesday, and so on."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-day-20261209",
+          "quote": "The getDay() method of Date instances returns the day of the week for this date according to local time, where 0 represents Sunday."
+        }
+      ],
+      "code": [
+        "const reviewAt = new Date(2026, 5 - 1, 20);",
+        "console.log(reviewAt.getDay());",
+        "// A: 3",
+        "// B: 4",
+        "// C: 20"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [2],
+          "part": {
+            "line": 2,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、土曜日の六から四日進んだ水曜日です。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、木曜日の番号です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、曜日ではなく日付の数です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    }
+  ]
+}

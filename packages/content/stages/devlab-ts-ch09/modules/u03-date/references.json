@@ -1,9 +1,169 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch09/u03-date@5",
-  "contentHash": "6ca3ab01ae35821aa941fcc81b8114c0a8122d1658660418e2634a0363137710",
+  "unitId": "devlab-ts-ch09/u03-date@6",
+  "contentHash": "ba4d388a5e3fd758ca98a41f754578c095338d152b8e1c24d455d781354659cf",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-calendar-parts/t1-local-date/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-date-constructor-20261209",
+        "SRC-mdn-js-date",
+        "SRC-typescriptbook-builtin-api-date",
+        "SRC-mdn-js-date-get-month-20261209",
+        "SRC-mdn-js-date-get-full-year-20261209",
+        "SRC-mdn-js-date-get-date-20261209",
+        "SRC-mdn-js-date-get-hours-20261209"
+      ],
+      "usedFor": "数値引数の Date、月番号、年月日と時の getter を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-calendar-parts/t2-weekday/slides.md",
+      "sourceRefs": ["SRC-mdn-js-date-get-day-20261209"],
+      "usedFor": "getDay の戻り値、曜日の配列の添字、週末の判定を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-edit-and-display/t1-copy-shift/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-date-get-time-20261209",
+        "SRC-mdn-js-date-constructor-20261209",
+        "SRC-mdn-js-date-set-date-20261209",
+        "SRC-mdn-js-date-set-hours-20261209"
+      ],
+      "usedFor": "getTime でのコピー、setDate と setHours の繰り上がり、夏時間の補足を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-edit-and-display/t2-format-parts/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-date-get-minutes-20261209",
+        "SRC-mdn-js-string-pad-start-20261209",
+        "SRC-mdn-js-date-get-hours-20261209",
+        "SRC-mdn-js-date-get-full-year-20261209",
+        "SRC-typescriptbook-builtin-api-date",
+        "SRC-mdn-js-date-get-date-20261209",
+        "SRC-mdn-js-date-get-day-20261209"
+      ],
+      "usedFor": "getMinutes、padStart の動き、日時の部品の組み立てを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-edit-and-display/t3-parse-local/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-date",
+        "SRC-typescriptbook-builtin-api-regexp",
+        "SRC-mdn-js-date-constructor-20261209",
+        "SRC-mdn-js-throw-20261201"
+      ],
+      "usedFor": "日付だけの文字の解釈、exec の結果、数値引数の現地の日時を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-compare-dates/t1-calendar-match/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-date-get-date-20261209",
+        "SRC-mdn-js-date-get-full-year-20261209",
+        "SRC-mdn-js-date-get-month-20261209"
+      ],
+      "usedFor": "年月日の getter と、月番号の比べ方を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-compare-dates/t2-instant-order/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-date-get-time-20261209",
+        "SRC-typescriptbook-builtin-api-date",
+        "SRC-mdn-js-array-sort-20261203",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array"
+      ],
+      "usedFor": "getTime の意味、sort の比較関数、スプレッドによるコピーを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-compare-dates/t3-calendar-distance/slides.md",
+      "sourceRefs": ["SRC-mdn-js-date-get-time-20261209", "SRC-mdn-js-date-utc-20261209"],
+      "usedFor": "getTime の差、Date.UTC の目盛り、暦の日数を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-month-boundaries/t1-last-day/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-date-constructor-20261209",
+        "SRC-mdn-js-date-get-date-20261209",
+        "SRC-mdn-js-date-get-month-20261209"
+      ],
+      "usedFor": "翌月の 0 日、年またぎの繰り上がり、getDate の日数を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-calendar-parts/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-date-constructor-20261209",
+        "SRC-mdn-js-date-get-month-20261209",
+        "SRC-mdn-js-date-get-hours-20261209",
+        "SRC-mdn-js-date-get-day-20261209"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-edit-and-display/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-date-get-time-20261209",
+        "SRC-mdn-js-date-set-date-20261209",
+        "SRC-mdn-js-string-pad-start-20261209",
+        "SRC-typescriptbook-builtin-api-regexp",
+        "SRC-mdn-js-date"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-compare-dates/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-date-get-full-year-20261209",
+        "SRC-mdn-js-date-get-date-20261209",
+        "SRC-mdn-js-array-sort-20261203",
+        "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
+        "SRC-mdn-js-date-utc-20261209"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-month-boundaries/knowledge.md",
+      "sourceRefs": ["SRC-mdn-js-date-constructor-20261209", "SRC-mdn-js-date-get-date-20261209"],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q03/README.md",
       "environmentRef": "ts-test-02@1",

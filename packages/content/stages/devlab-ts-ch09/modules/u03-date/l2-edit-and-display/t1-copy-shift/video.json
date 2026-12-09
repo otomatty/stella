@@ -1,0 +1,430 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const proposal = new Date(bookingAt.getTime()); proposal.setDate(proposal.getDate() + 1);` で 6 月 30 日 22 時の予約から 7 月 1 日 22 時の案を作れる。同じ元から時を `setHours(... + 3)` で進めると 7 月 1 日 1 時になる。",
+    "stuck": "元の Date を書き換えてしまい、予約の元の日時を失う。",
+    "points": ["getTime でコピーを作り、setDate と setHours で月や日をまたいでずらします。"],
+    "leaveOut": ["月や年を直接書き換える操作"]
+  },
+  "summary": [
+    "getTime の数で、同じ時点のコピーを作ります。",
+    "setDate と setHours で、繰り上がります。",
+    "ずらしても、元の予約は変わりません。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "元の予約",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "ずらした案",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ]
+    },
+    "copy": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "元の予約",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "コピー",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "予約の場面でしたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-time-20261209",
+          "quote": "You can use this method to help assign a date and time to another Date object."
+        }
+      ],
+      "beats": [
+        {
+          "say": "予約が、六月三十日の二十二時に入っています。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "元の予約は残したまま、翌日の同じ時間の案を作りたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "三時間あとの案も、作りたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "元の日時を残し、月や日をまたいでずらすにはどう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copy",
+      "kind": "code",
+      "title": "getTime でコピーを作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-get-time-20261209",
+          "quote": "The getTime() method of Date instances returns the number of milliseconds for this date since the epoch, which is defined as the midnight at the beginning of January 1, 1970, UTC."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-time-20261209",
+          "quote": "You can use this method to help assign a date and time to another Date object."
+        },
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "An integer value representing the timestamp (the number of milliseconds since midnight at the beginning of January 1, 1970, UTC — a.k.a. the epoch)."
+        }
+      ],
+      "code": [
+        "const bookingAt = new Date(2026, 6 - 1, 30, 22);",
+        "const proposal = new Date(bookingAt.getTime());",
+        "console.log(proposal.getMonth() + 1, proposal.getDate()); // 6 30"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "元の予約は、六月三十日の二十二時です。",
+          "focus": [0],
+          "figure": {
+            "show": ["n0"],
+            "pulse": ["n0"],
+            "tag": {
+              "n0": "6月30日22時"
+            }
+          }
+        },
+        {
+          "say": "getTime は、時点を表すミリ秒の数を返します。",
+          "focus": [1],
+          "figure": {
+            "pulse": ["n0"]
+          },
+          "term": {
+            "text": "getTime",
+            "ruby": "ゲットタイム",
+            "note": "時点を表す数"
+          }
+        },
+        {
+          "say": "その数を渡すと、同じ時点のコピーができます。",
+          "part": {
+            "line": 1,
+            "text": "bookingAt.getTime()"
+          },
+          "figure": {
+            "show": ["n1"],
+            "pulse": ["n1"],
+            "tag": {
+              "n1": "6月30日22時"
+            }
+          }
+        },
+        {
+          "say": "コピーの月と日は、六月三十日のままです。",
+          "focus": [2],
+          "figure": {
+            "pulse": []
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "copy"
+      },
+      "reset": true
+    },
+    {
+      "id": "shift-date",
+      "kind": "code",
+      "title": "コピーの日を進める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-set-date-20261209",
+          "quote": "The setDate() method of Date instances changes the day of the month for this date according to local time."
+        },
+        {
+          "ref": "SRC-mdn-js-date-set-date-20261209",
+          "quote": "Changes the Date object in place, and returns its new timestamp."
+        },
+        {
+          "ref": "SRC-mdn-js-date-set-date-20261209",
+          "quote": "If you specify a number outside the expected range, the date information in the Date object is updated accordingly."
+        }
+      ],
+      "code": [
+        "const bookingAt = new Date(2026, 6 - 1, 30, 22);",
+        "const proposal = new Date(bookingAt.getTime());",
+        "proposal.setDate(proposal.getDate() + 1);",
+        "console.log(proposal.getMonth() + 1, proposal.getDate()); // 7 1",
+        "console.log(bookingAt.getMonth() + 1, bookingAt.getDate()); // 6 30"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "翌日の案は、コピーの日を一つ進めて作ります。",
+          "focus": [2],
+          "figure": {
+            "show": ["n0", "n1"],
+            "pulse": ["n1"]
+          }
+        },
+        {
+          "say": "setDate は、日を決めて、その Date を書き換えます。",
+          "part": {
+            "line": 2,
+            "text": "setDate"
+          },
+          "term": {
+            "text": "setDate",
+            "ruby": "セットデイト",
+            "note": "日を書き換える"
+          }
+        },
+        {
+          "say": "範囲を超えた日は、次の月に繰り上がります。",
+          "focus": [3],
+          "figure": {
+            "tag": {
+              "n1": "7月1日22時"
+            }
+          }
+        },
+        {
+          "say": "足す数が負なら、前の日へずらせます。",
+          "part": {
+            "line": 2,
+            "text": "+ 1"
+          }
+        },
+        {
+          "say": "元の予約は、六月三十日のままです。",
+          "focus": [4],
+          "figure": {
+            "pulse": ["n0"]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "copy"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "日をまたいだ結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-set-date-20261209",
+          "quote": "If you specify a number outside the expected range, the date information in the Date object is updated accordingly."
+        },
+        {
+          "ref": "SRC-mdn-js-date-set-date-20261209",
+          "quote": "The setDate() method of Date instances changes the day of the month for this date according to local time."
+        }
+      ],
+      "code": [
+        "const slot = new Date(2026, 6 - 1, 30, 22);",
+        "slot.setDate(slot.getDate() + 2);",
+        "console.log(slot.getMonth() + 1, slot.getDate());",
+        "// A: 6 32",
+        "// B: 7 2",
+        "// C: 8 2"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "表示されるのは、どれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "日をまたいだ結果の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-set-date-20261209",
+          "quote": "If you specify a number outside the expected range, the date information in the Date object is updated accordingly."
+        },
+        {
+          "ref": "SRC-mdn-js-date-set-date-20261209",
+          "quote": "The setDate() method of Date instances changes the day of the month for this date according to local time."
+        }
+      ],
+      "code": [
+        "const slot = new Date(2026, 6 - 1, 30, 22);",
+        "slot.setDate(slot.getDate() + 2);",
+        "console.log(slot.getMonth() + 1, slot.getDate());",
+        "// A: 6 32",
+        "// B: 7 2",
+        "// C: 8 2"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [4],
+          "part": {
+            "line": 4,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A は、日の数が三十一を超えたまま残っています。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、六月三十日の二日後の、七月二日です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、月も一つ余計に進んでいます。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "shift-hours",
+      "kind": "code",
+      "title": "別のコピーの時を進める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-set-hours-20261209",
+          "quote": "The setHours() method of Date instances changes the hours, minutes, seconds, and/or milliseconds for this date according to local time."
+        },
+        {
+          "ref": "SRC-mdn-js-date-set-hours-20261209",
+          "quote": "If a parameter you specify is outside of the expected range, other parameters and the date information in the Date object are updated accordingly."
+        },
+        {
+          "ref": "SRC-mdn-js-date-set-hours-20261209",
+          "quote": "Because setHours() operates on the local time, crossing a Daylight Saving Time (DST) boundary may result in a different elapsed time than expected."
+        }
+      ],
+      "code": [
+        "const bookingAt = new Date(2026, 6 - 1, 30, 22);",
+        "const later = new Date(bookingAt.getTime());",
+        "later.setHours(later.getHours() + 3);",
+        "console.log(later.getMonth() + 1, later.getDate(), later.getHours()); // 7 1 1",
+        "console.log(bookingAt.getDate(), bookingAt.getHours()); // 30 22"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "三時間あとの案は、別のコピーを作って進めます。",
+          "focus": [1],
+          "figure": {
+            "show": ["n0", "n1"],
+            "pulse": ["n1"],
+            "tag": {
+              "n0": "6月30日22時"
+            }
+          }
+        },
+        {
+          "say": "setHours は、時を決めて書き換えます。",
+          "part": {
+            "line": 2,
+            "text": "setHours"
+          }
+        },
+        {
+          "say": "二十二に三を足した二十五時は、翌日の一時です。",
+          "part": {
+            "line": 2,
+            "text": "+ 3"
+          },
+          "figure": {
+            "tag": {
+              "n1": "7月1日1時"
+            }
+          }
+        },
+        {
+          "say": "表示の月と日と時は、七月一日の一時です。",
+          "focus": [3]
+        },
+        {
+          "say": "元の予約は、三十日の二十二時のままです。",
+          "focus": [4],
+          "figure": {
+            "pulse": ["n0"]
+          }
+        },
+        {
+          "say": "夏時間をまたぐと、経過時間がずれることがあります。",
+          "focus": [2]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "copy"
+      },
+      "reset": true
+    }
+  ]
+}

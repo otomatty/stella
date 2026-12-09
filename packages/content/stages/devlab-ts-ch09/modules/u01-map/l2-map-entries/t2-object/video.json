@@ -1,0 +1,243 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`Object.fromEntries(capacityByRoom)` で `{ A1: 6, B2: 10 }` を作り、`new Map(Object.entries(roomSheet))` で `get(\"B2\")` が `10` の Map に戻せる。",
+    "stuck": "Map とオブジェクトの間で、組をどう受け渡すか分からない。",
+    "points": [
+      "Object.fromEntries で Map をオブジェクトにし、Object.entries と new Map で Map に戻す。"
+    ],
+    "leaveOut": ["文字列以外のキーのオブジェクトへの変換", "JSON への変換"]
+  },
+  "summary": [
+    "fromEntries は組をオブジェクトにします。",
+    "Object.entries の組を new Map に渡せます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "定員の Map",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "オブジェクト",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "定員表を受け渡したい",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-from-entries-20261209",
+          "quote": "The Object.fromEntries() static method transforms a list of key-value pairs into an object."
+        }
+      ],
+      "beats": [
+        {
+          "say": "定員表を、オブジェクトで受け渡したいと思います。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "受け取った側では、また番号から検索したいです。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "番号と定員の組を保って、2 つの形を行き来するには、どう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "to-object",
+      "kind": "code",
+      "title": "Map をオブジェクトにする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-from-entries-20261209",
+          "quote": "The Object.fromEntries() static method transforms a list of key-value pairs into an object."
+        },
+        {
+          "ref": "SRC-mdn-js-object-from-entries-20261209",
+          "quote": "With Object.fromEntries, you can convert from Map to Object:"
+        }
+      ],
+      "code": [
+        "const capacityByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 10]]);",
+        "const roomSheet = Object.fromEntries(capacityByRoom);",
+        "console.log(roomSheet.B2); // 10"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "Map からオブジェクトには、fromEntries を使います。",
+          "type": [1],
+          "term": {
+            "text": "fromEntries",
+            "note": "組をオブジェクトにする"
+          }
+        },
+        {
+          "say": "組のキーと値が、プロパティの名前と値になります。",
+          "part": {
+            "line": 1,
+            "text": "Object.fromEntries"
+          }
+        },
+        {
+          "say": "B2 のプロパティを読むと、10 です。",
+          "type": [2]
+        }
+      ]
+    },
+    {
+      "id": "to-map",
+      "kind": "code",
+      "title": "オブジェクトから Map に戻す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "The Object.entries() static method returns an array of a given object's own enumerable string-keyed property key-value pairs."
+        },
+        {
+          "ref": "SRC-mdn-js-map-constructor-20261209",
+          "quote": "If an iterable object (such as an array) is passed, all of its elements will be added to the new Map."
+        }
+      ],
+      "code": [
+        "const roomSheet = { A1: 6, B2: 10 };",
+        "const entries = Object.entries(roomSheet);",
+        "const lookup = new Map(entries);",
+        "console.log(lookup.get(\"B2\")); // 10"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "受け取ったオブジェクトは、まず組の配列に戻します。",
+          "type": [1]
+        },
+        {
+          "say": "その組の配列を、new Map に渡します。",
+          "type": [2]
+        },
+        {
+          "say": "これで B2 の定員を、get で引けます。",
+          "type": [3]
+        }
+      ]
+    },
+    {
+      "id": "sheet-read-quiz",
+      "kind": "code",
+      "title": "定員表の B2",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-from-entries-20261209",
+          "quote": "The Object.fromEntries() static method transforms a list of key-value pairs into an object."
+        },
+        {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "The Object.entries() static method returns an array of a given object's own enumerable string-keyed property key-value pairs."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const capacityByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 10]]);",
+        "const roomSheet = Object.fromEntries(capacityByRoom);",
+        "console.log(roomSheet.B2);",
+        "// A: [\"B2\", 10]",
+        "// B: 10",
+        "// C: undefined"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "オブジェクトにした roomSheet の B2 は、どれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "sheet-read-answer",
+      "kind": "code",
+      "title": "定員表の B2の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-object-from-entries-20261209",
+          "quote": "The Object.fromEntries() static method transforms a list of key-value pairs into an object."
+        },
+        {
+          "ref": "SRC-mdn-js-object-entries-20261203",
+          "quote": "The Object.entries() static method returns an array of a given object's own enumerable string-keyed property key-value pairs."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const capacityByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 10]]);",
+        "const roomSheet = Object.fromEntries(capacityByRoom);",
+        "console.log(roomSheet.B2);",
+        "// A: [\"B2\", 10]",
+        "// B: 10",
+        "// C: undefined"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [0, 1, 2]
+        },
+        {
+          "say": "組の配列を返すのは、Object.entries です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B2 はプロパティになり、読むと 10 です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B2 は台帳にあるので、変換しても undefined になりません。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

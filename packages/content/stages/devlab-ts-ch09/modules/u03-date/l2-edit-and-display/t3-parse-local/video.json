@@ -1,0 +1,359 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`/^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(text)` を確かめ、`Number` で部品を読み、`new Date(year, month - 1, day)` で `\"2026-05-12\"` からローカルの 5 月 12 日 0 時を作れる。`\"2026/05/12\"` なら `Error` を投げる。",
+    "stuck": "日付だけの文字を Date に渡すと、UTC の零時になり、地域によって前の日に読める。",
+    "points": ["日付の文字は形を確かめ、部品を数にして現地の日時を作ります。"],
+    "leaveOut": ["実在しない日付の厳密な検査"]
+  },
+  "summary": [
+    "日付だけの文字は、UTC の零時として読まれます。",
+    "形を確かめ、部品を数にします。",
+    "数を渡して、現地のその日の始まりを作ります。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "入力の文字",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "現地のその日",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "予約の場面でしたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "タイムゾーンオフセットがない場合、日付のみの形式は UTC 時刻として解釈され、日時形式は現地時間として解釈されます。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "予約画面から、日付の文字が届きます。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "この文字を、現地のその日の予約に使いたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "日付の形を確かめて、入力した日の始まりにするにはどう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n0"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong",
+      "kind": "code",
+      "title": "日付だけの文字を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "タイムゾーンオフセットがない場合、日付のみの形式は UTC 時刻として解釈され、日時形式は現地時間として解釈されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "HH は 2 桁の数字で時を表します（00 から 23）。特殊なケースとして、24:00:00 を指定することができ、これは翌日の始まりの午前 0 時と解釈されます。デフォルトでは 00 です。"
+        },
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "getTimezoneOffset() メソッドは、UTC と現地時間の差を分単位で返します。"
+        }
+      ],
+      "code": [
+        "const picked = new Date(\"2026-04-01\");",
+        "console.log(picked.getMonth() + 1, picked.getDate(), picked.getHours());",
+        "// TZ=UTC: 4 1 0"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "日付だけの文字を、そのまま渡してみます。",
+          "focus": [0]
+        },
+        {
+          "say": "この形の文字は、UTC の時刻として読まれます。",
+          "part": {
+            "line": 0,
+            "text": "\"2026-04-01\""
+          },
+          "term": {
+            "text": "UTC",
+            "ruby": "ユーティーシー",
+            "note": "世界共通の基準の時刻"
+          }
+        },
+        {
+          "say": "UTC の設定で読むと、四月一日の零時です。",
+          "type": [2]
+        },
+        {
+          "say": "現地の時刻が UTC と違う地域では、現地の日付がずれることがあります。",
+          "focus": [0]
+        },
+        {
+          "say": "現地の四月一日にならないことがあります。",
+          "focus": [1]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "kind": "code",
+      "title": "文字の形を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-regexp",
+          "quote": "string[]の0番目はマッチした文字列を、1番目以降はキャプチャグループを設定したときに限りパターンにマッチした文字列を取得します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-regexp",
+          "quote": "一致するものがない場合はnullを返します。"
+        }
+      ],
+      "code": [
+        "const text = \"2026-05-12\";",
+        "const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(text);",
+        "console.log(match?.[1], match?.[2], match?.[3]); // 2026 05 12"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "まず、日付の形を正規表現で確かめます。",
+          "focus": [1]
+        },
+        {
+          "say": "exec は、一致した部分を配列にして返します。",
+          "part": {
+            "line": 1,
+            "text": "exec(text)"
+          }
+        },
+        {
+          "say": "括弧で囲んだ部分から、年と月と日を取れます。",
+          "part": {
+            "line": 1,
+            "text": "(\\d{4})-(\\d{2})-(\\d{2})"
+          }
+        },
+        {
+          "say": "取り出した三つを、順に表示します。",
+          "focus": [2]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "kind": "code",
+      "title": "形を確かめて数にする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "throw 文は、ユーザー定義の例外を発生させます。"
+        },
+        {
+          "ref": "SRC-mdn-js-number-20261119",
+          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive."
+        }
+      ],
+      "code": [
+        "function parseLocal(text: string): Date {",
+        "  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(text);",
+        "  if (match === null) throw new Error(`形が違います: ${text}`);",
+        "  return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));",
+        "}",
+        "console.log(parseLocal(\"2026-05-12\").getHours()); // 0",
+        "parseLocal(\"2026/05/12\"); // Error: 形が違います: 2026/05/12"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "形が違うときは、エラーを投げて知らせます。",
+          "focus": [2]
+        },
+        {
+          "say": "文字の部品は、Number で数に直します。",
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "build-date",
+      "kind": "code",
+      "title": "現地の日時にする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Any missing fields are given the lowest possible value (1 for day and 0 for every other component). The parameter values are all evaluated against the local time zone, rather than UTC."
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "throw 文は、ユーザー定義の例外を発生させます。"
+        },
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Integer value representing the month, beginning with 0 for January to 11 for December."
+        }
+      ],
+      "code": [
+        "function parseLocal(text: string): Date {",
+        "  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(text);",
+        "  if (match === null) throw new Error(`形が違います: ${text}`);",
+        "  return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));",
+        "}",
+        "console.log(parseLocal(\"2026-05-12\").getHours()); // 0",
+        "parseLocal(\"2026/05/12\"); // Error: 形が違います: 2026/05/12"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "月は、月番号にするために一を引きます。",
+          "part": {
+            "line": 3,
+            "text": "Number(match[2]) - 1"
+          }
+        },
+        {
+          "say": "数を渡して作るので、現地の日時になります。",
+          "focus": [3]
+        },
+        {
+          "say": "時を省いたので、現地のその日の零時です。",
+          "focus": [5]
+        },
+        {
+          "say": "区切りが違う文字は、エラーになります。",
+          "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "現地の零時を作る書き方",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "タイムゾーンオフセットがない場合、日付のみの形式は UTC 時刻として解釈され、日時形式は現地時間として解釈されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Integer value representing the month, beginning with 0 for January to 11 for December."
+        },
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "The parameter values are all evaluated against the local time zone, rather than UTC."
+        }
+      ],
+      "code": [
+        "const text = \"2026-04-01\";",
+        "// 現地の 4 月 1 日の 0 時を作る",
+        "// A: new Date(text)",
+        "// B: new Date(2026, 4, 1)",
+        "// C: new Date(2026, 3, 1)"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "どの書き方が、現地の四月一日の零時を作りますか。",
+          "type": [2, 3, 4]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "現地の零時を作る書き方の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "タイムゾーンオフセットがない場合、日付のみの形式は UTC 時刻として解釈され、日時形式は現地時間として解釈されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Integer value representing the month, beginning with 0 for January to 11 for December."
+        },
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "The parameter values are all evaluated against the local time zone, rather than UTC."
+        }
+      ],
+      "code": [
+        "const text = \"2026-04-01\";",
+        "// 現地の 4 月 1 日の 0 時を作る",
+        "// A: new Date(text)",
+        "// B: new Date(2026, 4, 1)",
+        "// C: new Date(2026, 3, 1)"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [4],
+          "part": {
+            "line": 4,
+            "text": "C:"
+          }
+        },
+        {
+          "say": "A は、UTC の日付として読まれます。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、月番号の四が五月なので、五月一日です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、月番号の三が四月で、現地の零時です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`export { seatsPerRow as seatsInRow } from \"./room-rules\"` で公開口を作り、利用側から `seatsInRow()` を呼ぶと `6`、元の関数と `===` で比べると `true` になる。`export { default as bookingHeading } from \"./booking-heading\"` で既定の値も名前付きで渡せる。",
+    "stuck": "公開口に定義を書き直したり、読み込んでから公開したりしてしまう。",
+    "points": [
+      "export { 名前 } from で、定義し直さずに別のファイルから同じ値を公開でき、as や default as も使えます。"
+    ],
+    "leaveOut": ["型の再公開"]
+  },
+  "summary": [
+    "export の波かっこと from で、元の値を渡します。",
+    "as で、公開する名前を変えられます。",
+    "既定の値は、default as で名前を付けます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "定義したファイル",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "予約画面の公開口",
+          "icon": "file",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "使うファイル",
+          "icon": "result",
+          "at": [3, 1]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "A module can also \"relay\" values exported from other modules without the hassle of writing two separate import/export statements."
+        }
+      ],
+      "beats": [
+        {
+          "say": "部屋の決まりは、別のファイルで定義してあります。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "予約画面用の公開口から、その関数を使えるようにしたいと思います。",
+          "show": ["n0", "n1", "n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "定義を書き直さず、同じ値を公開するには、どう書けばよいでしょうか。",
+          "show": ["n0", "n1", "n2"],
+          "pulse": ["n2"],
+          "mark": [
+            {
+              "on": "n2",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reexport-named",
+      "kind": "motion",
+      "title": "名前を保って再公開する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "You can use the export ... from syntax to directly import and re-export in one line."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "The exports referenced in shapes.js basically get redirected through the file and don't really exist there"
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Inside your import and export statement's curly braces, you can use the keyword as along with a new feature name, to change the identifying name you will use for a feature inside the top-level module."
+        }
+      ],
+      "motion": "local:reexport-named",
+      "beats": [
+        {
+          "say": "左は、部屋の決まりを定義したファイルです。"
+        },
+        {
+          "say": "右は、予約画面用の公開口になるファイルです。"
+        },
+        {
+          "say": "波かっこに名前を書き、from で元のファイルを指します。"
+        },
+        {
+          "say": "別のファイルの値をそのまま公開し直すことを、再エクスポートと呼びます。",
+          "term": {
+            "text": "再エクスポート",
+            "ruby": "さいエクスポート",
+            "note": "別のファイルの値を公開"
+          }
+        },
+        {
+          "say": "公開する名前を変えたいときは、ここでも as を使えます。"
+        },
+        {
+          "say": "公開口を通しても、定義を書き直してはいません。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "別名での再公開",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Inside your import and export statement's curly braces, you can use the keyword as along with a new feature name, to change the identifying name you will use for a feature inside the top-level module."
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "When importing this module, named exports must be referred to by the exact same name (optionally renaming it with as), but the default export can be imported with any name."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "You can use the export ... from syntax to directly import and re-export in one line."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "export function seatsPerRow() { return 6; }  // room-rules.ts",
+        "// A: export { seatsPerRow as seatsInRow } from",
+        "// B: export { seatsInRow as seatsPerRow } from",
+        "// C: export { seatsInRow } from"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "seatsInRow の名前で渡すのは、どれでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "別名での再公開の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Inside your import and export statement's curly braces, you can use the keyword as along with a new feature name, to change the identifying name you will use for a feature inside the top-level module."
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "When importing this module, named exports must be referred to by the exact same name (optionally renaming it with as), but the default export can be imported with any name."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "You can use the export ... from syntax to directly import and re-export in one line."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "export function seatsPerRow() { return 6; }  // room-rules.ts",
+        "// A: export { seatsPerRow as seatsInRow } from",
+        "// B: export { seatsInRow as seatsPerRow } from",
+        "// C: export { seatsInRow } from"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [1],
+          "part": {
+            "line": 1,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、元の名前の後ろに、公開する名前を書きます。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、名前の向きが逆になっています。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、元のファイルに無い名前を選んでいます。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reexport-default",
+      "kind": "motion",
+      "title": "既定の値を再公開する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "The only exception is the default import import x from \"mod\", for which export x from \"mod\" does not exist, and you must use the special export { default } from syntax."
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Importing a name called default has the same effect as a default import."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Unlike named exports, default exports have no names associated with them."
+        }
+      ],
+      "motion": "local:reexport-default",
+      "beats": [
+        {
+          "say": "左は、既定の公開を持つ、見出しのファイルです。"
+        },
+        {
+          "say": "既定の値も、同じ公開口から渡したいと思います。"
+        },
+        {
+          "say": "既定は名前を持たないので、default という名前で選びます。"
+        },
+        {
+          "say": "as の後ろに書いた名前で、名前付きの公開になります。"
+        }
+      ]
+    },
+    {
+      "id": "use-entry",
+      "kind": "motion",
+      "title": "公開口から使う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "A module can also \"relay\" values exported from other modules without the hassle of writing two separate import/export statements."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "The exports referenced in shapes.js basically get redirected through the file and don't really exist there"
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "except that function1 and function2 do not become available inside the current module"
+        }
+      ],
+      "motion": "local:use-entry",
+      "beats": [
+        {
+          "say": "左は、二つを公開する公開口のファイルです。"
+        },
+        {
+          "say": "右は、公開口から読み込む、予約の画面です。"
+        },
+        {
+          "say": "公開口の名前で呼ぶと、六が出力されます。"
+        },
+        {
+          "say": "元の関数と比べると、true になります。"
+        },
+        {
+          "say": "既定の公開も、bookingHeading の名前で呼べます。"
+        }
+      ]
+    }
+  ]
+}

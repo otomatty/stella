@@ -1,0 +1,317 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`new Date(2026, 5, 0).getDate()` で 5 月の日数 `31`、`new Date(2028, 2, 0)` の月と日から `2` 月 `29` 日を読める。既存の日時から作るなら `new Date(d.getFullYear(), d.getMonth() + 1, 0)` と書ける。",
+    "stuck": "月ごとの日数を表で持とうとして、うるう年や年またぎで食い違う。",
+    "points": ["翌月の 0 日を作ると月末の Date になり、getDate で月の日数を読めます。"],
+    "leaveOut": ["月初の日付の求め方"]
+  },
+  "summary": [
+    "日に 0 を渡すと、一つ前の月の最終日です。",
+    "月末の getDate が、その月の日数です。",
+    "月番号が 12 でも、年が繰り上がります。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "予約受付の月",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "月の最終日",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "予約の場面でしたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Similarly, if any parameter underflows, it \"borrows\" from the higher positions. For example, new Date(2020, 5, 0) will return May 31st, 2020."
+        }
+      ],
+      "beats": [
+        {
+          "say": "予約の受付は、月ごとに最終日までです。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "月によって日数が違っても、最終日を表にせず出したいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "月によって日数が違うとき、月の最後を求めるにはどう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n0"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "kind": "motion",
+      "title": "零日は一日の一つ手前",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Similarly, if any parameter underflows, it \"borrows\" from the higher positions. For example, new Date(2020, 5, 0) will return May 31st, 2020."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-date-20261209",
+          "quote": "The getDate() method of Date instances returns the day of the month for this date according to local time."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-month-20261209",
+          "quote": "The getMonth() method of Date instances returns the month for this date according to local time, as a zero-based value (where zero indicates the first month of the year)."
+        }
+      ],
+      "motion": "local:month-calendar",
+      "beats": [
+        {
+          "say": "月番号の五なので、六月一日はこの枠です。"
+        },
+        {
+          "say": "日に零を渡すと、一日の一つ手前の枠になります。"
+        },
+        {
+          "say": "手前の枠は、前の月の最終日の五月三十一日です。"
+        },
+        {
+          "say": "getDate で、五月の日数の三十一を読めます。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "零日が指す日",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Similarly, if any parameter underflows, it \"borrows\" from the higher positions. For example, new Date(2020, 5, 0) will return May 31st, 2020."
+        },
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Integer value representing the month, beginning with 0 for January to 11 for December."
+        }
+      ],
+      "code": [
+        "const endDay = new Date(2026, 3, 0);",
+        "console.log(endDay.getDate());",
+        "// A: 30",
+        "// B: 31",
+        "// C: 28"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "表示される日数は、どれでしょうか。",
+          "type": [2, 3, 4]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "零日が指す日の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Similarly, if any parameter underflows, it \"borrows\" from the higher positions. For example, new Date(2020, 5, 0) will return May 31st, 2020."
+        },
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Integer value representing the month, beginning with 0 for January to 11 for December."
+        }
+      ],
+      "code": [
+        "const endDay = new Date(2026, 3, 0);",
+        "console.log(endDay.getDate());",
+        "// A: 30",
+        "// B: 31",
+        "// C: 28"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [3],
+          "part": {
+            "line": 3,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A は、四月の日数ですが、零日は三月の側です。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、三月の最終日の三十一日です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、二月の日数で、二つ前の月です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "leap",
+      "kind": "code",
+      "title": "うるう年の二月",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Similarly, if any parameter underflows, it \"borrows\" from the higher positions. For example, new Date(2020, 5, 0) will return May 31st, 2020."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-date-20261209",
+          "quote": "The getDate() method of Date instances returns the day of the month for this date according to local time."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-month-20261209",
+          "quote": "The getMonth() method of Date instances returns the month for this date according to local time, as a zero-based value (where zero indicates the first month of the year)."
+        }
+      ],
+      "code": [
+        "const leapEnd = new Date(2028, 2, 0);",
+        "console.log(leapEnd.getMonth() + 1, leapEnd.getDate()); // 2 29"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "三月の零日は、二月の最終日です。",
+          "focus": [0]
+        },
+        {
+          "say": "二千二十八年の二月は、二十九日と読めます。",
+          "focus": [1]
+        },
+        {
+          "say": "月ごとの日数を、自分で書かずに済みます。",
+          "focus": [0]
+        }
+      ]
+    },
+    {
+      "id": "from-date",
+      "kind": "code",
+      "title": "予約の日時から月末を作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Similarly, if any parameter underflows, it \"borrows\" from the higher positions. For example, new Date(2020, 5, 0) will return May 31st, 2020."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-date-20261209",
+          "quote": "The getDate() method of Date instances returns the day of the month for this date according to local time."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-full-year-20261209",
+          "quote": "The getFullYear() method of Date instances returns the year for this date according to local time."
+        }
+      ],
+      "code": [
+        "const bookingAt = new Date(2026, 5 - 1, 12, 9);",
+        "const year = bookingAt.getFullYear();",
+        "const monthEnd = new Date(year, bookingAt.getMonth() + 1, 0);",
+        "console.log(monthEnd.getMonth() + 1, monthEnd.getDate()); // 5 31"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "予約の年を、先に読んでおきます。",
+          "focus": [1]
+        },
+        {
+          "say": "月番号に一を足して、日に零を渡します。",
+          "focus": [2]
+        },
+        {
+          "say": "読んだ日が、五月の日数の三十一です。",
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "year-cross",
+      "kind": "code",
+      "title": "十二月の月末",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "If any parameter overflows its defined bounds, it \"carries over\". For example, if a monthIndex greater than 11 is passed in, those months will cause the year to increment;"
+        },
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Similarly, if any parameter underflows, it \"borrows\" from the higher positions. For example, new Date(2020, 5, 0) will return May 31st, 2020."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-full-year-20261209",
+          "quote": "The getFullYear() method of Date instances returns the year for this date according to local time."
+        }
+      ],
+      "code": [
+        "const yearEnd = new Date(2026, 12, 0);",
+        "console.log(yearEnd.getFullYear(), yearEnd.getMonth() + 1, yearEnd.getDate());",
+        "// 2026 12 31"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "月番号の十二は、翌年の一月に当たります。",
+          "focus": [0]
+        },
+        {
+          "say": "その零日は、前の十二月三十一日になります。",
+          "focus": [1]
+        },
+        {
+          "say": "年は、二千二十六年のままです。",
+          "focus": [2]
+        }
+      ]
+    }
+  ]
+}

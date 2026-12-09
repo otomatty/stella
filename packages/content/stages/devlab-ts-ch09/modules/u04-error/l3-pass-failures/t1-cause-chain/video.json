@@ -1,0 +1,426 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`new Error(\"予約できません\", { cause: priorFailure })` で元の理由を持たせ、`while (current instanceof Error && current.cause !== undefined) { current = current.cause; }` で原因が `\"設備記録が空です\"` ならその文字列までたどれる。",
+    "stuck": "cause がいつも Error だと思い、型を確かめずに読んでしまいやすい。",
+    "points": ["cause でつないだ失敗を、unknown のまま 1 段ずつたどり、元の理由まで戻ります。"],
+    "leaveOut": ["循環する連鎖", "AggregateError"]
+  },
+  "summary": ["cause で元の失敗をつなげます。", "unknown のまま 1 段ずつたどります。"],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "設備記録が空",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "短い案内",
+          "icon": "result",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "最初の失敗",
+          "icon": "search",
+          "at": [3, 1]
+        }
+      ]
+    },
+    "chain": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "予約できません",
+          "icon": "flag",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "設備を確認できません",
+          "icon": "result",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "設備記録が空です",
+          "icon": "file",
+          "at": [1, 3]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "最初の失敗を知りたい",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "The cause data property of an Error instance indicates the specific original cause of the error."
+        },
+        {
+          "ref": "SRC-mdn-js-error-constructor-20261205",
+          "quote": "A value indicating the specific cause of the error, reflected in the cause property."
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "設備の記録が空だと、予約を確認できません。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "画面には、短い案内を出したいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "問い合わせでは、最初の失敗を知りたいと思います。",
+          "show": ["n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "理由を付けて伝え直したとき、どうすれば元まで戻れますか。",
+          "pulse": ["n2"],
+          "mark": [
+            {
+              "on": "n2",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "make-chain",
+      "kind": "code",
+      "title": "原因をつなぐ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-constructor-20261205",
+          "quote": "A value indicating the specific cause of the error, reflected in the cause property."
+        },
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "The cause data property of an Error instance indicates the specific original cause of the error."
+        },
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "The value of cause can be of any type."
+        }
+      ],
+      "code": [
+        "const record = \"設備記録が空です\";",
+        "const middle = new Error(\"設備を確認できません\", { cause: record });",
+        "const outer = new Error(\"予約できません\", { cause: middle });"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "元の理由は、設備記録が空という文字です。",
+          "focus": [0],
+          "figure": {
+            "show": ["n2"],
+            "pulse": ["n2"]
+          }
+        },
+        {
+          "say": "これを cause に入れて、新しい Error で包みます。",
+          "focus": [1],
+          "figure": {
+            "show": ["n1"],
+            "pulse": ["n1"]
+          }
+        },
+        {
+          "say": "もう一度包んで、画面に出す短い案内にします。",
+          "focus": [2],
+          "figure": {
+            "show": ["n0"],
+            "pulse": ["n0"]
+          }
+        },
+        {
+          "say": "つながった失敗の列を、原因の連鎖と呼びます。",
+          "focus": [1, 2],
+          "term": {
+            "text": "原因の連鎖",
+            "ruby": "げんいんのれんさ",
+            "note": "cause でつながる列"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "chain"
+      },
+      "reset": true
+    },
+    {
+      "id": "cause-quiz",
+      "kind": "code",
+      "title": "1 つ内側の失敗",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "The cause data property of an Error instance indicates the specific original cause of the error."
+        },
+        {
+          "ref": "SRC-mdn-js-error-constructor-20261205",
+          "quote": "A value indicating the specific cause of the error, reflected in the cause property."
+        }
+      ],
+      "code": [
+        "const record = \"設備記録が空です\";",
+        "const middle = new Error(\"設備を確認できません\", { cause: record });",
+        "const outer = new Error(\"予約できません\", { cause: middle });",
+        "console.log(outer.cause === middle);",
+        "// A: true",
+        "// B: false",
+        "// C: undefined"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "最後の行で記録される値は、どれでしょうか。",
+          "type": [4, 5, 6]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "cause-answer",
+      "kind": "code",
+      "title": "1 つ内側の失敗の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "The cause data property of an Error instance indicates the specific original cause of the error."
+        },
+        {
+          "ref": "SRC-mdn-js-error-constructor-20261205",
+          "quote": "A value indicating the specific cause of the error, reflected in the cause property."
+        }
+      ],
+      "code": [
+        "const record = \"設備記録が空です\";",
+        "const middle = new Error(\"設備を確認できません\", { cause: record });",
+        "const outer = new Error(\"予約できません\", { cause: middle });",
+        "console.log(outer.cause === middle); // true",
+        "// A: true",
+        "// B: false",
+        "// C: undefined"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [4],
+          "part": {
+            "line": 4,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "outer の cause は、1 つ内側の middle です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "cause に入れた middle と、同じ値です。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "cause を渡したので、undefined ではありません。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "walk-chain",
+      "kind": "motion",
+      "title": "原因をたどる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-cause-20261204",
+          "quote": "You should not make assumptions that the error you caught has an Error as its cause, in the same way that you cannot be sure the variable bound in the catch statement is an Error either."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknownの値を使うには、型を絞り込む必要があります。"
+        },
+        {
+          "ref": "SRC-mdn-js-instanceof-20261204",
+          "quote": "The instanceof operator tests the presence of constructor.prototype in object's prototype chain."
+        }
+      ],
+      "motion": "local:walk-chain",
+      "beats": [
+        {
+          "say": "current に、いちばん外の失敗を入れます。"
+        },
+        {
+          "say": "Error で、cause があるあいだ繰り返します。"
+        },
+        {
+          "say": "cause をたどって、1 つ内側の失敗へ進みます。"
+        },
+        {
+          "say": "さらにたどると、文字に着きます。"
+        },
+        {
+          "say": "文字は Error ではないので、ここで止まります。"
+        },
+        {
+          "say": "current には、元の理由が残ります。"
+        }
+      ]
+    },
+    {
+      "id": "plain-quiz",
+      "kind": "code",
+      "title": "cause のない失敗",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-constructor-20261205",
+          "quote": "If you omit options, pass a primitive value as options, or pass an object without the cause property, then the created Error object will have no cause property."
+        },
+        {
+          "ref": "SRC-mdn-js-instanceof-20261204",
+          "quote": "The instanceof operator tests the presence of constructor.prototype in object's prototype chain."
+        }
+      ],
+      "code": [
+        "const plain = new Error(\"予約できません\");",
+        "let current: unknown = plain;",
+        "while (current instanceof Error &&",
+        "    current.cause !== undefined) {",
+        "  current = current.cause;",
+        "}",
+        "console.log(current === plain);",
+        "// A: true",
+        "// B: false",
+        "// C: undefined"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "beats": [
+        {
+          "say": "最後の行で記録される値は、どれでしょうか。",
+          "type": [7, 8, 9]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "plain-answer",
+      "kind": "code",
+      "title": "cause のない失敗の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-constructor-20261205",
+          "quote": "If you omit options, pass a primitive value as options, or pass an object without the cause property, then the created Error object will have no cause property."
+        },
+        {
+          "ref": "SRC-mdn-js-instanceof-20261204",
+          "quote": "The instanceof operator tests the presence of constructor.prototype in object's prototype chain."
+        }
+      ],
+      "code": [
+        "const plain = new Error(\"予約できません\");",
+        "let current: unknown = plain;",
+        "while (current instanceof Error &&",
+        "    current.cause !== undefined) {",
+        "  current = current.cause;",
+        "}",
+        "console.log(current === plain); // true",
+        "// A: true",
+        "// B: false",
+        "// C: undefined"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [7],
+          "part": {
+            "line": 7,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "cause が無いので、動かず元の失敗のままです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "current は、別の値に置き換わりません。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "current は undefined にはなりません。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    }
+  ]
+}

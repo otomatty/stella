@@ -1,0 +1,362 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "候補を一件ずつ検査して `failures.push(failure)` で集め、失敗があれば `throw new AggregateError(failures, \"予約を確認してください\");` と書ける。2 件失敗なら `.errors.length` は `2` になる。",
+    "stuck": "最初の失敗で処理が止まり、あとの欄の失敗に気づけない。",
+    "points": ["失敗を一覧に集め、AggregateError の errors にまとめて、1 つの例外で伝えます。"],
+    "leaveOut": ["Promise.any", "Result 型の errors"]
+  },
+  "summary": [
+    "失敗は一覧に集めると最後まで調べられます。",
+    "AggregateError の errors にまとめて投げます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "時間の欄",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "最後まで調べる",
+          "icon": "search",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "1 回の案内",
+          "icon": "send",
+          "at": [3, 1]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "直す箇所をまとめて伝える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-aggregateerror-20261209",
+          "quote": "The AggregateError object represents an error when several errors need to be wrapped in a single error."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "例外にはErrorオブジェクトを使い、throw構文で例外を投げます。"
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "予約票には、時間の欄が何件か並んでいます。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "最後の欄まで調べて、直す箇所を知りたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "1 回の案内で、まとめて伝えたいと思います。",
+          "show": ["n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "途中の失敗を残して、最後まで調べるには、どう書きますか。",
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "kind": "code",
+      "title": "1 件ずつ調べる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "例外にはErrorオブジェクトを使い、throw構文で例外を投げます。"
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "throw 文は、ユーザー定義の例外を発生させます。"
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "現在の関数の実行を停止し（throw の後の文は実行されません）、コールスタック内の最初の catch ブロックに制御を移します。"
+        }
+      ],
+      "code": [
+        "function checkMinutes(minutes: number): void {",
+        "  if (minutes < 30) throw new RangeError(`${minutes} 分は短すぎます`);",
+        "  if (minutes > 120) throw new RangeError(`${minutes} 分は長すぎます`);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "時間を 1 件調べる関数は、範囲の外で失敗します。",
+          "focus": [1, 2]
+        },
+        {
+          "say": "失敗を投げると、その場で処理が止まります。",
+          "focus": [1]
+        },
+        {
+          "say": "このままでは、あとの欄を調べられません。",
+          "focus": [2]
+        }
+      ]
+    },
+    {
+      "id": "collect",
+      "kind": "code",
+      "title": "失敗を集める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "When a catch block is used, the catch block is executed when any exception is thrown from within the try block."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "例外にはErrorオブジェクトを使い、throw構文で例外を投げます。"
+        }
+      ],
+      "code": [
+        "function collectFailures(list: number[]): unknown[] {",
+        "  const failures: unknown[] = [];",
+        "  for (const minutes of list) {",
+        "    try {",
+        "      checkMinutes(minutes);",
+        "    } catch (failure) {",
+        "      failures.push(failure);",
+        "    }",
+        "  }",
+        "  return failures;",
+        "}",
+        "console.log(collectFailures([10, 60, 150]).length); // 2"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "失敗を入れる一覧を、空の配列で用意します。",
+          "focus": [1]
+        },
+        {
+          "say": "ループの中で、失敗を catch で受けます。",
+          "focus": [3, 4, 5]
+        },
+        {
+          "say": "受けた失敗は、push で一覧に足します。",
+          "focus": [6]
+        },
+        {
+          "say": "調べは止まらず、最後の欄まで進みます。",
+          "focus": [2, 9]
+        },
+        {
+          "say": "10 分と 150 分の 2 件が、一覧に残ります。",
+          "focus": [11]
+        }
+      ]
+    },
+    {
+      "id": "bundle",
+      "kind": "motion",
+      "title": "1 つの例外にまとめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-aggregateerror-20261209",
+          "quote": "The AggregateError object represents an error when several errors need to be wrapped in a single error."
+        },
+        {
+          "ref": "SRC-mdn-js-aggregateerror-constructor-20261209",
+          "quote": "An iterable of errors, may not actually be Error instances."
+        },
+        {
+          "ref": "SRC-mdn-js-aggregateerror-constructor-20261209",
+          "quote": "An optional human-readable description of the aggregate error."
+        }
+      ],
+      "motion": "local:bundle",
+      "beats": [
+        {
+          "say": "10 分と 150 分が、範囲の外で失敗しました。"
+        },
+        {
+          "say": "集めた失敗の一覧が、failures に入ります。"
+        },
+        {
+          "say": "一覧と案内文を、AggregateError に渡します。"
+        },
+        {
+          "say": "2 件の失敗を、1 つの例外で伝えます。"
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "kind": "code",
+      "title": "まとめた失敗を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-aggregateerror-20261209",
+          "quote": "An array representing the errors that were aggregated."
+        },
+        {
+          "ref": "SRC-mdn-js-aggregateerror-20261209",
+          "quote": "The AggregateError object represents an error when several errors need to be wrapped in a single error."
+        },
+        {
+          "ref": "SRC-mdn-js-instanceof-20261204",
+          "quote": "The instanceof operator tests the presence of constructor.prototype in object's prototype chain."
+        }
+      ],
+      "code": [
+        "try {",
+        "  checkAll([10, 60, 150]);",
+        "} catch (failure) {",
+        "  if (failure instanceof AggregateError) {",
+        "    console.log(failure.errors.length); // 2",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "呼び出し元では、catch で AggregateError かを確かめます。",
+          "focus": [3]
+        },
+        {
+          "say": "errors には、まとめた失敗の配列が入っています。",
+          "focus": [4]
+        },
+        {
+          "say": "2 件失敗なら、errors の長さは 2 です。",
+          "focus": [4]
+        }
+      ]
+    },
+    {
+      "id": "bundle-quiz",
+      "kind": "code",
+      "title": "案内文を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-aggregateerror-constructor-20261209",
+          "quote": "An optional human-readable description of the aggregate error."
+        },
+        {
+          "ref": "SRC-mdn-js-aggregateerror-20261209",
+          "quote": "An array representing the errors that were aggregated."
+        }
+      ],
+      "code": [
+        "const bundle = new AggregateError(",
+        "  [new RangeError(\"短すぎます\"), new RangeError(\"長すぎます\")],",
+        "  \"予約を確認してください\",",
+        ");",
+        "console.log(bundle.message);",
+        "// A: 短すぎます",
+        "// B: 予約を確認してください",
+        "// C: 2"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
+          "say": "最後の行で記録される文は、どれでしょうか。",
+          "type": [5, 6, 7]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "bundle-answer",
+      "kind": "code",
+      "title": "案内文を読むの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-aggregateerror-constructor-20261209",
+          "quote": "An optional human-readable description of the aggregate error."
+        },
+        {
+          "ref": "SRC-mdn-js-aggregateerror-20261209",
+          "quote": "An array representing the errors that were aggregated."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "The message data property of an Error instance is a human-readable description of the error."
+        }
+      ],
+      "code": [
+        "const bundle = new AggregateError(",
+        "  [new RangeError(\"短すぎます\"), new RangeError(\"長すぎます\")],",
+        "  \"予約を確認してください\",",
+        ");",
+        "console.log(bundle.message); // 予約を確認してください",
+        "// A: 短すぎます",
+        "// B: 予約を確認してください",
+        "// C: 2"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [6],
+          "part": {
+            "line": 6,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "個々の失敗の文は、errors の中にあります。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "message には、まとめた案内文が入ります。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "件数は message ではなく、errors の長さです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    }
+  ]
+}

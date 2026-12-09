@@ -1,0 +1,461 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`if (typeof minutes !== \"number\") throw new TypeError(\"分数は数で指定します\");`、範囲外では `throw new RangeError(\"30〜120分で指定します\");` と書ける。`\"60\"` は `TypeError`、`150` は `RangeError`、`60` は `60` を返せる。必ず中断する受付関数は `: never` と書ける。",
+    "stuck": "どんな失敗も new Error だけで投げてしまい、失敗の理由が種類で伝わらない。",
+    "points": ["数でない値は TypeError、範囲外の数は RangeError で投げて、失敗の種類を伝えます。"],
+    "leaveOut": ["catch での種類の見分け", "独自のエラーのクラス"]
+  },
+  "summary": [
+    "値の種類が違うときは TypeError を投げます。",
+    "数が範囲の外なら RangeError を投げます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "予約の時間",
+          "icon": "clock",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "数でない値",
+          "icon": "file",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "範囲外の長さ",
+          "icon": "flag",
+          "at": [3, 1]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "予約時間を受け付ける",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "例外にはErrorオブジェクトを使い、throw構文で例外を投げます。"
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "throw 文は、ユーザー定義の例外を発生させます。"
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "予約の時間を、分で受け付けます。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "数でない値が届いたら、受付を止めたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "予約できない長さのときも、受付を止めたいと思います。",
+          "show": ["n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "止める理由に合う種類を選ぶには、どう書けばよいでしょうか。",
+          "pulse": ["n1", "n2"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop-booking",
+      "kind": "code",
+      "title": "必ず止める関数",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-never",
+          "quote": "たとえば、例外が必ず発生する関数の戻り値です。戻り値は絶対に取れません。"
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "throw 文は、ユーザー定義の例外を発生させます。"
+        }
+      ],
+      "code": ["function stopBooking(reason: string): never {", "  throw new Error(reason);", "}"],
+      "show": true,
+      "beats": [
+        {
+          "say": "受付を必ず止める関数は、throw で中断します。",
+          "focus": [1]
+        },
+        {
+          "say": "この関数は値を返さないので、戻り値の型は never です。",
+          "part": {
+            "line": 0,
+            "text": "never"
+          }
+        },
+        {
+          "say": "ただ、Error だけでは、失敗の種類までは伝わりません。",
+          "focus": [1]
+        }
+      ]
+    },
+    {
+      "id": "type-error",
+      "kind": "code",
+      "title": "数でない値を止める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeerror-20261209",
+          "quote": "The TypeError object represents an error when an operation could not be performed, typically (but not exclusively) when a value is not of the expected type."
+        },
+        {
+          "ref": "SRC-mdn-js-typeerror-20261209",
+          "quote": "TypeError is a subclass of Error."
+        }
+      ],
+      "code": [
+        "function acceptMinutes(minutes: unknown): number {",
+        "  if (typeof minutes !== \"number\") {",
+        "    throw new TypeError(\"分数は数で指定します\");",
+        "  }",
+        "  return minutes;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "値の種類が合わないときは、TypeError を投げます。",
+          "focus": [1, 2],
+          "term": {
+            "text": "TypeError",
+            "note": "値の種類の違い"
+          }
+        },
+        {
+          "say": "文字の 60 を渡すと、この TypeError が投げられます。",
+          "focus": [2],
+          "row": [0]
+        },
+        {
+          "say": "数が届いたときは、そのまま返します。",
+          "focus": [4],
+          "row": [1]
+        }
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "acceptMinutes(\"60\")",
+            "result": "TypeError",
+            "note": "文字の 60"
+          },
+          {
+            "call": "acceptMinutes(60)",
+            "result": "60"
+          }
+        ]
+      }
+    },
+    {
+      "id": "type-quiz",
+      "kind": "code",
+      "title": "文字の 45 を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeerror-20261209",
+          "quote": "The TypeError object represents an error when an operation could not be performed, typically (but not exclusively) when a value is not of the expected type."
+        },
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "Subclasses like TypeError and SyntaxError provide their own name properties."
+        }
+      ],
+      "code": [
+        "function acceptMinutes(minutes: unknown): number {",
+        "  if (typeof minutes !== \"number\") {",
+        "    throw new TypeError(\"分数は数で指定します\");",
+        "  }",
+        "  return minutes;",
+        "}",
+        "try {",
+        "  acceptMinutes(\"45\");",
+        "} catch (failure) {",
+        "  if (failure instanceof Error) console.log(failure.name);",
+        "}",
+        "// A: RangeError",
+        "// B: TypeError",
+        "// C: 何も出ない"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "beats": [
+        {
+          "say": "画面に出る種類の名前は、どれでしょうか。",
+          "type": [11, 12, 13]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "type-answer",
+      "kind": "code",
+      "title": "文字の 45 を渡すの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeerror-20261209",
+          "quote": "The TypeError object represents an error when an operation could not be performed, typically (but not exclusively) when a value is not of the expected type."
+        },
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "Subclasses like TypeError and SyntaxError provide their own name properties."
+        },
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "The RangeError object indicates an error when a value is not in the set or range of allowed values."
+        }
+      ],
+      "code": [
+        "function acceptMinutes(minutes: unknown): number {",
+        "  if (typeof minutes !== \"number\") {",
+        "    throw new TypeError(\"分数は数で指定します\");",
+        "  }",
+        "  return minutes;",
+        "}",
+        "try {",
+        "  acceptMinutes(\"45\");",
+        "} catch (failure) {",
+        "  if (failure instanceof Error) console.log(failure.name); // TypeError",
+        "}",
+        "// A: RangeError",
+        "// B: TypeError",
+        "// C: 何も出ない"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [12],
+          "part": {
+            "line": 12,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "RangeError は、範囲の外のときの種類です。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "文字の 45 は数ではないので、TypeError です。",
+          "focus": [12],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "例外は投げられるので、catch の記録が出ます。",
+          "focus": [13],
+          "mark": [
+            {
+              "line": 13,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "range-error",
+      "kind": "code",
+      "title": "範囲の外を止める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "The RangeError object indicates an error when a value is not in the set or range of allowed values."
+        },
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "RangeError is a subclass of Error."
+        }
+      ],
+      "code": [
+        "function acceptMinutes(minutes: unknown): number {",
+        "  if (typeof minutes !== \"number\") {",
+        "    throw new TypeError(\"分数は数で指定します\");",
+        "  }",
+        "  if (minutes < 30 || minutes > 120) {",
+        "    throw new RangeError(\"30〜120分で指定します\");",
+        "  }",
+        "  return minutes;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "数でも、予約できる範囲の外なら、RangeError を投げます。",
+          "focus": [4, 5, 6]
+        },
+        {
+          "say": "値の種類と範囲を、別の例外で伝えます。",
+          "focus": [2, 5]
+        }
+      ]
+    },
+    {
+      "id": "pick-error",
+      "kind": "motion",
+      "title": "どの種類で止まるか",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-typeerror-20261209",
+          "quote": "The TypeError object represents an error when an operation could not be performed, typically (but not exclusively) when a value is not of the expected type."
+        },
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "The RangeError object indicates an error when a value is not in the set or range of allowed values."
+        }
+      ],
+      "motion": "local:pick-error",
+      "beats": [
+        {
+          "say": "文字の 60 を渡すと、最初の条件に当たります。"
+        },
+        {
+          "say": "数の 150 を渡すと、2 つ目の条件に当たります。"
+        },
+        {
+          "say": "数の 60 は、どちらにも当たらず、そのまま返ります。"
+        },
+        {
+          "say": "種類を選び分けると、止めた理由が伝わります。"
+        }
+      ]
+    },
+    {
+      "id": "range-quiz",
+      "kind": "code",
+      "title": "20 分を渡す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "The RangeError object indicates an error when a value is not in the set or range of allowed values."
+        }
+      ],
+      "code": [
+        "function acceptMinutes(minutes: number): number {",
+        "  if (minutes < 30 || minutes > 120) {",
+        "    throw new RangeError(\"30〜120分で指定します\");",
+        "  }",
+        "  return minutes;",
+        "}",
+        "try { acceptMinutes(20); } catch (failure) {",
+        "  console.log(failure instanceof RangeError);",
+        "}",
+        "// A: true",
+        "// B: false",
+        "// C: 20"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "beats": [
+        {
+          "say": "最後の行で記録される値は、どれでしょうか。",
+          "type": [9, 10, 11]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "range-answer",
+      "kind": "code",
+      "title": "20 分を渡すの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "The RangeError object indicates an error when a value is not in the set or range of allowed values."
+        }
+      ],
+      "code": [
+        "function acceptMinutes(minutes: number): number {",
+        "  if (minutes < 30 || minutes > 120) {",
+        "    throw new RangeError(\"30〜120分で指定します\");",
+        "  }",
+        "  return minutes;",
+        "}",
+        "try { acceptMinutes(20); } catch (failure) {",
+        "  console.log(failure instanceof RangeError); // true",
+        "}",
+        "// A: true",
+        "// B: false",
+        "// C: 20"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [9],
+          "part": {
+            "line": 9,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "20 は 30 より小さいので、RangeError です。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "RangeError に当たるので、false にはなりません。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "20 は返らず、例外が投げられます。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    }
+  ]
+}
