@@ -1,9 +1,146 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch09/u02-set@5",
-  "contentHash": "5f46529961224e9002832eb6ec818e9fd0d0f36a5c9bcd1ec73fa26d2e8c16ae",
+  "unitId": "devlab-ts-ch09/u02-set@6",
+  "contentHash": "94f40422734859d25239d9410d9f22be9db94e60a90f2511647ada4a0d7a8d29",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-set-basics/t1-create/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-set",
+        "SRC-mdn-js-set-size-20261209",
+        "SRC-mdn-js-array-length-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Set が重複を持たないこと、配列からの作成と型注釈、size と配列の length の意味の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-set-basics/t2-to-array/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-set",
+        "SRC-mdn-js-set-20261209",
+        "SRC-mdn-js-array-sort-20261203",
+        "SRC-mdn-js-for-of-20261209",
+        "SRC-mdn-js-set-constructor-20261209"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Set をスプレッドで配列に戻すこと、追加順、文字列を渡したときの扱い、sort の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-set-basics/t3-copy-edit/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-set-has-20261209",
+        "SRC-mdn-js-set-constructor-20261209",
+        "SRC-mdn-js-set-delete-20261209",
+        "SRC-mdn-js-set-add-20261209",
+        "SRC-typescriptbook-builtin-api-set"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Set のコピー、has・delete・add の働きと追加される位置の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-set-basics/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-set",
+        "SRC-mdn-js-set-size-20261209",
+        "SRC-mdn-js-array-sort-20261203",
+        "SRC-mdn-js-set-has-20261209",
+        "SRC-mdn-js-set-add-20261209",
+        "SRC-mdn-js-set-delete-20261209"
+      ],
+      "usedFor": "教材独自の知識問題。size での重複の確認、配列に戻して並べ替える流れ、コピーした Set への追加。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-set-operations/t1-union/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-set",
+        "SRC-mdn-js-spread-syntax-20261209",
+        "SRC-mdn-js-set-20261209"
+      ],
+      "usedFor": "スライドと絵コンテで参照。配列のスプレッド、追加順、集合どうしの演算の考え方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-set-operations/t2-membership-filter/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-set-has-20261209",
+        "SRC-mdn-js-array-filter",
+        "SRC-mdn-js-set-constructor-20261209",
+        "SRC-mdn-js-set-20261209"
+      ],
+      "usedFor": "スライドと絵コンテで参照。has を filter の条件に使うこと、Set への戻し方、集合の演算の考え方の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-set-operations/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-set",
+        "SRC-mdn-js-spread-syntax-20261209",
+        "SRC-mdn-js-set-has-20261209",
+        "SRC-mdn-js-array-filter"
+      ],
+      "usedFor": "教材独自の知識問題。つないだ配列の重複除去、has の反転で片方だけを選ぶ書き方。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-set-checks/t1-all-or-any/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-set-has-20261209",
+        "SRC-mdn-js-array-every-20261209",
+        "SRC-mdn-js-array-some-20261209",
+        "SRC-mdn-js-set-size-20261209",
+        "SRC-mdn-js-set-20261209"
+      ],
+      "usedFor": "スライドと絵コンテで参照。every と some の判定、空の配列での every、size の比較の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-set-checks/t2-seen/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-set",
+        "SRC-mdn-js-set-has-20261209",
+        "SRC-mdn-js-set-add-20261209",
+        "SRC-mdn-js-continue-20261204",
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-js-for-of-20261209",
+        "SRC-mdn-js-set-20261209"
+      ],
+      "usedFor": "スライドと絵コンテで参照。has と add での記録、continue と return での切り替え、for of の入れ子の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-set-checks/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-array-every-20261209",
+        "SRC-mdn-js-array-some-20261209",
+        "SRC-mdn-js-set-has-20261209",
+        "SRC-mdn-js-set-add-20261209",
+        "SRC-mdn-js-continue-20261204"
+      ],
+      "usedFor": "教材独自の知識問題。空の配列での every と some、見た項目を記録して飛ばす流れ。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q02/README.md",
       "environmentRef": "ts-test-02@1",

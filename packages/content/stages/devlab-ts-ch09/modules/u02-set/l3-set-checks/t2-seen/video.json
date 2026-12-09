@@ -1,0 +1,493 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`if (visitedCodes.has(code)) continue; visitedCodes.add(code); chosenCodes.push(code);` をループ内で使い、`[\"R2\", \"R1\", \"R2\"]` を `[\"R2\", \"R1\"]` にできる。重複側で `return code` すれば最初に再登場した `\"R2\"` を返せる。",
+    "stuck": "記録を足す位置と、見た項目での分岐の順を取り違えやすい。",
+    "points": ["Set に見た項目を記録し、has の結果で次の処理を切り替えます。"],
+    "leaveOut": ["Map で件数を数える書き方", "flatMap"]
+  },
+  "summary": ["has で前に見たかを調べます。", "見ていなければ add で記録します。"],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "予約票",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "前に見たか",
+          "icon": "repeat",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "初回だけ処理",
+          "icon": "result",
+          "at": [3, 1]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "同じ項目を何度も処理したくない",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "Setに値が存在するかどうかはhasメソッドで調べられます。"
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "予約票が、前から順に届きます。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "同じ設備や予約番号は、何度も処理せずに進めたいと思います。",
+          "show": ["n1", "n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "いまの項目を前に見たかを、どう覚えておけばよいでしょうか。",
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seen-flow",
+      "kind": "motion",
+      "title": "見た項目を記録して進める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-mdn-js-set-add-20261209",
+          "quote": "The add() method of Set instances inserts the specified value into this set, if it is not already present."
+        },
+        {
+          "ref": "SRC-mdn-js-continue-20261204",
+          "quote": "In a for...in, for...of, or for await...of loop, it jumps to the next iteration."
+        }
+      ],
+      "motion": "local:seen-flow",
+      "beats": [
+        {
+          "say": "見た設備は、visitedCodes に入れます。"
+        },
+        {
+          "say": "選んだ設備は、chosenCodes に入れます。"
+        },
+        {
+          "say": "票を前から順に、1 件ずつ読みます。"
+        },
+        {
+          "say": "1 件目の R2 は、まだ見ていません。"
+        },
+        {
+          "say": "見ていなければ、add で記録して選びます。"
+        },
+        {
+          "say": "2 件目の R1 も、同じように記録して選びます。"
+        },
+        {
+          "say": "3 件目の R2 は、すでに記録にあります。"
+        },
+        {
+          "say": "見た項目は continue で飛ばし、選びません。"
+        },
+        {
+          "say": "選んだのは、R2 と R1 の 2 件です。"
+        }
+      ]
+    },
+    {
+      "id": "visited-quiz",
+      "kind": "code",
+      "title": "選ばれる設備",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-mdn-js-set-add-20261209",
+          "quote": "The add() method of Set instances inserts the specified value into this set, if it is not already present."
+        },
+        {
+          "ref": "SRC-mdn-js-continue-20261204",
+          "quote": "In a for...in, for...of, or for await...of loop, it jumps to the next iteration."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const visited = new Set<string>();",
+        "const chosen: string[] = [];",
+        "for (const code of [\"R3\", \"R3\", \"R1\"]) {",
+        "  if (visited.has(code)) continue;",
+        "  visited.add(code);",
+        "  chosen.push(code);",
+        "}",
+        "console.log(chosen);",
+        "// A: [ 'R3', 'R3', 'R1' ]",
+        "// B: [ 'R3', 'R1' ]",
+        "// C: [ 'R1' ]"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
+      "beats": [
+        {
+          "say": "この chosen は、どれでしょうか。",
+          "type": [8, 9, 10]
+        }
+      ]
+    },
+    {
+      "id": "visited-answer",
+      "kind": "code",
+      "title": "選ばれる設備の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-mdn-js-set-add-20261209",
+          "quote": "The add() method of Set instances inserts the specified value into this set, if it is not already present."
+        },
+        {
+          "ref": "SRC-mdn-js-continue-20261204",
+          "quote": "In a for...in, for...of, or for await...of loop, it jumps to the next iteration."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const visited = new Set<string>();",
+        "const chosen: string[] = [];",
+        "for (const code of [\"R3\", \"R3\", \"R1\"]) {",
+        "  if (visited.has(code)) continue;",
+        "  visited.add(code);",
+        "  chosen.push(code);",
+        "}",
+        "console.log(chosen);",
+        "// A: [ 'R3', 'R3', 'R1' ]",
+        "// B: [ 'R3', 'R1' ]",
+        "// C: [ 'R1' ]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B で、2 回目の R3 だけが飛ばされます。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、どれも飛ばさなかった場合です。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、R3 を両方とも飛ばした場合です。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "kind": "code",
+      "title": "2 回目に出た項目で止める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "When a return statement is used in a function body, the execution of the function is stopped."
+        }
+      ],
+      "code": [
+        "function againCode(codes: string[]): string | undefined {",
+        "  const visited = new Set<string>();",
+        "  for (const code of codes) {",
+        "    if (visited.has(code)) return code;",
+        "    visited.add(code);",
+        "  }",
+        "  return undefined;",
+        "}",
+        "console.log(againCode([\"R2\", \"R1\", \"R2\"])); // R2"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7],
+      "beats": [
+        {
+          "say": "同じ判定で、2 回目に出た項目を返すこともできます。",
+          "focus": [0]
+        },
+        {
+          "say": "見たことがあれば、その場で return して止めます。",
+          "focus": [3]
+        },
+        {
+          "say": "初めての項目は、add で記録して先へ進みます。",
+          "focus": [4]
+        },
+        {
+          "say": "最後まで見つからなければ、undefined を返します。",
+          "focus": [6]
+        },
+        {
+          "say": "この例では、3 件目の R2 で止まります。",
+          "type": [8],
+          "focus": [8]
+        }
+      ]
+    },
+    {
+      "id": "again-quiz",
+      "kind": "code",
+      "title": "最初に止まる項目",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "When a return statement is used in a function body, the execution of the function is stopped."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "function againCode(codes: string[]): string | undefined {",
+        "  const visited = new Set<string>();",
+        "  for (const code of codes) {",
+        "    if (visited.has(code)) return code;",
+        "    visited.add(code);",
+        "  }",
+        "  return undefined;",
+        "}",
+        "console.log(againCode([\"R3\", \"R1\", \"R1\", \"R3\"]));",
+        "// A: R3",
+        "// B: R1",
+        "// C: undefined"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+      "beats": [
+        {
+          "say": "この結果は、どれでしょうか。",
+          "type": [9, 10, 11]
+        }
+      ]
+    },
+    {
+      "id": "again-answer",
+      "kind": "code",
+      "title": "最初に止まる項目の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "When a return statement is used in a function body, the execution of the function is stopped."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "function againCode(codes: string[]): string | undefined {",
+        "  const visited = new Set<string>();",
+        "  for (const code of codes) {",
+        "    if (visited.has(code)) return code;",
+        "    visited.add(code);",
+        "  }",
+        "  return undefined;",
+        "}",
+        "console.log(againCode([\"R3\", \"R1\", \"R1\", \"R3\"]));",
+        "// A: R3",
+        "// B: R1",
+        "// C: undefined"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B で、先に 2 回目が出るのは R1 です。",
+          "focus": [10],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、2 回目が先に出る項目を取り違えています。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、2 回目の項目が無いときの結果です。",
+          "focus": [11],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-slip",
+      "kind": "code",
+      "title": "同じ番号の最初の票を残す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-mdn-js-set-add-20261209",
+          "quote": "The add() method of Set instances inserts the specified value into this set, if it is not already present."
+        },
+        {
+          "ref": "SRC-mdn-js-continue-20261204",
+          "quote": "In a for...in, for...of, or for await...of loop, it jumps to the next iteration."
+        }
+      ],
+      "code": [
+        "type Slip = { id: string; room: string };",
+        "const slips: Slip[] = [{ id: \"B1\", room: \"A\" }, { id: \"B1\", room: \"C\" }];",
+        "const seenIds = new Set<string>();",
+        "const kept: Slip[] = [];",
+        "for (const slip of slips) {",
+        "  if (seenIds.has(slip.id)) continue;",
+        "  seenIds.add(slip.id);",
+        "  kept.push(slip);",
+        "}",
+        "console.log(kept); // [ { id: 'B1', room: 'A' } ]"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "同じ予約番号の票は、最初の 1 枚だけを残したいと思います。",
+          "focus": [1]
+        },
+        {
+          "say": "見た番号は、seenIds に記録します。",
+          "type": [2],
+          "focus": [2]
+        },
+        {
+          "say": "記録にある番号の票は、continue で飛ばします。",
+          "type": [3, 4, 5],
+          "focus": [5]
+        },
+        {
+          "say": "初めての番号なら、記録して kept にも入れます。",
+          "type": [6, 7, 8],
+          "focus": [6, 7]
+        },
+        {
+          "say": "2 枚目の B1 は飛ばされ、最初の票だけが残ります。",
+          "type": [9],
+          "focus": [9]
+        }
+      ]
+    },
+    {
+      "id": "nested",
+      "kind": "code",
+      "title": "票ごとの設備を重複なく集める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order."
+        },
+        {
+          "ref": "SRC-mdn-js-set-add-20261209",
+          "quote": "The add() method of Set instances inserts the specified value into this set, if it is not already present."
+        },
+        {
+          "ref": "SRC-mdn-js-set-20261209",
+          "quote": "You can iterate through the elements of a set in insertion order."
+        }
+      ],
+      "code": [
+        "const tickets = [{ codes: [\"画面\", \"机\"] }, { codes: [\"机\", \"マイク\"] }];",
+        "const allCodes = new Set<string>();",
+        "for (const ticket of tickets) {",
+        "  for (const code of ticket.codes) {",
+        "    allCodes.add(code);",
+        "  }",
+        "}",
+        "console.log([...allCodes]); // [ '画面', '机', 'マイク' ]"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "予約票ごとに、設備の配列が付いています。",
+          "type": [0]
+        },
+        {
+          "say": "外側の for of で、票を 1 枚ずつ読みます。",
+          "type": [1, 2, 6],
+          "focus": [2]
+        },
+        {
+          "say": "内側の for of で、その票の設備を 1 つずつ読みます。",
+          "type": [3, 5],
+          "focus": [3]
+        },
+        {
+          "say": "add に渡すと、すでにある設備は増えません。",
+          "type": [4],
+          "focus": [4]
+        },
+        {
+          "say": "全部の票の設備が、重複なく並びます。",
+          "type": [7],
+          "focus": [7]
+        }
+      ]
+    }
+  ]
+}

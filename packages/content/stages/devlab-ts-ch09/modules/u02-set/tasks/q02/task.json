@@ -23,87 +23,108 @@
   "problems": [
     {
       "id": "q02-01-to-set",
-      "title": "配列から Set を作る"
+      "title": "配列から Set を作る",
+      "after": "2-1-1"
     },
     {
       "id": "q02-02-unique-count",
-      "title": "重複を除いた要素の数を返す"
+      "title": "重複を除いた要素の数を返す",
+      "after": "2-1-1"
     },
     {
       "id": "q02-03-has-duplicates",
-      "title": "同じ値が2回以上出てきたら true"
+      "title": "同じ値が2回以上出てきたら true",
+      "after": "2-1-1"
     },
     {
       "id": "q02-04-unique-sorted",
-      "title": "重複を除き、小さい順に並べた配列を返す"
+      "title": "重複を除き、小さい順に並べた配列を返す",
+      "after": "2-1-2"
     },
     {
       "id": "q02-05-unique-chars",
-      "title": "重複を除いた文字を、出てきた順につないだ文字列を返す"
+      "title": "重複を除いた文字を、出てきた順につないだ文字列を返す",
+      "after": "2-1-2"
     },
     {
       "id": "q02-06-with-added",
-      "title": "value を足した新しい Set を返す"
+      "title": "value を足した新しい Set を返す",
+      "after": "2-1-3"
     },
     {
       "id": "q02-07-with-removed",
-      "title": "value を取り除いた新しい Set を返す"
+      "title": "value を取り除いた新しい Set を返す",
+      "after": "2-1-3"
     },
     {
       "id": "q02-08-toggle",
-      "title": "value があれば取り除き、なければ足した新しい Set を返す"
+      "title": "value があれば取り除き、なければ足した新しい Set を返す",
+      "after": "2-1-3"
     },
     {
       "id": "q02-09-union",
-      "title": "a か b のどちらかにある要素の Set を返す"
+      "title": "a か b のどちらかにある要素の Set を返す",
+      "after": "2-2-1"
     },
     {
       "id": "q02-10-intersection",
-      "title": "a と b の両方にある要素の Set を返す"
+      "title": "a と b の両方にある要素の Set を返す",
+      "after": "2-2-2"
     },
     {
       "id": "q02-11-difference",
-      "title": "a にあって b にない要素の Set を返す"
+      "title": "a にあって b にない要素の Set を返す",
+      "after": "2-2-2"
     },
     {
       "id": "q02-12-symmetric-difference",
-      "title": "a と b のどちらか一方にだけある要素の Set を返す"
+      "title": "a と b のどちらか一方にだけある要素の Set を返す",
+      "after": "2-2-2"
     },
     {
       "id": "q02-13-is-subset",
-      "title": "a の要素がすべて b にあれば true"
+      "title": "a の要素がすべて b にあれば true",
+      "after": "2-3-1"
     },
     {
       "id": "q02-14-has-all",
-      "title": "values の要素がすべて set にあれば true"
+      "title": "values の要素がすべて set にあれば true",
+      "after": "2-3-1"
     },
     {
       "id": "q02-15-has-any",
-      "title": "values の要素のどれか1つでも set にあれば true"
+      "title": "values の要素のどれか1つでも set にあれば true",
+      "after": "2-3-1"
     },
     {
       "id": "q02-16-common-chars",
-      "title": "a と b の両方に出てくる文字を、a の順に重複なくつないだ文字列を返す"
+      "title": "a と b の両方に出てくる文字を、a の順に重複なくつないだ文字列を返す",
+      "after": "2-2-2"
     },
     {
       "id": "q02-17-first-repeated",
-      "title": "前から見て、2回目に出てきた最初の要素を返す"
+      "title": "前から見て、2回目に出てきた最初の要素を返す",
+      "after": "2-3-2"
     },
     {
       "id": "q02-18-unique-by-id",
-      "title": "同じ id のユーザーは最初の1人だけを残した配列を返す"
+      "title": "同じ id のユーザーは最初の1人だけを残した配列を返す",
+      "after": "2-3-2"
     },
     {
       "id": "q02-19-all-tags",
-      "title": "投稿のタグを、重複なく出てきた順に並べた配列を返す"
+      "title": "投稿のタグを、重複なく出てきた順に並べた配列を返す",
+      "after": "2-3-2"
     },
     {
       "id": "q02-20-same-members",
-      "title": "順番と重複を無視して、a と b が同じ要素の集まりなら true"
+      "title": "順番と重複を無視して、a と b が同じ要素の集まりなら true",
+      "after": "2-3-1"
     },
     {
       "id": "q02-set",
-      "title": "Set（応用問題）"
+      "title": "Set（応用問題）",
+      "after": "2-3-2"
     }
   ],
   "submit": {

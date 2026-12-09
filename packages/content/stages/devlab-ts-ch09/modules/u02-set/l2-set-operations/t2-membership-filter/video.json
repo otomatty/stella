@@ -1,0 +1,426 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`new Set([...morning].filter((code) => afternoon.has(code)))` で共通の `[\"画面\"]` を得られる。条件を反転すると左だけの `[\"机\"]`、右だけの `[\"マイク\"]` と合わせると `[\"机\", \"マイク\"]` になる。",
+    "stuck": "has の結果を反転する書き方と、左右を替える選び方を結び付けにくい。",
+    "points": ["別の集合に has で聞いて、filter で残す値を選び分けます。"],
+    "leaveOut": ["Set.prototype.intersection", "Set.prototype.difference"]
+  },
+  "summary": [
+    "has を filter の条件にして共通の設備を選びます。",
+    "条件を反転して片方だけの設備を選びます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "午前の設備",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "午後の設備",
+          "icon": "file",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "共通と片方だけ",
+          "icon": "result",
+          "at": [3, 1]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "共通の設備と片方だけの設備",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "午前と午後の設備が、それぞれ Set に入っています。",
+          "show": ["n0", "n1"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "両方の枠で使う設備を、取り出したいと思います。",
+          "show": ["n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "片方だけで準備する設備も、区別したいと思います。",
+          "pulse": ["n1"]
+        },
+        {
+          "say": "別の枠にもあるかで、どう選び分ければよいでしょうか。",
+          "pulse": ["n2"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "kind": "code",
+      "title": "両方にある設備を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-mdn-js-set-constructor-20261209",
+          "quote": "all of its elements will be added to the new Set."
+        }
+      ],
+      "code": [
+        "const morning = new Set<string>([\"画面\", \"机\"]);",
+        "const afternoon = new Set<string>([\"マイク\", \"画面\"]);",
+        "const both = new Set(",
+        "  [...morning].filter((code) => afternoon.has(code)),",
+        ");",
+        "console.log([...both]); // [ '画面' ]"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "午前と午後の設備は、それぞれ Set に入っています。",
+          "type": [0, 1]
+        },
+        {
+          "say": "午前の設備を配列に戻し、filter で選びます。",
+          "type": [2, 3, 4],
+          "part": {
+            "line": 3,
+            "text": "[...morning].filter"
+          }
+        },
+        {
+          "say": "午後の Set に has で聞いて、入っている設備だけを残します。",
+          "part": {
+            "line": 3,
+            "text": "afternoon.has(code)"
+          }
+        },
+        {
+          "say": "両方にある設備を、共通部分と呼びます。",
+          "type": [5],
+          "term": {
+            "text": "共通部分",
+            "ruby": "きょうつうぶぶん",
+            "note": "両方にある値の集まり"
+          }
+        },
+        {
+          "say": "残るのは、画面だけです。",
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "both-quiz",
+      "kind": "code",
+      "title": "両方にある設備",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const early = new Set<string>([\"R1\", \"R2\", \"R3\"]);",
+        "const late = new Set<string>([\"R2\", \"R3\", \"R4\"]);",
+        "console.log([...early].filter((code) => late.has(code)));",
+        "// A: [ 'R1' ]",
+        "// B: [ 'R2', 'R3' ]",
+        "// C: [ 'R4' ]"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "この結果は、どれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "both-answer",
+      "kind": "code",
+      "title": "両方にある設備の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const early = new Set<string>([\"R1\", \"R2\", \"R3\"]);",
+        "const late = new Set<string>([\"R2\", \"R3\", \"R4\"]);",
+        "console.log([...early].filter((code) => late.has(code)));",
+        "// A: [ 'R1' ]",
+        "// B: [ 'R2', 'R3' ]",
+        "// C: [ 'R4' ]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B で、早い枠にも遅い枠にもある設備です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、早い枠だけにある設備です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、遅い枠だけにある設備です。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "only-left",
+      "kind": "code",
+      "title": "午前だけにある設備を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        }
+      ],
+      "code": [
+        "const morning = new Set<string>([\"画面\", \"机\"]);",
+        "const afternoon = new Set<string>([\"マイク\", \"画面\"]);",
+        "const onlyMorning = [...morning].filter((code) => !afternoon.has(code));",
+        "console.log(onlyMorning); // [ '机' ]"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "午前だけにある設備は、条件を反転して選びます。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "!afternoon.has(code)"
+          }
+        },
+        {
+          "say": "has の結果を逆にすると、午後に無い設備が残ります。",
+          "focus": [2]
+        },
+        {
+          "say": "左にあって右に無い設備を、差集合と呼びます。",
+          "term": {
+            "text": "差集合",
+            "ruby": "さしゅうごう",
+            "note": "左にあって右に無い値"
+          }
+        },
+        {
+          "say": "残るのは、机だけです。",
+          "type": [3],
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "only-left-quiz",
+      "kind": "code",
+      "title": "遅い枠に無い設備",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const early = new Set<string>([\"R1\", \"R2\", \"R3\"]);",
+        "const late = new Set<string>([\"R2\", \"R3\", \"R4\"]);",
+        "console.log([...early].filter((code) => !late.has(code)));",
+        "// A: [ 'R2', 'R3' ]",
+        "// B: [ 'R4' ]",
+        "// C: [ 'R1' ]"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "この結果は、どれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "only-left-answer",
+      "kind": "code",
+      "title": "遅い枠に無い設備の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const early = new Set<string>([\"R1\", \"R2\", \"R3\"]);",
+        "const late = new Set<string>([\"R2\", \"R3\", \"R4\"]);",
+        "console.log([...early].filter((code) => !late.has(code)));",
+        "// A: [ 'R2', 'R3' ]",
+        "// B: [ 'R4' ]",
+        "// C: [ 'R1' ]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C で、遅い枠に無いのは R1 だけです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、反転する前の結果です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、左右を取り違えた結果です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "either",
+      "kind": "code",
+      "title": "片方だけにある設備を集める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-has-20261209",
+          "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-mdn-js-set-20261209",
+          "quote": "You can iterate through the elements of a set in insertion order."
+        }
+      ],
+      "code": [
+        "const morning = new Set<string>([\"画面\", \"机\"]);",
+        "const afternoon = new Set<string>([\"マイク\", \"画面\"]);",
+        "const onlyMorning = [...morning].filter((code) => !afternoon.has(code));",
+        "const onlyAfternoon = [...afternoon].filter((code) => !morning.has(code));",
+        "console.log([...onlyMorning, ...onlyAfternoon]); // [ '机', 'マイク' ]"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "午後だけの設備も、左右を替えて同じ選び方で取り出せます。",
+          "type": [3],
+          "part": {
+            "line": 3,
+            "text": "!morning.has(code)"
+          }
+        },
+        {
+          "say": "左だけの設備の後ろに、右だけの設備をつなげます。",
+          "type": [4],
+          "focus": [4]
+        },
+        {
+          "say": "片方だけにある集まりを、対称差と呼びます。",
+          "part": {
+            "line": 4,
+            "text": "...onlyAfternoon"
+          }
+        },
+        {
+          "say": "机とマイクが、準備が片方だけの設備です。",
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

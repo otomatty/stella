@@ -1,0 +1,269 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`[...new Set([12, 2, 12])].sort((a, b) => a - b)` は `[2, 12]`、`[...new Set(\"ABAC\")].join(\"\")` は `\"ABC\"` になる。",
+    "stuck": "Set のあとで並べ替えや文字にする手順が、配列に戻す操作と結び付きにくい。",
+    "points": ["重複を除いた Set は、スプレッドで配列に戻して並べ替えやつなぎに使います。"],
+    "leaveOut": ["Array.from での変換", "値の追加と削除"]
+  },
+  "summary": ["Set をスプレッドで配列に戻します。", "配列にすれば sort や join を使えます。"],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "備品番号",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "昇順で掲示",
+          "icon": "result",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "略号は届いた順",
+          "icon": "read",
+          "at": [3, 1]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "重複を除いて掲示したい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "「Setに渡した値は重複しない」という特性を使って、配列から値が重複する要素を取り除く処理に応用できます。"
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "備品番号の一覧に、同じ番号が重なって届きます。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "重複を除いて、小さい順に掲示したいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "設備の略号は、重複を除いて届いた順に掲示したいと思います。",
+          "show": ["n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "重複を除いたあと、並べ替えや文字にするには、どう書けばよいでしょうか。",
+          "pulse": ["n2"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spread-sort",
+      "kind": "code",
+      "title": "配列に戻して並べ替える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "Setオブジェクトを配列に変換するには、スプレッド構文を用います。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-20261209",
+          "quote": "You can iterate through the elements of a set in insertion order."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "sorts the elements of an array in place and returns the reference to the same array, now sorted."
+        }
+      ],
+      "code": [
+        "const stockNos = [12, 2, 12];",
+        "const distinct = [...new Set(stockNos)];",
+        "distinct.sort((x, y) => x - y);",
+        "console.log(distinct); // [ 2, 12 ]"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "備品番号の一覧は、12 が 2 回入った配列です。",
+          "focus": [0],
+          "type": [0]
+        },
+        {
+          "say": "Set に渡して重複を除き、スプレッドで配列へ戻します。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "[...new Set(stockNos)]"
+          }
+        },
+        {
+          "say": "配列の順は、Set に入った順です。",
+          "focus": [1]
+        },
+        {
+          "say": "配列に戻せば、sort で小さい順に並べられます。",
+          "type": [2],
+          "focus": [2]
+        },
+        {
+          "say": "結果は、2 と 12 の順です。",
+          "type": [3],
+          "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "order-quiz",
+      "kind": "code",
+      "title": "並べ替えた結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "sorts the elements of an array in place and returns the reference to the same array, now sorted."
+        },
+        {
+          "ref": "SRC-mdn-js-set-20261209",
+          "quote": "You can iterate through the elements of a set in insertion order."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const roomNos = [30, 4, 30];",
+        "const distinct = [...new Set(roomNos)];",
+        "console.log(distinct.sort((x, y) => x - y));",
+        "// A: [ 30, 4 ]",
+        "// B: [ 4, 30 ]",
+        "// C: [ 4, 30, 30 ]"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "この結果は、どれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "order-answer",
+      "kind": "code",
+      "title": "並べ替えた結果の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "sorts the elements of an array in place and returns the reference to the same array, now sorted."
+        },
+        {
+          "ref": "SRC-mdn-js-set-20261209",
+          "quote": "You can iterate through the elements of a set in insertion order."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const roomNos = [30, 4, 30];",
+        "const distinct = [...new Set(roomNos)];",
+        "console.log(distinct.sort((x, y) => x - y));",
+        "// A: [ 30, 4 ]",
+        "// B: [ 4, 30 ]",
+        "// C: [ 4, 30, 30 ]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B で、重複を除いて小さい順に並びます。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は、並べ替える前の順です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、30 が重複したままです。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "string-chars",
+      "kind": "code",
+      "title": "文字列から略号を取り出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "Iterable objects include instances of built-ins such as Array, String, TypedArray, Map, Set"
+        },
+        {
+          "ref": "SRC-mdn-js-set-constructor-20261209",
+          "quote": "If an iterable object (such as an array) is passed, all of its elements will be added to the new Set."
+        },
+        {
+          "ref": "SRC-mdn-js-set-20261209",
+          "quote": "You can iterate through the elements of a set in insertion order."
+        }
+      ],
+      "code": [
+        "const marks = \"ABAC\";",
+        "const letters = [...new Set(marks)];",
+        "console.log(letters.join(\"\")); // ABC"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "設備の略号は、文字列 marks で届きます。",
+          "type": [0]
+        },
+        {
+          "say": "文字列を渡すと、文字ごとに Set へ入ります。",
+          "type": [1],
+          "part": {
+            "line": 1,
+            "text": "new Set(marks)"
+          }
+        },
+        {
+          "say": "同じスプレッドで、略号を配列に戻します。",
+          "focus": [1]
+        },
+        {
+          "say": "join でつなぐと、届いた順の文字列になります。",
+          "type": [2],
+          "focus": [2]
+        }
+      ]
+    }
+  ]
+}
