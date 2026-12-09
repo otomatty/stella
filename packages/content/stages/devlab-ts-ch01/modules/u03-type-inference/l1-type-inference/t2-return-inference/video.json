@@ -430,8 +430,7 @@
           "speech": "商品代として、ななひゃくろくじゅうを受け取ります。",
           "part": {
             "line": 1,
-            "text": "price",
-            "note": "商品代"
+            "text": "price"
           },
           "figure": {
             "show": ["a", "b", "c", "ab", "bc"],
@@ -472,8 +471,7 @@
           "say": "どの代金を渡しても、数を返す関数です。",
           "part": {
             "line": 1,
-            "text": "withWrapping",
-            "note": "包装代込み"
+            "text": "withWrapping"
           },
           "figure": {
             "pulse": ["c"]

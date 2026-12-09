@@ -357,8 +357,7 @@
           "speech": "引数のカウントは、数えるという意味です。",
           "part": {
             "line": 1,
-            "text": "count",
-            "note": "数える"
+            "text": "count"
           },
           "figure": {
             "pulse": ["mul"]

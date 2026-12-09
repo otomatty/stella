@@ -668,8 +668,7 @@
           "speech": "フィーは、手数料という意味の英語です。",
           "part": {
             "line": 3,
-            "text": "fee",
-            "note": "手数料"
+            "text": "fee"
           },
           "figure": {
             "tag": {

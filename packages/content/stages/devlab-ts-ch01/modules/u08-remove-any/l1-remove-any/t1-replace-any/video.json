@@ -636,8 +636,7 @@
           "speech": "引数のフィーには、送料の数値を渡します。",
           "part": {
             "line": 1,
-            "text": "fee",
-            "note": "送料"
+            "text": "fee"
           },
           "figure": {
             "show": ["a", "b", "c", "ab", "bc"],
@@ -662,8 +661,7 @@
           "speech": "返された文字列を表示すると、六百五十と出ました。",
           "part": {
             "line": 1,
-            "text": "shippingLabel",
-            "note": "送料の表示"
+            "text": "shippingLabel"
           },
           "figure": {
             "tag": {

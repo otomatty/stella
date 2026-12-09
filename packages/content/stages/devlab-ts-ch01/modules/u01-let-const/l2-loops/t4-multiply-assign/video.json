@@ -252,8 +252,7 @@
           "say": "最初は、一枚分を変数に入れます。",
           "part": {
             "line": 1,
-            "text": "result",
-            "note": "結果"
+            "text": "result"
           },
           "figure": {
             "tag": {

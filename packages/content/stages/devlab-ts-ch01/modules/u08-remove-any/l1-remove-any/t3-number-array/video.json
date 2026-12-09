@@ -386,8 +386,7 @@
           "speech": "カウントデイズは、日数を数えるという意味で付けました。",
           "part": {
             "line": 1,
-            "text": "countDays",
-            "note": "日数を数える"
+            "text": "countDays"
           },
           "figure": {
             "pulse": ["b"]
@@ -398,8 +397,7 @@
           "speech": "引数のステップスも、自分で決める名前です。",
           "part": {
             "line": 1,
-            "text": "steps",
-            "note": "歩数の記録"
+            "text": "steps"
           },
           "figure": {
             "pulse": ["a", "b"]
@@ -511,8 +509,7 @@
           "speech": "フォーオブで取り出す値は、一日ぶんの歩数です。",
           "part": {
             "line": 5,
-            "text": "step",
-            "note": "一日ぶんの歩数"
+            "text": "step"
           },
           "figure": {
             "tag": {

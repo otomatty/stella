@@ -257,8 +257,7 @@
           "say": "まず、貯金額を入れる変数を作りましょう。",
           "part": {
             "line": 1,
-            "text": "total",
-            "note": "合計"
+            "text": "total"
           },
           "figure": {
             "tag": {
@@ -386,8 +385,7 @@
           "say": "スタンプの数は、別の変数に入れておきます。",
           "part": {
             "line": 3,
-            "text": "count",
-            "note": "個数"
+            "text": "count"
           },
           "figure": {
             "tag": {

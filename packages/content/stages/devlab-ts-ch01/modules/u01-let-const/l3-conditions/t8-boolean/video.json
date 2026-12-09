@@ -313,8 +313,7 @@
           "say": "この値は、そのまま if の条件に使えます。",
           "part": {
             "line": 3,
-            "text": "isMember",
-            "note": "会員かどうか"
+            "text": "isMember"
           },
           "figure": {
             "pulse": ["card0"],

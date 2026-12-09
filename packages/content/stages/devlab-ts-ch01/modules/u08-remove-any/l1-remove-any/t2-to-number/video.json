@@ -389,8 +389,7 @@
           "speech": "チケットテキストは、券の文字という意味で付けました。",
           "part": {
             "line": 1,
-            "text": "ticketText",
-            "note": "券の文字"
+            "text": "ticketText"
           },
           "figure": {
             "pulse": ["b"]

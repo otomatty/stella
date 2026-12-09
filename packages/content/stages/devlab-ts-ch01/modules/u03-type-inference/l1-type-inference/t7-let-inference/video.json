@@ -447,8 +447,7 @@
           "speech": "推論された型は、文字列全体を表すストリングです。",
           "part": {
             "line": 1,
-            "text": "notice",
-            "note": "案内表示"
+            "text": "notice"
           },
           "figure": {
             "pulse": ["b"],

@@ -372,8 +372,7 @@
           "speech": "注文の記録に、はちてんななごこ、と書かれていました。",
           "part": {
             "line": 1,
-            "text": "orderCount",
-            "note": "注文数"
+            "text": "orderCount"
           },
           "figure": {
             "show": ["a"],
@@ -399,8 +398,7 @@
           "speech": "小数なので、確認の結果はフォールスです。",
           "part": {
             "line": 3,
-            "text": "whole",
-            "note": "整数か"
+            "text": "whole"
           },
           "figure": {
             "tag": {

@@ -394,8 +394,7 @@
           "say": "壁の高さは、十二メートルです。",
           "part": {
             "line": 1,
-            "text": "wall",
-            "note": "壁"
+            "text": "wall"
           },
           "figure": {
             "show": ["a", "b", "ab"],
@@ -408,8 +407,7 @@
           "say": "床の幅を測ると、十六メートルになりました。",
           "part": {
             "line": 3,
-            "text": "floor",
-            "note": "床"
+            "text": "floor"
           },
           "figure": {
             "pulse": ["a"]
