@@ -334,8 +334,7 @@
           "say": "関数の名前は、表示の内容が分かるように決めます。",
           "part": {
             "line": 1,
-            "text": "waterLabel",
-            "note": "お湯の表示"
+            "text": "waterLabel"
           },
           "figure": {
             "show": ["a", "b"]

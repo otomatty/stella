@@ -373,8 +373,7 @@
           "say": "関数や引数の名前は、自分で決めます。",
           "part": {
             "line": 1,
-            "text": "signText",
-            "note": "札の文字"
+            "text": "signText"
           },
           "figure": {
             "show": ["a", "b"]
@@ -384,8 +383,7 @@
           "say": "ここでの引数名は、店の状態を表す名前です。",
           "part": {
             "line": 1,
-            "text": "state",
-            "note": "状態"
+            "text": "state"
           },
           "classify": {
             "free": [

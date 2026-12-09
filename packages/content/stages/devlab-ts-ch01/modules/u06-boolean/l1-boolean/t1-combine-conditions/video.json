@@ -377,8 +377,7 @@
           "say": "開始できるかを返す関数を見ましょう。",
           "part": {
             "line": 1,
-            "text": "canStartGame",
-            "note": "試合を始める"
+            "text": "canStartGame"
           },
           "figure": {
             "show": ["a", "b", "c", "ab", "bc"]
@@ -388,8 +387,7 @@
           "say": "関数と引数の名前は、書く人が決めます。",
           "part": {
             "line": 1,
-            "text": "isSunny",
-            "note": "晴れている"
+            "text": "isSunny"
           },
           "figure": {
             "pulse": ["a"]
