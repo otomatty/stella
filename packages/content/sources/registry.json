@@ -11019,6 +11019,23 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "SRC-typescript-lib-es2015-collection-6-0-2-20261209",
+      "title": "TypeScript 6.0.2 lib: es2015.collection.d.ts",
+      "publisher": "Microsoft",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/lib/es2015.collection.d.ts",
+      "section": "interface Map / interface ReadonlyMap / interface Set / interface ReadonlySet",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "v6.0.2"
+      },
+      "checkedAt": "2026-12-09",
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }
