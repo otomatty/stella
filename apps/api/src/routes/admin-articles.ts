@@ -11,12 +11,12 @@ import {
   parseArticlePackageText,
   summarizeArticlePackage,
 } from "@stella/shared/articles/article-package";
-import { keptReadingQuestionIds } from "@stella/shared/reading/question";
-import { and, desc, eq, exists, type SQL, sql } from "drizzle-orm";
+import { and, desc, eq, type SQL, sql } from "drizzle-orm";
 import { type Context, Hono } from "hono";
 import type { Db } from "../db/client.js";
-import { articleProgress, articles, reviewCards } from "../db/schema.js";
+import { articleProgress, articles } from "../db/schema.js";
 import type { Env } from "../env.js";
+import { deleteStaleArticleCards } from "../lib/article-cards.js";
 import { clientIp, recordAudit } from "../lib/audit.js";
 import {
   ApiError,
@@ -28,7 +28,6 @@ import {
 } from "../lib/authz.js";
 import { learnerOnly } from "../lib/learner-scope.js";
 import { sha256Hex } from "../lib/lesson-revision.js";
-import { notInIds } from "../lib/sql-in.js";
 
 type AdminArticlesEnv = { Bindings: Env; Variables: { db: Db; caller: Caller } };
 export const adminArticlesRoute = new Hono<AdminArticlesEnv>();
@@ -210,7 +209,14 @@ adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
     .where(eq(articles.packageId, pkg.id));
   const saveArticle = db
     .insert(articles)
-    .values({ ...content, packageId: pkg.id, createdBy: caller.id, createdAt: now, updatedAt: now })
+    .values({
+      ...content,
+      packageId: pkg.id,
+      createdBy: caller.id,
+      authorId: caller.id,
+      createdAt: now,
+      updatedAt: now,
+    })
     .onConflictDoUpdate({
       target: articles.packageId,
       set: { ...content, revision: sql`${articles.revision} + 1`, updatedAt: now },
@@ -226,30 +232,7 @@ adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
   // 消す (ログは CASCADE)。解説だけの変更はカードを保つ。差分を取った版 (revision) が今も
   // 現行のときだけ、upsert より前に消す (同時の取り込みが古い差分で新しい版のカードを消さない)。
   const [, saved] = await db.batch([
-    db.delete(reviewCards).where(
-      and(
-        eq(
-          reviewCards.articleId,
-          db.select({ id: articles.id }).from(articles).where(eq(articles.packageId, pkg.id)),
-        ),
-        notInIds(
-          reviewCards.questionKey,
-          keptReadingQuestionIds(previous?.questions ?? [], questions),
-        ),
-        exists(
-          db
-            .select({ one: sql`1` })
-            .from(articles)
-            .where(
-              and(
-                eq(articles.packageId, pkg.id),
-                eq(articles.id, previous?.id ?? ""),
-                eq(articles.revision, previous?.revision ?? 0),
-              ),
-            ),
-        ),
-      ),
-    ),
+    deleteStaleArticleCards(db, eq(articles.packageId, pkg.id), previous ?? null, questions),
     saveArticle,
   ]);
   // 読んだあとに別の取り込みが入った (upsert が効かなかった) ときは何も書かれていない。

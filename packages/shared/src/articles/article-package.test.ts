@@ -1,9 +1,11 @@
-import { expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { ReadingQuestion } from "../reading/question.js";
 import {
+  ARTICLE_OUTLINE_MARKER,
   ARTICLE_PACKAGE_EXTENSION,
   type ArticlePackage,
   articlePackageWarnings,
+  parseArticleContent,
   parseArticlePackage,
   parseArticlePackageText,
   summarizeArticlePackage,
@@ -325,4 +327,52 @@ it("対象が 5 問以上で正解が単独最長の割合が 70% 以上なら�
       questions: [...questions.slice(0, 4), multiple, question(5)],
     }),
   ).toEqual([]);
+});
+
+describe("parseArticleContent", () => {
+  const { format: _f, version: _v, id: _i, ...content } = article();
+
+  it("公開は取り込みと同じ規則で、同じ内容を通す", () => {
+    expect(parseArticleContent(content, "publish")).toEqual({ ok: true, value: content });
+    const result = parseArticleContent(
+      { ...content, questions: content.questions.slice(0, 2) },
+      "publish",
+    );
+    expect(result.ok).toBe(false);
+  });
+
+  it("公開では目印が残る本文を誤りにする", () => {
+    const result = parseArticleContent(
+      { ...content, body: `## 節\n\n${ARTICLE_OUTLINE_MARKER}` },
+      "publish",
+    );
+    expect(result).toMatchObject({ ok: false });
+    expect(parseArticleContent({ ...content, body: `${ARTICLE_OUTLINE_MARKER}` }, "draft").ok).toBe(
+      true,
+    );
+  });
+
+  it("下書きは題だけ必須で、要約・本文・要点・問題を空にできる", () => {
+    expect(parseArticleContent({ title: "題" }, "draft")).toEqual({
+      ok: true,
+      value: { title: "題", summary: "", keyPoints: [], body: "", tags: [], questions: [] },
+    });
+    expect(parseArticleContent({ title: "題", summary: "", body: "" }, "publish").ok).toBe(false);
+    expect(parseArticleContent({ summary: "要約" }, "draft").ok).toBe(false);
+  });
+
+  it("下書きでも上限・画像の記法・問題の形を検査する", () => {
+    expect(parseArticleContent({ title: "題", body: "![図](a.png)" }, "draft").ok).toBe(false);
+    expect(
+      parseArticleContent({ title: "題", keyPoints: ["1", "2", "3", "4", "5", "6"] }, "draft").ok,
+    ).toBe(false);
+    expect(parseArticleContent({ title: "題", questions: [{ id: "q1" }] }, "draft").ok).toBe(false);
+    expect(
+      parseArticleContent(
+        { title: "題", questions: Array.from({ length: 11 }, (_, i) => question(i)) },
+        "draft",
+      ).ok,
+    ).toBe(false);
+    expect(parseArticleContent({ title: "題", extra: 1 }, "draft").ok).toBe(false);
+  });
 });

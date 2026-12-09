@@ -18,11 +18,13 @@ import { evaluateSkillMap, isSelectableVisibility } from "@stella/shared/skill-m
 import type { SkillMapStage, SkillMapState } from "@stella/shared/skill-map/evaluate";
 import type { FocusCompletion } from "@stella/shared/skill-map/focus";
 import { filterIslandStages } from "@stella/shared/skill-map/islands";
+import { ARTICLE_XP_DAILY_MAX } from "@stella/shared/articles/article-api";
 import { toStudyDate } from "@stella/shared/study/activity";
 
 import type { Db } from "../db/client.js";
 import {
   articleProgress,
+  articles,
   bookChapterProgress,
   bookChapters,
   books,
@@ -803,8 +805,13 @@ export async function loadSkillProfileCountsByUser(
         where ${inIds(bookChapterProgress.userId, users)} and passed_at is not null
         group by user_id
         union all
-        select 'article', user_id, count(*) from ${articleProgress}
-        where ${inIds(articleProgress.userId, users)} and passed_at is not null
+        select 'article', user_id, sum(min(n, ${ARTICLE_XP_DAILY_MAX})) from (
+          select p.user_id as user_id, count(*) as n from ${articleProgress} p
+          join ${articles} a on a.id = p.article_id
+          where ${inIds(sql`p.user_id`, users)} and p.passed_at is not null
+            and (a.author_id is null or a.author_id <> p.user_id)
+          group by p.user_id, date(p.passed_at / 1000 + 9 * 3600, 'unixepoch')
+        )
         group by user_id
         union all
         select 'book', b.owner_id, count(*) from ${books} b

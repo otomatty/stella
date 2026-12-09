@@ -1,22 +1,42 @@
-import type {
-  ArticleProgress,
-  ArticleQuizResult,
-  ArticleSummary,
-  ArticleUnreadCount,
-  ArticleView,
+import {
+  ARTICLE_AUTHOR_LIMITS,
+  type ArticleAudience,
+  type ArticleAudienceGroup,
+  type ArticleEditView,
+  type ArticleProgress,
+  type ArticleQuizResult,
+  type ArticleSaveResult,
+  type ArticleStatus,
+  type ArticleSummary,
+  type ArticleUnreadCount,
+  type ArticleView,
+  type AuthorArticleSummary,
 } from "@stella/shared/articles/article-api";
+import { parseArticleContent } from "@stella/shared/articles/article-package";
 import {
   gradeReadingAnswers,
   READING_PASS_SCORE,
   readingScore,
 } from "@stella/shared/reading/grading";
-import { and, desc, eq, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import type { BatchItem } from "drizzle-orm/batch";
 import { Hono } from "hono";
 import type { Db } from "../db/client.js";
-import { articleProgress, articleQuizAttempts, articles } from "../db/schema.js";
+import {
+  articleGroups,
+  articleProgress,
+  articleQuizAttempts,
+  articles,
+  groupMembers,
+  groups,
+  profiles,
+} from "../db/schema.js";
 import type { Env } from "../env.js";
-import { newArticleFor, readablePublishedArticle } from "../lib/article-access.js";
+import { newArticleFor, readableOrOwn, readablePublishedArticle } from "../lib/article-access.js";
+import { deleteStaleArticleCards } from "../lib/article-cards.js";
 import { ApiError, errorResponse, getCaller } from "../lib/authz.js";
+import { sha256Hex } from "../lib/lesson-revision.js";
+import { inIds } from "../lib/sql-in.js";
 import { buildFirstPassStudyActivity } from "../lib/study-activity.js";
 import { buildReadingCardStatements, loadReadingCards } from "../lib/srs-cards.js";
 
@@ -90,13 +110,16 @@ articlesRoute.get(ROOT, async (c) => {
       ...heading,
       ...progressColumns,
       isNew: sql`${newArticleFor(userId, now)}`.mapWith(Boolean),
+      authorName: profiles.displayName,
     })
     .from(articles)
     .leftJoin(articleProgress, progressFor(userId))
+    .leftJoin(profiles, eq(profiles.id, articles.authorId))
     .where(readablePublishedArticle(userId))
     .orderBy(desc(articles.publishedAt), articles.id);
   const result: ArticleSummary[] = rows.map(({ openedAt, passedAt, bestScore, ...article }) => ({
     ...article,
+    authorName: article.authorName ?? null,
     progress: progressOf({ openedAt, passedAt, bestScore }),
   }));
   return c.json(result);
@@ -113,15 +136,414 @@ articlesRoute.get(`${ROOT}/unread-count`, async (c) => {
   return c.json(result);
 });
 
+// ---- 作者の API (docs/articles.md 4・5 節)。`:id` より先に登録する。 ----
+
+const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const MAX_AUDIENCE_GROUPS = 50;
+
+/** 日本時間の今日の 0 時 (ミリ秒)。 */
+function jstDayStart(now: number): number {
+  return Math.floor((now + JST_OFFSET_MS) / DAY_MS) * DAY_MS - JST_OFFSET_MS;
+}
+
+function withdrawnByAdmin(row: { withdrawnBy: string | null; authorId: string | null }): boolean {
+  return row.withdrawnBy !== null && row.withdrawnBy !== row.authorId;
+}
+
+async function readJsonBody(c: {
+  req: { json: <T>() => Promise<T> };
+}): Promise<Record<string, unknown>> {
+  const body = await c.req.json<unknown>().catch(() => null);
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    throw new ApiError("リクエストを確認してください", 400);
+  }
+  return body as Record<string, unknown>;
+}
+
+function readAudience(value: unknown): ArticleAudience | undefined {
+  if (value === undefined) return undefined;
+  if (value === "app" || value === "groups") return value;
+  throw new ApiError("公開範囲を確認してください", 400);
+}
+
+function readGroupIds(value: unknown): string[] | undefined {
+  if (value === undefined) return undefined;
+  if (
+    !Array.isArray(value) ||
+    value.length > MAX_AUDIENCE_GROUPS ||
+    value.some((id) => typeof id !== "string" || id === "")
+  ) {
+    throw new ApiError("グループを確認してください", 400);
+  }
+  return [...new Set(value as string[])];
+}
+
+function contentErrors(errors: string[]): never {
+  throw new ApiError(`記事の内容を確認してください: ${errors.join(" / ")}`, 400);
+}
+
+async function groupIdsOf(db: Db, articleIds: readonly string[]): Promise<Map<string, string[]>> {
+  const byArticle = new Map<string, string[]>();
+  if (articleIds.length === 0) return byArticle;
+  const rows = await db
+    .select({ articleId: articleGroups.articleId, groupId: articleGroups.groupId })
+    .from(articleGroups)
+    .where(inIds(articleGroups.articleId, articleIds))
+    .orderBy(articleGroups.groupId);
+  for (const { articleId, groupId } of rows) {
+    byArticle.set(articleId, [...(byArticle.get(articleId) ?? []), groupId]);
+  }
+  return byArticle;
+}
+
+/** 本人がメンバーで、記事を許可しているグループ (id の絞り込みは任意)。 */
+async function authorGroups(db: Db, userId: string, ids?: readonly string[]) {
+  return db
+    .select({ id: groups.id, name: groups.name, hidden: groupMembers.hidden })
+    .from(groupMembers)
+    .innerJoin(groups, eq(groups.id, groupMembers.groupId))
+    .where(
+      and(
+        eq(groupMembers.profileId, userId),
+        eq(groups.allowArticles, true),
+        ids ? inIds(groups.id, ids) : undefined,
+      ),
+    )
+    .orderBy(groups.name, groups.id);
+}
+
+articlesRoute.get(`${ROOT}/mine`, async (c) => {
+  const { db, userId } = c.var;
+  const rows = await db
+    .select({
+      id: articles.id,
+      title: articles.title,
+      status: articles.status,
+      audience: articles.audience,
+      publishedAt: articles.publishedAt,
+      updatedAt: articles.updatedAt,
+      revision: articles.revision,
+      withdrawnBy: articles.withdrawnBy,
+      authorId: articles.authorId,
+      withdrawReason: articles.withdrawReason,
+    })
+    .from(articles)
+    .where(eq(articles.authorId, userId))
+    .orderBy(desc(articles.updatedAt), articles.id);
+  const byArticle = await groupIdsOf(
+    db,
+    rows.map((row) => row.id),
+  );
+  const result: AuthorArticleSummary[] = rows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    status: row.status,
+    audience: row.audience,
+    groupIds: byArticle.get(row.id) ?? [],
+    publishedAt: row.publishedAt?.toISOString() ?? null,
+    updatedAt: row.updatedAt.toISOString(),
+    revision: row.revision,
+    withdrawnByAdmin: withdrawnByAdmin(row),
+    withdrawReason: row.withdrawReason,
+  }));
+  return c.json(result);
+});
+
+articlesRoute.get(`${ROOT}/audience-groups`, async (c) => {
+  const { db, userId } = c.var;
+  const result: ArticleAudienceGroup[] = await authorGroups(db, userId);
+  return c.json(result);
+});
+
+/** 新しく足すグループは、本人がメンバーで記事を許可したものだけ。 */
+async function requireAddableGroups(db: Db, userId: string, ids: readonly string[]) {
+  if (ids.length === 0) return;
+  const allowed = new Set((await authorGroups(db, userId, ids)).map((group) => group.id));
+  if (ids.some((id) => !allowed.has(id))) {
+    throw new ApiError("選べないグループが含まれています", 400);
+  }
+}
+
+articlesRoute.post(ROOT, async (c) => {
+  const { db, userId } = c.var;
+  const body = await readJsonBody(c);
+  const parsed = parseArticleContent(body.content, "draft");
+  if (!parsed.ok) contentErrors(parsed.errors);
+  const audience = readAudience(body.audience) ?? "app";
+  const groupIds = audience === "groups" ? (readGroupIds(body.groupIds) ?? []) : [];
+  await requireAddableGroups(db, userId, groupIds);
+
+  const [counted] = await db
+    .select({ n: sql<number>`count(*)`.mapWith(Number) })
+    .from(articles)
+    .where(and(eq(articles.authorId, userId), inArray(articles.status, ["draft", "withdrawn"])));
+  if ((counted?.n ?? 0) >= ARTICLE_AUTHOR_LIMITS.maxUnpublished) {
+    throw new ApiError(`下書きは ${ARTICLE_AUTHOR_LIMITS.maxUnpublished} 本までです`, 429);
+  }
+
+  const content = parsed.value;
+  const id = crypto.randomUUID();
+  const now = new Date();
+  const contentHash = await hashContent(content);
+  const insertArticle = db.insert(articles).values({
+    id,
+    packageId: crypto.randomUUID(),
+    ...content,
+    contentHash,
+    status: "draft",
+    audience,
+    createdBy: userId,
+    authorId: userId,
+    createdAt: now,
+    updatedAt: now,
+  });
+  const writes: [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]] = [insertArticle];
+  if (groupIds.length) {
+    writes.push(
+      db.insert(articleGroups).select(sql`
+        select ${id}, value from json_each(${JSON.stringify(groupIds)})
+      `),
+    );
+  }
+  await db.batch(writes);
+  return c.json({ id, revision: 1 }, 201);
+});
+
+function hashContent(content: { keyPoints: unknown; body: string; questions: unknown }) {
+  const { keyPoints, body, questions } = content;
+  return sha256Hex(JSON.stringify({ keyPoints, body, questions }));
+}
+
+articlesRoute.get(`${ROOT}/:id/edit`, async (c) => {
+  const { db, userId } = c.var;
+  const id = c.req.param("id");
+  const [row] = await db
+    .select({
+      id: articles.id,
+      title: articles.title,
+      summary: articles.summary,
+      keyPoints: articles.keyPoints,
+      body: articles.body,
+      tags: articles.tags,
+      questions: articles.questions,
+      status: articles.status,
+      audience: articles.audience,
+      revision: articles.revision,
+      withdrawnBy: articles.withdrawnBy,
+      authorId: articles.authorId,
+      withdrawReason: articles.withdrawReason,
+    })
+    .from(articles)
+    .where(and(eq(articles.id, id), eq(articles.authorId, userId)));
+  if (!row) throw articleNotFound();
+  const { withdrawnBy, authorId, ...rest } = row;
+  const result: ArticleEditView = {
+    ...rest,
+    groupIds: (await groupIdsOf(db, [id])).get(id) ?? [],
+    withdrawnByAdmin: withdrawnByAdmin({ withdrawnBy, authorId }),
+  };
+  return c.json(result);
+});
+
+articlesRoute.patch(`${ROOT}/:id`, async (c) => {
+  const { db, userId } = c.var;
+  const id = c.req.param("id");
+  const body = await readJsonBody(c);
+  if (!Number.isInteger(body.revision)) throw new ApiError("版を確認してください", 400);
+  const revision = body.revision as number;
+  const requestedAudience = readAudience(body.audience);
+  const requestedGroupIds = readGroupIds(body.groupIds);
+  const requestedStatus = body.status;
+  if (
+    requestedStatus !== undefined &&
+    requestedStatus !== "draft" &&
+    requestedStatus !== "published" &&
+    requestedStatus !== "withdrawn"
+  ) {
+    throw new ApiError("記事の状態を確認してください", 400);
+  }
+  if (body.ownWords !== undefined && typeof body.ownWords !== "boolean") {
+    throw new ApiError("リクエストを確認してください", 400);
+  }
+
+  const [current] = await db
+    .select({
+      title: articles.title,
+      summary: articles.summary,
+      keyPoints: articles.keyPoints,
+      body: articles.body,
+      tags: articles.tags,
+      questions: articles.questions,
+      revision: articles.revision,
+      status: articles.status,
+      audience: articles.audience,
+      publishedAt: articles.publishedAt,
+      withdrawnBy: articles.withdrawnBy,
+      authorId: articles.authorId,
+    })
+    .from(articles)
+    .where(and(eq(articles.id, id), eq(articles.authorId, userId)));
+  if (!current) throw articleNotFound();
+  if (current.revision !== revision) throw staleRevision();
+
+  const from: ArticleStatus = current.status;
+  const to: ArticleStatus = (requestedStatus as ArticleStatus | undefined) ?? from;
+  if (to !== from) {
+    const allowed =
+      (from === "draft" && to === "published") ||
+      (from === "published" && to === "withdrawn") ||
+      (from === "withdrawn" && to === "published");
+    if (!allowed) throw new ApiError("その状態には変えられません", 400);
+    if (from === "withdrawn" && withdrawnByAdmin(current)) {
+      throw new ApiError("管理者が取り下げた記事は公開できません", 403);
+    }
+    if (to === "published" && body.ownWords !== true) {
+      throw new ApiError("本文を自分の言葉で書いたことを確認してください", 400);
+    }
+  }
+
+  const publishing = to === "published";
+  const stored = {
+    title: current.title,
+    summary: current.summary,
+    keyPoints: current.keyPoints,
+    body: current.body,
+    tags: current.tags,
+    questions: current.questions,
+  };
+  const checked = parseArticleContent(
+    body.content !== undefined ? body.content : stored,
+    publishing ? "publish" : "draft",
+  );
+  if (!checked.ok) contentErrors(checked.errors);
+  const content = checked.value;
+  const contentGiven = body.content !== undefined;
+  const contentChanged = contentGiven && JSON.stringify(content) !== JSON.stringify(stored);
+
+  const audience = requestedAudience ?? current.audience;
+  const existingGroupIds = (await groupIdsOf(db, [id])).get(id) ?? [];
+  const groupIds = audience === "app" ? [] : (requestedGroupIds ?? existingGroupIds);
+  const addedGroupIds = groupIds.filter((groupId) => !existingGroupIds.includes(groupId));
+  await requireAddableGroups(db, userId, addedGroupIds);
+  if (publishing && audience === "groups" && groupIds.length === 0) {
+    throw new ApiError("公開するグループを 1 つ以上選んでください", 400);
+  }
+  const groupsChanged =
+    audience !== current.audience ||
+    groupIds.length !== existingGroupIds.length ||
+    groupIds.some((groupId) => !existingGroupIds.includes(groupId));
+
+  const now = Date.now();
+  const firstPublish = to === "published" && current.publishedAt === null;
+  const dayStart = jstDayStart(now);
+  const dailyCount = sql`(
+    select count(*) from ${articles} p
+    where p.author_id = ${userId} and p.published_at >= ${dayStart}
+  )`;
+  if (firstPublish) {
+    const [counted] = await db.select({ n: dailyCount.mapWith(Number) }).from(sql`(select 1)`);
+    if ((counted?.n ?? 0) >= ARTICLE_AUTHOR_LIMITS.maxPublishPerDay) throw publishLimit();
+  }
+  // 読んでから書くあいだの別の更新で、版・状態・1 日の上限が変わっていたら何も書かない。
+  const guard = and(
+    eq(articles.id, id),
+    eq(articles.authorId, userId),
+    eq(articles.revision, revision),
+    eq(articles.status, from),
+    firstPublish ? sql`${dailyCount} < ${ARTICLE_AUTHOR_LIMITS.maxPublishPerDay}` : undefined,
+  );
+  const guarded = sql`exists (select 1 from ${articles} where ${guard})`;
+
+  const writes: BatchItem<"sqlite">[] = [];
+  if (contentChanged) {
+    // 版・状態が変わっていれば (guard が偽なら) 消さない。
+    writes.push(
+      deleteStaleArticleCards(
+        db,
+        and(eq(articles.id, id), guarded) ?? eq(articles.id, id),
+        { id, revision, questions: current.questions },
+        content.questions,
+      ),
+    );
+  }
+  if (groupsChanged) {
+    writes.push(db.delete(articleGroups).where(and(eq(articleGroups.articleId, id), guarded)));
+    if (groupIds.length) {
+      writes.push(
+        db.insert(articleGroups).select(sql`
+          select ${id}, value from json_each(${JSON.stringify(groupIds)}) where ${guarded}
+        `),
+      );
+    }
+  }
+  const update = db
+    .update(articles)
+    .set({
+      ...(contentGiven ? { ...content, contentHash: await hashContent(content) } : {}),
+      ...(contentChanged ? { revision: sql`${articles.revision} + 1` } : {}),
+      status: to,
+      audience,
+      updatedAt: new Date(now),
+      ...(to !== from && to === "published"
+        ? {
+            publishedAt: sql`coalesce(${articles.publishedAt}, ${now})`,
+            ownWordsConfirmedAt: new Date(now),
+          }
+        : {}),
+      ...(to !== from ? { withdrawnBy: null, withdrawReason: null } : {}),
+    })
+    .where(guard)
+    .returning({ id: articles.id, revision: articles.revision, status: articles.status });
+  const all: BatchItem<"sqlite">[] = [...writes, update];
+  const results = await db.batch(all as [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]]);
+  const saved = (results[results.length - 1] as ArticleSaveResult[])[0];
+  if (!saved) {
+    const [latest] = await db
+      .select({ revision: articles.revision, status: articles.status })
+      .from(articles)
+      .where(and(eq(articles.id, id), eq(articles.authorId, userId)));
+    if (!latest) throw articleNotFound();
+    if (firstPublish && latest.revision === revision && latest.status === from) {
+      throw publishLimit();
+    }
+    throw staleRevision();
+  }
+  return c.json(saved);
+});
+
+articlesRoute.delete(`${ROOT}/:id`, async (c) => {
+  const { db, userId } = c.var;
+  const [deleted] = await db
+    .delete(articles)
+    .where(and(eq(articles.id, c.req.param("id")), eq(articles.authorId, userId)))
+    .returning({ id: articles.id });
+  if (!deleted) throw articleNotFound();
+  return c.body(null, 204);
+});
+
+function staleRevision() {
+  return new ApiError("ほかの画面で更新されました。読み込み直してください", 409);
+}
+
+function publishLimit() {
+  return new ApiError(
+    `記事の公開は 1 日 ${ARTICLE_AUTHOR_LIMITS.maxPublishPerDay} 本までです`,
+    429,
+  );
+}
+
 articlesRoute.get(`${ROOT}/:id`, async (c) => {
   const { db, userId } = c.var;
-  const scope = and(readablePublishedArticle(userId), eq(articles.id, c.req.param("id")));
+  const scope = and(readableOrOwn(userId), eq(articles.id, c.req.param("id")));
   const now = Date.now();
   const [, [row]] = await db.batch([
+    // 作者の閲覧は進み具合を記録しない。
     db
       .insert(articleProgress)
       .select(sql`
-        select ${articles.id}, ${userId}, ${now}, null, null from ${articles} where ${scope}
+        select ${articles.id}, ${userId}, ${now}, null, null from ${articles}
+        where ${scope} and (${articles.authorId} is null or ${articles.authorId} <> ${userId})
       `)
       .onConflictDoUpdate({
         target: [articleProgress.articleId, articleProgress.userId],
@@ -137,6 +559,7 @@ articlesRoute.get(`${ROOT}/:id`, async (c) => {
         updatedAt: articles.updatedAt,
         contentHash: articles.contentHash,
         questions: articles.questions,
+        isAuthor: sql`${articles.authorId} = ${userId}`.mapWith(Boolean),
       })
       .from(articles)
       .leftJoin(articleProgress, progressFor(userId))
@@ -160,9 +583,13 @@ articlesRoute.get(`${ROOT}/:id`, async (c) => {
 
 articlesRoute.post(`${ROOT}/:id/quiz`, async (c) => {
   const { db, userId } = c.var;
-  const scope = and(readablePublishedArticle(userId), eq(articles.id, c.req.param("id")));
+  const scope = and(readableOrOwn(userId), eq(articles.id, c.req.param("id")));
   const [article] = await db
-    .select({ questions: articles.questions, contentHash: articles.contentHash })
+    .select({
+      questions: articles.questions,
+      contentHash: articles.contentHash,
+      authorId: articles.authorId,
+    })
     .from(articles)
     .where(scope);
   if (!article) throw articleNotFound();
@@ -177,6 +604,17 @@ articlesRoute.post(`${ROOT}/:id/quiz`, async (c) => {
   const grade = gradeReadingAnswers(body, article.questions);
   if (!grade.ok) throw new ApiError(grade.error, 400);
   const { score, passed } = readingScore(grade.value);
+  if (article.authorId === userId) {
+    // 作者の「試しに解く」は採点だけ返し、受験・進み具合・学習ログ・復習カードを書かない。
+    const trial: ArticleQuizResult = {
+      score,
+      passed,
+      passScore: READING_PASS_SCORE,
+      results: grade.value.map(({ selected: _selected, ...entry }) => entry),
+      passedNow: false,
+    };
+    return c.json(trial);
+  }
   const attemptId = crypto.randomUUID();
   const now = Date.now();
   const answers = grade.value.map(({ questionId, selected, correct }) => ({

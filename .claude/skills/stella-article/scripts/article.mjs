@@ -1,5 +1,5 @@
 // 生成したファイルです。手で直さず、bun run article:bundle で作り直してください。
-// source-hash: 348505ced30d09c61328f859a997116f5ec177973f4737f3e8a9d89795bc3c4d
+// source-hash: 987cba52f223ded3a04426e0da9620a826b06096568137839ca5ab1f92d80751
 // biome-ignore-all format: Bun の生成物です。
 // biome-ignore-all lint: 生成元の TypeScript を検査します。
 // packages/shared/scripts/article-package-cli.ts
@@ -329,6 +329,33 @@ var ARTICLE_PACKAGE_LIMITS = {
 };
 var limits2 = ARTICLE_PACKAGE_LIMITS;
 var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+var ARTICLE_OUTLINE_MARKER = "〔ここに書く〕";
+function draftText(validator, input, field, max, markdown) {
+  if (input === undefined || typeof input === "string" && input.trim() === "")
+    return "";
+  return validator.string(input, field, max, markdown);
+}
+function readArticleContent(validator, article, mode) {
+  const draft = mode === "draft";
+  const title = validator.string(article.title, "title", limits2.maxTitleLength);
+  const text = (input, field, max) => draft ? draftText(validator, input, field, max, true) : validator.string(input, field, max, true);
+  const summary = text(article.summary, "summary", limits2.maxSummaryLength);
+  const keyPoints = validator.list(draft && article.keyPoints === undefined ? [] : article.keyPoints, "keyPoints", draft ? 0 : limits2.minKeyPoints, limits2.maxKeyPoints).map((point, index) => validator.string(point, `keyPoints[${index}]`, limits2.maxKeyPointLength, true));
+  const body = text(article.body, "body", limits2.maxBodyLength);
+  if (!draft && body.includes(ARTICLE_OUTLINE_MARKER)) {
+    validator.add("body", `たたき台の目印 ${ARTICLE_OUTLINE_MARKER} が残っています`);
+  }
+  const seenTags = new Set;
+  const tags = validator.list(article.tags === undefined && draft ? [] : article.tags, "tags", 0, limits2.maxTags).map((tag, index) => {
+    const field = `tags[${index}]`;
+    const value = validator.string(tag, field, limits2.maxTagLength);
+    if (value)
+      validator.unique(value, field, seenTags);
+    return value;
+  });
+  const questions = readReadingQuestions(draft && article.questions === undefined ? [] : article.questions, "questions", validator, { min: draft ? 0 : limits2.minQuestions, max: limits2.maxQuestions });
+  return { title, summary, keyPoints, body, tags, questions };
+}
 function parseArticlePackage(input) {
   const validator = new ReadingValidator("article");
   const article = validator.record(input, "", [
@@ -353,34 +380,14 @@ function parseArticlePackage(input) {
   const id = typeof article.id === "string" ? article.id.trim().toLowerCase() : "";
   if (!UUID.test(id))
     validator.add("id", "UUID を指定してください");
-  const title = validator.string(article.title, "title", limits2.maxTitleLength);
-  const summary = validator.string(article.summary, "summary", limits2.maxSummaryLength, true);
-  const keyPoints = validator.list(article.keyPoints, "keyPoints", limits2.minKeyPoints, limits2.maxKeyPoints).map((point, index) => validator.string(point, `keyPoints[${index}]`, limits2.maxKeyPointLength, true));
-  const body = validator.string(article.body, "body", limits2.maxBodyLength, true);
-  const seenTags = new Set;
-  const tags = validator.list(article.tags, "tags", 0, limits2.maxTags).map((tag, index) => {
-    const field = `tags[${index}]`;
-    const value = validator.string(tag, field, limits2.maxTagLength);
-    if (value)
-      validator.unique(value, field, seenTags);
-    return value;
-  });
-  const questions = readReadingQuestions(article.questions, "questions", validator, {
-    min: limits2.minQuestions,
-    max: limits2.maxQuestions
-  });
+  const content = readArticleContent(validator, article, "publish");
   if (validator.errors.length)
     return { ok: false, errors: validator.errors };
   const value = {
     format: ARTICLE_PACKAGE_FORMAT,
     version: ARTICLE_PACKAGE_VERSION,
     id,
-    title,
-    summary,
-    keyPoints,
-    body,
-    tags,
-    questions
+    ...content
   };
   return exceedsByteLimit(JSON.stringify(value)) ? articleTooLarge() : { ok: true, value };
 }

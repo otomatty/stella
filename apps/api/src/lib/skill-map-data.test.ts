@@ -499,6 +499,47 @@ describe("スキルプロフィールの本・記事の合格 (実 SQLite)", () 
   });
 });
 
+describe("記事の合格の XP (他人の記事だけ、日本時間の 1 日 3 本まで)", () => {
+  const DAY = 24 * 60 * 60 * 1000;
+  // 日本時間 2026-12-01 12:00 (UTC 03:00)。
+  const day1 = Date.UTC(2026, 11, 1, 3);
+
+  it("自分の記事は数えず、同じ日の 4 本目は数えず、別の日は数える", async () => {
+    const fixture = sqliteD1();
+    const db = getDb({ DB: fixture.binding } as Env);
+    try {
+      const articleRows = [...Array.from({ length: 6 }, (_, i) => `o${i}`), "own", "late"];
+      fixture.sqlite.exec(`
+        INSERT INTO tenants (id, name, created_at, updated_at) VALUES ('ses', 'テスト', 1, 1);
+        INSERT INTO profiles (id, tenant_id, display_name, role, created_at) VALUES
+          ('learner', 'ses', '受講者', 'student', 1),
+          ('other', 'ses', '他の人', 'student', 1);
+        INSERT INTO articles (id, package_id, title, summary, key_points, body, questions, content_hash, status, author_id, created_at, updated_at) VALUES
+          ${articleRows
+            .map(
+              (id) =>
+                `('${id}', 'p-${id}', '記事', '', '[]', '', '[]', 'h', 'published', '${id === "own" ? "learner" : "other"}', 1, 1)`,
+            )
+            .join(",\n")};
+        INSERT INTO article_progress (article_id, user_id, passed_at, best_score) VALUES
+          ('o0', 'learner', ${day1}, 100), ('o1', 'learner', ${day1 + 1}, 100),
+          ('o2', 'learner', ${day1 + 2}, 100), ('o3', 'learner', ${day1 + 3}, 100),
+          ('own', 'learner', ${day1 + 4}, 100),
+          ('o4', 'learner', ${day1 + DAY}, 100), ('o5', 'learner', ${day1 + DAY + 1}, 100),
+          ('late', 'learner', ${Date.UTC(2026, 11, 1, 14, 59)}, 100),
+          ('o0', 'other', ${day1}, 100);
+      `);
+      const byUser = await loadSkillProfileCountsByUser(db, ["learner", "other"]);
+      // 12/1 (日本時間) は o0..o3 と late のうち 3 本、12/2 は o4・o5 の 2 本。
+      expect(byUser.get("learner")?.passedReadingQuizzes).toBe(3 + 2);
+      // other は自分が作者の記事 (o0) の合格なので数えない。
+      expect(byUser.get("other")?.passedReadingQuizzes).toBe(0);
+    } finally {
+      fixture.sqlite.close();
+    }
+  });
+});
+
 describe("スキルプロフィールの問題レッスン (実 SQLite)", () => {
   const caller: Caller = { id: "learner", role: "student", name: "受講者", email: null };
 

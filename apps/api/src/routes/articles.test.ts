@@ -118,6 +118,7 @@ describe("受講者の記事 API", () => {
         publishedAt: new Date(date).toISOString(),
         progress: { status: "new", bestScore: null },
         isNew: false,
+        authorName: null,
       })),
     );
     for (const id of ["draft", "withdrawn", "missing"]) {

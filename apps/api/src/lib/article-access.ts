@@ -55,3 +55,8 @@ export function newArticleFor(userId: string, now: Date): SQL {
     )
   )`;
 }
+
+/** 読める公開中の記事、または本人が作者の記事 (状態を問わない)。 */
+export function readableOrOwn(userId: string): SQL {
+  return sql`(${readablePublishedArticle(userId)} or ${articles.authorId} = ${userId})`;
+}

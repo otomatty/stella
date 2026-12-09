@@ -90,6 +90,20 @@ describe("管理者の記事 API", () => {
     return { id: saved.id, path: `${ROOT}/${saved.id}` };
   }
 
+  it("新規の取り込みでは作者が取り込んだ管理者になり、更新では変わらない", async () => {
+    const { id } = await createArticle();
+    const author = () =>
+      (
+        database.sqlite.prepare("SELECT author_id FROM articles WHERE id = ?").get(id) as {
+          author_id: string;
+        }
+      ).author_id;
+    expect(author()).toBe("admin");
+    database.sqlite.prepare("UPDATE articles SET author_id = 'student' WHERE id = ?").run(id);
+    expect((await send(`${ROOT}/import`, "POST", sample())).status).toBe(200);
+    expect(author()).toBe("student");
+  });
+
   it("管理者以外の呼び出しを拒否する", async () => {
     for (const [path, method] of [
       [ROOT, "GET"],
@@ -266,6 +280,8 @@ describe("管理者の記事 API", () => {
 
   it("受講者だけを集計し、記事の削除で進み具合と受験を消す", async () => {
     const { id, path } = await createArticle();
+    // 管理者も他人の記事として解く (作者の閲覧・クイズは記録しないため、作者を外す)。
+    database.sqlite.prepare("UPDATE articles SET author_id = NULL WHERE id = ?").run(id);
     const publicPath = `/api/articles/${id}`;
     expect((await send(path, "PATCH", { status: "published" })).status).toBe(200);
     const view = await json<ArticleView>(await send(publicPath));
