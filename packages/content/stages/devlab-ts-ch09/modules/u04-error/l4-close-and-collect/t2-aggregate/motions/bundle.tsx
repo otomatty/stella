@@ -42,7 +42,16 @@ export default function Bundle({ beats }: MotionProps) {
       <g opacity={enter(0)}>
         {chips.map((chip) => (
           <g key={chip.text}>
-            <rect x={chip.x} y={240} width={200} height={90} rx={45} fill="#fff" stroke={chip.color} strokeWidth={5} />
+            <rect
+              x={chip.x}
+              y={240}
+              width={200}
+              height={90}
+              rx={45}
+              fill="#fff"
+              stroke={chip.color}
+              strokeWidth={5}
+            />
             <Text x={chip.x + 100} y={302} size={36} fill={chip.color}>
               {chip.text}
             </Text>
@@ -50,8 +59,22 @@ export default function Bundle({ beats }: MotionProps) {
         ))}
       </g>
       <g opacity={enter(1)}>
-        <path d="M1190 336v64m-15-18 15 18 15-18M1670 336v64m-15-18 15 18 15-18" fill="none" stroke={RED} strokeWidth={6} />
-        <rect x={1090} y={410} width={680} height={130} rx={18} fill="#fff" stroke={BLUE} strokeWidth={5} />
+        <path
+          d="M1190 336v64m-15-18 15 18 15-18M1670 336v64m-15-18 15 18 15-18"
+          fill="none"
+          stroke={RED}
+          strokeWidth={6}
+        />
+        <rect
+          x={1090}
+          y={410}
+          width={680}
+          height={130}
+          rx={18}
+          fill="#fff"
+          stroke={BLUE}
+          strokeWidth={5}
+        />
         <Text x={1180} y={460} size={30} fill={BLUE}>
           failures
         </Text>
@@ -60,7 +83,16 @@ export default function Bundle({ beats }: MotionProps) {
       </g>
       <g opacity={enter(2)}>
         <path d="M1430 546v64m-15-18 15 18 15-18" fill="none" stroke={LINE} strokeWidth={6} />
-        <rect x={1090} y={620} width={680} height={150} rx={18} fill="#fff" stroke={VIOLET} strokeWidth={5} />
+        <rect
+          x={1090}
+          y={620}
+          width={680}
+          height={150}
+          rx={18}
+          fill="#fff"
+          stroke={VIOLET}
+          strokeWidth={5}
+        />
         <Text x={1430} y={682} size={38} fill={VIOLET}>
           AggregateError
         </Text>

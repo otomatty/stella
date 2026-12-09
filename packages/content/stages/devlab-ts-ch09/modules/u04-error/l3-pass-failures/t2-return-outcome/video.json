@@ -3,18 +3,10 @@
   "brief": {
     "goal": "`try { return readCapacity(); } catch { return 0; }` で失敗時に `0` を使える。同じ境界で `{ ok: true, value: readCapacity() }` と `{ ok: false, error: … }` を選ぶと、定員 `0` と読み取りの失敗を区別できる。",
     "stuck": "失敗を 0 に置き換えると、本当の 0 と区別できなくなる。",
-    "points": [
-      "失敗を代わりの値や、成功と失敗の札として返し、理由は Error にそろえます。"
-    ],
-    "leaveOut": [
-      "Promise の失敗",
-      "ジェネリクスの Result 型"
-    ]
+    "points": ["失敗を代わりの値や、成功と失敗の札として返し、理由は Error にそろえます。"],
+    "leaveOut": ["Promise の失敗", "ジェネリクスの Result 型"]
   },
-  "summary": [
-    "失敗は代わりの値で続けられます。",
-    "ok の札なら失敗と区別できます。"
-  ],
+  "summary": ["失敗は代わりの値で続けられます。", "ok の札なら失敗と区別できます。"],
   "boards": {
     "purpose": {
       "cols": 3,
@@ -24,28 +16,19 @@
           "id": "n0",
           "label": "定員の読み取り",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "続ける画面",
           "icon": "repeat",
-          "at": [
-            2,
-            1
-          ]
+          "at": [2, 1]
         },
         {
           "id": "n2",
           "label": "失敗を表示",
           "icon": "flag",
-          "at": [
-            3,
-            1
-          ]
+          "at": [3, 1]
         }
       ]
     }
@@ -69,37 +52,22 @@
       "beats": [
         {
           "say": "部屋の定員を読む処理が、失敗することがあります。",
-          "show": [
-            "n0"
-          ],
-          "pulse": [
-            "n0"
-          ]
+          "show": ["n0"],
+          "pulse": ["n0"]
         },
         {
           "say": "予備の扱いで、続ける画面を作りたいと思います。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ]
+          "show": ["n1"],
+          "pulse": ["n1"]
         },
         {
           "say": "失敗を、そのまま表示する画面も作りたいと思います。",
-          "show": [
-            "n2"
-          ],
-          "pulse": [
-            "n2"
-          ]
+          "show": ["n2"],
+          "pulse": ["n2"]
         },
         {
           "say": "同じ読み取りで、失敗をどんな結果として渡しますか。",
-          "pulse": [
-            "n1",
-            "n2"
-          ],
+          "pulse": ["n1", "n2"],
           "mark": [
             {
               "on": "n0",
@@ -141,31 +109,19 @@
       "beats": [
         {
           "say": "定員を読む関数は、登録の無い部屋で失敗します。",
-          "focus": [
-            0,
-            1
-          ]
+          "focus": [0, 1]
         },
         {
           "say": "失敗したら、catch で代わりの数 0 を返します。",
-          "focus": [
-            5,
-            7,
-            8
-          ]
+          "focus": [5, 7, 8]
         },
         {
           "say": "予備の扱いで、画面は続けられます。",
-          "focus": [
-            11
-          ]
+          "focus": [11]
         },
         {
           "say": "ただ、0 が返っても、定員 0 か失敗かは分かりません。",
-          "focus": [
-            8,
-            11
-          ]
+          "focus": [8, 11]
         }
       ]
     },
@@ -225,23 +181,11 @@
         "// B: 未登録です",
         "// C: undefined"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
       "beats": [
         {
           "say": "最後の行で記録される値は、どれでしょうか。",
-          "type": [
-            7,
-            8,
-            9
-          ]
+          "type": [7, 8, 9]
         }
       ],
       "role": "quiz",
@@ -277,9 +221,7 @@
       "beats": [
         {
           "say": "答えは B です。",
-          "focus": [
-            8
-          ],
+          "focus": [8],
           "part": {
             "line": 8,
             "text": "B:"
@@ -287,9 +229,7 @@
         },
         {
           "say": "ok が false なので、value は読みません。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "mark": [
             {
               "line": 7,
@@ -299,9 +239,7 @@
         },
         {
           "say": "失敗の札なので、error の中の理由が出ます。",
-          "focus": [
-            8
-          ],
+          "focus": [8],
           "mark": [
             {
               "line": 8,
@@ -311,9 +249,7 @@
         },
         {
           "say": "error には、理由が入っています。",
-          "focus": [
-            9
-          ],
+          "focus": [9],
           "mark": [
             {
               "line": 9,
@@ -338,8 +274,8 @@
           "quote": "The instanceof operator tests the presence of constructor.prototype in object's prototype chain."
         },
         {
-          "ref": "SRC-typescriptbook-statements-unknown",
-          "quote": "unknownの値を使うには、型を絞り込む必要があります。"
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "By default, the message property is an empty string, but this behavior can be overridden for an instance by specifying a message as the first argument to the Error constructor."
         }
       ],
       "code": [
@@ -360,29 +296,19 @@
       "beats": [
         {
           "say": "理由が unknown のままだと、message は読めません。",
-          "focus": [
-            0
-          ]
+          "focus": [0]
         },
         {
           "say": "Error なら、そのまま失敗の札に入れます。",
-          "focus": [
-            5,
-            6
-          ]
+          "focus": [5, 6]
         },
         {
           "say": "Error 以外は、String で文字にして Error を作ります。",
-          "focus": [
-            6
-          ]
+          "focus": [6]
         },
         {
           "say": "文字を投げる関数でも、message で理由を読めます。",
-          "focus": [
-            10,
-            11
-          ]
+          "focus": [10, 11]
         }
       ]
     }

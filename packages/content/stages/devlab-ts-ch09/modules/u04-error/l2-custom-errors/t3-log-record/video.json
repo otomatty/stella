@@ -3,18 +3,10 @@
   "brief": {
     "goal": "`failure instanceof Error ? { name: failure.name, message: failure.message } : { name: \"Unknown\", message: String(failure) }` で、`\"再確認\"` を受けたとき `{ name: \"Unknown\", message: \"再確認\" }` を作れる。独自エラーのときは設定した種類と理由を残せる。",
     "stuck": "届く値がいつも Error だと思って、name や message を直に読んでしまいやすい。",
-    "points": [
-      "unknown の失敗を instanceof Error で確かめ、name と message の記録にそろえます。"
-    ],
-    "leaveOut": [
-      "JSON.stringify での文字列化",
-      "cause の記録"
-    ]
+    "points": ["unknown の失敗を instanceof Error で確かめ、name と message の記録にそろえます。"],
+    "leaveOut": ["JSON.stringify での文字列化", "cause の記録"]
   },
-  "summary": [
-    "Error かどうかを先に確かめます。",
-    "どの失敗も name と message にそろえます。"
-  ],
+  "summary": ["Error かどうかを先に確かめます。", "どの失敗も name と message にそろえます。"],
   "boards": {
     "purpose": {
       "cols": 2,
@@ -24,19 +16,13 @@
           "id": "n0",
           "label": "届いた失敗",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "同じ 2 欄",
           "icon": "result",
-          "at": [
-            2,
-            1
-          ]
+          "at": [2, 1]
         }
       ]
     },
@@ -48,19 +34,13 @@
           "id": "n0",
           "label": "届いた失敗",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "記録",
           "icon": "result",
-          "at": [
-            1,
-            2
-          ]
+          "at": [1, 2]
         }
       ],
       "links": [
@@ -91,28 +71,17 @@
       "beats": [
         {
           "say": "受付では、Error も、ただの文字も届きます。",
-          "show": [
-            "n0"
-          ],
-          "pulse": [
-            "n0"
-          ]
+          "show": ["n0"],
+          "pulse": ["n0"]
         },
         {
           "say": "どの失敗も、同じ 2 つの欄で記録したいと思います。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ]
+          "show": ["n1"],
+          "pulse": ["n1"]
         },
         {
           "say": "届く値の種類が決まっていなくても、どうそろえますか。",
-          "pulse": [
-            "n0",
-            "n1"
-          ],
+          "pulse": ["n0", "n1"],
           "mark": [
             {
               "on": "n0",
@@ -128,16 +97,16 @@
       "title": "2 つの欄にそろえる",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-statements-unknown",
-          "quote": "unknownの値を使うには、型を絞り込む必要があります。"
-        },
-        {
           "ref": "SRC-mdn-js-instanceof-20261204",
           "quote": "The instanceof operator tests the presence of constructor.prototype in object's prototype chain."
         },
         {
           "ref": "SRC-mdn-js-string-function",
           "quote": "関数として呼び出された場合は、文字列型のプリミティブ値を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "The name property, in addition to the message property, is used by the Error.prototype.toString() method to create a string representation of the error."
         }
       ],
       "code": [
@@ -151,36 +120,22 @@
       "beats": [
         {
           "say": "コードでは、届いた失敗を unknown で受け取ります。",
-          "focus": [
-            0
-          ],
+          "focus": [0],
           "figure": {
-            "show": [
-              "n0"
-            ],
-            "pulse": [
-              "n0"
-            ]
+            "show": ["n0"],
+            "pulse": ["n0"]
           }
         },
         {
           "say": "instanceof で、Error かどうかを確かめます。",
-          "focus": [
-            1
-          ]
+          "focus": [1]
         },
         {
           "say": "Error なら、name と message をそのまま使います。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "figure": {
-            "show": [
-              "n1"
-            ],
-            "pulse": [
-              "n1"
-            ],
+            "show": ["n1"],
+            "pulse": ["n1"],
             "tag": {
               "n1": "name"
             }
@@ -188,9 +143,7 @@
         },
         {
           "say": "それ以外は、String で文字にして理由にします。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "figure": {
             "tag": {
               "n1": "Unknown"
@@ -229,22 +182,11 @@
         "// B: Unknown",
         "// C: 再確認"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
+      "show": [0, 1, 2, 3, 4, 5],
       "beats": [
         {
           "say": "最後の行で記録される種類は、どれでしょうか。",
-          "type": [
-            6,
-            7,
-            8
-          ]
+          "type": [6, 7, 8]
         }
       ],
       "role": "quiz",
@@ -262,6 +204,10 @@
         {
           "ref": "SRC-mdn-js-instanceof-20261204",
           "quote": "The instanceof operator tests the presence of constructor.prototype in object's prototype chain."
+        },
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "By default, Error instances are given the name \"Error\"."
         }
       ],
       "code": [
@@ -279,9 +225,7 @@
       "beats": [
         {
           "say": "答えは B です。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "part": {
             "line": 7,
             "text": "B:"
@@ -289,9 +233,7 @@
         },
         {
           "say": "Error は、Error として届いたときの名前です。",
-          "focus": [
-            6
-          ],
+          "focus": [6],
           "mark": [
             {
               "line": 6,
@@ -301,9 +243,7 @@
         },
         {
           "say": "文字は Error ではないので、Unknown になります。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "mark": [
             {
               "line": 7,
@@ -313,9 +253,7 @@
         },
         {
           "say": "再確認は、種類ではなく理由の文です。",
-          "focus": [
-            8
-          ],
+          "focus": [8],
           "mark": [
             {
               "line": 8,
@@ -359,23 +297,15 @@
       "beats": [
         {
           "say": "独自エラーも Error の仲間なので、同じ関数で扱えます。",
-          "focus": [
-            6
-          ]
+          "focus": [6]
         },
         {
           "say": "設定した種類の名前が、そのまま残ります。",
-          "focus": [
-            3,
-            7
-          ]
+          "focus": [3, 7]
         },
         {
           "say": "案内文の message も、同じように残ります。",
-          "focus": [
-            2,
-            8
-          ]
+          "focus": [2, 8]
         }
       ]
     }

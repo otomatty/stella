@@ -21,11 +21,7 @@ const cards = [
 export default function WalkChain({ beats }: MotionProps) {
   const time = useCurrentFrame() / useVideoConfig().fps;
   const enter = (index: number) => fadeAt(time, beats[index].start, 0.4);
-  const at = [
-    enter(0) * (1 - enter(2)),
-    enter(2) * (1 - enter(3)),
-    enter(3),
-  ];
+  const at = [enter(0) * (1 - enter(2)), enter(2) * (1 - enter(3)), enter(3)];
   return (
     <svg viewBox="0 0 1920 1080" width={1920} height={1080} aria-hidden="true">
       <CodePane
@@ -67,11 +63,21 @@ export default function WalkChain({ beats }: MotionProps) {
             <Text x={1165} y={card.y + 74} size={32} fill="#fff">
               current
             </Text>
-            <path d={`M1242 ${card.y + 60}h38m-14-14 14 14-14 14`} fill="none" stroke={PINK} strokeWidth={6} />
+            <path
+              d={`M1242 ${card.y + 60}h38m-14-14 14 14-14 14`}
+              fill="none"
+              stroke={PINK}
+              strokeWidth={6}
+            />
           </g>
         </g>
       ))}
-      <path d="M1550 370v70m-15-20 15 20 15-20M1550 570v70m-15-20 15 20 15-20" fill="none" stroke={LINE} strokeWidth={6} />
+      <path
+        d="M1550 370v70m-15-20 15 20 15-20M1550 570v70m-15-20 15 20 15-20"
+        fill="none"
+        stroke={LINE}
+        strokeWidth={6}
+      />
       <Text x={1640} y={420} size={28} fill="#5C5C66" anchor="start" opacity={enter(2)}>
         cause
       </Text>

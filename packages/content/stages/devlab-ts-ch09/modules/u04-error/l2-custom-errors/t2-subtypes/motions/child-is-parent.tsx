@@ -37,7 +37,16 @@ export default function ChildIsParent({ beats }: MotionProps) {
       />
       {nodes.map((node) => (
         <g key={node.label}>
-          <rect x={1130} y={node.y} width={420} height={110} rx={18} fill="#fff" stroke={node.color} strokeWidth={5} />
+          <rect
+            x={1130}
+            y={node.y}
+            width={420}
+            height={110}
+            rx={18}
+            fill="#fff"
+            stroke={node.color}
+            strokeWidth={5}
+          />
           <Text x={1340} y={node.y + 70} size={38} fill={node.color}>
             {node.label}
           </Text>
@@ -49,7 +58,12 @@ export default function ChildIsParent({ beats }: MotionProps) {
           </g>
         </g>
       ))}
-      <path d="M1340 620v-70m-17 22 17-22 17 22M1340 440v-70m-17 22 17-22 17 22" fill="none" stroke={LINE} strokeWidth={6} />
+      <path
+        d="M1340 620v-70m-17 22 17-22 17 22M1340 440v-70m-17 22 17-22 17 22"
+        fill="none"
+        stroke={LINE}
+        strokeWidth={6}
+      />
       <g opacity={enter(0)}>
         <rect x={1130} y={810} width={420} height={90} rx={45} fill={VIOLET} />
         <Text x={1340} y={868} size={36} fill="#fff">

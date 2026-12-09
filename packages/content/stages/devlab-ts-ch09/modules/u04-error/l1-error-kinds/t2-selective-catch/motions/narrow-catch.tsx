@@ -47,7 +47,11 @@ export default function NarrowCatch({ beats }: MotionProps) {
         ]}
         swaps={[
           { line: 3, to: "  } catch (failure) {", at: beats[2].start },
-          { line: 4, to: "    if (failure instanceof SyntaxError) return null;", at: beats[3].start },
+          {
+            line: 4,
+            to: "    if (failure instanceof SyntaxError) return null;",
+            at: beats[3].start,
+          },
           { line: 5, to: "    throw failure;", at: beats[4].start },
         ]}
         underlines={[
@@ -56,14 +60,32 @@ export default function NarrowCatch({ beats }: MotionProps) {
         ]}
       />
       <g opacity={enter(0)}>
-        <rect x={1070} y={300} width={290} height={130} rx={18} fill="#fff" stroke={BLUE} strokeWidth={5} />
+        <rect
+          x={1070}
+          y={300}
+          width={290}
+          height={130}
+          rx={18}
+          fill="#fff"
+          stroke={BLUE}
+          strokeWidth={5}
+        />
         <Text x={1215} y={355} size={38}>
           壊れた票
         </Text>
         <Text x={1215} y={406} size={30} fill={BLUE}>
           SyntaxError
         </Text>
-        <rect x={1070} y={540} width={290} height={130} rx={18} fill="#fff" stroke={VIOLET} strokeWidth={5} />
+        <rect
+          x={1070}
+          y={540}
+          width={290}
+          height={130}
+          rx={18}
+          fill="#fff"
+          stroke={VIOLET}
+          strokeWidth={5}
+        />
         <Text x={1215} y={595} size={38}>
           受付機の故障
         </Text>
@@ -72,7 +94,16 @@ export default function NarrowCatch({ beats }: MotionProps) {
         </Text>
         <Arrow x={1362} y={365} length={66} color={BLUE} />
         <Arrow x={1362} y={605} length={66} color={VIOLET} />
-        <rect x={1432} y={300} width={140} height={370} rx={18} fill="#f4f4f6" stroke={LINE} strokeWidth={4} />
+        <rect
+          x={1432}
+          y={300}
+          width={140}
+          height={370}
+          rx={18}
+          fill="#f4f4f6"
+          stroke={LINE}
+          strokeWidth={4}
+        />
         <Text x={1502} y={497} size={38}>
           catch
         </Text>
@@ -95,7 +126,16 @@ export default function NarrowCatch({ beats }: MotionProps) {
         </Text>
       </g>
       <g opacity={enter(1) * (1 - enter(4))}>
-        <rect x={1636} y={550} width={230} height={110} rx={18} fill="#fff" stroke={RED} strokeWidth={5} />
+        <rect
+          x={1636}
+          y={550}
+          width={230}
+          height={110}
+          rx={18}
+          fill="#fff"
+          stroke={RED}
+          strokeWidth={5}
+        />
         <Text x={1751} y={620} size={38} fill={RED}>
           null を返す
         </Text>
@@ -104,7 +144,16 @@ export default function NarrowCatch({ beats }: MotionProps) {
         </Text>
       </g>
       <g opacity={enter(4)}>
-        <rect x={1636} y={550} width={230} height={110} rx={18} fill="#fff" stroke={GREEN} strokeWidth={5} />
+        <rect
+          x={1636}
+          y={550}
+          width={230}
+          height={110}
+          rx={18}
+          fill="#fff"
+          stroke={GREEN}
+          strokeWidth={5}
+        />
         <Text x={1751} y={620} size={38} fill={GREEN}>
           外へ投げ直す
         </Text>

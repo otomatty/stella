@@ -3,13 +3,8 @@
   "brief": {
     "goal": "候補を一件ずつ検査して `failures.push(failure)` で集め、失敗があれば `throw new AggregateError(failures, \"予約を確認してください\");` と書ける。2 件失敗なら `.errors.length` は `2` になる。",
     "stuck": "最初の失敗で処理が止まり、あとの欄の失敗に気づけない。",
-    "points": [
-      "失敗を一覧に集め、AggregateError の errors にまとめて、1 つの例外で伝えます。"
-    ],
-    "leaveOut": [
-      "Promise.any",
-      "Result 型の errors"
-    ]
+    "points": ["失敗を一覧に集め、AggregateError の errors にまとめて、1 つの例外で伝えます。"],
+    "leaveOut": ["Promise.any", "Result 型の errors"]
   },
   "summary": [
     "失敗は一覧に集めると最後まで調べられます。",
@@ -24,28 +19,19 @@
           "id": "n0",
           "label": "時間の欄",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "最後まで調べる",
           "icon": "search",
-          "at": [
-            2,
-            1
-          ]
+          "at": [2, 1]
         },
         {
           "id": "n2",
           "label": "1 回の案内",
           "icon": "send",
-          "at": [
-            3,
-            1
-          ]
+          "at": [3, 1]
         }
       ]
     }
@@ -69,36 +55,22 @@
       "beats": [
         {
           "say": "予約票には、時間の欄が何件か並んでいます。",
-          "show": [
-            "n0"
-          ],
-          "pulse": [
-            "n0"
-          ]
+          "show": ["n0"],
+          "pulse": ["n0"]
         },
         {
           "say": "最後の欄まで調べて、直す箇所を知りたいと思います。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ]
+          "show": ["n1"],
+          "pulse": ["n1"]
         },
         {
           "say": "1 回の案内で、まとめて伝えたいと思います。",
-          "show": [
-            "n2"
-          ],
-          "pulse": [
-            "n2"
-          ]
+          "show": ["n2"],
+          "pulse": ["n2"]
         },
         {
           "say": "途中の失敗を残して、最後まで調べるには、どう書きますか。",
-          "pulse": [
-            "n1"
-          ],
+          "pulse": ["n1"],
           "mark": [
             {
               "on": "n1",
@@ -120,6 +92,10 @@
         {
           "ref": "SRC-mdn-js-throw-20261201",
           "quote": "throw 文は、ユーザー定義の例外を発生させます。"
+        },
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "現在の関数の実行を停止し（throw の後の文は実行されません）、コールスタック内の最初の catch ブロックに制御を移します。"
         }
       ],
       "code": [
@@ -132,22 +108,15 @@
       "beats": [
         {
           "say": "時間を 1 件調べる関数は、範囲の外で失敗します。",
-          "focus": [
-            1,
-            2
-          ]
+          "focus": [1, 2]
         },
         {
           "say": "失敗を投げると、その場で処理が止まります。",
-          "focus": [
-            1
-          ]
+          "focus": [1]
         },
         {
           "say": "このままでは、あとの欄を調べられません。",
-          "focus": [
-            2
-          ]
+          "focus": [2]
         }
       ]
     },
@@ -187,36 +156,23 @@
       "beats": [
         {
           "say": "失敗を入れる一覧を、空の配列で用意します。",
-          "focus": [
-            1
-          ]
+          "focus": [1]
         },
         {
           "say": "ループの中で、失敗を catch で受けます。",
-          "focus": [
-            3,
-            4,
-            5
-          ]
+          "focus": [3, 4, 5]
         },
         {
           "say": "受けた失敗は、push で一覧に足します。",
-          "focus": [
-            6
-          ]
+          "focus": [6]
         },
         {
           "say": "調べは止まらず、最後の欄まで進みます。",
-          "focus": [
-            2,
-            9
-          ]
+          "focus": [2, 9]
         },
         {
           "say": "10 分と 150 分の 2 件が、一覧に残ります。",
-          "focus": [
-            11
-          ]
+          "focus": [11]
         }
       ]
     },
@@ -234,8 +190,8 @@
           "quote": "An iterable of errors, may not actually be Error instances."
         },
         {
-          "ref": "SRC-mdn-js-aggregateerror-constructor-20261209",
-          "quote": "An optional human-readable description of the aggregate error."
+          "ref": "SRC-mdn-js-aggregateerror-20261209",
+          "quote": "An array representing the errors that were aggregated."
         }
       ],
       "motion": "local:bundle",
@@ -285,21 +241,15 @@
       "beats": [
         {
           "say": "呼び出し元では、catch で AggregateError かを確かめます。",
-          "focus": [
-            3
-          ]
+          "focus": [3]
         },
         {
           "say": "errors には、まとめた失敗の配列が入っています。",
-          "focus": [
-            4
-          ]
+          "focus": [4]
         },
         {
           "say": "2 件失敗なら、errors の長さは 2 です。",
-          "focus": [
-            4
-          ]
+          "focus": [4]
         }
       ]
     },
@@ -327,21 +277,11 @@
         "// B: 予約を確認してください",
         "// C: 2"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ],
+      "show": [0, 1, 2, 3, 4],
       "beats": [
         {
           "say": "最後の行で記録される文は、どれでしょうか。",
-          "type": [
-            5,
-            6,
-            7
-          ]
+          "type": [5, 6, 7]
         }
       ],
       "role": "quiz",
@@ -359,6 +299,10 @@
         {
           "ref": "SRC-mdn-js-aggregateerror-20261209",
           "quote": "An array representing the errors that were aggregated."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "The message data property of an Error instance is a human-readable description of the error."
         }
       ],
       "code": [
@@ -375,9 +319,7 @@
       "beats": [
         {
           "say": "答えは B です。",
-          "focus": [
-            6
-          ],
+          "focus": [6],
           "part": {
             "line": 6,
             "text": "B:"
@@ -385,9 +327,7 @@
         },
         {
           "say": "個々の失敗の文は、errors の中にあります。",
-          "focus": [
-            5
-          ],
+          "focus": [5],
           "mark": [
             {
               "line": 5,
@@ -397,9 +337,7 @@
         },
         {
           "say": "message には、まとめた案内文が入ります。",
-          "focus": [
-            6
-          ],
+          "focus": [6],
           "mark": [
             {
               "line": 6,
@@ -409,9 +347,7 @@
         },
         {
           "say": "件数は message ではなく、errors の長さです。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "mark": [
             {
               "line": 7,

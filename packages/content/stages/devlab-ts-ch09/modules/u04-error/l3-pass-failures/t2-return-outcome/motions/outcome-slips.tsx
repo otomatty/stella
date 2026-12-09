@@ -17,8 +17,20 @@ const lines = [
 ];
 
 const rows = [
-  { y: 290, call: 'tryRead(() => readCapacity("A1"))', slip: "{ ok: true, value: 6 }", color: GREEN, beat: 0 },
-  { y: 540, call: 'tryRead(() => readCapacity("Z9"))', slip: "{ ok: false, error }", color: RED, beat: 1 },
+  {
+    y: 290,
+    call: 'tryRead(() => readCapacity("A1"))',
+    slip: "{ ok: true, value: 6 }",
+    color: GREEN,
+    beat: 0,
+  },
+  {
+    y: 540,
+    call: 'tryRead(() => readCapacity("Z9"))',
+    slip: "{ ok: false, error }",
+    color: RED,
+    beat: 1,
+  },
 ];
 
 export default function OutcomeSlips({ beats }: MotionProps) {
@@ -46,12 +58,35 @@ export default function OutcomeSlips({ beats }: MotionProps) {
       />
       {rows.map((row) => (
         <g key={row.call} opacity={enter(row.beat)}>
-          <rect x={1070} y={row.y} width={790} height={90} rx={18} fill="#fff" stroke={LINE} strokeWidth={4} />
+          <rect
+            x={1070}
+            y={row.y}
+            width={790}
+            height={90}
+            rx={18}
+            fill="#fff"
+            stroke={LINE}
+            strokeWidth={4}
+          />
           <Text x={1465} y={row.y + 60} size={32}>
             {row.call}
           </Text>
-          <path d={`M1465 ${row.y + 96}v44m-15-18 15 18 15-18`} fill="none" stroke={row.color} strokeWidth={6} />
-          <rect x={1170} y={row.y + 150} width={590} height={90} rx={18} fill="#fff" stroke={row.color} strokeWidth={5} />
+          <path
+            d={`M1465 ${row.y + 96}v44m-15-18 15 18 15-18`}
+            fill="none"
+            stroke={row.color}
+            strokeWidth={6}
+          />
+          <rect
+            x={1170}
+            y={row.y + 150}
+            width={590}
+            height={90}
+            rx={18}
+            fill="#fff"
+            stroke={row.color}
+            strokeWidth={5}
+          />
           <Text x={1465} y={row.y + 212} size={36} fill={row.color}>
             {row.slip}
           </Text>

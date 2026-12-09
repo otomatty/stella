@@ -13,7 +13,19 @@ const lines = [
   "}",
 ];
 
-function Box({ x, y, w, text, color }: { x: number; y: number; w: number; text: string; color: string }) {
+function Box({
+  x,
+  y,
+  w,
+  text,
+  color,
+}: {
+  x: number;
+  y: number;
+  w: number;
+  text: string;
+  color: string;
+}) {
   return (
     <g>
       <rect x={x} y={y} width={w} height={90} rx={18} fill="#fff" stroke={color} strokeWidth={5} />
@@ -55,14 +67,24 @@ export default function FinallyRoute({ beats }: MotionProps) {
         <Box x={1510} y={400} w={320} text="Z9 で例外" color={RED} />
       </g>
       <g opacity={enter(2)}>
-        <path d="M1230 492v58m-15-18 15 18 15-18M1670 492v58m-15-18 15 18 15-18" fill="none" stroke={LINE} strokeWidth={6} />
+        <path
+          d="M1230 492v58m-15-18 15 18 15-18M1670 492v58m-15-18 15 18 15-18"
+          fill="none"
+          stroke={LINE}
+          strokeWidth={6}
+        />
         <Box x={1070} y={560} w={760} text="finally" color={VIOLET} />
       </g>
       <Text x={1450} y={700} size={34} fill={VIOLET} opacity={enter(3)}>
         受付終了を記録
       </Text>
       <g opacity={enter(4)}>
-        <path d="M1230 660v58m-15-18 15 18 15-18M1670 660v58m-15-18 15 18 15-18" fill="none" stroke={LINE} strokeWidth={6} />
+        <path
+          d="M1230 660v58m-15-18 15 18 15-18M1670 660v58m-15-18 15 18 15-18"
+          fill="none"
+          stroke={LINE}
+          strokeWidth={6}
+        />
         <Box x={1070} y={730} w={320} text="6 を返す" color={GREEN} />
         <Box x={1510} y={730} w={320} text="同じ例外が外へ" color={RED} />
       </g>
