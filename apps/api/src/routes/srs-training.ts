@@ -149,7 +149,7 @@ srsTrainingRoute.get("/api/srs/training/questions", async (c) => {
     )
       .orderBy(asc(reviewCards.dueDate), desc(reviewCards.lapses), asc(cardQuestionId))
       .limit(TRAINING_QUESTION_MAX);
-    const result: SrsTrainingQuestions = { questions: await loadQuestions(db, cards) };
+    const result: SrsTrainingQuestions = { questions: await loadQuestions(db, caller.id, cards) };
     return c.json(result);
   } catch (err) {
     return errorResponse(c, err);

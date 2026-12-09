@@ -39,6 +39,7 @@ import {
   sections,
   stages,
 } from "../db/schema.js";
+import { readablePublishedArticle } from "./article-access.js";
 import type { Caller } from "./authz.js";
 import { inIds } from "./sql-in.js";
 
@@ -190,6 +191,7 @@ export function countedAnswersOn(db: Db, studyDate: string) {
 /** 出題順を保ち、選択肢から正解を除く。本と記事の問題の ID は `card:<カード ID>`、選択肢の ID は添え字。 */
 export async function loadQuestions(
   db: Db,
+  userId: string,
   cards: Array<{ questionId: string; cardId: string; trainingSince: Date | null }>,
 ): Promise<SrsTrainingQuestion[]> {
   if (cards.length === 0) return [];
@@ -243,8 +245,8 @@ export async function loadQuestions(
                 reviewCards.id,
                 readingIds.map((card) => card.questionId.slice(SRS_CARD_QUESTION_PREFIX.length)),
               ),
-              // 出題条件と同じ: 公開中の記事、「復習に入れる」がオンの本だけ。
-              or(eq(articles.status, "published"), eq(books.reviewEnabled, true)),
+              // 出題条件と同じ: 本人が読める公開中の記事、「復習に入れる」がオンの本だけ。
+              or(readablePublishedArticle(userId), eq(books.reviewEnabled, true)),
             ),
           ),
   ]);

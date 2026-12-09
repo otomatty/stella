@@ -14,6 +14,7 @@ import { Hono } from "hono";
 import type { Db } from "../db/client.js";
 import { articleProgress, articleQuizAttempts, articles } from "../db/schema.js";
 import type { Env } from "../env.js";
+import { readablePublishedArticle } from "../lib/article-access.js";
 import { ApiError, errorResponse, getCaller } from "../lib/authz.js";
 import { buildFirstPassStudyActivity } from "../lib/study-activity.js";
 import { buildReadingCardStatements, loadReadingCards } from "../lib/srs-cards.js";
@@ -50,7 +51,6 @@ articlesRoute.onError((error, c) => {
   return errorResponse(c, error);
 });
 
-const published = eq(articles.status, "published");
 const heading = {
   id: articles.id,
   title: articles.title,
@@ -87,7 +87,7 @@ articlesRoute.get(ROOT, async (c) => {
     .select({ ...heading, ...progressColumns })
     .from(articles)
     .leftJoin(articleProgress, progressFor(userId))
-    .where(published)
+    .where(readablePublishedArticle(userId))
     .orderBy(desc(articles.publishedAt), articles.id);
   const result: ArticleSummary[] = rows.map(({ openedAt, passedAt, bestScore, ...article }) => ({
     ...article,
@@ -98,7 +98,7 @@ articlesRoute.get(ROOT, async (c) => {
 
 articlesRoute.get(`${ROOT}/:id`, async (c) => {
   const { db, userId } = c.var;
-  const scope = and(published, eq(articles.id, c.req.param("id")));
+  const scope = and(readablePublishedArticle(userId), eq(articles.id, c.req.param("id")));
   const now = Date.now();
   const [, [row]] = await db.batch([
     db
@@ -143,7 +143,7 @@ articlesRoute.get(`${ROOT}/:id`, async (c) => {
 
 articlesRoute.post(`${ROOT}/:id/quiz`, async (c) => {
   const { db, userId } = c.var;
-  const scope = and(published, eq(articles.id, c.req.param("id")));
+  const scope = and(readablePublishedArticle(userId), eq(articles.id, c.req.param("id")));
   const [article] = await db
     .select({ questions: articles.questions, contentHash: articles.contentHash })
     .from(articles)

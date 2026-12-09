@@ -861,6 +861,7 @@ describe("本と記事の復習カード", () => {
     card("k-off", { chapter: "c-off" }, "q1");
     const loaded = await loadQuestions(
       db,
+      "learner",
       ["k-pub", "k-draft", "k-on", "k-off"].map((id) => ({
         questionId: `card:${id}`,
         cardId: id,

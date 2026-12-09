@@ -49,6 +49,8 @@ export interface ArticleQuizResult {
 
 export type ArticleStatus = "draft" | "published" | "withdrawn";
 
+export type ArticleAudience = "app" | "groups";
+
 export interface AdminArticleSummary {
   id: string;
   packageId: string;
