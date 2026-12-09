@@ -1,15 +1,15 @@
 {
   "schema": 2,
   "brief": {
-    "goal": "`Promise.resolve(\"月の本\")` を `const slip: Promise<string>` に入れ、`console.log(slip)` が `Promise { '月の本' }` と出て、文字列そのものではなく「届く約束」を持っていると確かめられる。続けて `Promise.reject(new Error(\"貸出中です\"))` に戻り値の型 `Promise<never>` を書き、値が届かない約束も作れる。",
+    "goal": "`Promise.resolve(\"月の本\")` で `Promise<string>` を作り、`string` への代入が TS2322 になることを型で確かめられる。`Promise.reject(new Error(\"貸出中です\"))` を返す関数を `Promise<never>` と書ける。",
     "stuck": "題名を包む Promise の型と、成功したときに受け取る値の型を取り違えやすい。",
-    "points": ["値を受け取る約束と、失敗の理由を受け取る約束を作り分ける。"],
-    "leaveOut": ["待ち時間のある Promise の作成", "catch の詳しい使い方"]
+    "points": ["成功の値と失敗の理由を、それぞれ Promise に包みます。"],
+    "leaveOut": ["Promise の結果を受け取る書き方", "待ち時間のある Promise の作成"]
   },
   "summary": [
-    "Promise は処理の結果を受け取る約束です。",
-    "文字列を包むと Promise<string> になります。",
-    "Promise.reject は失敗の理由を包みます。"
+    "Promise.resolve で、値を受け取る約束を作れます。",
+    "Promise<string> の string は、成功したときに受け取る値の型です。",
+    "Promise.reject で失敗の理由を包み、Promise<never> を返す関数にできます。"
   ],
   "scenes": [
     {
@@ -79,14 +79,55 @@
           "say": "ここでは Promise.resolve で、用意した題名を包みます。"
         },
         {
-          "say": "slip は、文字列を受け取る Promise です。"
+          "say": "slip の型は、文字列を受け取る Promise です。"
+        }
+      ]
+    },
+    {
+      "id": "slip-assignment",
+      "kind": "code",
+      "title": "約束を題名として代入すると",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "TypeScriptでPromiseの型を指定する場合はジェネリクスを伴いPromise<T>と書きます。TにはPromiseが履行された(fulfilled)ときに返す値の型を指定します。"
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"Type '{0}' is not assignable to type '{1}'.\": { \"category\": \"Error\", \"code\": 2322"
+        }
+      ],
+      "code": [
+        "const slip: Promise<string> =",
+        "  Promise.resolve(\"月の本\");",
+        "const title: string = slip;"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "slip を、題名を入れる変数に代入してみます。",
+          "type": [2]
+        },
+        {
+          "say": "ここでは TS2322 が出ます。",
+          "speech": "ここではティーエス にいさんにいにいが出ます。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "約束を文字列の変数には代入できません。"
         }
       ]
     },
     {
       "id": "read-slip-quiz",
       "kind": "code",
-      "title": "slip の型",
+      "title": "代入できる変数の型",
       "sources": [
         {
           "ref": "SRC-mdn-js-promise-resolve-20261208",
@@ -100,7 +141,7 @@
       "role": "quiz",
       "think": 6,
       "code": [
-        "const slip = Promise.resolve(\"月の本\");",
+        "const slip: Promise<string> = Promise.resolve(\"月の本\");",
         "// A: string",
         "// B: Promise<string>",
         "// C: Promise<number>"
@@ -108,7 +149,7 @@
       "show": [0],
       "beats": [
         {
-          "say": "この slip の型はどれでしょうか。",
+          "say": "この slip をそのまま代入できる変数の型はどれでしょうか。",
           "type": [1, 2, 3]
         }
       ]
@@ -116,7 +157,7 @@
     {
       "id": "read-slip-answer",
       "kind": "code",
-      "title": "slip の型の答え",
+      "title": "代入できる変数の型の答え",
       "sources": [
         {
           "ref": "SRC-mdn-js-promise-resolve-20261208",
@@ -129,7 +170,7 @@
       ],
       "role": "answer",
       "code": [
-        "const slip = Promise.resolve(\"月の本\");",
+        "const slip: Promise<string> = Promise.resolve(\"月の本\");",
         "// A: string",
         "// B: Promise<string>",
         "// C: Promise<number>"
@@ -137,7 +178,7 @@
       "show": true,
       "beats": [
         {
-          "say": "B のように、文字列を受け取る Promise です。",
+          "say": "B の型なら、文字列を受け取る Promise を代入できます。",
           "focus": [2],
           "mark": [
             {
@@ -176,16 +217,12 @@
       "title": "貸出中の知らせを包む",
       "sources": [
         {
-          "ref": "SRC-typescriptbook-asynchronous-promise",
-          "quote": "const promise1: Promise<number> = Promise.reject(new Error()); const promise2: Promise<string> = promise1.catch((e) => e.message);"
+          "ref": "SRC-mdn-js-promise-reject-20261208",
+          "quote": "A Promise that is rejected with the given reason."
         },
         {
           "ref": "SRC-typescriptbook-statements-never",
           "quote": "never型は「値を持たない」を意味するTypeScriptの特別な型です。"
-        },
-        {
-          "ref": "SRC-typescriptbook-asynchronous-promise",
-          "quote": "Promise.prototype.catch()はPromiseが履行されている状態だと実行されません。"
         }
       ],
       "motion": "local:reject-slip",
@@ -198,7 +235,7 @@
           "speech": "ネバーは、成功の値が届かないことを表します。"
         },
         {
-          "say": "この例の最後で失敗を受け取り、動作の確認だけをします。"
+          "say": "ここでは関数を定義するところまでにします。"
         }
       ]
     },
@@ -231,7 +268,7 @@
       "show": [0],
       "beats": [
         {
-          "say": "失敗の知らせを Promise に包むのは、どれでしょうか。",
+          "say": "失敗の知らせを包むには、関数からどれを返せばよいでしょうか。",
           "type": [1, 2, 3]
         }
       ]

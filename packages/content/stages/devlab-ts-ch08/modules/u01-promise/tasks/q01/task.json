@@ -33,52 +33,52 @@
     {
       "id": "q01-03-wait",
       "title": "ms ミリ秒たったら解決する Promise<void> を返す",
-      "after": "1-1-2"
+      "after": "1-3-2"
     },
     {
       "id": "q01-04-wait-value",
       "title": "ms ミリ秒たったら value で解決する Promise を返す",
-      "after": "1-1-2"
+      "after": "1-3-2"
     },
     {
       "id": "q01-05-double",
       "title": "then で、promise の値を2倍にした Promise を返す",
-      "after": "1-2-1"
+      "after": "1-1-2"
     },
     {
       "id": "q01-06-length-of",
       "title": "then で、promise の文字列の文字数を返す",
-      "after": "1-2-1"
+      "after": "1-1-2"
     },
     {
       "id": "q01-07-trimmed",
       "title": "then で、promise の文字列の前後の空白を取り除く",
-      "after": "1-2-1"
+      "after": "1-1-2"
     },
     {
       "id": "q01-08-add-both",
       "title": "a の then の中で b の then を呼び、2つの値の合計を返す",
-      "after": "1-2-2"
+      "after": "1-3-1"
     },
     {
       "id": "q01-09-parse-number",
       "title": "then の中で Number で数に変換する",
-      "after": "1-2-2"
+      "after": "1-3-1"
     },
     {
       "id": "q01-10-recover",
       "title": "catch で、promise が失敗したら 0 で解決する Promise にする",
-      "after": "1-3-1"
+      "after": "1-2-1"
     },
     {
       "id": "q01-11-error-message",
       "title": "成功なら \"成功\"、失敗の理由が Error ならその message、Error でなければ \"不明なエラー\" で解決する",
-      "after": "1-3-1"
+      "after": "1-2-1"
     },
     {
       "id": "q01-12-log-done",
       "title": "finally で、成功しても失敗しても log に \"done\" を足す",
-      "after": "1-3-2"
+      "after": "1-2-2"
     },
     {
       "id": "q01-13-all-numbers",

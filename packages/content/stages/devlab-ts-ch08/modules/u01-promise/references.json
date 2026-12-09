@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch08/u01-promise@11",
-  "contentHash": "86b9afcdfde0a425de5def653fbf6326ff529c1ad0bd40d588d8c78ef30686a3",
+  "unitId": "devlab-ts-ch08/u01-promise@13",
+  "contentHash": "00223c05d5a3d9af08d6cbafa1f006e475aae967f6df1793f191e9294929e629",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -11,22 +11,18 @@
         "SRC-mdn-js-promise-resolve-20261208",
         "SRC-typescriptbook-asynchronous-promise",
         "SRC-mdn-js-promise-reject-20261208",
-        "SRC-typescriptbook-statements-never"
+        "SRC-typescriptbook-statements-never",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203"
       ],
-      "usedFor": "スライドと絵コンテで参照。用意した値と失敗の理由を Promise で包み、その型を読む根拠。",
+      "usedFor": "スライドと絵コンテで参照。用意した値と失敗の理由を Promise で包むこと、約束の型と値の型が異なることを示す型診断の根拠。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l1-make-promise/t2-new-promise/slides.md",
-      "sourceRefs": [
-        "SRC-mdn-api-window-set-timeout-20261209",
-        "SRC-mdn-js-promise-constructor-20261209",
-        "SRC-typescriptbook-asynchronous-promise",
-        "SRC-typescript-compiler-diagnostics-6-0-2-20261203"
-      ],
-      "usedFor": "スライドと絵コンテで参照。タイマーの予約順、型引数、resolve が渡した値と値を省いた場合、最初の合図で結果が決まる根拠。",
+      "contentId": "l1-make-promise/t2-then/slides.md",
+      "sourceRefs": ["SRC-typescriptbook-asynchronous-promise", "SRC-mdn-js-promise-then-20261208"],
+      "usedFor": "スライドと絵コンテで参照。成功時の関数に渡る値と、戻り値を受け取る新しい約束の根拠。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
@@ -36,44 +32,15 @@
       "sourceRefs": [
         "SRC-mdn-js-promise-resolve-20261208",
         "SRC-mdn-js-promise-reject-20261208",
-        "SRC-mdn-api-window-set-timeout-20261209"
+        "SRC-mdn-js-promise-then-20261208"
       ],
-      "usedFor": "教材独自の知識問題。成功や失敗の包み方と、予約した処理の順序。",
+      "usedFor": "教材独自の知識問題。成功や失敗の包み方と、then で作る次の値。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l2-then/t1-then/slides.md",
-      "sourceRefs": ["SRC-typescriptbook-asynchronous-promise", "SRC-mdn-js-promise-then-20261208"],
-      "usedFor": "スライドと絵コンテで参照。成功時の関数に渡る値と、戻り値を受け取る新しい約束の根拠。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l2-then/t2-return-throw/slides.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-asynchronous-promise",
-        "SRC-mdn-js-promise-then-20261208",
-        "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
-        "SRC-mdn-js-number-20261119"
-      ],
-      "usedFor": "スライドと絵コンテで参照。then の戻り値、型の代入に関する診断、Number の変換、例外を投げた場合の根拠。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l2-then/knowledge.md",
-      "sourceRefs": ["SRC-mdn-js-promise-then-20261208"],
-      "usedFor": "教材独自の知識問題。値の変換と、then の中で例外を投げたときの結果。",
-      "authorship": "original",
-      "reuse": "concept-reference",
-      "reviewStatus": "draft"
-    },
-    {
-      "contentId": "l3-failure/t1-catch/slides.md",
+      "contentId": "l2-failure/t1-catch/slides.md",
       "sourceRefs": [
         "SRC-mdn-js-promise-catch-20261209",
         "SRC-typescriptbook-statements-unknown",
@@ -86,7 +53,7 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l3-failure/t2-finally/slides.md",
+      "contentId": "l2-failure/t2-finally/slides.md",
       "sourceRefs": ["SRC-mdn-js-promise-finally-20261209"],
       "usedFor": "スライドと絵コンテで参照。後片付けの実行、元の結果が届く条件、後片付けが例外を投げたときの根拠。",
       "authorship": "original",
@@ -94,13 +61,47 @@
       "reviewStatus": "draft"
     },
     {
-      "contentId": "l3-failure/knowledge.md",
+      "contentId": "l2-failure/knowledge.md",
       "sourceRefs": [
         "SRC-mdn-js-promise-catch-20261209",
         "SRC-typescriptbook-asynchronous-promise",
         "SRC-mdn-js-promise-finally-20261209"
       ],
       "usedFor": "教材独自の知識問題。失敗からの続け方と、後片付けの実行順。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-chain-wait/t1-return-throw/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-asynchronous-promise",
+        "SRC-mdn-js-promise-then-20261208",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+        "SRC-mdn-js-number-20261119"
+      ],
+      "usedFor": "スライドと絵コンテで参照。then の戻り値、型の代入に関する診断、Number の変換、例外を投げた場合の根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-chain-wait/t2-new-promise/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-api-window-set-timeout-20261209",
+        "SRC-mdn-js-promise-constructor-20261209",
+        "SRC-typescriptbook-asynchronous-promise",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203"
+      ],
+      "usedFor": "スライドと絵コンテで参照。タイマーの予約順、型引数、resolve が渡した値と値を省いた場合、最初の合図で結果が決まる根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-chain-wait/knowledge.md",
+      "sourceRefs": ["SRC-mdn-js-promise-then-20261208", "SRC-mdn-api-window-set-timeout-20261209"],
+      "usedFor": "教材独自の知識問題。then で別の約束を返したときに届く値と、予約した処理の順序。",
       "authorship": "original",
       "reuse": "concept-reference",
       "reviewStatus": "draft"

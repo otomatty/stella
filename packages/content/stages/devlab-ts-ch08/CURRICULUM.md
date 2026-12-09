@@ -48,15 +48,15 @@
 | --- | --- | --- |
 | `Promise<T>`、`Promise.resolve` (あとで届く値) | q01 問1 | 1-1-1 |
 | `Promise.reject` と戻り値の型 `Promise<never>` | q01 問2 | 1-1-1 |
-| `setTimeout` と「待っているあいだ次の行が進む」順序 | q01 問3 | 1-1-2 |
-| `new Promise<T>((resolve) => …)` で待つ Promise を作る | q01 問3・問4 | 1-1-2 |
-| `new Promise` の `reject` (時間切れで失敗する Promise) | q01 応用問題 | 1-1-2 |
-| `then` で届いた値から次の値を作る | q01 問5 | 1-2-1 |
-| `then` の中で別の Promise を `return` する | q01 問8 | 1-2-2 |
-| `then` の中の `throw` で Promise が失敗になる | q01 問9 | 1-2-2 |
-| `catch` で失敗を値に置き換える | q01 問10 | 1-3-1 |
-| `catch` の理由は確かめるまで `unknown` として扱う | q01 問11 | 1-3-1 |
-| `finally` | q01 問12 | 1-3-2 |
+| `then` で届いた値から次の値を作る | q01 問5〜問7 | 1-1-2 |
+| `catch` で失敗を値に置き換える | q01 問10 | 1-2-1 |
+| `catch` の理由は確かめるまで `unknown` として扱う | q01 問11 | 1-2-1 |
+| `finally` | q01 問12 | 1-2-2 |
+| `then` の中で別の Promise を `return` する | q01 問8 | 1-3-1 |
+| `then` の中の `throw` で Promise が失敗になる | q01 問9 | 1-3-1 |
+| `setTimeout` と「待っているあいだ次の行が進む」順序 | q01 問3 | 1-3-2 |
+| `new Promise<T>((resolve) => …)` で待つ Promise を作る | q01 問3・問4 | 1-3-2 |
+| `new Promise` の `reject` (時間切れで失敗する Promise) | q01 応用問題 | 1-3-2 |
 | `Promise.all`、配列で受け取る | q01 問13 | 1-4-1 |
 | `Promise.all` の戻り値がタプルになる | q01 問15 | 1-4-1 |
 | `Promise.race` | q01 問16 | 1-4-2 |
@@ -121,8 +121,8 @@
 - **順序を確かめる問題は少ないです。** ログの並びで順序や同時かどうかを確かめるのは q01 問12・問20、q02 問18・問19・応用問題、q04 問11・問19、q05 総合問題だけです。q02 問7〜問10 のように「順番」「同時」と書いてあっても、テストは結果の値しか見ません。順番と同時の差は動画で時刻つきの出力で示し、問題の判定には頼りません。
 - **`task.json` の問題名が長い文の頭で切れていて、見出しだけでは何を問うか分かりません。** q02 問2「取得して、名前を返す」、q03 問5「getJson と同じ」、q03 問7・問20、q04 問11・問13・問14、q05 問13 などです。絵コンテと表のゴールは問題文の全体から作ります。問題名の直しは別の作業にします。
 - **解答例と動画の書き方がずれます。** 解答例が使う `reduce`・`flat`・`flatMap` は、方針 11 のとおり動画では扱いません。受講者が `for` 文で解いても、テストは通ります。
-- **q01 の 1-1-2 は、`setTimeout` の順序・`new Promise`・`resolve`・`reject` を 1 本にまとめています。** 3 つを同時に教えると重いので、`setTimeout` の順序は 3 行のログだけで見せ、`new Promise` の中でその `setTimeout` が `resolve` を呼ぶ形に進み、`reject` は `resolve` の隣に 1 行足すだけにします。スライドが 6 枚に収まらないときは、`reject` を 1-1-1 に戻さず、台本で `resolve` の説明を短くします。
-- **q01 の 1-1-1 は `Promise.resolve` と `Promise.reject` を 1 本で見せます。** どちらも「できあがった結果を Promise に包む」同じ道具の続きです。問2 の `Promise.reject` を `catch` なしで実行すると Node ではエラーで終了するので、`.catch(() => {})` を付けて見せます。
+- **q01 の 1-3-2 は、`setTimeout` の順序・`new Promise`・`resolve`・`reject` を 1 本にまとめています。** 3 つを同時に教えると重いので、`setTimeout` の順序は 3 行のログだけで見せ、`new Promise` の中でその `setTimeout` が `resolve` を呼ぶ形に進み、`reject` は `resolve` の隣に 1 行足すだけにします。スライドが 6 枚に収まらないときは、`reject` を 1-1-1 に戻さず、台本で `resolve` の説明を短くします。
+- **q01 の 1-1-1 は `Promise.resolve` と `Promise.reject` を 1 本で見せます。** どちらも「できあがった結果を Promise に包む」同じ道具の続きです。成功の約束は型を読み、失敗の約束は `Promise<never>` を返す関数として定義します。
 - **q01 の問20 (`for` で `then` をつなぐ形) は 1-5-2 に置きます。** `then` だけで足りますが、`allSettled` のあとに置くと、応用問題の直前に並びます。
 - **q02 の問15 は `countFound`、問16 は `firstAdult` です。** どちらもループの中の `try`・`catch` で解けるので、2-2-2 にまとめます。問16 は最初に見つかった時点で止めるため、`return` をループの中に書きます。
 - **q02 の応用問題には、解説を書く欄があります。** 本文は `FetchUser` を引数で受け取る形で、解説の文章は、どのテストも確かめません。動画では扱わず、2-3-2 の補足で一言触れるだけにします。
@@ -156,32 +156,34 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 単元は `u01-promise`、10 トピック、予定時間は 3 時間です。`SRC-typescriptbook-asynchronous`・`SRC-typescriptbook-asynchronous-promise` は Promise の説明の根拠に使います。`setTimeout`・`Promise.all`・`finally` などの個別の資料は、台帳に `draft` で登録済みです (下の「参照元の登録状況」)。
 
-### レッスン 1-1 Promise を作る
+### レッスン 1-1 Promise を作って受け取る
 
 | ID | パス | テーマ (題) | ゴール | やりたいこと | 問い | 見せ方 | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1-1-1 | `l1-make-promise/t1-resolve-reject` | 成功と失敗の Promise を作る | `Promise.resolve("月の本")` を `const slip: Promise<string>` に入れ、`console.log(slip)` が `Promise { '月の本' }` と出て、文字列そのものではなく「届く約束」を持っていると確かめられる。続けて `Promise.reject(new Error("貸出中です"))` に戻り値の型 `Promise<never>` を書き、値が届かない約束も作れる。 | ほかの分館にある本を取り寄せたい。届いたら受け取る約束を先に手元に置き、貸出中で届かないときは、その知らせも約束として呼んだ側へ渡したい。 | あとから届く値や、値の届かない知らせを、先に受け取る約束として扱うには、どう書けばよいでしょうか。 | たとえ → コードと図。順序: 取り寄せ票 (本そのものではなく、届いたら受け取れる票) を窓口で渡す → 票の絵が `Promise<string>` の札に、中身の `string` がまだ票の中にあることを重ねる → 成功の票の隣に失敗の票を並べ、`Promise.reject` と、届く値がないことを表す `never` の札を示す | Promise, Promise.resolve, Promise.reject | 問1・問2 | 新方式 |
-| 1-1-2 | `l1-make-promise/t2-new-promise` | 待ってから解決・失敗する Promise を作る | `setTimeout(() => console.log("3 届いた"), 300)` の前後に `console.log("1 注文")`・`console.log("2 次の人へ")` を置いて出力が 1 → 2 → 3 の順になると確かめ、`new Promise<string>((resolve) => setTimeout(() => resolve("月の本"), ms))` で ms ミリ秒あとに値つきで解決する Promise を作り、`resolve` の隣に `reject` を足した `(resolve, reject) => setTimeout(() => reject(new Error("時間切れ")), ms)` で ms ミリ秒あとに失敗する Promise も作れる。 | 本が届くまで 300 ミリ秒かかる。そのあいだ次の来館者の受付を進めたい。届いたら取り寄せ票として呼び出し側へ渡し、返事が来なければ時間でその依頼をあきらめたい。 | 少し待ってから動く処理を、解決する Promise にも失敗する Promise にもするには、どう書けばよいでしょうか。 | コードと図。順序: ① コードの行の順と実際に動く順を 2 本の線で並べ、時刻つきの出力で 3 行目が 300 ミリ秒あとに出ると示す (`setTimeout` は 3 行のログだけ) → ② `resolve` が「届いた」の合図になり、`setTimeout` がその合図を呼ぶ。型を書かない `new Promise` が `Promise<unknown>` になることも見せる → ③ 隣に `reject` の合図を並べ、どちらが先に呼ばれても 1 回だけ決まると示す | setTimeout, 非同期, new Promise, resolve, reject | 問3・問4 | 新方式 |
+| 1-1-1 | `l1-make-promise/t1-resolve-reject` | 成功と失敗の Promise を作る | `const slip: Promise<string> = Promise.resolve("月の本")` で約束を作り、`const title: string = slip` が TS2322 になることを確かめられる。失敗の例では `Promise.reject(new Error("貸出中です"))` 関数を定義し、その戻り値の型を `Promise<never>` と書ける。 | ほかの分館にある本を取り寄せたい。届いたら受け取る約束を先に手元に置き、貸出中で届かないときは、その知らせも約束として呼んだ側へ渡したい。 | あとから届く値や、値の届かない知らせを、先に受け取る約束として扱うには、どう書けばよいでしょうか。 | たとえ → コードと図。取り寄せ票を `Promise<string>` に対応させ、題名の変数に代入すると型エラーになる例を見せる。失敗の票に対応する関数を示し、成功の値が届かないことを `never` で表す | Promise, Promise.resolve, Promise.reject | 問1・問2 | 新方式 |
+| 1-1-2 | `l1-make-promise/t2-then` | 届いた値から次の値を作る | `Promise.resolve("月の本").then((title) => title.length)` で `Promise<number>` を作り、3 を受け取れる。 | 取り寄せた本の題名が届いたら、その文字数を知りたい。 | 届いた値を使って、次の値を作るには、どう書けばよいでしょうか。 | コードと図。票の中身が `then` の関数を通ると、新しい票 (`Promise<number>`) に入れ替わる | then | 問5〜問7 | 新方式 |
 
-1-1-1 は Promise の最初の動画なので、たとえを置きます。取り寄せ票は「いま本はないが、届けば受け取れる」を見せるために使い、コードの `Promise<string>` と対応させます。実行すると、`console.log(slip)` が `Promise { '月の本' }` と出ることは、Node 22 で確かめました (`Promise { <pending> }` が出る例は 1-1-2 で使います)。問2 の `Promise<never>` は、問題文に型が書いてあります。`Promise.reject` を `catch` なしで実行すると、Node ではエラーで終了するので、動画では `.catch(() => {})` を付けて見せます。1-1-2 は、ここまでで `async`・`await` を使いません。問3・問4 は `Promise<void>` と値つきの `Promise<T>` で、型引数を書かないと `unknown` になる点を補足します。1-1-2 は `setTimeout` の順序、`new Promise`、`resolve`、`reject` を 1 本で見せ、問3・問4 が解ける最小の量にしています。応用問題の時間切れ (`timeout`) は、ここで見せた `reject` の形です。
+1-1-1 では取り寄せ票を `Promise<string>` に対応させ、文字列の変数に直接代入すると TS2322 が出る例で型の違いを示します。失敗の例は `Promise<never>` を返す関数の定義までです。約束を作る例のあとに `then`、続いて `catch` を導入し、両方を使う例はそのあとに置きます。
 
-### レッスン 1-2 then でつなぐ
-
-| ID | パス | テーマ (題) | ゴール | やりたいこと | 問い | 見せ方 | 導入する語 | あとに出す問題 | 動画 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1-2-1 | `l2-then/t1-then` | 届いた値から次の値を作る | `Promise.resolve("月の本").then((title) => title.length)` で `Promise<number>` を作り、3 を受け取れる。 | 取り寄せた本の題名が届いたら、その文字数を知りたい。 | 届いた値を使って、次の値を作るには、どう書けばよいでしょうか。 | コードと図。票の中身が `then` の関数を通ると、新しい票 (`Promise<number>`) に入れ替わる | then | 問5〜問7 | 新方式 |
-| 1-2-2 | `l2-then/t2-return-throw` | then の中の return と throw で次の Promise が決まる | `stockAt(1).then((a) => stockAt(3).then((b) => a + b))` と `return` を付けて 2 つの冊数の合計を `Promise<number>` として返せ、`return` を忘れると `Promise<void \| number>` になって `TS2322` が出る。`.then((text) => { const copies = Number(text); if (Number.isNaN(copies)) { throw new Error("冊数ではありません"); } return copies; })` で、数にならない文字のとき、その Promise を失敗にできる。 | 2 つの分館の在庫数が届いたら、合計を出したい。届いた冊数の文字が、数として読めないときは、その取り寄せを失敗として扱いたい。 | `then` の中で、別の約束を待って続けたり、続きを失敗にしたりするには、どう書けばよいでしょうか。 | 間違うコード → コードと図。順序: ① 波かっこの中で `return` を忘れて `TS2322` を出し、`return` を付けるか波かっこをやめる形に直す。内側の票と外側の票が 1 枚に重なる図 → ② `throw` で外側の票が失敗の票に変わり、そのあとの `then` が動かなくなる図 | — | 問8・問9 | 新方式 |
-
-1-2-2 の `TS2322` は、`Type 'Promise<void | number>' is not assignable to type 'Promise<number>'.` で、TypeScript 7.0.2 で確かめました。その下に `Type 'void | number' is not assignable to type 'number'.` が続きます。動画では 1 行目だけを読みます。1-2-2 は `return` で続ける形と `throw` で失敗にする形を、「`then` に渡した関数の終わり方で、次の Promise が決まる」という 1 つの判断で見せます。
-
-### レッスン 1-3 失敗を扱う
+### レッスン 1-2 失敗を扱う
 
 | ID | パス | テーマ (題) | ゴール | やりたいこと | 問い | 見せ方 | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1-3-1 | `l3-failure/t1-catch` | 失敗を別の値に置き換え、理由は確かめてから読む | `Promise.reject(new Error("貸出中です")).catch(() => 0)` で、失敗の約束を 0 で解決する約束に置き換えられる。理由の文字が要るときは `.catch((reason: unknown) => reason instanceof Error ? reason.message : "不明な失敗")` で、`Error` でない失敗でも落ちずに取り出せる。 | 取り寄せが失敗したら、在庫は 0 冊として扱いたい。理由を画面に出す文字にしたいときは、理由が文字だけの場合も同じように扱いたい。 | 失敗したときだけ別の値で続け、理由が何か分からないときに安全に文字を取り出すには、どう書けばよいでしょうか。 | コードと図。順序: ① 失敗の票が `catch` を通ると、成功の票に入れ替わる図 → ② 間違うコード: `.catch((error) => error.message)` は型エラーにならず、理由が文字列のとき `undefined` が出る → `: unknown` を付けて `instanceof Error` で確かめる形に直す | catch | 問10・問11 | 新方式 |
-| 1-3-2 | `l3-failure/t2-finally` | 成功しても失敗しても最後に実行する | `.finally(() => { log.push("貸出処理おわり"); })` で、成功でも失敗でも記録を足し、結果はそのまま次へ渡せる。 | 貸出が成功しても失敗しても、最後に「処理おわり」を記録したい。 | 結果にかかわらず、最後に必ず動かす処理は、どう書けばよいでしょうか。 | コードと図。成功の票と失敗の票の両方が `finally` を通り、票の中身は変わらないまま出てくる | finally | 問12 | 新方式 |
+| 1-2-1 | `l2-failure/t1-catch` | 失敗を別の値に置き換え、理由は確かめてから読む | `Promise.reject(new Error("貸出中です")).catch(() => 0)` で、失敗の約束を 0 で解決する約束に置き換えられる。理由の文字が要るときは `.catch((reason: unknown) => reason instanceof Error ? reason.message : "不明な失敗")` で、`Error` でない失敗でも落ちずに取り出せる。 | 取り寄せが失敗したら、在庫は 0 冊として扱いたい。理由を画面に出す文字にしたいときは、理由が文字だけの場合も同じように扱いたい。 | 失敗したときだけ別の値で続け、理由が何か分からないときに安全に文字を取り出すには、どう書けばよいでしょうか。 | コードと図。順序: ① 失敗の票が `catch` を通ると、成功の票に入れ替わる図 → ② 間違うコード: `.catch((error) => error.message)` は型エラーにならず、理由が文字列のとき `undefined` が出る → `: unknown` を付けて `instanceof Error` で確かめる形に直す | catch | 問10・問11 | 新方式 |
+| 1-2-2 | `l2-failure/t2-finally` | 成功しても失敗しても最後に実行する | `.finally(() => { log.push("貸出処理おわり"); })` で、成功でも失敗でも記録を足し、結果はそのまま次へ渡せる。 | 貸出が成功しても失敗しても、最後に「処理おわり」を記録したい。 | 結果にかかわらず、最後に必ず動かす処理は、どう書けばよいでしょうか。 | コードと図。成功の票と失敗の票の両方が `finally` を通り、票の中身は変わらないまま出てくる | finally | 問12 | 新方式 |
 
-1-3-1 の `.catch((error) => error.message)` が型エラーにならないことは、TypeScript 7.0.2 で確かめました (`error` が `any` になります)。課題の lint (oxlint) の `use-unknown-in-catch-callback-variable` は、これを `Prefer the safe `: unknown` for a `catch` callback variable.` と指摘します。この文面は oxlint 1.93.0 で確かめた文面なので、課題が固定している版で、絵コンテを作るときにもう一度確かめます (確かめる予定)。1-3-1 は `catch` で値に置き換える形と、理由を `unknown` で読む形を、`catch` の使い方の続きとして見せます。
+1-2-1 の `.catch((error) => error.message)` が型エラーにならないことは、TypeScript 7.0.2 で確かめました (`error` が `any` になります)。課題の lint (oxlint) の `use-unknown-in-catch-callback-variable` は、これを `Prefer the safe `: unknown` for a `catch` callback variable.` と指摘します。この文面は oxlint 1.93.0 で確かめた文面なので、課題が固定している版で、絵コンテを作るときにもう一度確かめます (確かめる予定)。1-2-1 は `catch` で値に置き換える形と、理由を `unknown` で読む形を、`catch` の使い方の続きとして見せます。
+
+### レッスン 1-3 つなぐ・待ってから決める
+
+| ID | パス | テーマ (題) | ゴール | やりたいこと | 問い | 見せ方 | 導入する語 | あとに出す問題 | 動画 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1-3-1 | `l3-chain-wait/t1-return-throw` | then の中の return と throw で次の Promise が決まる | `stockAt(1).then((a) => stockAt(3).then((b) => a + b))` と `return` を付けて 2 つの冊数の合計を `Promise<number>` として返せ、`return` を忘れると `Promise<void \| number>` になって `TS2322` が出る。`.then((text) => { const copies = Number(text); if (Number.isNaN(copies)) { throw new Error("冊数ではありません"); } return copies; })` で、数にならない文字のとき、その Promise を失敗にできる。 | 2 つの分館の在庫数が届いたら、合計を出したい。届いた冊数の文字が、数として読めないときは、その取り寄せを失敗として扱いたい。 | `then` の中で、別の約束を待って続けたり、続きを失敗にしたりするには、どう書けばよいでしょうか。 | 間違うコード → コードと図。順序: ① 波かっこの中で `return` を忘れて `TS2322` を出し、`return` を付けるか波かっこをやめる形に直す。内側の票と外側の票が 1 枚に重なる図 → ② `throw` で外側の票が失敗の票に変わり、そのあとの `then` が動かなくなる図 | — | 問8・問9 | 新方式 |
+| 1-3-2 | `l3-chain-wait/t2-new-promise` | 待ってから解決・失敗する Promise を作る | `setTimeout(() => console.log("3 届いた"), 300)` の前後に `console.log("1 注文")`・`console.log("2 次の人へ")` を置いて出力が 1 → 2 → 3 の順になると確かめ、`new Promise<string>((resolve) => setTimeout(() => resolve("月の本"), ms))` で ms ミリ秒あとに値つきで解決する Promise を作り、`resolve` の隣に `reject` を足した `(resolve, reject) => setTimeout(() => reject(new Error("時間切れ")), ms)` で ms ミリ秒あとに失敗する Promise も作れる。 | 本が届くまで 300 ミリ秒かかる。そのあいだ次の来館者の受付を進めたい。届いたら取り寄せ票として呼び出し側へ渡し、返事が来なければ時間でその依頼をあきらめたい。 | 少し待ってから動く処理を、解決する Promise にも失敗する Promise にもするには、どう書けばよいでしょうか。 | コードと図。順序: ① コードの行の順と実際に動く順を 2 本の線で並べ、時刻つきの出力で 3 行目が 300 ミリ秒あとに出ると示す (`setTimeout` は 3 行のログだけ) → ② `resolve` が「届いた」の合図になり、`setTimeout` がその合図を呼ぶ。型を書かない `new Promise` が `Promise<unknown>` になることも見せる → ③ 隣に `reject` の合図を並べ、どちらが先に呼ばれても 1 回だけ決まると示す | setTimeout, 非同期, new Promise, resolve, reject | 問3・問4 | 新方式 |
+
+1-3-1 の `TS2322` は、`Type 'Promise<void | number>' is not assignable to type 'Promise<number>'.` で、TypeScript 7.0.2 で確かめました。その下に `Type 'void | number' is not assignable to type 'number'.` が続きます。動画では 1 行目だけを読みます。1-3-1 は `return` で続ける形と `throw` で失敗にする形を、「`then` に渡した関数の終わり方で、次の Promise が決まる」という 1 つの判断で見せます。
+
+1-3-2 は `setTimeout` の順序、`new Promise`、`resolve`、`reject` を 1 本で見せます。問3・問4 では `Promise<void>` と値つきの `Promise<T>` を扱い、型引数を省くと `unknown` になる例を補足します。応用問題の時間切れ（`timeout`）も、ここで示した `reject` の形を使います。
 
 ### レッスン 1-4 まとめて待つ
 
@@ -199,7 +201,7 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 | 1-5-1 | `l5-settled/t1-all-settled` | 失敗が混ざっても全部の結果をもらい、status で見分ける | `Promise.allSettled([ok, ng])` で `[{ status: "fulfilled", value: 3 }, { status: "rejected", reason: Error }]` が返り、1 つが失敗しても全部の結果を受け取れる。`if (result.status === "fulfilled")` の中では `result.value`、`"rejected"` の中では `result.reason` を読め、絞り込む前に `result.value` と書くと `TS2339` になる。 | 3 つの分館に問い合わせ、断られた分館があっても、答えてくれた分館の結果は使いたい。返ってきた結果を 1 件ずつ見て、成功したものは冊数、失敗したものは理由を取り出したい。 | 失敗があっても全部の結果を受け取り、成功と失敗を見分けて中身を読むには、どう書けばよいでしょうか。 | コードと図。順序: ① `all` と `allSettled` を並べ、`all` は 1 件の失敗で全体が失敗、`allSettled` は 1 件ごとに成功・失敗の札が付く → ② 間違うコード: `result.value` を直接読んで `TS2339` を出し、`status` で分ける形に直す。03章の `kind` の絞り込みと同じ形であることを一言で結ぶ | Promise.allSettled, status | 問17・問18・問19 | 新方式 |
 | 1-5-2 | `l5-settled/t2-chain-loop` | 関数の列を順番に then でつなぐ | `let current = Promise.resolve(start); for (const step of steps) { current = current.then(step); }` で、`[(n) => n + 1, (n) => n * 2]` を前から順に当てて、`start` が 3 なら 8 を受け取れる。 | 貸出の手続きを、決まった順に 1 つずつ通したい。手続きの数は決まっていない。 | 関数の配列を、前から順に Promise でつなぐには、どう書けばよいでしょうか。 | コードと図。`current` の票が、`for` の 1 周ごとに次の `then` を通って入れ替わる図 | — | 問20・応用問題 | 新方式 |
 
-1-5-1 の `TS2339` は、`Property 'value' does not exist on type 'PromiseSettledResult<number>'.` で、続けて `Property 'value' does not exist on type 'PromiseRejectedResult'.` が出ることを、TypeScript 7.0.2 で確かめました。`PromiseSettledResult` は動画の絵では「成功の札と失敗の札の 2 択」とだけ示します。問18・問19 の解答例は `flatMap` ですが、動画では `for` 文と `if` で `push` します (解答例は `flatMap` だが、`for` 文で解けます)。1-5-1 は `allSettled` と `status` の絞り込みを 1 本で見せます。1-5-2 の問20 は、解答例が `reduce` を使いますが、動画では `for` 文で書きます (解答例は `reduce` だが、`for` 文で解けます)。応用問題 (`delay`・`timeout`・`withLoading`・`orDefault`・`sumAll`) は、1-1-2・1-2-1・1-3-1・1-3-2・1-4-1・1-4-2 をまとめて使うので、この単元の最後に置きます。応用問題の `sumAll` の解答例も `reduce` です。
+1-5-1 の `TS2339` は、`Property 'value' does not exist on type 'PromiseSettledResult<number>'.` で、続けて `Property 'value' does not exist on type 'PromiseRejectedResult'.` が出ることを、TypeScript 7.0.2 で確かめました。`PromiseSettledResult` は動画の絵では「成功の札と失敗の札の 2 択」とだけ示します。問18・問19 の解答例は `flatMap` ですが、動画では `for` 文と `if` で `push` します (解答例は `flatMap` だが、`for` 文で解けます)。1-5-1 は `allSettled` と `status` の絞り込みを 1 本で見せます。1-5-2 の問20 は、解答例が `reduce` を使いますが、動画では `for` 文で書きます (解答例は `reduce` だが、`for` 文で解けます)。応用問題 (`delay`・`timeout`・`withLoading`・`orDefault`・`sumAll`) は、1-3-2・1-1-2・1-2-1・1-2-2・1-4-1・1-4-2 をまとめて使うので、この単元の最後に置きます。応用問題の `sumAll` の解答例も `reduce` です。
 
 ## 第 2 単元 q02 async と await
 
@@ -211,17 +213,17 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 | ID | パス | テーマ (題) | ゴール | やりたいこと | 問い | 見せ方 | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2-1-1 | `l1-await-basics/t1-async-await` | await で値を取り出す | `async function lookupTitle(id: number): Promise<string> { const book = await findBook(id); return book.title; }` で、届いた本の `title` を 1 行ずつ上から読む形で書ける。アロー関数は `const copiesOf = async (id: number): Promise<number> => { … }` と書き、`async` を付け忘れると `TS1308` が出る。 | 取り寄せた本が届いたら、その題名や冊数を使って次の処理に進みたい。`then` を重ねずに、上から順に読める形で書きたい。 | 届くのを待って、その値を普通の値のように使うには、どう書けばよいでしょうか。 | コードと図。順序: ① 1-2-1 の `then` 版と同じ処理を並べ、`await` の位置で票から中身が取り出される図を重ねる (戻り値の型を `string` と書くと `TS1064` が出る例も補足で見せる) → ② 間違うコード: `async` が無いアロー関数の `await` で `TS1308` を出し、`async` を付ける | async, await | 問1〜問6 | 新方式 |
+| 2-1-1 | `l1-await-basics/t1-async-await` | await で値を取り出す | `async function lookupTitle(id: number): Promise<string> { const book = await findBook(id); return book.title; }` で、届いた本の `title` を 1 行ずつ上から読む形で書ける。アロー関数は `const copiesOf = async (id: number): Promise<number> => { … }` と書き、`async` を付け忘れると `TS1308` が出る。 | 取り寄せた本が届いたら、その題名や冊数を使って次の処理に進みたい。`then` を重ねずに、上から順に読める形で書きたい。 | 届くのを待って、その値を普通の値のように使うには、どう書けばよいでしょうか。 | コードと図。順序: ① 1-1-2 の `then` 版と同じ処理を並べ、`await` の位置で票から中身が取り出される図を重ねる (戻り値の型を `string` と書くと `TS1064` が出る例も補足で見せる) → ② 間違うコード: `async` が無いアロー関数の `await` で `TS1308` を出し、`async` を付ける | async, await | 問1〜問6 | 新方式 |
 | 2-1-2 | `l1-await-basics/t2-sequential` | await を並べると待ちが足し算になる | `const a = await stockAt(1); const b = await stockAt(2); return a + b;` で、300 ミリ秒ずつの待ちが合計で約 0.6 秒かかり、合計の冊数 8 を返せる。`for (const id of ids) { titles.push(await titleOf(id)); }` で題名を 1 冊ずつ順に集め、`await pause(100)` で `Promise<void>` を待つと、値は受け取れないが次の行が待たされる。 | 2 つの分館の在庫を、1 つ目が届いたら 2 つ目を問い合わせて合計したい。本の番号の一覧から題名を 1 冊ずつ順に取り寄せ、少し待ってから返却の手続きを進めたい。 | 待ちを 1 つずつ順に行い、結果を合わせるには、どう書けばよいでしょうか。 | コードと図。順序: ① 時間の線の上に、1 つ目の待ちのあとに 2 つ目の待ちが続く。`Date.now()` の差が約 600 ミリ秒と出る → ② `for...of` の 1 周ごとに `await` の待ちが入り、`titles` の配列が 1 つずつ増える → ③ `pause` の票は中身が空 (`void`) で、`await` はその票が決まるまで次の行を止める | — | 問7・問9・問17 | 新方式 |
 | 2-1-3 | `l1-await-basics/t3-at-once` | 同時に待って、そろってから使う | `const [a, b] = await Promise.all([stockAt(1), stockAt(2)]); return a + b;` で、300 ミリ秒ずつの待ちが約 0.3 秒で終わり、合計の冊数 8 を返せる。`const books = await Promise.all(ids.map((id) => findBook(id)));` で `Book[]` を受け取れ、`await` を付け忘れると `books[0].title` が `Promise<Book>` の中に無く `TS2339` になる。 | 2 つの分館の在庫を、同時に問い合わせて合計したい。本の番号の一覧から、全部の本を同時に取り寄せて、そろったら題名を並べたい。 | 複数の待ちを同時に行い、結果を受け取るには、どう書けばよいでしょうか。 | コードと図。順序: ① 2-1-2 の時間の線を重ね、2 本の待ちが並んで進み、全体が約 0.3 秒になる。`const [a, b]` が 1-4-1 のタプルの分割代入であることを一言で結ぶ → ② `map` が約束の配列を作り、`all` が配列の約束にまとめる 2 段の図 → ③ 間違うコード: `await` を忘れた `Promise<Book>[]` の `TS2339` を見せ、`Promise.all` に渡す形に直す | — | 問8・問10・問11・問12 | 新方式 |
 
-2-1-1 は `async`・`await` の最初の動画です。1-2-1 の `then` 版と見比べて、書き方が変わるだけで中身は同じ `Promise` であることを示します。`async` 関数の戻り値の型に `string` などの非 Promise 型を明示すると `TS1064` (`The return type of an async function or method must be the global Promise<T> type. Did you mean to write 'Promise<string>'?`) が出ることは、TypeScript 7.0.2 で確かめました。`TS1308` は、`'await' expressions are only allowed within async functions and at the top levels of modules.` です。2-1-1 は `async` 関数とアロー関数を 1 本で見せるので、問5 と問6 は同じトピックに並びます。2-1-2 の `pause` は 1-1-2 の `new Promise` で作る関数です。課題の `wait` と同名にならないよう、教材例では `pause` を使います。2-1-2 は `await` を並べる形、`for...of` の中の `await`、`Promise<void>` を待つ形を、「順に待つ」1 本で見せます。2-1-3 の `TS2339` は、`Property 'title' does not exist on type 'Promise<Book>'.` で、TypeScript 7.0.2 で確かめました。2-1-3 は `Promise.all` で 2 つを待つ形と、`map` と `Promise.all` で配列を待つ形を 1 本で見せます。問11・問12 は、同時に取得した配列から最大・平均を求める問題です。最大や平均は 02章の `for` と `if` で足ります。問12 の解答例は `reduce` ですが、動画では `for` 文で足します (解答例は `reduce` だが、`for` 文で解けます)。
+2-1-1 は `async`・`await` の最初の動画です。1-1-2 の `then` 版と見比べて、書き方が変わるだけで中身は同じ `Promise` であることを示します。`async` 関数の戻り値の型に `string` などの非 Promise 型を明示すると `TS1064` (`The return type of an async function or method must be the global Promise<T> type. Did you mean to write 'Promise<string>'?`) が出ることは、TypeScript 7.0.2 で確かめました。`TS1308` は、`'await' expressions are only allowed within async functions and at the top levels of modules.` です。2-1-1 は `async` 関数とアロー関数を 1 本で見せるので、問5 と問6 は同じトピックに並びます。2-1-2 の `pause` は 1-3-2 の `new Promise` で作る関数です。課題の `wait` と同名にならないよう、教材例では `pause` を使います。2-1-2 は `await` を並べる形、`for...of` の中の `await`、`Promise<void>` を待つ形を、「順に待つ」1 本で見せます。2-1-3 の `TS2339` は、`Property 'title' does not exist on type 'Promise<Book>'.` で、TypeScript 7.0.2 で確かめました。2-1-3 は `Promise.all` で 2 つを待つ形と、`map` と `Promise.all` で配列を待つ形を 1 本で見せます。問11・問12 は、同時に取得した配列から最大・平均を求める問題です。最大や平均は 02章の `for` と `if` で足ります。問12 の解答例は `reduce` ですが、動画では `for` 文で足します (解答例は `reduce` だが、`for` 文で解けます)。
 
 ### レッスン 2-2 await の失敗を拾う
 
 | ID | パス | テーマ (題) | ゴール | やりたいこと | 問い | 見せ方 | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2-2-1 | `l2-await-errors/t1-try-catch` | await の失敗を try・catch で拾う | `try { const book = await findBook(id); return book.title; } catch { return "不明"; }` で、取り寄せが失敗したときだけ `"不明"` を返せる。 | 取り寄せた本の題名を使いたい。届かなかったときは「不明」と出したい。 | 待った結果が失敗したとき、別の値を返すには、どう書けばよいでしょうか。 | コードと図。1-3-1 の `catch` 版と並べ、`await` の位置で失敗が `catch` に飛ぶ図を重ねる | — | 問13・問14 | 新方式 |
+| 2-2-1 | `l2-await-errors/t1-try-catch` | await の失敗を try・catch で拾う | `try { const book = await findBook(id); return book.title; } catch { return "不明"; }` で、取り寄せが失敗したときだけ `"不明"` を返せる。 | 取り寄せた本の題名を使いたい。届かなかったときは「不明」と出したい。 | 待った結果が失敗したとき、別の値を返すには、どう書けばよいでしょうか。 | コードと図。1-2-1 の `catch` 版と並べ、`await` の位置で失敗が `catch` に飛ぶ図を重ねる | — | 問13・問14 | 新方式 |
 | 2-2-2 | `l2-await-errors/t2-loop-try-catch` | 失敗した 1 件だけ飛ばして続ける | ループの中の `try`・`catch` で、失敗した 1 件を数えずに次へ進み、最後までの件数 (または最初に見つかった本) を返せる。 | 本の番号の一覧のうち、取り寄せに失敗した本は飛ばして、取り寄せできた本の数を数えたい。 | 1 件の失敗で全体を止めずに、最後まで続けるには、どう書けばよいでしょうか。 | コードと図。`for` の 1 周ごとに `try` の枠があり、失敗した周だけが `catch` で受け止められて次の周へ進む | — | 問15・問16 | 新方式 |
 
 2-2-2 の問16 は、最初に見つかった本の名前を返すので、ループの中の `return` です。
@@ -291,7 +293,7 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 | ID | パス | テーマ (題) | ゴール | やりたいこと | 問い | 見せ方 | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 4-1-1 | `l1-throw-and-catch/t1-return-await` | try の中では return await と書く | `try { return await job(); } catch { return undefined; }` で、失敗を `catch` で拾える。`return job();` と書くと失敗が `catch` を通り過ぎて呼び出し側へ届く。 | 貸出の手続きが失敗したときは、「手続きできませんでした」として扱いたい。 | 失敗を、その関数の中で受け止めるには、どう書けばよいでしょうか。 | 間違うコード → コードと図。`return job()` の版は、`catch` が動かずに呼び出し側が失敗を受け取る。`return await job()` の版は、`catch` の中で受け止める。時刻なしの結果の出力で 2 つを並べる | return await | 問1〜問3 | 新方式 |
-| 4-1-2 | `l1-throw-and-catch/t2-outcome` | 成功と失敗を値で返す | `{ ok: true, value }` か `{ ok: false, message }` のユニオン型 `Outcome<T>` を返し、呼び出し側が `if (outcome.ok)` で分けて使える。 | 貸出の手続きの結果を、例外を投げずに、成功か失敗かを持った 1 つの値として渡したい。 | 失敗を例外ではなく値として返すには、どう書けばよいでしょうか。 | コードと図。03章の Result 型と同じ形を `Promise<Outcome>` にした図。失敗の理由は 1-3-1 の `instanceof Error` で文字にする | — | 問4 | 新方式 |
+| 4-1-2 | `l1-throw-and-catch/t2-outcome` | 成功と失敗を値で返す | `{ ok: true, value }` か `{ ok: false, message }` のユニオン型 `Outcome<T>` を返し、呼び出し側が `if (outcome.ok)` で分けて使える。 | 貸出の手続きの結果を、例外を投げずに、成功か失敗かを持った 1 つの値として渡したい。 | 失敗を例外ではなく値として返すには、どう書けばよいでしょうか。 | コードと図。03章の Result 型と同じ形を `Promise<Outcome>` にした図。失敗の理由は 1-2-1 の `instanceof Error` で文字にする | — | 問4 | 新方式 |
 | 4-1-3 | `l1-throw-and-catch/t3-throw-in-async` | async の中の throw で、失敗を包み直し、不正な値を失敗にする | `async` 関数の中で、`await` で受けた文字を数に変えて `if (!Number.isInteger(copies) \|\| copies < 0) { throw new Error("冊数ではありません"); }` と投げ、呼び出し側の `await` が同じ失敗を受け取る。`catch (error) { throw new Error(\`貸出処理: ${message}\`, { cause: error }); }` で、何の処理で失敗したかの文を足して投げ直し、呼び出し側が `error.cause` で元の失敗を読める。 | 取り寄せた冊数の文字が、0 以上の整数として読めなければ、その取り寄せを失敗として扱いたい。失敗を受け止めたあと、どの手続きで失敗したかの文を足して、上の処理に知らせたい。 | `async` 関数の中で失敗を投げるには、また、元の失敗を残したまま別の文を足して投げ直すには、どう書けばよいでしょうか。 | コードと図。順序: ① `await` で受けた値の関門で、`throw` が `async` 関数の返す約束を失敗の約束にする図 (時刻なしの出力で `await` した側に同じ失敗が届くと確かめる) → ② 内側の失敗の札が外側の失敗の札の `cause` に収まる 2 重の札 | — | 問5・問13・問14 | 新方式 |
 
 4-1-1 の `return job()` が `catch` を通り過ぎることは、Node 22 で確かめました。oxlint の `return-await` は、課題の設定 (`error-handling-correctness-only`) で、この書き方を `Returning an awaited promise is required in this context.` と指摘します。この文面は oxlint 1.93.0 で確かめたものなので、課題が固定している版で、絵コンテを作るときにもう一度確かめます (確かめる予定)。4-1-3 は包み直しと、確かめた値が不正なときの `throw` を、「`async` 関数の中の `throw` が、返す Promise の失敗になる」という同じ判断で 1 本で見せます。`cause` の書き方そのものは 04章 5-4-2 で習っているので、説明を繰り返しません。
@@ -303,15 +305,15 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 | 4-2-1 | `l2-retry/t1-retry` | 失敗したらやり直す | `try { return await job(); } catch { return await job(); }` で、1 回目が失敗しても 2 回目の結果を返し、2 回目も失敗したらその失敗が呼び出し側へ出る。これを `let lastError: unknown; for (let attempt = 1; attempt <= max; attempt++) { try { return await job(); } catch (error) { lastError = error; } } throw lastError;` に広げ、最大 `max` 回まで試し、全部失敗したら最後の失敗を投げる。 | 貸出の手続きが失敗したら、もう 1 回だけやり直したい。成功するまで何回か繰り返し、全部失敗したら最後の失敗を知らせたい。 | 失敗したら同じ手続きをもう一度行い、回数の上限を決めて繰り返すには、どう書けばよいでしょうか。 | コードと図。順序: ① 1 回目の失敗の札が `catch` で受け止められ、2 回目の手続きに進む。2 回目が失敗すると、そのまま外へ出る → ② `attempt` が 1、2、3 と進み、成功した周で `return` する。全部失敗したら、`lastError` の札が外へ出る。成功までに呼んだ回数を数える形 (問8) も 1 周で足す | — | 問6・問7・問8 | 新方式 |
 | 4-2-2 | `l2-retry/t2-pause-should-retry` | やり直す前に待ち、やり直す価値のない失敗はすぐ投げる | `catch (error) { if (!shouldRetry(error)) { throw error; } lastError = error; if (attempt < max) { await pause(ms); } }` で、やり直す価値のない失敗はすぐ投げられ、やり直す失敗のあとは待つ (最後の失敗のあとは待たない)。2 回失敗する手続きで、約 200 ミリ秒後に 3 回目の値を返せる。 | 通信が途切れた失敗は少し待ってからやり直したいが、本が存在しない失敗はやり直しても同じなので、すぐ知らせたい。 | やり直す前に待ち、失敗の種類によってやり直すかを決めるには、どう書けばよいでしょうか。 | コードと図。順序: ① 時間の線に、失敗 → 待ち → 失敗 → 待ち → 成功が並ぶ。最後の失敗の後ろには待ちが無い → ② `catch` の中の分かれ道に、「やり直す」と「そのまま投げる」の 2 本の矢印が出る | — | 問17・問18 | 新方式 |
 
-4-2-2 の `pause` は 1-1-2 の `new Promise` で作る関数 (課題の `wait` と同名にならない) です。4-2-1 の `throw lastError` は `unknown` の値を投げています。`throw` は `unknown` を投げられることを一言で補足します。4-2-1 は 1 回だけやり直す形と、回数を決めた繰り返しを、同じ `retry` の広げ方として 1 本で見せます。4-2-2 は待つ処理と `shouldRetry` を、どちらも `retry` の `catch` の中に足す判断として 1 本で見せます。問17・問18 は、問9〜問16 より前の動画で解けるので、レッスン一覧では問9〜問16 の前に並びます。
+4-2-2 の `pause` は 1-3-2 の `new Promise` で作る関数 (課題の `wait` と同名にならない) です。4-2-1 の `throw lastError` は `unknown` の値を投げています。`throw` は `unknown` を投げられることを一言で補足します。4-2-1 は 1 回だけやり直す形と、回数を決めた繰り返しを、同じ `retry` の広げ方として 1 本で見せます。4-2-2 は待つ処理と `shouldRetry` を、どちらも `retry` の `catch` の中に足す判断として 1 本で見せます。問17・問18 は、問9〜問16 より前の動画で解けるので、レッスン一覧では問9〜問16 の前に並びます。
 
 ### レッスン 4-3 複数の失敗を扱う
 
 | ID | パス | テーマ (題) | ゴール | やりたいこと | 問い | 見せ方 | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 4-3-1 | `l3-many-failures/t1-collect-failures` | 失敗を残して全体は続ける | 順に動かすときは、ループの中の `try`・`catch` で、失敗の `message` (`Error` でなければ `"不明なエラー"`) を `log` に足して次へ進み、成功した値だけの配列を返せる。同時に動かすときは、`Promise.allSettled(jobs.map((job) => job()))` の結果を、`for` で `status` ごとに数える・位置を控える・成功値と失敗の文を分けることで集計できる。 | 貸出の手続きを順に行い、失敗した手続きは記録に残して、残りを続けたい。全部同時に動かしたときも、失敗した数・失敗した位置・成功した値と失敗の文を調べたい。 | 失敗を記録に残しながら最後まで続け、同時に動かした結果を成功と失敗に分けて集めるには、どう書けばよいでしょうか。 | コードと図。順序: ① 2-2-2 のループに、`log` の配列が増える図を足す (失敗の理由は 1-3-1 の形で文字にし、最初に成功した値で止める形 (問9) もここで足す) → ② 1-5-1 の `status` の絞り込みに、数える・位置を控える・2 つの配列に分ける 3 つの使い方を並べる | — | 問9・問10・問15・問16・問20 | 新方式 |
+| 4-3-1 | `l3-many-failures/t1-collect-failures` | 失敗を残して全体は続ける | 順に動かすときは、ループの中の `try`・`catch` で、失敗の `message` (`Error` でなければ `"不明なエラー"`) を `log` に足して次へ進み、成功した値だけの配列を返せる。同時に動かすときは、`Promise.allSettled(jobs.map((job) => job()))` の結果を、`for` で `status` ごとに数える・位置を控える・成功値と失敗の文を分けることで集計できる。 | 貸出の手続きを順に行い、失敗した手続きは記録に残して、残りを続けたい。全部同時に動かしたときも、失敗した数・失敗した位置・成功した値と失敗の文を調べたい。 | 失敗を記録に残しながら最後まで続け、同時に動かした結果を成功と失敗に分けて集めるには、どう書けばよいでしょうか。 | コードと図。順序: ① 2-2-2 のループに、`log` の配列が増える図を足す (失敗の理由は 1-2-1 の形で文字にし、最初に成功した値で止める形 (問9) もここで足す) → ② 1-5-1 の `status` の絞り込みに、数える・位置を控える・2 つの配列に分ける 3 つの使い方を並べる | — | 問9・問10・問15・問16・問20 | 新方式 |
 | 4-3-2 | `l3-many-failures/t2-finally` | finally の中で後始末を待つ | `try { return await job(); } finally { await cleanup(); }` で、成功しても失敗しても、後始末を待ってから結果を返せる。`return job()` と書くと、後始末が先に走る。 | 貸出の手続きが成功しても失敗しても、最後に返却棚の片付けを行いたい。 | 結果にかかわらず、最後に片付けを待つには、どう書けばよいでしょうか。 | 間違うコード → コードと図。`return job()` だと `["片付け", "手続き完了"]` の順に出て、片付けが手続きの前に動く。`return await job()` にして `["手続き完了", "片付け"]` に直す | — | 問11・問19 | 新方式 |
-| 4-3-3 | `l3-many-failures/t3-timeout-race` | 時間切れで失敗にする | `Promise.race([job(), timeoutAfter(ms)])` で、`ms` ミリ秒以内に終われば値、間に合わなければ `"タイムアウトしました"` の `Error` で失敗させられる。 | 取り寄せの返事が決まった時間までに来なければ、あきらめたい。 | 待つ時間に上限を付けるには、どう書けばよいでしょうか。 | コードと図。1-1-2 の「時間が来たら失敗する Promise」と 1-4-2 の `race` を重ね、先に決まったほうが結果になる。タイマーが止まらない点は補足で一言 | — | 問12・応用問題 | 新方式 |
+| 4-3-3 | `l3-many-failures/t3-timeout-race` | 時間切れで失敗にする | `Promise.race([job(), timeoutAfter(ms)])` で、`ms` ミリ秒以内に終われば値、間に合わなければ `"タイムアウトしました"` の `Error` で失敗させられる。 | 取り寄せの返事が決まった時間までに来なければ、あきらめたい。 | 待つ時間に上限を付けるには、どう書けばよいでしょうか。 | コードと図。1-3-2 の「時間が来たら失敗する Promise」と 1-4-2 の `race` を重ね、先に決まったほうが結果になる。タイマーが止まらない点は補足で一言 | — | 問12・応用問題 | 新方式 |
 
 4-3-1 は記録して続ける形と `allSettled` の集計を、「失敗を残して全体は続ける」という同じ判断で、順なら `try`・`catch`、同時なら `allSettled` と使い分ける 1 本で見せます。問16 の解答例は `flatMap` ですが、動画では `for` 文と `if` で `push` します (解答例は `flatMap` だが、`for` 文で解けます)。4-3-2 の出力の順序 (`return task()` のとき `cleanup` が先) は、Node 22 で確かめました。4-3-3 の `timeoutAfter` は、課題の `timeout` と同名にならないよう、教材例用の名前です。`Promise.race` を使ったあと、負けたほうのタイマーが残り、Node のプログラムの終了が最大 3 秒遅れることも、Node 22 で確かめました。`clearTimeout` を使うかは動画では扱わず、補足の一言にとどめます。応用問題 (`tryAsync`・`withRetry`・`firstSuccessful`・`runAll`、`return fn()` の説明を含む) は、q04 全体の書き方を使うので、この単元の最後に置きます。
 

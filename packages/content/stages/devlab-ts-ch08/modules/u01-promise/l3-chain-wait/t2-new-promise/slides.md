@@ -1,15 +1,15 @@
 ---
-id: 1-1-2
+id: 1-3-2
 title: 待ってから解決・失敗する Promise を作る
 takeaway: "new Promise の中で、待ったあとに resolve か reject を呼んで結果を伝えます。"
 introduces: [setTimeout, 非同期, new Promise, resolve, reject]
-requires: [Promise]
+requires: [Promise, then, catch]
 header: "開発ラボG 課題 第1部"
 sourceRefs: [SRC-mdn-api-window-set-timeout-20261209, SRC-mdn-js-promise-constructor-20261209, SRC-typescriptbook-asynchronous-promise, SRC-typescript-compiler-diagnostics-6-0-2-20261203]
 ---
 
 <!-- _class: lead -->
-# 1-1-2 待ってから解決・失敗する Promise を作る
+# 1-3-2 待ってから解決・失敗する Promise を作る
 
 <!-- ノート: 本が届くまで 300 ミリ秒かかる。 -->
 

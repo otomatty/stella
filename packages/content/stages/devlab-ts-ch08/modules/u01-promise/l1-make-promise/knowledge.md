@@ -1,5 +1,6 @@
 ---
-sourceRefs: [SRC-mdn-js-promise-resolve-20261208, SRC-mdn-js-promise-reject-20261208, SRC-mdn-api-window-set-timeout-20261209]
+title: Promise を作って受け取る 確認クイズ
+sourceRefs: [SRC-mdn-js-promise-resolve-20261208, SRC-mdn-js-promise-reject-20261208, SRC-mdn-js-promise-then-20261208]
 ---
 
 ## 知識問題
@@ -24,22 +25,22 @@ const slip = Promise.resolve(new Error("貸出中です"));
 
 </details>
 
-### Q2. 返却の記録は、どの順で出ますか？
-<!-- kind: single; skills: devlab-ts-ch08; topic: t2-new-promise -->
+### Q2. 新しい約束から届く値は何ですか？
+<!-- kind: single; skills: devlab-ts-ch08; topic: t2-then -->
 
 ```ts
-console.log("受付");
-setTimeout(() => console.log("返却"), 300);
-console.log("次へ");
+const slip = Promise.resolve("月の本");
+const label = slip.then((title) => title + "を返却");
+label.then((text) => console.log(text));
 ```
 
-- A. 受付、返却、次へ
-- B. 返却、受付、次へ
-- C. 受付、次へ、返却
+- A. 「月の本」
+- B. 「月の本を返却」
+- C. 「を返却」
 
 <details>
 <summary>解答</summary>
 
-**C** — 返却を約 0.3 秒後に予約し、続けて「次へ」を記録します。その後で予約した関数が動きます。
+**B** — 届いた題名に「を返却」を足した文字列を、関数が返します。その文字列が新しい約束から届きます。
 
 </details>

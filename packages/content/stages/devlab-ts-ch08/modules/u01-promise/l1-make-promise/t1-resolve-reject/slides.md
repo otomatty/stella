@@ -5,7 +5,7 @@ takeaway: "届く値は Promise.resolve で、失敗の理由は Promise.reject 
 introduces: [Promise, Promise.resolve, Promise.reject]
 requires: []
 header: "開発ラボG 課題 第1部"
-sourceRefs: [SRC-typescriptbook-asynchronous, SRC-mdn-js-promise-resolve-20261208, SRC-typescriptbook-asynchronous-promise, SRC-mdn-js-promise-reject-20261208, SRC-typescriptbook-statements-never]
+sourceRefs: [SRC-typescriptbook-asynchronous, SRC-mdn-js-promise-resolve-20261208, SRC-typescriptbook-asynchronous-promise, SRC-mdn-js-promise-reject-20261208, SRC-typescriptbook-statements-never, SRC-typescript-compiler-diagnostics-6-0-2-20261203]
 ---
 
 <!-- _class: lead -->
@@ -38,10 +38,10 @@ sourceRefs: [SRC-typescriptbook-asynchronous, SRC-mdn-js-promise-resolve-2026120
 
 ```ts
 const slip: Promise<string> = Promise.resolve("月の本");
-slip.then((title) => console.log(title)); // 月の本
+// const title: string = slip; // TS2322
 ```
 
-`slip` の型は `Promise<string>` です。山かっこの `string` は、成功したときに受け取る題名の型です。最後の行で、届いた題名を表示します。
+`slip` の型は `Promise<string>` です。山かっこの `string` は、成功したときに受け取る題名の型です。2 行目のコメントを外すと、`Promise<string>` を `string` に代入できないという型エラー（TS2322）が出ます。
 
 <!-- ノート: 「月の本」は受け取る値で、slip はその値を受け取る約束です。 -->
 
@@ -53,14 +53,11 @@ slip.then((title) => console.log(title)); // 月の本
 function unavailableSlip(): Promise<never> {
   return Promise.reject(new Error("貸出中です"));
 }
-unavailableSlip().catch((reason: unknown) => {
-  console.log(reason instanceof Error ? reason.message : reason); // 貸出中です
-});
 ```
 
-`never` は成功の値が届かないことを表します。末尾の `catch` で失敗を受け取り、理由を表示します。
+`never` は成功の値が届かないことを表します。この例では関数を定義するところまでにします。
 
-<!-- ノート: 理由の Error は失敗として届きます。動作確認では末尾の catch で失敗を受け取ります。 -->
+<!-- ノート: この関数を呼ぶと、貸出中という理由で失敗する約束を返します。結果の受け取り方は、約束を作れるようになってから扱います。 -->
 
 ---
 

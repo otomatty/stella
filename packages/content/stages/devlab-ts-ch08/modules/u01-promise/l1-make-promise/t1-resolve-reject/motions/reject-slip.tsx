@@ -8,7 +8,6 @@ const lines = [
   "function unavailableSlip(): Promise<never> {",
   '  return Promise.reject(new Error("貸出中です"));',
   "}",
-  "unavailableSlip().catch(() => {});",
 ];
 
 export default function RejectSlip({ beats }: MotionProps) {
@@ -21,7 +20,7 @@ export default function RejectSlip({ beats }: MotionProps) {
         width={976}
         time={time}
         lines={lines}
-        lit={[1, 0, 3].map((line, i) => ({ at: beats[i].start, lines: [line] }))}
+        lit={[1, 0, 0].map((line, i) => ({ at: beats[i].start, lines: [line] }))}
         underlines={[
           {
             line: 1,
@@ -31,7 +30,7 @@ export default function RejectSlip({ beats }: MotionProps) {
             to: beats[1].start,
           },
           { line: 0, text: "never", color: VIOLET, from: beats[1].start, to: beats[2].start },
-          { line: 3, text: "catch", color: VIOLET, from: beats[2].start },
+          { line: 0, text: "unavailableSlip", color: VIOLET, from: beats[2].start },
         ]}
       />
       <Ticket x={1190} y={165} label="Promise<string>" value="月の本" />
@@ -47,7 +46,7 @@ export default function RejectSlip({ beats }: MotionProps) {
         成功の値は届かない
       </Text>
       <Text x={1450} y={711} size={34} opacity={enter(2)}>
-        catch が失敗を受け取る
+        ここでは関数を定義する
       </Text>
     </svg>
   );

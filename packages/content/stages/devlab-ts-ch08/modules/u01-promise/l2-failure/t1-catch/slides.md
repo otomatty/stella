@@ -1,5 +1,5 @@
 ---
-id: 1-3-1
+id: 1-2-1
 title: 失敗を別の値に置き換え、理由は確かめてから読む
 takeaway: "catch で失敗を別の値に置き換え、理由を使うときは型を確かめます。"
 introduces: [catch]
@@ -9,7 +9,7 @@ sourceRefs: [SRC-mdn-js-promise-catch-20261209, SRC-typescriptbook-statements-un
 ---
 
 <!-- _class: lead -->
-# 1-3-1 失敗を別の値に置き換え、理由は確かめてから読む
+# 1-2-1 失敗を別の値に置き換え、理由は確かめてから読む
 
 <!-- ノート: 取り寄せが失敗したら、在庫は 0 冊として扱いたい。 -->
 

@@ -1,15 +1,15 @@
 ---
-id: 1-2-2
+id: 1-3-1
 title: then の中の return と throw で次の Promise が決まる
 takeaway: "then に渡した関数の return で次の値が決まり、throw で次の Promise が失敗します。"
 introduces: []
-requires: [Promise, Promise.resolve]
+requires: [Promise, Promise.resolve, then, catch]
 header: "開発ラボG 課題 第1部"
 sourceRefs: [SRC-typescriptbook-asynchronous-promise, SRC-mdn-js-promise-then-20261208, SRC-typescript-compiler-diagnostics-6-0-2-20261203, SRC-mdn-js-number-20261119]
 ---
 
 <!-- _class: lead -->
-# 1-2-2 then の中の return と throw で次の Promise が決まる
+# 1-3-1 then の中の return と throw で次の Promise が決まる
 
 <!-- ノート: then で届いた冊数を使って、もう一つの分館へ問い合わせます。 -->
 

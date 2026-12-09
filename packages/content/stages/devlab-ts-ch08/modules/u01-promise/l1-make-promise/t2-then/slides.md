@@ -1,5 +1,5 @@
 ---
-id: 1-2-1
+id: 1-1-2
 title: 届いた値から次の値を作る
 takeaway: "then に渡した関数で届いた値を変え、その戻り値を次の Promise で受け取れます。"
 introduces: [then]
@@ -9,7 +9,7 @@ sourceRefs: [SRC-typescriptbook-asynchronous-promise, SRC-mdn-js-promise-then-20
 ---
 
 <!-- _class: lead -->
-# 1-2-1 届いた値から次の値を作る
+# 1-1-2 届いた値から次の値を作る
 
 <!-- ノート: 取り寄せた本の題名が届いたら、その文字数を知りたい。 -->
 

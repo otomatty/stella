@@ -1,4 +1,5 @@
 ---
+title: 失敗を扱う 確認クイズ
 sourceRefs: [SRC-mdn-js-promise-catch-20261209, SRC-typescriptbook-asynchronous-promise, SRC-mdn-js-promise-finally-20261209]
 ---
 
