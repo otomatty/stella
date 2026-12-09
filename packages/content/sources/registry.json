@@ -11121,6 +11121,23 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "SRC-typescriptlang-release-notes-3-8-20261209",
+      "title": "TypeScript 3.8 release notes",
+      "publisher": "Microsoft",
+      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-8.html",
+      "section": "Type-Only Imports and Export",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-09",
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }
