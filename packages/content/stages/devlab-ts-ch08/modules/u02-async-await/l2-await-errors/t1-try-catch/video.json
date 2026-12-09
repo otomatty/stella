@@ -1,0 +1,437 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`try { const book = await findBook(id); return book.title; } catch { return \"不明\"; }` で、取り寄せが失敗したときだけ `\"不明\"` を返せる。",
+    "stuck": "await の行で失敗したあとも、次の行で題名を読めると思う。",
+    "points": [
+      "try の中で await し、失敗したときに catch で別の値を返します。"
+    ],
+    "leaveOut": [
+      "繰り返しの途中で失敗する場合"
+    ]
+  },
+  "summary": [
+    "待った約束が失敗すると、await の行で例外が発生します。",
+    "try の内側なら、catch で代わりの値を返せます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "取り寄せた本",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "題名の表示",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "branches": {
+      "cols": 2,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "取り寄せ待ち",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "成功は題名",
+          "icon": "check",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "失敗は不明",
+          "icon": "result",
+          "at": [
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "題名が届かないときの表示",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        }
+      ],
+      "beats": [
+        {
+          "say": "取り寄せた本の題名を使いたいと思います。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "届かなかったときは「不明」と出したいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "待った結果が失敗したとき、別の値を返すにはどう書きますか。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catch-method",
+      "kind": "code",
+      "title": "catch で失敗から先へ進む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-reject-20261208",
+          "quote": "A Promise that is rejected with the given reason."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "Its return value becomes the fulfillment value of the promise returned by then()."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-catch-20261209",
+          "quote": "Its return value becomes the fulfillment value of the promise returned by catch()."
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; copies: number };",
+        "const findBook = (id: number): Promise<Book> =>",
+        "  id === 2",
+        "    ? Promise.reject(new Error(\"貸出中\"))",
+        "    : Promise.resolve({ id, title: id === 1 ? \"月の本\" : \"星の本\", copies: 1 });",
+        "",
+        "const titleWithCatch = (id: number): Promise<string> =>",
+        "  findBook(id)",
+        "    .then((book) => book.title)",
+        "    .catch(() => \"不明\");",
+        "titleWithCatch(2).then(console.log); // 不明"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "Promise の catch では、失敗したときの関数を登録します。",
+          "focus": [
+            9
+          ]
+        },
+        {
+          "say": "番号二の取り寄せは失敗し、不明が呼び出し側へ届きます。",
+          "focus": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "try-await",
+      "kind": "code",
+      "title": "await の失敗を拾う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "この例ではPromiseではない定数を返していますがasync関数はその戻り値をPromiseで包んでいます。"
+        }
+      ],
+      "code": [
+        "const titleWithCatch = (id: number): Promise<string> =>",
+        "  findBook(id)",
+        "    .then((book) => book.title)",
+        "    .catch(() => \"不明\");",
+        "async function titleOrUnknown(id: number): Promise<string> {",
+        "  try {",
+        "    const book = await findBook(id);",
+        "    return book.title;",
+        "  } catch {",
+        "    return \"不明\";",
+        "  }",
+        "}",
+        "titleOrUnknown(1).then(console.log); // 月の本",
+        "titleOrUnknown(2).then(console.log); // 不明"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "下の書き方では、取り寄せを待つ行を try の内側に置きます。",
+          "focus": [
+            3,
+            6
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "成功したときは、次の行でその本の題名を返します。",
+          "focus": [
+            7
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "月の本"
+            }
+          }
+        },
+        {
+          "say": "失敗すると、await の行で例外が発生します。",
+          "focus": [
+            6
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ],
+            "tag": {
+              "n0": "貸出中"
+            },
+            "hide": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "次の行を飛ばして catch に移り、不明を返します。",
+          "focus": [
+            9
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ],
+            "tag": {
+              "n2": "不明"
+            },
+            "focus": [
+              "n2"
+            ]
+          }
+        },
+        {
+          "say": "呼び出した側は、いずれも文字列を受け取ります。",
+          "focus": [
+            12,
+            13
+          ]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "branches"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "貸出中の本を待った結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "この例ではPromiseではない定数を返していますがasync関数はその戻り値をPromiseで包んでいます。"
+        }
+      ],
+      "code": [
+        "async function titleOrUnknown(id: number): Promise<string> {",
+        "  try {",
+        "    const book = await findBook(id);",
+        "    return book.title;",
+        "  } catch {",
+        "    return \"不明\";",
+        "  }",
+        "}",
+        "// A: 題名の文字列",
+        "// B: 不明の文字列",
+        "// C: 失敗した約束"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "beats": [
+        {
+          "say": "番号二が貸出中のとき、呼んだ側に何が届くでしょうか。",
+          "type": [
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "貸出中の本を待った結果の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "この例ではPromiseではない定数を返していますがasync関数はその戻り値をPromiseで包んでいます。"
+        }
+      ],
+      "code": [
+        "async function titleOrUnknown(id: number): Promise<string> {",
+        "  try {",
+        "    const book = await findBook(id);",
+        "    return book.title;",
+        "  } catch {",
+        "    return \"不明\";",
+        "  }",
+        "}",
+        "// A: 題名の文字列",
+        "// B: 不明の文字列",
+        "// C: 失敗した約束"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            9
+          ],
+          "part": {
+            "line": 9,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A の題名を返す行は通りません。",
+          "focus": [
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、catch の行で返す文字列です。",
+          "focus": [
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C の失敗は、関数の内側で受け止めます。",
+          "focus": [
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    }
+  ]
+}

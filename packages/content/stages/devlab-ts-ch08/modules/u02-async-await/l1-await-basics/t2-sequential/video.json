@@ -1,0 +1,676 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const a = await stockAt(1); const b = await stockAt(2); return a + b;` で、300 ミリ秒ずつの待ちが合計で約 0.6 秒かかり、合計の冊数 8 を返せる。`for (const id of ids) { titles.push(await titleOf(id)); }` で題名を 1 冊ずつ順に集め、`await pause(100)` で `Promise<void>` を待つと、値は受け取れないが次の行が待たされる。",
+    "stuck": "await を連ねると、次の問い合わせの開始も後ろにずれる。",
+    "points": [
+      "await を一つずつ通ると、先の待ちが終わってから次の処理に進みます。"
+    ],
+    "leaveOut": [
+      "待ちを重ねる書き方"
+    ]
+  },
+  "summary": [
+    "順に待つと、待ち時間が足し算になります。",
+    "値を使わないときも、次の行は完了を待ちます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "分館の在庫",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "在庫の合計",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "timeline": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "照会を始める",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "分館を切替",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n3",
+          "label": "分館 2 の返事",
+          "icon": "check",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p2",
+          "from": "n1",
+          "to": "n3"
+        }
+      ]
+    },
+    "titles": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "1 冊目",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "2 冊目",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "題名の配列",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    },
+    "return": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "値のない約束",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "完了まで待つ",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "返却の記録",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "返事を一つずつ待つ",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "Sequential composition can also be done more succinctly with async/await:"
+        }
+      ],
+      "beats": [
+        {
+          "say": "二つの分館の在庫を、一つずつ問い合わせたいと思います。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "本の題名も一冊ずつ取り寄せたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "返却の手続きは、少し待ってから進めたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "待ちを一つずつ順に行い、結果を合わせるにはどう書きますか。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixed-wait",
+      "kind": "code",
+      "title": "各分館は 300 ミリ秒で返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "A non-negative integer indicating how long the timer should wait before the specified function or code is executed, in milliseconds."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "Using await pauses the execution of its surrounding async function until the promise is settled (that is, fulfilled or rejected)."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "The executor is called synchronously (as soon as the Promise is constructed) with the resolveFunc and rejectFunc functions as arguments."
+        }
+      ],
+      "code": [
+        "const pause = (ms: number): Promise<void> =>",
+        "  new Promise<void>((resolve) => setTimeout(() => resolve(), ms));",
+        "const stockAt = async (branch: number): Promise<number> => {",
+        "  await pause(300);",
+        "  return branch === 1 ? 3 : 5;",
+        "};"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "タイマーを使い、返事を三百ミリ秒後に用意します。",
+          "focus": [
+            1,
+            3
+          ]
+        },
+        {
+          "say": "分館一は三冊、分館二は五冊とします。",
+          "focus": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "kind": "code",
+      "title": "一本目の待ちが終わってから二本目",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "Using await pauses the execution of its surrounding async function until the promise is settled (that is, fulfilled or rejected)."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "Sequential composition can also be done more succinctly with async/await:"
+        }
+      ],
+      "code": [
+        "async function sumInOrder(): Promise<number> {",
+        "  const a = await stockAt(1);",
+        "  const b = await stockAt(2);",
+        "  return a + b;",
+        "}",
+        "const started = Date.now();",
+        "sumInOrder().then((total) => {",
+        "  console.log(total, Date.now() - started); // 8 600（約 0.6 秒）",
+        "});"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "最初の問い合わせの前に、開始時刻を控えます。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ],
+            "tag": {
+              "n0": "0 ms"
+            }
+          }
+        },
+        {
+          "say": "分館一の返事を待って、三冊を受け取ります。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "約 300 ms"
+            }
+          }
+        },
+        {
+          "say": "そのあとで分館二に問い合わせます。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "合計八冊を受け取るまで、この実行では約六百ミリ秒です。",
+          "focus": [
+            7
+          ],
+          "figure": {
+            "show": [
+              "n3"
+            ],
+            "pulse": [
+              "n3"
+            ],
+            "tag": {
+              "n3": "約 600 ms"
+            }
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "timeline"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "分館二を呼ぶ時点",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "Using await pauses the execution of its surrounding async function until the promise is settled (that is, fulfilled or rejected)."
+        },
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "Sequential composition can also be done more succinctly with async/await:"
+        }
+      ],
+      "code": [
+        "async function sumInOrder(): Promise<number> {",
+        "  const a = await stockAt(1);",
+        "  const b = await stockAt(2);",
+        "  return a + b;",
+        "}",
+        "// A: 分館一を呼ぶ前",
+        "// B: 分館一を呼んだ直後",
+        "// C: 分館一の返事が届いた後"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "beats": [
+        {
+          "say": "分館二への問い合わせは、いつ始まるでしょうか。",
+          "type": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "分館二を呼ぶ時点の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "Using await pauses the execution of its surrounding async function until the promise is settled (that is, fulfilled or rejected)."
+        },
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "Sequential composition can also be done more succinctly with async/await:"
+        }
+      ],
+      "code": [
+        "async function sumInOrder(): Promise<number> {",
+        "  const a = await stockAt(1);",
+        "  const b = await stockAt(2);",
+        "  return a + b;",
+        "}",
+        "// A: 分館一を呼ぶ前",
+        "// B: 分館一を呼んだ直後",
+        "// C: 分館一の返事が届いた後"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [
+            7
+          ],
+          "part": {
+            "line": 7,
+            "text": "C:"
+          }
+        },
+        {
+          "say": "A は、二本の行の順が逆です。",
+          "focus": [
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、最初の待ちが終わる前です。",
+          "focus": [
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、一つ目の await を抜けたあとです。",
+          "focus": [
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "collect",
+      "kind": "code",
+      "title": "一周に一冊だけ受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "Using await pauses the execution of its surrounding async function until the promise is settled (that is, fulfilled or rejected)."
+        },
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "Sequential composition can also be done more succinctly with async/await:"
+        }
+      ],
+      "code": [
+        "const titleOf = (id: number): Promise<string> =>",
+        "  Promise.resolve(id === 1 ? \"月の本\" : \"星の本\");",
+        "async function collectTitles(ids: number[]): Promise<string[]> {",
+        "  const titles: string[] = [];",
+        "  for (const id of ids) {",
+        "    titles.push(await titleOf(id));",
+        "  }",
+        "  return titles;",
+        "}",
+        "collectTitles([1, 2]).then(console.log); // [\"月の本\", \"星の本\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一周目は、本の番号一の題名を待ちます。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ],
+            "tag": {
+              "n0": "月の本"
+            }
+          }
+        },
+        {
+          "say": "二周目は、次の題名を待ってから足します。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "星の本"
+            }
+          }
+        },
+        {
+          "say": "最後に、一冊ずつ集めた配列を返します。",
+          "focus": [
+            9
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ],
+            "tag": {
+              "n2": "2 冊分"
+            }
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "titles"
+      },
+      "reset": true
+    },
+    {
+      "id": "pause",
+      "kind": "code",
+      "title": "値のない約束でも行は待つ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "Using await pauses the execution of its surrounding async function until the promise is settled (that is, fulfilled or rejected)."
+        },
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "A non-negative integer indicating how long the timer should wait before the specified function or code is executed, in milliseconds."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "The executor is called synchronously (as soon as the Promise is constructed) with the resolveFunc and rejectFunc functions as arguments."
+        }
+      ],
+      "code": [
+        "const pause = (ms: number): Promise<void> =>",
+        "  new Promise<void>((resolve) => setTimeout(() => resolve(), ms));",
+        "async function stampReturn(): Promise<string> {",
+        "  await pause(100);",
+        "  return \"返却済み\";",
+        "}",
+        "stampReturn().then(console.log); // 返却済み"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "pause の完了では、使う値を渡しません。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "百ミリ秒の待ちが終わるまで、次の行へ進みません。",
+          "focus": [
+            3
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "待ったあとで、返却済みと返します。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ],
+            "tag": {
+              "n2": "返却済み"
+            }
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "return"
+      },
+      "reset": true
+    }
+  ]
+}

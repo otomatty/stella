@@ -1,0 +1,528 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "ループの中の `try`・`catch` で、失敗した 1 件を数えずに次へ進み、最後までの件数 (または最初に見つかった本) を返せる。",
+    "stuck": "ループ全体を try に入れると、一件の失敗で残りも調べなくなる。",
+    "points": [
+      "ループの中で await の失敗を拾うと、その一件だけ飛ばせます。"
+    ],
+    "leaveOut": [
+      "最初の失敗で止め、成功分を残す処理"
+    ]
+  },
+  "summary": [
+    "ループの一周ごとに待ちます。",
+    "失敗した周では、数を増やさず次へ進みます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "三冊の取り寄せ",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "届いた本の数",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "rounds": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "1 周目の try",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "2 周目は失敗",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "3 周目の try",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    },
+    "first": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "2 番は貸出中",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "3 番が届く",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "題名を返す",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "取り寄せられた本だけを数える",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "continue stops statement execution and goes to the next iteration of the loop."
+        }
+      ],
+      "beats": [
+        {
+          "say": "本の番号が三つあります。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "届かなかった本を飛ばし、取り寄せられた本だけを数えたいです。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "一件の失敗で全体を止めずに、最後まで続けるにはどう書きますか。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count-arrivals",
+      "kind": "code",
+      "title": "try を一周ずつ通る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "continue stops statement execution and goes to the next iteration of the loop."
+        }
+      ],
+      "code": [
+        "async function countArrivals(ids: number[]): Promise<number> {",
+        "  let arrivals = 0;",
+        "  for (const id of ids) {",
+        "    try {",
+        "      await findBook(id);",
+        "      arrivals += 1;",
+        "    } catch {",
+        "      continue;",
+        "    }",
+        "  }",
+        "  return arrivals;",
+        "}",
+        "countArrivals([1, 2, 3]).then(console.log); // 2"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "ループの中に try を置き、一周ずつ待ちます。",
+          "focus": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "say": "一周目は本が届くので、一冊と数えます。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ],
+            "tag": {
+              "n0": "計 1 冊"
+            }
+          }
+        },
+        {
+          "say": "二周目は catch に移り、数えずに次へ進みます。",
+          "focus": [
+            7
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "計 1 冊"
+            },
+            "mark": [
+              {
+                "on": "n1",
+                "kind": "cross"
+              }
+            ]
+          }
+        },
+        {
+          "say": "三周目は本が届き、合計二冊を返します。",
+          "focus": [
+            10
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ],
+            "tag": {
+              "n2": "計 2 冊"
+            }
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "rounds"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "次に進む行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "continue stops statement execution and goes to the next iteration of the loop."
+        }
+      ],
+      "code": [
+        "for (const id of [1, 2, 3]) {",
+        "  try {",
+        "    await findBook(id); // 番号 2 だけ失敗",
+        "  } catch {",
+        "    continue;",
+        "  }",
+        "}",
+        "// A: 番号一を再び待つ",
+        "// B: 番号三の本を待つ",
+        "// C: 取り寄せを終える"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "beats": [
+        {
+          "say": "番号二の取り寄せだけが失敗すると、次は何をしますか。",
+          "type": [
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "次に進む行の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "continue stops statement execution and goes to the next iteration of the loop."
+        }
+      ],
+      "code": [
+        "for (const id of [1, 2, 3]) {",
+        "  try {",
+        "    await findBook(id); // 番号 2 だけ失敗",
+        "  } catch {",
+        "    continue;",
+        "  }",
+        "}",
+        "// A: 番号一を再び待つ",
+        "// B: 番号三の本を待つ",
+        "// C: 取り寄せを終える"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            8
+          ],
+          "part": {
+            "line": 8,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A の番号一には戻りません。",
+          "focus": [
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、次の周の番号三を待ちます。",
+          "focus": [
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、失敗した周で全体を止める場合です。",
+          "focus": [
+            9
+          ],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "first-arrival",
+      "kind": "code",
+      "title": "最初に見つけたらその場で返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "continue stops statement execution and goes to the next iteration of the loop."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "async function firstAvailableTitle(ids: number[]): Promise<string> {",
+        "  for (const id of ids) {",
+        "    try {",
+        "      const book = await findBook(id);",
+        "      return book.title;",
+        "    } catch {",
+        "      continue;",
+        "    }",
+        "  }",
+        "  return \"不明\";",
+        "}",
+        "firstAvailableTitle([2, 3, 1]).then(console.log); // 星の本"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一周目は貸出中なので、次の周へ移ります。",
+          "focus": [
+            6
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ],
+            "tag": {
+              "n0": "貸出中"
+            },
+            "mark": [
+              {
+                "on": "n0",
+                "kind": "cross"
+              }
+            ]
+          }
+        },
+        {
+          "say": "星の本が見つかると、その場で題名を返します。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "星の本"
+            }
+          }
+        },
+        {
+          "say": "return で関数が終わり、残りの番号は調べません。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "first"
+      },
+      "reset": true
+    }
+  ]
+}

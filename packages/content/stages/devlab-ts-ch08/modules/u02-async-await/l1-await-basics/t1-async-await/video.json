@@ -1,0 +1,658 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`async function lookupTitle(id: number): Promise<string> { const book = await findBook(id); return book.title; }` で、届いた本の `title` を 1 行ずつ上から読む形で書ける。アロー関数は `const copiesOf = async (id: number): Promise<number> => { … }` と書き、`async` を付け忘れると `TS1308` が出る。",
+    "stuck": "届いた本と、本を受け取る約束の型を取り違える。",
+    "points": [
+      "async を付けた関数の中で await を使い、届いた値を次の行で使います。"
+    ],
+    "leaveOut": [
+      "複数の Promise の待ち方"
+    ]
+  },
+  "summary": [
+    "await で届いた値を受け取ります。",
+    "async 関数は結果を約束に包んで返します。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "分館の本",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "題名と冊数",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "then": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "本の約束",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "題名の約束",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "unwrap": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "本の約束",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "届いた本",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "題名の約束",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "届いた本の題名と冊数",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "The value that the promise was fulfilled with."
+        }
+      ],
+      "beats": [
+        {
+          "say": "分館から本を取り寄せます。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "届いた本の題名や冊数を、次の処理で使いたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "上から順に読める書き方にしたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "届くのを待って、普通の値のように使うにはどう書きますか。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "then",
+      "kind": "code",
+      "title": "then で同じ題名を受け取る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "The value that the promise was fulfilled with."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "Its return value becomes the fulfillment value of the promise returned by then()."
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; copies: number };",
+        "const findBook = (id: number): Promise<Book> =>",
+        "  Promise.resolve({",
+        "    id, title: id === 1 ? \"月の本\" : \"星の本\", copies: id + 2,",
+        "  });",
+        "",
+        "const lookupWithThen = (id: number): Promise<string> =>",
+        "  findBook(id).then((book) => book.title);",
+        "lookupWithThen(1).then(console.log); // 月の本"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "取り寄せの約束が成功すると、関数に本が届きます。",
+          "focus": [
+            7
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "関数が返した題名は、次の約束の中身です。",
+          "focus": [
+            7
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "月の本"
+            }
+          }
+        },
+        {
+          "say": "呼び出した側に、月の本という題名が届きます。",
+          "focus": [
+            8
+          ]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "then"
+      },
+      "reset": true
+    },
+    {
+      "id": "await",
+      "kind": "code",
+      "title": "待って本を受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "この例ではPromiseではない定数を返していますがasync関数はその戻り値をPromiseで包んでいます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "async関数、メソッドの中ではawaitキーワードを使うことができます。"
+        }
+      ],
+      "code": [
+        "const lookupWithThen = (id: number): Promise<string> =>",
+        "  findBook(id).then((book) => book.title);",
+        "",
+        "async function lookupTitle(id: number): Promise<string> {",
+        "  const book = await findBook(id);",
+        "  return book.title;",
+        "}",
+        "lookupTitle(1).then(console.log); // 月の本"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "今度は、本を受け取る行と題名を返す行を分けます。",
+          "focus": [
+            1,
+            4
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "await は、約束が成功したときに中身を受け取ります。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "月の本"
+            }
+          },
+          "term": {
+            "text": "await",
+            "ruby": "あうぇいと",
+            "note": "約束の結果を待つ"
+          }
+        },
+        {
+          "say": "題名を返すと、呼んだ側にはその約束が届きます。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ],
+            "tag": {
+              "n2": "月の本"
+            }
+          }
+        },
+        {
+          "say": "await を使う関数に async を付けます。",
+          "focus": [
+            3
+          ],
+          "term": {
+            "text": "async",
+            "ruby": "えいしんく",
+            "note": "約束を返す関数に付ける"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "unwrap"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "返す型を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "この例ではPromiseではない定数を返していますがasync関数はその戻り値をPromiseで包んでいます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        }
+      ],
+      "code": [
+        "async function lookupTitle(id: number) {",
+        "  const book = await findBook(id);",
+        "  return book.title;",
+        "}",
+        "// A: string",
+        "// B: Promise<string>",
+        "// C: Promise<Book>"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "beats": [
+        {
+          "say": "この関数の戻り値に付ける型は、どれでしょうか。",
+          "type": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "返す型を選ぶの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "この例ではPromiseではない定数を返していますがasync関数はその戻り値をPromiseで包んでいます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        }
+      ],
+      "code": [
+        "async function lookupTitle(id: number) {",
+        "  const book = await findBook(id);",
+        "  return book.title;",
+        "}",
+        "// A: string",
+        "// B: Promise<string>",
+        "// C: Promise<Book>"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            5
+          ],
+          "part": {
+            "line": 5,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A は、約束の中に入る題名の型です。",
+          "focus": [
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、題名を包んだ約束の型です。",
+          "focus": [
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、本そのものを包んだ約束の型です。",
+          "focus": [
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "return-type",
+      "kind": "code",
+      "title": "戻り値に書くのは約束の型",
+      "sources": [
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"The return type of an async function or method must be the global Promise<T> type. Did you mean to write 'Promise<{0}>'?\": { \"category\": \"Error\", \"code\": 1064"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "この例ではPromiseではない定数を返していますがasync関数はその戻り値をPromiseで包んでいます。"
+        }
+      ],
+      "code": [
+        "async function lookupTitle(id: number): string {",
+        "  const book = await findBook(id);",
+        "  return book.title;",
+        "}",
+        "// TS1064:",
+        "// The return type of an async function or method must be",
+        "// the global Promise<T> type. Did you mean to write 'Promise<string>'?"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "beats": [
+        {
+          "say": "戻り値を string と書くと、型の診断が出ます。",
+          "focus": [
+            0
+          ],
+          "mark": [
+            {
+              "line": 0,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "診断は TS1064 です。",
+          "type": [
+            4,
+            5,
+            6
+          ],
+          "focus": [
+            0
+          ],
+          "speech": "診断はティーエス、せんろくじゅうよんです。"
+        },
+        {
+          "say": "Promise の中に string を書きます。",
+          "focus": [
+            0
+          ],
+          "part": {
+            "line": 0,
+            "text": "string"
+          }
+        }
+      ],
+      "role": "note"
+    },
+    {
+      "id": "arrow-error",
+      "kind": "code",
+      "title": "async を忘れたとき",
+      "sources": [
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"'await' expressions are only allowed within async functions and at the top levels of modules.\": { \"category\": \"Error\", \"code\": 1308"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "関数、メソッドの前にasyncキーワードをつけると、たとえその関数内でPromiseが返されていなくても、戻り値の型をPromiseで包んで返します。async関数、メソッドの中ではawaitキーワードを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "const fetchAsync = async (): Promise<number> => {"
+        }
+      ],
+      "code": [
+        "const copiesOf = (id: number) => {",
+        "  const book = await findBook(id);",
+        "  return book.copies;",
+        "};",
+        "// TS1308:",
+        "// 'await' expressions are only allowed within async functions",
+        "// and at the top levels of modules."
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "beats": [
+        {
+          "say": "このアロー関数の await に、型の診断が出ます。",
+          "focus": [
+            1
+          ],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "診断は TS1308 です。",
+          "type": [
+            4,
+            5,
+            6
+          ],
+          "focus": [
+            1
+          ],
+          "speech": "診断はティーエス、せんさんびゃくはちです。"
+        },
+        {
+          "say": "引数の丸かっこの前に、async を足します。",
+          "focus": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrow-fixed",
+      "kind": "code",
+      "title": "冊数を待って返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "関数、メソッドの前にasyncキーワードをつけると、たとえその関数内でPromiseが返されていなくても、戻り値の型をPromiseで包んで返します。async関数、メソッドの中ではawaitキーワードを使うことができます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "const fetchAsync = async (): Promise<number> => {"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        }
+      ],
+      "code": [
+        "const copiesOf = async (id: number): Promise<number> => {",
+        "  const book = await findBook(id);",
+        "  return book.copies;",
+        "};",
+        "copiesOf(1).then(console.log); // 3"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "async を付ける位置は、引数の前です。",
+          "focus": [
+            0
+          ]
+        },
+        {
+          "say": "本を待ってから、届いた本の冊数を返します。",
+          "focus": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "呼び出した側は、約束から三冊を受け取ります。",
+          "focus": [
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}

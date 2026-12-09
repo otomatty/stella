@@ -1,0 +1,441 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`for` の中の `try`・`catch` で、失敗した手続きで `break` し、それまでに成功した結果の配列だけを返せる。",
+    "stuck": "失敗時に次の周へ進むと、止めたいはずの次の手続きも動く。",
+    "points": [
+      "順に待つ途中で失敗したら break し、すでに成功した結果だけを返します。"
+    ],
+    "leaveOut": [
+      "全部を同時に始めた場合の取り消し"
+    ]
+  },
+  "summary": [
+    "成功した結果だけを配列に足します。",
+    "失敗した周で抜けて、ループの外から配列を返します。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "三つの手続き",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "完了した手続き",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "stop": {
+      "cols": 2,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "取り置き完了",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "印刷で失敗",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "発送は未実行",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        },
+        {
+          "id": "n3",
+          "label": "結果を返す",
+          "icon": "check",
+          "at": [
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "失敗したところまでの記録",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "break stops statement execution and goes to the first statement after the loop."
+        }
+      ],
+      "beats": [
+        {
+          "say": "本を取り置き、貸出票を印刷し、発送します。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "失敗したらそこで止め、終えた分だけを記録したいです。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "失敗したところで止め、それまでの結果を返すにはどう書きますか。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prepare",
+      "kind": "code",
+      "title": "三つの手続きを呼ばずに用意する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-resolve-20261208",
+          "quote": "otherwise the returned promise will be fulfilled with the value."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-reject-20261208",
+          "quote": "A Promise that is rejected with the given reason."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all accepts an iterable of promises, so if you are using it to run several async functions concurrently, you need to call the async functions and use the returned promises."
+        }
+      ],
+      "code": [
+        "const steps: (() => Promise<string>)[] = [",
+        "  () => Promise.resolve(\"取置き済み\"),",
+        "  () => Promise.reject(new Error(\"印刷機の故障\")),",
+        "  () => {",
+        "    console.log(\"発送を開始\");",
+        "    return Promise.resolve(\"発送済み\");",
+        "  },",
+        "];"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "取り置きは成功し、印刷は失敗する手続きにします。",
+          "focus": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "発送が始まれば、開始の記録が出ます。",
+          "focus": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "kind": "code",
+      "title": "失敗した周で break する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "break stops statement execution and goes to the first statement after the loop."
+        }
+      ],
+      "code": [
+        "async function completedSteps(): Promise<string[]> {",
+        "  const results: string[] = [];",
+        "  for (const step of steps) {",
+        "    try {",
+        "      results.push(await step());",
+        "    } catch {",
+        "      break;",
+        "    }",
+        "  }",
+        "  return results;",
+        "}",
+        "completedSteps().then(console.log); // [\"取置き済み\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一周目は成功し、取り置き済みを配列に足します。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ],
+            "tag": {
+              "n0": "取置き済み"
+            }
+          }
+        },
+        {
+          "say": "二周目は待つ行で失敗し、配列に足さず catch に移ります。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "印刷失敗"
+            },
+            "mark": [
+              {
+                "on": "n1",
+                "kind": "cross"
+              }
+            ]
+          }
+        },
+        {
+          "say": "break でループを抜けるので、発送は呼ばれません。",
+          "focus": [
+            6
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ],
+            "mark": [
+              {
+                "on": "n2",
+                "kind": "cross"
+              }
+            ]
+          }
+        },
+        {
+          "say": "ループの外で、たまった配列を返します。",
+          "focus": [
+            9
+          ],
+          "figure": {
+            "show": [
+              "n3"
+            ],
+            "pulse": [
+              "n3"
+            ],
+            "tag": {
+              "n3": "取置き済み"
+            }
+          }
+        },
+        {
+          "say": "出力には、取り置き済みだけが残ります。",
+          "focus": [
+            11
+          ]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "stop"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "最初の失敗のあと",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "break stops statement execution and goes to the first statement after the loop."
+        }
+      ],
+      "code": [
+        "try {",
+        "  results.push(await step());",
+        "} catch {",
+        "  break;",
+        "}",
+        "// A: 取り置きの結果だけ",
+        "// B: 取り置きと発送の結果",
+        "// C: 結果は空の配列"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "beats": [
+        {
+          "say": "取り置きが成功し、印刷が失敗したときの結果はどれですか。",
+          "type": [
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "最初の失敗のあとの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block. If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "break stops statement execution and goes to the first statement after the loop."
+        }
+      ],
+      "code": [
+        "try {",
+        "  results.push(await step());",
+        "} catch {",
+        "  break;",
+        "}",
+        "// A: 取り置きの結果だけ",
+        "// B: 取り置きと発送の結果",
+        "// C: 結果は空の配列"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [
+            5
+          ],
+          "part": {
+            "line": 5,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、失敗する前に足した一件です。",
+          "focus": [
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B の発送は、ループを抜けるため呼びません。",
+          "focus": [
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C の空の配列は、最初の一件も失敗した場合です。",
+          "focus": [
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    }
+  ]
+}

@@ -22,86 +22,107 @@
   "problems": [
     {
       "id": "q02-01-get-age",
+      "after": "2-1-1",
       "title": "fetchUser で取得して、年齢を返す"
     },
     {
       "id": "q02-02-get-name",
+      "after": "2-1-1",
       "title": "取得して、名前を返す"
     },
     {
       "id": "q02-03-is-adult",
+      "after": "2-1-1",
       "title": "取得して、20歳以上なら true"
     },
     {
       "id": "q02-04-greet-user",
+      "after": "2-1-1",
       "title": "取得して、\"こんにちは、山田さん\" の形のあいさつを返す"
     },
     {
       "id": "q02-05-name-length",
+      "after": "2-1-1",
       "title": "async のアロー関数で書く"
     },
     {
       "id": "q02-06-age-after",
+      "after": "2-1-1",
       "title": "取得して、years 年後の年齢を返す"
     },
     {
       "id": "q02-07-sum-ages",
+      "after": "2-1-2",
       "title": "a と b のユーザーを、順番に await して取得し、年齢の合計を返す"
     },
     {
       "id": "q02-08-sum-ages-at-once",
+      "after": "2-1-3",
       "title": "a と b のユーザーの取得を一度に始め、Promise.all と await で待って、年齢の合計を返す"
     },
     {
       "id": "q02-09-names-in-order",
+      "after": "2-1-2",
       "title": "ids のユーザーを for...of と await で1人ずつ順番に取得し、名前の配列を返す"
     },
     {
       "id": "q02-10-names-at-once",
+      "after": "2-1-3",
       "title": "ids のユーザーの取得を map で一度に始め、Promise.all で待って、名前の配列を返す"
     },
     {
       "id": "q02-11-oldest-name",
+      "after": "2-1-3",
       "title": "ids のユーザーを同時に取得し、いちばん年上の人の名前を返す"
     },
     {
       "id": "q02-12-average-age",
+      "after": "2-1-3",
       "title": "ids のユーザーを同時に取得し、年齢の平均を返す"
     },
     {
       "id": "q02-13-safe-name",
+      "after": "2-2-1",
       "title": "try・catch で、取得できれば名前、失敗したら \"不明\" を返す"
     },
     {
       "id": "q02-14-user-exists",
+      "after": "2-2-1",
       "title": "取得できれば true、失敗したら false を返す"
     },
     {
       "id": "q02-15-count-found",
+      "after": "2-2-2",
       "title": "ids のユーザーを順番に取得し、取得できた人数を返す"
     },
     {
       "id": "q02-16-first-adult",
+      "after": "2-2-2",
       "title": "ids のユーザーを順番に取得し、最初に見つかった20歳以上の人の名前を返す"
     },
     {
       "id": "q02-17-wait-and-return",
+      "after": "2-1-2",
       "title": "wait を await で待ってから、value を返す"
     },
     {
       "id": "q02-18-run-in-order",
+      "after": "2-3-1",
       "title": "tasksを前から1つずつ呼び、前の task が終わってから次を呼ぶ"
     },
     {
       "id": "q02-19-run-at-once",
+      "after": "2-3-1",
       "title": "tasks をすべて一度に呼び、Promise.all で待って、結果の配列を返す"
     },
     {
       "id": "q02-20-until-failure",
+      "after": "2-3-2",
       "title": "tasks を前から順番に呼び、失敗したらそこで止めて、それまでに成功した結果の配列を返す"
     },
     {
       "id": "q02-async-await",
+      "after": "2-3-2",
       "title": "async と await（応用問題）"
     }
   ],
