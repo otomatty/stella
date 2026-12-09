@@ -345,6 +345,25 @@ describe("本 API", () => {
     expect(Date.parse(summary.lastOpenedAt)).toBeGreaterThan(1000);
   });
 
+  it("古い要求の閲覧が、新しい last_opened_at を戻さない", async () => {
+    const { path, chapters } = await createBook();
+    const chapterPath = `${path}/chapters/${chapters[0].id}`;
+    expect((await send(chapterPath)).status).toBe(200);
+    // いまより先の時刻が記録済み (新しい閲覧が先に確定した状態)。
+    const future = Date.now() + 60_000;
+    database.sqlite.exec(`UPDATE book_chapter_progress SET last_opened_at = ${future}`);
+    expect((await send(chapterPath)).status).toBe(200);
+    expect(
+      database.sqlite.prepare("SELECT last_opened_at FROM book_chapter_progress").get(),
+    ).toEqual({ last_opened_at: future });
+    // 既存が NULL でも更新できる。
+    database.sqlite.exec("UPDATE book_chapter_progress SET last_opened_at = NULL");
+    expect((await send(chapterPath)).status).toBe(200);
+    expect(
+      database.sqlite.prepare("SELECT last_opened_at FROM book_chapter_progress").get(),
+    ).toEqual({ last_opened_at: expect.any(Number) });
+  });
+
   it("章の前後は章順で返し、本の続きは最初の未合格の章を返す", async () => {
     const { path, chapters } = await createBook();
     const first = await json<BookChapterView>(await send(`${path}/chapters/${chapters[0].id}`));

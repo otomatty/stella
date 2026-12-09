@@ -206,7 +206,7 @@ adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
   const content = { title, summary, tags, keyPoints, body, questions, contentHash };
   const now = new Date();
   const [previous] = await db
-    .select({ questions: articles.questions, revision: articles.revision })
+    .select({ id: articles.id, questions: articles.questions, revision: articles.revision })
     .from(articles)
     .where(eq(articles.packageId, pkg.id));
   const saveArticle = db
@@ -217,7 +217,10 @@ adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
       set: { ...content, revision: sql`${articles.revision} + 1`, updatedAt: now },
       // 差分を読んだ版が今も現行のときだけ上書きする。新規 (読んだときは行が無い) なのに
       // 先に別の取り込みが作っていた場合も上書きしない (戻りが空になり 409)。
-      setWhere: previous ? eq(articles.revision, previous.revision) : sql`0`,
+      // 削除して同じ packageId で作り直された別の記事 (id が違う) も上書きしない。
+      setWhere: previous
+        ? and(eq(articles.id, previous.id), eq(articles.revision, previous.revision))
+        : sql`0`,
     })
     .returning({ id: articles.id, revision: articles.revision });
   // 問題文・選択肢・正解が変わった問題と、消えた問題の復習カードは、記事の更新と同じ batch で
@@ -239,7 +242,11 @@ adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
             .select({ one: sql`1` })
             .from(articles)
             .where(
-              and(eq(articles.packageId, pkg.id), eq(articles.revision, previous?.revision ?? 0)),
+              and(
+                eq(articles.packageId, pkg.id),
+                eq(articles.id, previous?.id ?? ""),
+                eq(articles.revision, previous?.revision ?? 0),
+              ),
             ),
         ),
       ),

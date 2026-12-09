@@ -8,12 +8,14 @@ import type {
   SrsTrainingQuestions,
   SrsTrainingSummary,
 } from "@stella/shared/srs/types";
+import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { type Db, getDb } from "../db/client.js";
+import { reviewCards } from "../db/schema.js";
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
-import { buildReadingCardStatements, loadReadingCards } from "../lib/srs-cards.js";
+import { answerCard, buildReadingCardStatements, loadReadingCards } from "../lib/srs-cards.js";
 import { loadQuestions } from "../lib/srs-queries.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
@@ -674,7 +676,7 @@ describe("本と記事の復習カード", () => {
     );
     for (const key of ["q1", "q2", "q3", "q4"]) card(`card-${key}`, { article: imported.id }, key);
     changeAfterRead(
-      /^select "questions", "revision" from "articles"/,
+      /^select "id", "questions", "revision" from "articles"/,
       "UPDATE articles SET revision = revision + 1",
     );
     const next = {
@@ -694,6 +696,34 @@ describe("本と記事の復習カード", () => {
       { id: "card-q3" },
       { id: "card-q4" },
     ]);
+  });
+
+  it("読んだあとに記事が別の id で作り直されていたら、記事もカードも変えず 409 にする", async () => {
+    const pkg: ArticlePackage = {
+      format: "stella-article",
+      version: 1,
+      id: "a111b03f-0b32-41f0-ac3c-fba07eec5502",
+      title: "資料を整理する",
+      summary: "要約",
+      keyPoints: ["1", "2", "3"],
+      body: "本文",
+      tags: [],
+      questions: ["q1", "q2", "q3", "q4"].map((id) => question(id)),
+    };
+    const imported = await json<{ id: string }>(
+      await send("/api/admin/articles/import", "POST", pkg, "admin"),
+    );
+    for (const key of ["q1", "q2", "q3", "q4"]) card(`card-${key}`, { article: imported.id }, key);
+    changeAfterRead(
+      /^select "id", "questions", "revision" from "articles"/,
+      "PRAGMA foreign_keys = OFF; UPDATE articles SET id = 'recreated'",
+    );
+    const next = { ...pkg, body: "別の本文", questions: pkg.questions.slice(0, 3) };
+    expect((await send("/api/admin/articles/import", "POST", next, "admin")).status).toBe(409);
+    expect(sql().prepare("SELECT id, body FROM articles").all()).toEqual([
+      { id: "recreated", body: "本文" },
+    ]);
+    expect(sql().prepare("SELECT count(*) AS n FROM review_cards").get()).toEqual({ n: 4 });
   });
 
   it("取り込みの差分を取った版が現行でなくなっていたら、本を保存せず 409 にする", async () => {
@@ -724,7 +754,7 @@ describe("本と記事の復習カード", () => {
     for (const key of ["q1", "q2", "q3", "q4"])
       card(`card-${key}`, { chapter: chapterRow.id }, key);
     changeAfterRead(
-      /^select "revision" from "books"/,
+      /^select "id", "revision" from "books"/,
       // 別の取り込みが同じ旧版から先に確定した状態 (更新時刻が同じミリ秒でも、印が違えば後の取り込みは効かない)。
       "UPDATE books SET revision = revision + 1, import_token = 'other-import'",
     );
@@ -741,6 +771,81 @@ describe("本と記事の復習カード", () => {
       { id: "card-q3" },
       { id: "card-q4" },
     ]);
+  });
+
+  it("読んだあとに本が別の id で作り直されていたら、本・章・カードを変えず 409 にする", async () => {
+    const pkg = {
+      format: "stella-book",
+      version: 2,
+      id: "836389b4-3055-413f-b95f-af2d146590ae",
+      title: "架空の本",
+      authors: ["著者"],
+      isbn: null,
+      edition: null,
+      chapters: [
+        {
+          id: "ch-1",
+          title: "ch-1",
+          pages: null,
+          keyPoints: ["1", "2", "3"],
+          summary: "要約",
+          questions: ["q1", "q2", "q3", "q4"].map((q) => ({ ...question(q), page: "5" })),
+        },
+      ],
+    } as unknown as BookPackage;
+    expect((await send("/api/books/import", "POST", pkg)).status).toBe(201);
+    const [chapterRow] = sql().prepare("SELECT id FROM book_chapters").all() as { id: string }[];
+    for (const key of ["q1", "q2", "q3", "q4"])
+      card(`card-${key}`, { chapter: chapterRow.id }, key);
+    changeAfterRead(
+      /^select "id", "revision" from "books"/,
+      "PRAGMA foreign_keys = OFF; UPDATE books SET id = 'recreated'",
+    );
+    const next = JSON.parse(JSON.stringify(pkg)) as BookPackage;
+    next.chapters[0].questions[1] = { ...next.chapters[0].questions[1], prompt: "変更" };
+    expect((await send("/api/books/import", "POST", next)).status).toBe(409);
+    expect(sql().prepare("SELECT id, title FROM books").all()).toEqual([
+      { id: "recreated", title: "架空の本" },
+    ]);
+    expect(
+      JSON.parse(String(sql().prepare("SELECT questions FROM book_chapters").get()?.questions))[1]
+        .prompt,
+    ).toBe("問題 q2");
+    expect(sql().prepare("SELECT count(*) AS n FROM review_cards").get()).toEqual({ n: 4 });
+  });
+
+  it("読んだあとにカードが消えていたら、古い状態で作り直さない", async () => {
+    article("a1", [question("q1")]);
+    card("card-q1", { article: "a1" }, "q1");
+    const source = { kind: "article", articleId: "a1" } as const;
+    const existing = await loadReadingCards(db, "learner", source, ["q1"]);
+    sql().prepare("DELETE FROM review_cards").run();
+    await db.batch(
+      buildReadingCardStatements(
+        db,
+        "learner",
+        source,
+        HASH,
+        "att",
+        [{ questionKey: "q1", correct: true }],
+        existing,
+        new Date(),
+      ) as never,
+    );
+    expect(cards()).toEqual([]);
+  });
+
+  it("今日の復習の解答は、読んだあとに同じ時刻で lapses だけ増えたカードを変えず retry にする", async () => {
+    article("a1", [question("q1")]);
+    card("card-q1", { article: "a1" }, "q1");
+    // 読んだ状態 (復習側が持つ古い状態)。そのあと同じ時刻で本・記事の誤答が lapses だけ進める。
+    const [read] = await db.select().from(reviewCards).where(eq(reviewCards.id, "card-q1"));
+    sql().prepare("UPDATE review_cards SET lapses = lapses + 1 WHERE id = 'card-q1'").run();
+    const before = sql().prepare("SELECT * FROM review_cards WHERE id = 'card-q1'").get();
+    const result = await answerCard(db, read, true, new Date(evening), "daily");
+    expect(result.counted).toBe(false);
+    expect(sql().prepare("SELECT * FROM review_cards WHERE id = 'card-q1'").get()).toEqual(before);
+    expect(sql().prepare("SELECT source FROM review_logs").all()).toEqual([{ source: "retry" }]);
   });
 
   it("loadQuestions は公開中の記事と「復習に入れる」オンの本の問題だけを引く", async () => {

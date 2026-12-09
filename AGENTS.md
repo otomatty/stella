@@ -47,7 +47,7 @@ bun run dev        # Vite on :5173 — requires apps/web/.env.local with VITE_SE
 
 **本 (段階 2):** `profiles.books_enabled` (既定オフ) がオンの本人だけが `/api/books/*` で取り込み・章の閲覧・採点を行う。オフでも `capabilities` は返す。
 migration 0119 は `books`・`book_chapters` (問題と選択肢は JSON)・`book_chapter_progress`・`book_quiz_attempts` を追加する。復習カードの共通化 (段階 3、migration 0121。本と記事の問題を「今日の復習」「特訓」に混ぜる。出題 ID は `card:<カード ID>`。今日の復習の各回、本と記事を合わせて 4 問まで。ステージの問題が足りない回は超えて埋める。夜の解き直しは枠の外。特訓の出題には読書の枠は無く、最大 20 問) を実装した。詳細は `docs/reading-review.md`。段階 4 (migration 0122 で `book_chapter_progress.last_opened_at` を足し、0123 で `books.import_token` (取り込みごとの一意な印。本の取り込みの競合判定に使う) を足す。章を開くたびに更新し、「本の続き」が使う) は、記事を初めて公開したときの `article_published` 通知、章・記事のクイズに初めて合格した受験の日別学習ログ (`study_activity` と `study_activity_hours` の `completed_lessons`)、XP (本・記事の合格 30、読了した本 100)、ホームの「本の続き」を実装した。
-管理者は `POST /api/admin/users/books` で利用設定を切り替える。ユーザー詳細には利用設定だけを返し、本の中身や冊数は出さない。仕様は `docs/books.md`。記事との共通設計 (復習カードの共通化と記事の仕様) は `docs/reading-review.md`。
+管理者は `POST /api/admin/users/books` で利用設定を切り替える。ユーザー詳細には利用設定だけを返し、本の中身や冊数は出さない。管理者に見せる XP の合計とレベルは読了した本の分を除く (合計から冊数を逆算させない。`withoutBookXp`)。仕様は `docs/books.md`。記事との共通設計 (復習カードの共通化と記事の仕様) は `docs/reading-review.md`。
 
 **発見教材 (Discovery、廃止、2026-12):** 画面 (`/discovery`、受講者ホームの「発見教材」)・API (`/api/discovery`・`/api/cms/discovery`・`POST /api/review-desk/task-board/discovery`)・XP の加算 (1 件 30 XP) は削除した。D1 の `discovery_requests`・`discovery_materials`・`discovery_attempts` は migration 0113 で落とす。本番の計測 (2026-12-04、読み取りのみ) では `discovery_requests` 7 行・`discovery_materials` 0 行・`discovery_attempts` 0 行だった。旧 URL `/discovery` はホームへ送る。監査ログの旧 action (`discovery_generate`・`discovery_material_edit`・`discovery_review`) のラベルは `DEPRECATED_LABELS` に残す。
 

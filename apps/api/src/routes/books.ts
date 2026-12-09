@@ -310,7 +310,7 @@ async function saveImport(db: Db, userId: string, book: BookPackage, chapters: I
   const ownerPackage = and(eq(books.ownerId, userId), eq(books.packageId, book.id));
   // 差分を読む。読んだ版 (revision) が今も現行のときだけ、この取り込みの書き込みをすべて効かせる。
   const [[before], previous] = await db.batch([
-    db.select({ revision: books.revision }).from(books).where(ownerPackage),
+    db.select({ id: books.id, revision: books.revision }).from(books).where(ownerPackage),
     db
       .select({
         key: bookChapters.key,
@@ -335,7 +335,10 @@ async function saveImport(db: Db, userId: string, book: BookPackage, chapters: I
       set: { ...details, importToken, revision: sql`${books.revision} + 1`, updatedAt: now },
       // 読んだ版が今も現行のときだけ上書きする。新規 (読んだときは行が無い) なのに
       // 先に別の取り込みが作っていた場合も上書きしない (戻りが空になり 409)。
-      setWhere: before ? eq(books.revision, before.revision) : sql`0`,
+      // 読んだあとに消されて別の id で作り直された本も上書きしない。読んだ本が消えていた
+      // (行が無い) ときは INSERT が新しい本を作る。章もカードも消えているので、古い差分で
+      // 消すカードは無い。
+      setWhere: before ? and(eq(books.id, before.id), eq(books.revision, before.revision)) : sql`0`,
     })
     .returning({ id: books.id, revision: books.revision });
   // 後続の文は、先頭の saveBook がこの取り込みで本の行を書いたとき (行の取り込みの印が
@@ -516,7 +519,8 @@ booksRoute.get(CHAPTER_PATH, async (c) => {
         // opened_at は初回だけ、last_opened_at は開くたびに更新する (「本の続き」が使う)。
         set: {
           openedAt: sql`coalesce(${bookChapterProgress.openedAt}, excluded.opened_at)`,
-          lastOpenedAt: sql`excluded.last_opened_at`,
+          // 古い要求が新しい閲覧時刻を戻さない。
+          lastOpenedAt: sql`max(coalesce(${bookChapterProgress.lastOpenedAt}, 0), excluded.last_opened_at)`,
         },
       }),
     db

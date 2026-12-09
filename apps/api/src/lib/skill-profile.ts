@@ -39,15 +39,23 @@ export function skillProfileView(
 }
 
 /**
- * 管理者のユーザー詳細向け。本の中身や冊数は管理者に出さないので、
- * 読了した本の数とその XP を落とす (合計 `total` には含まれる)。
+ * 管理者向けの XP。本の中身や冊数は管理者に出さないので、読了した本の分を
+ * 合計から除く (合計から冊数を逆算させない)。合計とレベルはこの値から作る。
+ */
+export function withoutBookXp(xp: XpBreakdown): XpBreakdown {
+  return { ...xp, total: xp.total - xp.fromBooks, completedBooks: 0, fromBooks: 0 };
+}
+
+/**
+ * 管理者のユーザー詳細向け。読了した本の数とその XP を落とし、
+ * 合計とレベルも読了の分を除いた XP から作る。
  */
 export function adminSkillProfileView(
   xp: XpBreakdown,
   streak: { current: number; longest: number; today: string },
   now = new Date(),
 ) {
-  const view = skillProfileView(xp, streak, now);
+  const view = skillProfileView(withoutBookXp(xp), streak, now);
   const { completed_books: _books, from_books: _fromBooks, ...adminXp } = view.xp;
   return { ...view, xp: adminXp };
 }

@@ -218,7 +218,7 @@ export function buildReadingCardStatements(
   const book = source.kind === "book";
   const sourceColumn = book ? reviewCards.bookChapterId : reviewCards.articleId;
   const sourceId = book ? source.chapterId : source.articleId;
-  const target = book
+  const base = book
     ? sql`${bookChapters} where ${bookChapters.id} = ${sourceId} and ${bookChapters.contentHash} = ${contentHash}
         and exists (select 1 from ${bookQuizAttempts} a where a.id = ${attemptId})`
     : sql`${articles} where ${articles.id} = ${sourceId} and ${articles.contentHash} = ${contentHash}
@@ -226,6 +226,11 @@ export function buildReadingCardStatements(
 
   return outcomes.map((o) => {
     const prev = existing.get(o.questionKey) ?? null;
+    // 読んだときにカードがあったのに、取り込み直しで消えて版だけ元に戻った場合は、
+    // 古い学習状態で作り直さない (そのカードが今もあるときだけ書く)。
+    const target = prev
+      ? sql`${base} and exists (select 1 from ${reviewCards} c where c.id = ${prev.id})`
+      : base;
     const { changes } = nextCard(prev, o.correct, at);
     const time = (date: Date | null) => date?.getTime() ?? null;
     return (
@@ -304,6 +309,9 @@ export async function answerCard(
       source,
       and(
         eq(reviewCards.lastReviewedAt, card.lastReviewedAt),
+        // 本・記事のクイズの誤答が同じ時刻で先に確定した場合も見分ける。
+        eq(reviewCards.reps, card.reps),
+        eq(reviewCards.lapses, card.lapses),
         notExists(countedAnswersOn(db, toStudyDate(at))),
       ),
     ),

@@ -31,7 +31,12 @@ import {
 import { mentorMemoView } from "./mentor-memo.js";
 import { loadPendingHumanReviewsByUser } from "./review-desk.js";
 import { loadSkillProfileCountsByUser } from "./skill-map-data.js";
-import { adminSkillProfileView, skillProfileLevel, STREAK_LOOKBACK_DAYS } from "./skill-profile.js";
+import {
+  adminSkillProfileView,
+  skillProfileLevel,
+  STREAK_LOOKBACK_DAYS,
+  withoutBookXp,
+} from "./skill-profile.js";
 import { loadRecentStumbleConcerns } from "./stumble-alerts.js";
 import { stageTaskState, taskCountsByUserStage } from "./task-completion.js";
 import type { ProblemHashCache } from "./task-problem-hashes.js";
@@ -300,7 +305,9 @@ async function loadUserSummaries(db: Db, users: readonly Profile[], now: Date) {
       passedQuizzes: 0,
       ...counts.get(user.id),
     });
-    const { next_level_at: _nextLevelAt, ...level } = skillProfileLevel(xp);
+    // 読了した本の XP は合計から除く (合計から冊数を逆算させない)。
+    const adminXp = withoutBookXp(xp);
+    const { next_level_at: _nextLevelAt, ...level } = skillProfileLevel(adminXp);
     const userStages = stagesByUser.get(user.id) ?? [];
     const inProgress = userStages.filter((stage) => stage.view.status === "in_progress");
     // 受講登録は登録日時の昇順。活動がまだなければ最後に登録した受講中のステージを使う。
@@ -335,7 +342,7 @@ async function loadUserSummaries(db: Db, users: readonly Profile[], now: Date) {
     return {
       card: {
         user_id: user.id,
-        level: { ...level, xp_total: xp.total },
+        level: { ...level, xp_total: adminXp.total },
         current_stage: current
           ? {
               stage_id: current.view.stage_id,
