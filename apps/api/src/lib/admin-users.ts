@@ -31,7 +31,7 @@ import {
 import { mentorMemoView } from "./mentor-memo.js";
 import { loadPendingHumanReviewsByUser } from "./review-desk.js";
 import { loadSkillProfileCountsByUser } from "./skill-map-data.js";
-import { skillProfileLevel, skillProfileView, STREAK_LOOKBACK_DAYS } from "./skill-profile.js";
+import { adminSkillProfileView, skillProfileLevel, STREAK_LOOKBACK_DAYS } from "./skill-profile.js";
 import { loadRecentStumbleConcerns } from "./stumble-alerts.js";
 import { stageTaskState, taskCountsByUserStage } from "./task-completion.js";
 import type { ProblemHashCache } from "./task-problem-hashes.js";
@@ -350,7 +350,7 @@ async function loadUserSummaries(db: Db, users: readonly Profile[], now: Date) {
         stumble_signals: stumbleSignals,
         status,
       },
-      level: skillProfileView(xp, { ...streak, today }, now),
+      level: adminSkillProfileView(xp, { ...streak, today }, now),
       streak,
       activeDays84: studyDays.filter((day) => day.date >= from84).length,
       stages: userStages.map((stage) => stage.view),

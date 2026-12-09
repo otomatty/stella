@@ -210,7 +210,7 @@ migration 0121 は、記事の復習カードの追加と一緒に行いまし�
 | ミッション「復習を 5 問解く」(10 pt) | 本の問題の復習も数える | なし (`review_logs` を数えているため) |
 | 特訓 | 本の問題の誤答も特訓に入る | なし |
 | ミッション「レッスンを 1 つ完了する」(10 pt)・連続学習 | 章のクイズに初めて合格したとき、日別・時間帯別の学習ログ (`study_activity.completed_lessons`、`study_activity_hours`) に 1 件足す (実装済み。記事のクイズも同じ) | API で加算 (`buildFirstPassStudyActivity`) |
-| ホームの「次にやること」 | 「そのあと」の一覧に「本の続き: 〈書名〉 第 3 章」を 1 行出す。主ボタンは今までどおり研修の続きが持つ。出すのは利用設定がオンの人で、読了していない本のうち最後に開いた・合格した 1 冊 (`GET /api/books/mine` の `lastOpenedAt`・`nextChapterNumber`)。ほかの手順が無い日は出さない (実装済み) | `apps/web/src/lib/home-guide.ts` |
+| ホームの「次にやること」 | 「そのあと」の一覧に「本の続き: 〈書名〉 第 3 章」を 1 行出す。主ボタンは今までどおり研修の続きが持つ。出すのは利用設定がオンの人で、読了していない本のうち最後に開いた・合格した 1 冊 (`GET /api/books/mine` の `lastOpenedAt`・`nextChapterNumber`)。`lastOpenedAt` は章を開き直した日時 (`book_chapter_progress.last_opened_at`、migration 0122。`opened_at` は初回のまま) と初回の閲覧・合格のうち最も新しいもの。古い API の応答 (どちらも無い) でも出し、章番号が無ければ番号を省く。ほかの手順が無い日は出さない (実装済み) | `apps/web/src/lib/home-guide.ts` |
 | 読了 | ポイントは付けない。章のクイズの合格を 30 XP、読了 (全章の合格) を 100 XP に数え、本のカードに「読了」の印を出す ([7.1 節](#71-読了のポイント-2026-12-06-オーナー決定)) | XP の式 (`packages/shared/src/skill-map/xp.ts`) に本の件数を足す (実装済み。記事のクイズの合格も 30 XP に数える) |
 | スキルツリー | 盤面には出さない | 後の段階で検討 |
 

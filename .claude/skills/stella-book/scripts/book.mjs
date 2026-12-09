@@ -1,5 +1,5 @@
 // 生成したファイルです。手で直さず、bun run book:bundle で作り直してください。
-// source-hash: 4530e50fe57462059dd14e315d449914171f2a5cd7abd44f74c350b1e56b251d
+// source-hash: 3074abfcb8668060f4bbd0a2cb41bc09cebfa58496084aaf54b1ccd4d5f05582
 // packages/shared/scripts/book-package-cli.ts
 import { dirname as dirname2, join as join2, resolve as resolve2 } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,7 +31,7 @@ function fenceOpening(line) {
 }
 function closeOpenFence(text) {
   let fence;
-  for (const line of text.split(/\r?\n/)) {
+  for (const line of text.split(/\r\n?|\n/)) {
     const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
     if (fence) {
       if (marker?.[1].startsWith(fence) && !marker[2].trim())

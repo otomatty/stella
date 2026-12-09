@@ -2476,6 +2476,8 @@ export const bookChapterProgress = sqliteTable(
     openedAt: ts("opened_at"),
     passedAt: ts("passed_at"),
     bestScore: integer("best_score"),
+    /** 章を開くたびに更新する (opened_at は初回のまま)。migration 0122 で追加。列の位置は最後。 */
+    lastOpenedAt: ts("last_opened_at"),
   },
   (t) => [
     primaryKey({ columns: [t.chapterId, t.userId] }),

@@ -97,7 +97,10 @@ export interface AdminUserDetailData {
     vscode_connected_at: string | null;
     last_login_at: string | null;
   };
-  level: SkillProfileMine;
+  /** 本の中身や冊数は管理者に出さないので、読了した本の項目は無い。 */
+  level: Omit<SkillProfileMine, "xp"> & {
+    xp: Omit<SkillProfileMine["xp"], "completed_books" | "from_books">;
+  };
   streak: { current: number; longest: number };
   active_days_28: number;
   active_days_84: number;

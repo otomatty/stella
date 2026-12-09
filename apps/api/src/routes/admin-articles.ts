@@ -206,7 +206,7 @@ adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
   const content = { title, summary, tags, keyPoints, body, questions, contentHash };
   const now = new Date();
   const [previous] = await db
-    .select({ questions: articles.questions, contentHash: articles.contentHash })
+    .select({ questions: articles.questions, revision: articles.revision })
     .from(articles)
     .where(eq(articles.packageId, pkg.id));
   const saveArticle = db
@@ -215,11 +215,14 @@ adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
     .onConflictDoUpdate({
       target: articles.packageId,
       set: { ...content, revision: sql`${articles.revision} + 1`, updatedAt: now },
+      // 差分を読んだ版が今も現行のときだけ上書きする。新規 (読んだときは行が無い) なのに
+      // 先に別の取り込みが作っていた場合も上書きしない (戻りが空になり 409)。
+      setWhere: previous ? eq(articles.revision, previous.revision) : sql`0`,
     })
     .returning({ id: articles.id, revision: articles.revision });
   // 問題文・選択肢・正解が変わった問題と、消えた問題の復習カードは、記事の更新と同じ batch で
-  // 消す (ログは CASCADE)。解説だけの変更はカードを保つ。差分を取った版が今も現行のときだけ、
-  // upsert より前に消す (同時の取り込みが古い差分で新しい版のカードを消さない)。
+  // 消す (ログは CASCADE)。解説だけの変更はカードを保つ。差分を取った版 (revision) が今も
+  // 現行のときだけ、upsert より前に消す (同時の取り込みが古い差分で新しい版のカードを消さない)。
   const [, saved] = await db.batch([
     db.delete(reviewCards).where(
       and(
@@ -236,16 +239,17 @@ adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
             .select({ one: sql`1` })
             .from(articles)
             .where(
-              and(
-                eq(articles.packageId, pkg.id),
-                eq(articles.contentHash, previous?.contentHash ?? ""),
-              ),
+              and(eq(articles.packageId, pkg.id), eq(articles.revision, previous?.revision ?? 0)),
             ),
         ),
       ),
     ),
     saveArticle,
   ]);
+  // 読んだあとに別の取り込みが入った (upsert が効かなかった) ときは何も書かれていない。
+  if (saved.length === 0) {
+    throw new ApiError("同時に更新されました。もう一度取り込んでください", 409);
+  }
   const { id, revision } = requireReturning(saved, "記事の取り込み");
   const mode = revision === 1 ? "create" : "update";
   await auditArticle(c, "article_import", id, { mode, revision });

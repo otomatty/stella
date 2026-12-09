@@ -221,6 +221,18 @@ describe("本の続き", () => {
     const markup = renderToStaticMarkup(createElement(LaterSteps, { ...handlers, steps }));
     expect(markup).toContain("本の続き: 設計の本 第 3 章");
   });
+
+  it("章番号が無い (古い API の) 本は番号を省く", () => {
+    const steps = [
+      {
+        kind: "book-continue" as const,
+        book: { bookId: "b1", title: "設計の本", chapterId: "c3" },
+      },
+    ];
+    const markup = renderToStaticMarkup(createElement(LaterSteps, { ...handlers, steps }));
+    expect(markup).toContain("本の続き: 設計の本");
+    expect(markup).not.toContain("第 ");
+  });
 });
 
 describe("VS Code の準備", () => {

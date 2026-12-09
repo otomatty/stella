@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type Db, getDb } from "../db/client.js";
 import type { Env } from "../env.js";
 import { signAccessToken } from "../lib/auth-jwt.js";
-import { applyReadingOutcomesToCards } from "../lib/srs-cards.js";
+import { buildReadingCardStatements, loadReadingCards } from "../lib/srs-cards.js";
 import { loadQuestions } from "../lib/srs-queries.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
 import { sqliteD1 } from "../testing/sqlite-d1.js";
@@ -179,11 +179,12 @@ describe("本と記事の復習カード", () => {
   }
 
   /** 取り込みの「事前の読み取り」の直後に、別の取り込みが先に版を書き換えた状況を作る。 */
-  function changeHashAfterRead(match: RegExp, update: string) {
+  function changeAfterRead(match: RegExp, update: string) {
     const real = api.env.DB;
     let fired = false;
     // biome-ignore lint/suspicious/noExplicitAny: テスト用の薄い包み
     const wrap = (statement: any, query: string): any => ({
+      query,
       bind: (...params: unknown[]) => wrap(statement.bind(...params), query),
       all: () => statement.all(),
       first: (...args: unknown[]) => statement.first(...args),
@@ -199,7 +200,18 @@ describe("本と記事の復習カード", () => {
     });
     api.env.DB = {
       prepare: (query: string) => wrap(real.prepare(query), query),
-      batch: (statements: unknown[]) => real.batch(statements as never),
+      // 事前の読み取りが batch のときは、その batch の直後に書き換える。
+      batch: async (statements: { query?: string }[]) => {
+        const results = await real.batch(statements as never);
+        if (
+          !fired &&
+          statements.some(({ query }) => query && /^select/i.test(query) && match.test(query))
+        ) {
+          fired = true;
+          sql().exec(update);
+        }
+        return results;
+      },
     } as unknown as D1Database;
   }
 
@@ -243,15 +255,69 @@ describe("本と記事の復習カード", () => {
 
     // 採点したあとに記事が更新された (content_hash が違う) 場合は書かない。
     sql().prepare("DELETE FROM review_cards").run();
-    await applyReadingOutcomesToCards(
+    sql()
+      .prepare(
+        "INSERT INTO article_quiz_attempts (id, article_id, user_id, score, passed, answers, submitted_at) VALUES ('att', 'a1', 'learner', 100, 1, '[]', 1)",
+      )
+      .run();
+    const outcomes = [{ questionKey: "q1", correct: true }];
+    const source = { kind: "article", articleId: "a1" } as const;
+    const write = async (hash: string, attemptId: string) => {
+      const existing = await loadReadingCards(db, "learner", source, ["q1"]);
+      const [first, ...rest] = buildReadingCardStatements(
+        db,
+        "learner",
+        source,
+        hash,
+        attemptId,
+        outcomes,
+        existing,
+        new Date(),
+      );
+      await db.batch([first, ...rest]);
+    };
+    await write("stale-hash", "att");
+    expect(cards()).toEqual([]);
+    // 受験が記録されていなければカードも書かない。
+    await write(HASH, "no-such-attempt");
+    expect(cards()).toEqual([]);
+    await write(HASH, "att");
+    expect(cards()).toHaveLength(1);
+
+    // 読んだあとに別の採点がカードを進めていたら、この受験の分は飛ばす (上書きしない)。
+    const existing = await loadReadingCards(db, "learner", source, ["q1"]);
+    sql()
+      .prepare("UPDATE review_cards SET reps = 7, last_reviewed_at = last_reviewed_at + 1")
+      .run();
+    const [first, ...rest] = buildReadingCardStatements(
       db,
       "learner",
-      { kind: "article", articleId: "a1" },
-      "stale-hash",
-      [{ questionKey: "q1", correct: true }],
+      source,
+      HASH,
+      "att",
+      outcomes,
+      existing,
       new Date(),
     );
-    expect(cards()).toEqual([]);
+    await db.batch([first, ...rest]);
+    expect(sql().prepare("SELECT reps FROM review_cards").get()).toEqual({ reps: 7 });
+  });
+
+  it("カードの書き込みが失敗したら受験も残らない (同じ batch で確定する)", async () => {
+    article("a1", [question("q1")]);
+    sql().prepare("UPDATE articles SET content_hash = ? WHERE id = 'a1'").run(HASH);
+    sql().exec(
+      "CREATE TRIGGER fail_card BEFORE INSERT ON review_cards BEGIN SELECT RAISE(ABORT, 'boom'); END",
+    );
+    const response = await send("/api/articles/a1/quiz", "POST", {
+      contentHash: HASH,
+      answers: [{ questionId: "q1", selected: [0] }],
+    });
+    expect(response.status).toBeGreaterThanOrEqual(500);
+    expect(sql().prepare("SELECT count(*) AS n FROM article_quiz_attempts").get()).toEqual({
+      n: 0,
+    });
+    expect(sql().prepare("SELECT count(*) AS n FROM article_progress").get()).toEqual({ n: 0 });
   });
 
   it("本のクイズでカードができ、「復習に入れる」がオフでも作る", async () => {
@@ -360,6 +426,30 @@ describe("本と記事の復習カード", () => {
     const short = (await today_()).questions.map((q) => q.id);
     // ステージが 3 問しかない回は、本・記事 6 問のうち 4 問 + 超過 2 問で残りの枠を埋める。
     expect(short).toHaveLength(9);
+  });
+
+  it("夜の解き直しの読書問題は、通常の読書問題の 4 問の枠から差し引かない", async () => {
+    article("a1", [question("q1")]);
+    sql()
+      .prepare("UPDATE articles SET questions = ? WHERE id = 'a1'")
+      .run(JSON.stringify(keys(9).map((id) => question(id))));
+    // q1〜q3 は朝に間違えた (夜に解き直す)。q4〜q9 は通常の復習の対象。
+    for (const [i, key] of keys(9).entries()) {
+      card(`r${i}`, { article: "a1" }, key, { due: i < 3 ? today : "2026-11-20" });
+    }
+    for (let i = 0; i < 3; i++) {
+      sql()
+        .prepare(
+          `INSERT INTO review_logs (id, tenant_id, user_id, card_id, question_id, correct, answered_at, source)
+           VALUES (?, 'ses', 'learner', ?, NULL, 0, ?, 'daily')`,
+        )
+        .run(`log${i}`, `r${i}`, dayStart + 1000);
+    }
+    for (let i = 0; i < 8; i++) stageCard(`s${i}`, "2026-11-25");
+    vi.setSystemTime(evening + 1000);
+    const evening_ = (await today_()).questions;
+    expect(evening_.filter((q) => q.relearn)).toHaveLength(3);
+    expect(evening_.filter((q) => !q.relearn && q.id.startsWith("card:"))).toHaveLength(4);
   });
 
   it("POST /api/srs/answer で本と記事の問題を採点し、他人のカードは 404", async () => {
@@ -546,7 +636,7 @@ describe("本と記事の復習カード", () => {
     ]);
   });
 
-  it("取り込みの差分を取った版が現行でなくなっていたら、記事のカードを消さない", async () => {
+  it("取り込みの差分を取った版が現行でなくなっていたら、記事を保存せず 409 にする", async () => {
     const pkg: ArticlePackage = {
       format: "stella-article",
       version: 1,
@@ -562,9 +652,9 @@ describe("本と記事の復習カード", () => {
       await send("/api/admin/articles/import", "POST", pkg, "admin"),
     );
     for (const key of ["q1", "q2", "q3", "q4"]) card(`card-${key}`, { article: imported.id }, key);
-    changeHashAfterRead(
-      /^select "questions", "content_hash" from "articles"/,
-      "UPDATE articles SET content_hash = 'concurrent'",
+    changeAfterRead(
+      /^select "questions", "revision" from "articles"/,
+      "UPDATE articles SET revision = revision + 1",
     );
     const next = {
       ...pkg,
@@ -572,7 +662,11 @@ describe("本と記事の復習カード", () => {
         question(id, id === "q2" ? { prompt: "変更" } : {}),
       ),
     };
-    expect((await send("/api/admin/articles/import", "POST", next, "admin")).status).toBe(200);
+    // 読んだあとに別の取り込みが入ったので、何も書かずに 409 を返す (本文もカードも古い差分で変えない)。
+    expect((await send("/api/admin/articles/import", "POST", next, "admin")).status).toBe(409);
+    expect(sql().prepare("SELECT questions FROM articles").get()?.questions).toBe(
+      JSON.stringify(pkg.questions),
+    );
     expect(sql().prepare("SELECT id FROM review_cards ORDER BY id").all()).toEqual([
       { id: "card-q1" },
       { id: "card-q2" },
@@ -581,7 +675,7 @@ describe("本と記事の復習カード", () => {
     ]);
   });
 
-  it("取り込みの差分を取った章が現行でなくなっていたら、本のカードを消さない", async () => {
+  it("取り込みの差分を取った版が現行でなくなっていたら、本を保存せず 409 にする", async () => {
     const pkg = {
       format: "stella-book",
       version: 2,
@@ -608,13 +702,17 @@ describe("本と記事の復習カード", () => {
     }[];
     for (const key of ["q1", "q2", "q3", "q4"])
       card(`card-${key}`, { chapter: chapterRow.id }, key);
-    changeHashAfterRead(
-      /"book_chapters"\."content_hash"/,
-      "UPDATE book_chapters SET content_hash = 'concurrent'",
+    changeAfterRead(
+      /^select "revision" from "books"/,
+      "UPDATE books SET revision = revision + 1, updated_at = 99",
     );
     const next = JSON.parse(JSON.stringify(pkg)) as BookPackage;
     next.chapters[0].questions[1] = { ...next.chapters[0].questions[1], prompt: "変更" };
-    expect((await send("/api/books/import", "POST", next)).status).toBe(200);
+    expect((await send("/api/books/import", "POST", next)).status).toBe(409);
+    expect(
+      JSON.parse(String(sql().prepare("SELECT questions FROM book_chapters").get()?.questions))[1]
+        .prompt,
+    ).toBe("問題 q2");
     expect(sql().prepare("SELECT id FROM review_cards ORDER BY id").all()).toEqual([
       { id: "card-q1" },
       { id: "card-q2" },

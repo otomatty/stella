@@ -480,11 +480,19 @@ describe("ユーザー管理", () => {
       const mine = await request(app, env, "/api/skill-profile/mine", { token: studentToken });
       expect(mine.status).toBe(200);
       const { skill_profile } = await json<{
-        skill_profile: { xp: unknown; level: unknown; generated_at: string };
+        skill_profile: { xp: Record<string, unknown>; level: unknown; generated_at: string };
       }>(mine);
+      // 本の中身や冊数は管理者に出さない。
+      const { completed_books: _books, from_books: _fromBooks, ...sharedXp } = skill_profile.xp;
+      expect(skill_profile.xp).toHaveProperty("completed_books");
+      expect((response as { level: { xp: object } }).level.xp).not.toHaveProperty(
+        "completed_books",
+      );
+      expect((response as { level: { xp: object } }).level.xp).not.toHaveProperty("from_books");
       expect(response).toMatchObject({
         level: {
           ...skill_profile,
+          xp: sharedXp,
           streak: { current: 2, longest: 2, today: "2026-11-28" },
         },
       });

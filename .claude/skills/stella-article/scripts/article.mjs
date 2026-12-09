@@ -1,5 +1,5 @@
 // 生成したファイルです。手で直さず、bun run article:bundle で作り直してください。
-// source-hash: 50c3fcfa52319f02c10990b8518d101337a3299d1ff1e2ce6f735f1abb9b938c
+// source-hash: 348505ced30d09c61328f859a997116f5ec177973f4737f3e8a9d89795bc3c4d
 // biome-ignore-all format: Bun の生成物です。
 // biome-ignore-all lint: 生成元の TypeScript を検査します。
 // packages/shared/scripts/article-package-cli.ts
@@ -17,7 +17,7 @@ function fenceOpening(line) {
 }
 function closeOpenFence(text) {
   let fence;
-  for (const line of text.split(/\r?\n/)) {
+  for (const line of text.split(/\r\n?|\n/)) {
     const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
     if (fence) {
       if (marker?.[1].startsWith(fence) && !marker[2].trim())

@@ -48,18 +48,18 @@ export interface BookContinue {
   bookId: string;
   title: string;
   chapterId: string;
-  /** 次の章が先頭から何番目か (1 始まり)。 */
-  chapterNumber: number;
+  /** 次の章が先頭から何番目か (1 始まり)。古い API の応答には無い。 */
+  chapterNumber?: number;
 }
 
 /**
  * 読み途中の本から、最後に開いた・合格した 1 冊を選ぶ。読了した本と、まだ一度も開いていない本は選ばない。
- * 古い API (`lastOpenedAt` なし) の応答は、取り込み・更新の新しい順で 1 冊目を使う。
+ * 古い API (`lastOpenedAt` なし) の応答は、取り込み・更新の新しい順で 1 冊目を使う (章番号 `nextChapterNumber` も無ければ省く)。
  */
 export function pickBookContinue(books: readonly BookSummary[]): BookContinue | undefined {
   let picked: { book: BookSummary; at: number } | undefined;
   for (const book of books) {
-    if (!book.nextChapter || book.nextChapterNumber === undefined) continue;
+    if (!book.nextChapter) continue;
     const opened = book.lastOpenedAt === undefined ? book.updatedAt : book.lastOpenedAt;
     if (opened === null) continue;
     const at = Date.parse(opened);
@@ -67,7 +67,7 @@ export function pickBookContinue(books: readonly BookSummary[]): BookContinue | 
     if (!picked || at > picked.at) picked = { book, at };
   }
   const book = picked?.book;
-  if (!book?.nextChapter || book.nextChapterNumber === undefined) return undefined;
+  if (!book?.nextChapter) return undefined;
   return {
     bookId: book.id,
     title: book.title,

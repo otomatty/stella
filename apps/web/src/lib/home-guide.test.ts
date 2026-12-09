@@ -409,6 +409,23 @@ describe("本の続き", () => {
     ).toBe("b");
   });
 
+  it("lastOpenedAt も nextChapterNumber も無い古い API の応答でも本の続きを出す", () => {
+    expect(
+      pickBookContinue([
+        book("old-api", {
+          lastOpenedAt: undefined,
+          nextChapterNumber: undefined,
+          updatedAt: "2026-12-03T00:00:00.000Z",
+        }),
+      ]),
+    ).toEqual({
+      bookId: "old-api",
+      title: "本 old-api",
+      chapterId: "old-api-c3",
+      chapterNumber: undefined,
+    });
+  });
+
   it("ほかの手順の最後に 1 行だけ足し、主ボタンの手順にはしない", () => {
     const bookContinue = { bookId: "b", title: "本", chapterId: "c", chapterNumber: 2 };
     const withPlan = buildHomeGuide({

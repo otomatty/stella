@@ -216,8 +216,9 @@ srsRoute.get("/api/srs/today", async (c) => {
         .select({
           today: count(),
           slot: sql<number>`count(*) filter (where ${gte(reviewLogs.answeredAt, startsAt)} and ${lt(reviewLogs.answeredAt, endsAt)})`,
-          // 本と記事のログは question_id が NULL。
-          reading: sql<number>`count(*) filter (where ${isNull(reviewLogs.questionId)} and ${gte(reviewLogs.answeredAt, startsAt)} and ${lt(reviewLogs.answeredAt, endsAt)})`,
+          // 本と記事のログは question_id が NULL。夜の解き直し (relearn) は読書の 4 問の枠の外
+          // なので、通常の復習 (daily) のログだけを数える。
+          reading: sql<number>`count(*) filter (where ${isNull(reviewLogs.questionId)} and ${eq(reviewLogs.source, "daily")} and ${gte(reviewLogs.answeredAt, startsAt)} and ${lt(reviewLogs.answeredAt, endsAt)})`,
         })
         .from(reviewLogs)
         .leftJoin(quizQuestions, eq(quizQuestions.id, reviewLogs.questionId))
@@ -263,8 +264,8 @@ srsRoute.get("/api/srs/today", async (c) => {
     const remainingDue = due.filter(
       (card) => !card.alreadyRelearned && !relearnIds.has(card.questionId),
     );
-    const readingInSlot =
-      answers.reading + relearn.filter((card) => isReadingQuestionId(card.questionId)).length;
+    // 解き直しの読書カードは枠から差し引かない (relearn は 4 問の枠の外)。
+    const readingInSlot = answers.reading;
     const picked = [
       ...relearn,
       ...allocateDailyReview({

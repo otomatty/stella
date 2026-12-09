@@ -2,7 +2,19 @@
  * 今日の復習 (routes/srs.ts) と特訓 (routes/srs-training.ts) が共有する読み取り。
  */
 
-import { and, asc, eq, gte, inArray, isNotNull, isNull, lt, or, sql } from "drizzle-orm";
+import {
+  and,
+  type AnyColumn,
+  asc,
+  eq,
+  gte,
+  inArray,
+  isNotNull,
+  isNull,
+  lt,
+  or,
+  sql,
+} from "drizzle-orm";
 import type { ReadingQuestion } from "@stella/shared/reading/question";
 import {
   SRS_CARD_QUESTION_PREFIX,
@@ -57,6 +69,17 @@ export function isReadingQuestionId(questionId: string) {
   return questionId.startsWith(SRS_CARD_QUESTION_PREFIX);
 }
 
+/**
+ * 章・記事の問題 JSON のうち、カードの `question_key` に一致する問題だけを、同じ形 (要素 1 つの
+ * 配列) で返す。問題の配列全体を毎行取らないため。章・記事が無い行 (ステージのカード) は NULL。
+ */
+function ownQuestion<T>(ownerId: AnyColumn, questions: AnyColumn) {
+  return sql<T[] | null>`case when ${ownerId} is null then null else (
+    select json_group_array(json(q.value)) from json_each(${questions}) as q
+    where json_extract(q.value, '$.id') = ${reviewCards.questionKey}
+  ) end`.mapWith((value: string | null) => (value === null ? null : (JSON.parse(value) as T[])));
+}
+
 /** 本・記事の出どころの列。 */
 const readingSourceFields = {
   questionKey: reviewCards.questionKey,
@@ -65,10 +88,13 @@ const readingSourceFields = {
   chapterId: bookChapters.id,
   chapterTitle: bookChapters.title,
   chapterOrder: bookChapters.order,
-  chapterQuestions: bookChapters.questions,
+  chapterQuestions: ownQuestion<ReadingQuestion & { page?: string | null }>(
+    bookChapters.id,
+    bookChapters.questions,
+  ),
   articleId: articles.id,
   articleTitle: articles.title,
-  articleQuestions: articles.questions,
+  articleQuestions: ownQuestion<ReadingQuestion>(articles.id, articles.questions),
 };
 
 /** 出どころの列。`selectAccessibleCards` の選択に足し、`sourceOf` / `readingQuestionOf` に渡す。 */

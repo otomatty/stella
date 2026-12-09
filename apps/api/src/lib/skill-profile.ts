@@ -37,3 +37,17 @@ export function skillProfileView(
     generated_at: now.toISOString(),
   };
 }
+
+/**
+ * 管理者のユーザー詳細向け。本の中身や冊数は管理者に出さないので、
+ * 読了した本の数とその XP を落とす (合計 `total` には含まれる)。
+ */
+export function adminSkillProfileView(
+  xp: XpBreakdown,
+  streak: { current: number; longest: number; today: string },
+  now = new Date(),
+) {
+  const view = skillProfileView(xp, streak, now);
+  const { completed_books: _books, from_books: _fromBooks, ...adminXp } = view.xp;
+  return { ...view, xp: adminXp };
+}

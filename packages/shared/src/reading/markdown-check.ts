@@ -8,7 +8,7 @@ export function fenceOpening(line: string): string | undefined {
 // 開いたままのコードフェンスを閉じる。後ろの項目がコードブロックに入らないようにする。
 export function closeOpenFence(text: string): string {
   let fence: string | undefined;
-  for (const line of text.split(/\r?\n/)) {
+  for (const line of text.split(/\r\n?|\n/)) {
     const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
     if (fence) {
       if (marker?.[1].startsWith(fence) && !marker[2].trim()) fence = undefined;

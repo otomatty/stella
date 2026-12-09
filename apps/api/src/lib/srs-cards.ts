@@ -18,7 +18,9 @@ import {
   reviewCards,
   reviewLogs,
   bookChapters,
+  bookQuizAttempts,
   articles,
+  articleQuizAttempts,
   quizQuestions,
   quizzes,
   lessons,
@@ -164,25 +166,18 @@ export type ReadingCardSource =
   | { kind: "article"; articleId: string };
 
 /**
- * 本の章・記事のクイズの正誤をカードに反映する (無ければ新規作成)。ステージの
- * `applyOutcomesToCards` と同じく SM-2 と特訓の判定 (`nextCard`) を通す。
- *
- * 書き込みは INSERT … SELECT の upsert で、章・記事の `content_hash` が採点した版と同じ
- * ときだけ書く (取り込み直しと競合して、古い採点でカードを作らない)。本の「復習に入れる」が
- * オフでもカードは作る (出題から外すだけ)。
+ * 採点の前に、正誤を反映する先の既存カードを読む (`buildReadingCardStatements` に渡す)。
+ * 本の「復習に入れる」がオフでもカードは作る (出題から外すだけ)。
  */
-export async function applyReadingOutcomesToCards(
+export async function loadReadingCards(
   db: Db,
   userId: string,
   source: ReadingCardSource,
-  contentHash: string,
-  outcomes: readonly ReadingOutcome[],
-  at: Date,
-): Promise<void> {
-  if (outcomes.length === 0) return;
-  const book = source.kind === "book";
-  const sourceColumn = book ? reviewCards.bookChapterId : reviewCards.articleId;
-  const sourceId = book ? source.chapterId : source.articleId;
+  questionKeys: readonly string[],
+): Promise<Map<string, CardRow>> {
+  if (questionKeys.length === 0) return new Map();
+  const sourceColumn = source.kind === "book" ? reviewCards.bookChapterId : reviewCards.articleId;
+  const sourceId = source.kind === "book" ? source.chapterId : source.articleId;
   const existing = await db
     .select()
     .from(reviewCards)
@@ -190,19 +185,46 @@ export async function applyReadingOutcomesToCards(
       and(
         eq(reviewCards.userId, userId),
         eq(sourceColumn, sourceId),
-        inIds(
-          reviewCards.questionKey,
-          outcomes.map((o) => o.questionKey),
-        ),
+        inIds(reviewCards.questionKey, questionKeys),
       ),
     );
-  const byKey = new Map(existing.flatMap((c) => (c.questionKey ? [[c.questionKey, c]] : [])));
-  const target = book
-    ? sql`${bookChapters} where ${bookChapters.id} = ${sourceId} and ${bookChapters.contentHash} = ${contentHash}`
-    : sql`${articles} where ${articles.id} = ${sourceId} and ${articles.contentHash} = ${contentHash}`;
+  return new Map(existing.flatMap((c) => (c.questionKey ? [[c.questionKey, c]] : [])));
+}
 
-  const statements = outcomes.map((o) => {
-    const prev = byKey.get(o.questionKey) ?? null;
+/**
+ * 本の章・記事のクイズの正誤をカードに反映する文 (無ければ新規作成) を返す。ステージの
+ * `applyOutcomesToCards` と同じく SM-2 と特訓の判定 (`nextCard`) を通す。受験を記録する
+ * batch に足して使い、受験とカードを 1 つのトランザクションで確定する (カードだけ失敗して
+ * 受験が残り、再送で別の受験になることを防ぐ)。
+ *
+ * 各文は INSERT … SELECT の upsert で、(1) 章・記事の `content_hash` が採点した版と同じ、
+ * (2) この受験 (`attemptId`) が記録されている、ときだけ書く (取り込み直しと競合したり、受験が
+ * 入らなかったときにカードだけ書かない)。既存カードの更新は、読んだときから変わっていない
+ * (`last_reviewed_at` と `reps` が同じ) ときだけ。同時の採点が先に進めたカードは、この
+ * 受験の分を飛ばす (再計算はしない)。読んだときに無かったカードを別の受験が先に作った
+ * 場合も更新しない。
+ */
+export function buildReadingCardStatements(
+  db: Db,
+  userId: string,
+  source: ReadingCardSource,
+  contentHash: string,
+  attemptId: string,
+  outcomes: readonly ReadingOutcome[],
+  existing: ReadonlyMap<string, CardRow>,
+  at: Date,
+) {
+  const book = source.kind === "book";
+  const sourceColumn = book ? reviewCards.bookChapterId : reviewCards.articleId;
+  const sourceId = book ? source.chapterId : source.articleId;
+  const target = book
+    ? sql`${bookChapters} where ${bookChapters.id} = ${sourceId} and ${bookChapters.contentHash} = ${contentHash}
+        and exists (select 1 from ${bookQuizAttempts} a where a.id = ${attemptId})`
+    : sql`${articles} where ${articles.id} = ${sourceId} and ${articles.contentHash} = ${contentHash}
+        and exists (select 1 from ${articleQuizAttempts} a where a.id = ${attemptId})`;
+
+  return outcomes.map((o) => {
+    const prev = existing.get(o.questionKey) ?? null;
     const { changes } = nextCard(prev, o.correct, at);
     const time = (date: Date | null) => date?.getTime() ?? null;
     return (
@@ -221,12 +243,15 @@ export async function applyReadingOutcomesToCards(
         .onConflictDoUpdate({
           target: [reviewCards.userId, sourceColumn, reviewCards.questionKey],
           set: changes,
+          setWhere: prev
+            ? and(
+                eq(reviewCards.lastReviewedAt, prev.lastReviewedAt),
+                eq(reviewCards.reps, prev.reps),
+              )
+            : sql`0`,
         })
     );
   });
-  const [first, ...rest] = statements;
-  if (rest.length === 0) await first;
-  else await db.batch([first, ...rest]);
 }
 
 export interface AnsweredCard {

@@ -95,9 +95,6 @@ export function UserXpBreakdown({ xp, level }: AdminUserDetailData["level"]) {
           },
         ]
       : []),
-    ...(xp.completed_books > 0
-      ? [{ label: "読了した本", count: xp.completed_books, points: xp.from_books }]
-      : []),
   ];
   return (
     <DetailSection title="レベルと XP の内訳">

@@ -137,7 +137,7 @@ srsTrainingRoute.get("/api/srs/training", async (c) => {
   }
 });
 
-/** 今日の特訓の出題。今日の残りを一覧と同じ順 (期日の早い順・誤答の多い順) で返す。 */
+/** 今日の特訓の出題。今日の残りを一覧と同じ順 (期日の早い順・誤答の多い順・出題 ID の順) で返す。 */
 srsTrainingRoute.get("/api/srs/training/questions", async (c) => {
   try {
     const { caller, db } = await getCaller(c);
@@ -147,7 +147,7 @@ srsTrainingRoute.get("/api/srs/training/questions", async (c) => {
       queueCardFields,
       remainingToday(db, toStudyDate(new Date())),
     )
-      .orderBy(asc(reviewCards.dueDate), desc(reviewCards.lapses), asc(reviewCards.id))
+      .orderBy(asc(reviewCards.dueDate), desc(reviewCards.lapses), asc(cardQuestionId))
       .limit(TRAINING_QUESTION_MAX);
     const result: SrsTrainingQuestions = { questions: await loadQuestions(db, cards) };
     return c.json(result);

@@ -19,7 +19,7 @@ import {
   READING_PASS_SCORE,
   readingScore,
 } from "@stella/shared/reading/grading";
-import { and, asc, desc, eq, exists, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, exists, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import type { Db } from "../db/client.js";
 import {
@@ -34,7 +34,7 @@ import type { Env } from "../env.js";
 import { ApiError, errorResponse, getCaller, requireReturning } from "../lib/authz.js";
 import { chunk, rowsPerInsert } from "../lib/enrollment-bulk.js";
 import { buildFirstPassStudyActivity } from "../lib/study-activity.js";
-import { applyReadingOutcomesToCards } from "../lib/srs-cards.js";
+import { buildReadingCardStatements, loadReadingCards } from "../lib/srs-cards.js";
 import { sha256Hex } from "../lib/lesson-revision.js";
 import { enforceBookImportRateLimit } from "../lib/rate-limit.js";
 import { notInIds } from "../lib/sql-in.js";
@@ -154,6 +154,7 @@ booksRoute.get(`${BOOKS_PATH}/mine`, async (c) => {
       updatedAt: books.updatedAt,
       chapter: { id: bookChapters.id, key: bookChapters.key, title: bookChapters.title },
       openedAt: bookChapterProgress.openedAt,
+      lastOpenedAt: bookChapterProgress.lastOpenedAt,
       passedAt: bookChapterProgress.passedAt,
     })
     .from(books)
@@ -164,7 +165,7 @@ booksRoute.get(`${BOOKS_PATH}/mine`, async (c) => {
 
   const summaries = new Map<string, BookSummary>();
   const lastOpened = new Map<string, number>();
-  for (const { chapter, openedAt, passedAt, updatedAt, ...book } of rows) {
+  for (const { chapter, openedAt, lastOpenedAt, passedAt, updatedAt, ...book } of rows) {
     let summary = summaries.get(book.id);
     if (!summary) {
       summary = {
@@ -182,7 +183,12 @@ booksRoute.get(`${BOOKS_PATH}/mine`, async (c) => {
       summary.nextChapter = chapter;
       summary.nextChapterNumber = summary.chapterCount;
     }
-    const at = Math.max(openedAt?.getTime() ?? 0, passedAt?.getTime() ?? 0);
+    // 章を開き直した日時を使う。古い行は last_opened_at が NULL なので初回の閲覧と合格で補う。
+    const at = Math.max(
+      lastOpenedAt?.getTime() ?? 0,
+      openedAt?.getTime() ?? 0,
+      passedAt?.getTime() ?? 0,
+    );
     if (at > (lastOpened.get(book.id) ?? 0)) lastOpened.set(book.id, at);
   }
   return c.json(
@@ -300,14 +306,37 @@ async function saveImport(db: Db, userId: string, book: BookPackage, chapters: I
     edition: book.edition,
   };
   const ownerPackage = and(eq(books.ownerId, userId), eq(books.packageId, book.id));
+  // 差分を読む。読んだ版 (revision) が今も現行のときだけ、この取り込みの書き込みをすべて効かせる。
+  const [[before], previous] = await db.batch([
+    db.select({ revision: books.revision }).from(books).where(ownerPackage),
+    db
+      .select({
+        key: bookChapters.key,
+        questions: bookChapters.questions,
+      })
+      .from(books)
+      .innerJoin(bookChapters, eq(bookChapters.bookId, books.id))
+      .where(ownerPackage),
+  ]);
   const saveBook = db
     .insert(books)
     .values({ ownerId: userId, packageId: book.id, ...details, createdAt: now, updatedAt: now })
     .onConflictDoUpdate({
       target: [books.ownerId, books.packageId],
       set: { ...details, revision: sql`${books.revision} + 1`, updatedAt: now },
+      // 読んだ版が今も現行のときだけ上書きする。新規 (読んだときは行が無い) なのに
+      // 先に別の取り込みが作っていた場合も上書きしない (戻りが空になり 409)。
+      setWhere: before ? eq(books.revision, before.revision) : sql`0`,
     })
     .returning({ id: books.id, revision: books.revision });
+  // 後続の文は、先頭の saveBook がこの取り込みで本の行を書いたとき (版が 1 つ進み、更新時刻が
+  // この取り込みの now) だけ効く。D1 の batch は 1 つのトランザクションなので、競合したときは
+  // 何も書かれない。
+  const savedByThisImport = sql`${books.revision} = ${before ? before.revision + 1 : 1}
+    and ${books.updatedAt} = ${now.getTime()}`;
+  const bookSaved = exists(
+    db.select({ one: sql`1` }).from(books).where(and(ownerPackage, savedByThisImport)),
+  );
 
   // 本の ID は先頭の upsert 後に同じ batch 内で引く。同時に更新しても現行の行に書く。
   const rows = chapters.map(
@@ -326,7 +355,7 @@ async function saveImport(db: Db, userId: string, book: BookPackage, chapters: I
         incoming.pages, incoming.key_points, incoming.summary, incoming.questions,
         incoming.content_hash, ${now.getTime()}
       from (${sql.join(incoming, sql` union all `)}) incoming cross join ${books}
-      where ${ownerPackage}
+      where ${ownerPackage} and ${savedByThisImport}
     `)
       .onConflictDoUpdate({
         target: [bookChapters.bookId, bookChapters.key],
@@ -351,24 +380,15 @@ async function saveImport(db: Db, userId: string, book: BookPackage, chapters: I
         bookChapters.key,
         chapters.map(({ id }) => id),
       ),
+      bookSaved,
     ),
   );
   // 問題文・選択肢・正解が変わった問題と、消えた問題の復習カードは、章の更新と同じ batch で
   // 章の upsert より前に消す (ログは CASCADE)。解説・ページだけの変更はカードを保つ。消えた章は CASCADE で消える。
-  const previous = await db
-    .select({
-      key: bookChapters.key,
-      questions: bookChapters.questions,
-      contentHash: bookChapters.contentHash,
-    })
-    .from(books)
-    .innerJoin(bookChapters, eq(bookChapters.bookId, books.id))
-    .where(ownerPackage);
   const previousByKey = new Map(previous.map((chapter) => [chapter.key, chapter]));
   const removeCards = chapters.flatMap((chapter) => {
-    const before = previousByKey.get(chapter.id);
-    if (!before) return [];
-    const old = before.questions;
+    const old = previousByKey.get(chapter.id)?.questions;
+    if (!old) return [];
     const kept = keptReadingQuestionIds(old, chapter.questions);
     if (old.every(({ id }) => kept.includes(id))) return [];
     return [
@@ -390,22 +410,7 @@ async function saveImport(db: Db, userId: string, book: BookPackage, chapters: I
               ),
           ),
           notInIds(reviewCards.questionKey, kept),
-          // 差分を取った版が今も現行の章のときだけ消す。
-          exists(
-            db
-              .select({ one: sql`1` })
-              .from(bookChapters)
-              .where(
-                and(
-                  eq(
-                    bookChapters.bookId,
-                    db.select({ id: books.id }).from(books).where(ownerPackage),
-                  ),
-                  eq(bookChapters.key, chapter.id),
-                  eq(bookChapters.contentHash, before.contentHash),
-                ),
-              ),
-          ),
+          bookSaved,
         ),
       ),
     ];
@@ -416,6 +421,10 @@ async function saveImport(db: Db, userId: string, book: BookPackage, chapters: I
     ...chunk(rows, perInsert).map(saveChapters),
     removeChapters,
   ]);
+  // 読んだあとに別の取り込みが入った (saveBook が効かなかった) ときは何も書かれていない。
+  if (saved.length === 0) {
+    throw new ApiError("同時に更新されました。もう一度取り込んでください", 409);
+  }
   const { id, revision } = requireReturning(saved, "本の取り込み");
   return { id, mode: revision === 1 ? ("create" as const) : ("update" as const) };
 }
@@ -490,14 +499,17 @@ booksRoute.get(CHAPTER_PATH, async (c) => {
     db
       .insert(bookChapterProgress)
       .select(sql`
-        select ${bookChapters.id}, ${userId}, ${now}, null, null
+        select ${bookChapters.id}, ${userId}, ${now}, null, null, ${now}
         from ${bookChapters} inner join ${books} on ${books.id} = ${bookChapters.bookId}
         where ${scope}
       `)
       .onConflictDoUpdate({
         target: [bookChapterProgress.chapterId, bookChapterProgress.userId],
-        set: { openedAt: sql`excluded.opened_at` },
-        setWhere: isNull(bookChapterProgress.openedAt),
+        // opened_at は初回だけ、last_opened_at は開くたびに更新する (「本の続き」が使う)。
+        set: {
+          openedAt: sql`coalesce(${bookChapterProgress.openedAt}, excluded.opened_at)`,
+          lastOpenedAt: sql`excluded.last_opened_at`,
+        },
       }),
     db
       .select({
@@ -571,7 +583,16 @@ booksRoute.post(`${CHAPTER_PATH}/quiz`, async (c) => {
     selected,
     correct,
   }));
+  const outcomes = graded.map(({ questionId, correct }) => ({ questionKey: questionId, correct }));
+  const existingCards = await loadReadingCards(
+    db,
+    userId,
+    { kind: "book", chapterId },
+    outcomes.map((o) => o.questionKey),
+  );
   // 採点中に章が更新された場合は保存しない。初回合格と最高点も同じ batch 内で決める。
+  // 復習カードへの反映 (「復習に入れる」がオフでも作る) も同じ batch に入れ、受験とカードを
+  // 一緒に確定する。
   const [[previous], recorded, , , , chapters] = await db.batch([
     db
       .select({ passedAt: bookChapterProgress.passedAt })
@@ -605,7 +626,7 @@ booksRoute.post(`${CHAPTER_PATH}/quiz`, async (c) => {
     db
       .insert(bookChapterProgress)
       .select(sql`
-      select chapter_id, user_id, null, case when passed then submitted_at end, score
+      select chapter_id, user_id, null, case when passed then submitted_at end, score, null
       from ${bookQuizAttempts} where ${eq(bookQuizAttempts.id, attemptId)}
     `)
       .onConflictDoUpdate({
@@ -616,18 +637,19 @@ booksRoute.post(`${CHAPTER_PATH}/quiz`, async (c) => {
         },
       }),
     chapterNavigation(db, userId, bookId),
+    ...buildReadingCardStatements(
+      db,
+      userId,
+      { kind: "book", chapterId },
+      contentHash,
+      attemptId,
+      outcomes,
+      existingCards,
+      new Date(now),
+    ),
   ]);
   if (!previous) throw chapterNotFound();
   if (!recorded.length) throw new ApiError("章が更新されました。開き直してください", 409);
-  // 受験を記録できた版の正誤を復習カードに反映する。「復習に入れる」がオフでも作る。
-  await applyReadingOutcomesToCards(
-    db,
-    userId,
-    { kind: "book", chapterId },
-    contentHash,
-    graded.map(({ questionId, correct }) => ({ questionKey: questionId, correct })),
-    new Date(now),
-  );
   const nextChapterId = nextUnpassedChapter(chapters);
   const pages = new Map(chapter.questions.map(({ id, page }) => [id, page] as const));
   const result: BookQuizResult = {

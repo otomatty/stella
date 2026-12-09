@@ -508,7 +508,7 @@ const LaterStep = ({ step, ctx }: { step: GuideStep; ctx: StepContext }) => {
     : step.kind === "book-continue"
       ? {
           icon: Book,
-          title: `本の続き: ${step.book.title} 第 ${step.book.chapterNumber} 章`,
+          title: `本の続き: ${step.book.title}${step.book.chapterNumber === undefined ? "" : ` 第 ${step.book.chapterNumber} 章`}`,
           meta: "",
           action: "開く",
           onClick: () => ctx.onOpenBookChapter(step.book.bookId, step.book.chapterId),

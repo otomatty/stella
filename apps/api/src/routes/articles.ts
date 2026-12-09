@@ -16,7 +16,7 @@ import { articleProgress, articleQuizAttempts, articles } from "../db/schema.js"
 import type { Env } from "../env.js";
 import { ApiError, errorResponse, getCaller } from "../lib/authz.js";
 import { buildFirstPassStudyActivity } from "../lib/study-activity.js";
-import { applyReadingOutcomesToCards } from "../lib/srs-cards.js";
+import { buildReadingCardStatements, loadReadingCards } from "../lib/srs-cards.js";
 
 export const articlesRoute = new Hono<{
   Bindings: Env;
@@ -167,6 +167,17 @@ articlesRoute.post(`${ROOT}/:id/quiz`, async (c) => {
     selected,
     correct,
   }));
+  const articleId = c.req.param("id");
+  const outcomes = grade.value.map(({ questionId, correct }) => ({
+    questionKey: questionId,
+    correct,
+  }));
+  const existingCards = await loadReadingCards(
+    db,
+    userId,
+    { kind: "article", articleId },
+    outcomes.map((o) => o.questionKey),
+  );
   // 受験を記録できたときだけ進捗を更新し、初回合格も同じ batch 内で決める。
   const [[previous], recorded] = await db.batch([
     db
@@ -210,19 +221,20 @@ articlesRoute.post(`${ROOT}/:id/quiz`, async (c) => {
           bestScore: sql`max(coalesce(${articleProgress.bestScore}, 0), excluded.best_score)`,
         },
       }),
+    // 復習カードへの反映は受験と同じ batch に入れる (受験が入らなければカードも書かない)。
+    ...buildReadingCardStatements(
+      db,
+      userId,
+      { kind: "article", articleId },
+      contentHash,
+      attemptId,
+      outcomes,
+      existingCards,
+      new Date(now),
+    ),
   ]);
   if (!previous) throw articleNotFound();
   if (!recorded.length) throw articleUpdated();
-  // 受験を記録できた版の正誤を復習カードに反映する (版が変わっていれば書かない)。
-  await applyReadingOutcomesToCards(
-    db,
-    userId,
-    { kind: "article", articleId: c.req.param("id") },
-    contentHash,
-    grade.value.map(({ questionId, correct }) => ({ questionKey: questionId, correct })),
-    new Date(now),
-  );
-
   const result: ArticleQuizResult = {
     score,
     passed,

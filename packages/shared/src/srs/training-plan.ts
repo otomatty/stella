@@ -28,7 +28,8 @@ export function compareTrainingPlanItems(
     STATUS_ORDER[a.status] - STATUS_ORDER[b.status] ||
     a.due_date.localeCompare(b.due_date) ||
     b.lapses - a.lapses ||
-    a.question_id.localeCompare(b.question_id)
+    // SQLite の既定の比較 (コード単位) と同じにして、一覧と出題の順を一致させる。
+    (a.question_id < b.question_id ? -1 : a.question_id > b.question_id ? 1 : 0)
   );
 }
 

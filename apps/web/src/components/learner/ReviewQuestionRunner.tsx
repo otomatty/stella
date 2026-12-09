@@ -76,6 +76,8 @@ export function ReviewQuestionRunner({
   const [retryCorrectCount, setRetryCorrectCount] = useState(0);
   const entry = queue[index];
   const question = entry?.question;
+  // 出どころが本・記事の問題は、記事・本のクイズと同じ Markdown で描く。
+  const fromReading = question?.source !== undefined && question.source.kind !== "stage";
 
   function toggle(optionId: string) {
     if (!question || feedback || pending.current) return;
@@ -149,9 +151,17 @@ export function ReviewQuestionRunner({
           {(feedback?.in_training ?? question.in_training) ? <Badge>特訓中</Badge> : null}
         </div>
         <SrsSourceLine source={feedback?.source ?? question.source} />
-        <CardTitle>
-          <InlineMarkdown>{question.prompt}</InlineMarkdown>
-        </CardTitle>
+        {fromReading ? (
+          // 本・記事の問題はコードフェンスなどを含むので、記事・本のクイズと同じ描き方にする。
+          // 見出し要素の中にブロック要素が入らないよう div にする。
+          <div className="text-[13px] font-semibold tracking-tight">
+            <ExplanationMarkdown bookContent>{question.prompt}</ExplanationMarkdown>
+          </div>
+        ) : (
+          <CardTitle>
+            <InlineMarkdown>{question.prompt}</InlineMarkdown>
+          </CardTitle>
+        )}
         {question.body ? (
           <div className="prose-lms w-full min-w-0 overflow-x-auto">
             <LessonMarkdown>{question.body}</LessonMarkdown>
@@ -179,7 +189,10 @@ export function ReviewQuestionRunner({
               {feedback.correct ? "正解!" : "不正解"}
             </p>
             {feedback.explanation ? (
-              <ExplanationMarkdown className="text-sm text-muted-foreground mt-1">
+              <ExplanationMarkdown
+                bookContent={fromReading}
+                className="text-sm text-muted-foreground mt-1"
+              >
                 {feedback.explanation}
               </ExplanationMarkdown>
             ) : null}
@@ -196,7 +209,7 @@ export function ReviewQuestionRunner({
               <div className="mt-2 text-sm">
                 <p className="font-medium">この問題の出どころを見直す</p>
                 <p className="mt-1">
-                  <SrsSourceReviewLink source={feedback.source} />
+                  <SrsSourceReviewLink source={feedback.source} newTab />
                 </p>
               </div>
             ) : null}

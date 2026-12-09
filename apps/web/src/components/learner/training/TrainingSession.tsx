@@ -77,6 +77,8 @@ export function TrainingSession({
   const pending = useRef(false);
 
   if (!question) return null;
+  // 出どころが本・記事の問題は、記事・本のクイズと同じ Markdown で描く。
+  const fromReading = source !== undefined && source.kind !== "stage";
   const streakBefore = item?.streak_days ?? 0;
   const topic = item
     ? trainingTopic({ ...item, source })
@@ -153,9 +155,17 @@ export function TrainingSession({
             className="flex flex-col gap-4 rounded-2xl border border-border-2 bg-card p-6"
           >
             <SrsSourceLine source={feedback?.source ?? source} />
-            <h2 className="text-[17px] font-semibold leading-relaxed">
-              <InlineMarkdown>{question.prompt}</InlineMarkdown>
-            </h2>
+            {fromReading ? (
+              // 本・記事の問題は記事・本のクイズと同じ描き方にする (コードフェンスの改行・字下げを保つ)。
+              // 見出し要素の中にブロック要素が入らないよう div にする。
+              <div className="text-[17px] font-semibold leading-relaxed">
+                <ExplanationMarkdown bookContent>{question.prompt}</ExplanationMarkdown>
+              </div>
+            ) : (
+              <h2 className="text-[17px] font-semibold leading-relaxed">
+                <InlineMarkdown>{question.prompt}</InlineMarkdown>
+              </h2>
+            )}
             {question.body ? (
               <div className="prose-lms w-full min-w-0 overflow-x-auto">
                 <LessonMarkdown>{question.body}</LessonMarkdown>
@@ -171,7 +181,7 @@ export function TrainingSession({
               }
             />
             {feedback?.explanation ? (
-              <ExplanationMarkdown className="text-sm text-ink-2">
+              <ExplanationMarkdown bookContent={fromReading} className="text-sm text-ink-2">
                 {feedback.explanation}
               </ExplanationMarkdown>
             ) : null}
