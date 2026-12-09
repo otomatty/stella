@@ -1,13 +1,182 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch09/u01-map@5",
-  "contentHash": "13c86137d0432bdc5cbc21caa7cf03ce17103eab0f0de2d431884c507adc3b0c",
+  "unitId": "devlab-ts-ch09/u01-map@6",
+  "contentHash": "84a0ce0f98be0f2ac66e8165f2d8d6ec0ee2418abe528844a7f6adad7004fbd9",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
+      "contentId": "l1-map-basics/t1-create/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-map-20261209",
+        "SRC-typescriptbook-builtin-api-map",
+        "SRC-mdn-js-map-constructor-20261209",
+        "SRC-mdn-js-map-size-20261209"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Map の作り方、キーと値、size を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-map-basics/t2-lookup/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-map-20261209",
+        "SRC-mdn-js-map-get-20261209",
+        "SRC-typescriptbook-builtin-api-map",
+        "SRC-mdn-js-map-has-20261209"
+      ],
+      "usedFor": "スライドと絵コンテで参照。get・has と未登録のキーの扱いを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-map-basics/t3-copy-edit/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-map",
+        "SRC-mdn-js-map-constructor-20261209",
+        "SRC-mdn-js-map-set-20261209",
+        "SRC-mdn-js-map-delete-20261209"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Map の複製と set・delete の動きを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-map-entries/t1-iterate/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-map-20261209",
+        "SRC-mdn-js-map-keys-20261209",
+        "SRC-typescriptbook-builtin-api-map",
+        "SRC-mdn-js-spread-syntax-20261209",
+        "SRC-mdn-js-map-values-20261209",
+        "SRC-mdn-js-for-of-20261209",
+        "SRC-mdn-js-map-entries-20261209",
+        "SRC-mdn-js-map-set-20261209"
+      ],
+      "usedFor": "スライドと絵コンテで参照。keys・values・entries と for...of の追加順を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-map-entries/t2-object/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-object-from-entries-20261209",
+        "SRC-mdn-js-object-entries-20261203",
+        "SRC-mdn-js-map-constructor-20261209"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Object.fromEntries と Object.entries の組の受け渡しを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-map-entries/t3-accumulate/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-map-20261209",
+        "SRC-mdn-js-map-get-20261209",
+        "SRC-mdn-js-map-set-20261209",
+        "SRC-typescriptbook-builtin-api-map"
+      ],
+      "usedFor": "スライドと絵コンテで参照。get と set で現在値に足す書き方を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-map-results/t1-transform/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-map-20261209",
+        "SRC-mdn-js-spread-syntax-20261209",
+        "SRC-mdn-js-map-constructor-20261209"
+      ],
+      "usedFor": "スライドと絵コンテで参照。Map を組の配列に広げて選び直す書き方を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-map-results/t2-rank/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-map-20261209",
+        "SRC-mdn-js-array-sort-20261203"
+      ],
+      "usedFor": "スライドと絵コンテで参照。sort の比較と同点の順の保持を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-map-results/t3-update-conditionally/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-map-20261209",
+        "SRC-mdn-js-map-has-20261209",
+        "SRC-mdn-js-map-set-20261209",
+        "SRC-mdn-js-map-get-20261209",
+        "SRC-typescriptbook-builtin-api-map"
+      ],
+      "usedFor": "スライドと絵コンテで参照。has・get・set による条件つきの更新を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-map-basics/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-map",
+        "SRC-mdn-js-map-20261209",
+        "SRC-mdn-js-map-constructor-20261209",
+        "SRC-mdn-js-map-size-20261209",
+        "SRC-mdn-js-map-get-20261209",
+        "SRC-mdn-js-map-has-20261209",
+        "SRC-mdn-js-map-set-20261209",
+        "SRC-mdn-js-map-delete-20261209"
+      ],
+      "usedFor": "知識問題の根拠として参照。Map の操作と追加順、変換の動きを確かめる問い。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-map-entries/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-map",
+        "SRC-mdn-js-map-20261209",
+        "SRC-mdn-js-map-keys-20261209",
+        "SRC-mdn-js-map-set-20261209",
+        "SRC-mdn-js-map-get-20261209",
+        "SRC-mdn-js-object-from-entries-20261209",
+        "SRC-mdn-js-object-entries-20261203"
+      ],
+      "usedFor": "知識問題の根拠として参照。Map の操作と追加順、変換の動きを確かめる問い。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-map-results/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-map",
+        "SRC-mdn-js-map-20261209",
+        "SRC-mdn-js-spread-syntax-20261209",
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-mdn-js-array-sort-20261203",
+        "SRC-mdn-js-map-has-20261209",
+        "SRC-mdn-js-map-set-20261209"
+      ],
+      "usedFor": "知識問題の根拠として参照。Map の操作と追加順、変換の動きを確かめる問い。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
       "contentId": "tasks/q01/README.md",
       "environmentRef": "ts-test-02@1",
-      "sourceRefs": ["SRC-typescriptbook-builtin-api-map"],
+      "sourceRefs": [
+        "SRC-typescriptbook-builtin-api-map"
+      ],
       "usedFor": "教材独自の課題。サバイバルTypeScript の組み込みの API とモジュールの範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",

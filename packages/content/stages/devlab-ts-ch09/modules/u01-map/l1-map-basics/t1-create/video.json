@@ -1,0 +1,230 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`new Map<string, number>([[\"A1\", 6], [\"B2\", 10]])` を作り、`.size` が `2` になると確かめられる。空の Map は `0` 件になる。",
+    "stuck": "番号と定員の組を、番号ごとに引ける形で持つ書き方が分からない。",
+    "points": [
+      "キーと値の組の配列を new Map に渡すと、キーで引ける Map ができる。"
+    ],
+    "leaveOut": [
+      "Map のキーの比べ方",
+      "値の取り出し方と更新"
+    ]
+  },
+  "summary": [
+    "番号と定員の組を new Map に渡して作ります。",
+    "size で組の件数を読みます。",
+    "組を渡さなければ、空の Map になります。"
+  ],
+  "scenes": [
+    {
+      "id": "ledger-story",
+      "kind": "motion",
+      "title": "番号で定員を引きたい",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-20261209",
+          "quote": "The Map object holds key-value pairs and remembers the original insertion order of the keys."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "Mapにはひとつのキーについてはひとつの値のみを格納できます。"
+        }
+      ],
+      "motion": "local:ledger-story",
+      "beats": [
+        {
+          "say": "会議室の予約で、部屋ごとの定員を扱います。"
+        },
+        {
+          "say": "A1 は六人、B2 は十人です。"
+        },
+        {
+          "say": "番号と定員を対にして、何部屋分か知りたいと思います。"
+        },
+        {
+          "say": "番号と定員の組を、番号ごとに引ける形で持つには、どう書けばよいでしょうか。"
+        },
+        {
+          "say": "台帳なら、番号の札を見て、定員の札を引けます。"
+        }
+      ]
+    },
+    {
+      "id": "build-map",
+      "kind": "motion",
+      "title": "組の配列から Map を作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-constructor-20261209",
+          "quote": "If an iterable object (such as an array) is passed, all of its elements will be added to the new Map."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "Mapにはひとつのキーについてはひとつの値のみを格納できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-map-size-20261209",
+          "quote": "The size accessor property of Map instances returns the number of elements in this map."
+        }
+      ],
+      "motion": "local:build-map",
+      "beats": [
+        {
+          "say": "コードでは、番号と定員の組を配列 rooms に並べます。"
+        },
+        {
+          "say": "組の左が番号、右が定員です。"
+        },
+        {
+          "say": "この配列を new Map に渡して、台帳を作ります。"
+        },
+        {
+          "say": "この台帳を、Map と呼びます。",
+          "term": {
+            "text": "Map",
+            "note": "キーで値を引く台帳"
+          }
+        },
+        {
+          "say": "番号がキー、定員が値です。"
+        },
+        {
+          "say": "組の件数は、size で読めます。"
+        },
+        {
+          "say": "二部屋を入れたので、2 と出ます。"
+        },
+        {
+          "say": "組を渡さずに作ると、空の Map になります。"
+        },
+        {
+          "say": "空の Map の size は 0 です。"
+        }
+      ]
+    },
+    {
+      "id": "size-of-three-quiz",
+      "kind": "code",
+      "title": "3 組の size",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-size-20261209",
+          "quote": "The size accessor property of Map instances returns the number of elements in this map."
+        },
+        {
+          "ref": "SRC-mdn-js-map-20261209",
+          "quote": "A key in the Map may only occur once; it is unique in the Map's collection."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const capacityByRoom = new Map<string, number>([",
+        "  [\"A1\", 6],",
+        "  [\"B2\", 10],",
+        "  [\"C3\", 6],",
+        "]);",
+        "console.log(capacityByRoom.size);",
+        "// A: 2",
+        "// B: 3",
+        "// C: 6"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "beats": [
+        {
+          "say": "C3 も定員 6 で入れたとき、size はいくつでしょうか。",
+          "type": [
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size-of-three-answer",
+      "kind": "code",
+      "title": "3 組の sizeの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-size-20261209",
+          "quote": "The size accessor property of Map instances returns the number of elements in this map."
+        },
+        {
+          "ref": "SRC-mdn-js-map-20261209",
+          "quote": "A key in the Map may only occur once; it is unique in the Map's collection."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const capacityByRoom = new Map<string, number>([",
+        "  [\"A1\", 6],",
+        "  [\"B2\", 10],",
+        "  [\"C3\", 6],",
+        "]);",
+        "console.log(capacityByRoom.size);",
+        "// A: 2",
+        "// B: 3",
+        "// C: 6"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "say": "2 は、定員の種類を数えたときの値です。",
+          "focus": [
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "size は組の数なので、3 つ入れた Map では 3 です。",
+          "focus": [
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "6 は定員の値で、件数ではありません。",
+          "focus": [
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

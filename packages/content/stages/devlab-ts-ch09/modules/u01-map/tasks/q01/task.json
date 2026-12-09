@@ -23,86 +23,107 @@
   "problems": [
     {
       "id": "q01-01-to-map",
+      "after": "1-1-1",
       "title": "[名前, 点数] の配列から Map を作る"
     },
     {
       "id": "q01-02-score-of",
+      "after": "1-1-2",
       "title": "name の点数を返す"
     },
     {
       "id": "q01-03-has-name",
+      "after": "1-1-2",
       "title": "name が Map のキーにあれば true"
     },
     {
       "id": "q01-04-with-score",
+      "after": "1-1-3",
       "title": "name に score を設定した新しい Map を返す"
     },
     {
       "id": "q01-05-without-name",
+      "after": "1-1-3",
       "title": "name を取り除いた新しい Map を返す"
     },
     {
       "id": "q01-06-size-of",
+      "after": "1-1-1",
       "title": "Map に入っている数を返す"
     },
     {
       "id": "q01-07-names-of",
+      "after": "1-2-1",
       "title": "キーの配列を返す"
     },
     {
       "id": "q01-08-total-score",
+      "after": "1-2-1",
       "title": "値の合計を返す"
     },
     {
       "id": "q01-09-to-object",
+      "after": "1-2-2",
       "title": "Map をオブジェクトにする"
     },
     {
       "id": "q01-10-from-object",
+      "after": "1-2-2",
       "title": "オブジェクトを Map にする"
     },
     {
       "id": "q01-11-char-counts",
+      "after": "1-2-3",
       "title": "文字ごとの出てきた回数の Map を返す"
     },
     {
       "id": "q01-12-group-by-initial",
+      "after": "1-2-3",
       "title": "単語を、最初の1文字ごとにまとめた Map を返す"
     },
     {
       "id": "q01-13-invert",
+      "after": "1-2-1",
       "title": "キーと値を入れ替えた新しい Map を返す"
     },
     {
       "id": "q01-14-merge-add",
+      "after": "1-2-3",
       "title": "2つの Map をまとめた新しい Map を返す"
     },
     {
       "id": "q01-15-top-name",
+      "after": "1-3-2",
       "title": "値がいちばん大きいキーを返す"
     },
     {
       "id": "q01-16-sorted-by-value",
+      "after": "1-3-2",
       "title": "[キー, 値] の配列を、値の大きい順に並べて返す"
     },
     {
       "id": "q01-17-at-least",
+      "after": "1-3-1",
       "title": "値が min 以上のものだけを残した新しい Map を返す"
     },
     {
       "id": "q01-18-map-values",
+      "after": "1-3-1",
       "title": "すべての値に fn を当てた新しい Map を返す"
     },
     {
       "id": "q01-19-first-index",
+      "after": "1-3-3",
       "title": "単語ごとに、最初に出てきた位置の Map を返す"
     },
     {
       "id": "q01-20-last-seen",
+      "after": "1-3-3",
       "title": "{ user, time } の配列から、ユーザーごとのいちばん大きい time の Map を返す"
     },
     {
       "id": "q01-map",
+      "after": "1-3-3",
       "title": "Map（応用問題）"
     }
   ],

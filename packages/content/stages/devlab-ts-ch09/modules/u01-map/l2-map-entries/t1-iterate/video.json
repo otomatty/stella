@@ -1,0 +1,439 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`[...capacityByRoom.keys()]` は `[\"A1\", \"B2\"]`、`values()` を足すと `16` になる。`for (const [room, seats] of capacityByRoom)` で組を受け取り、定員が異なる例で `6 → \"A1\"` の逆引きを作れる。",
+    "stuck": "Map のキーや値を、配列のように添字で読もうとする。",
+    "points": [
+      "keys・values・entries と Map 自体の for...of で、追加順にキー・値・組を取り出す。"
+    ],
+    "leaveOut": [
+      "forEach メソッド",
+      "Map.groupBy"
+    ]
+  },
+  "summary": [
+    "keys と values は追加順の反復可能な並びです。",
+    "Map を for...of に渡すと組が届きます。",
+    "組の左右を入れ替えて逆引きを作れます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "部屋の台帳",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "取り出す部分",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "台帳から必要な部分を取り出したい",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-20261209",
+          "quote": "The Map object holds key-value pairs and remembers the original insertion order of the keys."
+        }
+      ],
+      "beats": [
+        {
+          "say": "部屋番号の一覧と、全室の定員の合計を出したいと思います。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "定員から部屋番号を引く表も、作りたいです。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "同じ台帳から、必要な部分だけ順に取り出すには、どう書けばよいでしょうか。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keys",
+      "kind": "code",
+      "title": "keys で番号の一覧を取り出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-keys-20261209",
+          "quote": "The keys() method of Map instances returns a new map iterator object that contains the keys for each element in this map in insertion order."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "keysメソッドはキーの反復可能オブジェクトを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-spread-syntax-20261209",
+          "quote": "The spread (...) syntax allows an iterable, such as an array or string, to be expanded in places where zero or more arguments (for function calls) or elements (for array literals) are expected."
+        }
+      ],
+      "code": [
+        "const capacityByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 10]]);",
+        "const rooms = [...capacityByRoom.keys()];",
+        "console.log(rooms); // [\"A1\", \"B2\"]"
+      ],
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "番号の一覧は、keys で取り出します。",
+          "type": [
+            1
+          ],
+          "term": {
+            "text": "Map.keys",
+            "note": "キーを追加順に返す"
+          }
+        },
+        {
+          "say": "keys が返すのは、配列ではなく反復可能なものです。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "スプレッドで広げると、配列になります。",
+          "part": {
+            "line": 1,
+            "text": "..."
+          }
+        },
+        {
+          "say": "追加した順に、A1、B2 と並びます。",
+          "type": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "values",
+      "kind": "code",
+      "title": "values で定員の合計を出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-values-20261209",
+          "quote": "The values() method of Map instances returns a new map iterator object that contains the values for each element in this map in insertion order."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "valuesメソッドは値の反復可能オブジェクトを返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "The for...of statement executes a loop that operates on a sequence of values sourced from an iterable object."
+        }
+      ],
+      "code": [
+        "const capacityByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 10]]);",
+        "let total = 0;",
+        "for (const seats of capacityByRoom.values()) { total += seats; }",
+        "console.log(total); // 16"
+      ],
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "定員だけを取り出すには、values を使います。",
+          "type": [
+            2
+          ]
+        },
+        {
+          "say": "for of で、定員を 1 つずつ受け取ります。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "受け取った定員を、total に足していきます。",
+          "type": [
+            1
+          ]
+        },
+        {
+          "say": "全室の定員の合計は、16 です。",
+          "type": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pairs",
+      "kind": "code",
+      "title": "組を for of で受け取る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-20261209",
+          "quote": "A Map object is iterated by key-value pairs — a for...of loop returns a 2-member array of [key, value] for each iteration."
+        },
+        {
+          "ref": "SRC-mdn-js-map-entries-20261209",
+          "quote": "The entries() method of Map instances returns a new map iterator object that contains the [key, value] pairs for each element in this map in insertion order."
+        },
+        {
+          "ref": "SRC-typescriptbook-builtin-api-map",
+          "quote": "反復の順序は登録された順です。"
+        }
+      ],
+      "code": [
+        "const capacityByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 10]]);",
+        "for (const [room, seats] of capacityByRoom) {",
+        "  console.log(room, seats); // A1 6 と B2 10",
+        "}",
+        "console.log([...capacityByRoom.entries()]); // [[\"A1\", 6], [\"B2\", 10]]"
+      ],
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "Map をそのまま for of に渡すと、組が順に届きます。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "組の左がキー、右が値です。",
+          "part": {
+            "line": 1,
+            "text": "[room, seats]"
+          }
+        },
+        {
+          "say": "A1 の組のあとに、B2 の組が届きます。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "entries は、同じ組を同じ順に取り出します。",
+          "type": [
+            4
+          ],
+          "term": {
+            "text": "Map.entries",
+            "note": "組を追加順に返す"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reverse",
+      "kind": "code",
+      "title": "定員から番号を引く表を作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-set-20261209",
+          "quote": "The set() method of Map instances adds a new entry with a specified key and value to this Map, or updates an existing entry if the key already exists."
+        },
+        {
+          "ref": "SRC-mdn-js-map-20261209",
+          "quote": "A Map object is iterated by key-value pairs — a for...of loop returns a 2-member array of [key, value] for each iteration."
+        }
+      ],
+      "code": [
+        "const capacityByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 10]]);",
+        "const roomBySeats = new Map<number, string>();",
+        "for (const [room, seats] of capacityByRoom) {",
+        "  roomBySeats.set(seats, room);",
+        "}",
+        "console.log(roomBySeats.get(6)); // A1"
+      ],
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "定員から番号を引く表は、組の左右を入れ替えます。",
+          "type": [
+            1
+          ]
+        },
+        {
+          "say": "定員をキー、番号を値にして、set します。",
+          "type": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "say": "定員 6 で引くと、A1 を読めます。",
+          "type": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reverse-same-quiz",
+      "kind": "code",
+      "title": "同じ定員の逆引き",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-set-20261209",
+          "quote": "The set() method of Map instances adds a new entry with a specified key and value to this Map, or updates an existing entry if the key already exists."
+        },
+        {
+          "ref": "SRC-mdn-js-map-20261209",
+          "quote": "A Map object is iterated by key-value pairs — a for...of loop returns a 2-member array of [key, value] for each iteration."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const seatsByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 6]]);",
+        "const roomBySeats = new Map<number, string>();",
+        "for (const [room, seats] of seatsByRoom) {",
+        "  roomBySeats.set(seats, room);",
+        "}",
+        "console.log(roomBySeats.get(6));",
+        "// A: \"A1\"",
+        "// B: \"B2\"",
+        "// C: undefined"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "beats": [
+        {
+          "say": "A1 も B2 も定員 6 のとき、6 で引くと何でしょうか。",
+          "type": [
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reverse-same-answer",
+      "kind": "code",
+      "title": "同じ定員の逆引きの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-set-20261209",
+          "quote": "The set() method of Map instances adds a new entry with a specified key and value to this Map, or updates an existing entry if the key already exists."
+        },
+        {
+          "ref": "SRC-mdn-js-map-20261209",
+          "quote": "A Map object is iterated by key-value pairs — a for...of loop returns a 2-member array of [key, value] for each iteration."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const seatsByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 6]]);",
+        "const roomBySeats = new Map<number, string>();",
+        "for (const [room, seats] of seatsByRoom) {",
+        "  roomBySeats.set(seats, room);",
+        "}",
+        "console.log(roomBySeats.get(6));",
+        "// A: \"A1\"",
+        "// B: \"B2\"",
+        "// C: undefined"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "say": "A1 は先に入っても、同じキーへの set で上書きされます。",
+          "focus": [
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "あとの set が値を上書きするので、B2 が残ります。",
+          "focus": [
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "undefined はキーがないときで、6 は登録されています。",
+          "focus": [
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
