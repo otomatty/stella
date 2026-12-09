@@ -11890,6 +11890,22 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-array-every-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every",
+      "quoteHash": "2e23d0c45dffd413904c51b1ff3915b322e703f3451e4e2ff5fb5c727c189ea6",
+      "checkedAt": "2026-12-09T08:30:11.994Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-array-every-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/every",
+      "quoteHash": "f201ac5565666addc4c824f116370679d89a1852908fee11fa2917d80b9861fe",
+      "checkedAt": "2026-12-09T08:30:11.994Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-array-filter",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
       "quoteHash": "205d098871f55f17cf70d18ff8ae160e5834e0f2b34ce6407e79678d9f1ab2dc",
@@ -11901,7 +11917,7 @@
       "ref": "SRC-mdn-js-array-filter",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/filter",
       "quoteHash": "507fdee3b9b341979731795672a362141778c4fdb62879d0a28ff6a9c1643245",
-      "checkedAt": "2026-12-03T05:05:18.193Z",
+      "checkedAt": "2026-12-09T08:29:54.332Z",
       "method": "browser",
       "result": "found"
     },
@@ -12101,7 +12117,7 @@
       "ref": "SRC-mdn-js-array-length-20261204",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/length",
       "quoteHash": "7e150565767f9f60e878672dd3944e513394f8ab6e36b425d4dd8b329d62ba80",
-      "checkedAt": "2026-12-09T02:57:01.244Z",
+      "checkedAt": "2026-12-09T08:28:37.465Z",
       "method": "browser",
       "result": "found"
     },
@@ -12418,6 +12434,14 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-array-some-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/some",
+      "quoteHash": "2f432a3448c322eaa64b4ad942f3865645a728404fbbd8dbf11beb5ca18d09df",
+      "checkedAt": "2026-12-09T08:30:12.423Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-array-sort-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
       "quoteHash": "05b44a813b1e73e09b6ccac0eecea135adf70112ea5e98231c3745578b4be389",
@@ -12460,6 +12484,14 @@
     {
       "ref": "SRC-mdn-js-array-sort-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "quoteHash": "42435b58e7fd9adfdeec88b10905fc1fdde67aaa0c2cce07dea5493c20699923",
+      "checkedAt": "2026-12-09T08:29:03.201Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-array-sort-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
       "quoteHash": "48ef94c7324d5abb9fcedacd6c2495a406c151f131ad48067596b3ceef798bb1",
       "checkedAt": "2026-12-03T05:02:15.227Z",
       "method": "browser",
@@ -12484,6 +12516,14 @@
     {
       "ref": "SRC-mdn-js-array-sort-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+      "quoteHash": "5c86c33caf4a973cee57196f1b5ec5affb9eabe1021cf5259169efe1e49bfa20",
+      "checkedAt": "2026-12-09T08:27:37.770Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-array-sort-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
       "quoteHash": "5cda066e8d23ea6694a52b498f0414bec16a2cdcd9094a99b7bb96c554e2e692",
       "checkedAt": "2026-12-07T15:52:44.175Z",
       "method": "browser",
@@ -12493,7 +12533,7 @@
       "ref": "SRC-mdn-js-array-sort-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
       "quoteHash": "6034562d517530b51cf1c423a4a28b4e04f34814387042082b66de6a718ef1bb",
-      "checkedAt": "2026-12-07T15:52:44.174Z",
+      "checkedAt": "2026-12-09T08:34:17.404Z",
       "method": "browser",
       "result": "found"
     },
@@ -12509,7 +12549,7 @@
       "ref": "SRC-mdn-js-array-sort-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
       "quoteHash": "772fdb56c6ce841b99a2ed7398024bd64f1a362382dedef9f6ed8fa81d838589",
-      "checkedAt": "2026-12-07T15:29:23.568Z",
+      "checkedAt": "2026-12-09T08:27:37.770Z",
       "method": "browser",
       "result": "found"
     },
@@ -12541,7 +12581,7 @@
       "ref": "SRC-mdn-js-array-sort-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
       "quoteHash": "c904b28ab2b364f27ca0c0e3b7a5a5f9f47e4d8faf7a752ecb6fa6a1cfe2be32",
-      "checkedAt": "2026-12-05T08:48:55.185Z",
+      "checkedAt": "2026-12-09T08:34:17.403Z",
       "method": "browser",
       "result": "found"
     },
@@ -12565,7 +12605,7 @@
       "ref": "SRC-mdn-js-array-sort-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
       "quoteHash": "d8d766989a11eea262e09f76c3e19ee54a1ad13343e7538b7ddd18671b3dcf73",
-      "checkedAt": "2026-12-05T09:30:31.545Z",
+      "checkedAt": "2026-12-09T08:27:37.766Z",
       "method": "browser",
       "result": "found"
     },
@@ -12782,6 +12822,14 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Classes/constructor",
       "quoteHash": "d9261d4701e180262e15abdf8c36da288c8de11a646cff4acfefb19f22ffd614",
       "checkedAt": "2026-12-06T11:53:40.322Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-classes-extends-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/extends",
+      "quoteHash": "d9b057672ef70f794041716613e10d699428ff8df21998cb8c086280b079eace",
+      "checkedAt": "2026-12-09T08:40:47.980Z",
       "method": "browser",
       "result": "found"
     },
@@ -13412,6 +13460,14 @@
     {
       "ref": "SRC-mdn-js-continue-20261204",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/continue",
+      "quoteHash": "3842b42323d72fc342517f0fa37ec76259a3ef20ddaf4102973ec8ec54e4293e",
+      "checkedAt": "2026-12-09T08:31:03.513Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-continue-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/continue",
       "quoteHash": "aa50f4d3f1a1fc0496c10981d95496fdf8f7ec7593cdce3bdac030f63589055d",
       "checkedAt": "2026-12-09T05:13:16.135Z",
       "method": "browser",
@@ -13422,6 +13478,22 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/continue",
       "quoteHash": "c7b2b2ef631104fc6dd41b782185368327277117016827a794648632d66385fe",
       "checkedAt": "2026-12-04T07:33:19.523Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date",
+      "quoteHash": "1f1549776bd6ee9fe42aa5bd2b99dedc7894ee013fee68e804ae5e824c7cd0aa",
+      "checkedAt": "2026-12-09T08:33:37.409Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date",
+      "quoteHash": "2983100248f0973851be6bb28dc6b189117c71470b80434270354343a02cf41c",
+      "checkedAt": "2026-12-09T08:33:37.409Z",
       "method": "browser",
       "result": "found"
     },
@@ -13452,6 +13524,14 @@
     {
       "ref": "SRC-mdn-js-date",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date",
+      "quoteHash": "729e48c942975b7e076189d07621f3309eaad1df1d0870b4920e2cc0c4a9f566",
+      "checkedAt": "2026-12-09T08:32:10.378Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date",
       "quoteHash": "bd2c1be4f313411de8545b23303860512c9eab9a5d7ba13bc6c632158af65bc1",
       "checkedAt": "2026-11-30T17:21:30.983Z",
       "method": "browser",
@@ -13460,8 +13540,248 @@
     {
       "ref": "SRC-mdn-js-date",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date",
+      "quoteHash": "daebb312e8b2f44b03daba5298f33745755000dd553d3607592097765518c326",
+      "checkedAt": "2026-12-09T08:33:37.409Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date",
       "quoteHash": "ed28098df424c5e26042ef2388034c31ccb00ac253dfbf2a68cd2c6d3f4d312c",
       "checkedAt": "2026-11-30T17:21:30.984Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-constructor-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date",
+      "quoteHash": "0971917b2953b119cdf8b90ea439b8036a29a6055ce9dff1d394f183f5b42baf",
+      "checkedAt": "2026-12-09T08:33:37.373Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-constructor-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date",
+      "quoteHash": "0c5e29ba749d519defec42f5e183bb7b4aa2a881e01917d700a6f2443f086589",
+      "checkedAt": "2026-12-09T08:34:52.164Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-constructor-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date",
+      "quoteHash": "2ce1303179018083a0e539050b71e395e737d55cf958775a751119d5df780da7",
+      "checkedAt": "2026-12-09T08:34:52.161Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-constructor-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date",
+      "quoteHash": "46cc9a5c5f5d6a205d30b378a4bdcce351912417d91bdd2b90e7592481a30ee2",
+      "checkedAt": "2026-12-09T08:33:37.374Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-constructor-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date",
+      "quoteHash": "4fb03921658171c997575981d47ac358c72b032f93f2968c3009933f5ffc446a",
+      "checkedAt": "2026-12-09T08:32:10.437Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-constructor-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date",
+      "quoteHash": "54677ab471d86337a98eac16fb169f481586fc19693f4f4c420b25082425dab4",
+      "checkedAt": "2026-12-09T08:32:10.437Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-constructor-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date",
+      "quoteHash": "899ee8b5058fb7eb7f064de69ce4d3023a69fa8a1db3de64457c8b00928ff170",
+      "checkedAt": "2026-12-09T08:32:50.517Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-constructor-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/Date",
+      "quoteHash": "d32c86ad468af16b51db6cda51fef936b7897a8e39e40b0f26290d80d07d53f0",
+      "checkedAt": "2026-12-09T08:34:52.164Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-date-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getDate",
+      "quoteHash": "10332b584797ee3f85152180011f6b9a52ee574a8279b4009a8ce9bcef1c2754",
+      "checkedAt": "2026-12-09T08:34:52.245Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-date-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getDate",
+      "quoteHash": "11454d5ac7ce89ea1ad4ae287126ef0b9e400665f1cfdfa6745871cb21ac6fd4",
+      "checkedAt": "2026-12-09T08:32:11.969Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-day-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getDay",
+      "quoteHash": "5ca3d561ab2af4b1266aec67264321fa4fc9d2054b114aad8c0c06ea91a65a72",
+      "checkedAt": "2026-12-09T08:33:08.672Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-day-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getDay",
+      "quoteHash": "6cbf96f2f3f368ff09315b1393562a712963a1295c68df78334872a16eab4bae",
+      "checkedAt": "2026-12-09T08:33:08.673Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-day-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getDay",
+      "quoteHash": "dbba02aaa3d6cb67ad7dcf37bffb68cec6656835008bd5888c516797f2fc5eaa",
+      "checkedAt": "2026-12-09T08:32:32.815Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-full-year-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getFullYear",
+      "quoteHash": "7467a05b2ab613ed544cc9a0f51ea02aa9b0efde1d3c1fc71ba02c09bb563a20",
+      "checkedAt": "2026-12-09T08:33:58.121Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-hours-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getHours",
+      "quoteHash": "135ba18669d2524fe691e832e77540a94a3b1299c5713fcb832e6dbd2e72bf91",
+      "checkedAt": "2026-12-09T08:32:12.405Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-hours-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getHours",
+      "quoteHash": "3692d80050b175c7379108cfd6432ecfccef95cc2b32a72c9e1f57cda27ee3a4",
+      "checkedAt": "2026-12-09T08:33:07.038Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-minutes-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getMinutes",
+      "quoteHash": "52e9ba82b241cfb306aeae80b1f929161270c9191965a8b0ac37d58faf6d9a30",
+      "checkedAt": "2026-12-09T08:33:07.094Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-minutes-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getMinutes",
+      "quoteHash": "f3f202926335b18113cb26aed6b3021418cae1b30866402f2bb6f07ee5c7d44f",
+      "checkedAt": "2026-12-09T08:33:07.097Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-month-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getMonth",
+      "quoteHash": "fdeadcaa3f27c699932d03df1dc9483a884d6a75e9c6c663ec8aee7983a00b01",
+      "checkedAt": "2026-12-09T08:34:52.258Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-time-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTime",
+      "quoteHash": "47d1af1a10386b821a08a0373825348fe469be7cbd614643cb407387f667c232",
+      "checkedAt": "2026-12-09T08:32:50.832Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-time-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTime",
+      "quoteHash": "816839c9cd9c940ba5b62919635c7347e5bf2075e863199e4ce59cdf6b9df3f4",
+      "checkedAt": "2026-12-09T08:34:36.451Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-time-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTime",
+      "quoteHash": "c52fe3c9e5675b7bb57a337844b4b7dedc5eb04680d7ca1a8ad94e19333acc86",
+      "checkedAt": "2026-12-09T08:34:16.939Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-get-time-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTime",
+      "quoteHash": "e9ab8c13f7421963678f7386b82fadfbb7ca5961713406398a2f9590fe54d116",
+      "checkedAt": "2026-12-09T08:34:36.451Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-set-date-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setDate",
+      "quoteHash": "7a0efa821c8a392b41eeb185c05a81d4808f2165fc6c48730ff9f36069396801",
+      "checkedAt": "2026-12-09T08:32:50.704Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-set-date-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setDate",
+      "quoteHash": "7a6cf0f329431a5c682d0fe713070c880d0f753923379647482f3caf66fea800",
+      "checkedAt": "2026-12-09T08:32:50.704Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-set-date-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setDate",
+      "quoteHash": "ef003bdfd54c6e259fd66bfa8e0e8b45110437c0ed852ae31f9680e8290ce8dd",
+      "checkedAt": "2026-12-09T08:32:50.703Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-set-hours-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setHours",
+      "quoteHash": "21afc7c4fa93e9d0633823900e38a4ecb929f7da80efc6a1cb013ed4dca802ab",
+      "checkedAt": "2026-12-09T08:32:50.343Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-set-hours-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setHours",
+      "quoteHash": "50e9389b33c509e3fc2986aaac41293f308f759380770f7838919b5c9d2f4d7b",
+      "checkedAt": "2026-12-09T08:32:50.343Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-set-hours-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/setHours",
+      "quoteHash": "f0f2178abe450fd5196ba5317c26fb9a0fe6a585b9f422bc4b0dd53829a69d12",
+      "checkedAt": "2026-12-09T08:32:50.342Z",
       "method": "browser",
       "result": "found"
     },
@@ -13478,6 +13798,30 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString",
       "quoteHash": "ef7718520a9c30234b01a375932ecd552c8b9f7fe021d1bbabd2622b5a64b721",
       "checkedAt": "2026-11-30T17:21:30.738Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-utc-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC",
+      "quoteHash": "18eeca144250fe9cd1aa1e2f9b1411a26300b9a2895a7d5a20b67222f25da489",
+      "checkedAt": "2026-12-09T08:34:36.401Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-utc-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC",
+      "quoteHash": "4cd162d13064bade3a26feefa5a0b05c93de94e0f6c95c57673d4bbab70924d0",
+      "checkedAt": "2026-12-09T08:34:36.399Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-date-utc-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/UTC",
+      "quoteHash": "54677ab471d86337a98eac16fb169f481586fc19693f4f4c420b25082425dab4",
+      "checkedAt": "2026-12-09T08:34:36.401Z",
       "method": "browser",
       "result": "found"
     },
@@ -13634,10 +13978,26 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-error-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error",
+      "quoteHash": "99b7efc4ccf06ccb92035ca76ba267d8d7f271622dcdd98daa39ef23b1dc72cd",
+      "checkedAt": "2026-12-09T08:41:08.031Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-error-cause-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause",
+      "quoteHash": "0d928afc8a463547f1391d524912cd37543ec52e261fb3b9f22d417c3e14ee73",
+      "checkedAt": "2026-12-09T08:41:46.079Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-error-cause-20261204",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause",
       "quoteHash": "1db8ff845cfa490fd8611429c64ac0e5221f0065a64c6d66baf9a48621cbe51a",
-      "checkedAt": "2026-12-09T02:54:37.322Z",
+      "checkedAt": "2026-12-09T08:41:46.079Z",
       "method": "browser",
       "result": "found"
     },
@@ -13660,6 +14020,14 @@
     {
       "ref": "SRC-mdn-js-error-cause-20261204",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause",
+      "quoteHash": "b684cbf5feb9b582b68d72812b66c2a43b46ed34366b5b977e10fa19d975313e",
+      "checkedAt": "2026-12-09T08:41:46.077Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-error-cause-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause",
       "quoteHash": "ee5fd0822560a481a28879f58701b619580a028d908cfcd5ac0f4f045b3fa46f",
       "checkedAt": "2026-12-04T09:30:49.174Z",
       "method": "browser",
@@ -13670,6 +14038,22 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/Error",
       "quoteHash": "128b1f1fe25cadf54e47acc1469db33229951f121f856e0bb2e8d9341036c743",
       "checkedAt": "2026-12-05T08:48:20.687Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-error-constructor-20261205",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/Error",
+      "quoteHash": "642f8766707cfcc598c232727bb795b54cb9a75bd512e936a6da265b134f6115",
+      "checkedAt": "2026-12-09T08:41:46.321Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-error-constructor-20261205",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/Error",
+      "quoteHash": "db5308a7d56d805635f12cd1404b5e758ecfab2768851b1987765b3664d997d6",
+      "checkedAt": "2026-12-09T08:41:46.321Z",
       "method": "browser",
       "result": "found"
     },
@@ -13693,7 +14077,23 @@
       "ref": "SRC-mdn-js-error-message-20261204",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/message",
       "quoteHash": "fb1d33ba66f0c9b0c2d3d52d8611cacd823e6f0e7a75bd18bdfa5e1a224d1b75",
-      "checkedAt": "2026-12-04T09:30:36.598Z",
+      "checkedAt": "2026-12-09T08:41:09.095Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-error-name-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/name",
+      "quoteHash": "0c5083c6a4ca5b97414a7793b8065c4181702dc1eef05717aa62ffc0f11e11da",
+      "checkedAt": "2026-12-09T08:41:09.234Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-error-name-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/name",
+      "quoteHash": "d2c966b53003dcc70f4915d73ed1839ab24112890384efdeb590a81f8a15e3f5",
+      "checkedAt": "2026-12-09T08:40:26.504Z",
       "method": "browser",
       "result": "found"
     },
@@ -13718,6 +14118,62 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Errors/Not_a_function",
       "quoteHash": "d10cce2dfbef64ab94643d3eedb827d306e128af5b3c75275fc8d5fe0dcbd2a8",
       "checkedAt": "2026-11-30T16:42:15.195Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-export-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export",
+      "quoteHash": "4ea2769d8214de330d64ca1ac8ef77e141acb63770f87aea9a2e5f6cb73f69a1",
+      "checkedAt": "2026-12-09T08:35:34.219Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-export-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export",
+      "quoteHash": "52dd933ed143a70d91e0e9509a3a1bdb2c6b7022ee2d80d56f00e4e9bcfb737d",
+      "checkedAt": "2026-12-09T08:37:38.300Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-export-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export",
+      "quoteHash": "59a4b38750bc99c85a67c949b970859c8b0ad95128cf294b231b859abc0d71fd",
+      "checkedAt": "2026-12-09T08:38:31.532Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-export-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export",
+      "quoteHash": "5c1931ab58a17f756eb9eed55a5fbdc95e8053991f1b6c0da5cbac2334587e24",
+      "checkedAt": "2026-12-09T08:38:31.532Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-export-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export",
+      "quoteHash": "91d778695c77f6dc5605991c7125bbbed9d81fe2d7a6c1630f9fefe7e80f1877",
+      "checkedAt": "2026-12-09T08:37:38.300Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-export-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export",
+      "quoteHash": "b30a7ea01e7fef32204ad294407db8723d116af69b92a22c18fe164db5e7d701",
+      "checkedAt": "2026-12-09T08:37:55.022Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-export-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export",
+      "quoteHash": "e0dc8408009be59638cfe359bf6497bf8051bc78763cc42ba833a84c8278eabd",
+      "checkedAt": "2026-12-09T08:38:15.480Z",
       "method": "browser",
       "result": "found"
     },
@@ -13789,7 +14245,23 @@
       "ref": "SRC-mdn-js-for-of-20261209",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
       "quoteHash": "5cc6c53ef073c0a9c6e9481a2eb020773e4a9309c11acddbce0c3c0ac8e5db72",
-      "checkedAt": "2026-12-09T05:10:28.550Z",
+      "checkedAt": "2026-12-09T08:31:05.701Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-for-of-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+      "quoteHash": "c42add7ac31a683578c67c412ee594b9a241a5f38df9ce7eb8e27075ed04f5d3",
+      "checkedAt": "2026-12-09T08:29:04.075Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-for-of-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+      "quoteHash": "c97a1e5086ae6552718701a77da3a9dee1a228e1c8d92cce0a745d30046a7bc7",
+      "checkedAt": "2026-12-09T08:26:16.154Z",
       "method": "browser",
       "result": "found"
     },
@@ -13830,6 +14302,70 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else#description",
       "quoteHash": "6f23d61c140a9d15a5b7ef0e2fcfe33fa033cd073e61d0f666edf7a658a83140",
       "checkedAt": "2026-12-03T04:53:33.757Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-import-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import",
+      "quoteHash": "02317a0536648e39038e6fbeaa9aa4c5efbc07f80257f5eb87deb5ddf74aee0b",
+      "checkedAt": "2026-12-09T08:38:31.203Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-import-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import",
+      "quoteHash": "3ead119aa577d1e6bc6f51b2d6fe14db1315d6391669124cde00688360b90a26",
+      "checkedAt": "2026-12-09T08:38:15.396Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-import-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import",
+      "quoteHash": "55160e0ec5642732dc95580a1e5f0051d76be946e742eba0b837d59c385946cc",
+      "checkedAt": "2026-12-09T08:37:38.347Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-import-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import",
+      "quoteHash": "a14bd42645cac6bb8413f3897178ece77e00132cbc07a724ef1eacfe9807b722",
+      "checkedAt": "2026-12-09T08:35:16.020Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-import-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import",
+      "quoteHash": "d4c6ca2fa0564dd7ae4f6821e86fcfa0571bf41937dd676abd97ca5df46ba69c",
+      "checkedAt": "2026-12-09T08:38:31.201Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-import-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import",
+      "quoteHash": "dd17f26289c31af506e2fe430c8041a8bad9b6cbca80c0b74d32fc9b2e4d66f4",
+      "checkedAt": "2026-12-09T08:38:31.202Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-import-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import",
+      "quoteHash": "e0955f820aabbc0bd511ed968e7515ed87dc65725b0f3fb2e0672b2fb1f71db8",
+      "checkedAt": "2026-12-09T08:36:17.312Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-import-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import",
+      "quoteHash": "f5b31da25830e833e57680072e1685ef8a73c823355c17732616adc40bb3797b",
+      "checkedAt": "2026-12-09T08:38:15.398Z",
       "method": "browser",
       "result": "found"
     },
@@ -13893,7 +14429,7 @@
       "ref": "SRC-mdn-js-instanceof-20261204",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/instanceof",
       "quoteHash": "bd673bb5bb7836c962429b4364b9de4a5c0107cb4459c9cb19a68fadcbc5f15e",
-      "checkedAt": "2026-12-09T06:25:09.920Z",
+      "checkedAt": "2026-12-09T08:41:46.227Z",
       "method": "browser",
       "result": "found"
     },
@@ -13966,6 +14502,14 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
       "quoteHash": "750b48940299cd84a86b6262fecf6989624d4f72aabf438292b481b1132b17bf",
       "checkedAt": "2026-12-05T09:30:12.831Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-json-parse-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse",
+      "quoteHash": "883a86913a2d8d256f6b854a1e1ba4786c3714c6538dd3f2e95f29a6249573a4",
+      "checkedAt": "2026-12-09T08:39:59.389Z",
       "method": "browser",
       "result": "found"
     },
@@ -14162,6 +14706,110 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-map-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+      "quoteHash": "35be5e5235b4cc0e54ab895c42a0e077f48e106bf756ff886e8d8b8e1b5a057f",
+      "checkedAt": "2026-12-09T08:27:19.306Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-map-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+      "quoteHash": "459c20fb6aa6d21a0681a2486b86d9a420c51b9e8031891353cf84b8deb409ea",
+      "checkedAt": "2026-12-09T08:27:57.622Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-map-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+      "quoteHash": "95e0d8f3c3a03d2b4a1513e1af726c8494ea4c392fe4aa426a5672eadd57a869",
+      "checkedAt": "2026-12-09T08:26:14.132Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-map-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+      "quoteHash": "c47f5d9ab9b77cd4494aba84c5b7f857f18ba6953fbbe9371de274ba251eb961",
+      "checkedAt": "2026-12-09T08:26:54.821Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-map-constructor-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/Map",
+      "quoteHash": "2fa77eaee2f67ce06b8c6acb8656c06118439e3eebc0428eff2691e2e6eea797",
+      "checkedAt": "2026-12-09T08:27:19.051Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-map-delete-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/delete",
+      "quoteHash": "4c9847322a5f66363d56898d4d68082e881c875b1efa8b92fc57b1170d9a0285",
+      "checkedAt": "2026-12-09T08:25:51.372Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-map-entries-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/entries",
+      "quoteHash": "fccb63fc7068d38b2ad086d429a8442782907df65b5c3d5290dbb90d61b25760",
+      "checkedAt": "2026-12-09T08:26:15.825Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-map-get-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get",
+      "quoteHash": "03be3645f27a9137dda5fbdeabcb8ee127c66d8a39a8f7eba356850f89a3fa2f",
+      "checkedAt": "2026-12-09T08:27:57.323Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-map-has-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/has",
+      "quoteHash": "5b21cb74f3968ebf1269bd122f82ee67394360b66837efd306ae29a9d9d867f7",
+      "checkedAt": "2026-12-09T08:27:57.530Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-map-keys-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/keys",
+      "quoteHash": "fe9646b91c52e1864f981ce00e54408f6c1392f7cd4d220653b135bff0c2650e",
+      "checkedAt": "2026-12-09T08:26:13.788Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-map-set-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set",
+      "quoteHash": "0ee2276f9adaac8dc8b9509094c42bb4bfac5b188e06f79f4c079c7ce6ebab9d",
+      "checkedAt": "2026-12-09T08:27:57.425Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-map-size-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/size",
+      "quoteHash": "a4f5357123f567f578e9e5bc0f28a3bf57861dbae53f63613e6b77ae7adb07d4",
+      "checkedAt": "2026-12-09T08:25:20.570Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-map-values-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/values",
+      "quoteHash": "945a4d753a858e9e528bb458a365bebb6ff955938bb0a5308db152f80c2a5f76",
+      "checkedAt": "2026-12-09T08:26:15.432Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-math-floor-20261204",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/floor",
       "quoteHash": "53b93703f9e74967b2fd640fd3a883d94e6c60c3bf480956c59cc1d5836b96e6",
@@ -14190,6 +14838,94 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Math/PI",
       "quoteHash": "f0dc31cdd227da64089f91ebc1ddf198161dc2d64daf3a6019ba691f3d836dea",
       "checkedAt": "2026-11-30T16:47:36.013Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-modules-guide-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "quoteHash": "0099cdc10ef1a957a81fc63a7faf83f7819207b6a4de5a8b1bb4e4583f28bdce",
+      "checkedAt": "2026-12-09T08:38:31.490Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-modules-guide-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "quoteHash": "1db2e0fe0fbc05c69822b023aab82a0ece16270733e5c532371c42bb3f95150e",
+      "checkedAt": "2026-12-09T08:38:31.489Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-modules-guide-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "quoteHash": "218a7fd5f1cc1e81dbc85a8d8c5014eabc00346d57b3c595e0b147963865c6bf",
+      "checkedAt": "2026-12-09T08:38:31.487Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-modules-guide-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "quoteHash": "409a6e0aedb04dadac67f5711f32bef9c99af6ccea4ef936234474e1568ba166",
+      "checkedAt": "2026-12-09T08:38:31.489Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-modules-guide-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "quoteHash": "552f357baa828ee2f9d799687a969ab8facc3f1983f0064ff8b23f302e1848a1",
+      "checkedAt": "2026-12-09T08:38:31.487Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-modules-guide-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "quoteHash": "57257b026fbc3fa6310adb41c5cf2fac6733355f5e1194b890853ae4d1459dd2",
+      "checkedAt": "2026-12-09T08:35:34.044Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-modules-guide-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "quoteHash": "849e971eecae503f47edbb713589530b9d12b7b995cf75c66d614b91d781831c",
+      "checkedAt": "2026-12-09T08:38:31.488Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-modules-guide-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "quoteHash": "89c5dd25b842cf7aac77b90c08fcf1eb7e44d74ec9780826e3fcc21d8c1dd062",
+      "checkedAt": "2026-12-09T08:38:31.490Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-modules-guide-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "quoteHash": "942ba98ead5817112ca5dd23bc283cd1a95525775cc2db7d8bd016384eef0c0a",
+      "checkedAt": "2026-12-09T08:37:38.325Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-modules-guide-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "quoteHash": "cb18feef824a30e0e6d1895c211fe0b548d5b2455ff83cabc252d34114979d35",
+      "checkedAt": "2026-12-09T08:38:15.520Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-modules-guide-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+      "quoteHash": "df51f1fd66301cd2d963089e33548d1e326cde360404887874e747fd187cfd45",
+      "checkedAt": "2026-12-09T08:37:38.324Z",
       "method": "browser",
       "result": "found"
     },
@@ -14420,6 +15156,14 @@
     {
       "ref": "SRC-mdn-js-object-entries-20261203",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
+      "quoteHash": "21fc3230318d41cf52e9ca8487f908b7f537772127ce2a0ae17e611a6955960d",
+      "checkedAt": "2026-12-09T08:26:38.959Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-object-entries-20261203",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries",
       "quoteHash": "ad657e3c6f162dbf28988b14398b979234dc3f166be6538ae4cb69e72e484c6a",
       "checkedAt": "2026-12-05T09:30:36.753Z",
       "method": "browser",
@@ -14454,6 +15198,22 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/freeze",
       "quoteHash": "e72cb95af1b6f8cbb0208714a2aeae8cce1cc6208a41c69c78f41e74c8ae1d38",
       "checkedAt": "2026-12-07T15:58:23.384Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-object-from-entries-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries",
+      "quoteHash": "8734d1a59a9990b3a52a2ea0bafdd5ca7e36ceb55629099abe43cb8404763a7c",
+      "checkedAt": "2026-12-09T08:26:39.064Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-object-from-entries-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/fromEntries",
+      "quoteHash": "c06cf179a07df06eb187e5346fb55ff916821a782c9638daa6968be607e0f7e0",
+      "checkedAt": "2026-12-09T08:26:39.065Z",
       "method": "browser",
       "result": "found"
     },
@@ -14877,7 +15637,15 @@
       "ref": "SRC-mdn-js-rangeerror-20261204",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RangeError",
       "quoteHash": "16b35f389204ab294a45c04ade261d6efd72fbcea5a34c70930e21f3d0f1aae5",
-      "checkedAt": "2026-12-04T09:30:42.435Z",
+      "checkedAt": "2026-12-09T08:39:43.276Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-rangeerror-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RangeError",
+      "quoteHash": "cea11a3690b9e3a5abee2a03a735c21f494e18fa2f4226341ed7778a6ac58055",
+      "checkedAt": "2026-12-09T08:40:00.705Z",
       "method": "browser",
       "result": "found"
     },
@@ -15148,6 +15916,14 @@
     {
       "ref": "SRC-mdn-js-return-20261209",
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return",
+      "quoteHash": "22e14339edd116197e0fb84ca9f342ae5c81d62d68880c8a9b582f8c3839e1f7",
+      "checkedAt": "2026-12-09T08:31:06.108Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-return-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return",
       "quoteHash": "24115f9d24c3ec28ba2315e0334c1b0573a364daf6d528c8fa5a61b7bfa4cb8e",
       "checkedAt": "2026-12-09T05:12:39.415Z",
       "method": "browser",
@@ -15158,6 +15934,94 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return",
       "quoteHash": "dbdc591f77d40d46b1435f6454547c20c7748d38dc52b9f864d50ee65ee85060",
       "checkedAt": "2026-12-09T05:13:16.250Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-set-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set",
+      "quoteHash": "2349a524b8243d54bc2c6284bd03dcc8a45b190a790f3e84269d459e1191fe42",
+      "checkedAt": "2026-12-09T08:31:05.971Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-set-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set",
+      "quoteHash": "9352e2810945fda5f0d22f4f8393051fb369ba13920de181225fd8e8e0884e93",
+      "checkedAt": "2026-12-09T08:30:13.332Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-set-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set",
+      "quoteHash": "bfa8a7493cd294d12c0b7ab07a8fad6c6c5682c235199f917ce55edb1afb25c8",
+      "checkedAt": "2026-12-09T08:29:39.811Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-set-add-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add",
+      "quoteHash": "bbaf90c8a04991dc3a313c84c0324375cefdf917cbe07c83afd8ff9dfc124305",
+      "checkedAt": "2026-12-09T08:31:02.632Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-set-constructor-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/Set",
+      "quoteHash": "1c73be4a7160c34d6a2b314ef4a5091e087d4a657823f9324f1d6f9b81bd60f0",
+      "checkedAt": "2026-12-09T08:29:05.841Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-set-constructor-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/Set",
+      "quoteHash": "6970e8eb9839afff80e26e50ba8fb1630d44b5254171928f832a28ac3aa633f1",
+      "checkedAt": "2026-12-09T08:29:54.105Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-set-delete-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/delete",
+      "quoteHash": "a42c3e11a51051a2c206ffe69e149b1ca0e99bd2b05ca3228890ae0a3fda0b36",
+      "checkedAt": "2026-12-09T08:29:23.474Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-set-has-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has",
+      "quoteHash": "4246b0df0819eff66bc14900ee335eef8cea78f1305f63016440f7412f244e76",
+      "checkedAt": "2026-12-09T08:31:03.169Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-set-size-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/size",
+      "quoteHash": "dfdd3774c938ca53aab8ceb80131eba32b0a2af735b8e21228f79a57ede57e14",
+      "checkedAt": "2026-12-09T08:30:12.324Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-spread-syntax-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+      "quoteHash": "814dcc76223a8738cc76c48fb2d29ffad71b82e075b26dd60b6c204dbd7188cc",
+      "checkedAt": "2026-12-09T08:27:19.507Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-spread-syntax-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax",
+      "quoteHash": "9d53cbf6c27613269656232e7c0e9ced5382bdccd6b805215a6bc495169f6835",
+      "checkedAt": "2026-12-09T08:29:39.542Z",
       "method": "browser",
       "result": "found"
     },
@@ -15245,7 +16109,7 @@
       "ref": "SRC-mdn-js-string-function",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/String",
       "quoteHash": "b56af12560b73d2f6e4f9cb83d300d488152b18a83bb0d8c1d819778aa23410f",
-      "checkedAt": "2026-12-04T09:30:36.968Z",
+      "checkedAt": "2026-12-09T08:41:07.872Z",
       "method": "browser",
       "result": "found"
     },
@@ -15310,6 +16174,30 @@
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare",
       "quoteHash": "faf82bc0cfc0aaaeef2a710090113330ef3f030aca977616fbc24ced93251365",
       "checkedAt": "2026-12-07T15:52:44.587Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-pad-start-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart",
+      "quoteHash": "b07d63e6d6a4bc7800d4135fd08154365a83ce5360964eced4637b6d085952c0",
+      "checkedAt": "2026-12-09T08:33:06.908Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-pad-start-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart",
+      "quoteHash": "e282c55e19fa38e58231ec2bfb679342260d26285d5d6e58c0b0e8c36ad86b92",
+      "checkedAt": "2026-12-09T08:33:06.908Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-string-pad-start-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/padStart",
+      "quoteHash": "f4c8d63bae28e6b914cf3c7f7a07d63e133912ec3cbf0d3c2e04342faf7299a1",
+      "checkedAt": "2026-12-09T08:33:06.908Z",
       "method": "browser",
       "result": "found"
     },
@@ -15530,6 +16418,14 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-super-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/super",
+      "quoteHash": "a56f51c44b50c1498d8ddd84085365b66192876bad753f775f9df91bd19f7fa8",
+      "checkedAt": "2026-12-09T08:40:26.561Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-switch-20261130",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/switch",
       "quoteHash": "256635e6531bb0e9567e5edbe36e8bdd5a7d9c1ab030cd6a1a70f83f5f3fa7f1",
@@ -15602,10 +16498,26 @@
       "result": "found"
     },
     {
+      "ref": "SRC-mdn-js-syntaxerror-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError",
+      "quoteHash": "445038c1b4aaff1e936f9000605147b9338a31234c0cf9ac38bcd2d8b6dd6436",
+      "checkedAt": "2026-12-09T08:39:59.712Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-syntaxerror-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SyntaxError",
+      "quoteHash": "8297f3587db777ad210afa2f657eab4976735763951ab122e97a81e1fa7845c3",
+      "checkedAt": "2026-12-09T08:39:59.713Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-mdn-js-throw-20261201",
       "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/throw",
       "quoteHash": "233904f37206a2eed719e6399618c2efde503a7dae9901124429f9667e4eb653",
-      "checkedAt": "2026-12-09T05:13:20.158Z",
+      "checkedAt": "2026-12-09T08:39:41.686Z",
       "method": "browser",
       "result": "found"
     },
@@ -15710,6 +16622,38 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch",
       "quoteHash": "eb84dfb2506672c14e3dfca5134e45817854779a0eb02ef28cdf07c0c6bbd04e",
       "checkedAt": "2026-12-09T01:38:23.320Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-try-catch-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch",
+      "quoteHash": "eb921d5f52b355bfdd644426be3ec43926fbecacc9a633f48b44cf946b5e1a75",
+      "checkedAt": "2026-12-09T08:39:59.756Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-try-catch-20261204",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch",
+      "quoteHash": "f9202497d4a42da3ddddd9a5440f67e1fb44639e1eb52063036578a381d396b3",
+      "checkedAt": "2026-12-09T08:39:59.756Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-typeerror-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError",
+      "quoteHash": "47ab9d03a5f9204181afe0f21afd8e96711bad391730c435efabaf8b47ac27b9",
+      "checkedAt": "2026-12-09T08:39:41.499Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-mdn-js-typeerror-20261209",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypeError",
+      "quoteHash": "5eae91092796f487f5f7b0bde334b61b255a6904ca89046e702dbf3cb7522a16",
+      "checkedAt": "2026-12-09T08:39:41.499Z",
       "method": "browser",
       "result": "found"
     },
@@ -15924,6 +16868,22 @@
     {
       "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
       "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
+      "quoteHash": "3113344a564b437d1e6fa6e744cfec0772ddca761265c67a34fb451059d212ce",
+      "checkedAt": "2026-12-09T08:37:54.116Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
+      "quoteHash": "3527e351a2f11c6f20df9e6b2b565c60ce66746c70ec67b21cf85cbb8f13f56b",
+      "checkedAt": "2026-12-09T08:37:54.121Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
       "quoteHash": "3e37de66947d48e73526b2eed8ebb5ef385510e4cfb5b1acfa99cd55bfbc59b9",
       "checkedAt": "2026-12-03T05:02:18.097Z",
       "method": "browser",
@@ -15950,6 +16910,14 @@
       "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
       "quoteHash": "6fc30c78f937dd7c451029d913d5e1d394c539af0fb9f4c5fe25428162466f86",
       "checkedAt": "2026-12-03T04:53:20.525Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
+      "quoteHash": "7794847955f31a687aac1bcaa63605a826d736e2be55235d54cac7a79d68783a",
+      "checkedAt": "2026-12-09T08:37:54.120Z",
       "method": "browser",
       "result": "found"
     },
@@ -16022,6 +16990,14 @@
       "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
       "quoteHash": "b9e64e635aef237425173a6569c40963f86df8ea02373fb98b8ba91eeac42fb4",
       "checkedAt": "2026-12-09T06:30:44.744Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+      "url": "https://raw.githubusercontent.com/microsoft/TypeScript/v6.0.2/src/compiler/diagnosticMessages.json",
+      "quoteHash": "da31eebd5db1f04ff33ab1ef18a064a964416c2d9d749cad7f0d1762e32b96e8",
+      "checkedAt": "2026-12-09T08:35:33.555Z",
       "method": "browser",
       "result": "found"
     },
@@ -16260,8 +17236,24 @@
     {
       "ref": "SRC-typescriptbook-builtin-api-date",
       "url": "https://typescriptbook.jp/reference/builtin-api/date",
+      "quoteHash": "680ff61fe4d53c1c6e43ec575cd5d64125962cdbf63c1fca5388f776ee2ce2f0",
+      "checkedAt": "2026-12-09T08:34:17.783Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-date",
+      "url": "https://typescriptbook.jp/reference/builtin-api/date",
       "quoteHash": "6d3a7fa818b3d74aedcd13ad2024fd8554644bb05e18b205178a2f710b2abd21",
       "checkedAt": "2026-11-30T17:21:31.383Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-date",
+      "url": "https://typescriptbook.jp/reference/builtin-api/date",
+      "quoteHash": "7f6293cd4f6999cf05057dc0cbdfe62a9d21e8fa4c560724c63a5fdc93383470",
+      "checkedAt": "2026-12-09T08:33:09.034Z",
       "method": "browser",
       "result": "found"
     },
@@ -16298,6 +17290,86 @@
       "result": "found"
     },
     {
+      "ref": "SRC-typescriptbook-builtin-api-map",
+      "url": "https://typescriptbook.jp/reference/builtin-api/map",
+      "quoteHash": "0d693e931354a404c38e0fe2a93fd22e864ee92f9690934161c3b74eff81241d",
+      "checkedAt": "2026-12-09T08:25:35.421Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-map",
+      "url": "https://typescriptbook.jp/reference/builtin-api/map",
+      "quoteHash": "45d97a720f3dca799b30b0315f142958b09c4ce8b4999890dd0cb6b04dfdba70",
+      "checkedAt": "2026-12-09T08:25:20.665Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-map",
+      "url": "https://typescriptbook.jp/reference/builtin-api/map",
+      "quoteHash": "4a7dbca23570cdfc8aa9a5f3cf033ef15c528701ca282e0d497b53756de27f73",
+      "checkedAt": "2026-12-09T08:27:59.728Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-map",
+      "url": "https://typescriptbook.jp/reference/builtin-api/map",
+      "quoteHash": "59fbdb5a4abb955223262bd3228530bf5e06b3240ee9ed10a171cb898f8a4a15",
+      "checkedAt": "2026-12-09T08:25:51.828Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-map",
+      "url": "https://typescriptbook.jp/reference/builtin-api/map",
+      "quoteHash": "70315cc16bafc1b9f22d4f424f4b71271207146a17e483e70f44b3523b74942e",
+      "checkedAt": "2026-12-09T08:25:35.423Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-map",
+      "url": "https://typescriptbook.jp/reference/builtin-api/map",
+      "quoteHash": "743b5959fb4f377ecd1c9a2bce3d59052b8f555fb183f7d2db9272a0ea5e47ce",
+      "checkedAt": "2026-12-09T08:26:55.184Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-map",
+      "url": "https://typescriptbook.jp/reference/builtin-api/map",
+      "quoteHash": "99bc1f9b68de0132c4011f57d72df09024fb939791579715c33bf84085111473",
+      "checkedAt": "2026-12-09T08:25:51.829Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-map",
+      "url": "https://typescriptbook.jp/reference/builtin-api/map",
+      "quoteHash": "c4d42d761561d66656bed02ee3d72c3e8b63b430bf82fa57d611c1a3ffcd8491",
+      "checkedAt": "2026-12-09T08:26:14.427Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-map",
+      "url": "https://typescriptbook.jp/reference/builtin-api/map",
+      "quoteHash": "e6e371c988b0d88961b0944bf47d0a23eee376a6a6543adec7e931dd927e1fba",
+      "checkedAt": "2026-12-09T08:26:14.428Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-map",
+      "url": "https://typescriptbook.jp/reference/builtin-api/map",
+      "quoteHash": "fdcb3767e73c0cfcb9227c302ce771162ae2f03e9d0ecca4c906fbfb3ae8defd",
+      "checkedAt": "2026-12-09T08:26:14.427Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-typescriptbook-builtin-api-regexp",
       "url": "https://typescriptbook.jp/reference/builtin-api/regexp",
       "quoteHash": "25f1032d1d4eaa661d2a26eb04aab88df2ccdcfd2a9f20ef360c783db76f2ddb",
@@ -16310,6 +17382,78 @@
       "url": "https://typescriptbook.jp/reference/builtin-api/regexp",
       "quoteHash": "6a32c01e52a6e86b2372951f4a2ff1864cc4d67c887b5f510e9240b6e5c91c56",
       "checkedAt": "2026-12-04T09:30:27.311Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-regexp",
+      "url": "https://typescriptbook.jp/reference/builtin-api/regexp",
+      "quoteHash": "b55a38da08a8ccc8db46b6c59727a1f8a2263172d190b8cea8167fa613306408",
+      "checkedAt": "2026-12-09T08:33:37.299Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-regexp",
+      "url": "https://typescriptbook.jp/reference/builtin-api/regexp",
+      "quoteHash": "e85f0d99a69a4394a66898ab8ef901f398704a1ca6b2ee657557b913d5c067d1",
+      "checkedAt": "2026-12-09T08:33:37.299Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-set",
+      "url": "https://typescriptbook.jp/reference/builtin-api/set",
+      "quoteHash": "09cbfeb53a614cc6f1028d4f08b7fa8159a1dd8712e08dbbf9a4c3cae991d602",
+      "checkedAt": "2026-12-09T08:28:37.897Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-set",
+      "url": "https://typescriptbook.jp/reference/builtin-api/set",
+      "quoteHash": "58591ad5af449a301e686d9e852bca7713ecd31d60a1edbf9ba21e6394852516",
+      "checkedAt": "2026-12-09T08:29:39.684Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-set",
+      "url": "https://typescriptbook.jp/reference/builtin-api/set",
+      "quoteHash": "6668e25b21d2e6b8f02e882e24fc96941d6d9e0e8ddcca5a7732ae566c041a61",
+      "checkedAt": "2026-12-09T08:31:03.436Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-set",
+      "url": "https://typescriptbook.jp/reference/builtin-api/set",
+      "quoteHash": "75fd63714dcbe1a2dd40921bcc3a021ea1752dc6b4f9b060eddd395f71f7a7fe",
+      "checkedAt": "2026-12-09T08:28:37.897Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-set",
+      "url": "https://typescriptbook.jp/reference/builtin-api/set",
+      "quoteHash": "913016c451b108bde2781c7a2e2727158ec9bd392e57f27dd240b9bcfa3a45c8",
+      "checkedAt": "2026-12-09T08:29:03.616Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-set",
+      "url": "https://typescriptbook.jp/reference/builtin-api/set",
+      "quoteHash": "cfddd2c25da64761911b07b68b667e362e5ec2b97feb37e86c133683352b69e3",
+      "checkedAt": "2026-12-09T08:29:03.616Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-builtin-api-set",
+      "url": "https://typescriptbook.jp/reference/builtin-api/set",
+      "quoteHash": "ffcaaac4730fae7b484af85acdb0fde3c4cd934ea43e8dc76c49dd629932182d",
+      "checkedAt": "2026-12-09T08:29:26.003Z",
       "method": "browser",
       "result": "found"
     },
@@ -17458,6 +18602,54 @@
       "result": "found"
     },
     {
+      "ref": "SRC-typescriptbook-import-export-require",
+      "url": "https://typescriptbook.jp/reference/import-export-require",
+      "quoteHash": "0a9b7793e7be58d8c1ed5a68b67a88d0b69626549264b373b118326560312a36",
+      "checkedAt": "2026-12-09T08:37:21.712Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-import-export-require",
+      "url": "https://typescriptbook.jp/reference/import-export-require",
+      "quoteHash": "35a2d750d608b7218797bcc225166d083efe891d2e487eb0f72a75586ee739bb",
+      "checkedAt": "2026-12-09T08:35:34.566Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-import-export-require",
+      "url": "https://typescriptbook.jp/reference/import-export-require",
+      "quoteHash": "4c0f4bd1aeb7ec9d15d8ee6dea50c17ed35944e3b8371ff45895d3ca392e956e",
+      "checkedAt": "2026-12-09T08:35:16.307Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-import-export-require",
+      "url": "https://typescriptbook.jp/reference/import-export-require",
+      "quoteHash": "977c90b5a5edd437f21dd5324464704c72af80e4a45b916930709a6c03de32bb",
+      "checkedAt": "2026-12-09T08:36:17.398Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-import-export-require",
+      "url": "https://typescriptbook.jp/reference/import-export-require",
+      "quoteHash": "e64a5206ce2dd74df56259d34a740c4e957f601c05a5eaac797292381942c469",
+      "checkedAt": "2026-12-09T08:36:17.405Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-import-export-require",
+      "url": "https://typescriptbook.jp/reference/import-export-require",
+      "quoteHash": "feb2f02d3cfbeec5e8fdaae68ebf3c544cfe15f80efae2e50284bcaba6bce09c",
+      "checkedAt": "2026-12-09T08:36:47.215Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
       "ref": "SRC-typescriptbook-object-oriented-class-access-modifiers",
       "url": "https://typescriptbook.jp/reference/object-oriented/class/access-modifiers",
       "quoteHash": "2b31d5f95390d958cb4b7a2ece18c8d308143a9a040f20c473c61ff3b67518ba",
@@ -17518,6 +18710,14 @@
       "url": "https://typescriptbook.jp/reference/object-oriented/class/class-inheritance",
       "quoteHash": "033d7033e3274c6cfc66fbdef6b6de5d54cf95b8c9351a31b313cecd4a3548e1",
       "checkedAt": "2026-12-06T12:06:18.852Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-object-oriented-class-class-inheritance",
+      "url": "https://typescriptbook.jp/reference/object-oriented/class/class-inheritance",
+      "quoteHash": "68ce031b316e3c9e17d4ebf24de529531f1a0683140e17f314fe475c4cf9307f",
+      "checkedAt": "2026-12-09T08:40:25.195Z",
       "method": "browser",
       "result": "found"
     },
@@ -17686,6 +18886,14 @@
       "url": "https://typescriptbook.jp/reference/object-oriented/class/instanceof-operator",
       "quoteHash": "3ea3b45e9c0cfca57416385e8d414e8038e127aada240484d0f77471f1a35bee",
       "checkedAt": "2026-12-06T12:06:21.111Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+      "url": "https://typescriptbook.jp/reference/object-oriented/class/instanceof-operator",
+      "quoteHash": "92e68c7eacaf1cca6ecc496f5d68803b454d498dd64f4d8e466c8bd78175b63e",
+      "checkedAt": "2026-12-09T08:40:48.186Z",
       "method": "browser",
       "result": "found"
     },
@@ -18020,8 +19228,24 @@
     {
       "ref": "SRC-typescriptbook-statements-exception",
       "url": "https://typescriptbook.jp/reference/statements/exception",
+      "quoteHash": "d5aac26a3c41e0c189f3b9bdae8c99f9d5599e63d96bc5f1a8c3dbaba1f21b15",
+      "checkedAt": "2026-12-09T08:40:25.219Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-exception",
+      "url": "https://typescriptbook.jp/reference/statements/exception",
       "quoteHash": "ecbc30f8f99e619c79459f659c6491ab9c69142b8ea3e9218e635de797aa31d4",
       "checkedAt": "2026-12-09T02:27:17.849Z",
+      "method": "browser",
+      "result": "found"
+    },
+    {
+      "ref": "SRC-typescriptbook-statements-exception",
+      "url": "https://typescriptbook.jp/reference/statements/exception",
+      "quoteHash": "f16eb6833567a8a30fdb06cfffbf5fb7e62227fb8764076d6d1599355a7a1450",
+      "checkedAt": "2026-12-09T08:40:49.443Z",
       "method": "browser",
       "result": "found"
     },
@@ -18133,7 +19357,7 @@
       "ref": "SRC-typescriptbook-statements-never",
       "url": "https://typescriptbook.jp/reference/statements/never",
       "quoteHash": "8185caeba3d74bb35a6bff8279843b5eefdd9c503ccd0a47476485702ca4bb39",
-      "checkedAt": "2026-12-05T09:30:11.308Z",
+      "checkedAt": "2026-12-09T08:39:42.091Z",
       "method": "browser",
       "result": "found"
     },
@@ -18285,7 +19509,7 @@
       "ref": "SRC-typescriptbook-statements-unknown",
       "url": "https://typescriptbook.jp/reference/statements/unknown",
       "quoteHash": "5b9ab950c42f3c42d02adae79674448b1abc0a8afccb8b6703825f2cad66de8c",
-      "checkedAt": "2026-12-09T06:25:09.949Z",
+      "checkedAt": "2026-12-09T08:41:46.409Z",
       "method": "browser",
       "result": "found"
     },
@@ -19461,7 +20685,7 @@
       "ref": "SRC-typescriptbook-values-types-variables-array-spread-syntax-for-array",
       "url": "https://typescriptbook.jp/reference/values-types-variables/array/spread-syntax-for-array",
       "quoteHash": "0cb67727caae2f1f857b3e55f72f948d927e0d73dcea45b46214af2bb9f2331c",
-      "checkedAt": "2026-12-05T08:48:32.538Z",
+      "checkedAt": "2026-12-09T08:34:17.626Z",
       "method": "browser",
       "result": "found"
     },
@@ -52578,6 +53802,2452 @@
       "scene": "quiz",
       "contentHash": "bc97563220b59db6abdc73465bba9bc73044737d127450d49ff9dd03393562aa",
       "checkedAt": "2026-12-09T02:49:34.759Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t1-create/video.json",
+      "scene": "build-map",
+      "contentHash": "b331759369c37b64d8c170e0642b07160eaad439d5d694ae05737a1bae018cf2",
+      "checkedAt": "2026-12-09T08:25:20.789Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t1-create/video.json",
+      "scene": "ledger-story",
+      "contentHash": "7f670a0c4b5a89794c182f300ab189ca57d300abe42839fdf78bae1fe19e87d2",
+      "checkedAt": "2026-12-09T08:25:20.788Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t1-create/video.json",
+      "scene": "size-of-three-answer",
+      "contentHash": "74282cd2c6f3262756ad56b8a443159315ddfe50bb6363b54a2eab77c9cedb25",
+      "checkedAt": "2026-12-09T08:25:20.790Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t1-create/video.json",
+      "scene": "size-of-three-quiz",
+      "contentHash": "98c46ac920cb7dde4a40f51103e0c65bc616b5e22591fcbca70830c3bf6f5627",
+      "checkedAt": "2026-12-09T08:25:20.789Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t2-lookup/video.json",
+      "scene": "fallback",
+      "contentHash": "154f9c2843e8a657701b7ba5771469be1ab6fc0d274b1770a22def1b38337589",
+      "checkedAt": "2026-12-09T08:25:35.542Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t2-lookup/video.json",
+      "scene": "get-value",
+      "contentHash": "01892384303874235457554ae3c2873ed39c663e4fca5287103b3f060f11306b",
+      "checkedAt": "2026-12-09T08:25:35.541Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t2-lookup/video.json",
+      "scene": "has-room",
+      "contentHash": "bef1757f6ce7e974368240613383b7301b6d2796831170e611719788b1f5ad50",
+      "checkedAt": "2026-12-09T08:25:35.543Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t2-lookup/video.json",
+      "scene": "has-zero-answer",
+      "contentHash": "0dc1a75292a237157fcc3c73cbde3d576f314efae55e43661859bb7af9b0cf24",
+      "checkedAt": "2026-12-09T08:25:35.545Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t2-lookup/video.json",
+      "scene": "has-zero-quiz",
+      "contentHash": "324ff42bc4574938230565292b423befdbea375ef73d29e87dd51b436979313e",
+      "checkedAt": "2026-12-09T08:25:35.544Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t2-lookup/video.json",
+      "scene": "purpose",
+      "contentHash": "efe49a2866bb4e806e08ae9d672900453d5f23788d4a0d93139b94c6c178b365",
+      "checkedAt": "2026-12-09T08:25:35.538Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t3-copy-edit/video.json",
+      "scene": "copy",
+      "contentHash": "0d89752af178c5a3cc5cda71bebb37987ee59c23221371e59ba3697da909e369",
+      "checkedAt": "2026-12-09T08:25:51.930Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t3-copy-edit/video.json",
+      "scene": "copy-set-answer",
+      "contentHash": "e0dcc76abfc38570c8121352b4d83188840b55a298ebf5049596eecfbeb18ea3",
+      "checkedAt": "2026-12-09T08:25:51.934Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "undefined はキーがないときで、base には A1 があります。",
+          "reason": "この場面およびそれより前の場面の引用には、Map.get でキーが存在しないときに undefined が返るという記述がない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t3-copy-edit/video.json",
+      "scene": "copy-set-quiz",
+      "contentHash": "e9dfabe2f956f4c6eb0add5b8ebc5a36a6f9a245829ffe5b3f6fbb91a045871f",
+      "checkedAt": "2026-12-09T08:25:51.933Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t3-copy-edit/video.json",
+      "scene": "delete-key",
+      "contentHash": "1071ef057c3fa681ff2d9575518cedfb8a55a7b4ca45d4a55a97095c64b19991",
+      "checkedAt": "2026-12-09T08:25:51.932Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t3-copy-edit/video.json",
+      "scene": "purpose",
+      "contentHash": "6e9723842559b8fa9cfc888b0cb5552354456d59e64fc85673a4b253b7a6e450",
+      "checkedAt": "2026-12-09T08:25:51.929Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l1-map-basics/t3-copy-edit/video.json",
+      "scene": "set-value",
+      "contentHash": "82542eafd5f291e918afaf5f519215e0acfc4a23c2c6ff141d2dabfbef145999",
+      "checkedAt": "2026-12-09T08:25:51.931Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t1-iterate/video.json",
+      "scene": "keys",
+      "contentHash": "7f9c05f8570ffefa26b6ee4ca689eb0e01710e1df55643f8ccbd93a88f3ece40",
+      "checkedAt": "2026-12-09T08:26:16.252Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t1-iterate/video.json",
+      "scene": "pairs",
+      "contentHash": "a2ad97cbf927a47a642850e40debc48ae6318ebb27a14a8e55152969d9d6b8a0",
+      "checkedAt": "2026-12-09T08:26:16.254Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t1-iterate/video.json",
+      "scene": "purpose",
+      "contentHash": "04d0b4b9425b941aec954d97f5511b7a02abeed2a1030ac54aaf37096adbf28e",
+      "checkedAt": "2026-12-09T08:26:16.250Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t1-iterate/video.json",
+      "scene": "reverse",
+      "contentHash": "b7090c8922e769e748f3742aa83dfc4cea2b13fa68ed4f8d6bdb7bfd8a3bbdaa",
+      "checkedAt": "2026-12-09T08:26:16.255Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "roomBySeats.get(6) で定員 6 に対応する値 A1 を読めること",
+          "reason": "この場面および前の場面までの引用に Map の get メソッドに関する記述がなく、get(6) で値を取得できることの裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t1-iterate/video.json",
+      "scene": "reverse-same-answer",
+      "contentHash": "3a5cd0ea4527821d416acf17c657b944b0f0059b6c7322f7b55a10330715e55b",
+      "checkedAt": "2026-12-09T08:26:16.256Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "undefined はキーがないときに返ること",
+          "reason": "この場面および前の場面までの引用に Map の get メソッドの仕様がなく、キーが存在しないときに undefined が返ることの裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t1-iterate/video.json",
+      "scene": "reverse-same-quiz",
+      "contentHash": "edeac6a7147a04da18dbc4cb8b2a216a8b490702e10b7c3fcba8487721f94117",
+      "checkedAt": "2026-12-09T08:26:16.256Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t1-iterate/video.json",
+      "scene": "values",
+      "contentHash": "f0de5c935b46d8953e492bdcebeb5e69532ad1681088784f2173b8587e022d8b",
+      "checkedAt": "2026-12-09T08:26:16.253Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t2-object/video.json",
+      "scene": "purpose",
+      "contentHash": "5b38ca758d9ca0c3b0a9d41754071cd1f358d70e87c6995ee669ef11014abd69",
+      "checkedAt": "2026-12-09T08:26:39.202Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t2-object/video.json",
+      "scene": "sheet-read-answer",
+      "contentHash": "5d219fdfd73071278cfa3fa21da975ac080dca02603e0988f6a16ba9bcf51741",
+      "checkedAt": "2026-12-09T08:26:39.206Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t2-object/video.json",
+      "scene": "sheet-read-quiz",
+      "contentHash": "bf297b097d5d0e86863ff50ca5ed4bd06a7874b9bfa9f74a5729a06e0a8e72fe",
+      "checkedAt": "2026-12-09T08:26:39.205Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t2-object/video.json",
+      "scene": "to-map",
+      "contentHash": "22ca25731b61f2f17f336a8a8ac2e7d41eb742f50e97dce9ff98dc80b0659b7f",
+      "checkedAt": "2026-12-09T08:26:39.205Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t2-object/video.json",
+      "scene": "to-object",
+      "contentHash": "3cbbe85cc4bd5fd096389d7a2c33fafd3148583e110c265143bd903c855a879a",
+      "checkedAt": "2026-12-09T08:26:39.204Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t3-accumulate/video.json",
+      "scene": "add-count",
+      "contentHash": "f1f811ae11b5abbbbdac3ff6af283d6b0b777956550debab3de1e52e1d3e27a8",
+      "checkedAt": "2026-12-09T08:26:55.308Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t3-accumulate/video.json",
+      "scene": "add-people-answer",
+      "contentHash": "cce056bfaaed7afb2637310e0486b6e4b336e2b2f9c8d03844fd6baacc9d45dc",
+      "checkedAt": "2026-12-09T08:26:55.311Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t3-accumulate/video.json",
+      "scene": "add-people-quiz",
+      "contentHash": "6f3f40f8c36f12934f1711107e0a9e82de2979789ab96a40fb3a54bccd2b53ee",
+      "checkedAt": "2026-12-09T08:26:55.310Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t3-accumulate/video.json",
+      "scene": "collect-hours",
+      "contentHash": "510d0c503da22eb3aa3ce76b06963f079c2a27e240f7822bf92254e00d4f34af",
+      "checkedAt": "2026-12-09T08:26:55.309Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "その配列に、push で時刻を足します。",
+          "reason": "配列の push メソッドで要素を追加できることに関する根拠が、この場面および前の場面までの引用に含まれていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l2-map-entries/t3-accumulate/video.json",
+      "scene": "purpose",
+      "contentHash": "c1caf9db0a174a2f33e04e7c6f2a4e58544c64fa495888aa2d4c120620b54787",
+      "checkedAt": "2026-12-09T08:26:55.307Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t1-transform/video.json",
+      "scene": "filter-kept-answer",
+      "contentHash": "76a5a54526e49232b98bfb65095b25c152c959903374bb3a1d2a8b181b6b6238",
+      "checkedAt": "2026-12-09T08:27:19.614Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "filter で定員 8 以上の組だけを残すと kept は B2 の 1 件になり、A1 は外れる",
+          "reason": "Array.prototype.filter が条件を満たす要素だけを残し、満たさない要素を除くことの根拠が引用にない。"
+        },
+        {
+          "claim": "kept.length と capacityByRoom.size の出力が 1 2 になる",
+          "reason": "配列の length プロパティおよび Map の size プロパティで件数を取得できることの根拠が引用にない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t1-transform/video.json",
+      "scene": "filter-kept-quiz",
+      "contentHash": "ad09227de0866b4cb0f396e8f155b65f144ac240b9867691dff122ee402a730e",
+      "checkedAt": "2026-12-09T08:27:19.614Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t1-transform/video.json",
+      "scene": "filter-pairs",
+      "contentHash": "5372177eba03bf02786a8a4b65b59461b1731b5ece32dea2f895fe4aeee2a434",
+      "checkedAt": "2026-12-09T08:27:19.612Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "pairs.filter((entry) => entry[1] >= 8) で 8 以上の組だけを残せる",
+          "reason": "Array.prototype.filter が条件を満たす要素だけを残した配列を返すことの根拠が引用にない。"
+        },
+        {
+          "claim": "large.size, capacityByRoom.size で Map の要素数（1 と 2）を取得できる",
+          "reason": "Map の size プロパティで要素数を取得できることの根拠が引用にない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t1-transform/video.json",
+      "scene": "map-pairs",
+      "contentHash": "bd6abfa1c01754e7c2e66ea8ad9a1c7d2279fecec5a3ada78f5daaa184d73bcb",
+      "checkedAt": "2026-12-09T08:27:19.613Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "pairs.map(...) で組ごとに新しい組を返して配列を作り直せる",
+          "reason": "Array.prototype.map が各要素を変換した新しい配列を返すことの根拠が引用にない。"
+        },
+        {
+          "claim": "返す組には番号と定員のタプルの型 [string, number] を書く",
+          "reason": "TypeScript のタプル型 [string, number] の記法や役割に関する根拠が引用にない。"
+        },
+        {
+          "claim": "doubled.get(\"A1\"), doubled.get(\"B2\") で 12 と 20 を取得できる",
+          "reason": "Map の get メソッドでキーに対応する値を取得できることの根拠が引用にない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t1-transform/video.json",
+      "scene": "purpose",
+      "contentHash": "40998768f43504464fa5fd79b508369fd6a14d597ee1caae94ea9729c96a7980",
+      "checkedAt": "2026-12-09T08:27:19.610Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t2-rank/video.json",
+      "scene": "empty-rank",
+      "contentHash": "d7e052d0b66440fae944e462872108ee43be80761f060b65d00b3b0eeea4be42",
+      "checkedAt": "2026-12-09T08:27:37.926Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "空の配列の先頭を ordered[0]?.[0] で読むと undefined になること",
+          "reason": "空配列の要素参照やオプショナルチェーン（?.）が undefined を返すことを裏付ける引用がありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t2-rank/video.json",
+      "scene": "purpose",
+      "contentHash": "e558caf080c369904c57da3cede5f519852bae9800f27706059c019f3a7865e6",
+      "checkedAt": "2026-12-09T08:27:37.923Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t2-rank/video.json",
+      "scene": "rank-cards",
+      "contentHash": "2c7882a8813a92678d936cf073ae9cf62e3dee367267aa7f5046f3e73593ec12",
+      "checkedAt": "2026-12-09T08:27:37.925Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "同点の要素が元の順のまま残る並べ替えを安定ソートと呼び、Array.prototype.sort() が同点の組の元の順を保つこと",
+          "reason": "引用の「This is what a stable sorting algorithm guarantees.」には「This」の指す内容が含まれておらず、安定ソートが同点の元の順を保つことおよび sort() が安定ソートであることの裏付けになっていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t2-rank/video.json",
+      "scene": "stable-second-answer",
+      "contentHash": "a27775f49e47520b68500d0d3aa1455b9c2d26d62ddecbf8c19762fde63df58c",
+      "checkedAt": "2026-12-09T08:27:37.928Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "sort() が同点の要素について台帳の順（元の順）を保つため、答えが A（D4）であること",
+          "reason": "引用の「This is what a stable sorting algorithm guarantees.」には「This」の内容がなく、sort() が安定ソートで同点の元の順を保つことの裏付けになっていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t2-rank/video.json",
+      "scene": "stable-second-quiz",
+      "contentHash": "b6c5a9e3f9ce941b2bb61ee3630f7bf326e1cbe0d9d5ed20e0e17f4a281d3b73",
+      "checkedAt": "2026-12-09T08:27:37.927Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t3-update-conditionally/video.json",
+      "scene": "first-only",
+      "contentHash": "47a844b373797539f2ee62107fa36e231a13d0b793e1f2dbd770bee851dae82a",
+      "checkedAt": "2026-12-09T08:27:59.837Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t3-update-conditionally/video.json",
+      "scene": "latest",
+      "contentHash": "cb83a81c3b6b34eea47099376fda6f8a9b51d39e6da2ec1f9afeca8877fac7da",
+      "checkedAt": "2026-12-09T08:27:59.837Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t3-update-conditionally/video.json",
+      "scene": "overwrite-last-answer",
+      "contentHash": "42a7a1dbf9847acb5db40631f150e4cefa6db7dff6610011da9edd8b18ebe227",
+      "checkedAt": "2026-12-09T08:27:59.839Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t3-update-conditionally/video.json",
+      "scene": "overwrite-last-quiz",
+      "contentHash": "7223089b2f8aa2503cee356dd594236c6689a1f4fffb69a8539cce3cc55a7db9",
+      "checkedAt": "2026-12-09T08:27:59.838Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t3-update-conditionally/video.json",
+      "scene": "purpose",
+      "contentHash": "e14613b7c95040bd3fac4d90b5efc0ddff95ef05ef50b7e695d4595b1781d8af",
+      "checkedAt": "2026-12-09T08:27:59.835Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u01-map/l3-map-results/t3-update-conditionally/video.json",
+      "scene": "read-only",
+      "contentHash": "d334f4181c91885b77b99a4e666868079b1651c61228f62872689bcf1ccf26ec",
+      "checkedAt": "2026-12-09T08:27:59.840Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "ReadonlyMap は読むだけの Map の型であり、Map を渡して get で値を読める",
+          "reason": "この場面およびそれより前の場面の引用には、ReadonlyMap 型や、読むだけの Map として Map を渡して get で値を読めることに関する記述がない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t1-create/video.json",
+      "scene": "purpose",
+      "contentHash": "4e91451bbb79d8a5a6313fb4ccc9b492cb851aae6291291e5d9e63baaf86a741",
+      "checkedAt": "2026-12-09T08:28:38.121Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t1-create/video.json",
+      "scene": "repeat-answer",
+      "contentHash": "37e5a349fbf74c9d96274922c849c9716b9a7f185445def88b982b317c32f5a6",
+      "checkedAt": "2026-12-09T08:28:38.126Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t1-create/video.json",
+      "scene": "repeat-check",
+      "contentHash": "85d172622a9fd0bc302c487243a9629c7a848ebefc53b8ebaa713507dbef32d6",
+      "checkedAt": "2026-12-09T08:28:38.125Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t1-create/video.json",
+      "scene": "repeat-quiz",
+      "contentHash": "32486d20528c9c80c6598982d9b85f3ca633d06aca49674a6482db1fd25e80c2",
+      "checkedAt": "2026-12-09T08:28:38.125Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t1-create/video.json",
+      "scene": "request-cards",
+      "contentHash": "e99fdf2e4df49f79f86ab0782491255cf0eecd78935395616cbee7698ec74dfb",
+      "checkedAt": "2026-12-09T08:28:38.123Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "requests.length が 3 になること（画面の「console.log(requests.length, fixtureCodes.size); // 3 2」および「length 3」）",
+          "reason": "この場面およびそれより前の場面の引用には、配列の length プロパティが要素数（スロット数）を表すことの根拠が含まれていません（Array の length に関する引用は後の repeat-check の場面で初めて登場します）。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t1-create/video.json",
+      "scene": "size-answer",
+      "contentHash": "6b6b715b3445003ec378181f99009e906b620918c5dab7b3f173e9a4105d5c18",
+      "checkedAt": "2026-12-09T08:28:38.124Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t1-create/video.json",
+      "scene": "size-quiz",
+      "contentHash": "1705ff20f9f768220993927c96776497cff7b36b98b789bad7a2b11f915a809d",
+      "checkedAt": "2026-12-09T08:28:38.124Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t2-to-array/video.json",
+      "scene": "order-answer",
+      "contentHash": "484293a18fd43f7849d383dbea46fe752f21cfe9081aaeaf850ff930bf5f1c92",
+      "checkedAt": "2026-12-09T08:29:06.043Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "distinct.sort((x, y) => x - y) の結果が B の [ 4, 30 ]（小さい順）になる",
+          "reason": "これまでの引用には比較関数 (x, y) => x - y を渡したときに数値の小さい順に並ぶという根拠がない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t2-to-array/video.json",
+      "scene": "order-quiz",
+      "contentHash": "854d2f3f09222827b03714a227348ac663d2b1c9dbaff4ed8457b968f74231ff",
+      "checkedAt": "2026-12-09T08:29:06.042Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t2-to-array/video.json",
+      "scene": "purpose",
+      "contentHash": "587b6446ee6132c79a517dd26f804e8798b1338e8839e3037f0804d408e09de5",
+      "checkedAt": "2026-12-09T08:29:06.038Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t2-to-array/video.json",
+      "scene": "spread-sort",
+      "contentHash": "76c252f4346d05b3231c5238aa528bfc644f800185580802fb578be7fda93a51",
+      "checkedAt": "2026-12-09T08:29:06.041Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "distinct.sort((x, y) => x - y) で小さい順に並べられ、結果が [ 2, 12 ] になる",
+          "reason": "Array.prototype.sort の引用には配列をインプレースでソートして同じ配列の参照を返すことしか書かれておらず、比較関数 (x, y) => x - y によって数値の小さい順に並ぶという根拠がない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t2-to-array/video.json",
+      "scene": "string-chars",
+      "contentHash": "15cb844307e38d630e8e5ba31725be40dc29277577a9fc6781f16e06b3ee57c2",
+      "checkedAt": "2026-12-09T08:29:06.044Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "letters.join(\"\") でつなぐと届いた順の文字列（ABC）になる",
+          "reason": "Array.prototype.join の動作に関する引用がこの場面にもそれより前の場面にもない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t3-copy-edit/video.json",
+      "scene": "copy-has",
+      "contentHash": "8c6a2b753bafb1185bce4470198d297ec70ef3d2ebd982ae24b2bfec19a2c77c",
+      "checkedAt": "2026-12-09T08:29:26.109Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t3-copy-edit/video.json",
+      "scene": "purpose",
+      "contentHash": "e7a8f75ae9248519fd484deacf6bc91e482b25efc1bb53dd5764ce2bbb67797c",
+      "checkedAt": "2026-12-09T08:29:26.107Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t3-copy-edit/video.json",
+      "scene": "toggle",
+      "contentHash": "4c18657c8df20f4b251d58cd6875c20ff89ded05e782df41554aa4fc341be25e",
+      "checkedAt": "2026-12-09T08:29:26.109Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t3-copy-edit/video.json",
+      "scene": "toggle-check-answer",
+      "contentHash": "a05238a0c59c6edaff50c59fd15dd6b17efb0229118ceca4a6cc1e2e9f2dfb8d",
+      "checkedAt": "2026-12-09T08:29:26.110Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l1-set-basics/t3-copy-edit/video.json",
+      "scene": "toggle-check-quiz",
+      "contentHash": "8ad27d94e2de3dcfc473233e35d9c430d4f099e28925e2a023c1b157b49508d9",
+      "checkedAt": "2026-12-09T08:29:26.110Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l2-set-operations/t1-union/video.json",
+      "scene": "purpose",
+      "contentHash": "b5ea272725b146e1506859171eb33001ec757e5ed7bc3fe319fb8c64590a7236",
+      "checkedAt": "2026-12-09T08:29:39.936Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l2-set-operations/t1-union/video.json",
+      "scene": "union-answer",
+      "contentHash": "4bf070bbdab62ce290dbf27b24aa1ed8733d2d497b9760413bf455bdef10ffa5",
+      "checkedAt": "2026-12-09T08:29:39.939Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l2-set-operations/t1-union/video.json",
+      "scene": "union-cards",
+      "contentHash": "fbe99325271b762cf290f5bc7e0d04f10db2fa5859e36c8b892b2bd59f3f29d9",
+      "checkedAt": "2026-12-09T08:29:39.937Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "どちらかにある値の集まりを、和集合と呼びます。（用語札：和集合「どちらかにある値の集まり」）",
+          "reason": "この場面までの引用には Set の数学的な集合演算に関するメソッドの存在は書かれているが、「和集合」という用語や「どちらかにある値の集まり」という定義の裏付けがない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l2-set-operations/t1-union/video.json",
+      "scene": "union-quiz",
+      "contentHash": "8950134c0bf8a6f19992a2771242b4f5b0fd10a64c88849359228346b392ed42",
+      "checkedAt": "2026-12-09T08:29:39.938Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l2-set-operations/t2-membership-filter/video.json",
+      "scene": "both",
+      "contentHash": "12f37e0b5df8facbc465f5934ff47295e4f855694dc6e49fdec03a800d20e354",
+      "checkedAt": "2026-12-09T08:29:54.485Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "両方にある設備を、共通部分と呼びます。",
+          "reason": "この場面およびそれ以前の場面の引用には、両方にある値の集まりを「共通部分」と呼ぶという記述がありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l2-set-operations/t2-membership-filter/video.json",
+      "scene": "both-answer",
+      "contentHash": "b760e6faf812aef2271073c4489f4a29be7689107fff4e8761002e78a3d26b98",
+      "checkedAt": "2026-12-09T08:29:54.487Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l2-set-operations/t2-membership-filter/video.json",
+      "scene": "both-quiz",
+      "contentHash": "e26ae43845f75701d142856aba87f07a2d9dc5079aa7640c37783764cf662cf5",
+      "checkedAt": "2026-12-09T08:29:54.486Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l2-set-operations/t2-membership-filter/video.json",
+      "scene": "either",
+      "contentHash": "ba040a8ad82ebeb56f91b4f892038145cd1dbe794e086a995c092ae0abeb9778",
+      "checkedAt": "2026-12-09T08:29:54.490Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "片方だけにある集まりを、対称差と呼びます。",
+          "reason": "この場面およびそれ以前の場面の引用には、片方だけにある集まりを「対称差」と呼ぶという記述がありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l2-set-operations/t2-membership-filter/video.json",
+      "scene": "only-left",
+      "contentHash": "4728b89884f8a9a8e4cb7b4f39bb59483b3855f21b3b6a649b17a10883a79f18",
+      "checkedAt": "2026-12-09T08:29:54.488Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "左にあって右に無い設備を、差集合と呼びます。",
+          "reason": "この場面およびそれ以前の場面の引用には、左にあって右に無い値を「差集合」と呼ぶという記述がありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l2-set-operations/t2-membership-filter/video.json",
+      "scene": "only-left-answer",
+      "contentHash": "398f9ca1c785bfe7b62c4d25aa7717b541e96b41b411f1f5a590621ec00e384f",
+      "checkedAt": "2026-12-09T08:29:54.489Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l2-set-operations/t2-membership-filter/video.json",
+      "scene": "only-left-quiz",
+      "contentHash": "af162bba18950d52afd8ee2572b3ba4f4ebe90a9c9cb41b246e89bbdf1c66592",
+      "checkedAt": "2026-12-09T08:29:54.489Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l2-set-operations/t2-membership-filter/video.json",
+      "scene": "purpose",
+      "contentHash": "007cf7373ba9047a8f0b436b2aeefe142ca436719ff8041442b1b793a6912a47",
+      "checkedAt": "2026-12-09T08:29:54.483Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t1-all-or-any/video.json",
+      "scene": "empty",
+      "contentHash": "44e414df88cbbac9ebdf81fb68b8b0532e95b13608665d9d329b98940d1c36ea",
+      "checkedAt": "2026-12-09T08:30:13.468Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t1-all-or-any/video.json",
+      "scene": "every-some",
+      "contentHash": "5bb810af7bd0ea1c0b4ec0b2b15345708db2e3589022136a42121b6efe98c0c5",
+      "checkedAt": "2026-12-09T08:30:13.465Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t1-all-or-any/video.json",
+      "scene": "every-some-answer",
+      "contentHash": "f1c0d54267b5156ba6402539fe0f7ac408e623056da88f447b42feb1a90f65ee",
+      "checkedAt": "2026-12-09T08:30:13.467Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t1-all-or-any/video.json",
+      "scene": "every-some-quiz",
+      "contentHash": "ccf72a13336b4cfe0fcef60ebfc14b036dc2af1a1294a357225a743ab4de5e50",
+      "checkedAt": "2026-12-09T08:30:13.466Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t1-all-or-any/video.json",
+      "scene": "purpose",
+      "contentHash": "32318da2bd969793d603f9e89cad6153d9b00c105540563501fd382f121fda7b",
+      "checkedAt": "2026-12-09T08:30:13.464Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t1-all-or-any/video.json",
+      "scene": "same-set",
+      "contentHash": "d0ea0a1560feed4969eee4d67e788b58911503487343d1405314516df38747a7",
+      "checkedAt": "2026-12-09T08:30:13.468Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "全部入っている関係を、部分集合と呼びます。（部分集合：全部が相手に入る集まり）",
+          "reason": "引用の「A.isSubsetOf(B) Boolean」にはメソッド名と戻り値の型しかなく、全部入っている関係を部分集合と呼ぶことやその定義の裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t2-seen/video.json",
+      "scene": "again-answer",
+      "contentHash": "fa71fe8ac22666ef22e97fa1b8e15d49c5e816dda7c0649ae33b2f0223dfc173",
+      "checkedAt": "2026-12-09T08:31:06.256Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t2-seen/video.json",
+      "scene": "again-quiz",
+      "contentHash": "53ce265413eec0528210946531280bd64fc9ebfd9e278c8ebffe1a6e875de17b",
+      "checkedAt": "2026-12-09T08:31:06.255Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t2-seen/video.json",
+      "scene": "first-slip",
+      "contentHash": "ca26be05e976a457d141dde38e2037534cadd9c5820a480c83ed91d889c1e453",
+      "checkedAt": "2026-12-09T08:31:06.257Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t2-seen/video.json",
+      "scene": "nested",
+      "contentHash": "61f1a71b6f0eed748a9b799d8957a0ce28f9168951d8abea23ab5d8baa1d3698",
+      "checkedAt": "2026-12-09T08:31:06.260Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t2-seen/video.json",
+      "scene": "purpose",
+      "contentHash": "a19828ff441e36477cb536b7f67f35bfa7c4cf25dd2ea61f8093c86a3fd5c89d",
+      "checkedAt": "2026-12-09T08:31:06.245Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t2-seen/video.json",
+      "scene": "seen-flow",
+      "contentHash": "8041be21f562d721f4b95b454ed37f869eb4ba7e64604d4c4c31a176414f5182",
+      "checkedAt": "2026-12-09T08:31:06.248Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t2-seen/video.json",
+      "scene": "stop",
+      "contentHash": "b4a6d1b09ef511bb0c77fd64b81604490fc8ada06300ccb118d26bd3344a0bfb",
+      "checkedAt": "2026-12-09T08:31:06.253Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t2-seen/video.json",
+      "scene": "visited-answer",
+      "contentHash": "86b20931e79324284c3235c6d089e33addb6fd7ce9e7add9b0ea1e13942fd678",
+      "checkedAt": "2026-12-09T08:31:06.251Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u02-set/l3-set-checks/t2-seen/video.json",
+      "scene": "visited-quiz",
+      "contentHash": "771f49a65a946b4f5a8a0114c83b8c2b3e93826a7bc606fbc4ac2e32fd97f6eb",
+      "checkedAt": "2026-12-09T08:31:06.250Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l1-calendar-parts/t1-local-date/video.json",
+      "scene": "answer",
+      "contentHash": "d1722f6b7534fdab18e05d326b7825dc847cedc39411e875e1d770c6d26a8571",
+      "checkedAt": "2026-12-09T08:32:12.534Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l1-calendar-parts/t1-local-date/video.json",
+      "scene": "make",
+      "contentHash": "75998afb2434c153ddfba77152f19095f67de2168a79ee4d6309da65218b6c0b",
+      "checkedAt": "2026-12-09T08:32:12.531Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "年、月、日、時の順に、数を渡して作ります。",
+          "reason": "この場面およびそれ以前の引用には、Date コンストラクタに引数を年・月・日・時の順で渡すという記述がありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l1-calendar-parts/t1-local-date/video.json",
+      "scene": "month-number",
+      "contentHash": "bcf5ea9be0af4f182ab2a86af4404078c530864d4638cebac5cd116de997cee4",
+      "checkedAt": "2026-12-09T08:32:12.532Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l1-calendar-parts/t1-local-date/video.json",
+      "scene": "purpose",
+      "contentHash": "d1e5de09df6331a3b4e2a7ca3308e2f7424148209f7895d878741ebc1159d446",
+      "checkedAt": "2026-12-09T08:32:12.530Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l1-calendar-parts/t1-local-date/video.json",
+      "scene": "quiz",
+      "contentHash": "c8b851f7dc91e8282e5b100a52614eae06952615817abb348405b22f1e772b54",
+      "checkedAt": "2026-12-09T08:32:12.533Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l1-calendar-parts/t1-local-date/video.json",
+      "scene": "read-day-hour",
+      "contentHash": "fd6fd5ce3f8b42d7dd8ae4d727c28ce6cf27152ced2d5b20d412043c2225268d",
+      "checkedAt": "2026-12-09T08:32:12.536Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l1-calendar-parts/t1-local-date/video.json",
+      "scene": "read-year-month",
+      "contentHash": "589558809cdf4ea0fc30e762b3ebeee380aaa4990d6215ff289bf97dbcb0ac23",
+      "checkedAt": "2026-12-09T08:32:12.535Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l1-calendar-parts/t1-local-date/video.json",
+      "scene": "rebuild",
+      "contentHash": "52145c12a6fa01d0719adaece475fd10d99887184d681bf9d184b6d7e77ace89",
+      "checkedAt": "2026-12-09T08:32:12.536Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l1-calendar-parts/t2-weekday/video.json",
+      "scene": "answer",
+      "contentHash": "d62f572a564541ab69433d8614889927056fb642150fc6b8006645d1248fe7eb",
+      "checkedAt": "2026-12-09T08:32:32.939Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l1-calendar-parts/t2-weekday/video.json",
+      "scene": "purpose",
+      "contentHash": "b170796f0408db1acda5935198e73ae6d5814cca73a1ce2397cca5e177f9c9a5",
+      "checkedAt": "2026-12-09T08:32:32.936Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l1-calendar-parts/t2-weekday/video.json",
+      "scene": "quiz",
+      "contentHash": "6103a0a365510463160bc067b3e96500d71630f411a8a80fd17f19b0485387aa",
+      "checkedAt": "2026-12-09T08:32:32.938Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l1-calendar-parts/t2-weekday/video.json",
+      "scene": "week",
+      "contentHash": "b95caf7e8abbef8f0f74ba157e520816fb45d772411b812cc02ce440ad16fe4d",
+      "checkedAt": "2026-12-09T08:32:32.937Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t1-copy-shift/video.json",
+      "scene": "answer",
+      "contentHash": "a8ae4ea1f71bf33615aea5f3f0d9e6cb45dbee09dc1cc62aeb93fccb27f1112d",
+      "checkedAt": "2026-12-09T08:32:50.949Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t1-copy-shift/video.json",
+      "scene": "copy",
+      "contentHash": "f9897430ec48f67ab30b67f59863a47148f2584a33c620fb15a9a2c589b60cb1",
+      "checkedAt": "2026-12-09T08:32:50.945Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t1-copy-shift/video.json",
+      "scene": "purpose",
+      "contentHash": "85a5c8a6f2d4dfc24c6d98f9062169bcf4de212aae2315430ff1782e68fbd33a",
+      "checkedAt": "2026-12-09T08:32:50.943Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t1-copy-shift/video.json",
+      "scene": "quiz",
+      "contentHash": "c32bd3a2c984a306515fe01bca5fa210f896ab5a816aeed676c9f402d6897ffc",
+      "checkedAt": "2026-12-09T08:32:50.948Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t1-copy-shift/video.json",
+      "scene": "shift-date",
+      "contentHash": "4d3b36267ade1f80eed7593b67325dfdf8b45d49d4f5ace8e5d42b803eca171b",
+      "checkedAt": "2026-12-09T08:32:50.946Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t1-copy-shift/video.json",
+      "scene": "shift-hours",
+      "contentHash": "4ea3f0eacd8cb1d1cb1c97d5eb0d804bcd26afa94b097271981ec232859d1fe6",
+      "checkedAt": "2026-12-09T08:32:50.950Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t2-format-parts/video.json",
+      "scene": "answer",
+      "contentHash": "37337b6fc7cfe1dacf9a0cdb7c1ee8a4c687ab43d2b18a6f9b04b0989a4831db",
+      "checkedAt": "2026-12-09T08:33:09.157Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "B は先頭に零を足した三桁で正解であり、C は零を後ろに足しているため誤りである",
+          "reason": "この場面までの根拠の引用には padStart() が文字列の先頭に追加する仕様が明記されておらず、B（010）と C（100）の正誤を根拠で裏付けられないため。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t2-format-parts/video.json",
+      "scene": "hour-minute",
+      "contentHash": "0928583d1297e7fe7496944397945c7def38ab91e8ddc09b01b2405802695db6",
+      "checkedAt": "2026-12-09T08:33:09.158Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t2-format-parts/video.json",
+      "scene": "iso-date",
+      "contentHash": "7982c57620d7fc0358704e56d10edaad9d01d737049de6674033abd0ad5a62ed",
+      "checkedAt": "2026-12-09T08:33:09.160Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t2-format-parts/video.json",
+      "scene": "jp-card",
+      "contentHash": "b7d35cb2883c24bf1d5466e4afa0cf4afd092834f326f316e4281df611b864da",
+      "checkedAt": "2026-12-09T08:33:09.161Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t2-format-parts/video.json",
+      "scene": "minutes",
+      "contentHash": "fac608c65008d9e92ddc075130c1cbd5cb6c1ee8a977159d93d6fd4dc777607e",
+      "checkedAt": "2026-12-09T08:33:09.153Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "bookingAt.getHours() で時（9）を取得し、時と分を並べると9と5が出る",
+          "reason": "この場面までの根拠には getMinutes() の説明しかなく、getHours() の仕様や戻り値に関する引用がないため。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t2-format-parts/video.json",
+      "scene": "pad",
+      "contentHash": "fab1b2474499e71d12174e1b15820bc67dc1776c12f4026bd973c5db4bcf6a1a",
+      "checkedAt": "2026-12-09T08:33:09.154Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "数は、String で文字列に変えます。",
+          "reason": "この場面までの根拠に String() で数値を文字列へ変換する仕様の引用がないため。"
+        },
+        {
+          "claim": "padStart は、文字列の先頭に文字を足します。",
+          "reason": "引用には指定した長さになるよう文字列で埋めることは書かれているが、先頭に追加することについての記述が含まれていないため。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t2-format-parts/video.json",
+      "scene": "purpose",
+      "contentHash": "cb3f1bc0643788afacbb25a19cca02266487621f68e07c40e02f742cb428c431",
+      "checkedAt": "2026-12-09T08:33:09.151Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t2-format-parts/video.json",
+      "scene": "quiz",
+      "contentHash": "a806d59c9e455674d6adb339a0171c0b11eb9a4b152c81cef252d3d43ba06530",
+      "checkedAt": "2026-12-09T08:33:09.156Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t3-parse-local/video.json",
+      "scene": "answer",
+      "contentHash": "a1f7434d4a54206f4c10c28bedab227bfa41fa1803b9f100188ea1032a25cf48",
+      "checkedAt": "2026-12-09T08:33:37.529Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t3-parse-local/video.json",
+      "scene": "build",
+      "contentHash": "7e2b799926de0bcc986d509bf04730eaa1c0666bacad4439d0c6cda5a0c6e57b",
+      "checkedAt": "2026-12-09T08:33:37.526Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "月は、月番号にするために一を引きます。",
+          "reason": "Date コンストラクタの月の引数が 0 始まり（1月が0〜12月が11）であるという根拠は、この場面よりあとの quiz 場面で初めて示されており、この場面までの根拠には含まれていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t3-parse-local/video.json",
+      "scene": "check",
+      "contentHash": "53c58dd308baccf543e89411e04e8b654fb136d503cf347895bf9b0e109815f0",
+      "checkedAt": "2026-12-09T08:33:37.525Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t3-parse-local/video.json",
+      "scene": "purpose",
+      "contentHash": "d040731ad75b31301aa5f6027868ae0746030d453f2cce412463c2ff99373e9a",
+      "checkedAt": "2026-12-09T08:33:37.521Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t3-parse-local/video.json",
+      "scene": "quiz",
+      "contentHash": "2c8f78a536aa593635023429f10d9cd330396d0d61bf29ed61bf8248985b7929",
+      "checkedAt": "2026-12-09T08:33:37.528Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l2-edit-and-display/t3-parse-local/video.json",
+      "scene": "wrong",
+      "contentHash": "382019eab8fc348f15992d3085d1d78667b841a85b1d2af0d949ad424fd5a44d",
+      "checkedAt": "2026-12-09T08:33:37.523Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "ロサンゼルスの設定では、三月三十一日の十七時です。（TZ=America/Los_Angeles: 3 31 17）",
+          "reason": "この場面までの根拠には、America/Los_Angeles のタイムゾーンオフセットや、2026-04-01 をその設定で読んだときに3月31日17時になることの裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t1-calendar-match/video.json",
+      "scene": "answer",
+      "contentHash": "be83835c11501acc005c0ac61e9afc0d764ff3789239bb1ce2460e904f491c0e",
+      "checkedAt": "2026-12-09T08:33:58.351Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t1-calendar-match/video.json",
+      "scene": "full-years",
+      "contentHash": "35fe580fdca5c575a4eca47ac78e1017acc319c5545070c8bda6a8f3fc6939d4",
+      "checkedAt": "2026-12-09T08:33:58.353Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t1-calendar-match/video.json",
+      "scene": "purpose",
+      "contentHash": "0a5c4ba723d8f33a93993d6041cb1169ecdd5cbf627b55b0b7d77387ce4a706f",
+      "checkedAt": "2026-12-09T08:33:58.348Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t1-calendar-match/video.json",
+      "scene": "quiz",
+      "contentHash": "a8047e1351641b61a7f85253644e9d82d078e5be9384c64f63699989029cd6a8",
+      "checkedAt": "2026-12-09T08:33:58.350Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t1-calendar-match/video.json",
+      "scene": "same-day",
+      "contentHash": "0d4d957794d958e0bc3b6e98d83a1acebf9aad99bcdbf56d37508b8e9a4d2d7b",
+      "checkedAt": "2026-12-09T08:33:58.349Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t1-calendar-match/video.json",
+      "scene": "year-gap",
+      "contentHash": "b17739c45a7b6bb7a49c6cff47080ec2f625c83ed7024d66734afa01f37fcdf4",
+      "checkedAt": "2026-12-09T08:33:58.352Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t2-instant-order/video.json",
+      "scene": "answer",
+      "contentHash": "53ff836335f27409fb48d73304a58db64603fb029120b5ce8ecc5492726ab00b",
+      "checkedAt": "2026-12-09T08:34:17.929Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "C は、時の数を比べて、九は十一より大きくありません。",
+          "reason": "getHours() が時の数を返すことについて、この場面までの根拠に引用がありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t2-instant-order/video.json",
+      "scene": "line",
+      "contentHash": "4ef94647706da6ea1e396f90990c16973529fc063594067ed79b58d91b14ebe0",
+      "checkedAt": "2026-12-09T08:34:17.927Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t2-instant-order/video.json",
+      "scene": "pick",
+      "contentHash": "c107a524783fac08b1fc39f9ef5a2b65a47715d84eae9c20addc1a72a565ccb4",
+      "checkedAt": "2026-12-09T08:34:17.931Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t2-instant-order/video.json",
+      "scene": "purpose",
+      "contentHash": "b54a67a56e62dce4e0932220b91c81dfde5b1f3c2b04af275883b6fc6d68719e",
+      "checkedAt": "2026-12-09T08:34:17.925Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t2-instant-order/video.json",
+      "scene": "quiz",
+      "contentHash": "6af6149c981db1c5fecbd60352269d730a2c6ab0a98a7ffcfc197c975aacd7d4",
+      "checkedAt": "2026-12-09T08:34:17.928Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t2-instant-order/video.json",
+      "scene": "sort",
+      "contentHash": "f42486b8f7b976ef4d38aaec209d29214d61e30479ef1f6e784a2da77fd9feab",
+      "checkedAt": "2026-12-09T08:34:17.932Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t3-calendar-distance/video.json",
+      "scene": "answer",
+      "contentHash": "2b4609d50066365f9fbd7af0f50c8a217af289a5ae576310c13b39d9cdce864c",
+      "checkedAt": "2026-12-09T08:34:36.563Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t3-calendar-distance/video.json",
+      "scene": "diff",
+      "contentHash": "78e3ffcfca8f155949e38444faf66da3fd5ddd19756f5776ee9b8d8d9679e15d",
+      "checkedAt": "2026-12-09T08:34:36.561Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t3-calendar-distance/video.json",
+      "scene": "elapsed",
+      "contentHash": "ff2a277f5b7e22017c12776e2a1c5579c5040f452c67c80a6952cf6a4748b49e",
+      "checkedAt": "2026-12-09T08:34:36.560Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t3-calendar-distance/video.json",
+      "scene": "mark",
+      "contentHash": "96f1ef6344bfebb22061c17b35f507bf4b9b414a26cd76af37ad208b1fc06192",
+      "checkedAt": "2026-12-09T08:34:36.561Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t3-calendar-distance/video.json",
+      "scene": "purpose",
+      "contentHash": "882557cbe24edf8ba464b6e8c5ad5321db3c810213e6ec96a99166dad4ed24e7",
+      "checkedAt": "2026-12-09T08:34:36.558Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l3-compare-dates/t3-calendar-distance/video.json",
+      "scene": "quiz",
+      "contentHash": "8f6db16ead225e45dc7f3d806a49f8a8c748c1364e49ee7796f4075545326ee3",
+      "checkedAt": "2026-12-09T08:34:36.562Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l4-month-boundaries/t1-last-day/video.json",
+      "scene": "answer",
+      "contentHash": "9b3e502ab7044f833506168773ed4c1bdfca90e1e0b9de44388f7d466f91d5d2",
+      "checkedAt": "2026-12-09T08:34:52.365Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l4-month-boundaries/t1-last-day/video.json",
+      "scene": "calendar",
+      "contentHash": "adef02322f53e11896ce50846feeb1a62db9407be6343a79679c5d4f23fc46e5",
+      "checkedAt": "2026-12-09T08:34:52.363Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "console.log(endDay.getMonth() + 1, endDay.getDate()); の結果が 5 31 になること（endDay.getMonth() + 1 が 5 を返すこと）",
+          "reason": "この場面までの根拠には Date コンストラクタの月番号と getDate() の説明しかなく、getMonth() メソッドの仕様や戻り値が 0 始まりであることの裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l4-month-boundaries/t1-last-day/video.json",
+      "scene": "from-date",
+      "contentHash": "bd5b2f536f9aa36a639896d82ecf8fe9d69f2da99ac31d1bd9a39511eddebbbe",
+      "checkedAt": "2026-12-09T08:34:52.367Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "bookingAt.getFullYear() で予約の年を読めること",
+          "reason": "この場面までの根拠には getFullYear() メソッドの説明がなく、Date インスタンスから年を取得できることの裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l4-month-boundaries/t1-last-day/video.json",
+      "scene": "leap",
+      "contentHash": "7d702939f71828e566c23d91deddea438f89f27441e4384e9f669c3a3db161f1",
+      "checkedAt": "2026-12-09T08:34:52.366Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "console.log(leapEnd.getMonth() + 1, leapEnd.getDate()); // 2 29（leapEnd.getMonth() + 1 が 2 を返すこと）",
+          "reason": "この場面までの根拠には getMonth() メソッドの説明がなく、getMonth() + 1 が 2 を返すことの裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l4-month-boundaries/t1-last-day/video.json",
+      "scene": "purpose",
+      "contentHash": "309d6c81ca4ecff4dd391597ac37811bcce70ad0f868e2ee19f8ca41a013d8df",
+      "checkedAt": "2026-12-09T08:34:52.361Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l4-month-boundaries/t1-last-day/video.json",
+      "scene": "quiz",
+      "contentHash": "e06f1c51bed7694b2f3f9935dc12cc6a9dc2d33831e20b0a401faead91ae99ea",
+      "checkedAt": "2026-12-09T08:34:52.364Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u03-date/l4-month-boundaries/t1-last-day/video.json",
+      "scene": "year-cross",
+      "contentHash": "bb5b089cab58aa9c31e32ca6cf3c1dca00da4d6a2238809290d5654ec8edd2da",
+      "checkedAt": "2026-12-09T08:34:52.367Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "yearEnd.getFullYear() が 2026 を返すこと",
+          "reason": "この場面までの根拠には getFullYear() メソッドの説明がなく、getFullYear() で年を取得できることの裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t1-reject-input/video.json",
+      "scene": "pick-error",
+      "contentHash": "38f76ca1e8c1dc587dc80ed4d3184cf831ca79410a4ddb4afa0955df2e087b76",
+      "checkedAt": "2026-12-09T08:39:43.379Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t1-reject-input/video.json",
+      "scene": "purpose",
+      "contentHash": "f3aa93085deb62eac3ca943d70b53431c78b488055ff73c38336d9ae088be837",
+      "checkedAt": "2026-12-09T08:39:43.373Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t1-reject-input/video.json",
+      "scene": "range-answer",
+      "contentHash": "66f27cc00ffe7b58dbf51cb0f9684da633974526cdd0dfdda42be8bd8a5df3e4",
+      "checkedAt": "2026-12-09T08:39:43.381Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t1-reject-input/video.json",
+      "scene": "range-error",
+      "contentHash": "a09d6997fa17245e32bad0e425015c0693845b47305c546da98a97104a1b6c8b",
+      "checkedAt": "2026-12-09T08:39:43.378Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t1-reject-input/video.json",
+      "scene": "range-quiz",
+      "contentHash": "3b606eda48d464b401227e9900c2552f0133ef5426f82250d99624b065fe3942",
+      "checkedAt": "2026-12-09T08:39:43.380Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t1-reject-input/video.json",
+      "scene": "stop-booking",
+      "contentHash": "1a925a3d05b38d1463e3ec95790c3c816f1953656950b87b74c3b57749f8b745",
+      "checkedAt": "2026-12-09T08:39:43.375Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t1-reject-input/video.json",
+      "scene": "type-answer",
+      "contentHash": "11c58311b2b6812a31c5a3368c4cb206fd366c850b2f169461fc1bf42c77b79c",
+      "checkedAt": "2026-12-09T08:39:43.377Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "RangeError は、範囲の外のときの種類です。",
+          "reason": "この場面およびそれより前の場面の引用には、RangeError に関する記述がなく、範囲外のときの種類であるという裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t1-reject-input/video.json",
+      "scene": "type-error",
+      "contentHash": "71b062691112cd89bcd8bee7bce6097dc2641c49d6b487696bc16e04f9050f31",
+      "checkedAt": "2026-12-09T08:39:43.376Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t1-reject-input/video.json",
+      "scene": "type-quiz",
+      "contentHash": "24b9d9a1f6d912ad9d615d1ef18ec286b9869b14d6ccb8c7a04a09db4da1e74c",
+      "checkedAt": "2026-12-09T08:39:43.377Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t2-selective-catch/video.json",
+      "scene": "broken-slip",
+      "contentHash": "5131f95a8e713a73b5a9aade935d4dbd154b2d7b7c11a273c9402c728b5ae223",
+      "checkedAt": "2026-12-09T08:40:01.886Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "読めない文字のときは、SyntaxError が投げられます。",
+          "reason": "この場面までの引用では、JSON.parse が不正な JSON に対して例外を投げること（Thrown if the string to parse is not valid JSON.）は書かれているが、投げられる例外の種類が SyntaxError であることは明示されていない。"
+        },
+        {
+          "claim": "catch の中の記録に、その種類の名前（SyntaxError）が出ます。",
+          "reason": "この場面までの引用に Error の name プロパティに関する記述がなく、failure.name に例外の種類名が入ることの裏付けがない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t2-selective-catch/video.json",
+      "scene": "catch-all",
+      "contentHash": "e38770aa2ab098c049192c979c5a0445fd65d4bbe1087106b8edfee17f7e4718",
+      "checkedAt": "2026-12-09T08:40:01.891Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t2-selective-catch/video.json",
+      "scene": "kind",
+      "contentHash": "91d854496fb920ecfe569ca2cc8a7ac933c812f92f8812ed65bebaaa81ac7930",
+      "checkedAt": "2026-12-09T08:40:01.893Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t2-selective-catch/video.json",
+      "scene": "kind-answer",
+      "contentHash": "0d3373d67d596a07f90d0f824b6305847a9887332d2db2f1faebeb9986f319a3",
+      "checkedAt": "2026-12-09T08:40:01.894Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t2-selective-catch/video.json",
+      "scene": "kind-quiz",
+      "contentHash": "c7da35055cbcc712bd4250a7872a416c63b35ee47d34e4804f6f6097e56c46d6",
+      "checkedAt": "2026-12-09T08:40:01.893Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t2-selective-catch/video.json",
+      "scene": "narrow-catch",
+      "contentHash": "e2e1ffb6622022ad32e1ca0c5777e3a6fbb80a64d1428537fb5c6e509004e36d",
+      "checkedAt": "2026-12-09T08:40:01.892Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t2-selective-catch/video.json",
+      "scene": "purpose",
+      "contentHash": "030e0ce84fe49982303f40add8662456fbba8c284a73daa12894ea10d325d80a",
+      "checkedAt": "2026-12-09T08:40:01.885Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t2-selective-catch/video.json",
+      "scene": "slip-answer",
+      "contentHash": "ef8ae35825666bf389b2205ebb3be6e9dae2370ee060f05ae78b288c30f4ee80",
+      "checkedAt": "2026-12-09T08:40:01.889Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "TypeError は、値の種類が合わないときの名前です。",
+          "reason": "この場面までの引用には、TypeError が値の種類が合わないときのエラーであることを示す記述がない。"
+        },
+        {
+          "claim": "値が抜けた票は読めないので、SyntaxError です。",
+          "reason": "この場面までの引用では、JSON.parse が不正な JSON に対して例外を投げることは書かれているが、それが SyntaxError であることは明示されていない。"
+        },
+        {
+          "claim": "RangeError は、範囲の外のときの名前です。",
+          "reason": "この場面までの引用には、RangeError が範囲外のときのエラーであることを示す記述がない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l1-error-kinds/t2-selective-catch/video.json",
+      "scene": "slip-quiz",
+      "contentHash": "a6d228b74ec409ed04ff99dbc8b673ba52c307ecca097b5ba945fa565ba5f565",
+      "checkedAt": "2026-12-09T08:40:01.887Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t1-extend-error/video.json",
+      "scene": "extends-error",
+      "contentHash": "0328cc6226c50ce9c0a706e900f6cd8e156c4b92ce283b9c464de2c870215899",
+      "checkedAt": "2026-12-09T08:40:26.644Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t1-extend-error/video.json",
+      "scene": "field-answer",
+      "contentHash": "40b5134284ea87674c630bba6c925744b0cde15332436a90fbf9821b6f2be13e",
+      "checkedAt": "2026-12-09T08:40:26.646Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t1-extend-error/video.json",
+      "scene": "field-name",
+      "contentHash": "78dd1935386af8bbfa83d9b1431059299d03d883825f4885d768c4fa7d6edeb9",
+      "checkedAt": "2026-12-09T08:40:26.645Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "子のクラスには、欄の名前を読み取り専用の field で足します。",
+          "reason": "TypeScriptのreadonly修飾子（読み取り専用のフィールド）に関する記述が、この場面および前の場面の根拠に含まれていません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t1-extend-error/video.json",
+      "scene": "field-quiz",
+      "contentHash": "66f4661564b4b691e930e3c90fdc289ff8a7675c6c0c4600e9bc98d771f696d1",
+      "checkedAt": "2026-12-09T08:40:26.646Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t1-extend-error/video.json",
+      "scene": "purpose",
+      "contentHash": "216255456dfc51887c1734f5037c40c6ba112976f029299a87adf5a436cc6c25",
+      "checkedAt": "2026-12-09T08:40:26.642Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t2-subtypes/video.json",
+      "scene": "child-is-parent",
+      "contentHash": "9dd78e1dcc752df0f124bd6ba5fc0bdc5bd8c5a2b1e7ea68a14831c3069fb14d",
+      "checkedAt": "2026-12-09T08:40:49.549Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t2-subtypes/video.json",
+      "scene": "classes",
+      "contentHash": "7366eed883e1de6914f3333f1b3330ecdfb5a9e25e443fc05aaa0c8ec06cef94",
+      "checkedAt": "2026-12-09T08:40:49.548Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t2-subtypes/video.json",
+      "scene": "make",
+      "contentHash": "b284b42cd248c7eb594366f29de8048224112a2af05cf07f5969f69570546365",
+      "checkedAt": "2026-12-09T08:40:49.554Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t2-subtypes/video.json",
+      "scene": "notice",
+      "contentHash": "6c14a8c42e187715ef963b39cf1d09f8cf3ccb443892901056a2c3772afece71",
+      "checkedAt": "2026-12-09T08:40:49.552Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t2-subtypes/video.json",
+      "scene": "order-answer",
+      "contentHash": "64ab6853870fd6bf38b3595f743364fe0f251aa659af44e4332cc09565e6dba1",
+      "checkedAt": "2026-12-09T08:40:49.554Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t2-subtypes/video.json",
+      "scene": "order-quiz",
+      "contentHash": "631cebbad48ab716b2e4aabb08c392ad163b6e0a21e69ffae0e0926fbede31bc",
+      "checkedAt": "2026-12-09T08:40:49.553Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t2-subtypes/video.json",
+      "scene": "plain-answer",
+      "contentHash": "66f911e6c6d512a2542ec446da0c46cb82208474888beb98ead8cb5aa027e43e",
+      "checkedAt": "2026-12-09T08:40:49.551Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t2-subtypes/video.json",
+      "scene": "plain-quiz",
+      "contentHash": "fee70d58d93b30edeba000fdf7c9bfbc1634f6d3cdf303b112a3eaeec9c5bf58",
+      "checkedAt": "2026-12-09T08:40:49.550Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t2-subtypes/video.json",
+      "scene": "purpose",
+      "contentHash": "b0474bf13bff439f79f99c3c8757618360617427c41fdc410df2906152580115",
+      "checkedAt": "2026-12-09T08:40:49.546Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t3-log-record/video.json",
+      "scene": "custom",
+      "contentHash": "905309f27db5098c0fcd79b6b311dfe084ae9ed62b4bdd5286aa1cc07d0775b4",
+      "checkedAt": "2026-12-09T08:41:09.346Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t3-log-record/video.json",
+      "scene": "purpose",
+      "contentHash": "31f1aebffdf0b9469c6e0a9b4bb654d17393b9426b4a42eb588591fcd90aaa8d",
+      "checkedAt": "2026-12-09T08:41:09.341Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t3-log-record/video.json",
+      "scene": "record",
+      "contentHash": "e6ac23af747ba4386bd0ae238179c4113258ac9015b9943a2c084df47c707aaa",
+      "checkedAt": "2026-12-09T08:41:09.343Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "Error なら、name と message をそのまま使います。",
+          "reason": "この場面までの引用には、Error オブジェクトが name と message プロパティを持つことについての記述がありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t3-log-record/video.json",
+      "scene": "string-answer",
+      "contentHash": "a5fecd53be7cb282f0301e750237012b8a15914b43c9e09f6c229fcb277771be",
+      "checkedAt": "2026-12-09T08:41:09.345Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "Error は、Error として届いたときの名前です。",
+          "reason": "この場面までの引用には、Error の name プロパティの値が \"Error\" であることについての記述がありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l2-custom-errors/t3-log-record/video.json",
+      "scene": "string-quiz",
+      "contentHash": "dd63ca5dbe3dedfb04edf4284b12098e80871b470da0ca12291f9fc07fd89be6",
+      "checkedAt": "2026-12-09T08:41:09.344Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l3-pass-failures/t1-cause-chain/video.json",
+      "scene": "cause-answer",
+      "contentHash": "5715f625cc865095299669a9b951319395f92e0c56a0b3bdada0f16d1a121fe5",
+      "checkedAt": "2026-12-09T08:41:46.496Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l3-pass-failures/t1-cause-chain/video.json",
+      "scene": "cause-quiz",
+      "contentHash": "9aa607f2a832dca1666e79cbc1ab458aa4e5f336c2515585505cb3bd5e5a451e",
+      "checkedAt": "2026-12-09T08:41:46.495Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l3-pass-failures/t1-cause-chain/video.json",
+      "scene": "make-chain",
+      "contentHash": "3f2767a4f108560e9e14423aafdf2c1e0474bb9c0d5ce607eb300bd8fdb7fc12",
+      "checkedAt": "2026-12-09T08:41:46.494Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l3-pass-failures/t1-cause-chain/video.json",
+      "scene": "plain-answer",
+      "contentHash": "6d9ed02024367df50eb0bf8478348eefa267ce913df749642d0b71153dd42f04",
+      "checkedAt": "2026-12-09T08:41:46.499Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l3-pass-failures/t1-cause-chain/video.json",
+      "scene": "plain-quiz",
+      "contentHash": "e1fa0663fc026a6f10f4d6eea0636396093800514993858af3b6cdcb4d4253cd",
+      "checkedAt": "2026-12-09T08:41:46.499Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l3-pass-failures/t1-cause-chain/video.json",
+      "scene": "purpose",
+      "contentHash": "ca465c045ddb768f6f00a9486db576568a1b47b098a04f8c5b41836ad197fad2",
+      "checkedAt": "2026-12-09T08:41:46.492Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u04-error/l3-pass-failures/t1-cause-chain/video.json",
+      "scene": "walk-chain",
+      "contentHash": "ebfeb495f6e2cca4ea446c9e1762e13142db78b4ceadde89be9f29b67fb1a62f",
+      "checkedAt": "2026-12-09T08:41:46.497Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t1-named-values/video.json",
+      "scene": "answer",
+      "contentHash": "f64dea510b856a3cf422901b5b28d561741fb62160973fa2ede63274be398bb4",
+      "checkedAt": "2026-12-09T08:35:16.405Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t1-named-values/video.json",
+      "scene": "export-import",
+      "contentHash": "36e316c779f155568d70464cec3684b508bf4c00be87a554e28e6d8b9986fac7",
+      "checkedAt": "2026-12-09T08:35:16.404Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "波かっこの中に、使いたい名前を書いて選びます。",
+          "reason": "この場面およびそれ以前の根拠の引用には、import文で波かっこ（{}）の中に名前を書いて読み込む構文についての記述がありません。"
+        },
+        {
+          "claim": "名前は、公開した名前と同じに書きます。",
+          "reason": "この場面およびそれ以前の根拠の引用には、import時に公開した名前と同じ名前を指定する必要があるという記述がありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t1-named-values/video.json",
+      "scene": "more-forms",
+      "contentHash": "bed48506616cf73c9de25ded2b1e621004974dc85a3898db156abf051eb6cc6a",
+      "checkedAt": "2026-12-09T08:35:16.406Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t1-named-values/video.json",
+      "scene": "purpose",
+      "contentHash": "faa9ee7ad67166acd8690f1a58b30a796dea872ebed41c71396210a5ca52418e",
+      "checkedAt": "2026-12-09T08:35:16.403Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t1-named-values/video.json",
+      "scene": "quiz",
+      "contentHash": "4c1f9d433b51d064fbba610416c2a42328f2edd9a1b170267dffd3c8d3012ee6",
+      "checkedAt": "2026-12-09T08:35:16.405Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t2-export-list/video.json",
+      "scene": "answer",
+      "contentHash": "0166a2814fe07d15b83d0d999b120348be863a905668f678cca97b5567e0334d",
+      "checkedAt": "2026-12-09T08:35:34.685Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t2-export-list/video.json",
+      "scene": "export-list",
+      "contentHash": "f7956319028eab349d83dd521af050e89f32dc7623e21d4ce420f39c6775658f",
+      "checkedAt": "2026-12-09T08:35:34.684Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "この書き方を、エクスポートリストと呼びます。",
+          "reason": "引用には名前の一覧をエクスポートする構文（export { name1, name2 }）の説明はあるが、この書き方を「エクスポートリスト」と呼ぶことの根拠がない。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t2-export-list/video.json",
+      "scene": "purpose",
+      "contentHash": "eaa1caea834f24624964e2e68ebfa74b0750fdb1acfead41c099c2b5635d6931",
+      "checkedAt": "2026-12-09T08:35:34.682Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t2-export-list/video.json",
+      "scene": "quiz",
+      "contentHash": "a526c710516581b3ea526f20ab95e97668590c5d6be4fb3d1ba660ef7c36ba81",
+      "checkedAt": "2026-12-09T08:35:34.684Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t3-alias/video.json",
+      "scene": "answer",
+      "contentHash": "33f06b3415fca10e69f04ca773c6848f9b416db518fc0b00b1ab662b9c05bfc2",
+      "checkedAt": "2026-12-09T08:36:17.600Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t3-alias/video.json",
+      "scene": "purpose",
+      "contentHash": "8016bee4cd1456d0bdd55c05d0330d3d9bfabc14493f3ab2d4875b9b8397e705",
+      "checkedAt": "2026-12-09T08:36:17.595Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t3-alias/video.json",
+      "scene": "quiz",
+      "contentHash": "e33151ade3cebc270d9289ab9d8421247848281cdcc09eeb980535c20b99c446",
+      "checkedAt": "2026-12-09T08:36:17.599Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l1-named-exports/t3-alias/video.json",
+      "scene": "rename-across",
+      "contentHash": "0e5ea4702eee91253e1a3b644692ffedf1ed2cdb76f28b6310b7c184215c2e4e",
+      "checkedAt": "2026-12-09T08:36:17.598Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t1-default/video.json",
+      "scene": "answer",
+      "contentHash": "24779df0399c2ac1a16a4d27fbb6f9478492ac7c9ee463a97467af3bb4247572",
+      "checkedAt": "2026-12-09T08:36:47.375Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "B は、波かっこなので、名前付きの公開を探します。",
+          "reason": "これまでの引用には、波かっこを使った import 構文が名前付きの公開（named exports）を探す・参照するものであるという記述がありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t1-default/video.json",
+      "scene": "default-import",
+      "contentHash": "af90e4edfb8d1eb57e03e35c9a39123c0bde41e1f408f03c0e98513c8c9346b8",
+      "checkedAt": "2026-12-09T08:36:47.374Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t1-default/video.json",
+      "scene": "purpose",
+      "contentHash": "f007ac443e75cc5a8c2469de95688113e766bdf58afd6db8efd03feba897e4ec",
+      "checkedAt": "2026-12-09T08:36:47.372Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t1-default/video.json",
+      "scene": "quiz",
+      "contentHash": "76e75d28c800938e566ff749e2f4938323482cb1ddf27672b0ec4a93fce63244",
+      "checkedAt": "2026-12-09T08:36:47.374Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t2-namespace/video.json",
+      "scene": "answer",
+      "contentHash": "cf2f129565761f6ac1574a54e9cc3bf176be443833763591454aa9a0eee79b19",
+      "checkedAt": "2026-12-09T08:37:02.910Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t2-namespace/video.json",
+      "scene": "namespace-import",
+      "contentHash": "a28a161bfa0a70cf8c9083202a3b706775e151734fd47bbab7455ca120200644",
+      "checkedAt": "2026-12-09T08:37:02.908Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t2-namespace/video.json",
+      "scene": "purpose",
+      "contentHash": "6d12e936fdba23903ef48275e68ac39b25841be5e38d686d73614ce5adc15e66",
+      "checkedAt": "2026-12-09T08:37:02.906Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t2-namespace/video.json",
+      "scene": "quiz",
+      "contentHash": "2c0cd95ed068b60c06e1deee53ace776de30ab810700d0fe45669d9a7ee4beb3",
+      "checkedAt": "2026-12-09T08:37:02.909Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t3-types/video.json",
+      "scene": "answer",
+      "contentHash": "3ffcb3a056051137812158ad1df2b2333860bea25e2af9d0091703b14706a004",
+      "checkedAt": "2026-12-09T08:37:21.904Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t3-types/video.json",
+      "scene": "mixed-list",
+      "contentHash": "44cbb935ddda07b1409e65bb6c742f9c7823909d98b266dfdc98574edf787299",
+      "checkedAt": "2026-12-09T08:37:21.905Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t3-types/video.json",
+      "scene": "purpose",
+      "contentHash": "71988ecfd2ae0a3b89f6441466ee1a1940eb781d87181aa731d7c7ce708f18d9",
+      "checkedAt": "2026-12-09T08:37:21.896Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t3-types/video.json",
+      "scene": "quiz",
+      "contentHash": "6b0989dffdb75dececde49ca2448fa5d6328d2a36a4668db4b8e2eee7a40be3b",
+      "checkedAt": "2026-12-09T08:37:21.903Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t3-types/video.json",
+      "scene": "type-import",
+      "contentHash": "ab25ca7b58f0191ce39a9223eecb747458f7726d425fc6d3e9ec6e27e5d6b99b",
+      "checkedAt": "2026-12-09T08:37:21.898Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l2-import-forms/t3-types/video.json",
+      "scene": "value-as-type",
+      "contentHash": "7f4903e1605f537bec56c06bae5a08ec852d3136feb9f81b152d5ae997c01b16",
+      "checkedAt": "2026-12-09T08:37:21.905Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l3-re-export/t1-values/video.json",
+      "scene": "answer",
+      "contentHash": "677773713cee8f8c10ce85ed3990a4c86616b096284153cb4c78a59159671cc4",
+      "checkedAt": "2026-12-09T08:37:38.481Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l3-re-export/t1-values/video.json",
+      "scene": "purpose",
+      "contentHash": "8de9def445303e011f88110a75db451ae07914b8c0e2d75f4609e2aad5621ccd",
+      "checkedAt": "2026-12-09T08:37:38.478Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l3-re-export/t1-values/video.json",
+      "scene": "quiz",
+      "contentHash": "db95fceca2354b0a074c7b6b3d0c0094a65f478c3d4e137f184094d9a7349dea",
+      "checkedAt": "2026-12-09T08:37:38.480Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l3-re-export/t1-values/video.json",
+      "scene": "reexport-default",
+      "contentHash": "df6e7ea2c8df6a99222d0d43d9c93a550123ab60eb66e8c0dc601d0a3e6aa705",
+      "checkedAt": "2026-12-09T08:37:38.482Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l3-re-export/t1-values/video.json",
+      "scene": "reexport-named",
+      "contentHash": "a5f7bd5ef445b0a2c0681e41e2ab373c8bb72c69fb053b3e481e16e6fcf4d9c8",
+      "checkedAt": "2026-12-09T08:37:38.480Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "公開する名前を変えたいときは、ここでも as を使えます。",
+          "reason": "この場面までの引用には、as を使って公開する名前を変更できることについての記述がありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l3-re-export/t1-values/video.json",
+      "scene": "use-entry",
+      "contentHash": "7df162896830bd2ce9b115fe02d8581834508db6cf4247512012a6c489d69f98",
+      "checkedAt": "2026-12-09T08:37:38.483Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l3-re-export/t2-types/video.json",
+      "scene": "answer",
+      "contentHash": "af475095a9961c9775da551987be748343e0b965ba8d4c11352781fa3e58cb89",
+      "checkedAt": "2026-12-09T08:37:55.252Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l3-re-export/t2-types/video.json",
+      "scene": "purpose",
+      "contentHash": "5b6903e9c1779cf485da3b9c62a2e07fd5e818d70b21725c8c3dc99ee77ad9d6",
+      "checkedAt": "2026-12-09T08:37:55.249Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l3-re-export/t2-types/video.json",
+      "scene": "quiz",
+      "contentHash": "a2319de682857d25b60d44fccb28001ef8235f3128e4719571f128c33cb1500d",
+      "checkedAt": "2026-12-09T08:37:55.252Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l3-re-export/t2-types/video.json",
+      "scene": "reexport-type",
+      "contentHash": "de84a61ef5d487057aa129d2cc79a600027b6c0a2da7e6516d8792707810f91a",
+      "checkedAt": "2026-12-09T08:37:55.250Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l3-re-export/t2-types/video.json",
+      "scene": "use-type-entry",
+      "contentHash": "7fefce7086edddde588c850450bd61b21e5426e2ce1ba0eab52fcd4d0ca5f45c",
+      "checkedAt": "2026-12-09T08:37:55.251Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l3-re-export/t2-types/video.json",
+      "scene": "value-with-type",
+      "contentHash": "2bbb30cf6694c96f0e1cc217137e1a9b67eec0f501b7f613426eefbc623226fb",
+      "checkedAt": "2026-12-09T08:37:55.253Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l4-split-module/t1-namespace/video.json",
+      "scene": "answer",
+      "contentHash": "739dee4b3f532650cd93ac047b0be9787e054d48fbd0744ffea68eee4c271e38",
+      "checkedAt": "2026-12-09T08:38:15.848Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l4-split-module/t1-namespace/video.json",
+      "scene": "purpose",
+      "contentHash": "07bb5d57ceb14c4b27e91c88a8e883f50aa7ae714d8cb4909a5d1b38f2933c84",
+      "checkedAt": "2026-12-09T08:38:15.844Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l4-split-module/t1-namespace/video.json",
+      "scene": "quiz",
+      "contentHash": "5adf7186f6f3438a45a0dba6aa657ab26573661f8004ec7d7abf793d1ddd8ba8",
+      "checkedAt": "2026-12-09T08:38:15.848Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l4-split-module/t1-namespace/video.json",
+      "scene": "reexport-namespace",
+      "contentHash": "6c5920e4d843eb7d02292c8754b137c5e25d08d5a744a4a8f0f29ba75e376110",
+      "checkedAt": "2026-12-09T08:38:15.845Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l4-split-module/t1-namespace/video.json",
+      "scene": "use-namespace-entry",
+      "contentHash": "ee5c52025c6d4a6e9da044876fde3a9832eb5a8f2659feed081c5e2413631193",
+      "checkedAt": "2026-12-09T08:38:15.847Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l4-split-module/t2-keep-entry/video.json",
+      "scene": "answer",
+      "contentHash": "0f3a0875e687720c9da9dc6c9c4ccb9836db07b371522e11e64dd500be707c4e",
+      "checkedAt": "2026-12-09T08:38:31.636Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l4-split-module/t2-keep-entry/video.json",
+      "scene": "keep-entry",
+      "contentHash": "47a3cefb7c8b6af72bd7a1f8f67611463183ba3e6a3b218447e64b986fd0bc24",
+      "checkedAt": "2026-12-09T08:38:31.637Z",
+      "model": "gemini-4-neon",
+      "result": "failed",
+      "unsupported": [
+        {
+          "claim": "既定の関数は、default as で名前を付けて再公開します。",
+          "reason": "引用には export { default } from 構文を使う必要があることのみが記載されており、default as を使って別名を付けて再公開できることの裏付けがありません。"
+        },
+        {
+          "claim": "一覧の関数と型も、一覧のファイルから再公開します。（export type { BookingSlot } from \"./booking-slots\";）",
+          "reason": "引用は JavaScript のモジュール構文に関する記述のみであり、TypeScript の型を export type { ... } from で再公開できることの裏付けがありません。"
+        }
+      ]
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l4-split-module/t2-keep-entry/video.json",
+      "scene": "purpose",
+      "contentHash": "1492c615536a10883f81ad322d4a64a65d183449b832fe5b58a977bde2c46db8",
+      "checkedAt": "2026-12-09T08:38:31.631Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l4-split-module/t2-keep-entry/video.json",
+      "scene": "quiz",
+      "contentHash": "0df643ebb94550aadc2eac57b52f425142532d78edce80733dc3634b9cf05cf1",
+      "checkedAt": "2026-12-09T08:38:31.635Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l4-split-module/t2-keep-entry/video.json",
+      "scene": "split-caption",
+      "contentHash": "5894073d136f54a79da85ff2e2ecda3e31e9ad1b648c12bd004074fe2524f7fb",
+      "checkedAt": "2026-12-09T08:38:31.634Z",
+      "model": "gemini-4-neon",
+      "result": "passed",
+      "unsupported": []
+    },
+    {
+      "storyboard": "stages/devlab-ts-ch09/modules/u05-modules/l4-split-module/t2-keep-entry/video.json",
+      "scene": "split-rules",
+      "contentHash": "b326ba57ac7107887ffdac6d227167a1176d3643ceaaf0ad3e403ac5fca4e61d",
+      "checkedAt": "2026-12-09T08:38:31.633Z",
       "model": "gemini-4-neon",
       "result": "passed",
       "unsupported": []

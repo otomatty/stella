@@ -37,10 +37,9 @@ sourceRefs: [SRC-mdn-js-date, SRC-typescriptbook-builtin-api-regexp, SRC-mdn-js-
 const picked = new Date("2026-04-01");
 console.log(picked.getMonth() + 1, picked.getDate(), picked.getHours());
 // TZ=UTC: 4 1 0
-// TZ=America/Los_Angeles: 3 31 17
 ```
 
-`new Date("2026-04-01")` を現地の getter で読むと、収録条件が UTC なら 4 月 1 日 0 時、ロサンゼルスなら 3 月 31 日 17 時です。
+`new Date("2026-04-01")` を現地の getter で読むと、収録条件が UTC なら 4 月 1 日 0 時です。現地の時刻が UTC と違う地域では、現地の日付がずれることがあります。
 
 <!-- ノート: 同じ文字でも、地域の設定によって読める日が変わります。 -->
 

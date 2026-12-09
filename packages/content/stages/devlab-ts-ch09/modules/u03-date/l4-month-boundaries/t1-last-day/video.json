@@ -99,12 +99,12 @@
           "quote": "Similarly, if any parameter underflows, it \"borrows\" from the higher positions. For example, new Date(2020, 5, 0) will return May 31st, 2020."
         },
         {
-          "ref": "SRC-mdn-js-date-constructor-20261209",
-          "quote": "Integer value representing the month, beginning with 0 for January to 11 for December."
-        },
-        {
           "ref": "SRC-mdn-js-date-get-date-20261209",
           "quote": "The getDate() method of Date instances returns the day of the month for this date according to local time."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-month-20261209",
+          "quote": "The getMonth() method of Date instances returns the month for this date according to local time, as a zero-based value (where zero indicates the first month of the year)."
         }
       ],
       "motion": "local:month-calendar",
@@ -245,6 +245,10 @@
         {
           "ref": "SRC-mdn-js-date-get-date-20261209",
           "quote": "The getDate() method of Date instances returns the day of the month for this date according to local time."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-month-20261209",
+          "quote": "The getMonth() method of Date instances returns the month for this date according to local time, as a zero-based value (where zero indicates the first month of the year)."
         }
       ],
       "code": [
@@ -283,12 +287,12 @@
           "quote": "Similarly, if any parameter underflows, it \"borrows\" from the higher positions. For example, new Date(2020, 5, 0) will return May 31st, 2020."
         },
         {
-          "ref": "SRC-mdn-js-date-get-month-20261209",
-          "quote": "The getMonth() method of Date instances returns the month for this date according to local time, as a zero-based value (where zero indicates the first month of the year)."
-        },
-        {
           "ref": "SRC-mdn-js-date-get-date-20261209",
           "quote": "The getDate() method of Date instances returns the day of the month for this date according to local time."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-full-year-20261209",
+          "quote": "The getFullYear() method of Date instances returns the year for this date according to local time."
         }
       ],
       "code": [
@@ -331,6 +335,10 @@
         {
           "ref": "SRC-mdn-js-date-constructor-20261209",
           "quote": "Similarly, if any parameter underflows, it \"borrows\" from the higher positions. For example, new Date(2020, 5, 0) will return May 31st, 2020."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-full-year-20261209",
+          "quote": "The getFullYear() method of Date instances returns the year for this date according to local time."
         }
       ],
       "code": [

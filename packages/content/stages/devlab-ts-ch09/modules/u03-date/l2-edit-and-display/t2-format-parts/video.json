@@ -108,8 +108,8 @@
           "quote": "The getMinutes() method of Date instances returns the minutes for this date according to local time."
         },
         {
-          "ref": "SRC-mdn-js-date-get-minutes-20261209",
-          "quote": "An integer, between 0 and 59, representing the minutes for the given date according to local time."
+          "ref": "SRC-mdn-js-date-get-hours-20261209",
+          "quote": "The getHours() method of Date instances returns the hours for this date according to local time."
         }
       ],
       "code": [
@@ -161,12 +161,12 @@
           "quote": "The padStart() method of String values pads this string with a given string (repeated and/or truncated, if needed) so that the resulting string has a given length."
         },
         {
-          "ref": "SRC-mdn-js-string-pad-start-20261209",
-          "quote": "If the value is less than or equal to str.length, then str is returned as-is."
+          "ref": "SRC-mdn-js-string-function",
+          "quote": "String() が関数として（new なしで）呼び出された場合、 value が文字列プリミティブに変換されたものを返します。"
         },
         {
           "ref": "SRC-mdn-js-string-pad-start-20261209",
-          "quote": "The string to pad the current str with."
+          "quote": "The padding is applied from the start of this string."
         }
       ],
       "code": [
@@ -268,11 +268,11 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-string-pad-start-20261209",
-          "quote": "The padStart() method of String values pads this string with a given string (repeated and/or truncated, if needed) so that the resulting string has a given length."
+          "quote": "The padding is applied from the start of this string."
         },
         {
           "ref": "SRC-mdn-js-string-pad-start-20261209",
-          "quote": "If the value is less than or equal to str.length, then str is returned as-is."
+          "quote": "A String of the specified targetLength with padString applied at the start."
         }
       ],
       "code": [

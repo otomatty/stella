@@ -110,8 +110,7 @@
       "code": [
         "const picked = new Date(\"2026-04-01\");",
         "console.log(picked.getMonth() + 1, picked.getDate(), picked.getHours());",
-        "// TZ=UTC: 4 1 0",
-        "// TZ=America/Los_Angeles: 3 31 17"
+        "// TZ=UTC: 4 1 0"
       ],
       "show": [
         0,
@@ -143,9 +142,9 @@
           ]
         },
         {
-          "say": "ロサンゼルスの設定では、三月三十一日の十七時です。",
-          "type": [
-            3
+          "say": "現地の時刻が UTC と違う地域では、現地の日付がずれることがあります。",
+          "focus": [
+            0
           ]
         },
         {
@@ -212,15 +211,15 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-date-constructor-20261209",
-          "quote": "The parameter values are all evaluated against the local time zone, rather than UTC."
-        },
-        {
-          "ref": "SRC-mdn-js-date-constructor-20261209",
-          "quote": "Any missing fields are given the lowest possible value (1 for day and 0 for every other component)."
+          "quote": "Any missing fields are given the lowest possible value (1 for day and 0 for every other component). The parameter values are all evaluated against the local time zone, rather than UTC."
         },
         {
           "ref": "SRC-mdn-js-throw-20261201",
           "quote": "throw 文は、ユーザー定義の例外を発生させます。"
+        },
+        {
+          "ref": "SRC-mdn-js-date-constructor-20261209",
+          "quote": "Integer value representing the month, beginning with 0 for January to 11 for December."
         }
       ],
       "code": [

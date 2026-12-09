@@ -173,6 +173,10 @@
         {
           "ref": "SRC-mdn-js-date-get-time-20261209",
           "quote": "A number representing the timestamp, in milliseconds, of this date."
+        },
+        {
+          "ref": "SRC-mdn-js-date-get-hours-20261209",
+          "quote": "The getHours() method of Date instances returns the hours for this date according to local time."
         }
       ],
       "code": [
@@ -219,7 +223,7 @@
           ]
         },
         {
-          "say": "C は、時の数を比べて、九は十一より大きくありません。",
+          "say": "C は、時の数が九と十一なので、大きいとは言えません。",
           "focus": [
             4
           ],
