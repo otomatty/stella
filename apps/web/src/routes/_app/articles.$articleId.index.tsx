@@ -1,6 +1,7 @@
 import type { ArticleView } from "@stella/shared/articles/article-api";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { ArticleReport } from "@/components/learner/articles/ArticleReport";
 import { ArticleQuiz } from "@/components/learner/articles/ArticleQuiz";
 import { ExplanationMarkdown } from "@/components/learner/ExplanationMarkdown";
 import { InlineMarkdown } from "@/components/learner/InlineMarkdown";
@@ -117,6 +118,13 @@ function Article({ articleId }: { articleId: string }) {
                 クイズに進む
               </Button>
             </>
+          )}
+          {!view.isAuthor && view.status === "published" && (
+            <ArticleReport
+              articleId={articleId}
+              reported={view.reported}
+              onReported={() => setView((previous) => previous && { ...previous, reported: true })}
+            />
           )}
         </>
       )}

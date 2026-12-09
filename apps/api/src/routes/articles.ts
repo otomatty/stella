@@ -1,5 +1,6 @@
 import {
   ARTICLE_AUTHOR_LIMITS,
+  ARTICLE_REPORT_REASON_MAX,
   type ArticleAudience,
   type ArticleAudienceGroup,
   type ArticleEditView,
@@ -26,6 +27,7 @@ import {
   articleGroups,
   articleProgress,
   articleQuizAttempts,
+  articleReports,
   articles,
   groupMembers,
   groups,
@@ -565,6 +567,11 @@ articlesRoute.get(`${ROOT}/:id`, async (c) => {
         contentHash: articles.contentHash,
         questions: articles.questions,
         isAuthor: sql`${articles.authorId} = ${userId}`.mapWith(Boolean),
+        reported: sql`exists (
+          select 1 from ${articleReports}
+          where ${articleReports.articleId} = ${articles.id}
+            and ${articleReports.reporterId} = ${userId}
+        )`.mapWith(Boolean),
       })
       .from(articles)
       .leftJoin(articleProgress, progressFor(userId))
@@ -705,4 +712,31 @@ articlesRoute.post(`${ROOT}/:id/quiz`, async (c) => {
     passedNow: passed && previous.passedAt === null,
   };
   return c.json(result);
+});
+
+// 読者の報告 (docs/articles.md 5.1 節)。読める公開中の記事を、作者以外が 1 人 1 回だけ報告できる。
+articlesRoute.post(`${ROOT}/:id/report`, async (c) => {
+  const { db, userId } = c.var;
+  const reasonValue = (await readJsonBody(c)).reason;
+  const reason = typeof reasonValue === "string" ? reasonValue.trim() : "";
+  if (reason.length < 1 || [...reason].length > ARTICLE_REPORT_REASON_MAX) {
+    throw new ApiError(`理由は 1〜${ARTICLE_REPORT_REASON_MAX} 文字で入力してください`, 400);
+  }
+  const scope = and(
+    readablePublishedArticle(userId),
+    eq(articles.id, c.req.param("id")),
+    sql`(${articles.authorId} is null or ${articles.authorId} <> ${userId})`,
+  );
+  const [target] = await db.select({ id: articles.id }).from(articles).where(scope);
+  if (!target) throw articleNotFound();
+  // 解決済みの報告があっても、同じ人の 2 回目は主キーで断る。
+  const inserted = await db
+    .insert(articleReports)
+    .select(sql`
+      select ${articles.id}, ${userId}, ${reason}, null, ${Date.now()} from ${articles} where ${scope}
+    `)
+    .onConflictDoNothing()
+    .returning({ articleId: articleReports.articleId });
+  if (!inserted.length) throw new ApiError("この記事はすでに報告しています", 409);
+  return c.json({ ok: true }, 201);
 });

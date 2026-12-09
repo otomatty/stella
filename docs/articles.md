@@ -1,6 +1,6 @@
 # 記事
 
-作成日 2026-12-09 / 状態: 段階 A〜C を実装済み。段階 D (報告と見回り) は未実装 ([本と記事の復習クイズ](reading-review.md) の 8 節の段階 1〜4)
+作成日 2026-12-09 / 状態: 段階 A〜D を実装済み ([本と記事の復習クイズ](reading-review.md) の 8 節の段階 1〜4)
 
 ## 1. 位置づけ
 
@@ -164,13 +164,17 @@ AI が書いたかどうかは、サーバーでは判定できません。ス�
 
 - 作者は `articles.author_id` です。編集・削除の API は、作者が本人であることを UPDATE / DELETE の条件で確かめます。旧取り込みは `package_id` の upsert で作者を確かめていなかったので、この経路は退役させました (8.2 節)。
 - 作者を消すと、記事も消えます (`author_id` の CASCADE)。ほかの人の進み具合・受験記録・復習カードも CASCADE で消えます。期が終わったら応募者のデータを消す、という受講者の削除の方針に合わせます。
-- 監査ログには、管理者の取り下げ・削除を残します。作者自身の操作は監査ログに残しません (記事の行の日時と `revision` で追えます)。
+- 監査ログには、管理者の取り下げ (`article_withdraw`。理由は文字数だけ)・報告の解決 (`article_reports_resolve`)・削除を残します。過去の `article_publish`・`article_unpublish` はラベルだけ残します。作者自身の操作は監査ログに残しません (記事の行の日時と `revision` で追えます)。
 
 ### 5.1 報告
 
 - 読者は「問題を報告」から理由 (500 文字まで) を送ります。1 人が同じ記事に送れるのは 1 回です。
-- 管理画面「記事」に、報告のある記事を報告数の多い順に出します。管理者のサイドバーの「記事」に、未対応の報告の数をバッジで出します (通知ベルは使いません)。
-- 報告者を消すと、その報告も消えます。報告者の名前は作者に見せません。
+- 管理画面「記事」に、全記事を出します。未解決の報告のある記事を、報告数の多い順に先頭へ並べます。管理者のサイドバーの「記事」に、未解決の報告のある記事の数をバッジで出します (通知ベルは使いません)。
+- 管理者ができるのは次の 2 つと削除だけです。公開・下書きに戻す操作は作者のもので、管理者にはありません。
+  - **取り下げ**: 公開中の記事に、理由 (1〜500 文字) を付けて取り下げます。理由は作者に表示されます。その記事の未解決の報告は同じ操作で解決済みになります。
+  - **問題なしとして閉じる**: 取り下げずに、未解決の報告を解決済みにします。
+- 解決済みの報告も残します。同じ人が同じ記事をもう一度報告することはできません。
+- 報告者を消すと、その報告も消えます。報告者の名前は管理者には見えますが、作者には見せません。
 
 ## 6. 新着の知らせ方 (未読のバッジ)
 
@@ -220,7 +224,7 @@ select coalesce(sum(min(n, 3)), 0) from (
 | `articles` | `author_id` (`profiles` を参照、削除時 CASCADE、NULL 可)・`audience` (`app` / `groups`、既定 `app`)・`withdrawn_by` (`profiles` を参照、削除時 SET NULL)・`withdraw_reason` (500 文字まで)・`own_words_confirmed_at` を足します。`created_by` は使わなくなります |
 | `article_groups` (新規) | `article_id` (CASCADE)・`group_id` (CASCADE)。主キーは 2 列の組。`group_id` に索引を付けます |
 | `groups` | `allow_articles` (0 / 1、**既定 0**) を足します |
-| `article_reports` (新規) | `article_id` (CASCADE)・`reporter_id` (CASCADE)・`reason`・`resolved_at`・`created_at`。主キーは (`article_id`, `reporter_id`) |
+| `article_reports` (新規、migration 0125) | `article_id` (CASCADE)・`reporter_id` (CASCADE)・`reason` (1〜500 文字)・`resolved_at`・`created_at`。主キーは (`article_id`, `reporter_id`)。`reporter_id` と (`resolved_at`, `article_id`) に索引 |
 
 - `author_id` は `ALTER TABLE ADD COLUMN` で足します。D1 は外部キーを常に有効にするので、`articles` を作り直すと進み具合・受験記録・復習カードが CASCADE で消えます。そのため作り直しません。既存の行は `created_by` の値を写します。作成者が消えて `NULL` の記事は、作者のいない記事として管理者だけが編集・削除できます。
 - 下書きの問題は 0 問でも保存できます (今の `questions` 列は `NOT NULL` の JSON なので `[]` を入れます)。
@@ -239,9 +243,11 @@ select coalesce(sum(min(n, 3)), 0) from (
 | 作者・管理者 | `DELETE /api/articles/:id` | 削除します |
 | 読める人 | `GET /api/articles/:id` | 今と同じ。作者は下書きも読めます |
 | 読める人 | `POST /api/articles/:id/quiz` | 今と同じ。作者は記録しません (7 節) |
-| 読める人 (作者以外) | `POST /api/articles/:id/report` | 報告します |
-| 管理者 | `GET /api/admin/articles` | 全記事と報告の数 |
-| 管理者 | `PATCH /api/admin/articles/:id` | 取り下げ (理由を付ける) |
+| 読める人 (作者以外) | `POST /api/articles/:id/report` | `{ reason }` (1〜500 文字) で報告します。2 回目は 409。`GET /api/articles/:id` は `reported` を返します |
+| 管理者 | `GET /api/admin/articles` | 全記事 (状態を問わない)。作者名・公開範囲・グループ名・未解決の報告の数 (`openReports`)。報告のある記事が先頭 |
+| 管理者 | `GET /api/admin/articles/report-count` | 未解決の報告のある記事の数 |
+| 管理者 | `GET /api/admin/articles/:id` | 状態・公開範囲を問わず、正解つきの問題と報告の一覧を返します |
+| 管理者 | `PATCH /api/admin/articles/:id` | `{ action: "withdraw", reason }` で取り下げ (公開中だけ。報告も解決)。`{ action: "resolve" }` で報告を問題なしとして閉じます |
 | 管理者 | `DELETE /api/admin/articles/:id` | 削除します |
 | 管理者 | `PATCH /api/admin/groups/:id` | `allowArticles` を足します。連携のグループでも変更できます |
 
@@ -254,7 +260,7 @@ select coalesce(sum(min(n, 3)), 0) from (
 | A | 読める範囲の判定 (`article-access.ts`) を一覧・画面・クイズ・復習に入れる。通知ベルを止め、未読のバッジを出す。実装済み | `articles` の列、`article_groups`、`groups.allow_articles` |
 | B | 記事エディターと作者の API。投稿の上限。自分の記事のクイズを記録しない。XP の 1 日 3 本。実装済み | なし |
 | C | スキル 2 つと配布。`stella-article` と管理者の取り込みを退役。実装済み | なし |
-| D | 報告と管理画面の見回り | `article_reports` |
+| D | 報告と管理画面の見回り。実装済み | `article_reports` (migration 0125) |
 
 段階 A の時点では書くのは管理者だけなので、範囲の判定を先に入れても受講者の見え方は変わりません。段階 B で受講者が書けるようになります。
 

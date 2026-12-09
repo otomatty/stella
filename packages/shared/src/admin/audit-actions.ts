@@ -34,10 +34,9 @@ const LABELS = {
   user_enable: "ユーザー復帰",
   user_delete: "ユーザーの削除",
   // 記事
-  article_publish: "記事の公開",
   article_withdraw: "記事の取り下げ",
-  article_unpublish: "記事を下書きに戻す",
   article_delete: "記事の削除",
+  article_reports_resolve: "記事の報告の解決",
   // ステージ (CMS #10)
   // 改名前に記録した `course_*` の行は `DEPRECATED_LABELS` 側で拾う
   // (過去ログの書き換えはしない)。
@@ -92,6 +91,9 @@ const LABELS = {
 const DEPRECATED_LABELS: Record<string, string> = {
   // 管理者の記事の取り込みは 2026-12-09 に退役した (過去の記録の表示用)。
   article_import: "記事の取り込み (旧)",
+  // 管理者による公開・下書きに戻す操作は、取り下げと報告の解決だけに絞った (過去の記録の表示用)。
+  article_publish: "記事の公開",
+  article_unpublish: "記事を下書きに戻す",
   material_withdraw: "配布資料を配信から外す",
   material_restore: "配布資料を配信に戻す",
   course_publish: "ステージ公開 (旧)",

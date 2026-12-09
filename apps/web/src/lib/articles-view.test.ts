@@ -1,10 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  articleProgressLabel,
-  articleStatusTargets,
-  articleTags,
-  filterArticles,
-} from "./articles-view";
+import { articleProgressLabel, articleTags, filterArticles } from "./articles-view";
 
 describe("記事の画面の表示", () => {
   it("未読・読了・合格の表示を分ける", () => {
@@ -20,13 +15,5 @@ describe("記事の画面の表示", () => {
     expect(filterArticles(articles, null)).toEqual(articles);
     expect(filterArticles(articles, "Git")).toEqual([first]);
     expect(filterArticles(articles, "CSS")).toEqual([]);
-  });
-
-  it("現在の状態で使える操作を出す", () => {
-    expect(articleStatusTargets).toEqual({
-      draft: ["published"],
-      published: ["withdrawn", "draft"],
-      withdrawn: ["published", "draft"],
-    });
   });
 });

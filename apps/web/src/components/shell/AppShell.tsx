@@ -26,6 +26,7 @@ import { DevModeFab } from "@/components/common/DevModeFab";
 import { TweaksPanel } from "@/components/common/TweaksPanel";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { usePendingReviewCount, useSubmissionsAutoRefresh } from "@/hooks/useSubmissions";
+import { useArticleReportCount } from "@/hooks/useArticleReportCount";
 import { useArticleUnreadCount } from "@/hooks/useArticleUnreadCount";
 import { useTrainingCount } from "@/hooks/useTrainingCount";
 import { useStageOffers } from "@/hooks/useStageOffers";
@@ -281,6 +282,11 @@ export function AppShell() {
     learnerNavEnabled,
     pathname,
   );
+  const { count: articleReportCount } = useArticleReportCount(
+    session?.user.id ?? null,
+    backendEnabled && effectiveRole === "admin" && Boolean(profile),
+    pathname,
+  );
   const sidebarCounts =
     effectiveRole === "learner"
       ? {
@@ -292,6 +298,7 @@ export function AppShell() {
         }
       : {
           "review-queue": pendingReviewCount,
+          "admin-articles": articleReportCount ?? 0,
         };
   // 通知センター (Issue #25)。 バックエンド未設定 / 未ログイン時はフック内部で空になる。
   // userId を鍵に含め、 ユーザー切替時に前ユーザーの通知が残らないようにする。

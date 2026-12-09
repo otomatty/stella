@@ -45,6 +45,15 @@ export interface ArticleView {
   progress: ArticleProgress;
   /** 閲覧者が作者か。作者の閲覧は進み具合を記録しない。 */
   isAuthor: boolean;
+  /** 閲覧者がこの記事を報告済みか。 */
+  reported: boolean;
+}
+
+/** 読者の報告の入力。前後の空白を除いて 1〜500 文字。 */
+export const ARTICLE_REPORT_REASON_MAX = 500;
+
+export interface ArticleReportRequest {
+  reason: string;
 }
 
 export interface ArticleQuizResult {
@@ -142,4 +151,39 @@ export interface AdminArticleSummary {
   publishedAt: string | null;
   updatedAt: string;
   learnerCount: { opened: number; passed: number };
+  /** 作者の表示名。作者のいない記事は null。 */
+  authorName: string | null;
+  audience: ArticleAudience;
+  /** グループ公開のときのグループ名 (名前順)。 */
+  groupNames: string[];
+  /** 未解決の報告の数。 */
+  openReports: number;
+}
+
+/** 管理者に見せる報告。報告者の名前は管理者だけに見せる (作者には見せない)。 */
+export interface ArticleReport {
+  reason: string;
+  createdAt: string;
+  resolvedAt: string | null;
+  reporterName: string | null;
+}
+
+/** 管理者が状態・公開範囲を問わず読む記事。問題は正解つき。 */
+export interface AdminArticleDetail extends ArticleContent {
+  id: string;
+  status: ArticleStatus;
+  audience: ArticleAudience;
+  groupNames: string[];
+  authorName: string | null;
+  revision: number;
+  publishedAt: string | null;
+  updatedAt: string;
+  withdrawReason: string | null;
+  reports: ArticleReport[];
+}
+
+export type AdminArticleAction = { action: "withdraw"; reason: string } | { action: "resolve" };
+
+export interface AdminArticleReportCount {
+  count: number;
 }

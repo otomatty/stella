@@ -2122,6 +2122,7 @@ export const APP_TABLES = [
   "articles",
   "article_progress",
   "article_quiz_attempts",
+  "article_reports",
   "review_cards",
   "review_logs",
   "enrollments",
@@ -2612,5 +2613,27 @@ export const articleQuizAttempts = sqliteTable(
     index("article_quiz_attempts_user_idx").on(t.userId, t.submittedAt),
     index("article_quiz_attempts_article_idx").on(t.articleId),
     check("article_quiz_attempts_passed_check", sql`${t.passed} in (0, 1)`),
+  ],
+);
+
+/** 記事の報告 (migration 0125)。1 人が同じ記事に送れるのは 1 回。解決済みも残す。 */
+export const articleReports = sqliteTable(
+  "article_reports",
+  {
+    articleId: text("article_id")
+      .notNull()
+      .references(() => articles.id, { onDelete: "cascade" }),
+    reporterId: text("reporter_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    reason: text("reason").notNull(),
+    resolvedAt: ts("resolved_at"),
+    createdAt: tsNow("created_at"),
+  },
+  (t) => [
+    primaryKey({ columns: [t.articleId, t.reporterId] }),
+    index("article_reports_reporter_idx").on(t.reporterId),
+    index("article_reports_open_idx").on(t.resolvedAt, t.articleId),
+    check("article_reports_reason_check", sql`length(${t.reason}) between 1 and 500`),
   ],
 );

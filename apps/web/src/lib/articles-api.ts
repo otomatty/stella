@@ -1,4 +1,6 @@
 import type {
+  AdminArticleDetail,
+  AdminArticleReportCount,
   AdminArticleSummary,
   ArticleAudienceGroup,
   ArticleCreateRequest,
@@ -7,7 +9,6 @@ import type {
   ArticleSaveResult,
   AuthorArticleSummary,
   ArticleQuizResult,
-  ArticleStatus,
   ArticleSummary,
   ArticleUnreadCount,
   ArticleView,
@@ -53,12 +54,41 @@ export function listAdminArticles(signal?: AbortSignal): Promise<AdminArticleSum
   return apiFetch(ADMIN_ARTICLES, { signal });
 }
 
-export function setArticleStatus(
+export function getAdminArticle(id: string, signal?: AbortSignal): Promise<AdminArticleDetail> {
+  return apiFetch(adminArticlePath(id), { signal });
+}
+
+export function getAdminArticleReportCount(signal?: AbortSignal): Promise<AdminArticleReportCount> {
+  return apiFetch(`${ADMIN_ARTICLES}/report-count`, { signal });
+}
+
+/** 公開中の記事を、理由を付けて取り下げる。理由は作者に表示される。 */
+export function withdrawArticle(
   id: string,
-  status: ArticleStatus,
+  reason: string,
   signal?: AbortSignal,
 ): Promise<AdminArticleSummary> {
-  return apiFetch(adminArticlePath(id), { method: "PATCH", body: { status }, signal });
+  return apiFetch(adminArticlePath(id), {
+    method: "PATCH",
+    body: { action: "withdraw", reason },
+    signal,
+  });
+}
+
+/** 取り下げずに、未解決の報告を「問題なし」として閉じる。 */
+export function resolveArticleReports(
+  id: string,
+  signal?: AbortSignal,
+): Promise<AdminArticleSummary> {
+  return apiFetch(adminArticlePath(id), { method: "PATCH", body: { action: "resolve" }, signal });
+}
+
+export function reportArticle(
+  id: string,
+  reason: string,
+  signal?: AbortSignal,
+): Promise<{ ok: true }> {
+  return apiFetch(`${articlePath(id)}/report`, { method: "POST", body: { reason }, signal });
 }
 
 export function deleteArticle(id: string, signal?: AbortSignal): Promise<void> {

@@ -1,4 +1,5 @@
 import type {
+  ArticleAudience,
   ArticleProgressStatus,
   ArticleStatus,
   ArticleSummary,
@@ -16,17 +17,11 @@ export const articleStatusLabel: Record<ArticleStatus, string> = {
   withdrawn: "取り下げ",
 };
 
-export const articleStatusAction: Record<ArticleStatus, string> = {
-  draft: "下書きに戻す",
-  published: "公開する",
-  withdrawn: "取り下げる",
-};
-
-export const articleStatusTargets: Record<ArticleStatus, readonly ArticleStatus[]> = {
-  draft: ["published"],
-  published: ["withdrawn", "draft"],
-  withdrawn: ["published", "draft"],
-};
+/** 公開範囲の表示。グループ公開はグループ名を添える。 */
+export function articleAudienceLabel(audience: ArticleAudience, groupNames: readonly string[]) {
+  if (audience === "app") return "全体";
+  return groupNames.length > 0 ? `グループ: ${groupNames.join("、")}` : "グループ";
+}
 
 export function articleTags(articles: readonly Pick<ArticleSummary, "tags">[]): string[] {
   return [...new Set(articles.flatMap(({ tags }) => tags))].sort((a, b) =>
