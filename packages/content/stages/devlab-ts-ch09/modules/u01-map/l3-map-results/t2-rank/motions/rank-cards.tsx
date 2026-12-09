@@ -1,4 +1,4 @@
-// 組を定員の大きい順に並べ替える。比較が 0 の 2 枚は元の順を保つ。
+// 組を定員の大きい順に並べ替える。比較が 0 の 2 枚 (並べ替え後の 0・1 番目の B2・C3) は元の順を保つ。
 import { fadeAt, CodePane } from "../../../../../../../remotion/lib/code-pane";
 import { BLUE, INK, LINE, PINK, Text, VIOLET } from "../../../../../../../remotion/lib/kit";
 import type { MotionProps } from "../../../../../../../remotion/motions";
@@ -81,7 +81,7 @@ export default function RankCards({ beats }: MotionProps) {
       })}
       <g opacity={enter(2)}>
         <rect
-          x={X0 + STEP - 12}
+          x={X0 - 12}
           y={356}
           width={220 + STEP + 24}
           height={178}
@@ -91,18 +91,18 @@ export default function RankCards({ beats }: MotionProps) {
           strokeWidth={4}
           strokeDasharray="14 10"
         />
-        <Text x={X0 + STEP + 240} y={590} size={40} fill={PINK}>
+        <Text x={X0 + 240} y={590} size={40} fill={PINK}>
           比較の結果は 0
         </Text>
       </g>
       <g opacity={enter(3)}>
-        <Text x={X0 + STEP + 110} y={650} size={34} fill={INK} weight={500}>
+        <Text x={X0 + 110} y={650} size={34} fill={INK} weight={500}>
           追加 2 番目
         </Text>
-        <Text x={X0 + STEP * 2 + 110} y={650} size={34} fill={INK} weight={500}>
+        <Text x={X0 + STEP + 110} y={650} size={34} fill={INK} weight={500}>
           追加 3 番目
         </Text>
-        <Text x={X0 + 130 + STEP * 1.5} y={715} size={38} fill={PINK}>
+        <Text x={X0 + 240} y={715} size={38} fill={PINK}>
           追加順のまま、B2 のあとに C3
         </Text>
       </g>
