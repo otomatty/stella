@@ -553,6 +553,11 @@ articlesRoute.get(`${ROOT}/:id`, async (c) => {
     db
       .select({
         ...heading,
+        publishedAt: sql`${articles.publishedAt}`.mapWith((ms: number | null) =>
+          ms === null ? null : new Date(ms).toISOString(),
+        ),
+        status: articles.status,
+        authorName: profiles.displayName,
         ...progressColumns,
         body: articles.body,
         keyPoints: articles.keyPoints,
@@ -563,12 +568,14 @@ articlesRoute.get(`${ROOT}/:id`, async (c) => {
       })
       .from(articles)
       .leftJoin(articleProgress, progressFor(userId))
+      .leftJoin(profiles, eq(profiles.id, articles.authorId))
       .where(scope),
   ]);
   if (!row) throw articleNotFound();
   const { questions, updatedAt, openedAt, passedAt, bestScore, ...article } = row;
   const result: ArticleView = {
     ...article,
+    authorName: article.authorName ?? null,
     updatedAt: updatedAt.toISOString(),
     questions: questions.map(({ id, kind, prompt, options }) => ({
       id,

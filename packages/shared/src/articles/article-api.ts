@@ -33,8 +33,12 @@ export interface ArticleView {
   keyPoints: string[];
   body: string;
   tags: string[];
-  publishedAt: string;
+  /** 下書きなど、まだ公開していない記事は null。 */
+  publishedAt: string | null;
   updatedAt: string;
+  status: ArticleStatus;
+  /** 作者の表示名。作者のいない記事は null。 */
+  authorName: string | null;
   /** 画面に出した記事の版。クイズの送信で返す。 */
   contentHash: string;
   questions: (Pick<ReadingQuestion, "id" | "kind" | "prompt"> & { options: { label: string }[] })[];

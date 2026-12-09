@@ -9,9 +9,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ApiClientError } from "@/lib/api-client";
 import { fetchArticle } from "@/lib/articles-api";
-import { formatArticleDate } from "@/lib/articles-view";
+import { articleStatusLabel, formatArticleDate } from "@/lib/articles-view";
 
-export const Route = createFileRoute("/_app/articles/$articleId")({ component: ArticlePage });
+export const Route = createFileRoute("/_app/articles/$articleId/")({ component: ArticlePage });
 
 function ArticlePage() {
   const { articleId } = Route.useParams();
@@ -52,6 +52,19 @@ function Article({ articleId }: { articleId: string }) {
       <Link to="/articles" className="text-sm text-brand underline">
         記事一覧に戻る
       </Link>
+      {view?.isAuthor && (
+        <div className="flex flex-wrap items-center gap-3 rounded-md border border-border bg-sunken p-3 text-sm">
+          <Badge>{articleStatusLabel[view.status]}</Badge>
+          <p className="min-w-0 flex-1">
+            あなたの記事です。クイズは試しに解けますが、記録されません。
+          </p>
+          <Button size="sm" variant="outline" asChild>
+            <Link to="/articles/$articleId/edit" params={{ articleId }}>
+              編集する
+            </Link>
+          </Button>
+        </div>
+      )}
       {error === "missing" || !backendEnabled ? (
         <p role="alert">記事が見つかりません</p>
       ) : error === "failed" ? (
@@ -65,7 +78,15 @@ function Article({ articleId }: { articleId: string }) {
           <header className="space-y-2 break-words">
             <h1 className="text-2xl font-bold">{view.title}</h1>
             <p className="text-sm text-ink-3">
-              公開日 <time dateTime={view.publishedAt}>{formatArticleDate(view.publishedAt)}</time>
+              {view.authorName ? `${view.authorName} ・ ` : ""}
+              {view.publishedAt ? (
+                <>
+                  公開日{" "}
+                  <time dateTime={view.publishedAt}>{formatArticleDate(view.publishedAt)}</time>
+                </>
+              ) : (
+                "未公開"
+              )}
             </p>
             {view.tags.length > 0 && (
               <ul aria-label="タグ" className="flex flex-wrap gap-1">
