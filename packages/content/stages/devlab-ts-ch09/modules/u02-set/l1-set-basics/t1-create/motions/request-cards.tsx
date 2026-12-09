@@ -6,7 +6,7 @@ import type { MotionProps } from "../../../../../../../remotion/motions";
 const lines = [
   'const requests = ["画面", "机", "画面"];',
   "const fixtureCodes = new Set<string>(requests);",
-  "console.log(requests.length, fixtureCodes.size);",
+  "console.log(fixtureCodes.size);",
   "",
 ];
 
@@ -65,12 +65,11 @@ export default function RequestCards({ beats }: MotionProps) {
           { at: beats[5].start, lines: [2] },
           { at: beats[6].start, lines: [2, 3] },
         ]}
-        swaps={[{ line: 3, to: "// 3 2", at: beats[6].start }]}
+        swaps={[{ line: 3, to: "// 2", at: beats[6].start }]}
         underlines={[
           { line: 0, text: "requests", color: BLUE, from: beats[0].start },
           { line: 1, text: "fixtureCodes", color: VIOLET, from: beats[1].start },
           { line: 1, text: "requests", color: BLUE, from: beats[1].start },
-          { line: 2, text: "requests.length", color: BLUE, from: beats[5].start },
           { line: 2, text: "fixtureCodes.size", color: VIOLET, from: beats[5].start },
         ]}
       />
@@ -116,14 +115,6 @@ export default function RequestCards({ beats }: MotionProps) {
       <g opacity={enter(5)}>
         <Text x={1350} y={790} size={44} fill={VIOLET}>
           size 2
-        </Text>
-      </g>
-      <g opacity={enter(6)}>
-        <Text x={1350} y={870} size={40} fill={BLUE}>
-          length 3
-        </Text>
-        <Text x={1350} y={930} size={34}>
-          Set のほうが少ない
         </Text>
       </g>
     </svg>

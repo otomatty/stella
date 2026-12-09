@@ -118,9 +118,34 @@
         },
         {
           "say": "size は Set に入った件数で、2 です。"
+        }
+      ]
+    },
+    {
+      "id": "request-compare",
+      "kind": "code",
+      "title": "配列と Set の件数を比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-size-20261209",
+          "quote": "The size accessor property of Set instances returns the number of (unique) elements in this set."
         },
         {
-          "say": "コードのとおり、配列は 3 要素で、Set は 2 件です。"
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": [
+        "const requests = [\"画面\", \"机\", \"画面\"];",
+        "const fixtureCodes = new Set<string>(requests);",
+        "console.log(requests.length, fixtureCodes.size); // 3 2"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "コードのとおり、配列は 3 要素で、Set は 2 件です。",
+          "type": [2],
+          "focus": [2]
         }
       ]
     },

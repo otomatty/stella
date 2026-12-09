@@ -87,8 +87,8 @@
           "quote": "数学的な記法では、和集合 (union) は次のように定義されます。"
         },
         {
-          "ref": "SRC-mdn-js-set-union-ja-20261209",
-          "quote": "union() は Set インスタンスのメソッドで、集合を受け取り、この Set と与えられた集合のどちらかまたは両方にある要素の入った新しい Set を返します。"
+          "ref": "SRC-mdn-js-set-20261209",
+          "quote": "You can iterate through the elements of a set in insertion order."
         }
       ],
       "motion": "local:union-cards",
