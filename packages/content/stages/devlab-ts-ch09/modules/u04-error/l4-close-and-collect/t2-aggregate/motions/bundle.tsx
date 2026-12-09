@@ -101,7 +101,7 @@ export default function Bundle({ beats }: MotionProps) {
         </Text>
       </g>
       <Text x={1430} y={880} size={36} fill={VIOLET} opacity={enter(3)}>
-        errors に 2 件、1 つの例外で届く
+        2 件の失敗を、1 つの例外で届ける
       </Text>
     </svg>
   );

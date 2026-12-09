@@ -112,15 +112,40 @@
           "say": "マイクだけが、後ろに足されます。"
         },
         {
+          "say": "午前の設備と、午後だけの設備が、1 つの配列に並びます。"
+        }
+      ]
+    },
+    {
+      "id": "union-term",
+      "kind": "code",
+      "title": "和集合という呼び名",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-union-ja-20261209",
+          "quote": "数学的な記法では、和集合 (union) は次のように定義されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-union-ja-20261209",
+          "quote": "union() は Set インスタンスのメソッドで、集合を受け取り、この Set と与えられた集合のどちらかまたは両方にある要素の入った新しい Set を返します"
+        }
+      ],
+      "code": [
+        "const morning = [\"画面\", \"机\"];",
+        "const afternoon = [\"マイク\", \"画面\"];",
+        "const prepared = new Set([...morning, ...afternoon]);",
+        "console.log([...prepared]); // [ '画面', '机', 'マイク' ]"
+      ],
+      "show": true,
+      "beats": [
+        {
           "say": "どちらかにある値の集まりを、和集合と呼びます。",
           "term": {
             "text": "和集合",
             "ruby": "わしゅうごう",
             "note": "どちらかにある値の集まり"
-          }
-        },
-        {
-          "say": "午前の設備と、午後だけの設備が、1 つの配列に並びます。"
+          },
+          "focus": [3]
         }
       ]
     },

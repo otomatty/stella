@@ -58,7 +58,9 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await page.goto(`/stages/${taskListStageId}/lessons/${taskListLessonId}`);
 
   const lesson = page.getByTestId("lesson-screen");
-  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText("09章 組み込みの API とモジュールの発展問題の問題");
+  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText(
+    "09章 組み込みの API とモジュールの発展問題の問題",
+  );
   await expect(lesson.getByRole("tab")).toHaveCount(0);
   await expect(lesson.getByRole("button", { name: "完了にする" })).toHaveCount(0);
   const nextAction = lesson.getByRole("region", { name: "いまやること" });
