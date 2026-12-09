@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch09/u03-date@6",
-  "contentHash": "767b26ac5472abd321855824a232b107275863f4345657e10d3d459daef0f9f3",
+  "contentHash": "ba4d388a5e3fd758ca98a41f754578c095338d152b8e1c24d455d781354659cf",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -22,9 +22,7 @@
     },
     {
       "contentId": "l1-calendar-parts/t2-weekday/slides.md",
-      "sourceRefs": [
-        "SRC-mdn-js-date-get-day-20261209"
-      ],
+      "sourceRefs": ["SRC-mdn-js-date-get-day-20261209"],
       "usedFor": "getDay の戻り値、曜日の配列の添字、週末の判定を参照。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -99,10 +97,7 @@
     },
     {
       "contentId": "l3-compare-dates/t3-calendar-distance/slides.md",
-      "sourceRefs": [
-        "SRC-mdn-js-date-get-time-20261209",
-        "SRC-mdn-js-date-utc-20261209"
-      ],
+      "sourceRefs": ["SRC-mdn-js-date-get-time-20261209", "SRC-mdn-js-date-utc-20261209"],
       "usedFor": "getTime の差、Date.UTC の目盛り、暦の日数を参照。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -163,10 +158,7 @@
     },
     {
       "contentId": "l4-month-boundaries/knowledge.md",
-      "sourceRefs": [
-        "SRC-mdn-js-date-constructor-20261209",
-        "SRC-mdn-js-date-get-date-20261209"
-      ],
+      "sourceRefs": ["SRC-mdn-js-date-constructor-20261209", "SRC-mdn-js-date-get-date-20261209"],
       "usedFor": "知識問題の正誤と解答の根拠を参照。",
       "authorship": "original-exercise",
       "reuse": "concept-reference",
@@ -175,9 +167,7 @@
     {
       "contentId": "tasks/q03/README.md",
       "environmentRef": "ts-test-02@1",
-      "sourceRefs": [
-        "SRC-typescriptbook-builtin-api-date"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-builtin-api-date"],
       "usedFor": "教材独自の課題。サバイバルTypeScript の組み込みの API とモジュールの範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",

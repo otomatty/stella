@@ -28,9 +28,7 @@ export default function InstantLine({ beats }: MotionProps) {
         fontSize={26}
         time={time}
         lines={code}
-        lit={[
-          { at: beats[2].start, lines: [2] },
-        ]}
+        lit={[{ at: beats[2].start, lines: [2] }]}
         underlines={[
           { line: 0, text: "nine", color: BLUE, from: beats[0].start },
           { line: 1, text: "eleven", color: VIOLET, from: beats[0].start },
@@ -60,10 +58,7 @@ export default function InstantLine({ beats }: MotionProps) {
       </g>
       <g opacity={direction}>
         <path d={`M${left + 20} ${axisY + 130}H${right - 20}`} stroke={GRAY} strokeWidth={5} />
-        <path
-          d={`M${right - 20} ${axisY + 130}l-24 -14v28z`}
-          fill={GRAY}
-        />
+        <path d={`M${right - 20} ${axisY + 130}l-24 -14v28z`} fill={GRAY} />
         <Text x={left + 20} y={axisY + 190} anchor="start" size={32} fill={GRAY}>
           数が小さい 前
         </Text>
@@ -79,7 +74,16 @@ export default function InstantLine({ beats }: MotionProps) {
         </Text>
       </g>
       <g opacity={answer}>
-        <rect x={(left + right) / 2 - 130} y={850} width={260} height={80} rx={16} fill="#fff" stroke={GREEN} strokeWidth={5} />
+        <rect
+          x={(left + right) / 2 - 130}
+          y={850}
+          width={260}
+          height={80}
+          rx={16}
+          fill="#fff"
+          stroke={GREEN}
+          strokeWidth={5}
+        />
         <Text x={(left + right) / 2} y={906} size={52} fill={GREEN}>
           true
         </Text>

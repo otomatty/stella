@@ -85,7 +85,7 @@
         },
         {
           "ref": "SRC-mdn-js-modules-guide-20261209",
-          "quote": "Equivalently, you can export things you already declared elsewhere inside this module by using export followed by a comma-separated list of variable names within curly braces:"
+          "quote": "You use the import statement, followed by a comma-separated list of the names you want to import wrapped in curly braces, followed by the keyword from, followed by the module specifier."
         }
       ],
       "motion": "local:export-list",

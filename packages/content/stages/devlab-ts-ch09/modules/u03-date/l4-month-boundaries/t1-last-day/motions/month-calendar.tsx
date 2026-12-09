@@ -3,7 +3,10 @@ import { CodePane, fadeAt } from "../../../../../../../remotion/lib/code-pane";
 import { BLUE, GRAY, GREEN, PINK, Text } from "../../../../../../../remotion/lib/kit";
 import type { MotionProps } from "../../../../../../../remotion/motions";
 
-const code = ["const endDay = new Date(2026, 5, 0);", "console.log(endDay.getMonth() + 1, endDay.getDate());"];
+const code = [
+  "const endDay = new Date(2026, 5, 0);",
+  "console.log(endDay.getMonth() + 1, endDay.getDate());",
+];
 const weekdays = ["日", "月", "火", "水", "木", "金", "土"];
 const may = [24, 25, 26, 27, 28, 29, 30];
 const second = [31, 1, 2, 3, 4, 5, 6];
@@ -19,7 +22,10 @@ export default function MonthCalendar({ beats }: MotionProps) {
   const zero = fadeAt(time, beats[1].start, 0.5);
   const maySide = fadeAt(time, beats[2].start, 0.5);
   const output = fadeAt(time, beats[3].start, 0.4);
-  const days = [...may.map((d) => ({ d, i: may.indexOf(d), row: rowA, may: true })), ...second.map((d, i) => ({ d, i, row: rowB, may: i === 0 }))];
+  const days = [
+    ...may.map((d) => ({ d, i: may.indexOf(d), row: rowA, may: true })),
+    ...second.map((d, i) => ({ d, i, row: rowB, may: i === 0 })),
+  ];
   return (
     <svg viewBox="0 0 1920 1080" width={1920} height={1080} aria-hidden="true">
       <CodePane
@@ -63,21 +69,55 @@ export default function MonthCalendar({ beats }: MotionProps) {
           </Text>
         </g>
       ))}
-      <rect x={left + cell + 2} y={rowB - 2} width={cell - 4} height={118} rx={16} fill="none" stroke={BLUE} strokeWidth={7} opacity={june} />
+      <rect
+        x={left + cell + 2}
+        y={rowB - 2}
+        width={cell - 4}
+        height={118}
+        rx={16}
+        fill="none"
+        stroke={BLUE}
+        strokeWidth={7}
+        opacity={june}
+      />
       <Text x={center(1)} y={rowB + 170} size={36} fill={BLUE} opacity={june}>
         1 日
       </Text>
-      <rect x={left + 2} y={rowB - 2} width={cell - 4} height={118} rx={16} fill="none" stroke={PINK} strokeWidth={7} opacity={zero} />
+      <rect
+        x={left + 2}
+        y={rowB - 2}
+        width={cell - 4}
+        height={118}
+        rx={16}
+        fill="none"
+        stroke={PINK}
+        strokeWidth={7}
+        opacity={zero}
+      />
       <Text x={center(0)} y={rowB + 170} size={36} fill={PINK} opacity={zero}>
         0 日
       </Text>
-      <path d={`M${center(1) - 40} ${rowB + 140}H${center(0) + 40}`} stroke={PINK} strokeWidth={6} opacity={zero} />
+      <path
+        d={`M${center(1) - 40} ${rowB + 140}H${center(0) + 40}`}
+        stroke={PINK}
+        strokeWidth={6}
+        opacity={zero}
+      />
       <path d={`M${center(0) + 40} ${rowB + 140}l24 -14v28z`} fill={PINK} opacity={zero} />
       <Text x={center(0)} y={rowB + 235} size={34} fill={PINK} opacity={maySide}>
         五月三十一日
       </Text>
       <g opacity={output}>
-        <rect x={left + 190} y={800} width={460} height={84} rx={16} fill="#fff" stroke={GREEN} strokeWidth={5} />
+        <rect
+          x={left + 190}
+          y={800}
+          width={460}
+          height={84}
+          rx={16}
+          fill="#fff"
+          stroke={GREEN}
+          strokeWidth={5}
+        />
         <Text x={left + 420} y={858} size={46} fill={GREEN}>
           5 31
         </Text>

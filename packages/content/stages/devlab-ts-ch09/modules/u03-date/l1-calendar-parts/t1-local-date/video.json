@@ -3,12 +3,8 @@
   "brief": {
     "goal": "`const bookingAt = new Date(2026, 5 - 1, 12, 9);` から `getFullYear()` は `2026`、`getMonth() + 1` は `5`、`getDate()` は `12`、`getHours()` は `9` と読める。年月日だけで作り直すと同じ日の時は `0` になる。",
     "stuck": "月を 1 から数えたまま渡して、ひと月ずれた日時を作ってしまう。",
-    "points": [
-      "月から 1 を引いた番号で現地の日時を作り、年月日と時を部品で読みます。"
-    ],
-    "leaveOut": [
-      "秒とミリ秒の指定"
-    ]
+    "points": ["月から 1 を引いた番号で現地の日時を作り、年月日と時を部品で読みます。"],
+    "leaveOut": ["秒とミリ秒の指定"]
   },
   "summary": [
     "数を渡して、現地の日時を作ります。",
@@ -24,19 +20,13 @@
           "id": "n0",
           "label": "予約の年月日",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "日時の値",
           "icon": "repeat",
-          "at": [
-            1,
-            2
-          ]
+          "at": [1, 2]
         }
       ]
     }
@@ -56,39 +46,23 @@
       "beats": [
         {
           "say": "会議室の予約が、五月十二日の九時に入りました。",
-          "show": [
-            "n0"
-          ],
-          "pulse": [
-            "n0"
-          ]
+          "show": ["n0"],
+          "pulse": ["n0"]
         },
         {
           "say": "この予約を、日時の値として扱いたいと思います。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ]
+          "show": ["n1"],
+          "pulse": ["n1"]
         },
         {
           "say": "当日分の集計用に、同じ日の始まりも作りたいと思います。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n0"
-          ]
+          "show": ["n1"],
+          "pulse": ["n0"]
         },
         {
           "say": "年月日から日時を作り、部品を読むにはどう書けばよいでしょうか。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ],
+          "show": ["n1"],
+          "pulse": ["n1"],
           "mark": [
             {
               "on": "n1",
@@ -108,12 +82,12 @@
           "quote": "JavaScript の Date オブジェクトは、単一の瞬間の時刻をプラットフォームに依存しない形式で表します。"
         },
         {
-          "ref": "SRC-mdn-js-date-constructor-20261209",
-          "quote": "The parameter values are all evaluated against the local time zone, rather than UTC."
+          "ref": "SRC-mdn-js-date",
+          "quote": "Date() コンストラクターは 2 つ以上の引数を指定して呼び出すことができ、その場合はそれぞれ現地時間の年、月、日、時、分、秒、ミリ秒として解釈されます。"
         },
         {
           "ref": "SRC-mdn-js-date-constructor-20261209",
-          "quote": "Integer value between 0 and 23 representing the hour of the day. Defaults to 0."
+          "quote": "Integer value representing the month, beginning with 0 for January to 11 for December."
         }
       ],
       "code": [
@@ -124,9 +98,7 @@
       "beats": [
         {
           "say": "予約の日時は、Date という値で表します。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "term": {
             "text": "Date",
             "ruby": "デイト",
@@ -189,15 +161,11 @@
       "beats": [
         {
           "say": "月は、一月を零と数えて渡します。",
-          "focus": [
-            1
-          ]
+          "focus": [1]
         },
         {
           "say": "この数え方の数を、月番号と呼びます。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "term": {
             "text": "月番号",
             "ruby": "つきばんごう",
@@ -206,9 +174,7 @@
         },
         {
           "say": "五月なので、五から一を引いて四を渡します。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "part": {
             "line": 1,
             "text": "5 - 1"
@@ -216,9 +182,7 @@
         },
         {
           "say": "一を引き忘れると、六月の日時ができます。",
-          "focus": [
-            1
-          ]
+          "focus": [1]
         }
       ]
     },
@@ -242,17 +206,11 @@
         "// B: 12 月 25 日",
         "// C: 10 月 25 日"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "この日付は、何月何日でしょうか。",
-          "type": [
-            1,
-            2,
-            3
-          ]
+          "type": [1, 2, 3]
         }
       ],
       "role": "quiz",
@@ -282,9 +240,7 @@
       "beats": [
         {
           "say": "答えは B です。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "part": {
             "line": 2,
             "text": "B:"
@@ -292,9 +248,7 @@
         },
         {
           "say": "A は、月番号を、そのまま月と読んでいます。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "mark": [
             {
               "line": 1,
@@ -304,9 +258,7 @@
         },
         {
           "say": "B は、月番号の十一に一を足した十二月です。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "mark": [
             {
               "line": 2,
@@ -316,9 +268,7 @@
         },
         {
           "say": "C は、一を足すところを、引いています。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "mark": [
             {
               "line": 3,
@@ -352,31 +302,21 @@
       "beats": [
         {
           "say": "年は、getFullYear で読みます。",
-          "focus": [
-            1
-          ],
-          "row": [
-            0
-          ]
+          "focus": [1],
+          "row": [0]
         },
         {
           "say": "月は、getMonth で月番号を読みます。",
-          "focus": [
-            2
-          ]
+          "focus": [2]
         },
         {
           "say": "一を足して、五月に戻します。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "part": {
             "line": 2,
             "text": "+ 1"
           },
-          "row": [
-            1
-          ]
+          "row": [1]
         }
       ],
       "panel": {
@@ -421,21 +361,13 @@
       "beats": [
         {
           "say": "日は、getDate で月の中の日付を読めます。",
-          "focus": [
-            1
-          ],
-          "row": [
-            0
-          ]
+          "focus": [1],
+          "row": [0]
         },
         {
           "say": "時は、getHours で零から二十三の数を読めます。",
-          "focus": [
-            2
-          ],
-          "row": [
-            1
-          ]
+          "focus": [2],
+          "row": [1]
         }
       ],
       "panel": {
@@ -476,22 +408,15 @@
       "beats": [
         {
           "say": "同じ日の始まりも、予約から作り直せます。",
-          "focus": [
-            1,
-            2
-          ]
+          "focus": [1, 2]
         },
         {
           "say": "読んだ年と月番号と日を、そのまま渡します。",
-          "focus": [
-            2
-          ]
+          "focus": [2]
         },
         {
           "say": "月番号は零始まりのままなので、一は足しません。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "part": {
             "line": 2,
             "text": "getMonth()"

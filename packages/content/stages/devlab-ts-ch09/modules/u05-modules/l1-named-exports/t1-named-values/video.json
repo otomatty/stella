@@ -90,8 +90,8 @@
           "quote": "Once you've exported some variables out of your module, you need to import them into another module to use them. You use the import statement, followed by a comma-separated list of the names you want to import wrapped in curly braces, followed by the keyword from, followed by the module specifier."
         },
         {
-          "ref": "SRC-mdn-js-export-20261209",
-          "quote": "Named exports are useful when you need to export several values. When importing this module, named exports must be referred to by the exact same name (optionally renaming it with as), but the default export can be imported with any name. For example:"
+          "ref": "SRC-typescriptbook-import-export-require",
+          "quote": "呼び出すファイルから見た、読み込みたいファイルの位置を相対パスで書きます。"
         }
       ],
       "motion": "local:export-import",
@@ -111,14 +111,14 @@
           }
         },
         {
-          "say": "ほかのファイルから使いたい値には、宣言の前に export を付けます。"
+          "say": "ほかのファイルから使いたい値は、export して公開します。"
         },
         {
           "say": "公開した名前は、二つあります。",
           "speech": "公開した名前は、フロアラベルと、シーツパーロウの二つです。"
         },
         {
-          "say": "ドットスラッシュから始まるファイルの場所を、相対パスと呼びます。",
+          "say": "呼び出すファイルから見た位置を、相対パスと呼びます。",
           "term": {
             "text": "相対パス",
             "ruby": "そうたいぱす",
@@ -132,7 +132,7 @@
           "say": "波かっこの中に、使いたい名前を書いて選びます。"
         },
         {
-          "say": "名前は、公開した名前と同じに書きます。"
+          "say": "選ぶ名前は、公開した名前の中から書きます。"
         },
         {
           "say": "選んだ名前は、このファイルの中で、そのまま使えます。"

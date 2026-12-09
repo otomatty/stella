@@ -190,8 +190,8 @@
           "quote": "An iterable of errors, may not actually be Error instances."
         },
         {
-          "ref": "SRC-mdn-js-aggregateerror-20261209",
-          "quote": "An array representing the errors that were aggregated."
+          "ref": "SRC-mdn-js-aggregateerror-constructor-20261209",
+          "quote": "An optional human-readable description of the aggregate error."
         }
       ],
       "motion": "local:bundle",

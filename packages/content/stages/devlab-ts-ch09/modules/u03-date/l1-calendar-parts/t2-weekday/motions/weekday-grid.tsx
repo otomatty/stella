@@ -113,7 +113,16 @@ export default function WeekdayGrid({ beats }: MotionProps) {
         土
       </Text>
       <g opacity={weekend}>
-        <rect x={left} y={870} width={cell * 7} height={64} rx={14} fill="#fff" stroke={GREEN} strokeWidth={4} />
+        <rect
+          x={left}
+          y={870}
+          width={cell * 7}
+          height={64}
+          rx={14}
+          fill="#fff"
+          stroke={GREEN}
+          strokeWidth={4}
+        />
         <Text x={left + (cell * 7) / 2} y={915} size={38} fill={GREEN}>
           0 か 6 なら週末で true
         </Text>
