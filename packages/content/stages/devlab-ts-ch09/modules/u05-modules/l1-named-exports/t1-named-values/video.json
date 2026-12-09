@@ -86,12 +86,12 @@
           "quote": "モジュールは、importまたはexportを1つ以上含むJavaScriptファイルを言います。"
         },
         {
-          "ref": "SRC-typescriptbook-import-export-require",
-          "quote": "JavaScriptのモジュールは、明示的にexportをつけた値だけが公開され、他のモジュールから参照できます。"
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Once you've exported some variables out of your module, you need to import them into another module to use them. You use the import statement, followed by a comma-separated list of the names you want to import wrapped in curly braces, followed by the keyword from, followed by the module specifier."
         },
         {
-          "ref": "SRC-mdn-js-import-20261209",
-          "quote": "Relative specifiers that start with /, ./, or ../, which are resolved relative to the current module URL."
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "Named exports are useful when you need to export several values. When importing this module, named exports must be referred to by the exact same name (optionally renaming it with as), but the default export can be imported with any name. For example:"
         }
       ],
       "motion": "local:export-import",

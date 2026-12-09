@@ -74,6 +74,11 @@ export function ModuleView({ beats, spec }: { beats: MotionProps["beats"]; spec:
     .filter((s) => s.out && time >= s.at)
     .at(-1);
   const outLines = latestOut?.out ?? [];
+  const outRows = outLines.map((text, row) => ({
+    text,
+    row,
+    id: `${text}@${outLines.slice(0, row).filter((t) => t === text).length}`,
+  }));
   const outY = bottom + 56;
 
   return (
@@ -176,9 +181,9 @@ export function ModuleView({ beats, spec }: { beats: MotionProps["beats"]; spec:
           >
             出力
           </text>
-          {outLines.map((line, i) => (
+          {outRows.map(({ id, text: line, row: i }) => (
             <text
-              key={`${i}-${line}`}
+              key={id}
               x={MARGIN + 140}
               y={outY + 36 + i * 46}
               fontFamily="'JetBrains Mono', 'Noto Sans JP'"

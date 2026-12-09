@@ -253,15 +253,15 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-modules-guide-20261209",
-          "quote": "You can use the export ... from syntax to directly import and re-export in one line."
-        },
-        {
-          "ref": "SRC-mdn-js-modules-guide-20261209",
           "quote": "The only exception is the default import import x from \"mod\", for which export x from \"mod\" does not exist, and you must use the special export { default } from syntax."
         },
         {
           "ref": "SRC-mdn-js-modules-guide-20261209",
-          "quote": "This is called a \"barrel module\" because it doesn't do anything other than aggregating exports from all other modules."
+          "quote": "Inside your import and export statement's curly braces, you can use the keyword as along with a new feature name, to change the identifying name you will use for a feature inside the top-level module."
+        },
+        {
+          "ref": "SRC-typescriptlang-release-notes-3-8-20261209",
+          "quote": "import type only imports declarations to be used for type annotations and declarations. It always gets fully erased, so there’s no remnant of it at runtime. Similarly, export type only provides an export that can be used for type contexts, and is also erased from TypeScript’s output."
         }
       ],
       "motion": "local:keep-entry",
@@ -273,10 +273,10 @@
           "say": "規則は、名前を保ったまま再公開します。"
         },
         {
-          "say": "既定の関数は、default as で名前を付けて再公開します。"
+          "say": "既定の関数は、as を使って名前を付けて再公開します。"
         },
         {
-          "say": "一覧の関数と型も、一覧のファイルから再公開します。"
+          "say": "関数は名前を保ち、型は export type で再公開します。"
         },
         {
           "say": "予約の画面は、前と同じ公開口から読み込みます。"

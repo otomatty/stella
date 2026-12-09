@@ -86,12 +86,12 @@
           "quote": "You can use the export ... from syntax to directly import and re-export in one line."
         },
         {
-          "ref": "SRC-mdn-js-export-20261209",
-          "quote": "Most of the \"import from\" syntaxes have \"export from\" counterparts."
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "The exports referenced in shapes.js basically get redirected through the file and don't really exist there"
         },
         {
           "ref": "SRC-mdn-js-modules-guide-20261209",
-          "quote": "The exports referenced in shapes.js basically get redirected through the file and don't really exist there"
+          "quote": "Inside your import and export statement's curly braces, you can use the keyword as along with a new feature name, to change the identifying name you will use for a feature inside the top-level module."
         }
       ],
       "motion": "local:reexport-named",

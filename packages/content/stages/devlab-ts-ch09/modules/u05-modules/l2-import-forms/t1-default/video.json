@@ -159,12 +159,12 @@
           "quote": "Default import: import defaultExport from \"module-name\";"
         },
         {
-          "ref": "SRC-mdn-js-modules-guide-20261209",
-          "quote": "Unlike named exports, default exports have no names associated with them."
-        },
-        {
           "ref": "SRC-mdn-js-export-20261209",
           "quote": "When importing this module, named exports must be referred to by the exact same name (optionally renaming it with as), but the default export can be imported with any name."
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Named import: import { export1, export2 } from \"module-name\";"
         }
       ],
       "role": "answer",

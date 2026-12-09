@@ -2,7 +2,7 @@
 id: 5-1-2
 title: 公開する名前を末尾にまとめる
 takeaway: "宣言はそのまま書き、ファイルの最後で export { 名前 } とまとめると、その名前だけを公開できます。"
-introduces: [エクスポートリスト]
+introduces: []
 requires: [モジュール, 名前付きエクスポート, 相対パス]
 header: "開発ラボG 課題 第1部"
 sourceRefs: [SRC-typescriptbook-import-export-require, SRC-mdn-js-export-20261209, SRC-mdn-js-modules-guide-20261209, SRC-typescript-compiler-diagnostics-6-0-2-20261203]

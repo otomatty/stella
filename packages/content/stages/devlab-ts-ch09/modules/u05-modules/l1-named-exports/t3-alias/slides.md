@@ -3,7 +3,7 @@ id: 5-1-3
 title: 公開名や読み込むときの名前を変える
 takeaway: "as を使うと、公開するときの名前と、読み込んだ側で使う名前を、それぞれ変えられます。"
 introduces: [as, 別名]
-requires: [エクスポートリスト, 名前付きエクスポート]
+requires: [名前付きエクスポート]
 header: "開発ラボG 課題 第1部"
 sourceRefs: [SRC-mdn-js-modules-guide-20261209, SRC-mdn-js-import-20261209, SRC-typescriptbook-import-export-require]
 ---
