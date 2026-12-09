@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch08/u03-fetch@7",
-  "contentHash": "9933f248c7b2634c3b4d81afc113606d1d461c6339f9677a6602b15e7c2e7a3b",
+  "unitId": "devlab-ts-ch08/u03-fetch@9",
+  "contentHash": "ccdced093314e522d7a1b630ee3a2ae4704a747b25f6a7bd6b55c68f877243f3",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -135,7 +135,8 @@
         "SRC-mdn-js-try-catch-20261204",
         "SRC-mdn-api-response-ok-20261208",
         "SRC-mdn-api-response-json-20261209",
-        "SRC-mdn-api-response-text-20261209"
+        "SRC-mdn-api-response-text-20261209",
+        "SRC-mdn-api-using-fetch-20261209"
       ],
       "usedFor": "fetch の通信失敗、Response.ok、JSON の構文エラー、await と catch の流れを参照。",
       "authorship": "original",

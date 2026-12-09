@@ -6,9 +6,7 @@
     "points": [
       "問い合わせから本文の読み取りまでを try で囲み、失敗したときは undefined を返します。"
     ],
-    "leaveOut": [
-      "失敗時の再試行"
-    ]
+    "leaveOut": ["失敗時の再試行"]
   },
   "summary": [
     "通信、返事の番号、本文の読み取りで失敗することがあります。",
@@ -23,19 +21,13 @@
           "id": "n0",
           "label": "蔵書の問い合わせ",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "取れなかった印",
           "icon": "repeat",
-          "at": [
-            1,
-            2
-          ]
+          "at": [1, 2]
         }
       ]
     }
@@ -55,30 +47,18 @@
       "beats": [
         {
           "say": "図書室のサイトに本の情報を問い合わせます。",
-          "show": [
-            "n0"
-          ],
-          "pulse": [
-            "n0"
-          ]
+          "show": ["n0"],
+          "pulse": ["n0"]
         },
         {
           "say": "どの理由で取れなくても、画面では取れなかったと扱いたいと思います。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ]
+          "show": ["n1"],
+          "pulse": ["n1"]
         },
         {
           "say": "失敗の原因がいくつあっても、結果を一つにまとめるにはどう書きますか。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ],
+          "show": ["n1"],
+          "pulse": ["n1"],
           "mark": [
             {
               "on": "n1",
@@ -115,9 +95,7 @@
       "beats": [
         {
           "say": "図書室の返事は、この例の冒頭で用意します。",
-          "focus": [
-            0
-          ]
+          "focus": [0]
         }
       ]
     },
@@ -127,16 +105,16 @@
       "title": "失敗が集まる場所",
       "sources": [
         {
-          "ref": "SRC-mdn-js-await-20261209",
-          "quote": "If the Promise is rejected, the rejected value is thrown."
-        },
-        {
           "ref": "SRC-mdn-api-response-ok-20261208",
           "quote": "The ok read-only property of the Response interface contains a Boolean stating whether the response was successful (status in the range 200-299) or not."
         },
         {
           "ref": "SRC-mdn-api-response-json-20261209",
           "quote": "The response body cannot be parsed as JSON."
+        },
+        {
+          "ref": "SRC-mdn-api-using-fetch-20261209",
+          "quote": "The promise returned by fetch() will reject on some errors, such as a network error or a bad scheme."
         }
       ],
       "motion": "local:one-catch",
@@ -182,17 +160,11 @@
         "// B: 本文の文字列を返す",
         "// C: undefined を返す"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "返事が二百でも、本文が JSON でなければ何を返しますか。",
-          "type": [
-            1,
-            2,
-            3
-          ]
+          "type": [1, 2, 3]
         }
       ],
       "role": "quiz",
@@ -226,9 +198,7 @@
       "beats": [
         {
           "say": "答えは C です。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "part": {
             "line": 3,
             "text": "C:"
@@ -236,9 +206,7 @@
         },
         {
           "say": "A の番号は、ここで返していません。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "mark": [
             {
               "line": 1,
@@ -248,9 +216,7 @@
         },
         {
           "say": "B は、本文を文字列で取り出す場合の値です。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "mark": [
             {
               "line": 2,
@@ -260,9 +226,7 @@
         },
         {
           "say": "C は、本文が読めず catch に進んだ結果です。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "mark": [
             {
               "line": 3,
@@ -291,28 +255,18 @@
           "quote": "SyntaxError\nThe response body cannot be parsed as JSON."
         }
       ],
-      "code": [
-        "console.log(error.name);"
-      ],
+      "code": ["console.log(error.name);"],
       "show": true,
       "beats": [
         {
           "say": "通信の失敗を用意した例では、TypeError が出ます。",
-          "focus": [
-            0
-          ],
-          "row": [
-            0
-          ]
+          "focus": [0],
+          "row": [0]
         },
         {
           "say": "JSON として読めない本文では、SyntaxError が出ます。",
-          "focus": [
-            0
-          ],
-          "row": [
-            1
-          ]
+          "focus": [0],
+          "row": [1]
         }
       ],
       "panel": {
@@ -353,27 +307,17 @@
       "beats": [
         {
           "say": "今度は、さきほどの関数を四つの例で呼び出します。",
-          "focus": [
-            0
-          ]
+          "focus": [0]
         },
         {
           "say": "通信と四百四と本文の失敗は、どれも undefined です。",
-          "focus": [
-            2
-          ],
-          "row": [
-            0
-          ]
+          "focus": [2],
+          "row": [0]
         },
         {
           "say": "成功したときは、本文を読み取った値を受け取れます。",
-          "focus": [
-            2
-          ],
-          "row": [
-            1
-          ]
+          "focus": [2],
+          "row": [1]
         }
       ],
       "panel": {

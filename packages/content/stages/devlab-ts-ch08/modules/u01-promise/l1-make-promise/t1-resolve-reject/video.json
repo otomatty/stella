@@ -3,13 +3,8 @@
   "brief": {
     "goal": "`Promise.resolve(\"月の本\")` を `const slip: Promise<string>` に入れ、`console.log(slip)` が `Promise { '月の本' }` と出て、文字列そのものではなく「届く約束」を持っていると確かめられる。続けて `Promise.reject(new Error(\"貸出中です\"))` に戻り値の型 `Promise<never>` を書き、値が届かない約束も作れる。",
     "stuck": "題名を包む Promise の型と、成功したときに受け取る値の型を取り違えやすい。",
-    "points": [
-      "値を受け取る約束と、失敗の理由を受け取る約束を作り分ける。"
-    ],
-    "leaveOut": [
-      "待ち時間のある Promise の作成",
-      "catch の詳しい使い方"
-    ]
+    "points": ["値を受け取る約束と、失敗の理由を受け取る約束を作り分ける。"],
+    "leaveOut": ["待ち時間のある Promise の作成", "catch の詳しい使い方"]
   },
   "summary": [
     "Promise は処理の結果を受け取る約束です。",
@@ -110,17 +105,11 @@
         "// B: Promise<string>",
         "// C: Promise<number>"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "この slip の型はどれでしょうか。",
-          "type": [
-            1,
-            2,
-            3
-          ]
+          "type": [1, 2, 3]
         }
       ]
     },
@@ -149,9 +138,7 @@
       "beats": [
         {
           "say": "B のように、文字列を受け取る Promise です。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "mark": [
             {
               "line": 2,
@@ -161,9 +148,7 @@
         },
         {
           "say": "A の string は、約束が届ける題名の型です。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "mark": [
             {
               "line": 1,
@@ -174,9 +159,7 @@
         },
         {
           "say": "C の number は、数を受け取るときに使う型です。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "mark": [
             {
               "line": 3,
@@ -245,17 +228,11 @@
         "// B: reason",
         "// C: Promise.reject(reason)"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "失敗の知らせを Promise に包むのは、どれでしょうか。",
-          "type": [
-            1,
-            2,
-            3
-          ]
+          "type": [1, 2, 3]
         }
       ]
     },
@@ -288,9 +265,7 @@
       "beats": [
         {
           "say": "C の Promise.reject が失敗の理由を包みます。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "mark": [
             {
               "line": 3,
@@ -300,9 +275,7 @@
         },
         {
           "say": "A は、エラーを成功したときの値として包みます。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "mark": [
             {
               "line": 1,
@@ -312,9 +285,7 @@
         },
         {
           "say": "B は、エラーの値を作るだけです。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "mark": [
             {
               "line": 2,

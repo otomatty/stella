@@ -34,8 +34,14 @@ export function Ticket({
         strokeWidth={4}
       />
       <path d="M32 90H488" stroke={color} strokeWidth={2} strokeDasharray="7 8" opacity={0.45} />
-      <Text x={260} y={62} size={40} fill={color}>{label}</Text>
-      {value && <Text x={260} y={148} size={36}>{value}</Text>}
+      <Text x={260} y={62} size={40} fill={color}>
+        {label}
+      </Text>
+      {value && (
+        <Text x={260} y={148} size={36}>
+          {value}
+        </Text>
+      )}
     </g>
   );
 }

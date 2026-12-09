@@ -3,12 +3,8 @@
   "brief": {
     "goal": "`fetch(url, { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(body) })` で、新しい本の情報を JSON にして送れる。返事の `res.ok` を確かめ、`res.json()` を `unknown` で受けて `isBook` で確かめ、登録された `Book` を返せる。`ok` でなければ `HTTP 400` を投げる。",
     "stuck": "送る値を JSON の文字列にする場所や、届いた値を確認する場所を混同する。",
-    "points": [
-      "新しい本を POST で登録したら、返事の成功と本の形を確かめてから使います。"
-    ],
-    "leaveOut": [
-      "フォームによる送信"
-    ]
+    "points": ["新しい本を POST で登録したら、返事の成功と本の形を確かめてから使います。"],
+    "leaveOut": ["フォームによる送信"]
   },
   "summary": [
     "method には POST を渡します。",
@@ -24,19 +20,13 @@
           "id": "n0",
           "label": "新しく入った本",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "番号つきの本",
           "icon": "repeat",
-          "at": [
-            1,
-            2
-          ]
+          "at": [1, 2]
         }
       ]
     },
@@ -48,28 +38,19 @@
           "id": "n0",
           "label": "method",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "headers",
           "icon": "repeat",
-          "at": [
-            1,
-            2
-          ]
+          "at": [1, 2]
         },
         {
           "id": "n2",
           "label": "body",
           "icon": "result",
-          "at": [
-            1,
-            3
-          ]
+          "at": [1, 3]
         }
       ]
     },
@@ -81,28 +62,19 @@
           "id": "n0",
           "label": "ok",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "unknown",
           "icon": "repeat",
-          "at": [
-            1,
-            2
-          ]
+          "at": [1, 2]
         },
         {
           "id": "n2",
           "label": "Book",
           "icon": "result",
-          "at": [
-            1,
-            3
-          ]
+          "at": [1, 3]
         }
       ],
       "links": [
@@ -134,30 +106,18 @@
       "beats": [
         {
           "say": "図書室に、月の本が三冊入りました。",
-          "show": [
-            "n0"
-          ],
-          "pulse": [
-            "n0"
-          ]
+          "show": ["n0"],
+          "pulse": ["n0"]
         },
         {
           "say": "蔵書のサイトに登録し、番号つきの情報を使いたいと思います。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ]
+          "show": ["n1"],
+          "pulse": ["n1"]
         },
         {
           "say": "情報を送り、返ってきた本を安全に使うにはどう書けばよいでしょうか。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ],
+          "show": ["n1"],
+          "pulse": ["n1"],
           "mark": [
             {
               "on": "n1",
@@ -193,9 +153,7 @@
       "beats": [
         {
           "say": "図書室の返事は、この例の冒頭で用意します。",
-          "focus": [
-            0
-          ]
+          "focus": [0]
         }
       ]
     },
@@ -228,23 +186,15 @@
       "beats": [
         {
           "say": "登録先の URL を、一つ目の引数に書きます。",
-          "focus": [
-            0
-          ],
+          "focus": [0],
           "figure": {
-            "show": [
-              "n0"
-            ],
-            "pulse": [
-              "n0"
-            ]
+            "show": ["n0"],
+            "pulse": ["n0"]
           }
         },
         {
           "say": "method に、依頼の種類として POST を指定します。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "term": {
             "text": "method",
             "ruby": "メソッド",
@@ -258,19 +208,13 @@
             "text": "POST"
           },
           "figure": {
-            "show": [
-              "n0"
-            ],
-            "pulse": [
-              "n0"
-            ]
+            "show": ["n0"],
+            "pulse": ["n0"]
           }
         },
         {
           "say": "headers は、依頼に添える情報です。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "term": {
             "text": "headers",
             "ruby": "ヘッダーズ",
@@ -279,23 +223,15 @@
         },
         {
           "say": "この項目で、送る本文が JSON だと伝えます。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "figure": {
-            "show": [
-              "n1"
-            ],
-            "pulse": [
-              "n1"
-            ]
+            "show": ["n1"],
+            "pulse": ["n1"]
           }
         },
         {
           "say": "body は、依頼で送る本文です。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "term": {
             "text": "body",
             "ruby": "ボディー",
@@ -304,16 +240,10 @@
         },
         {
           "say": "本の情報を JSON の文字列にして、body に渡します。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "figure": {
-            "show": [
-              "n2"
-            ],
-            "pulse": [
-              "n2"
-            ]
+            "show": ["n2"],
+            "pulse": ["n2"]
           }
         }
       ],
@@ -347,17 +277,11 @@
         "// B: headers に本文として入れる",
         "// C: body に JSON の文字列で入れる"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "この情報を JSON で送るには、どこに入れますか。",
-          "type": [
-            1,
-            2,
-            3
-          ]
+          "type": [1, 2, 3]
         }
       ],
       "role": "quiz",
@@ -391,9 +315,7 @@
       "beats": [
         {
           "say": "答えは C です。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "part": {
             "line": 3,
             "text": "C:"
@@ -401,9 +323,7 @@
         },
         {
           "say": "A の method には、POST を指定します。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "mark": [
             {
               "line": 1,
@@ -413,9 +333,7 @@
         },
         {
           "say": "B の headers には、本文の形式を書きます。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "mark": [
             {
               "line": 2,
@@ -425,9 +343,7 @@
         },
         {
           "say": "C は、送る情報を文字列にして本文に置きます。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "mark": [
             {
               "line": 3,
@@ -466,58 +382,34 @@
       "beats": [
         {
           "say": "四百の返事なら、HTTP 400 を投げます。",
-          "focus": [
-            0
-          ],
+          "focus": [0],
           "figure": {
-            "show": [
-              "n0"
-            ],
-            "pulse": [
-              "n0"
-            ]
+            "show": ["n0"],
+            "pulse": ["n0"]
           }
         },
         {
           "say": "成功なら、番号つきの返事を unknown で受けます。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "figure": {
-            "show": [
-              "n1"
-            ],
-            "pulse": [
-              "n1"
-            ]
+            "show": ["n1"],
+            "pulse": ["n1"]
           }
         },
         {
           "say": "isBook で、番号と題名と冊数を確かめます。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "figure": {
-            "show": [
-              "n2"
-            ],
-            "pulse": [
-              "n2"
-            ]
+            "show": ["n2"],
+            "pulse": ["n2"]
           }
         },
         {
           "say": "確認できた本を呼び出し元に返します。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "figure": {
-            "show": [
-              "n2"
-            ],
-            "pulse": [
-              "n2"
-            ]
+            "show": ["n2"],
+            "pulse": ["n2"]
           }
         }
       ],

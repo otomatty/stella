@@ -3,13 +3,8 @@
   "brief": {
     "goal": "`stockAt(1).then((a) => stockAt(3).then((b) => a + b))` と `return` を付けて 2 つの冊数の合計を `Promise<number>` として返せ、`return` を忘れると `Promise<void | number>` になって `TS2322` が出る。`.then((text) => { const copies = Number(text); if (Number.isNaN(copies)) { throw new Error(\"冊数ではありません\"); } return copies; })` で、数にならない文字のとき、その Promise を失敗にできる。",
     "stuck": "then の中で別の Promise を作るだけで、外へその結果が渡ると思ってしまう。",
-    "points": [
-      "then に渡した関数の終わり方で、次の Promise の結果が決まる。"
-    ],
-    "leaveOut": [
-      "失敗からの復帰",
-      "同時に分館へ問い合わせる書き方"
-    ]
+    "points": ["then に渡した関数の終わり方で、次の Promise の結果が決まる。"],
+    "leaveOut": ["失敗からの復帰", "同時に分館へ問い合わせる書き方"]
   },
   "summary": [
     "内側の Promise を return すると値を引き継ぎます。",
@@ -157,17 +152,11 @@
         "// B: return stockAt(3).then((b) => a + b);",
         "// C: throw new Error(\"冊数ではありません\");"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "外側の Promise から合計を受け取るには、どれを入れますか。",
-          "type": [
-            1,
-            2,
-            3
-          ]
+          "type": [1, 2, 3]
         }
       ]
     },
@@ -200,9 +189,7 @@
       "beats": [
         {
           "say": "B で内側の Promise を返すと、その結果が次に届きます。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "mark": [
             {
               "line": 2,
@@ -212,9 +199,7 @@
         },
         {
           "say": "A は内側を呼び出すだけで、値を返しません。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "mark": [
             {
               "line": 1,
@@ -224,9 +209,7 @@
         },
         {
           "say": "C は次の Promise を失敗にします。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "mark": [
             {
               "line": 3,

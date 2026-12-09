@@ -43,23 +43,50 @@ export default function TwoStageWaits({ beats }: MotionProps) {
         ]}
         underlines={[
           { line: 0, text: "fetchLoans(1)", color: blue, from: start.start, to: next.start },
-          { line: 2, text: "fetchRemarks(loan.id)", color: violet, from: next.start, to: done.start },
+          {
+            line: 2,
+            text: "fetchRemarks(loan.id)",
+            color: violet,
+            from: next.start,
+            to: done.start,
+          },
         ]}
       />
-      <Text x={1215} y={303} size={28} fill={blue}>貸出を待つ</Text>
-      <Text x={1540} y={303} size={28} fill={violet} opacity={numbers}>書き込みを待つ</Text>
+      <Text x={1215} y={303} size={28} fill={blue}>
+        貸出を待つ
+      </Text>
+      <Text x={1540} y={303} size={28} fill={violet} opacity={numbers}>
+        書き込みを待つ
+      </Text>
       <path d="M1050 380 H1380" stroke="#ded9e9" strokeWidth={6} strokeLinecap="round" />
-      <path d={`M1050 380 H${1050 + 330 * firstWait}`} stroke={blue} strokeWidth={10} strokeLinecap="round" />
+      <path
+        d={`M1050 380 H${1050 + 330 * firstWait}`}
+        stroke={blue}
+        strokeWidth={10}
+        strokeLinecap="round"
+      />
       <path d="M1380 380 V650" stroke="#d1c8e3" strokeWidth={3} opacity={numbers} />
       {loans.map(({ id, count, y }) => (
         <g key={id} opacity={numbers}>
-          <Text x={1350} y={y + 8} size={27} fill={blue} anchor="end">貸出 {id}</Text>
+          <Text x={1350} y={y + 8} size={27} fill={blue} anchor="end">
+            貸出 {id}
+          </Text>
           <path d={`M1380 ${y} H1710`} stroke="#ded9e9" strokeWidth={6} strokeLinecap="round" />
-          <path d={`M1380 ${y} H${1380 + 330 * secondWait}`} stroke={violet} strokeWidth={10} strokeLinecap="round" opacity={secondWait > 0 ? 1 : 0} />
-          <Text x={1750} y={y + 8} size={27} fill={violet} opacity={finished} anchor="start">{count}</Text>
+          <path
+            d={`M1380 ${y} H${1380 + 330 * secondWait}`}
+            stroke={violet}
+            strokeWidth={10}
+            strokeLinecap="round"
+            opacity={secondWait > 0 ? 1 : 0}
+          />
+          <Text x={1750} y={y + 8} size={27} fill={violet} opacity={finished} anchor="start">
+            {count}
+          </Text>
         </g>
       ))}
-      <Text x={1540} y={755} size={30} fill={violet} opacity={finished}>貸出の順で三つの一覧</Text>
+      <Text x={1540} y={755} size={30} fill={violet} opacity={finished}>
+        貸出の順で三つの一覧
+      </Text>
     </svg>
   );
 }

@@ -5,7 +5,7 @@ takeaway: "問い合わせから本文の読み取りまでを try で囲み、�
 introduces: []
 requires: [fetch, await, ok, status, json, catch]
 header: "開発ラボG 課題 第1部"
-sourceRefs: [SRC-mdn-js-await-20261209, SRC-mdn-api-fetch-20261208, SRC-mdn-js-try-catch-20261204, SRC-mdn-api-response-ok-20261208, SRC-mdn-api-response-json-20261209, SRC-mdn-api-response-text-20261209]
+sourceRefs: [SRC-mdn-js-await-20261209, SRC-mdn-api-fetch-20261208, SRC-mdn-js-try-catch-20261204, SRC-mdn-api-response-ok-20261208, SRC-mdn-api-response-json-20261209, SRC-mdn-api-response-text-20261209, SRC-mdn-api-using-fetch-20261209]
 ---
 
 <!-- _class: lead -->

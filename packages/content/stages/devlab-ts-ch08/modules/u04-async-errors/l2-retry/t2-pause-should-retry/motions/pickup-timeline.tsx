@@ -45,13 +45,17 @@ export default function PickupTimeline({ beats }: MotionProps) {
           { at: success.start, lines: [1] },
           { at: exhausted.start, lines: [8] },
         ]}
-        underlines={[{ line: 5, text: "pause(ms)", color: blue, from: first.start, to: success.start }]}
+        underlines={[
+          { line: 5, text: "pause(ms)", color: blue, from: first.start, to: success.start },
+        ]}
       />
       <path d="M1040 485 H1740" stroke="#d1c8e3" strokeWidth={4} />
       {points.map(({ x, label }) => (
         <g key={label}>
           <circle cx={x} cy={485} r={10} fill={violet} />
-          <Text x={x} y={430} size={32} fill={violet}>{label}</Text>
+          <Text x={x} y={430} size={32} fill={violet}>
+            {label}
+          </Text>
         </g>
       ))}
       {[first, second].map(({ start }, index) => {
@@ -59,19 +63,36 @@ export default function PickupTimeline({ beats }: MotionProps) {
         const visible = fadeAt(time, start);
         return (
           <g key={start} opacity={visible}>
-            <Text x={left} y={550} size={34} fill={violet}>失敗</Text>
-            <path d={`M${left + 24} 485 H${left + 24 + 302 * visible}`} stroke={blue} strokeWidth={8} strokeLinecap="round" />
-            <Text x={left + 175} y={627} size={32} fill={blue}>100 ms 待つ</Text>
+            <Text x={left} y={550} size={34} fill={violet}>
+              失敗
+            </Text>
+            <path
+              d={`M${left + 24} 485 H${left + 24 + 302 * visible}`}
+              stroke={blue}
+              strokeWidth={8}
+              strokeLinecap="round"
+            />
+            <Text x={left + 175} y={627} size={32} fill={blue}>
+              100 ms 待つ
+            </Text>
           </g>
         );
       })}
       <g opacity={finished * (1 - alternate)}>
-        <Text x={1740} y={550} size={34} fill={blue}>成功</Text>
-        <Text x={1740} y={627} size={32} fill={blue}>取り寄せ票21</Text>
+        <Text x={1740} y={550} size={34} fill={blue}>
+          成功
+        </Text>
+        <Text x={1740} y={627} size={32} fill={blue}>
+          取り寄せ票21
+        </Text>
       </g>
       <g opacity={alternate}>
-        <Text x={1740} y={550} size={34} fill={violet}>失敗</Text>
-        <Text x={1740} y={627} size={32} fill={violet}>待たずに投げる</Text>
+        <Text x={1740} y={550} size={34} fill={violet}>
+          失敗
+        </Text>
+        <Text x={1740} y={627} size={32} fill={violet}>
+          待たずに投げる
+        </Text>
       </g>
     </svg>
   );

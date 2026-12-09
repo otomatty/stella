@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch08/u01-promise@8",
-  "contentHash": "d86391f2f0fc2d0553645e5051299694b5300635c18b2ded0e653905a1463906",
+  "unitId": "devlab-ts-ch08/u01-promise@9",
+  "contentHash": "f22d290df15c2b3f10fc465fff2761b4dcc5740336ff8217a8335ed47ce2986d",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -45,10 +45,7 @@
     },
     {
       "contentId": "l2-then/t1-then/slides.md",
-      "sourceRefs": [
-        "SRC-typescriptbook-asynchronous-promise",
-        "SRC-mdn-js-promise-then-20261208"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-asynchronous-promise", "SRC-mdn-js-promise-then-20261208"],
       "usedFor": "スライドと絵コンテで参照。成功時の関数に渡る値と、戻り値を受け取る新しい約束の根拠。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -69,9 +66,7 @@
     },
     {
       "contentId": "l2-then/knowledge.md",
-      "sourceRefs": [
-        "SRC-mdn-js-promise-then-20261208"
-      ],
+      "sourceRefs": ["SRC-mdn-js-promise-then-20261208"],
       "usedFor": "教材独自の知識問題。値の変換と、then の中で例外を投げたときの結果。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -92,9 +87,7 @@
     },
     {
       "contentId": "l3-failure/t2-finally/slides.md",
-      "sourceRefs": [
-        "SRC-mdn-js-promise-finally-20261209"
-      ],
+      "sourceRefs": ["SRC-mdn-js-promise-finally-20261209"],
       "usedFor": "スライドと絵コンテで参照。後片付けの実行、元の結果が届く条件、後片付けが例外を投げたときの根拠。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -114,10 +107,7 @@
     },
     {
       "contentId": "l4-combine/t1-all/slides.md",
-      "sourceRefs": [
-        "SRC-mdn-js-promise-all-20261209",
-        "SRC-typescriptbook-asynchronous-promise"
-      ],
+      "sourceRefs": ["SRC-mdn-js-promise-all-20261209", "SRC-typescriptbook-asynchronous-promise"],
       "usedFor": "スライドと絵コンテで参照。全件の成功と最初の失敗、入力順に並ぶ結果、分割代入で位置ごとの値を受け取る根拠。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -125,9 +115,7 @@
     },
     {
       "contentId": "l4-combine/t2-race/slides.md",
-      "sourceRefs": [
-        "SRC-mdn-js-promise-race-20261209"
-      ],
+      "sourceRefs": ["SRC-mdn-js-promise-race-20261209"],
       "usedFor": "スライドと絵コンテで参照。成功と失敗のどちらでも、最初に決まった状態が結果になる根拠。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -135,10 +123,7 @@
     },
     {
       "contentId": "l4-combine/knowledge.md",
-      "sourceRefs": [
-        "SRC-mdn-js-promise-all-20261209",
-        "SRC-mdn-js-promise-race-20261209"
-      ],
+      "sourceRefs": ["SRC-mdn-js-promise-all-20261209", "SRC-mdn-js-promise-race-20261209"],
       "usedFor": "教材独自の知識問題。全件をまとめる場合と、最初の結果を受け取る場合の順序。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -183,10 +168,7 @@
     {
       "contentId": "tasks/q01/README.md",
       "environmentRef": "ts-test-02@1",
-      "sourceRefs": [
-        "SRC-typescriptbook-asynchronous",
-        "SRC-typescriptbook-asynchronous-promise"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-asynchronous", "SRC-typescriptbook-asynchronous-promise"],
       "usedFor": "教材独自の課題。サバイバルTypeScript の非同期処理の範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",

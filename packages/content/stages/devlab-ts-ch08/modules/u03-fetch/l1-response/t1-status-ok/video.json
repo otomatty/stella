@@ -3,13 +3,8 @@
   "brief": {
     "goal": "`const res = await fetch(url)` で、返事が 404 のとき `res.status` は 404、`res.ok` は `false` になり、`fetch` 自体は失敗せず `catch` に来ないと確かめられる。",
     "stuck": "try と catch で囲めば、404 も catch に進むと思ってしまう。",
-    "points": [
-      "返事が届いたかと、届いた返事が成功かを区別する。"
-    ],
-    "leaveOut": [
-      "Response の本文の読み方",
-      "成功でない返事を自分で失敗にする書き方"
-    ]
+    "points": ["返事が届いたかと、届いた返事が成功かを区別する。"],
+    "leaveOut": ["Response の本文の読み方", "成功でない返事を自分で失敗にする書き方"]
   },
   "summary": [
     "fetch は Response を返します。",
@@ -119,17 +114,11 @@
         "// B: catch に進む",
         "// C: 404 false"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "404 の返事が届くと、どれが起こるでしょうか。",
-          "type": [
-            1,
-            2,
-            3
-          ]
+          "type": [1, 2, 3]
         }
       ]
     },
@@ -162,9 +151,7 @@
       "beats": [
         {
           "say": "C のように、404 false と出ます。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "mark": [
             {
               "line": 3,
@@ -174,9 +161,7 @@
         },
         {
           "say": "A の true は、成功を示す番号のときに出ます。",
-          "focus": [
-            1
-          ],
+          "focus": [1],
           "mark": [
             {
               "line": 1,
@@ -186,9 +171,7 @@
         },
         {
           "say": "B の catch は、この返事を受け取ったときは通りません。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "mark": [
             {
               "line": 2,

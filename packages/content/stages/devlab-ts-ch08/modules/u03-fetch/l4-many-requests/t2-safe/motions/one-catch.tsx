@@ -6,7 +6,7 @@ import type { MotionProps } from "../../../../../../../remotion/motions";
 const lines = [
   "try {",
   "  const res = await fetch(url);",
-  '  if (!res.ok) throw new Error(`HTTP ${res.status}`);',
+  "  if (!res.ok) throw new Error(`HTTP ${res.status}`);",
   "  const data: unknown = await res.json();",
   "  return data;",
   "} catch {",
@@ -53,12 +53,7 @@ export default function OneCatch({ beats }: MotionProps) {
             <Text x={1305} y={y + 12} size={35} fill={purple}>
               {label}
             </Text>
-            <path
-              d={`M1450 ${y} H1530 V646`}
-              fill="none"
-              stroke={purple}
-              strokeWidth={4}
-            />
+            <path d={`M1450 ${y} H1530 V646`} fill="none" stroke={purple} strokeWidth={4} />
           </g>
         );
       })}

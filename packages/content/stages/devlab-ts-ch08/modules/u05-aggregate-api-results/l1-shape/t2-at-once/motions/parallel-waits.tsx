@@ -45,20 +45,35 @@ export default function ParallelWaits({ beats }: MotionProps) {
           to: receive.start,
         }))}
       />
-      <Text x={1210} y={325} size={27}>開始</Text>
-      <Text x={1570} y={325} size={27}>両方がそろう</Text>
+      <Text x={1210} y={325} size={27}>
+        開始
+      </Text>
+      <Text x={1570} y={325} size={27}>
+        両方がそろう
+      </Text>
       {requests.map(({ label, value, y, color }) => (
         <g key={label}>
-          <Text x={1060} y={y + 8} size={28} fill={color} anchor="start">{label}</Text>
+          <Text x={1060} y={y + 8} size={28} fill={color} anchor="start">
+            {label}
+          </Text>
           <path d={`M1210 ${y} H1570`} stroke="#ded9e9" strokeWidth={6} strokeLinecap="round" />
-          <path d={`M1210 ${y} H${1210 + 360 * progress}`} stroke={color} strokeWidth={10} strokeLinecap="round" />
-          <Text x={1610} y={y + 8} size={27} fill={color} anchor="start" opacity={received}>{value}</Text>
+          <path
+            d={`M1210 ${y} H${1210 + 360 * progress}`}
+            stroke={color}
+            strokeWidth={10}
+            strokeLinecap="round"
+          />
+          <Text x={1610} y={y + 8} size={27} fill={color} anchor="start" opacity={received}>
+            {value}
+          </Text>
         </g>
       ))}
       <g opacity={combined}>
         <path d="M1570 555 V630" stroke="#6544b2" strokeWidth={4} />
         <rect x={1360} y={630} width={420} height={80} rx={16} fill="#ede7f7" />
-        <Text x={1570} y={680} size={30}>会員と貸出を一組にする</Text>
+        <Text x={1570} y={680} size={30}>
+          会員と貸出を一組にする
+        </Text>
       </g>
     </svg>
   );

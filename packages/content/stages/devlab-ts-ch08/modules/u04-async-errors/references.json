@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch08/u04-async-errors@7",
-  "contentHash": "a184c5f111c5898c9c5b2a6cba9e969d3d796109c6b4e819b64fafe7268b5092",
+  "unitId": "devlab-ts-ch08/u04-async-errors@8",
+  "contentHash": "970ebb862d3598371fba8e1c88573cc8f7d58e75d7922638be1387187587e59a",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
