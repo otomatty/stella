@@ -17,6 +17,10 @@ import { addStudyDays, toStudyDate } from "@stella/shared/study/activity";
 import {
   reviewCards,
   reviewLogs,
+  bookChapters,
+  bookQuizAttempts,
+  articles,
+  articleQuizAttempts,
   quizQuestions,
   quizzes,
   lessons,
@@ -115,7 +119,7 @@ export async function applyOutcomesToCards(
         .where(and(eq(reviewCards.userId, userId), inIds(reviewCards.questionId, ids)))),
     );
   }
-  const byQuestion = new Map(existing.map((c) => [c.questionId, c]));
+  const byQuestion = new Map(existing.flatMap((c) => (c.questionId ? [[c.questionId, c]] : [])));
 
   const statements = [];
   for (const o of outcomes) {
@@ -149,6 +153,112 @@ export async function applyOutcomesToCards(
     else await db.batch([first, ...rest]);
   }
   return updated;
+}
+
+export interface ReadingOutcome {
+  /** 章・記事の JSON にある問題の `id`。 */
+  questionKey: string;
+  correct: boolean;
+}
+
+export type ReadingCardSource =
+  | { kind: "book"; chapterId: string }
+  | { kind: "article"; articleId: string };
+
+/**
+ * 採点の前に、正誤を反映する先の既存カードを読む (`buildReadingCardStatements` に渡す)。
+ * 本の「復習に入れる」がオフでもカードは作る (出題から外すだけ)。
+ */
+export async function loadReadingCards(
+  db: Db,
+  userId: string,
+  source: ReadingCardSource,
+  questionKeys: readonly string[],
+): Promise<Map<string, CardRow>> {
+  if (questionKeys.length === 0) return new Map();
+  const sourceColumn = source.kind === "book" ? reviewCards.bookChapterId : reviewCards.articleId;
+  const sourceId = source.kind === "book" ? source.chapterId : source.articleId;
+  const existing = await db
+    .select()
+    .from(reviewCards)
+    .where(
+      and(
+        eq(reviewCards.userId, userId),
+        eq(sourceColumn, sourceId),
+        inIds(reviewCards.questionKey, questionKeys),
+      ),
+    );
+  return new Map(existing.flatMap((c) => (c.questionKey ? [[c.questionKey, c]] : [])));
+}
+
+/**
+ * 本の章・記事のクイズの正誤をカードに反映する文 (無ければ新規作成) を返す。ステージの
+ * `applyOutcomesToCards` と同じく SM-2 と特訓の判定 (`nextCard`) を通す。受験を記録する
+ * batch に足して使い、受験とカードを 1 つのトランザクションで確定する (カードだけ失敗して
+ * 受験が残り、再送で別の受験になることを防ぐ)。
+ *
+ * 各文は INSERT … SELECT の upsert で、(1) 章・記事の `content_hash` が採点した版と同じ、
+ * (2) この受験 (`attemptId`) が記録されている、ときだけ書く (取り込み直しと競合したり、受験が
+ * 入らなかったときにカードだけ書かない)。既存カードの更新は、読んだときから変わっていない
+ * (`last_reviewed_at`・`reps`・`lapses` が同じ) ときだけ。1 回の解答で reps か lapses の
+ * どちらかが必ず増えるので、読んだあとの解答 (同じ時刻の誤答を含む) を見分けられる。同時の採点が先に進めたカードは、この
+ * 受験の分を飛ばす (再計算はしない)。読んだときに無かったカードを別の受験が先に作った
+ * 場合も更新しない。
+ */
+export function buildReadingCardStatements(
+  db: Db,
+  userId: string,
+  source: ReadingCardSource,
+  contentHash: string,
+  attemptId: string,
+  outcomes: readonly ReadingOutcome[],
+  existing: ReadonlyMap<string, CardRow>,
+  at: Date,
+) {
+  const book = source.kind === "book";
+  const sourceColumn = book ? reviewCards.bookChapterId : reviewCards.articleId;
+  const sourceId = book ? source.chapterId : source.articleId;
+  const base = book
+    ? sql`${bookChapters} where ${bookChapters.id} = ${sourceId} and ${bookChapters.contentHash} = ${contentHash}
+        and exists (select 1 from ${bookQuizAttempts} a where a.id = ${attemptId})`
+    : sql`${articles} where ${articles.id} = ${sourceId} and ${articles.contentHash} = ${contentHash}
+        and exists (select 1 from ${articleQuizAttempts} a where a.id = ${attemptId})`;
+
+  return outcomes.map((o) => {
+    const prev = existing.get(o.questionKey) ?? null;
+    // 読んだときにカードがあったのに、取り込み直しで消えて版だけ元に戻った場合は、
+    // 古い学習状態で作り直さない (そのカードが今もあるときだけ書く)。
+    const target = prev
+      ? sql`${base} and exists (select 1 from ${reviewCards} c where c.id = ${prev.id})`
+      : base;
+    const { changes } = nextCard(prev, o.correct, at);
+    const time = (date: Date | null) => date?.getTime() ?? null;
+    return (
+      db
+        .insert(reviewCards)
+        // 列の並びは schema.ts の reviewCards の定義順。
+        .select(sql`
+        select ${prev?.id ?? crypto.randomUUID()}, ${LEGACY_TENANT_ID}, ${userId}, null,
+          ${book ? sourceId : null}, ${book ? null : sourceId}, ${o.questionKey},
+          ${changes.ease}, ${changes.intervalDays}, ${changes.reps}, ${changes.dueDate},
+          ${at.getTime()}, ${changes.lapses}, ${time(changes.lastLapseAt)},
+          ${changes.recentOutcomes}, ${changes.streakDays}, ${changes.lastCorrectDate},
+          ${time(changes.trainingSince)}, ${time(changes.masteredAt)}, ${at.getTime()}
+        from ${target}
+      `)
+        .onConflictDoUpdate({
+          target: [reviewCards.userId, sourceColumn, reviewCards.questionKey],
+          set: changes,
+          setWhere: prev
+            ? and(
+                eq(reviewCards.lastReviewedAt, prev.lastReviewedAt),
+                eq(reviewCards.reps, prev.reps),
+                eq(reviewCards.lapses, prev.lapses),
+              )
+            : sql`0`,
+        })
+    );
+  });
 }
 
 export interface AnsweredCard {
@@ -199,6 +309,9 @@ export async function answerCard(
       source,
       and(
         eq(reviewCards.lastReviewedAt, card.lastReviewedAt),
+        // 本・記事のクイズの誤答が同じ時刻で先に確定した場合も見分ける。
+        eq(reviewCards.reps, card.reps),
+        eq(reviewCards.lapses, card.lapses),
         notExists(countedAnswersOn(db, toStudyDate(at))),
       ),
     ),

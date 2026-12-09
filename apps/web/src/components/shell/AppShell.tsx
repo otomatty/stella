@@ -105,10 +105,12 @@ const PATH_BY_PAGE: Record<string, string> = {
   "daily-review": "/review",
   training: "/training",
   books: "/books",
+  articles: "/articles",
   gradebook: "/gradebook",
   // 管理者専用ページは `/admin/*` 配下 (ガードは `_app/admin.tsx` に集約)。
   users: "/admin/users",
   groups: "/admin/groups",
+  "admin-articles": "/admin/articles",
   integrations: "/admin/integrations",
   enrollments: "/admin/enrollments",
   audit: "/admin/audit",
@@ -123,6 +125,7 @@ function pageKeyFromPath(path: string): string {
   }
   if (path.startsWith("/groups/")) return "learner-groups";
   if (path.startsWith("/books/")) return "books";
+  if (path.startsWith("/articles/")) return "articles";
   if (path.startsWith("/admin/groups/")) return "groups";
   if (path.startsWith("/admin/users/")) return "users";
   if (path.startsWith("/reviews/")) return "review";
@@ -337,6 +340,15 @@ export function AppShell() {
     (stageId: string) => {
       // 先に受講者へ切り替えると、まだ表示中の /stages が受講者をホームへ送る (<Navigate>) ため、遷移を先に済ませる。
       void navigate({ to: "/stages/$stageId", params: { stageId } }).then(() =>
+        setUiRoleOverride("learner"),
+      );
+    },
+    [navigate],
+  );
+
+  const openArticleAsLearner = useCallback(
+    (articleId: string) => {
+      void navigate({ to: "/articles/$articleId", params: { articleId } }).then(() =>
         setUiRoleOverride("learner"),
       );
     },
@@ -608,6 +620,7 @@ export function AppShell() {
     onProfileUpdated: refreshProfile,
     highlightStage,
     openStageAsLearner,
+    openArticleAsLearner,
   };
 
   return (
@@ -665,7 +678,7 @@ export function AppShell() {
               className={
                 isFlush
                   ? "flex-1 min-w-0"
-                  : page === "books"
+                  : page === "books" || page === "admin-articles"
                     ? "grid p-4 sm:p-7 flex-1 min-w-0 overflow-x-clip"
                     : pathname.startsWith("/groups/")
                       ? "p-4 sm:p-7 flex-1 min-w-0 overflow-x-clip"

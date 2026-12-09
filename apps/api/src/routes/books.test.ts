@@ -329,6 +329,41 @@ describe("本 API", () => {
     expect(opened()).toBe(1);
   });
 
+  it("章を開き直すと last_opened_at だけ更新し、/mine の lastOpenedAt も新しくなる", async () => {
+    const { path, chapters } = await createBook();
+    const chapterPath = `${path}/chapters/${chapters[0].id}`;
+    expect((await send(chapterPath)).status).toBe(200);
+    // 初回の閲覧が古い日時だったことにする。
+    database.sqlite.exec(
+      "UPDATE book_chapter_progress SET opened_at = 1000, last_opened_at = 1000",
+    );
+    expect((await send(chapterPath)).status).toBe(200);
+    expect(
+      database.sqlite.prepare("SELECT opened_at, last_opened_at FROM book_chapter_progress").get(),
+    ).toEqual({ opened_at: 1000, last_opened_at: expect.any(Number) });
+    const [summary] = await json<{ lastOpenedAt: string }[]>(await send(`${PATH}/mine`));
+    expect(Date.parse(summary.lastOpenedAt)).toBeGreaterThan(1000);
+  });
+
+  it("古い要求の閲覧が、新しい last_opened_at を戻さない", async () => {
+    const { path, chapters } = await createBook();
+    const chapterPath = `${path}/chapters/${chapters[0].id}`;
+    expect((await send(chapterPath)).status).toBe(200);
+    // いまより先の時刻が記録済み (新しい閲覧が先に確定した状態)。
+    const future = Date.now() + 60_000;
+    database.sqlite.exec(`UPDATE book_chapter_progress SET last_opened_at = ${future}`);
+    expect((await send(chapterPath)).status).toBe(200);
+    expect(
+      database.sqlite.prepare("SELECT last_opened_at FROM book_chapter_progress").get(),
+    ).toEqual({ last_opened_at: future });
+    // 既存が NULL でも更新できる。
+    database.sqlite.exec("UPDATE book_chapter_progress SET last_opened_at = NULL");
+    expect((await send(chapterPath)).status).toBe(200);
+    expect(
+      database.sqlite.prepare("SELECT last_opened_at FROM book_chapter_progress").get(),
+    ).toEqual({ last_opened_at: expect.any(Number) });
+  });
+
   it("章の前後は章順で返し、本の続きは最初の未合格の章を返す", async () => {
     const { path, chapters } = await createBook();
     const first = await json<BookChapterView>(await send(`${path}/chapters/${chapters[0].id}`));
@@ -404,7 +439,67 @@ describe("本 API", () => {
       { chapterCount: 2, passedChapterCount: 2, nextChapter: null },
     ]);
     expect(count("book_quiz_attempts")).toBe(5);
-    expect(count("review_cards")).toBe(0);
+    // 2 章 × 10 問。受験を記録できた章の問題は復習カードになる。
+    expect(count("review_cards")).toBe(20);
+  });
+
+  it("章に初めて合格した受験だけを、日別・時間帯別の学習ログの完了レッスンに足す", async () => {
+    const { path, chapters } = await createBook();
+    const chapterPaths = chapters.map(({ id }) => `${path}/chapters/${id}`);
+    const hashes = await Promise.all(chapterPaths.map(chapterContentHash));
+    const submit = (chapter: number, correct: number) =>
+      send(`${chapterPaths[chapter]}/quiz`, "POST", {
+        contentHash: hashes[chapter],
+        answers: answers(chapter, correct),
+      });
+    const logged = () => ({
+      days: database.sqlite
+        .prepare("SELECT sum(completed_lessons) AS n FROM study_activity WHERE user_id = ?")
+        .get("owner") as { n: number | null },
+      hours: database.sqlite
+        .prepare("SELECT sum(completed_lessons) AS n FROM study_activity_hours WHERE user_id = ?")
+        .get("owner") as { n: number | null },
+    });
+    expect((await submit(0, 6)).status).toBe(200);
+    expect(logged()).toEqual({ days: { n: null }, hours: { n: null } });
+    expect((await submit(0, 7)).status).toBe(200);
+    expect(logged()).toEqual({ days: { n: 1 }, hours: { n: 1 } });
+    // ホームの「本の続き」用に、次の章の番号と最後に開いた日時を返す。
+    expect(await json(await send(`${PATH}/mine`))).toMatchObject([
+      { nextChapterNumber: 2, lastOpenedAt: expect.any(String) },
+    ]);
+    for (const correct of [10, 5]) expect((await submit(0, correct)).status).toBe(200);
+    expect(logged()).toEqual({ days: { n: 1 }, hours: { n: 1 } });
+    expect((await submit(1, 10)).status).toBe(200);
+    expect(logged()).toEqual({ days: { n: 2 }, hours: { n: 2 } });
+  });
+
+  it("__proto__ と constructor の問題にも採点結果に元のページを返す", async () => {
+    const book = sample(1);
+    const { questions } = book.chapters[0];
+    questions[0].id = "__proto__";
+    questions[0].page = "12–13";
+    questions[1].id = "constructor";
+    questions[1].page = "24";
+
+    const imported = await send(`${PATH}/import`, "POST", book);
+    expect(imported.status).toBe(201);
+    const { id } = await json<{ id: string }>(imported);
+    const path = `${PATH}/${id}`;
+    const { chapters } = await json<BookDetail>(await send(path));
+    const chapterPath = `${path}/chapters/${chapters[0].id}`;
+    const response = await send(`${chapterPath}/quiz`, "POST", {
+      contentHash: await chapterContentHash(chapterPath),
+      answers: questions.map(({ id, kind }) => ({
+        questionId: id,
+        selected: kind === "multiple" ? [2, 0] : [0],
+      })),
+    });
+    expect(response.status).toBe(200);
+    const { results } = await json<BookQuizResult>(response);
+    expect(results.map(({ questionId, page }) => ({ questionId, page }))).toEqual(
+      questions.map(({ id, page }) => ({ questionId: id, page })),
+    );
   });
 
   it("選択肢の並びが変わった章に古い版で送ると 409 を返し、受験と進捗を記録しない", async () => {

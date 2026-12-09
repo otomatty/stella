@@ -22,6 +22,7 @@ import {
   Send,
   MessageCircle,
   Sparkles,
+  Book,
 } from "@/lib/icons";
 import { SkeletonRows } from "@/components/ui/skeleton";
 import { toast } from "sonner";
@@ -64,6 +65,7 @@ const TYPE_META: Record<NotificationType, { icon: typeof Bell; tone: string; lab
   stage_cleared: { icon: Sparkles, tone: "text-success", label: "ステージ完了" },
   group_reactions: { icon: Sticker, tone: "text-brand", label: "スタンプ" },
   group_goal_achieved: { icon: Sparkles, tone: "text-success", label: "グループの目標" },
+  article_published: { icon: Book, tone: "text-brand", label: "新しい記事" },
 };
 
 export const NotificationCenter = ({
@@ -184,6 +186,15 @@ export const NotificationCenter = ({
                             typeof groupId === "string" && groupId
                               ? { to: "/groups/$groupId", params: { groupId } }
                               : { to: "/groups" },
+                          );
+                          setOpen(false);
+                        }
+                        if (n.type === "article_published") {
+                          const articleId = n.payload?.article_id;
+                          void navigate(
+                            typeof articleId === "string" && articleId
+                              ? { to: "/articles/$articleId", params: { articleId } }
+                              : { to: "/articles" },
                           );
                           setOpen(false);
                         }

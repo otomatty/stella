@@ -5,6 +5,7 @@
  *
  * ```
  * xp = 10 × 完了レッスン数 + 30 × 合格クイズ数 + 200 × クリアしたステージ数
+ *    + 30 × 合格した本の章・記事のクイズ数 + 100 × 読了した本の数
  * ```
  *
  * 単位を「レッスン 10」に取り、クイズはその 3 倍、ステージ 1 本のクリアは 20 レッスンぶんの
@@ -34,15 +35,22 @@ export interface XpBreakdown {
   completedLessons: number;
   passedQuizzes: number;
   clearedStages: number;
+  /** 合格した本の章と記事のクイズの数 (1 件 `XP_PER_QUIZ`)。 */
+  passedReadingQuizzes: number;
+  /** 読了した本 (全章に合格した本) の数。 */
+  completedBooks: number;
   fromLessons: number;
   fromQuizzes: number;
   fromStages: number;
+  fromReadingQuizzes: number;
+  fromBooks: number;
   total: number;
 }
 
 export const XP_PER_LESSON = 10;
 export const XP_PER_QUIZ = 30;
 export const XP_PER_STAGE = 200;
+export const XP_PER_BOOK = 100;
 
 function nonNegativeInt(value: number): number {
   if (!Number.isFinite(value) || value <= 0) return 0;
@@ -54,21 +62,31 @@ export function computeXp(input: {
   completedLessons: number;
   passedQuizzes: number;
   clearedStages: number;
+  passedReadingQuizzes?: number;
+  completedBooks?: number;
 }): XpBreakdown {
   const completedLessons = nonNegativeInt(input.completedLessons);
   const passedQuizzes = nonNegativeInt(input.passedQuizzes);
   const clearedStages = nonNegativeInt(input.clearedStages);
+  const passedReadingQuizzes = nonNegativeInt(input.passedReadingQuizzes ?? 0);
+  const completedBooks = nonNegativeInt(input.completedBooks ?? 0);
   const fromLessons = completedLessons * XP_PER_LESSON;
   const fromQuizzes = passedQuizzes * XP_PER_QUIZ;
   const fromStages = clearedStages * XP_PER_STAGE;
+  const fromReadingQuizzes = passedReadingQuizzes * XP_PER_QUIZ;
+  const fromBooks = completedBooks * XP_PER_BOOK;
   return {
     completedLessons,
     passedQuizzes,
     clearedStages,
+    passedReadingQuizzes,
+    completedBooks,
     fromLessons,
     fromQuizzes,
     fromStages,
-    total: fromLessons + fromQuizzes + fromStages,
+    fromReadingQuizzes,
+    fromBooks,
+    total: fromLessons + fromQuizzes + fromStages + fromReadingQuizzes + fromBooks,
   };
 }
 

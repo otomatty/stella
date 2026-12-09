@@ -148,3 +148,64 @@ describe("朝・夜の復習枠", () => {
     expect(allocateDailyReview({ trainingDue, otherDue, capacity: -1, trainingMax })).toEqual([]);
   });
 });
+
+describe("本・記事の枠", () => {
+  const reading = (card: string) => card.startsWith("r");
+  const stage = ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7"];
+  const readings = ["r0", "r1", "r2", "r3", "r4", "r5", "r6"];
+  const allocate = (otherDue: string[], extra: object = {}) =>
+    allocateDailyReview({
+      trainingDue: [] as string[],
+      otherDue,
+      capacity: 10,
+      trainingMax: 4,
+      isReading: reading,
+      ...extra,
+    });
+
+  it("本・記事は先頭から 4 件までで、ステージの問題が足りていれば残りは出さない", () => {
+    expect(allocate([...readings.slice(0, 2), ...stage, ...readings.slice(2)])).toEqual([
+      "r0",
+      "r1",
+      ...stage,
+    ]);
+  });
+  it("ステージの問題が足りない回は、外した本・記事で残りの枠を埋める", () => {
+    expect(allocate([...readings, "s0", "s1"])).toEqual([
+      "r0",
+      "r1",
+      "r2",
+      "r3",
+      "s0",
+      "s1",
+      "r4",
+      "r5",
+      "r6",
+    ]);
+  });
+  it("特訓中の本・記事も 4 件の数に入れる", () => {
+    expect(
+      allocateDailyReview({
+        trainingDue: ["r0", "r1", "s0"],
+        otherDue: ["r2", "r3", "r4", "s1"],
+        capacity: 10,
+        trainingMax: 4,
+        isReading: reading,
+        readingMax: 3,
+      }),
+    ).toEqual(["r0", "r1", "s0", "r2", "s1", "r3", "r4"]);
+  });
+  it("readingMax が 0 なら本・記事はステージの問題のあとにだけ出る", () => {
+    expect(allocate(["r0", "s0"], { readingMax: 0 })).toEqual(["s0", "r0"]);
+  });
+  it("isReading を渡さなければ従来どおり", () => {
+    expect(
+      allocateDailyReview({
+        trainingDue: [],
+        otherDue: readings,
+        capacity: 10,
+        trainingMax: 4,
+      }),
+    ).toEqual(readings);
+  });
+});

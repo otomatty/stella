@@ -1,4 +1,5 @@
-import { type BookPackage, fenceOpening } from "./book-package";
+import { closeOpenFence, fenceOpening } from "../reading/markdown-check.js";
+import type { BookPackage } from "./book-package";
 
 function inline(text: string): string {
   return text.replace(/\s*\r?\n\s*/g, " ");
@@ -6,20 +7,6 @@ function inline(text: string): string {
 
 function listItem(text: string): string {
   return `- ${text.replace(/\r?\n/g, "\n  ")}`;
-}
-
-// 開いたままのコードフェンスを閉じる。後ろの項目がコードブロックに入らないようにする。
-function closeOpenFence(text: string): string {
-  let fence: string | undefined;
-  for (const line of text.split(/\r?\n/)) {
-    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
-    if (fence) {
-      if (marker?.[1].startsWith(fence) && !marker[2].trim()) fence = undefined;
-      continue;
-    }
-    fence = fenceOpening(line);
-  }
-  return fence ? `${text}\n${fence}` : text;
 }
 
 function summaryBelowHeading(summary: string): string {

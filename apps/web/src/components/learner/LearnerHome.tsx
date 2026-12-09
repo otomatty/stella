@@ -22,6 +22,7 @@ import { useFirstSteps } from "@/hooks/useFirstSteps";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { useBookContinue } from "@/hooks/useBookContinue";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -116,6 +117,7 @@ export const LearnerHome = ({
   const points = usePoints(currentUserId, backendEnabled);
   const skillMap = useSkillMap(currentUserId, backendEnabled);
   const guided = useGuidedStages(currentUserId);
+  const bookContinue = useBookContinue(currentUserId, backendEnabled);
   const treeRef = useRef<SkillTreeHandle | null>(null);
   const [homeView, setHomeView] = useState<HomeView>(() => {
     try {
@@ -272,6 +274,7 @@ export const LearnerHome = ({
       startableStageIds: ordinaryGuide.startableStageIds,
       stageAudienceById: Object.fromEntries(nodes.map((node) => [node.id, node.audience])),
       reviewDone,
+      bookContinue,
       connectedVscode: firstSteps?.items.find((item) => item.key === "connected-vscode")?.done,
       // 受講登録の取得前は hasEnrollment を true に倒すため、準備案内の判定は待つ。
       firstStageStarted: skillMap.map ? firstSteps?.stage_started : undefined,
@@ -289,6 +292,7 @@ export const LearnerHome = ({
     ordinaryGuide.startableStageIds,
     nodes,
     reviewDone,
+    bookContinue,
     firstSteps,
   ]);
   /** 先頭 (「次にやること」) は `NextStepCard` が `guide` から引く。ここは残りだけ。 */
@@ -537,6 +541,8 @@ export const LearnerHome = ({
     activeStage: guideActiveStage,
     nodeOf: (id: string) => nodeById.get(id),
     onStartGuidedStage: startFromGuide,
+    onOpenBookChapter: (bookId: string, chapterId: string) =>
+      void navigate({ to: "/books/$bookId/$chapterId", params: { bookId, chapterId } }),
     startingGuidedStage,
     guidedStartError,
   };

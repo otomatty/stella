@@ -1,11 +1,16 @@
 import { lstat, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { articleSkillSourceHash } from "./article-skill-source";
 import { bookSkillSourceHash } from "./book-skill-source";
 import { createZip, type ZipEntry } from "./skill-zip";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
 const defaultName = "stella-book";
+const bundledSkills = new Map([
+  ["stella-book", { script: "book", sourceHash: bookSkillSourceHash }],
+  ["stella-article", { script: "article", sourceHash: articleSkillSourceHash }],
+]);
 const nameLimit = 64;
 const descriptionLimit = 200;
 
@@ -100,11 +105,13 @@ function validateSkill(name: string, entries: readonly ZipEntry[]): void {
     );
   }
 
-  if (name === defaultName) {
-    const bundle = entries.find((entry) => entry.path === `${name}/scripts/book.mjs`);
+  const bundled = bundledSkills.get(name);
+  if (bundled) {
+    const scriptPath = `scripts/${bundled.script}.mjs`;
+    const bundle = entries.find((entry) => entry.path === `${name}/${scriptPath}`);
     const hashLine = bundle && decoder.decode(bundle.data).split(/\r?\n/, 2)[1];
-    if (hashLine !== `// source-hash: ${bookSkillSourceHash()}`) {
-      throw new Error("scripts/book.mjs を bun run book:bundle で作り直してください");
+    if (hashLine !== `// source-hash: ${bundled.sourceHash()}`) {
+      throw new Error(`${scriptPath} を bun run ${bundled.script}:bundle で作り直してください`);
     }
   }
 }

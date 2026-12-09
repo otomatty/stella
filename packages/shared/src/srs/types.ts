@@ -16,8 +16,25 @@ export type SrsAnswerMode = "daily" | "training" | "retry" | "relearn";
  */
 export type TrainingDayStatus = "today" | "done" | "later";
 
+/** 復習の問題の出どころ。ステージの確認クイズ・本の章・記事。 */
+export type SrsQuestionSource =
+  | { kind: "stage"; stage_id: string; stage_title: string }
+  | {
+      kind: "book";
+      book_id: string;
+      book_title: string;
+      chapter_id: string;
+      chapter_title: string;
+      /** `book_chapters.order + 1`。 */
+      chapter_number: number;
+      page: string | null;
+    }
+  | { kind: "article"; article_id: string; title: string };
+
 export interface SrsTrainingQuestion extends LearnerQuizQuestion {
   in_training: boolean;
+  /** API は常に入れる。古い応答にはない。 */
+  source?: SrsQuestionSource;
 }
 
 export interface SrsTodayQuestion extends SrsTrainingQuestion {
@@ -30,7 +47,7 @@ export interface SrsTodayQuestion extends SrsTrainingQuestion {
  */
 export interface SrsTodaySummary<
   Question extends LearnerQuizQuestion = LearnerQuizQuestion &
-    Partial<Pick<SrsTodayQuestion, "in_training" | "relearn">>,
+    Partial<Pick<SrsTodayQuestion, "in_training" | "relearn" | "source">>,
 > {
   questions: Question[];
   /** 朝・夜の復習と夜の解き直しの解答数。 */
@@ -46,6 +63,9 @@ export interface SrsTodaySummary<
   slot_max: number;
   training_total: number;
 }
+
+/** 出題の ID。本と記事の問題は `card:<review_cards.id>`、ステージの問題は `quiz_questions.id`。 */
+export const SRS_CARD_QUESTION_PREFIX = "card:";
 
 export interface SrsMaterialLink {
   lesson_id: string;
@@ -63,7 +83,9 @@ export interface SrsAnswerResult {
   /** カードの次回出題日 (`YYYY-MM-DD`)。 */
   due_date: string;
   interval_days: number;
+  /** ステージのレッスン。本と記事の問題では空で、見直す先は `source` から作る。 */
   materials: SrsMaterialLink[];
+  source: SrsQuestionSource;
   in_training: boolean;
   became_mastered: boolean;
   /**
@@ -77,10 +99,12 @@ export interface SrsAnswerResult {
 export interface SrsTrainingPlanItem {
   question_id: string;
   prompt: string;
-  quiz_lesson_id: string;
-  quiz_lesson_title: string;
-  stage_id: string;
-  stage_title: string;
+  /** 本と記事の問題では null。 */
+  quiz_lesson_id: string | null;
+  quiz_lesson_title: string | null;
+  stage_id: string | null;
+  stage_title: string | null;
+  source: SrsQuestionSource;
   lapses: number;
   /** 別の学習日に続けて正解した日数。`MASTERY_STREAK_DAYS` で「できた」になる。 */
   streak_days: number;

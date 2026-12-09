@@ -33,6 +33,12 @@ const LABELS = {
   user_disable: "ユーザー無効化",
   user_enable: "ユーザー復帰",
   user_delete: "ユーザーの削除",
+  // 記事
+  article_import: "記事の取り込み",
+  article_publish: "記事の公開",
+  article_withdraw: "記事の取り下げ",
+  article_unpublish: "記事を下書きに戻す",
+  article_delete: "記事の削除",
   // ステージ (CMS #10)
   // 改名前に記録した `course_*` の行は `DEPRECATED_LABELS` 側で拾う
   // (過去ログの書き換えはしない)。

@@ -566,6 +566,7 @@ describe("特訓", () => {
       quiz_lesson_title: "more",
       stage_id: "main",
       stage_title: "main",
+      source: { kind: "stage", stage_id: "main", stage_title: "main" },
       lapses: 7,
       streak_days: 1,
       due_date: today,

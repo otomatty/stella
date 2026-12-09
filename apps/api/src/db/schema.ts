@@ -21,10 +21,12 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 import type { AnySQLiteColumn } from "drizzle-orm/sqlite-core";
+import type { ArticleStatus } from "@stella/shared/articles/article-api";
 import type { BookQuestion } from "@stella/shared/books/book-package";
 import type { VideoScene } from "@stella/shared/lessons/comments";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import { POINT_LEDGER_KINDS } from "@stella/shared/points";
+import type { ReadingQuestion } from "@stella/shared/reading/question";
 
 const uuid = () =>
   text("id")
@@ -1286,9 +1288,14 @@ export const reviewCards = sqliteTable(
     userId: text("user_id")
       .notNull()
       .references(() => profiles.id, { onDelete: "cascade" }),
-    questionId: text("question_id")
-      .notNull()
-      .references(() => quizQuestions.id, { onDelete: "cascade" }),
+    /** ステージの問題。本・記事の問題では null (`bookChapterId` / `articleId` と `questionKey` を使う)。 */
+    questionId: text("question_id").references(() => quizQuestions.id, { onDelete: "cascade" }),
+    bookChapterId: text("book_chapter_id").references(() => bookChapters.id, {
+      onDelete: "cascade",
+    }),
+    articleId: text("article_id").references(() => articles.id, { onDelete: "cascade" }),
+    /** 章・記事の JSON にある問題の `id`。 */
+    questionKey: text("question_key"),
     ease: real("ease").notNull().default(2.5),
     intervalDays: integer("interval_days").notNull().default(1),
     reps: integer("reps").notNull().default(0),
@@ -1305,9 +1312,27 @@ export const reviewCards = sqliteTable(
   },
   (t) => ({
     userQuestionUnique: uniqueIndex("review_cards_user_question_uq").on(t.userId, t.questionId),
+    userChapterQuestionUnique: uniqueIndex("review_cards_user_chapter_question_uq").on(
+      t.userId,
+      t.bookChapterId,
+      t.questionKey,
+    ),
+    userArticleQuestionUnique: uniqueIndex("review_cards_user_article_question_uq").on(
+      t.userId,
+      t.articleId,
+      t.questionKey,
+    ),
     userDueIdx: index("review_cards_user_due_idx").on(t.userId, t.dueDate),
     userTrainingIdx: index("review_cards_user_training_idx").on(t.userId, t.trainingSince),
     questionIdx: index("review_cards_question_id_idx").on(t.questionId),
+    bookChapterIdx: index("review_cards_book_chapter_id_idx").on(t.bookChapterId),
+    articleIdx: index("review_cards_article_id_idx").on(t.articleId),
+    sourceCheck: check(
+      "review_cards_source_ck",
+      sql`(${t.questionId} IS NOT NULL AND ${t.bookChapterId} IS NULL AND ${t.articleId} IS NULL AND ${t.questionKey} IS NULL)
+        OR (${t.questionId} IS NULL AND ${t.bookChapterId} IS NOT NULL AND ${t.articleId} IS NULL AND ${t.questionKey} IS NOT NULL)
+        OR (${t.questionId} IS NULL AND ${t.bookChapterId} IS NULL AND ${t.articleId} IS NOT NULL AND ${t.questionKey} IS NOT NULL)`,
+    ),
   }),
 );
 
@@ -1330,7 +1355,8 @@ export const reviewLogs = sqliteTable(
     cardId: text("card_id")
       .notNull()
       .references(() => reviewCards.id, { onDelete: "cascade" }),
-    questionId: text("question_id").notNull(),
+    /** ステージの問題。本・記事の問題では null で、`cardId` からカードをたどる。 */
+    questionId: text("question_id"),
     correct: integer("correct", { mode: "boolean" }).notNull(),
     answeredAt: tsNow("answered_at"),
     source: text("source", { enum: ["daily", "training", "retry", "relearn"] })
@@ -1528,6 +1554,8 @@ export const notifications = sqliteTable("notifications", {
       "lesson_comment_mention",
       "group_reactions",
       "group_goal_achieved",
+      // 記事を初めて公開した (段階 4)。受講者宛て。text 列なのでマイグレーション不要。
+      "article_published",
     ],
   }).notNull(),
   title: text("title").notNull().default(""),
@@ -2091,6 +2119,9 @@ export const APP_TABLES = [
   "book_chapters",
   "book_chapter_progress",
   "book_quiz_attempts",
+  "articles",
+  "article_progress",
+  "article_quiz_attempts",
   "review_cards",
   "review_logs",
   "enrollments",
@@ -2404,6 +2435,7 @@ export const books = sqliteTable(
     edition: text("edition"),
     reviewEnabled: integer("review_enabled", { mode: "boolean" }).notNull().default(true),
     revision: integer("revision").notNull().default(1),
+    importToken: text("import_token"),
     createdAt: tsNow("created_at"),
     updatedAt: tsNowUpd("updated_at"),
   },
@@ -2445,6 +2477,8 @@ export const bookChapterProgress = sqliteTable(
     openedAt: ts("opened_at"),
     passedAt: ts("passed_at"),
     bestScore: integer("best_score"),
+    /** 章を開くたびに更新する (opened_at は初回のまま)。migration 0122 で追加。列の位置は最後。 */
+    lastOpenedAt: ts("last_opened_at"),
   },
   (t) => [
     primaryKey({ columns: [t.chapterId, t.userId] }),
@@ -2473,5 +2507,77 @@ export const bookQuizAttempts = sqliteTable(
     index("book_quiz_attempts_user_idx").on(t.userId, t.submittedAt),
     index("book_quiz_attempts_chapter_idx").on(t.chapterId),
     check("book_quiz_attempts_passed_check", sql`${t.passed} in (0, 1)`),
+  ],
+);
+
+// ---------------------------------------------------------------
+// 記事
+// ---------------------------------------------------------------
+
+export const articles = sqliteTable(
+  "articles",
+  {
+    id: uuid(),
+    packageId: text("package_id").notNull().unique(),
+    title: text("title").notNull(),
+    summary: text("summary").notNull(),
+    keyPoints: text("key_points", { mode: "json" }).$type<string[]>().notNull(),
+    body: text("body").notNull(),
+    tags: json<string[]>("tags", []),
+    questions: text("questions", { mode: "json" }).$type<ReadingQuestion[]>().notNull(),
+    contentHash: text("content_hash").notNull(),
+    status: text("status").$type<ArticleStatus>().notNull().default("draft"),
+    publishedAt: ts("published_at"),
+    revision: integer("revision").notNull().default(1),
+    createdBy: text("created_by").references(() => profiles.id, { onDelete: "set null" }),
+    createdAt: tsNow("created_at"),
+    updatedAt: tsNowUpd("updated_at"),
+  },
+  (t) => [
+    index("articles_status_published_idx").on(t.status, t.publishedAt),
+    check("articles_status_check", sql`${t.status} in ('draft', 'published', 'withdrawn')`),
+  ],
+);
+
+export const articleProgress = sqliteTable(
+  "article_progress",
+  {
+    articleId: text("article_id")
+      .notNull()
+      .references(() => articles.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    openedAt: ts("opened_at"),
+    passedAt: ts("passed_at"),
+    bestScore: integer("best_score"),
+  },
+  (t) => [
+    primaryKey({ columns: [t.articleId, t.userId] }),
+    index("article_progress_user_idx").on(t.userId),
+  ],
+);
+
+export const articleQuizAttempts = sqliteTable(
+  "article_quiz_attempts",
+  {
+    id: uuid(),
+    articleId: text("article_id")
+      .notNull()
+      .references(() => articles.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    score: integer("score").notNull(),
+    passed: integer("passed", { mode: "boolean" }).notNull(),
+    answers: text("answers", { mode: "json" })
+      .$type<{ questionId: string; selected: number[]; correct: boolean }[]>()
+      .notNull(),
+    submittedAt: tsNow("submitted_at"),
+  },
+  (t) => [
+    index("article_quiz_attempts_user_idx").on(t.userId, t.submittedAt),
+    index("article_quiz_attempts_article_idx").on(t.articleId),
+    check("article_quiz_attempts_passed_check", sql`${t.passed} in (0, 1)`),
   ],
 );

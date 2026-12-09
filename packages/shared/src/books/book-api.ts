@@ -1,3 +1,4 @@
+import type { READING_PASS_SCORE } from "../reading/grading.js";
 import type { BookQuestion } from "./book-package.js";
 
 type ChapterLink = { id: string; key: string; title: string };
@@ -15,6 +16,10 @@ export interface BookSummary {
   chapterCount: number;
   passedChapterCount: number;
   nextChapter: ChapterLink | null;
+  /** 次の章が先頭から何番目か (1 始まり)。次の章がなければ省略。 */
+  nextChapterNumber?: number;
+  /** 最後に章を開いた・合格した日時。まだ開いていなければ null。 */
+  lastOpenedAt?: string | null;
   reviewEnabled: boolean;
   updatedAt: string;
 }
@@ -52,7 +57,7 @@ export interface BookChapterView {
 export interface BookQuizResult {
   score: number;
   passed: boolean;
-  passScore: 70;
+  passScore: typeof READING_PASS_SCORE;
   results: {
     questionId: string;
     correct: boolean;

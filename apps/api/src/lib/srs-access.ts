@@ -1,10 +1,14 @@
-import { and, eq, or, type SQL } from "drizzle-orm";
+import { and, eq, isNotNull, or, sql, type SQL } from "drizzle-orm";
 import type { SelectedFields, SQLiteSelectBase } from "drizzle-orm/sqlite-core";
 
 import type { Db } from "../db/client.js";
 import {
+  articles,
+  bookChapters,
+  books,
   enrollments,
   lessons,
+  profiles,
   quizQuestions,
   quizzes,
   reviewCards,
@@ -13,7 +17,19 @@ import {
 } from "../db/schema.js";
 import type { Caller } from "./authz.js";
 
-/** 公開中のステージを受講中で、復習に対応する設問の本人のカード。 */
+/** 章・記事の JSON (`questions`) に、カードの `question_key` の問題が今もあるか。 */
+function hasQuestionKey(questions: SQL | { getSQL(): SQL }) {
+  return sql`exists (select 1 from json_each(${questions}) where json_extract(value, '$.id') = ${reviewCards.questionKey})`;
+}
+
+/**
+ * 出題できる本人のカード。出どころごとの条件は次のとおり。
+ * - ステージ: 公開中のステージを受講中で、復習に対応する設問 (format 1 か `knowledge`)。
+ * - 本: 本人の本で「復習に入れる」がオン、本人の `books_enabled` がオン、問題が章に今もある。
+ * - 記事: 公開中で、問題が今もある。
+ *
+ * 呼び出し元は続けて `.orderBy` / `.limit` / 集計を足せる。
+ */
 export function selectAccessibleCards<T extends SelectedFields>(
   db: Db,
   caller: Caller,
@@ -29,12 +45,12 @@ export function selectAccessibleCards<T extends SelectedFields>(
     "partial"
   >;
   return query
-    .innerJoin(quizQuestions, eq(quizQuestions.id, reviewCards.questionId))
-    .innerJoin(quizzes, eq(quizzes.id, quizQuestions.quizId))
-    .innerJoin(lessons, eq(lessons.id, quizzes.lessonId))
-    .innerJoin(sections, eq(sections.id, lessons.sectionId))
-    .innerJoin(stages, eq(stages.id, sections.stageId))
-    .innerJoin(
+    .leftJoin(quizQuestions, eq(quizQuestions.id, reviewCards.questionId))
+    .leftJoin(quizzes, eq(quizzes.id, quizQuestions.quizId))
+    .leftJoin(lessons, eq(lessons.id, quizzes.lessonId))
+    .leftJoin(sections, eq(sections.id, lessons.sectionId))
+    .leftJoin(stages, eq(stages.id, sections.stageId))
+    .leftJoin(
       enrollments,
       and(
         eq(enrollments.stageId, stages.id),
@@ -42,12 +58,34 @@ export function selectAccessibleCards<T extends SelectedFields>(
         eq(enrollments.status, "active"),
       ),
     )
+    .leftJoin(bookChapters, eq(bookChapters.id, reviewCards.bookChapterId))
+    .leftJoin(books, eq(books.id, bookChapters.bookId))
+    .leftJoin(profiles, eq(profiles.id, books.ownerId))
+    .leftJoin(articles, eq(articles.id, reviewCards.articleId))
     .where(
       and(
         eq(reviewCards.userId, caller.id),
-        eq(stages.status, "published"),
-        eq(quizQuestions.reviewEligible, true),
-        or(eq(stages.format, 1), eq(quizzes.source, "knowledge")),
+        or(
+          and(
+            isNotNull(reviewCards.questionId),
+            isNotNull(enrollments.id),
+            eq(stages.status, "published"),
+            eq(quizQuestions.reviewEligible, true),
+            or(eq(stages.format, 1), eq(quizzes.source, "knowledge")),
+          ),
+          and(
+            isNotNull(reviewCards.bookChapterId),
+            eq(books.ownerId, caller.id),
+            eq(books.reviewEnabled, true),
+            eq(profiles.booksEnabled, true),
+            hasQuestionKey(bookChapters.questions),
+          ),
+          and(
+            isNotNull(reviewCards.articleId),
+            eq(articles.status, "published"),
+            hasQuestionKey(articles.questions),
+          ),
+        ),
         extra,
       ),
     );

@@ -35,6 +35,10 @@ import {
   mastered,
   materialsInQuestionOrder,
   queueCardFields,
+  briefSourceFields,
+  readingQuestionOf,
+  sourceOf,
+  cardQuestionId,
 } from "../lib/srs-queries.js";
 
 export const srsTrainingRoute = new Hono<{ Bindings: Env }>();
@@ -80,9 +84,10 @@ srsTrainingRoute.get("/api/srs/training", async (c) => {
           quiz_lesson_title: lessons.title,
           stage_id: stages.id,
           stage_title: stages.title,
-          question_id: quizQuestions.id,
+          question_id: cardQuestionId,
           prompt: quizQuestions.prompt,
           materialIds: quizQuestions.materialLessonIds,
+          ...briefSourceFields,
           lapses: reviewCards.lapses,
           streak_days: reviewCards.streakDays,
           due_date: reviewCards.dueDate,
@@ -93,15 +98,28 @@ srsTrainingRoute.get("/api/srs/training", async (c) => {
     ]);
 
     const materials = await loadMaterials(db, caller, [
-      ...new Set(rows.flatMap((row) => row.materialIds)),
+      ...new Set(rows.flatMap((row) => row.materialIds ?? [])),
     ]);
     const byId = new Map(materials.map((material) => [material.lesson_id, material]));
     const items: SrsTrainingPlanItem[] = rows
-      .map(({ materialIds, ...row }) => ({
-        ...row,
-        status: trainingDayStatus(row, today),
-        materials: materialsInQuestionOrder(materialIds, byId),
-      }))
+      .map((row) => {
+        const { materialIds, questionKey: _key, ...rest } = row;
+        return {
+          quiz_lesson_id: rest.quiz_lesson_id,
+          quiz_lesson_title: rest.quiz_lesson_title,
+          stage_id: rest.stage_id,
+          stage_title: rest.stage_title,
+          question_id: rest.question_id,
+          prompt: readingQuestionOf(row)?.prompt ?? rest.prompt ?? "",
+          lapses: rest.lapses,
+          streak_days: rest.streak_days,
+          due_date: rest.due_date,
+          reviewed_today: rest.reviewed_today,
+          source: sourceOf(row),
+          status: trainingDayStatus(rest, today),
+          materials: materialsInQuestionOrder(materialIds ?? [], byId),
+        };
+      })
       .sort(compareTrainingPlanItems);
 
     const summary: SrsTrainingSummary = {
@@ -119,7 +137,7 @@ srsTrainingRoute.get("/api/srs/training", async (c) => {
   }
 });
 
-/** 今日の特訓の出題。今日の残りを一覧と同じ順 (期日の早い順・誤答の多い順) で返す。 */
+/** 今日の特訓の出題。今日の残りを一覧と同じ順 (期日の早い順・誤答の多い順・出題 ID の順) で返す。 */
 srsTrainingRoute.get("/api/srs/training/questions", async (c) => {
   try {
     const { caller, db } = await getCaller(c);
@@ -129,7 +147,7 @@ srsTrainingRoute.get("/api/srs/training/questions", async (c) => {
       queueCardFields,
       remainingToday(db, toStudyDate(new Date())),
     )
-      .orderBy(asc(reviewCards.dueDate), desc(reviewCards.lapses), asc(quizQuestions.id))
+      .orderBy(asc(reviewCards.dueDate), desc(reviewCards.lapses), asc(cardQuestionId))
       .limit(TRAINING_QUESTION_MAX);
     const result: SrsTrainingQuestions = { questions: await loadQuestions(db, cards) };
     return c.json(result);

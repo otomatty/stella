@@ -216,6 +216,8 @@ beforeEach(() => {
     completedLessons: 4,
     passedQuizzes: 2,
     clearedStages: 1,
+    passedReadingQuizzes: 0,
+    completedBooks: 0,
   });
   vi.mocked(loadStudyDays).mockResolvedValue([]);
   vi.mocked(loadFocusCompletions).mockResolvedValue([]);
@@ -1208,6 +1210,26 @@ describe("GET /api/skill-profile/mine", () => {
     expect(body.skill_profile.xp.from_stages).toBe(200);
     expect(body.skill_profile.level.level).toBe(3);
     expect(body.skill_profile.streak.current).toBe(0);
+  });
+
+  it("本の章・記事のクイズの合格と読了した本を XP に足す", async () => {
+    vi.mocked(loadSkillProfileCounts).mockResolvedValue({
+      completedLessons: 0,
+      passedQuizzes: 0,
+      clearedStages: 0,
+      passedReadingQuizzes: 5,
+      completedBooks: 1,
+    });
+    const body = (await (await get("/api/skill-profile/mine")).json()) as {
+      skill_profile: { xp: Record<string, number> };
+    };
+    expect(body.skill_profile.xp).toMatchObject({
+      total: 250,
+      passed_reading_quizzes: 5,
+      completed_books: 1,
+      from_reading_quizzes: 150,
+      from_books: 100,
+    });
   });
 
   it("学習ログがあればストリークを返す", async () => {

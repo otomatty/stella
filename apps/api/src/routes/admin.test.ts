@@ -121,6 +121,34 @@ describe("ユーザー管理", () => {
       expect(prepare.mock.calls.length).toBeLessThan(40);
     });
 
+    it("読了した本の XP は、管理者向けの一覧・詳細の合計とレベルに入れない", async () => {
+      db.sqlite.exec(`
+        insert into books (id, owner_id, package_id, title, created_at, updated_at)
+          values ('book', 'taken', 'pkg', '本', 1, 1);
+        insert into book_chapters (id, book_id, key, "order", title, key_points, summary, questions,
+          content_hash, updated_at)
+          values ('chapter', 'book', 'ch', 1, '章', '[]', '要約', '[]', 'h', 1);
+        insert into book_chapter_progress (chapter_id, user_id, opened_at, passed_at)
+          values ('chapter', 'taken', 1, 2);
+      `);
+      // 本人向けは読了の 100 XP を含む。
+      const studentToken = await signAccessToken(SECRET, "taken", "taken@example.test");
+      const mine = await json<{ skill_profile: { xp: { total: number; from_books: number } } }>(
+        await request(app, env, "/api/skill-profile/mine", { token: studentToken }),
+      );
+      expect(mine.skill_profile.xp.from_books).toBe(100);
+      const withBook = mine.skill_profile.xp.total;
+      // 管理者向けは合計から読了の分を除く (合計から冊数を逆算させない)。
+      const list = await json<{ rows: { user_id: string; level: { xp_total: number } }[] }>(
+        await fetchAdmin(overview),
+      );
+      expect(list.rows.find((row) => row.user_id === "taken")?.level.xp_total).toBe(withBook - 100);
+      const view = await json<{ level: { xp: { total: number }; level: { level: number } } }>(
+        await fetchAdmin(detail),
+      );
+      expect(view.level.xp.total).toBe(withBook - 100);
+    });
+
     it("受講中のステージに活動がなければ最後に受講登録したものを返す", async () => {
       db.sqlite.exec(`
         insert into stages (id, tenant_id, slug, title, created_at, updated_at)
@@ -480,11 +508,19 @@ describe("ユーザー管理", () => {
       const mine = await request(app, env, "/api/skill-profile/mine", { token: studentToken });
       expect(mine.status).toBe(200);
       const { skill_profile } = await json<{
-        skill_profile: { xp: unknown; level: unknown; generated_at: string };
+        skill_profile: { xp: Record<string, unknown>; level: unknown; generated_at: string };
       }>(mine);
+      // 本の中身や冊数は管理者に出さない。
+      const { completed_books: _books, from_books: _fromBooks, ...sharedXp } = skill_profile.xp;
+      expect(skill_profile.xp).toHaveProperty("completed_books");
+      expect((response as { level: { xp: object } }).level.xp).not.toHaveProperty(
+        "completed_books",
+      );
+      expect((response as { level: { xp: object } }).level.xp).not.toHaveProperty("from_books");
       expect(response).toMatchObject({
         level: {
           ...skill_profile,
+          xp: sharedXp,
           streak: { current: 2, longest: 2, today: "2026-11-28" },
         },
       });

@@ -52,6 +52,8 @@ interface StepContext extends GuideHandlers {
   onStartGuidedStage: (stageId: string) => void;
   startingGuidedStage: boolean;
   guidedStartError: { stageId: string; message: string } | null;
+  /** 「本の続き」から本の章を開く。 */
+  onOpenBookChapter: (bookId: string, chapterId: string) => void;
   /** 一覧の星の名前・カテゴリの引き当て。 */
   nodeOf: (stageId: string) => SkillMapStageNode | undefined;
 }
@@ -164,6 +166,7 @@ export const NextStepCard = ({ guide, loading, ...ctx }: NextStepCardProps) => {
 };
 
 const HeroStep = ({ step, ctx }: { step: GuideStep; ctx: StepContext }) => {
+  if (step.kind === "book-continue") return <LaterStep step={step} ctx={ctx} />;
   if (step.kind === "setup-vscode") return <SetupVscode />;
   if (step.kind === "start-guided") {
     const copy = guidedStartCopy(step, ctx);
@@ -502,21 +505,29 @@ const LaterStep = ({ step, ctx }: { step: GuideStep; ctx: StepContext }) => {
   const guided = step.kind === "start-guided" ? guidedStartCopy(step, ctx) : null;
   const row = guided
     ? { ...guided, icon: Play, meta: "" }
-    : step.kind === "plan"
+    : step.kind === "book-continue"
       ? {
-          icon: PLAN_ICON[step.item.kind],
-          title: step.item.title,
-          meta: `${step.item.minutes} 分`,
-          action: PLAN_ACTION[step.item.kind],
-          onClick: planAction(step.item.kind, ctx),
-        }
-      : {
           icon: Book,
-          title: wrapupCopy(ctx.activeStage).title,
+          title: `本の続き: ${step.book.title}${step.book.chapterNumber === undefined ? "" : ` 第 ${step.book.chapterNumber} 章`}`,
           meta: "",
           action: "開く",
-          onClick: ctx.onOpenActiveStage,
-        };
+          onClick: () => ctx.onOpenBookChapter(step.book.bookId, step.book.chapterId),
+        }
+      : step.kind === "plan"
+        ? {
+            icon: PLAN_ICON[step.item.kind],
+            title: step.item.title,
+            meta: `${step.item.minutes} 分`,
+            action: PLAN_ACTION[step.item.kind],
+            onClick: planAction(step.item.kind, ctx),
+          }
+        : {
+            icon: Book,
+            title: wrapupCopy(ctx.activeStage).title,
+            meta: "",
+            action: "開く",
+            onClick: ctx.onOpenActiveStage,
+          };
   const Icon = row.icon;
   return (
     <div

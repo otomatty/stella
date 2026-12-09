@@ -86,6 +86,15 @@ export function UserXpBreakdown({ xp, level }: AdminUserDetailData["level"]) {
     { label: "レッスン", count: xp.completed_lessons, points: xp.from_lessons },
     { label: "小テスト", count: xp.passed_quizzes, points: xp.from_quizzes },
     { label: "修了したステージ", count: xp.cleared_stages, points: xp.from_stages },
+    ...(xp.passed_reading_quizzes > 0
+      ? [
+          {
+            label: "本・記事のクイズ",
+            count: xp.passed_reading_quizzes,
+            points: xp.from_reading_quizzes,
+          },
+        ]
+      : []),
   ];
   return (
     <DetailSection title="レベルと XP の内訳">

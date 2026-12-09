@@ -13,8 +13,8 @@ export function shuffled<T>(arr: readonly T[]): T[] {
 }
 
 /** 設問順・各設問の選択肢順をシャッフルした新配列を返す。 */
-export function shuffleLearnerQuizQuestions(
-  questions: readonly LearnerQuizQuestion[],
-): LearnerQuizQuestion[] {
+export function shuffleLearnerQuizQuestions<Q extends LearnerQuizQuestion>(
+  questions: readonly Q[],
+): Q[] {
   return shuffled(questions).map((q) => ({ ...q, options: shuffled(q.options) }));
 }

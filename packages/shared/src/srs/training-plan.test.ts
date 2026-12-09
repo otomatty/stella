@@ -50,6 +50,21 @@ describe("特訓の今日の計画", () => {
     ]);
   });
 
+  it("同順位は ID のコード単位の比較で並べる (SQLite の既定と同じ。大文字が小文字より先)", () => {
+    const item = (question_id: string) => ({
+      question_id,
+      status: "today" as const,
+      due_date: "2026-12-01",
+      lapses: 0,
+    });
+    expect(
+      ["card:b", "card:B", "card:a", "card:_"]
+        .map(item)
+        .sort(compareTrainingPlanItems)
+        .map((i) => i.question_id),
+    ).toEqual(["card:B", "card:_", "card:a", "card:b"]);
+  });
+
   it("今日の残り・今日は済・明日が期日の数を数える", () => {
     expect(
       countTrainingPlan(

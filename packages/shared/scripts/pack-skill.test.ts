@@ -51,6 +51,24 @@ it("スキルのファイルを stella-book/ 以下に入れ、展開した見�
   await run("check", packed);
 });
 
+it("stella-article の ZIP を展開し、同梱の見本を Node.js で検査できる", async () => {
+  const name = "stella-article";
+  const script = `${name}/scripts/article.mjs`;
+  const sample = `${name}/references/sample/return-shelf.stellaarticle.json`;
+  const result = await packSkill({ skillsRoot, name, output });
+  const zip = await readFile(output);
+  const entries = readZip(zip);
+  expect(result).toEqual({ output, files: 3, bytes: zip.length });
+  expect(entries.map(({ path }) => path).sort()).toEqual([`${name}/SKILL.md`, sample, script]);
+  for (const { path, data } of entries) {
+    expect(data).toEqual(await readFile(join(skillsRoot, path)));
+    const extracted = join(temp, path);
+    await mkdir(dirname(extracted), { recursive: true });
+    await writeFile(extracted, data);
+  }
+  await exec(process.execPath, [join(temp, script), "check", join(temp, sample)]);
+});
+
 const validSkill = "---\nname: sample\ndescription: 架空のスキル\n---\n";
 
 async function writeSkill(content: string): Promise<string> {
@@ -177,4 +195,15 @@ it("stella-book の生成元のハッシュが違うときに止まる", async (
   await writeFile(join(dir, "SKILL.md"), validSkill.replace("name: sample", "name: stella-book"));
   await writeFile(join(dir, "scripts", "book.mjs"), "#!/usr/bin/env node\n// source-hash: old\n");
   await expectPackError("stella-book", "bun run book:bundle で作り直してください");
+});
+
+it("stella-article の生成元のハッシュが違うときに止まる", async () => {
+  const dir = join(temp, "stella-article");
+  await mkdir(join(dir, "scripts"), { recursive: true });
+  await writeFile(
+    join(dir, "SKILL.md"),
+    validSkill.replace("name: sample", "name: stella-article"),
+  );
+  await writeFile(join(dir, "scripts", "article.mjs"), "// generated\n// source-hash: old\n");
+  await expectPackError("stella-article", "bun run article:bundle で作り直してください");
 });

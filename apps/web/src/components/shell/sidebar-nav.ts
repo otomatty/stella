@@ -33,6 +33,8 @@ export type NavId =
   | "lesson"
   | "training"
   | "books"
+  | "articles"
+  | "admin-articles"
   | "exchange"
   | "cert"
   | "review-queue"
@@ -61,6 +63,7 @@ const NAV: Record<Role, NavItem[]> = {
     { id: "lesson", label: "現在の教材", icon: Play },
     { id: "training", label: "特訓", icon: TrendingUp },
     { id: "books", label: "本", icon: Book },
+    { id: "articles", label: "記事", icon: FileText },
     { id: "learner-groups", label: "グループ", icon: Users },
     { id: "exchange", label: "ポイント交換", icon: Coins },
     { id: "cert", label: "修了証", icon: Award },
@@ -70,6 +73,7 @@ const NAV: Record<Role, NavItem[]> = {
     { id: "stages", label: "ステージ管理", icon: Book },
     // 人に回した提出・AI が合格にした提出の確認・見直しの数字 (#34)。
     { id: "review-queue", label: "レビュー", icon: Edit },
+    { id: "admin-articles", label: "記事", icon: FileText },
     { id: "enrollments", label: "受講状況", icon: ClipboardList },
     { id: "gradebook", label: "成績台帳", icon: GraduationCap },
     { id: "users", label: "ユーザー", icon: Users },

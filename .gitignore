@@ -54,3 +54,8 @@ apps/web/playwright-report/
 # 本 (docs/books.md): 手元で作った書籍のファイルをコミットしない
 *.stellabook.json
 *.stellabook.preview.md
+
+# 記事 (docs/reading-review.md): 手元で作った記事のファイルをコミットしない
+*.stellaarticle.json
+*.stellaarticle.preview.md
+!/.claude/skills/stella-article/references/sample/*.stellaarticle.json

@@ -17,9 +17,12 @@ import {
   gt,
   gte,
   inArray,
+  isNotNull,
+  isNull,
   lt,
   lte,
   notExists,
+  or,
   sql,
 } from "drizzle-orm";
 import { Hono } from "hono";
@@ -27,16 +30,18 @@ import type { QuizAnswer } from "@stella/shared/cms/types";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import {
   allocateDailyReview,
+  READING_SLOT_MAX,
   reviewSlotOf,
   SLOT_MAX,
   SLOT_MIN,
   TRAINING_DAILY_SHARE,
 } from "@stella/shared/srs/training";
-import type {
-  SrsAnswerMode,
-  SrsAnswerResult,
-  SrsTodayQuestion,
-  SrsTodaySummary,
+import {
+  SRS_CARD_QUESTION_PREFIX,
+  type SrsAnswerMode,
+  type SrsAnswerResult,
+  type SrsTodayQuestion,
+  type SrsTodaySummary,
 } from "@stella/shared/srs/types";
 import { addStudyDays, studyDateStartMs } from "@stella/shared/study/activity";
 
@@ -51,10 +56,14 @@ import { selectAccessibleCards } from "../lib/srs-access.js";
 import { answerCard, applyOutcomesToCards, type AnsweredCard } from "../lib/srs-cards.js";
 import {
   inTraining,
+  isReadingQuestionId,
   loadMaterials,
   loadQuestions,
   materialsInQuestionOrder,
   queueCardFields,
+  readingQuestionOf,
+  sourceFields,
+  sourceOf,
 } from "../lib/srs-queries.js";
 import type { Db } from "../db/client.js";
 
@@ -69,6 +78,7 @@ const TRAINING_SLOT_MAX = Math.floor(SLOT_MAX * TRAINING_DAILY_SHARE);
  * 各クイズの最新受験のうち、 **まだカード化されていない解答済み設問だけ** を埋める。
  * 「カードが 1 枚でもあれば全体をスキップ」にすると、 リリース後に先に新しいクイズを
  * 解いたユーザーの過去受験分が永久に欠落するため、 設問単位で差分を見る。
+ * ステージの設問だけを扱う (本と記事のカードはクイズの受験時に作る。過去の受験からは補完しない)。
  * 当時の answers に無い設問 (受験後に追加された設問・未解答) はカード化しない。
  * 受験後に更新された設問も除く。同じ ID に別の設問が入ることがあり、旧版の解答では採点できない。
  * 欠落が無ければ軽い 2 クエリで抜けるので毎回呼んでよい。
@@ -88,8 +98,8 @@ async function backfillCards(db: Db, caller: Caller): Promise<void> {
   const cardedRows = await db
     .select({ questionId: reviewCards.questionId })
     .from(reviewCards)
-    .where(eq(reviewCards.userId, caller.id));
-  const carded = new Set(cardedRows.map((r) => r.questionId));
+    .where(and(eq(reviewCards.userId, caller.id), isNotNull(reviewCards.questionId)));
+  const carded = new Set(cardedRows.flatMap((r) => (r.questionId ? [r.questionId] : [])));
 
   // 昇順に舐めて Map を上書きすると各クイズの最新受験だけ残る。
   const latestByQuiz = new Map<string, (typeof attempts)[number]>();
@@ -206,13 +216,16 @@ srsRoute.get("/api/srs/today", async (c) => {
         .select({
           today: count(),
           slot: sql<number>`count(*) filter (where ${gte(reviewLogs.answeredAt, startsAt)} and ${lt(reviewLogs.answeredAt, endsAt)})`,
+          // 本と記事のログは question_id が NULL。夜の解き直し (relearn) は読書の 4 問の枠の外
+          // なので、通常の復習 (daily) のログだけを数える。
+          reading: sql<number>`count(*) filter (where ${isNull(reviewLogs.questionId)} and ${eq(reviewLogs.source, "daily")} and ${gte(reviewLogs.answeredAt, startsAt)} and ${lt(reviewLogs.answeredAt, endsAt)})`,
         })
         .from(reviewLogs)
-        .innerJoin(quizQuestions, eq(quizQuestions.id, reviewLogs.questionId))
+        .leftJoin(quizQuestions, eq(quizQuestions.id, reviewLogs.questionId))
         .where(
           and(
             eq(reviewLogs.userId, caller.id),
-            eq(quizQuestions.reviewEligible, true),
+            or(isNull(reviewLogs.questionId), eq(quizQuestions.reviewEligible, true)),
             inArray(reviewLogs.source, ["daily", "relearn"]),
             gte(reviewLogs.answeredAt, dayStart),
             lt(reviewLogs.answeredAt, dayEnd),
@@ -251,6 +264,8 @@ srsRoute.get("/api/srs/today", async (c) => {
     const remainingDue = due.filter(
       (card) => !card.alreadyRelearned && !relearnIds.has(card.questionId),
     );
+    // 解き直しの読書カードは枠から差し引かない (relearn は 4 問の枠の外)。
+    const readingInSlot = answers.reading;
     const picked = [
       ...relearn,
       ...allocateDailyReview({
@@ -258,6 +273,9 @@ srsRoute.get("/api/srs/today", async (c) => {
         otherDue: remainingDue.filter((card) => card.trainingSince === null),
         capacity: capacity - relearn.length,
         trainingMax: TRAINING_SLOT_MAX,
+        // 本と記事は各回 4 問まで。ステージの問題が足りない回は超えて埋める。
+        isReading: (card) => isReadingQuestionId(card.questionId),
+        readingMax: Math.max(0, READING_SLOT_MAX - readingInSlot),
       }),
     ];
 
@@ -335,21 +353,27 @@ srsRoute.post("/api/srs/answer", async (c) => {
     );
 
     // カード化された設問は、出題リスト外でも前倒し学習を許す (カードを進めるのは 1 日 1 回まで)。
+    // 本と記事の問題の ID は `card:<カード ID>`。
+    const reading = isReadingQuestionId(questionId);
+    const ownCard = reading
+      ? eq(reviewCards.id, questionId.slice(SRS_CARD_QUESTION_PREFIX.length))
+      : eq(reviewCards.questionId, questionId);
     const [card] = await selectAccessibleCards(
       db,
       caller,
       {
         ...getTableColumns(reviewCards),
+        ...sourceFields,
         explanation: quizQuestions.explanation,
         materialIds: quizQuestions.materialLessonIds,
       },
-      eq(reviewCards.questionId, questionId),
+      ownCard,
     ).limit(1);
     if (!card) {
       const [owned] = await db
         .select({ id: reviewCards.id })
         .from(reviewCards)
-        .where(and(eq(reviewCards.userId, caller.id), eq(reviewCards.questionId, questionId)))
+        .where(and(eq(reviewCards.userId, caller.id), ownCard))
         .limit(1);
       if (!owned) throw new ApiError("review card not found", 404);
       throw new ApiError("not authorized for this question", 403);
@@ -361,14 +385,30 @@ srsRoute.post("/api/srs/answer", async (c) => {
       throw new ApiError("relearn is available only in the evening slot", 409);
     }
 
-    const [correctRows, availableMaterials] = await Promise.all([
-      db
-        .select({ id: quizOptions.id })
-        .from(quizOptions)
-        .where(and(eq(quizOptions.questionId, questionId), eq(quizOptions.isCorrect, true))),
-      loadMaterials(db, caller, card.materialIds),
-    ]);
-    const correct = new Set(correctRows.map((r) => r.id));
+    let correct: Set<string>;
+    let explanation: string | null;
+    let availableMaterials: Awaited<ReturnType<typeof loadMaterials>> = [];
+    if (reading) {
+      // 選択肢の ID は 0 始まりの添え字。章・記事の JSON から問題を引いて採点する。
+      const question = readingQuestionOf(card);
+      if (!question) throw new ApiError("not authorized for this question", 403);
+      correct = new Set(
+        question.options.flatMap(({ correct: right }, index) => (right ? [String(index)] : [])),
+      );
+      explanation = question.explanation;
+    } else {
+      const materialIds = card.materialIds ?? [];
+      const [correctRows, materials] = await Promise.all([
+        db
+          .select({ id: quizOptions.id })
+          .from(quizOptions)
+          .where(and(eq(quizOptions.questionId, questionId), eq(quizOptions.isCorrect, true))),
+        loadMaterials(db, caller, materialIds),
+      ]);
+      correct = new Set(correctRows.map((r) => r.id));
+      explanation = card.explanation;
+      availableMaterials = materials;
+    }
     const isCorrect = isExactSelection(correct, selected);
 
     let next: AnsweredCard = {
@@ -386,7 +426,7 @@ srsRoute.post("/api/srs/answer", async (c) => {
         {
           userId: caller.id,
           cardId: card.id,
-          questionId,
+          questionId: card.questionId,
           correct: isCorrect,
           answeredAt: now,
           source: mode,
@@ -401,13 +441,14 @@ srsRoute.post("/api/srs/answer", async (c) => {
       question_id: questionId,
       correct: isCorrect,
       correct_option_ids: [...correct],
-      explanation: card.explanation,
+      explanation,
       due_date: next.dueDate,
       interval_days: next.intervalDays,
       materials: materialsInQuestionOrder(
-        card.materialIds,
+        card.materialIds ?? [],
         new Map(availableMaterials.map((m) => [m.lesson_id, m])),
       ),
+      source: sourceOf(card),
       in_training: next.inTraining,
       became_mastered: next.becameMastered,
       counted: next.counted,

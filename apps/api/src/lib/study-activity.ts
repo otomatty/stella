@@ -19,7 +19,7 @@
  * 割り込んだ側は次のトランザクションで更新後の値を基準に増分を出す。
  */
 
-import { sql } from "drizzle-orm";
+import { type SQL, sql } from "drizzle-orm";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
 import {
   addStudyDays,
@@ -175,4 +175,46 @@ export async function loadStudyActivityHours(db: Db, userId: string, weeks: numb
     midnight_days: rows[0]?.midnight_days ?? 0,
     hours_recorded_since: rows[0]?.hours_recorded_since ?? null,
   };
+}
+
+/**
+ * 本の章・記事のクイズに初めて合格した受験を、学習日・時間帯の「完了レッスン」に 1 件足す
+ * (ミッション「レッスンを 1 つ完了する」と連続学習が本・記事の合格を数えるため)。
+ *
+ * `firstPass` は「この受験が合格で、進捗の `passed_at` がまだ NULL」を表す SQL の真偽式で、
+ * 受験の記録と同じ batch の中、進捗の upsert より **前** に実行する (更新前の進捗を読むため)。
+ * 判定を DB の式に閉じ込めるので、同時に 2 回合格を送っても 1 回だけ足せる。
+ * XP の「完了レッスン」は `lesson_progress` を数え `study_activity` を読まないので二重にならない。
+ */
+export function buildFirstPassStudyActivity(db: Db, userId: string, firstPass: SQL, atMs: number) {
+  const date = toStudyDate(atMs);
+  return [
+    db
+      .insert(studyActivity)
+      .select(sql`
+        select ${crypto.randomUUID()}, ${LEGACY_TENANT_ID}, ${userId}, ${date}, 0, 1, ${atMs}, ${atMs}
+        where ${firstPass}
+      `)
+      .onConflictDoUpdate({
+        target: [studyActivity.userId, studyActivity.date],
+        set: {
+          completedLessons: sql`${studyActivity.completedLessons} + 1`,
+          updatedAt: new Date(atMs),
+        },
+      }),
+    db
+      .insert(studyActivityHours)
+      .select(sql`
+        select ${crypto.randomUUID()}, ${LEGACY_TENANT_ID}, ${userId}, ${date}, ${toStudyHour(atMs)},
+          0, 1, ${atMs}, ${atMs}
+        where ${firstPass}
+      `)
+      .onConflictDoUpdate({
+        target: [studyActivityHours.userId, studyActivityHours.date, studyActivityHours.hour],
+        set: {
+          completedLessons: sql`${studyActivityHours.completedLessons} + 1`,
+          updatedAt: new Date(atMs),
+        },
+      }),
+  ] as const;
 }

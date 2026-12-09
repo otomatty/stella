@@ -24,6 +24,7 @@
  * - 選んだ現在地をクリアしたあとの未登録の続きは、組み上がった手順の先頭に出す。
  */
 
+import type { BookSummary } from "@stella/shared/books/book-api";
 import type { GuidedStage } from "@stella/shared/stage-grants/types";
 import type { SkillMapMine, SkillMapStageNode } from "@/lib/skill-map-api";
 import type { TodayPlan, TodayPlanItem } from "@/lib/today-plan";
@@ -38,8 +39,42 @@ export type GuideStep =
   | { kind: "plan"; item: TodayPlanItem }
   /** 進行中のステージのレッスンが尽きた — 課題とレビューの状況を確かめる。 */
   | { kind: "wrapup" }
+  /** 読み途中の本の続き。「そのあと」にだけ出し、主ボタンは持たない。 */
+  | { kind: "book-continue"; book: BookContinue }
   /** 次に始める星を選ぶ。`welcome` は何も始めていない人への最初の案内。 */
   | { kind: "choose"; welcome: boolean; stageIds: string[] };
+
+export interface BookContinue {
+  bookId: string;
+  title: string;
+  chapterId: string;
+  /** 次の章が先頭から何番目か (1 始まり)。古い API の応答には無い。 */
+  chapterNumber?: number;
+}
+
+/**
+ * 読み途中の本から、最後に開いた・合格した 1 冊を選ぶ。読了した本と、まだ一度も開いていない本は選ばない。
+ * 古い API (`lastOpenedAt` なし) の応答は、取り込み・更新の新しい順で 1 冊目を使う (章番号 `nextChapterNumber` も無ければ省く)。
+ */
+export function pickBookContinue(books: readonly BookSummary[]): BookContinue | undefined {
+  let picked: { book: BookSummary; at: number } | undefined;
+  for (const book of books) {
+    if (!book.nextChapter) continue;
+    const opened = book.lastOpenedAt === undefined ? book.updatedAt : book.lastOpenedAt;
+    if (opened === null) continue;
+    const at = Date.parse(opened);
+    if (!Number.isFinite(at)) continue;
+    if (!picked || at > picked.at) picked = { book, at };
+  }
+  const book = picked?.book;
+  if (!book?.nextChapter) return undefined;
+  return {
+    bookId: book.id,
+    title: book.title,
+    chapterId: book.nextChapter.id,
+    chapterNumber: book.nextChapterNumber,
+  };
+}
 
 export interface HomeGuide {
   /** 上から順にやること。先頭が「次にやること」。 */
@@ -71,6 +106,8 @@ export interface HomeGuideInput {
   /** 到達リストの取得前・失敗時は undefined (準備案内を出さない)。 */
   connectedVscode?: boolean;
   firstStageStarted?: boolean;
+  /** 本の利用設定がオンで、読み途中の本があるとき。取得に失敗したら undefined。 */
+  bookContinue?: BookContinue;
 }
 
 /**
@@ -168,7 +205,12 @@ export function buildHomeGuide(input: HomeGuideInput): HomeGuide {
 
   const idle = input.reviewDone ? "done" : "empty";
   const continuationStageId = input.continuationStageId;
-  if (!continuationStageId) return { steps, idle };
+  const withBook = (list: GuideStep[]): GuideStep[] =>
+    // 研修の手順が主役。ほかの手順が無いときは本の続きだけを「次にやること」にしない。
+    input.bookContinue && list.length > 0
+      ? [...list, { kind: "book-continue", book: input.bookContinue }]
+      : list;
+  if (!continuationStageId) return { steps: withBook(steps), idle };
 
   const remaining = steps.flatMap((step): GuideStep[] => {
     if (step.kind === "choose") {
@@ -183,7 +225,10 @@ export function buildHomeGuide(input: HomeGuideInput): HomeGuide {
     }
     return [step];
   });
-  return { steps: [{ kind: "continue-stage", stageId: continuationStageId }, ...remaining], idle };
+  return {
+    steps: withBook([{ kind: "continue-stage", stageId: continuationStageId }, ...remaining]),
+    idle,
+  };
 }
 
 /** 第1段の集約値をホームの入力へ。古い API では従来の振る舞いを保つ。 */
