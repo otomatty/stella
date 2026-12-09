@@ -32,9 +32,9 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   page,
 }) => {
   await signInAs(page, "seed-learner");
-  // 開発ラボG 09章 u01-map の課題レッスンの安定 UUID。
+  // 開発ラボG 09章 u100-extra の課題レッスンの安定 UUID。
   const taskListStageId = "fb2d7334-4eb5-51f7-8b23-71990c40a5a5";
-  const taskListLessonId = "b27d4b5f-cfeb-5b72-a07a-6e6cdfde5f3f";
+  const taskListLessonId = "e133226c-a8c7-5678-8788-ba047cb3bf88";
   let firstSubmitted = false;
   let completedByAdmin = false;
   await page.route(`**/api/tasks/for-stage/${taskListStageId}`, async (route) => {
@@ -42,12 +42,12 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
     const response = await route.fetch();
     const { tasks } = (await response.json()) as { tasks: TaskSummary[] };
     const task = tasks.find(({ lessonId }) => lessonId === taskListLessonId);
-    expect(task?.problem_items).toHaveLength(21);
+    expect(task?.problem_items).toHaveLength(2);
     expect(task?.problems).toBeUndefined();
     if (task) {
       task.status = "not-started";
       for (const problem of task.problem_items ?? []) {
-        const first = problem.id === "q01-01-to-map";
+        const first = problem.id === "e01-json";
         problem.state = firstSubmitted && first ? "submitted" : "open";
         problem.resultSource =
           firstSubmitted && first ? (completedByAdmin ? "manual" : "tests") : undefined;
@@ -58,24 +58,24 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await page.goto(`/stages/${taskListStageId}/lessons/${taskListLessonId}`);
 
   const lesson = page.getByTestId("lesson-screen");
-  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText("09章 q01 Mapの問題");
+  await expect(lesson.getByRole("heading", { level: 1 })).toHaveText("09章 組み込みの API とモジュールの発展問題の問題");
   await expect(lesson.getByRole("tab")).toHaveCount(0);
   await expect(lesson.getByRole("button", { name: "完了にする" })).toHaveCount(0);
   const nextAction = lesson.getByRole("region", { name: "いまやること" });
-  await expect(nextAction).toContainText("問1 [名前, 点数] の配列から Map を作る");
+  await expect(nextAction).toContainText("問1 JSON の読み書き（発展問題）");
   await expect(nextAction.getByRole("button", { name: "VS Code で開く" })).toBeVisible();
-  await expect(lesson.getByRole("list", { name: "21 問中 0 問完了" })).toBeVisible();
+  await expect(lesson.getByRole("list", { name: "2 問中 0 問完了" })).toBeVisible();
 
   firstSubmitted = true;
   await page.evaluate(() => window.dispatchEvent(new Event("focus")));
-  await expect(lesson.getByRole("list", { name: "21 問中 1 問完了" })).toBeVisible();
+  await expect(lesson.getByRole("list", { name: "2 問中 1 問完了" })).toBeVisible();
   await expect(lesson.getByText("取り組み中", { exact: true })).toBeVisible();
-  await expect(nextAction).toContainText("問2 name の点数を返す");
+  await expect(nextAction).toContainText("問2 正規表現（RegExp）（発展問題）");
   const problems = lesson.getByRole("region", { name: "問題の一覧" });
-  await expect(problems.getByRole("listitem")).toHaveCount(21);
+  await expect(problems.getByRole("listitem")).toHaveCount(2);
   const firstProblem = problems
     .getByRole("listitem")
-    .filter({ hasText: "[名前, 点数] の配列から Map を作る" });
+    .filter({ hasText: "JSON の読み書き（発展問題）" });
   await expect(firstProblem).toContainText("完了");
   await expect(firstProblem.getByRole("link")).toHaveCount(0);
   completedByAdmin = true;
@@ -90,7 +90,7 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   if (usesTocDrawer) await tocButton.click();
   await expect(
     page.locator(`[data-testid="lesson-toc-text"][data-lesson-id="${taskListLessonId}"]`),
-  ).toContainText("課題 ・ 完了 1/21");
+  ).toContainText("課題 ・ 完了 1/2");
   if (usesTocDrawer) {
     await page.getByRole("dialog").getByRole("button", { name: "閉じる" }).click();
   }
@@ -99,10 +99,10 @@ test("課題だけの単元は問題の一覧で提出状況と次の問題を�
   await expect(references.getByRole("heading", { name: "単元の参照元" })).toBeVisible();
   await expect(
     references.getByRole("link", {
-      name: "サバイバルTypeScript: 発展問題 同じ取得を1回にまとめる（キャッシュ） (map)",
+      name: "サバイバルTypeScript: 発展問題 正規表現（RegExp） (regexp)",
       exact: true,
     }),
-  ).toHaveAttribute("href", "https://typescriptbook.jp/reference/builtin-api/map");
+  ).toHaveAttribute("href", "https://typescriptbook.jp/reference/builtin-api/regexp");
 });
 
 test("問題のレッスンは手元の進捗でロックし、提出は取り直す。閲覧では完了にならない", async ({
