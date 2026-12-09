@@ -1,0 +1,224 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const res = await fetch(url)` で、返事が 404 のとき `res.status` は 404、`res.ok` は `false` になり、`fetch` 自体は失敗せず `catch` に来ないと確かめられる。",
+    "stuck": "try と catch で囲めば、404 も catch に進むと思ってしまう。",
+    "points": ["返事が届いたかと、届いた返事が成功かを区別する。"],
+    "leaveOut": ["Response の本文の読み方", "成功でない返事を自分で失敗にする書き方"]
+  },
+  "summary": [
+    "fetch は Response を返します。",
+    "404 の返事が届いても catch には進みません。",
+    "status は番号、ok は成功かどうかです。"
+  ],
+  "scenes": [
+    {
+      "id": "catalog-request",
+      "kind": "motion",
+      "title": "蔵書のサイトに問い合わせたい",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-fetch-20261208",
+          "quote": "The promise resolves to the Response object representing the response to your request."
+        }
+      ],
+      "motion": "local:catalog-request",
+      "beats": [
+        {
+          "say": "図書室の蔵書のサイトに、月の本を問い合わせます。"
+        },
+        {
+          "say": "サイトから届く返事が成功かどうかを知りたいと思います。"
+        },
+        {
+          "say": "返事が成功したかを、どう書けば確かめられるでしょうか。"
+        }
+      ]
+    },
+    {
+      "id": "read-response",
+      "kind": "motion",
+      "title": "404 のときに通る行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-fetch-20261208",
+          "quote": "A fetch() promise does not reject if the server responds with HTTP status codes that indicate errors (404, 504, etc.)."
+        },
+        {
+          "ref": "SRC-mdn-api-response-status-20261208",
+          "quote": "The status read-only property of the Response interface contains the HTTP status code of the response."
+        },
+        {
+          "ref": "SRC-mdn-api-response-ok-20261208",
+          "quote": "The ok read-only property of the Response interface contains a Boolean stating whether the response was successful (status in the range 200-299) or not."
+        }
+      ],
+      "motion": "local:read-response",
+      "beats": [
+        {
+          "say": "サイトへの問い合わせは、fetch の行です。"
+        },
+        {
+          "say": "404 なら catch に進むと思って、try で囲んでみます。",
+          "speech": "404 なら catch に進むと思って、トライで囲んでみます。"
+        },
+        {
+          "say": "実行すると、catch に入らず、404 false が出ます。"
+        },
+        {
+          "say": "問い合わせの返事が res に入ります。",
+          "speech": "問い合わせの返事がレスに入ります。"
+        },
+        {
+          "say": "fetch で受け取った返事を Response と呼びます。",
+          "term": {
+            "text": "Response",
+            "ruby": "レスポンス",
+            "note": "問い合わせの返事"
+          }
+        },
+        {
+          "say": "status は、返事の番号です。"
+        },
+        {
+          "say": "ok は、番号が 200 から 299 なら true です。"
+        },
+        {
+          "say": "この返事は 404 なので、同じ行で false も表示されます。"
+        }
+      ]
+    },
+    {
+      "id": "read-404-quiz",
+      "kind": "code",
+      "title": "404 の返事が届いたとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-fetch-20261208",
+          "quote": "A fetch() promise does not reject if the server responds with HTTP status codes that indicate errors (404, 504, etc.)."
+        },
+        {
+          "ref": "SRC-mdn-api-response-status-20261208",
+          "quote": "The status read-only property of the Response interface contains the HTTP status code of the response."
+        },
+        {
+          "ref": "SRC-mdn-api-response-ok-20261208",
+          "quote": "The ok read-only property of the Response interface contains a Boolean stating whether the response was successful (status in the range 200-299) or not."
+        }
+      ],
+      "role": "quiz",
+      "think": 6,
+      "code": [
+        "console.log(res.status, res.ok);",
+        "// A: 404 true",
+        "// B: catch に進む",
+        "// C: 404 false"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "404 の返事が届くと、どれが起こるでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "read-404-answer",
+      "kind": "code",
+      "title": "404 の返事が届いたときの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-fetch-20261208",
+          "quote": "A fetch() promise does not reject if the server responds with HTTP status codes that indicate errors (404, 504, etc.)."
+        },
+        {
+          "ref": "SRC-mdn-api-response-status-20261208",
+          "quote": "The status read-only property of the Response interface contains the HTTP status code of the response."
+        },
+        {
+          "ref": "SRC-mdn-api-response-ok-20261208",
+          "quote": "The ok read-only property of the Response interface contains a Boolean stating whether the response was successful (status in the range 200-299) or not."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "console.log(res.status, res.ok);",
+        "// A: 404 true",
+        "// B: catch に進む",
+        "// C: 404 false"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "C のように、404 false と出ます。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A の true は、成功を示す番号のときに出ます。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B の catch は、この返事を受け取ったときは通りません。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replace-fetch",
+      "kind": "motion",
+      "title": "用意した返事で確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-constructor-20261208",
+          "quote": "we create a new Response object using the constructor, passing it a new Blob as a body, and an init object containing a custom status and statusText:"
+        },
+        {
+          "ref": "SRC-mdn-api-fetch-20261208",
+          "quote": "The promise resolves to the Response object representing the response to your request."
+        },
+        {
+          "ref": "SRC-mdn-js-globalthis-20261208",
+          "quote": "globalThis is generally the same concept as the global object (i.e., adding properties to globalThis makes them global variables) — this is the case for browsers and Node — but hosts are allowed to provide a different value for globalThis that's unrelated to the global object."
+        }
+      ],
+      "motion": "local:replace-fetch",
+      "beats": [
+        {
+          "say": "手元で繰り返せるように、返事を用意しました。"
+        },
+        {
+          "say": "new Response に、本文と 404 を渡して返事を作ります。",
+          "speech": "ニュー Response に、本文と 404 を渡して返事を作ります。"
+        },
+        {
+          "say": "globalThis.fetch に、この返事を返す関数を入れます。",
+          "speech": "グローバルディス ドット fetch に、この返事を返す関数を入れます。"
+        },
+        {
+          "say": "この例で fetch を呼ぶと、入れた関数が動きます。"
+        },
+        {
+          "say": "差し替えた返事を受け取り、404 false と表示します。"
+        }
+      ]
+    }
+  ]
+}

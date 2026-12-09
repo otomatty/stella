@@ -1,0 +1,492 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const body = await res.text()` で本文を `string` として受け取り、`await` を付けないと `body.length` が `TS2339` になる。JSON の本文は `const data: unknown = await res.json()` と書き、`data.title` を読もうとすると `TS18046` になるので、確かめてから読める。",
+    "stuck": "本文を読むときに await を忘れたり、JSON の形が分かったつもりで値を読んだりする。",
+    "points": [
+      "返事の本文は text や json を await して受け取り、形が分からない値は unknown で受けます。"
+    ],
+    "leaveOut": ["型述語の実装"]
+  },
+  "summary": [
+    "text を待つと本文の文字列を受け取れます。",
+    "json は本文を JSON として読み取ります。",
+    "unknown で受けて、形を確かめてから使います。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "図書室の返事",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "本文と本の題名",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ]
+    },
+    "text": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "Promise",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "文字列",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "図書室でしたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-text-20261209",
+          "quote": "It returns a promise that resolves with a String."
+        }
+      ],
+      "beats": [
+        {
+          "say": "蔵書のサイトから、月の本の返事が届きました。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "本文を画面に出し、JSON なら題名を読みたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "本文を取り出し、形が分からない値をどう受け取ればよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text-missing-await",
+      "kind": "code",
+      "title": "本文の長さを読めない",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-text-20261209",
+          "quote": "It returns a promise that resolves with a String."
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"Property '{0}' does not exist on type '{1}'.\": { \"category\": \"Error\", \"code\": 2339"
+        }
+      ],
+      "code": [
+        "globalThis.fetch = async (): Promise<Response> =>",
+        "  new Response(\"月の本\");",
+        "const url = \"https://library.example/books/moon\";",
+        "const res = await fetch(url);",
+        "const body = res.text();",
+        "console.log(body.length);",
+        "// TS2339"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "月の本の返事から、本文の長さを読もうとします。",
+          "focus": [4]
+        },
+        {
+          "say": "この行では、本文が届くのを待っていません。",
+          "part": {
+            "line": 4,
+            "text": "res.text()"
+          }
+        },
+        {
+          "say": "長さを読もうとすると、型検査でエラーになります。",
+          "focus": [5]
+        },
+        {
+          "say": "エラー番号は、下にある二三三九です。",
+          "focus": [6]
+        }
+      ]
+    },
+    {
+      "id": "read-text",
+      "kind": "code",
+      "title": "本文が届くまで待つ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-text-20261209",
+          "quote": "It returns a promise that resolves with a String."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "The await operator is used to wait for a Promise and get its fulfillment value."
+        }
+      ],
+      "code": [
+        "const res = await fetch(url);",
+        "const body = await res.text();",
+        "console.log(body.length); // 3"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "text は、本文を文字列として受け取るためのメソッドです。",
+          "focus": [1],
+          "term": {
+            "text": "text",
+            "ruby": "テキスト",
+            "note": "本文を文字列で読む"
+          }
+        },
+        {
+          "say": "呼び出した直後には、文字列を届ける約束があります。",
+          "focus": [1],
+          "figure": {
+            "show": ["n0"],
+            "pulse": ["n0"]
+          }
+        },
+        {
+          "say": "await で待ち、本文の文字列を取り出します。",
+          "focus": [1],
+          "figure": {
+            "show": ["n1"],
+            "pulse": ["n1"]
+          }
+        },
+        {
+          "say": "取り出した本文は月の本なので、長さは三です。",
+          "focus": [2]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "text"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "本文の長さを読める行",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-text-20261209",
+          "quote": "It returns a promise that resolves with a String."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "The await operator is used to wait for a Promise and get its fulfillment value."
+        },
+        {
+          "ref": "SRC-mdn-api-response-status-20261208",
+          "quote": "The status read-only property of the Response interface contains the HTTP status code of the response."
+        }
+      ],
+      "code": [
+        "const res = await fetch(url);",
+        "// A: const size = res.text().length;",
+        "// B: const size = (await res.text()).length;",
+        "// C: const size = res.status;"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "本文の長さを読めるのは、どの書き方でしょうか。",
+          "type": [1, 2, 3]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "答えを確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-text-20261209",
+          "quote": "It returns a promise that resolves with a String."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "The await operator is used to wait for a Promise and get its fulfillment value."
+        },
+        {
+          "ref": "SRC-mdn-api-response-status-20261208",
+          "quote": "The status read-only property of the Response interface contains the HTTP status code of the response."
+        }
+      ],
+      "code": [
+        "const res = await fetch(url);",
+        "// A: const size = res.text().length;",
+        "// B: const size = (await res.text()).length;",
+        "// C: const size = res.status;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [2],
+          "part": {
+            "line": 2,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A は、約束から長さを読んでいます。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、待って得た文字列から長さを読みます。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、本文の長さではなく返事の番号を読みます。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "parse-json",
+      "kind": "code",
+      "title": "JSON の本文を読み取る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-json-20261209",
+          "quote": "It returns a promise which resolves with the result of parsing the body text as JSON."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "The await operator is used to wait for a Promise and get its fulfillment value."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        }
+      ],
+      "code": [
+        "globalThis.fetch = async (): Promise<Response> =>",
+        "  new Response(JSON.stringify({ id: 1, title: \"月の本\", copies: 3 }));",
+        "const url = \"https://library.example/books/moon\";",
+        "const res = await fetch(url);",
+        "const data: unknown = await res.json();"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "今度は、本文に題名と冊数が入っています。",
+          "focus": [1]
+        },
+        {
+          "say": "json は、本文を JSON として読み取るメソッドです。",
+          "focus": [4],
+          "term": {
+            "text": "json",
+            "ruby": "ジェイソン",
+            "note": "本文を JSON として読む"
+          }
+        },
+        {
+          "say": "形が分からないので、unknown で受け取ります。",
+          "part": {
+            "line": 4,
+            "text": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "json-quiz",
+      "kind": "code",
+      "title": "形が分からない値の受け取り方",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-json-20261209",
+          "quote": "It returns a promise which resolves with the result of parsing the body text as JSON."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型からobject型へ安全に絞り込むには、プロパティをひとつひとつチェックする必要があります。"
+        }
+      ],
+      "code": [
+        "const data: unknown = await res.json();",
+        "// A: 形を確かめてから title を読む",
+        "// B: そのまま data.title を読む",
+        "// C: オブジェクトかだけを確かめる"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "このあとで題名を使うには、どうすればよいでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "json-answer",
+      "kind": "code",
+      "title": "答えを確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-json-20261209",
+          "quote": "It returns a promise which resolves with the result of parsing the body text as JSON."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型からobject型へ安全に絞り込むには、プロパティをひとつひとつチェックする必要があります。"
+        }
+      ],
+      "code": [
+        "const data: unknown = await res.json();",
+        "// A: 形を確かめてから title を読む",
+        "// B: そのまま data.title を読む",
+        "// C: オブジェクトかだけを確かめる"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [1],
+          "part": {
+            "line": 1,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A なら、題名を持つ値か確認してから使えます。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、まだ形が分からない値を読んでいます。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C では、題名があることまで確かめていません。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "check-unknown",
+      "kind": "code",
+      "title": "確認が要る値だと型で示す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "また、unknown型はプロパティへのアクセス、メソッドの呼び出しも許されません。"
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"'{0}' is of type 'unknown'.\": { \"category\": \"Error\", \"code\": 18046"
+        },
+        {
+          "ref": "SRC-mdn-api-response-json-20261209",
+          "quote": "It returns a promise which resolves with the result of parsing the body text as JSON."
+        }
+      ],
+      "code": [
+        "const res = await fetch(url);",
+        "const data: unknown = await res.json();",
+        "console.log(data.title);",
+        "// TS18046"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "unknown と書くと、確認が要ることを型で示せます。",
+          "focus": [1]
+        },
+        {
+          "say": "題名を読む行で、型検査が止まります。",
+          "focus": [2]
+        },
+        {
+          "say": "エラー番号は、一八〇四六です。",
+          "focus": [3]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`stockAt(1).then((a) => stockAt(3).then((b) => a + b))` と `return` を付けて 2 つの冊数の合計を `Promise<number>` として返せ、`return` を忘れると `Promise<void | number>` になって `TS2322` が出る。`.then((text) => { const copies = Number(text); if (Number.isNaN(copies)) { throw new Error(\"冊数ではありません\"); } return copies; })` で、数にならない文字のとき、その Promise を失敗にできる。",
+    "stuck": "then の中で別の Promise を作るだけで、外へその結果が渡ると思ってしまう。",
+    "points": ["then に渡した関数の終わり方で、次の Promise の結果が決まる。"],
+    "leaveOut": ["失敗からの復帰", "同時に分館へ問い合わせる書き方"]
+  },
+  "summary": [
+    "内側の Promise を return すると値を引き継ぎます。",
+    "return のない分岐からは値が届きません。",
+    "throw すると次の Promise は失敗します。"
+  ],
+  "scenes": [
+    {
+      "id": "branch-stock",
+      "kind": "motion",
+      "title": "分館の在庫を合計したい",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "コールバックの戻り値としてS型またはPromise<S>型の値を返すとPromise<S>型を返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "コールバック内で例外を投げるとそのPromiseは拒否されます。"
+        }
+      ],
+      "motion": "local:branch-stock",
+      "beats": [
+        {
+          "say": "分館に、取り寄せられる本の冊数を問い合わせます。"
+        },
+        {
+          "say": "2 つの分館の在庫が届いたら、合計を出したいと思います。"
+        },
+        {
+          "say": "冊数の文字が数として読めなければ、失敗として扱いたいと思います。"
+        },
+        {
+          "say": "別の約束を待ったり、続きを失敗にしたりするには、どう書きますか。"
+        }
+      ]
+    },
+    {
+      "id": "return-stock",
+      "kind": "motion",
+      "title": "return の抜けた行を直す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "doesn't return anything: p gets fulfilled with undefined as its value."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "コールバックの戻り値としてS型またはPromise<S>型の値を返すとPromise<S>型を返します。"
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"Type '{0}' is not assignable to type '{1}'.\": { \"category\": \"Error\", \"code\": 2322"
+        }
+      ],
+      "motion": "local:return-stock",
+      "beats": [
+        {
+          "say": "分館への問い合わせを、stockAt で表します。",
+          "speech": "分館への問い合わせを、ストックアットで表します。"
+        },
+        {
+          "say": "もう一方へ問い合わせる関数に、return が抜けています。"
+        },
+        {
+          "say": "TS2322 は、ある型を別の型に代入できないときの診断です。",
+          "speech": "ティーエス にいさんにいにいは、ある型を別の型に代入できないときの診断です。"
+        },
+        {
+          "say": "0 冊なら数を返しますが、もう一方では値を返していません。"
+        },
+        {
+          "say": "内側の Promise に return を付けて、次の結果へつなげます。"
+        },
+        {
+          "say": "外側の Promise は内側が届ける合計を待ちます。"
+        },
+        {
+          "say": "最後の then で、届いた 4 を表示します。"
+        }
+      ]
+    },
+    {
+      "id": "throw-stock",
+      "kind": "motion",
+      "title": "読めない冊数なら失敗にする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-number-20261119",
+          "quote": "When Number() is called as a function (without new), it returns value coerced to a number primitive."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "Promise<T>が履行された(fulfilled)ときに呼び出されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "Promise<T>が拒否された(rejected)ときに呼び出されます。"
+        }
+      ],
+      "motion": "local:throw-stock",
+      "beats": [
+        {
+          "say": "今度は、分館が冊数の欄に未集計と返したとします。"
+        },
+        {
+          "say": "Number で、届いた文字を数に変換します。",
+          "speech": "ナンバーで、届いた文字を数に変換します。"
+        },
+        {
+          "say": "この例では、if の中の throw でエラーを投げます。",
+          "speech": "この例では、イフの中の throw でエラーを投げます。"
+        },
+        {
+          "say": "次の Promise が失敗になり、成功の then は飛ばされます。"
+        },
+        {
+          "say": "最後は catch に進み、失敗の理由を表示します。"
+        }
+      ]
+    },
+    {
+      "id": "choose-return-quiz",
+      "kind": "code",
+      "title": "合計を次へつなぐ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "コールバックの戻り値としてS型またはPromise<S>型の値を返すとPromise<S>型を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "doesn't return anything: p gets fulfilled with undefined as its value."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "コールバック内で例外を投げるとそのPromiseは拒否されます。"
+        }
+      ],
+      "role": "quiz",
+      "think": 6,
+      "code": [
+        "stockAt(1).then((a) => { /* ここに入れる */ });",
+        "// A: stockAt(3).then((b) => a + b);",
+        "// B: return stockAt(3).then((b) => a + b);",
+        "// C: throw new Error(\"冊数ではありません\");"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "外側の Promise から合計を受け取るには、どれを入れますか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "choose-return-answer",
+      "kind": "code",
+      "title": "合計を次へつなぐ答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "コールバックの戻り値としてS型またはPromise<S>型の値を返すとPromise<S>型を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "doesn't return anything: p gets fulfilled with undefined as its value."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "コールバック内で例外を投げるとそのPromiseは拒否されます。"
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "stockAt(1).then((a) => { /* ここに入れる */ });",
+        "// A: stockAt(3).then((b) => a + b);",
+        "// B: return stockAt(3).then((b) => a + b);",
+        "// C: throw new Error(\"冊数ではありません\");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "B で内側の Promise を返すと、その結果が次に届きます。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "A は内側を呼び出すだけで、値を返しません。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は次の Promise を失敗にします。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

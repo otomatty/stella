@@ -22,87 +22,108 @@
   "problems": [
     {
       "id": "q01-01-resolve-with",
-      "title": "value ですぐに解決する Promise を返す"
+      "title": "value ですぐに解決する Promise を返す",
+      "after": "1-1-1"
     },
     {
       "id": "q01-02-reject-with",
-      "title": "message を持つ Error で失敗する Promise を返す"
+      "title": "message を持つ Error で失敗する Promise を返す",
+      "after": "1-1-1"
     },
     {
       "id": "q01-03-wait",
-      "title": "ms ミリ秒たったら解決する Promise<void> を返す"
+      "title": "ms ミリ秒たったら解決する Promise<void> を返す",
+      "after": "1-3-2"
     },
     {
       "id": "q01-04-wait-value",
-      "title": "ms ミリ秒たったら value で解決する Promise を返す"
+      "title": "ms ミリ秒たったら value で解決する Promise を返す",
+      "after": "1-3-2"
     },
     {
       "id": "q01-05-double",
-      "title": "then で、promise の値を2倍にした Promise を返す"
+      "title": "then で、promise の値を2倍にした Promise を返す",
+      "after": "1-1-2"
     },
     {
       "id": "q01-06-length-of",
-      "title": "then で、promise の文字列の文字数を返す"
+      "title": "then で、promise の文字列の文字数を返す",
+      "after": "1-1-2"
     },
     {
       "id": "q01-07-trimmed",
-      "title": "then で、promise の文字列の前後の空白を取り除く"
+      "title": "then で、promise の文字列の前後の空白を取り除く",
+      "after": "1-1-2"
     },
     {
       "id": "q01-08-add-both",
-      "title": "a の then の中で b の then を呼び、2つの値の合計を返す"
+      "title": "a の then の中で b の then を呼び、2つの値の合計を返す",
+      "after": "1-3-1"
     },
     {
       "id": "q01-09-parse-number",
-      "title": "then の中で Number で数に変換する"
+      "title": "then の中で Number で数に変換する",
+      "after": "1-3-1"
     },
     {
       "id": "q01-10-recover",
-      "title": "catch で、promise が失敗したら 0 で解決する Promise にする"
+      "title": "catch で、promise が失敗したら 0 で解決する Promise にする",
+      "after": "1-2-1"
     },
     {
       "id": "q01-11-error-message",
-      "title": "成功なら \"成功\"、失敗の理由が Error ならその message、Error でなければ \"不明なエラー\" で解決する"
+      "title": "成功なら \"成功\"、失敗の理由が Error ならその message、Error でなければ \"不明なエラー\" で解決する",
+      "after": "1-2-1"
     },
     {
       "id": "q01-12-log-done",
-      "title": "finally で、成功しても失敗しても log に \"done\" を足す"
+      "title": "finally で、成功しても失敗しても log に \"done\" を足す",
+      "after": "1-2-2"
     },
     {
       "id": "q01-13-all-numbers",
-      "title": "Promise.all で、すべての値の配列を返す"
+      "title": "Promise.all で、すべての値の配列を返す",
+      "after": "1-4-1"
     },
     {
       "id": "q01-14-sum-of-all",
-      "title": "Promise.all と then で、すべての値の合計を返す"
+      "title": "Promise.all と then で、すべての値の合計を返す",
+      "after": "1-4-1"
     },
     {
       "id": "q01-15-pair-of",
-      "title": "Promise.all で、2つの値を [文字列, 数値] のタプルにして返す"
+      "title": "Promise.all で、2つの値を [文字列, 数値] のタプルにして返す",
+      "after": "1-4-1"
     },
     {
       "id": "q01-16-fastest",
-      "title": "Promise.race で、いちばん早く解決した値を返す"
+      "title": "Promise.race で、いちばん早く解決した値を返す",
+      "after": "1-4-2"
     },
     {
       "id": "q01-17-settled-count",
-      "title": "Promise.allSettled で、成功した Promise の数を返す"
+      "title": "Promise.allSettled で、成功した Promise の数を返す",
+      "after": "1-5-1"
     },
     {
       "id": "q01-18-fulfilled-values",
-      "title": "Promise.allSettled で、成功した値だけの配列を返す"
+      "title": "Promise.allSettled で、成功した値だけの配列を返す",
+      "after": "1-5-1"
     },
     {
       "id": "q01-19-rejected-messages",
-      "title": "Promise.allSettled で、失敗の理由の message の配列を返す"
+      "title": "Promise.allSettled で、失敗の理由の message の配列を返す",
+      "after": "1-5-1"
     },
     {
       "id": "q01-20-chain-steps",
-      "title": "start から始めて、steps の関数を前から順に then でつなぎ、最後の値を返す"
+      "title": "start から始めて、steps の関数を前から順に then でつなぎ、最後の値を返す",
+      "after": "1-5-2"
     },
     {
       "id": "q01-promise",
-      "title": "Promise（応用問題）"
+      "title": "Promise（応用問題）",
+      "after": "1-5-2"
     }
   ],
   "submit": {

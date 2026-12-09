@@ -1,0 +1,362 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`.finally(() => { log.push(\"貸出処理おわり\"); })` で、成功でも失敗でも記録を足し、結果はそのまま次へ渡せる。",
+    "stuck": "後片付けの戻り値で元の貸出結果が変わると思いやすい。",
+    "points": ["finally に後片付けを書き、その処理が正常に終われば元の結果が次へ渡ります。"],
+    "leaveOut": ["finally の中で待つ処理"]
+  },
+  "summary": [
+    "成功と失敗のどちらでも後片付けをします。",
+    "後片付けが正常に終われば元の結果が届きます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "貸出の結果",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "処理おわりの記録",
+          "icon": "write",
+          "at": [2, 1]
+        }
+      ]
+    },
+    "finally": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "貸出の票",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "おわりを記録",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "元の結果",
+          "icon": "result",
+          "at": [1, 3]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "処理おわりの記録",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-finally-20261209",
+          "quote": "The finally() method of Promise instances schedules a function to be called when the promise is settled (either fulfilled or rejected)."
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "貸出が成功しても失敗しても、最後に「処理おわり」を記録したい。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "結果にかかわらず、最後に必ず動かす処理は、どう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        }
+      ]
+    },
+    {
+      "id": "log-loan",
+      "kind": "code",
+      "title": "同じ場所で処理おわりを記録する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-finally-20261209",
+          "quote": "The finally() method of Promise instances schedules a function to be called when the promise is settled (either fulfilled or rejected)."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-finally-20261209",
+          "quote": "Otherwise, the new promise will settle with the same state as the current promise."
+        }
+      ],
+      "code": [
+        "function recordLoan(slip: Promise<string>) {",
+        "  const log: string[] = [];",
+        "  return slip.finally(() => {",
+        "    log.push(\"貸出処理おわり\");",
+        "    console.log(log.join(\"\"));",
+        "  });",
+        "}",
+        "recordLoan(Promise.resolve(\"月の本\")).then(console.log);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "貸出の票を、記録する関数に渡します。",
+          "focus": [0],
+          "figure": {
+            "pulse": ["n0"],
+            "show": ["n0"]
+          }
+        },
+        {
+          "say": "元の貸出の結果が出たあと、同じ文を記録します。",
+          "focus": [3],
+          "figure": {
+            "pulse": ["n1"],
+            "show": ["n1"]
+          }
+        },
+        {
+          "say": "成功したときは、元の題名を受け取れます。",
+          "focus": [7],
+          "figure": {
+            "pulse": ["n2"],
+            "tag": {
+              "n2": "月の本"
+            },
+            "show": ["n2"]
+          }
+        },
+        {
+          "say": "成功しても失敗しても呼ぶ関数は、finally に渡します。",
+          "term": {
+            "text": "finally",
+            "ruby": "ファイナリー",
+            "note": "結果によらず実行する"
+          },
+          "focus": [2]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "finally"
+      },
+      "reset": true
+    },
+    {
+      "id": "finally-value-quiz",
+      "kind": "code",
+      "title": "記録のあとに届く値",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-finally-20261209",
+          "quote": "Any other returned value, or the fulfilled value of the returned promise, is ignored."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-finally-20261209",
+          "quote": "Otherwise, the new promise will settle with the same state as the current promise."
+        }
+      ],
+      "code": [
+        "const slip = Promise.resolve(\"月の本\");",
+        "slip.finally(() => \"貸出処理おわり\").then(console.log);",
+        "// A: 月の本",
+        "// B: 貸出処理おわり",
+        "// C: undefined"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "次の then では何を受け取るでしょうか。",
+          "type": [2, 3, 4]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "finally-value-answer",
+      "kind": "code",
+      "title": "記録のあとに届く値の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-finally-20261209",
+          "quote": "Any other returned value, or the fulfilled value of the returned promise, is ignored."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-finally-20261209",
+          "quote": "Otherwise, the new promise will settle with the same state as the current promise."
+        }
+      ],
+      "code": [
+        "const slip = Promise.resolve(\"月の本\");",
+        "slip.finally(() => \"貸出処理おわり\").then(console.log);",
+        "// A: 月の本",
+        "// B: 貸出処理おわり",
+        "// C: undefined"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [2],
+          "part": {
+            "line": 2,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、元の結果がそのまま渡ります。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、後片付けの関数が返した値です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、正常に終われば元の題名が届きます。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "log-failure",
+      "kind": "code",
+      "title": "失敗したときも最後に記録する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-finally-20261209",
+          "quote": "The finally() method of Promise instances schedules a function to be called when the promise is settled (either fulfilled or rejected)."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-finally-20261209",
+          "quote": "Otherwise, the new promise will settle with the same state as the current promise."
+        }
+      ],
+      "code": [
+        "const slip = Promise.reject(new Error(\"貸出中です\"));",
+        "recordLoan(slip).catch((reason: unknown) => {",
+        "  console.log(String(reason));",
+        "});"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "今度は、貸出中で失敗した票を渡します。",
+          "focus": [0],
+          "figure": {
+            "pulse": ["n0"],
+            "show": ["n0"]
+          }
+        },
+        {
+          "say": "ここでも、同じ「貸出処理おわり」を記録します。",
+          "focus": [1],
+          "figure": {
+            "pulse": ["n1"],
+            "tag": {
+              "n1": "記録済み"
+            },
+            "show": ["n1"]
+          }
+        },
+        {
+          "say": "その後で、元の失敗の理由を受け取ります。",
+          "focus": [2],
+          "figure": {
+            "pulse": ["n2"],
+            "tag": {
+              "n2": "貸出中"
+            },
+            "show": ["n2"]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "finally"
+      },
+      "reset": true
+    },
+    {
+      "id": "cleanup-condition",
+      "kind": "code",
+      "title": "元の結果が届く条件",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-finally-20261209",
+          "quote": "The finally() method of Promise instances schedules a function to be called when the promise is settled (either fulfilled or rejected)."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-finally-20261209",
+          "quote": "Otherwise, the new promise will settle with the same state as the current promise."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-finally-20261209",
+          "quote": "If onFinally throws an error or returns a rejected promise, the new promise will reject with that value."
+        }
+      ],
+      "code": [
+        "function recordLoan(slip: Promise<string>) {",
+        "  const log: string[] = [];",
+        "  return slip.finally(() => {",
+        "    log.push(\"貸出処理おわり\");",
+        "    console.log(log.join(\"\"));",
+        "  });",
+        "}",
+        "recordLoan(Promise.resolve(\"月の本\")).then(console.log);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "この例では後片付けが正常に終わります。",
+          "focus": [3]
+        },
+        {
+          "say": "後片付けが例外を投げると、その例外が失敗の理由になります。",
+          "focus": [2],
+          "part": {
+            "line": 2,
+            "text": "finally"
+          }
+        }
+      ]
+    }
+  ]
+}

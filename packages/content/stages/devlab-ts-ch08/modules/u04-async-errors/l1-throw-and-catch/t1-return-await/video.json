@@ -1,0 +1,329 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`try { return await job(); } catch { return undefined; }` で、失敗を `catch` で拾える。`return job();` と書くと失敗が `catch` を通り過ぎて呼び出し側へ届く。",
+    "stuck": "return だけでも後から決まる約束の失敗を内側の catch で拾えると思う。",
+    "points": ["try の中で return await と書くと、約束の失敗をその場の catch で受け止められます。"],
+    "leaveOut": ["同期的に例外を投げる関数との詳しい比較"]
+  },
+  "summary": ["返す前に約束を待ちます。", "失敗をその関数の catch で受けます。"],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "貸出手続き",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "手続きできない",
+          "icon": "check",
+          "at": [1, 2]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "貸出を受け付ける窓口",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "拒否されたPromiseをそのまま関数の戻り値にしてしまうと拒否されたまま呼び出し元に戻されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "拒否されたPromiseをreturnする前にawaitしたときは、その関数内で例外が発生します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "貸出の手続きが失敗したときは、「手続きできませんでした」として扱いたい。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "失敗を、その関数の中で受け止めるには、どう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "miss",
+      "kind": "code",
+      "title": "失敗が外へ出る書き方",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "拒否されたPromiseをそのまま関数の戻り値にしてしまうと拒否されたまま呼び出し元に戻されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If no exception is thrown in the try block, the catch block is skipped."
+        },
+        {
+          "ref": "SRC-mdn-js-async-function-20261209",
+          "quote": "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function, or rejected with an exception uncaught within the async function."
+        }
+      ],
+      "code": [
+        "async function forwardLoan() {",
+        "  try {",
+        "    return issueLoan();",
+        "  } catch {",
+        "    return undefined;",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "貸出の手続きは issueLoan です。",
+          "part": {
+            "line": 2,
+            "text": "issueLoan"
+          }
+        },
+        {
+          "say": "この行では手続きの約束をそのまま返します。",
+          "part": {
+            "line": 2,
+            "text": "return"
+          }
+        },
+        {
+          "say": "今回はここで失敗を受けられません。",
+          "focus": [3]
+        },
+        {
+          "say": "この例の手続きは、失敗する約束を返します。",
+          "focus": [0]
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "kind": "motion",
+      "title": "失敗の経路を変える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "拒否されたPromiseをそのまま関数の戻り値にしてしまうと拒否されたまま呼び出し元に戻されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "拒否されたPromiseをreturnする前にawaitしたときは、その関数内で例外が発生します。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "motion": "local:catch-route",
+      "beats": [
+        {
+          "say": "初めは失敗が呼び出し側まで届きます。"
+        },
+        {
+          "say": "手続きの約束を返す前に待ちます。"
+        },
+        {
+          "say": "待った約束の失敗を内側で受けます。"
+        },
+        {
+          "say": "この書き方が return await です。",
+          "term": {
+            "text": "return await",
+            "ruby": "りたーんあうぇいと",
+            "note": "待ってから返す"
+          }
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "貸出中の結果",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "拒否されたPromiseをそのまま関数の戻り値にしてしまうと拒否されたまま呼び出し元に戻されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "拒否されたPromiseをreturnする前にawaitしたときは、その関数内で例外が発生します。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "code": [
+        "async function receiveLoan() {",
+        "  try {",
+        "    return await issueLoan();",
+        "  } catch {",
+        "    return undefined;",
+        "  }",
+        "}",
+        "// A: 内側で受けて undefined を返す",
+        "// B: 外側で受けて 貸出中 を読む",
+        "// C: 内側で受けて 貸出中 を返す"
+      ],
+      "show": [0, 1, 2, 3, 4, 5, 6],
+      "beats": [
+        {
+          "say": "貸出中で失敗すると、どこで受けるでしょうか。",
+          "type": [7, 8, 9]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "貸出中の結果の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "拒否されたPromiseをそのまま関数の戻り値にしてしまうと拒否されたまま呼び出し元に戻されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "拒否されたPromiseをreturnする前にawaitしたときは、その関数内で例外が発生します。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "code": [
+        "async function receiveLoan() {",
+        "  try {",
+        "    return await issueLoan();",
+        "  } catch {",
+        "    return undefined;",
+        "  }",
+        "}",
+        "// A: 内側で受けて undefined を返す",
+        "// B: 外側で受けて 貸出中 を読む",
+        "// C: 内側で受けて 貸出中 を返す"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [7],
+          "part": {
+            "line": 7,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は内側で受けたときに返す値です。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は待たずに約束を返した場合です。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C の貸出中は元の失敗の文です。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "compare",
+      "kind": "code",
+      "title": "同じ失敗を二つの関数で試す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "拒否されたPromiseをそのまま関数の戻り値にしてしまうと拒否されたまま呼び出し元に戻されます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "拒否されたPromiseをreturnする前にawaitしたときは、その関数内で例外が発生します。"
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "The message data property of an Error instance is a human-readable description of the error."
+        }
+      ],
+      "code": [
+        "try {",
+        "  console.log(await forwardLoan());",
+        "} catch (error) {",
+        "  if (error instanceof Error) console.log(error.message); // 貸出中",
+        "}",
+        "console.log(await receiveLoan()); // undefined"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "待たずに返すと、外の catch で貸出中を読みます。",
+          "row": [0]
+        },
+        {
+          "say": "先に待つと、内側で返した値を記録します。",
+          "row": [1]
+        }
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "await forwardLoan()",
+            "result": "貸出中"
+          },
+          {
+            "call": "await receiveLoan()",
+            "result": "undefined"
+          }
+        ]
+      }
+    }
+  ]
+}

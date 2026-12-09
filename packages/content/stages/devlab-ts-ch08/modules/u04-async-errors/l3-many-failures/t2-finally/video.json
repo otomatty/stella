@@ -1,0 +1,456 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`try { return await job(); } finally { await cleanup(); }` で、成功しても失敗しても、後始末を待ってから結果を返せる。`return job()` と書くと、後始末が先に走る。",
+    "stuck": "finally に書くだけで、貸出の約束が決まるのを待ってから片付くと思う。",
+    "points": ["try の中で手続きを待ち、finally の中で片付けも待つと、結果が届く前に片付きます。"],
+    "leaveOut": ["片付け自体が失敗するときの扱い"]
+  },
+  "summary": ["まず手続きの結果が決まるまで待ちます。", "その後で後始末を待ちます。"],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "貸出手続き",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "返却棚の片付け",
+          "icon": "check",
+          "at": [1, 2]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "early": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "片付け",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "手続き完了",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "ordered": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "手続き完了",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "片付け",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "貸出のあとで棚を片付ける",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "It always executes, regardless of whether an exception was thrown or caught."
+        }
+      ],
+      "beats": [
+        {
+          "say": "貸出の手続きが成功しても失敗しても、最後に返却棚の片付けを行いたい。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "結果にかかわらず、最後に片付けを待つには、どう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "kind": "code",
+      "title": "貸出と片付けの準備",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "The setTimeout() method of the Window interface sets a timer which executes a function or specified piece of code once the timer expires."
+        },
+        {
+          "ref": "SRC-mdn-js-async-function-20261209",
+          "quote": "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function, or rejected with an exception uncaught within the async function."
+        }
+      ],
+      "code": [
+        "function pause(ms: number): Promise<void> {",
+        "  return new Promise((resolve) => setTimeout(resolve, ms));",
+        "}",
+        "async function issueLoan(log: string[], available = true): Promise<string> {",
+        "  await pause(300);",
+        "  log.push(available ? \"手続き完了\" : \"手続き失敗\");",
+        "  if (!available) throw new Error(\"貸出中\");",
+        "  return \"貸出票21\";",
+        "}",
+        "async function tidyShelf(log: string[]): Promise<void> {",
+        "  await pause(0);",
+        "  log.push(\"片付け\");",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "貸出手続きでは、結果が決まったときに記録します。",
+          "focus": [5]
+        },
+        {
+          "say": "片付けも、終わったら同じ配列に記録します。",
+          "focus": [11]
+        }
+      ]
+    },
+    {
+      "id": "early",
+      "kind": "code",
+      "title": "片付けが先に動く",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "If a return statement is executed within a try block, its finally block, if present, is first executed, before the value is actually returned."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "The promise may still be pending because it's resolved with another thenable, but its eventual state will match that of the resolved thenable."
+        },
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "The setTimeout() function is commonly used to call a function that is executed just once, after a delay."
+        }
+      ],
+      "code": [
+        "async function tidyTooSoon(log: string[]) {",
+        "  try {",
+        "    return issueLoan(log);",
+        "  } finally {",
+        "    await tidyShelf(log);",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "issueLoan は、貸出手続きの約束を返します。",
+          "focus": [2]
+        },
+        {
+          "say": "ここでは約束の結果を待たずに先へ進みます。",
+          "part": {
+            "line": 2,
+            "text": "return"
+          }
+        },
+        {
+          "say": "この例では片付けが先に終わります。",
+          "focus": [4],
+          "figure": {
+            "show": ["n0"],
+            "pulse": ["n0"],
+            "tag": {
+              "n0": "先"
+            }
+          }
+        },
+        {
+          "say": "片付けのあとに、手続き完了が記録されます。",
+          "focus": [2],
+          "figure": {
+            "show": ["n1"],
+            "pulse": ["n1"],
+            "tag": {
+              "n1": "後"
+            }
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "early"
+      },
+      "reset": true
+    },
+    {
+      "id": "in-order",
+      "kind": "code",
+      "title": "手続きが終わってから片付ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "It always executes, regardless of whether an exception was thrown or caught."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If a Promise is passed to an await expression, it waits for the Promise to be fulfilled and returns the fulfilled value."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the promise is rejected, the await expression throws the rejected value."
+        }
+      ],
+      "code": [
+        "async function lendAndTidy(log: string[], available = true) {",
+        "  try {",
+        "    return await issueLoan(log, available);",
+        "  } finally {",
+        "    await tidyShelf(log);",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "今度は、手続きの結果が決まるまで待ちます。",
+          "focus": [2],
+          "figure": {
+            "show": ["n0"],
+            "pulse": ["n0"],
+            "tag": {
+              "n0": "先"
+            }
+          }
+        },
+        {
+          "say": "成功でも失敗でも、片付けを待ちます。",
+          "focus": [4],
+          "figure": {
+            "show": ["n1"],
+            "pulse": ["n1"],
+            "tag": {
+              "n1": "後"
+            }
+          }
+        },
+        {
+          "say": "片付けが済んでから、結果が外へ届きます。",
+          "part": {
+            "line": 4,
+            "text": "await"
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "ordered"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "貸出が失敗したときの片付け",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "It always executes, regardless of whether an exception was thrown or caught."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the promise is rejected, the await expression throws the rejected value."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "code": [
+        "const failed: string[] = [];",
+        "try {",
+        "  await lendAndTidy(failed, false);",
+        "} catch {",
+        "  console.log(failed);",
+        "}",
+        "// A: 片付け、手続き失敗の順",
+        "// B: 手続き失敗、片付けの順",
+        "// C: 手続き失敗の一件だけ"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "beats": [
+        {
+          "say": "外側で失敗を受けたとき、何が記録されているでしょうか。",
+          "type": [6, 7, 8]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "貸出が失敗したときの片付けの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "It always executes, regardless of whether an exception was thrown or caught."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "If a return statement is executed within a try block, its finally block, if present, is first executed, before the value is actually returned."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the promise is rejected, the await expression throws the rejected value."
+        }
+      ],
+      "code": [
+        "const failed: string[] = [];",
+        "try {",
+        "  await lendAndTidy(failed, false);",
+        "} catch {",
+        "  console.log(failed);",
+        "}",
+        "// A: 片付け、手続き失敗の順",
+        "// B: 手続き失敗、片付けの順",
+        "// C: 手続き失敗の一件だけ"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [7],
+          "part": {
+            "line": 7,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A のように片付けが先に済むのは、待たない例です。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は手続きが終わってから片付けた順です。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C と違って、片付けの記録も残ります。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "check-order",
+      "kind": "code",
+      "title": "同じ手続きで順番を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "If a return statement is executed within a try block, its finally block, if present, is first executed, before the value is actually returned."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If a Promise is passed to an await expression, it waits for the Promise to be fulfilled and returns the fulfilled value."
+        },
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "The setTimeout() function is commonly used to call a function that is executed just once, after a delay."
+        }
+      ],
+      "code": [
+        "const early: string[] = [];",
+        "await tidyTooSoon(early);",
+        "console.log(early); // [\"片付け\", \"手続き完了\"]",
+        "const inOrder: string[] = [];",
+        "await lendAndTidy(inOrder);",
+        "console.log(inOrder); // [\"手続き完了\", \"片付け\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "待たずに返すと、片付けの記録が先です。",
+          "row": [0]
+        },
+        {
+          "say": "手続きを待つと、完了の記録が先に来ます。",
+          "row": [1]
+        }
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "tidyTooSoon",
+            "result": "片付け、手続き完了"
+          },
+          {
+            "call": "lendAndTidy",
+            "result": "手続き完了、片付け"
+          }
+        ]
+      }
+    }
+  ]
+}

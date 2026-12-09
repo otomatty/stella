@@ -1,0 +1,309 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`Promise.resolve(\"月の本\").then((title) => title.length)` で `Promise<number>` を作り、3 を受け取れる。",
+    "stuck": "then の戻り値を、届いた文字数そのものと取り違えやすい。",
+    "points": ["then に渡した関数で届いた値を変え、その戻り値を次の Promise で受け取れます。"],
+    "leaveOut": ["then で返す別の Promise", "失敗の扱い"]
+  },
+  "summary": ["then に届いた値を使う関数を渡します。", "関数が返した値は次の約束から届きます。"],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "取り寄せた本",
+          "icon": "read",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "題名の文字数",
+          "icon": "result",
+          "at": [2, 1]
+        }
+      ]
+    },
+    "size": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "元の票",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "題名を数に",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "新しい票",
+          "icon": "result",
+          "at": [1, 3]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "題名の文字数",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "引数に使われるコールバックの第1引数はT型の値です。"
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "取り寄せた本の題名が届いたら、その文字数を知りたい。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "届いた値を使って、次の値を作るには、どう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        }
+      ]
+    },
+    {
+      "id": "title-size",
+      "kind": "code",
+      "title": "題名を文字数に変える",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "引数に使われるコールバックの第1引数はT型の値です。"
+        },
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "Its return value becomes the fulfillment value of the promise returned by then()."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "TにはPromiseが履行された(fulfilled)ときに返す値の型を指定します。"
+        }
+      ],
+      "code": [
+        "const slip = Promise.resolve(\"月の本\");",
+        "const titleSize: Promise<number> =",
+        "  slip.then((title) => title.length);",
+        "titleSize.then((size) => console.log(size)); // 3"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "取り寄せた本の題名は、slip から受け取ります。",
+          "focus": [0],
+          "figure": {
+            "pulse": ["n0"],
+            "tag": {
+              "n0": "月の本"
+            },
+            "show": ["n0"]
+          }
+        },
+        {
+          "say": "関数の引数 title に、届いた題名が入ります。",
+          "focus": [2],
+          "figure": {
+            "pulse": ["n1"],
+            "tag": {
+              "n1": "月の本"
+            },
+            "show": ["n1"]
+          }
+        },
+        {
+          "say": "この関数は、題名の文字数を返します。",
+          "focus": [2],
+          "figure": {
+            "pulse": ["n1"],
+            "tag": {
+              "n1": "3"
+            },
+            "show": ["n1"]
+          }
+        },
+        {
+          "say": "新しい票に、数を受け取る型が付きます。",
+          "focus": [1],
+          "figure": {
+            "pulse": ["n2"],
+            "tag": {
+              "n2": "3"
+            },
+            "show": ["n2"]
+          }
+        },
+        {
+          "say": "届いた値を使う関数は、then に渡します。",
+          "term": {
+            "text": "then",
+            "ruby": "ゼン",
+            "note": "届いた値で処理する"
+          },
+          "focus": [2]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "size"
+      },
+      "reset": true
+    },
+    {
+      "id": "size-type-quiz",
+      "kind": "code",
+      "title": "文字数を受け取る型",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "Its return value becomes the fulfillment value of the promise returned by then()."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "TにはPromiseが履行された(fulfilled)ときに返す値の型を指定します。"
+        }
+      ],
+      "code": [
+        "const slip = Promise.resolve(\"月の本\");",
+        "const titleSize =",
+        "  slip.then((title) => title.length);",
+        "titleSize.then((size) => console.log(size));",
+        "// A: Promise<string>",
+        "// B: number",
+        "// C: Promise<number>"
+      ],
+      "show": [0, 1, 2, 3],
+      "beats": [
+        {
+          "say": "新しい票の型はどれでしょうか。",
+          "type": [4, 5, 6]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "size-type-answer",
+      "kind": "code",
+      "title": "文字数を受け取る型の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "Its return value becomes the fulfillment value of the promise returned by then()."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "TにはPromiseが履行された(fulfilled)ときに返す値の型を指定します。"
+        }
+      ],
+      "code": [
+        "const slip = Promise.resolve(\"月の本\");",
+        "const titleSize =",
+        "  slip.then((title) => title.length);",
+        "titleSize.then((size) => console.log(size)); // 3",
+        "// A: Promise<string>",
+        "// B: number",
+        "// C: Promise<number>"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [6],
+          "part": {
+            "line": 6,
+            "text": "C:"
+          }
+        },
+        {
+          "say": "A は、元の題名を受け取る約束の型です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、新しい約束から届く値の型です。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、数を受け取る約束の型です。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "use-size",
+      "kind": "code",
+      "title": "届いた 3 を受け取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-promise",
+          "quote": "引数に使われるコールバックの第1引数はT型の値です。"
+        },
+        {
+          "ref": "SRC-mdn-js-promise-then-20261208",
+          "quote": "Its return value becomes the fulfillment value of the promise returned by then()."
+        }
+      ],
+      "code": [
+        "const slip = Promise.resolve(\"月の本\");",
+        "const titleSize: Promise<number> =",
+        "  slip.then((title) => title.length);",
+        "titleSize.then((size) => console.log(size)); // 3"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "ここで手元にあるのは、文字数を受け取る約束です。",
+          "focus": [1]
+        },
+        {
+          "say": "もう一度 then を使うと、届いた数を読めます。",
+          "focus": [3]
+        }
+      ]
+    }
+  ]
+}

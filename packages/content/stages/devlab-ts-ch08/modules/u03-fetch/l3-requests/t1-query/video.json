@@ -1,0 +1,325 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`new URLSearchParams({ page: \"2\", per_page: \"10\" }).toString()` が `page=2&per_page=10` になり、`${BASE}/books?${query}` の形で URL を作れる。値の空白は `+` になる。",
+    "stuck": "toString の結果に疑問符も含まれると思いやすい。",
+    "points": ["URLSearchParams で条件を文字列にして、URL の疑問符のあとに付けます。"],
+    "leaveOut": ["複数の同名条件"]
+  },
+  "summary": [
+    "条件を文字列のキーと値で渡します。",
+    "toString の結果を URL の疑問符のあとに付けます。",
+    "条件の値にある空白はプラスになります。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "蔵書の一覧",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "2 ページ目",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ]
+    },
+    "query": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "キーと値",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "条件の文字列",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "URL",
+          "icon": "result",
+          "at": [1, 3]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "図書室でしたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-search-params-constructor-20261209",
+          "quote": "A record of string keys and string values."
+        }
+      ],
+      "beats": [
+        {
+          "say": "図書室の蔵書一覧には、続きのページがあります。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "二ページ目を、十冊ずつ取り寄せたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "条件を URL の疑問符のあとに付けるには、どう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "kind": "code",
+      "title": "実行の準備",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-fetch-20261208",
+          "quote": "The promise resolves to the Response object representing the response to your request."
+        }
+      ],
+      "code": [
+        "globalThis.fetch = async (): Promise<Response> =>",
+        "  new Response(\"蔵書一覧の 2 ページ目\");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室の返事は、この例の冒頭で用意します。",
+          "focus": [0]
+        }
+      ]
+    },
+    {
+      "id": "join-query",
+      "kind": "code",
+      "title": "条件から URL を作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-search-params-constructor-20261209",
+          "quote": "A record of string keys and string values."
+        },
+        {
+          "ref": "SRC-mdn-api-url-search-params-to-string-20261209",
+          "quote": "A string, without the question mark."
+        },
+        {
+          "ref": "SRC-mdn-api-using-fetch-20261209",
+          "quote": "GET requests don't have a body, but you can still send data to the server by appending it to the URL as a query string."
+        }
+      ],
+      "code": [
+        "const params = new URLSearchParams({ page: \"2\", per_page: \"10\" });",
+        "const query = params.toString();",
+        "const url = `${base}/books?${query}`;",
+        "console.log(url);",
+        "console.log(await (await fetch(url)).text());"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "URLSearchParams は、URL に渡す条件を扱います。",
+          "part": {
+            "line": 0,
+            "text": "URLSearchParams"
+          }
+        },
+        {
+          "say": "ページ番号と、一ページの冊数を渡します。",
+          "focus": [0],
+          "figure": {
+            "show": ["n0"],
+            "pulse": ["n0"]
+          }
+        },
+        {
+          "say": "toString で、二組の条件を一つの文字列にします。",
+          "focus": [1],
+          "figure": {
+            "show": ["n1"],
+            "pulse": ["n1"]
+          }
+        },
+        {
+          "say": "最後に、疑問符のあとにこの文字列を付けます。",
+          "focus": [2],
+          "figure": {
+            "show": ["n2"],
+            "pulse": ["n2"]
+          }
+        },
+        {
+          "say": "これで、取り寄せたいページを URL で指定できました。",
+          "focus": [3]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "query"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "条件を文字列にした結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-search-params-constructor-20261209",
+          "quote": "A record of string keys and string values."
+        },
+        {
+          "ref": "SRC-mdn-api-url-search-params-to-string-20261209",
+          "quote": "A string, without the question mark."
+        },
+        {
+          "ref": "SRC-mdn-api-using-fetch-20261209",
+          "quote": "GET requests don't have a body, but you can still send data to the server by appending it to the URL as a query string."
+        }
+      ],
+      "code": [
+        "const query = params.toString();",
+        "// A: ?page=2&per_page=10",
+        "// B: page=2&per_page=10",
+        "// C: page=2?per_page=10"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "この query には、どの文字列が入りますか。",
+          "type": [1, 2, 3]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "答えを確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-search-params-constructor-20261209",
+          "quote": "A record of string keys and string values."
+        },
+        {
+          "ref": "SRC-mdn-api-url-search-params-to-string-20261209",
+          "quote": "A string, without the question mark."
+        },
+        {
+          "ref": "SRC-mdn-api-using-fetch-20261209",
+          "quote": "GET requests don't have a body, but you can still send data to the server by appending it to the URL as a query string."
+        }
+      ],
+      "code": [
+        "const query = params.toString();",
+        "// A: ?page=2&per_page=10",
+        "// B: page=2&per_page=10",
+        "// C: page=2?per_page=10"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [2],
+          "part": {
+            "line": 2,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A の疑問符は、URL を作るときに足します。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、疑問符が付いていない文字列です。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C には、途中に疑問符が入っています。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "encode-spaces",
+      "kind": "code",
+      "title": "検索語の空白を確認する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-url-search-params-to-string-20261209",
+          "quote": "Characters in the application/x-www-form-urlencoded percent-encode set (which contains all code points except ASCII alphanumeric, *, -, ., and _) are percent-encoded, and U+0020 SPACE is encoded as +."
+        }
+      ],
+      "code": [
+        "const paramsWithSpace = new URLSearchParams({ q: \"moon book\" });",
+        "console.log(paramsWithSpace.toString()); // q=moon+book"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "例えば、月の本を表す英語の検索語に空白があります。",
+          "focus": [0]
+        },
+        {
+          "say": "この場合、条件の中の空白はプラスになります。",
+          "focus": [1]
+        }
+      ]
+    }
+  ]
+}

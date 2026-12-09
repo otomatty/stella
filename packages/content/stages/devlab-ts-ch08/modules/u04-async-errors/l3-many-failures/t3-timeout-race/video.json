@@ -1,0 +1,403 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`Promise.race([job(), timeoutAfter(ms)])` で、`ms` ミリ秒以内に終われば値、間に合わなければ `\"タイムアウトしました\"` の `Error` で失敗させられる。",
+    "stuck": "時間切れの約束が先に失敗しても、手続きの成功まで待つと思う。",
+    "points": ["手続きと時間切れの約束を Promise.race に渡すと、先に決まった結果を受け取れます。"],
+    "leaveOut": ["タイマーや通信を実際に中断する実装"]
+  },
+  "summary": ["手続きと、時間切れで失敗する約束を並べます。", "先に決まった方が結果になります。"],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "取り寄せの返事",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "待つ時間の上限",
+          "icon": "check",
+          "at": [1, 2]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "timed": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "取り寄せ",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "時間切れ",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "呼び出し側",
+          "icon": "result",
+          "at": [1, 3]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "取り寄せの返事を待つ",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-race-20261209",
+          "quote": "In other words, it fulfills if the first promise to settle is fulfilled, and rejects if the first promise to settle is rejected."
+        },
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "A non-negative integer indicating how long the timer should wait before the specified function or code is executed, in milliseconds."
+        }
+      ],
+      "beats": [
+        {
+          "say": "取り寄せの返事が決まった時間までに来なければ、あきらめたい。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "待つ時間に上限を付けるには、どう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "kind": "code",
+      "title": "時間が来たら失敗する約束",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "If rejectFunc is called first, the promise instantly becomes rejected."
+        },
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "The setTimeout() function is commonly used to call a function that is executed just once, after a delay."
+        },
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "A non-negative integer indicating how long the timer should wait before the specified function or code is executed, in milliseconds."
+        }
+      ],
+      "code": [
+        "function pickupAfter(ms: number): Promise<string> {",
+        "  return new Promise((resolve) => {",
+        "    setTimeout(() => resolve(\"取り寄せ票21\"), ms);",
+        "  });",
+        "}",
+        "",
+        "function timeoutAfter(ms: number): Promise<never> {",
+        "  return new Promise((_, reject) => {",
+        "    setTimeout(() => {",
+        "      reject(new Error(\"タイムアウトしました\"));",
+        "    }, ms);",
+        "  });",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "timeoutAfter が待つ時間の上限を受け取ります。",
+          "focus": [6]
+        },
+        {
+          "say": "タイマーが動いたら失敗にします。",
+          "part": {
+            "line": 9,
+            "text": "reject"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compete",
+      "kind": "code",
+      "title": "取り寄せと時間切れを並べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-race-20261209",
+          "quote": "In other words, it fulfills if the first promise to settle is fulfilled, and rejects if the first promise to settle is rejected."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "If rejectFunc is called first, the promise instantly becomes rejected."
+        }
+      ],
+      "code": [
+        "function pickupBy(job: () => Promise<string>, ms: number) {",
+        "  return Promise.race([job(), timeoutAfter(ms)]);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "取り寄せの手続きは job です。",
+          "part": {
+            "line": 1,
+            "text": "job()"
+          },
+          "figure": {
+            "show": ["n0"],
+            "pulse": ["n0"]
+          }
+        },
+        {
+          "say": "同じ行で、時間切れの約束も作ります。",
+          "part": {
+            "line": 1,
+            "text": "timeoutAfter(ms)"
+          },
+          "figure": {
+            "show": ["n1"],
+            "pulse": ["n1"]
+          }
+        },
+        {
+          "say": "先に届くのが取り寄せ票なら、その票が返ります。",
+          "focus": [1],
+          "figure": {
+            "show": ["n2"],
+            "pulse": ["n2"],
+            "tag": {
+              "n2": "取り寄せ票"
+            }
+          }
+        },
+        {
+          "say": "時間切れが先なら、約束の結果は失敗です。",
+          "focus": [1],
+          "figure": {
+            "show": ["n2"],
+            "pulse": ["n2"],
+            "tag": {
+              "n2": "時間切れ"
+            }
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "timed"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "返事が時間切れより遅いとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-race-20261209",
+          "quote": "In other words, it fulfills if the first promise to settle is fulfilled, and rejects if the first promise to settle is rejected."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "If rejectFunc is called first, the promise instantly becomes rejected."
+        },
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "A non-negative integer indicating how long the timer should wait before the specified function or code is executed, in milliseconds."
+        }
+      ],
+      "code": [
+        "await pickupBy(() => pickupAfter(600), 300);",
+        "// A: 約〇・三秒で時間切れになる",
+        "// B: 約〇・六秒で取り寄せ票が届く",
+        "// C: 約〇・六秒で時間切れになる"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "六百ミリ秒かかる取り寄せを待つと、どうなるでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "返事が時間切れより遅いときの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-race-20261209",
+          "quote": "In other words, it fulfills if the first promise to settle is fulfilled, and rejects if the first promise to settle is rejected."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "If rejectFunc is called first, the promise instantly becomes rejected."
+        },
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "A non-negative integer indicating how long the timer should wait before the specified function or code is executed, in milliseconds."
+        }
+      ],
+      "code": [
+        "await pickupBy(() => pickupAfter(600), 300);",
+        "// A: 約〇・三秒で時間切れになる",
+        "// B: 約〇・六秒で取り寄せ票が届く",
+        "// C: 約〇・六秒で時間切れになる"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [1],
+          "part": {
+            "line": 1,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は時間切れの約束が先に失敗するためです。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B の取り寄せ票は、時間切れのあとに用意されます。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C のように手続きの終了までは待ちません。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "observe",
+      "kind": "code",
+      "title": "二つの待ち時間を試す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-race-20261209",
+          "quote": "In other words, it fulfills if the first promise to settle is fulfilled, and rejects if the first promise to settle is rejected."
+        },
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "A non-negative integer indicating how long the timer should wait before the specified function or code is executed, in milliseconds."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the promise is rejected, the await expression throws the rejected value."
+        }
+      ],
+      "code": [
+        "const fastStart = Date.now();",
+        "console.log(await pickupBy(() => pickupAfter(0), 300)); // 取り寄せ票21",
+        "console.log(Date.now() - fastStart); // 300 ミリ秒より前",
+        "",
+        "const slowStart = Date.now();",
+        "try {",
+        "  await pickupBy(() => pickupAfter(600), 300);",
+        "} catch (error) {",
+        "  if (error instanceof Error) console.log(error.message);",
+        "  console.log(Date.now() - slowStart); // 約 0.3 秒",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "先に返事が来たときは、取り寄せ票を受けます。",
+          "focus": [1]
+        },
+        {
+          "say": "遅い取り寄せなら、時間切れの理由を受けます。",
+          "focus": [8]
+        },
+        {
+          "say": "この例では、約〇・三秒で失敗を受けます。",
+          "focus": [9]
+        }
+      ]
+    },
+    {
+      "id": "timer-note",
+      "kind": "code",
+      "title": "先に決まっても残る処理",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-race-20261209",
+          "quote": "Settling the returned promise does not cancel the losing operations or unsubscribe the handlers attached to their promises."
+        },
+        {
+          "ref": "SRC-mdn-api-window-clear-timeout-20261209",
+          "quote": "The clearTimeout() method of the Window interface cancels a timeout previously established by calling Window.setTimeout()."
+        }
+      ],
+      "code": [
+        "function pickupBy(job: () => Promise<string>, ms: number) {",
+        "  return Promise.race([job(), timeoutAfter(ms)]);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "先に返事が来ても、残ったタイマーは動きます。",
+          "part": {
+            "line": 1,
+            "text": "timeoutAfter(ms)"
+          }
+        },
+        {
+          "say": "タイマーを止める道具には clearTimeout があります。",
+          "part": {
+            "line": 1,
+            "text": "Promise.race"
+          }
+        }
+      ],
+      "role": "note"
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`try { … } catch { return undefined; }` の中で、通信の失敗 (`TypeError`)、`!res.ok`、JSON として読めない (`SyntaxError`) の 3 つを、すべて `undefined` として返せる。",
+    "stuck": "fetch が成功したら、本文を読むところでは失敗しないと思ってしまう。",
+    "points": [
+      "問い合わせから本文の読み取りまでを try で囲み、失敗したときは undefined を返します。"
+    ],
+    "leaveOut": ["失敗時の再試行"]
+  },
+  "summary": [
+    "通信、返事の番号、本文の読み取りで失敗することがあります。",
+    "三つの失敗を同じ catch で受けます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "蔵書の問い合わせ",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "取れなかった印",
+          "icon": "repeat",
+          "at": [1, 2]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "図書室でしたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        }
+      ],
+      "beats": [
+        {
+          "say": "図書室のサイトに本の情報を問い合わせます。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "どの理由で取れなくても、画面では取れなかったと扱いたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "失敗の原因がいくつあっても、結果を一つにまとめるにはどう書きますか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "kind": "code",
+      "title": "実行の準備",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-fetch-20261208",
+          "quote": "The promise resolves to the Response object representing the response to your request."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "code": [
+        "globalThis.fetch = async (input): Promise<Response> => {",
+        "  const path = String(input).split(\"/\").at(-1);",
+        "  if (path === \"offline\") throw new TypeError();",
+        "  if (path === \"missing\") return new Response(\"無し\", { status: 404 });",
+        "  if (path === \"broken\") return new Response(\"JSON ではない\");",
+        "  return new Response(JSON.stringify({ title: \"月の本\" }));",
+        "};",
+        "const base = \"https://library.example\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室の返事は、この例の冒頭で用意します。",
+          "focus": [0]
+        }
+      ]
+    },
+    {
+      "id": "one-catch",
+      "kind": "motion",
+      "title": "失敗が集まる場所",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-ok-20261208",
+          "quote": "The ok read-only property of the Response interface contains a Boolean stating whether the response was successful (status in the range 200-299) or not."
+        },
+        {
+          "ref": "SRC-mdn-api-response-json-20261209",
+          "quote": "The response body cannot be parsed as JSON."
+        },
+        {
+          "ref": "SRC-mdn-api-using-fetch-20261209",
+          "quote": "The promise returned by fetch() will reject on some errors, such as a network error or a bad scheme."
+        }
+      ],
+      "motion": "local:one-catch",
+      "beats": [
+        {
+          "say": "本を問い合わせる fetch の行を、try で囲みます。"
+        },
+        {
+          "say": "通信の失敗は、fetch を待つ行で起こります。"
+        },
+        {
+          "say": "四百四の返事は、ok を調べてから失敗にします。"
+        },
+        {
+          "say": "壊れた本文では、json を待つ行で失敗します。"
+        },
+        {
+          "say": "どの失敗も catch に入り、undefined を返します。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "壊れた本文が届いたとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-json-20261209",
+          "quote": "The response body cannot be parsed as JSON."
+        },
+        {
+          "ref": "SRC-mdn-api-response-text-20261209",
+          "quote": "It returns a promise that resolves with a String."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "code": [
+        "const data: unknown = await res.json();",
+        "// A: 返事の番号を返す",
+        "// B: 本文の文字列を返す",
+        "// C: undefined を返す"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "返事が二百でも、本文が JSON でなければ何を返しますか。",
+          "type": [1, 2, 3]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "答えを確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-json-20261209",
+          "quote": "The response body cannot be parsed as JSON."
+        },
+        {
+          "ref": "SRC-mdn-api-response-text-20261209",
+          "quote": "It returns a promise that resolves with a String."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "code": [
+        "const data: unknown = await res.json();",
+        "// A: 返事の番号を返す",
+        "// B: 本文の文字列を返す",
+        "// C: undefined を返す"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [3],
+          "part": {
+            "line": 3,
+            "text": "C:"
+          }
+        },
+        {
+          "say": "A の番号は、ここで返していません。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、本文を文字列で取り出す場合の値です。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、本文が読めず catch に進んだ結果です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "observe-failures",
+      "kind": "code",
+      "title": "原因を調べたときの二つの失敗",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-fetch-20261208",
+          "quote": "TypeError"
+        },
+        {
+          "ref": "SRC-mdn-api-fetch-20261208",
+          "quote": "There is a network error (for example, because the device does not have connectivity)."
+        },
+        {
+          "ref": "SRC-mdn-api-response-json-20261209",
+          "quote": "SyntaxError\nThe response body cannot be parsed as JSON."
+        }
+      ],
+      "code": ["console.log(error.name);"],
+      "show": true,
+      "beats": [
+        {
+          "say": "通信の失敗を用意した例では、TypeError が出ます。",
+          "focus": [0],
+          "row": [0]
+        },
+        {
+          "say": "JSON として読めない本文では、SyntaxError が出ます。",
+          "focus": [0],
+          "row": [1]
+        }
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "通信の失敗",
+            "result": "TypeError"
+          },
+          {
+            "call": "JSON でない本文",
+            "result": "SyntaxError"
+          }
+        ]
+      }
+    },
+    {
+      "id": "same-result",
+      "kind": "code",
+      "title": "理由が違っても同じ値で扱う",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "The await operator is used to wait for a Promise and get its fulfillment value."
+        }
+      ],
+      "code": [
+        "async function readBookOrNothing(url: string): Promise<unknown> {",
+        "  try {",
+        "    const res = await fetch(url);",
+        "    if (!res.ok) throw new Error(`HTTP ${res.status}`);",
+        "    const data: unknown = await res.json();",
+        "    return data;",
+        "  } catch {",
+        "    return undefined;",
+        "  }",
+        "}",
+        "for (const path of [\"offline\", \"missing\", \"broken\", \"moon\"]) {",
+        "  const value = await readBookOrNothing(base + \"/books/\" + path);",
+        "  console.log(path, value);",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "今度は、さきほどの関数を四つの例で呼び出します。",
+          "focus": [10]
+        },
+        {
+          "say": "通信と四百四と本文の失敗は、どれも undefined です。",
+          "focus": [12],
+          "row": [0]
+        },
+        {
+          "say": "成功したときは、本文を読み取った値を受け取れます。",
+          "focus": [12],
+          "row": [1]
+        }
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "取れなかった 3 件",
+            "result": "undefined"
+          },
+          {
+            "call": "月の本",
+            "result": "取得成功"
+          }
+        ]
+      }
+    }
+  ]
+}

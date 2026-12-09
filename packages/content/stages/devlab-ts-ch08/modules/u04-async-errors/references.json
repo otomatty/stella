@@ -1,9 +1,189 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch08/u04-async-errors@5",
-  "contentHash": "7036cd9e3b7dedcc833819321e9f343f883b326acd73a0aea78633c8cc8fe4d0",
+  "unitId": "devlab-ts-ch08/u04-async-errors@9",
+  "contentHash": "95b8eec7859707da9c8cb537674c71f88e289de51977eb83395fe14ca29c34a7",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-throw-and-catch/t1-return-await/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-asynchronous-await",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-async-function-20261209",
+        "SRC-mdn-js-error-message-20261204"
+      ],
+      "usedFor": "待ってから返す場合と、そのまま返す場合に失敗が届く場所を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-throw-and-catch/t2-outcome/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-asynchronous-async",
+        "SRC-mdn-js-async-function-20261209",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-mdn-js-error-message-20261204"
+      ],
+      "usedFor": "async 関数が返す値、エラーの文の読み取りと、条件による型の絞り込みを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-throw-and-catch/t3-throw-in-async/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-async-function-20261209",
+        "SRC-mdn-js-error-cause-20261204",
+        "SRC-mdn-js-number-20261119",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-typescriptbook-asynchronous-await",
+        "SRC-mdn-js-instanceof-20261204"
+      ],
+      "usedFor": "async 内で投げた例外と await、不正な冊数の検査、Error.cause による包み直しを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-retry/t1-retry/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-typescriptbook-asynchronous-await",
+        "SRC-mdn-js-async-function-20261209",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-js-return-20261209"
+      ],
+      "usedFor": "await の失敗、catch、return による終了、任意の値の throw と async 関数の失敗を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-retry/t2-pause-should-retry/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-api-window-set-timeout-20261209",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-js-promise-constructor-20261209",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-async-function-20261209"
+      ],
+      "usedFor": "タイマーで待つ約束、失敗の判定、await と catch による制御を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-many-failures/t1-collect-failures/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-promise-all-settled-20261209",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-js-async-function-20261209",
+        "SRC-mdn-js-error-message-20261204"
+      ],
+      "usedFor": "一件ずつの await と catch、全件の結果の並びと status・value・reason を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-many-failures/t2-finally/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-js-promise-constructor-20261209",
+        "SRC-mdn-api-window-set-timeout-20261209",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-js-async-function-20261209"
+      ],
+      "usedFor": "try と finally の実行順、return の前の後始末、成功と失敗を await したときの動きを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-many-failures/t3-timeout-race/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-promise-race-20261209",
+        "SRC-mdn-api-window-set-timeout-20261209",
+        "SRC-mdn-js-promise-constructor-20261209",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-api-window-clear-timeout-20261209"
+      ],
+      "usedFor": "タイマーと約束の失敗、Promise.race の先着結果と残る処理、clearTimeout の用途を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-throw-and-catch/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-asynchronous-await",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-async-function-20261209",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-mdn-js-error-cause-20261204"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-retry/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-await-20261209",
+        "SRC-typescriptbook-asynchronous-await",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-js-async-function-20261209",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-api-window-set-timeout-20261209",
+        "SRC-mdn-js-promise-constructor-20261209",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-mdn-js-error-message-20261204"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-many-failures/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-promise-all-settled-20261209",
+        "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-js-promise-constructor-20261209",
+        "SRC-mdn-api-window-set-timeout-20261209",
+        "SRC-mdn-js-promise-race-20261209"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q04/README.md",
       "environmentRef": "ts-test-02@1",

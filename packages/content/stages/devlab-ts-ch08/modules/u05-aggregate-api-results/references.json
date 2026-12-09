@@ -1,9 +1,164 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch08/u05-aggregate-api-results@5",
-  "contentHash": "ffd5f0817c5800773d7212170d3a0510f6c844248c41ee42d7b54a66b9e10bf6",
+  "unitId": "devlab-ts-ch08/u05-aggregate-api-results@8",
+  "contentHash": "4209da98da0cf09255f9527b3f0ac7e1deb1e10caea4a5a3d94bafb361cf3b5d",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-shape/t1-shape-one/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-asynchronous-await",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-mdn-js-for-of-20261209",
+        "SRC-mdn-js-return-20261209"
+      ],
+      "usedFor": "await で受け取った配列の件数と題名を読み、番号を比較する処理を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-shape/t2-at-once/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-asynchronous-promise",
+        "SRC-typescriptbook-asynchronous-await",
+        "SRC-mdn-js-destructuring-20261204",
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-js-date",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-api-window-set-timeout-20261209",
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-mdn-js-promise-all-20261209",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-js-for-of-20261209"
+      ],
+      "usedFor": "複数の取得がそろう条件、結果の順序、分割代入と件数の合計を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-partial/t1-failure-policy/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-promise-all-20261209",
+        "SRC-mdn-js-promise-all-settled-20261209",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "全体の拒否を受ける try と catch、全件の結果から成功した値を選ぶ処理を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-partial/t2-by-position/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-promise-all-settled-20261209",
+        "SRC-mdn-js-array-entries-20261204",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+        "SRC-mdn-js-continue-20261204",
+        "SRC-mdn-js-array-length-20261204"
+      ],
+      "usedFor": "全件の結果の順序、添字による参照と未定義の確認、位置ごとの組み合わせを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-compose/t1-two-stage/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-asynchronous-await",
+        "SRC-mdn-js-promise-all-20261209",
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-mdn-api-window-set-timeout-20261209",
+        "SRC-mdn-js-date",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-js-for-of-20261209",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "前段の await と、配列から作る次段の同時取得、配列への追加と件数の合計を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-compose/t2-per-id/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-promise-all-20261209",
+        "SRC-mdn-js-promise-all-settled-20261209",
+        "SRC-mdn-js-destructuring-20261204",
+        "SRC-mdn-js-array-length-20261204",
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-mdn-js-for-of-20261209",
+        "SRC-mdn-js-continue-20261204",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "番号内での同時取得、外側での拒否と成功の扱い、貸出の一覧への追加を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-compose/t3-in-order-batches/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-js-array-slice-20261203",
+        "SRC-mdn-js-continue-20261204",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-js-promise-all-20261209",
+        "SRC-typescriptbook-asynchronous-await",
+        "SRC-mdn-js-date",
+        "SRC-mdn-api-window-set-timeout-20261209",
+        "SRC-mdn-js-throw-20261201",
+        "SRC-mdn-js-for-20261204",
+        "SRC-typescriptbook-asynchronous-async"
+      ],
+      "usedFor": "順に試すときの return と continue、slice による区切りと区切り内の同時取得を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-shape/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-asynchronous-await",
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-mdn-js-promise-all-20261209"
+      ],
+      "usedFor": "教材独自の知識問題。正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-partial/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-promise-all-settled-20261209",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-array-entries-20261204",
+        "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess"
+      ],
+      "usedFor": "教材独自の知識問題。正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-compose/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-asynchronous-await",
+        "SRC-mdn-js-array-map-20261203",
+        "SRC-mdn-js-promise-all-20261209",
+        "SRC-mdn-js-promise-all-settled-20261209",
+        "SRC-mdn-js-array-slice-20261203"
+      ],
+      "usedFor": "教材独自の知識問題。正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q05/README.md",
       "environmentRef": "ts-test-02@1",

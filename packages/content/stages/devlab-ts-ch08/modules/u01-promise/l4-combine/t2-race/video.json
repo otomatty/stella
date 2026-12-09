@@ -1,0 +1,213 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`Promise.race([branchA, branchB])` で、先に返事をしたほうの `\"分館 B\"` を受け取れる。先に失敗したものがあれば、その失敗が結果になる。",
+    "stuck": "配列の先頭が使われる、または最初に成功したほうが使われると思いやすい。",
+    "points": ["Promise.race は、いちばん早く決まった約束の成功か失敗を受け取ります。"],
+    "leaveOut": ["残りの問い合わせを取り消す方法"]
+  },
+  "summary": ["最初に決まった結果が届きます。", "失敗が先なら失敗が結果になります。"],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "同じ本を照会",
+          "icon": "search",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "先に来た返事",
+          "icon": "file",
+          "at": [2, 1]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "先に来た返事",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-race-20261209",
+          "quote": "This returned promise settles with the eventual state of the first promise that settles."
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "2 つの分館に同じ本を問い合わせ、先に返事をくれたほうの答えを使いたい。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "最初に決まった結果だけを使うには、どう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        }
+      ]
+    },
+    {
+      "id": "first-reply",
+      "kind": "motion",
+      "title": "先に着いた返事を受け取る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-race-20261209",
+          "quote": "This returned promise settles with the eventual state of the first promise that settles."
+        }
+      ],
+      "motion": "local:first-reply",
+      "beats": [
+        {
+          "say": "二つの分館への問い合わせを、ここで始めます。"
+        },
+        {
+          "say": "分館 A は、約 0.6 秒で答えます。"
+        },
+        {
+          "say": "分館 B は、約 0.3 秒で先に答えます。"
+        },
+        {
+          "say": "約 0.3 秒の時点で、分館 B の返事が使えます。"
+        },
+        {
+          "say": "先に決まったほうを使うには、Promise.race と書きます。",
+          "term": {
+            "text": "Promise.race",
+            "ruby": "プロミスレース",
+            "note": "先に決まる結果を使う"
+          }
+        }
+      ]
+    },
+    {
+      "id": "first-branch-quiz",
+      "kind": "code",
+      "title": "最初の返事の分館",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-race-20261209",
+          "quote": "This returned promise settles with the eventual state of the first promise that settles."
+        }
+      ],
+      "code": [
+        "const started = Date.now();",
+        "const branchA = replyFrom(\"分館 A\", 600);",
+        "const branchB = replyFrom(\"分館 B\", 300);",
+        "Promise.race([branchA, branchB]).then((branch) => {",
+        "  console.log(branch, Date.now() - started);",
+        "  // 分館 B、約 0.3 秒",
+        "});",
+        "// A: 分館 A の返事",
+        "// B: 分館 B の返事",
+        "// C: 両方の分館の返事"
+      ],
+      "show": [0, 1, 2, 3, 4, 6],
+      "beats": [
+        {
+          "say": "この例では、どの返事を使えるでしょうか。",
+          "type": [7, 8, 9]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "first-branch-answer",
+      "kind": "code",
+      "title": "最初の返事の分館の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-race-20261209",
+          "quote": "This returned promise settles with the eventual state of the first promise that settles."
+        }
+      ],
+      "code": [
+        "const started = Date.now();",
+        "const branchA = replyFrom(\"分館 A\", 600);",
+        "const branchB = replyFrom(\"分館 B\", 300);",
+        "Promise.race([branchA, branchB]).then((branch) => {",
+        "  console.log(branch, Date.now() - started);",
+        "  // 分館 B、約 0.3 秒",
+        "});",
+        "// A: 分館 A の返事",
+        "// B: 分館 B の返事",
+        "// C: 両方の分館の返事"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [8],
+          "part": {
+            "line": 8,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A は、配列では先頭ですが、返事は後から着きます。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は、こちらが先に返事をします。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、使う結果は最初の一つです。",
+          "focus": [9],
+          "mark": [
+            {
+              "line": 9,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "first-refusal",
+      "kind": "motion",
+      "title": "失敗の返事が先に着く場合",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-race-20261209",
+          "quote": "In other words, it fulfills if the first promise to settle is fulfilled, and rejects if the first promise to settle is rejected."
+        }
+      ],
+      "motion": "local:first-refusal",
+      "beats": [
+        {
+          "say": "今度は分館 B が、約 0.3 秒で貸出中と答えます。"
+        },
+        {
+          "say": "最初に着いたこの失敗が、結果になります。"
+        },
+        {
+          "say": "約 0.6 秒で分館 A が答えても、結果は変わりません。"
+        },
+        {
+          "say": "呼び出した側は、最初の失敗の理由を受け取ります。"
+        }
+      ]
+    }
+  ]
+}

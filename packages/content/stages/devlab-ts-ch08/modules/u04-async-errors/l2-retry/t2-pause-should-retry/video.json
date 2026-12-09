@@ -1,0 +1,359 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`catch (error) { if (!shouldRetry(error)) { throw error; } lastError = error; if (attempt < max) { await pause(ms); } }` で、やり直す価値のない失敗はすぐ投げられ、やり直す失敗のあとは待つ (最後の失敗のあとは待たない)。2 回失敗する手続きで、約 200 ミリ秒後に 3 回目の値を返せる。",
+    "stuck": "最後の失敗のあとでも待ったり、本がないときにも通信の失敗と同じように繰り返したりする。",
+    "points": ["やり直す価値のある失敗だけを、次の試行があるときに少し待ってからやり直します。"],
+    "leaveOut": ["待ち時間を段階的に変える方法"]
+  },
+  "summary": ["やり直せる失敗かを先に確かめます。", "待つのは次の試行が残っているときです。"],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "通信が途切れる",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "本がない",
+          "icon": "check",
+          "at": [1, 2]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "branch": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "失敗の種類",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "そのまま投げる",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "次の手続き",
+          "icon": "result",
+          "at": [1, 3]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "取り寄せをやり直す条件",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "beats": [
+        {
+          "say": "通信が途切れた失敗は、少し待ってからやり直したいと思います。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "本がないときは、同じ手続きを繰り返さず、すぐ知らせたいと思います。",
+          "show": ["n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "待つか、すぐ知らせるかを決めるには、どう書けばよいでしょうか。",
+          "show": ["n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "kind": "motion",
+      "title": "待つ場所と次の手続き",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "A non-negative integer indicating how long the timer should wait before the specified function or code is executed, in milliseconds."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If a Promise is passed to an await expression, it waits for the Promise to be fulfilled and returns the fulfilled value."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "motion": "local:pickup-timeline",
+      "beats": [
+        {
+          "say": "job は一回分の取り寄せの手続きです。"
+        },
+        {
+          "say": "一回目の通信の失敗のあと、百ミリ秒待ちます。"
+        },
+        {
+          "say": "二回目の失敗のあとも、同じだけ待ちます。"
+        },
+        {
+          "say": "三回目で取り寄せ票が返ります。"
+        },
+        {
+          "say": "三回目も失敗なら、もう待たずに終わります。"
+        }
+      ]
+    },
+    {
+      "id": "pause",
+      "kind": "code",
+      "title": "待つ時間だけの約束",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "The setTimeout() function is commonly used to call a function that is executed just once, after a delay."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "If resolveFunc is called first, the value passed will be resolved."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If a Promise is passed to an await expression, it waits for the Promise to be fulfilled and returns the fulfilled value."
+        }
+      ],
+      "code": [
+        "function pause(ms: number): Promise<void> {",
+        "  return new Promise((resolve) => setTimeout(resolve, ms));",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "pause はタイマーが動いたときに終わります。",
+          "part": {
+            "line": 1,
+            "text": "setTimeout"
+          }
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "kind": "code",
+      "title": "失敗の種類と残りの回数で分ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-instanceof-20261204",
+          "quote": "The instanceof operator tests to see if the prototype property of a constructor appears anywhere in the prototype chain of an object."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "The message data property of an Error instance is a human-readable description of the error."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。"
+        }
+      ],
+      "code": [
+        "    } catch (error) {",
+        "      if (!shouldRetry(error)) throw error;",
+        "      lastError = error;",
+        "      if (attempt < max) await pause(ms);",
+        "    }"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "先に、やり直してよい失敗かを確かめます。",
+          "focus": [1],
+          "figure": {
+            "show": ["n0"],
+            "pulse": ["n0"]
+          }
+        },
+        {
+          "say": "本がなければ、その場で元の失敗を投げます。",
+          "focus": [1],
+          "figure": {
+            "show": ["n1"],
+            "pulse": ["n1"]
+          }
+        },
+        {
+          "say": "通信の失敗なら、次があるときだけ待ちます。",
+          "focus": [3],
+          "figure": {
+            "show": ["n2"],
+            "pulse": ["n2"]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "branch"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "やり直しても本がないとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。"
+        },
+        {
+          "ref": "SRC-mdn-js-async-function-20261209",
+          "quote": "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function, or rejected with an exception uncaught within the async function."
+        }
+      ],
+      "code": [
+        "await requestPickup(pickupDesk(true), 3, 100);",
+        "// A: その場で元の失敗を知らせる",
+        "// B: 少し待って同じ手続きを試す",
+        "// C: 待たずに同じ手続きを試す"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "本がありませんという失敗のあとは、どうなるでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "やり直しても本がないときの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。"
+        },
+        {
+          "ref": "SRC-mdn-js-async-function-20261209",
+          "quote": "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function, or rejected with an exception uncaught within the async function."
+        }
+      ],
+      "code": [
+        "await requestPickup(pickupDesk(true), 3, 100);",
+        "// A: その場で元の失敗を知らせる",
+        "// B: 少し待って同じ手続きを試す",
+        "// C: 待たずに同じ手続きを試す"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [1],
+          "part": {
+            "line": 1,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A はやり直しても本が見つからないからです。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は通信が途切れて次の試行がある場合です。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C のようにすぐ呼び直す処理も通りません。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "measure",
+      "kind": "code",
+      "title": "待つ時間を記録する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "A non-negative integer indicating how long the timer should wait before the specified function or code is executed, in milliseconds."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If a Promise is passed to an await expression, it waits for the Promise to be fulfilled and returns the fulfilled value."
+        },
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "現在の時刻に対応する数値、すなわち UTC の 1970 年 1 月 1 日 00:00:00 からのミリ秒数を表す数値を返します。うるう秒は無視します。"
+        }
+      ],
+      "code": [
+        "const started = Date.now();",
+        "const ticket = await requestPickup(pickupDesk(), 3, 100);",
+        "console.log(ticket, Date.now() - started); // 取り寄せ票21、約 200 ミリ秒"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "二度の待ちを含め、約〇・二秒で票が返ります。",
+          "focus": [2]
+        }
+      ]
+    }
+  ]
+}

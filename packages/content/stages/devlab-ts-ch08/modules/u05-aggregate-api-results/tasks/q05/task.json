@@ -22,87 +22,108 @@
   "problems": [
     {
       "id": "q05-01-user-with-posts",
-      "title": "getUser と getPosts を同時に呼び、{ user, posts } を返す"
+      "title": "getUser と getPosts を同時に呼び、{ user, posts } を返す",
+      "after": "5-1-2"
     },
     {
       "id": "q05-02-post-count",
-      "title": "ユーザーの投稿の数を返す"
+      "title": "ユーザーの投稿の数を返す",
+      "after": "5-1-1"
     },
     {
       "id": "q05-03-post-titles",
-      "title": "ユーザーの投稿のタイトルの配列を返す"
+      "title": "ユーザーの投稿のタイトルの配列を返す",
+      "after": "5-1-1"
     },
     {
       "id": "q05-04-names-of",
-      "title": "ids のユーザーを同時に取得し、名前の配列を返す"
+      "title": "ids のユーザーを同時に取得し、名前の配列を返す",
+      "after": "5-1-2"
     },
     {
       "id": "q05-05-total-posts",
-      "title": "ids のユーザーの投稿を同時に取得し、投稿の数の合計を返す"
+      "title": "ids のユーザーの投稿を同時に取得し、投稿の数の合計を返す",
+      "after": "5-1-2"
     },
     {
       "id": "q05-06-loaded-users",
-      "title": "ids のユーザーを同時に取得し、取得できたユーザーだけの配列を返す"
+      "title": "ids のユーザーを同時に取得し、取得できたユーザーだけの配列を返す",
+      "after": "5-2-1"
     },
     {
       "id": "q05-07-missing-ids",
-      "title": "ids のユーザーを同時に取得し、取得できなかった id の配列を返す"
+      "title": "ids のユーザーを同時に取得し、取得できなかった id の配列を返す",
+      "after": "5-2-2"
     },
     {
       "id": "q05-08-user-summary",
-      "title": "ユーザーと投稿を同時に取得し、\"山田\" の形の文字列を返す"
+      "title": "ユーザーと投稿を同時に取得し、\"山田\" の形の文字列を返す",
+      "after": "5-1-2"
     },
     {
       "id": "q05-09-comment-count",
-      "title": "投稿のコメントの数を返す"
+      "title": "投稿のコメントの数を返す",
+      "after": "5-1-1"
     },
     {
       "id": "q05-10-comments-of-user",
-      "title": "ユーザーの投稿を取得してから、それぞれの投稿のコメントを同時に取得し、コメントの text を1つの配列にまとめて返す"
+      "title": "ユーザーの投稿を取得してから、それぞれの投稿のコメントを同時に取得し、コメントの text を1つの配列にまとめて返す",
+      "after": "5-3-1"
     },
     {
       "id": "q05-11-latest-post-title",
-      "title": "ユーザーの投稿のうち、id がいちばん大きいもののタイトルを返す"
+      "title": "ユーザーの投稿のうち、id がいちばん大きいもののタイトルを返す",
+      "after": "5-1-1"
     },
     {
       "id": "q05-12-post-counts-by-id",
-      "title": "ids の投稿を同時に取得し、{ id: 投稿の数 } のオブジェクトを返す"
+      "title": "ids の投稿を同時に取得し、{ id: 投稿の数 } のオブジェクトを返す",
+      "after": "5-2-2"
     },
     {
       "id": "q05-13-profile-or-null",
-      "title": "userWithPosts と同じ { user, posts } を返す"
+      "title": "userWithPosts と同じ { user, posts } を返す",
+      "after": "5-2-1"
     },
     {
       "id": "q05-14-dashboard",
-      "title": "ids のユーザーと投稿をすべて同時に取得し、ユーザーを取得できた人だけ { name, postCount } の配列にする"
+      "title": "ids のユーザーと投稿をすべて同時に取得し、ユーザーを取得できた人だけ { name, postCount } の配列にする",
+      "after": "5-2-2"
     },
     {
       "id": "q05-15-most-active",
-      "title": "ids のユーザーと投稿を同時に取得し、投稿がいちばん多い人の名前を返す"
+      "title": "ids のユーザーと投稿を同時に取得し、投稿がいちばん多い人の名前を返す",
+      "after": "5-3-2"
     },
     {
       "id": "q05-16-posts-with-author",
-      "title": "ids のユーザーと投稿を同時に取得し、すべての投稿を { title, author: 書いた人の名前 } の配列にする"
+      "title": "ids のユーザーと投稿を同時に取得し、すべての投稿を { title, author: 書いた人の名前 } の配列にする",
+      "after": "5-3-2"
     },
     {
       "id": "q05-17-search-posts",
-      "title": "ids の投稿を同時に取得し、タイトルに keyword を含む投稿のタイトルの配列を返す"
+      "title": "ids の投稿を同時に取得し、タイトルに keyword を含む投稿のタイトルの配列を返す",
+      "after": "5-2-1"
     },
     {
       "id": "q05-18-comment-total",
-      "title": "ユーザーの投稿を取得してから、それぞれの投稿のコメントを同時に取得し、コメントの数の合計を返す"
+      "title": "ユーザーの投稿を取得してから、それぞれの投稿のコメントを同時に取得し、コメントの数の合計を返す",
+      "after": "5-3-1"
     },
     {
       "id": "q05-19-first-available-name",
-      "title": "ids のユーザーを順番に1人ずつ取得し、最初に取得できた人の名前を返す"
+      "title": "ids のユーザーを順番に1人ずつ取得し、最初に取得できた人の名前を返す",
+      "after": "5-3-3"
     },
     {
       "id": "q05-20-load-in-batches",
-      "title": "ids を size 人ずつに区切り、区切りの中は同時に、区切りどうしは順番に取得して、名前の配列を返す"
+      "title": "ids を size 人ずつに区切り、区切りの中は同時に、区切りどうしは順番に取得して、名前の配列を返す",
+      "after": "5-3-3"
     },
     {
       "id": "q05-aggregate",
-      "title": "複数のAPIの結果をまとめる（総合問題）"
+      "title": "複数のAPIの結果をまとめる（総合問題）",
+      "after": "5-3-3"
     }
   ],
   "submit": {

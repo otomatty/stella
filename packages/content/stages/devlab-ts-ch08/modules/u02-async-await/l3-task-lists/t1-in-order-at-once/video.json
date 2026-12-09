@@ -1,0 +1,538 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const jobs: (() => Promise<string>)[]` を `for (const job of jobs) { results.push(await job()); }` で 1 つずつ呼び、`[\"a\", \"b\"]` を順に受け取れる。`await Promise.all(jobs.map((job) => job()))` なら全部を一度に動かし、結果の配列を依頼した順に受け取れる。`[startA(), startB()]` と書くと、並べた時点で 2 つとも動き始める。",
+    "stuck": "配列を作るときに関数を呼ぶと、あとで開始順を決められない。",
+    "points": ["手続きは関数のまま並べ、動かしたい時点で一件ずつ、または一度に呼びます。"],
+    "leaveOut": ["手続きが途中で失敗した場合"]
+  },
+  "summary": [
+    "丸かっこを付けず、関数を並べておきます。",
+    "順に動かすなら一周ずつ呼びます。",
+    "一度に動かすなら全部呼んでからまとめて待ちます。"
+  ],
+  "boards": {
+    "started": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "呼び出しの列",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "取り寄せ開始",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "印刷開始",
+          "icon": "result",
+          "at": [1, 3]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    },
+    "ordered": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "依頼用紙の列",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "取り寄せ完了",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "印刷完了",
+          "icon": "result",
+          "at": [1, 3]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    },
+    "all": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "二件とも開始",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "そろうまで待つ",
+          "icon": "repeat",
+          "at": [1, 2]
+        },
+        {
+          "id": "n2",
+          "label": "依頼順の結果",
+          "icon": "result",
+          "at": [1, 3]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "motion",
+      "title": "依頼を好きな順に窓口へ出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "Sequential composition can also be done more succinctly with async/await:"
+        },
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "We can start operations at the same time and wait for them all to finish like this:"
+        }
+      ],
+      "motion": "local:request-slips",
+      "beats": [
+        {
+          "say": "本の取り寄せと、貸出票の印刷を頼みます。"
+        },
+        {
+          "say": "一つ終わったら、次を頼みたいと思います。"
+        },
+        {
+          "say": "別々の手続きなら、同時に頼みたいときもあります。"
+        },
+        {
+          "say": "まだ動かしていない手続きを、どう並べておけばよいですか。"
+        }
+      ]
+    },
+    {
+      "id": "started-too-soon",
+      "kind": "code",
+      "title": "丸かっこを書くとその場で始まる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "The executor is called synchronously (as soon as the Promise is constructed) with the resolveFunc and rejectFunc functions as arguments."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all accepts an iterable of promises, so if you are using it to run several async functions concurrently, you need to call the async functions and use the returned promises."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        }
+      ],
+      "code": [
+        "const starts: string[] = [];",
+        "const startA = (): Promise<string> =>",
+        "  new Promise((resolve) => {",
+        "    starts.push(\"開始 a\");",
+        "    setTimeout(() => resolve(\"a\"), 300);",
+        "  });",
+        "const startB = (): Promise<string> =>",
+        "  new Promise((resolve) => {",
+        "    starts.push(\"開始 b\");",
+        "    setTimeout(() => resolve(\"b\"), 200);",
+        "  });",
+        "const startedJobs = [startA(), startB()];",
+        "console.log(starts); // [\"開始 a\", \"開始 b\"]",
+        "Promise.all(startedJobs).then(console.log); // [\"a\", \"b\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "startA と startB を、配列に入れる行で呼んでいます。",
+          "focus": [11],
+          "figure": {
+            "show": ["n0"],
+            "pulse": ["n0"]
+          }
+        },
+        {
+          "say": "配列を作った時点で、両方の開始が記録されています。",
+          "focus": [12],
+          "figure": {
+            "show": ["n1"],
+            "pulse": ["n1"],
+            "tag": {
+              "n1": "開始 a"
+            }
+          }
+        },
+        {
+          "say": "最初が終わる前に、次の手続きまで動き始めました。",
+          "focus": [12],
+          "figure": {
+            "show": ["n2"],
+            "pulse": ["n2"],
+            "tag": {
+              "n2": "開始 b"
+            }
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "started"
+      },
+      "reset": true
+    },
+    {
+      "id": "paper",
+      "kind": "motion",
+      "title": "依頼用紙を窓口に出す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "Sequential composition can also be done more succinctly with async/await:"
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all accepts an iterable of promises, so if you are using it to run several async functions concurrently, you need to call the async functions and use the returned promises."
+        }
+      ],
+      "motion": "local:request-slips",
+      "beats": [
+        {
+          "say": "この依頼用紙は、本の取り寄せと貸出票の印刷です。"
+        },
+        {
+          "say": "用紙を二枚並べても、手続きはまだ始まりません。"
+        },
+        {
+          "say": "取り寄せの用紙を窓口に出すと、初めて動き始めます。"
+        }
+      ]
+    },
+    {
+      "id": "in-order",
+      "kind": "code",
+      "title": "関数を並べて、一周ごとに呼ぶ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "Sequential composition can also be done more succinctly with async/await:"
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "Setting length to a value smaller than the current length truncates the array — elements beyond the new length are deleted."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "Using await pauses the execution of its surrounding async function until the promise is settled (that is, fulfilled or rejected)."
+        }
+      ],
+      "code": [
+        "starts.length = 0;",
+        "const jobs: (() => Promise<string>)[] = [startA, startB];",
+        "async function processSlips(): Promise<string[]> {",
+        "  const results: string[] = [];",
+        "  for (const job of jobs) results.push(await job());",
+        "  return results;",
+        "}",
+        "console.log(starts); // []",
+        "processSlips().then(console.log); // [\"a\", \"b\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "前の例の開始記録を空にして、比べ直します。",
+          "focus": [0]
+        },
+        {
+          "say": "依頼用紙に当たるのが、jobs に入れる関数です。",
+          "focus": [1],
+          "figure": {
+            "show": ["n0"],
+            "pulse": ["n0"]
+          }
+        },
+        {
+          "say": "丸かっこを付けずに並べると、開始の記録は空です。",
+          "focus": [7]
+        },
+        {
+          "say": "一周目の丸かっこで、取り寄せの依頼を出します。",
+          "focus": [4],
+          "figure": {
+            "show": ["n1"],
+            "pulse": ["n1"],
+            "tag": {
+              "n1": "a"
+            }
+          }
+        },
+        {
+          "say": "届いてから、貸出票の印刷を頼みます。",
+          "focus": [4],
+          "figure": {
+            "show": ["n2"],
+            "pulse": ["n2"],
+            "tag": {
+              "n2": "b"
+            }
+          }
+        },
+        {
+          "say": "この例では、結果を a、b の順に受け取ります。",
+          "focus": [8]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "ordered"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "手続きが始まる位置",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "Sequential composition can also be done more succinctly with async/await:"
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "The executor is called synchronously (as soon as the Promise is constructed) with the resolveFunc and rejectFunc functions as arguments."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all accepts an iterable of promises, so if you are using it to run several async functions concurrently, you need to call the async functions and use the returned promises."
+        }
+      ],
+      "code": [
+        "const jobs: (() => Promise<string>)[] = [startA, startB];",
+        "async function processSlips(): Promise<string[]> {",
+        "  const results: string[] = [];",
+        "  for (const job of jobs) results.push(await job());",
+        "  return results;",
+        "}",
+        "// A: 関数を配列に入れたとき",
+        "// B: 配列から関数を読んだとき",
+        "// C: 丸かっこで関数を呼んだとき"
+      ],
+      "show": [0, 1, 2, 3, 4, 5],
+      "beats": [
+        {
+          "say": "このコードで、各手続きが始まるのはいつでしょうか。",
+          "type": [6, 7, 8]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "手続きが始まる位置の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "Sequential composition can also be done more succinctly with async/await:"
+        },
+        {
+          "ref": "SRC-mdn-js-promise-constructor-20261209",
+          "quote": "The executor is called synchronously (as soon as the Promise is constructed) with the resolveFunc and rejectFunc functions as arguments."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all accepts an iterable of promises, so if you are using it to run several async functions concurrently, you need to call the async functions and use the returned promises."
+        }
+      ],
+      "code": [
+        "const jobs: (() => Promise<string>)[] = [startA, startB];",
+        "async function processSlips(): Promise<string[]> {",
+        "  const results: string[] = [];",
+        "  for (const job of jobs) results.push(await job());",
+        "  return results;",
+        "}",
+        "// A: 関数を配列に入れたとき",
+        "// B: 配列から関数を読んだとき",
+        "// C: 丸かっこで関数を呼んだとき"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [8],
+          "part": {
+            "line": 8,
+            "text": "C:"
+          }
+        },
+        {
+          "say": "A では、まだ関数を呼んでいません。",
+          "focus": [6],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B では、呼び出す関数を選んだだけです。",
+          "focus": [7],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C で、選んだ関数の手続きが始まります。",
+          "focus": [8],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "at-once",
+      "kind": "code",
+      "title": "全部呼んでから待つ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all accepts an iterable of promises, so if you are using it to run several async functions concurrently, you need to call the async functions and use the returned promises."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "This returned promise fulfills when all of the input's promises fulfill (including when an empty iterable is passed), with an array of the fulfillment values."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        }
+      ],
+      "code": [
+        "async function submitSlipsTogether(): Promise<string[]> {",
+        "  return await Promise.all(jobs.map((job) => job()));",
+        "}",
+        "submitSlipsTogether().then(console.log); // [\"a\", \"b\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "全部の依頼用紙を出すときは、map の中で全部呼びます。",
+          "focus": [1],
+          "figure": {
+            "show": ["n0"],
+            "pulse": ["n0"]
+          }
+        },
+        {
+          "say": "戻ってきた約束を all に渡して、一度に待ちます。",
+          "focus": [1],
+          "figure": {
+            "show": ["n1"],
+            "pulse": ["n1"]
+          }
+        },
+        {
+          "say": "届く順が逆でも、結果の配列には依頼順に入ります。",
+          "focus": [3],
+          "figure": {
+            "show": ["n2"],
+            "pulse": ["n2"]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "all"
+      },
+      "reset": true
+    },
+    {
+      "id": "compare-jobs",
+      "kind": "motion",
+      "title": "順次と同時の待ち時間",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-using-promises-20261209",
+          "quote": "Sequential composition can also be done more succinctly with async/await:"
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "This returned promise fulfills when all of the input's promises fulfill (including when an empty iterable is passed), with an array of the fulfillment values."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        }
+      ],
+      "motion": "local:job-timeline",
+      "beats": [
+        {
+          "say": "先に取り寄せを待ち、その後に印刷する線です。"
+        },
+        {
+          "say": "一度に頼むと、印刷は取り寄せより先に終わります。"
+        },
+        {
+          "say": "全部そろうのは、長いほうの取り寄せが終わる時点です。"
+        },
+        {
+          "say": "順に呼ぶと約五百、同時に呼ぶと約三百ミリ秒です。"
+        }
+      ]
+    }
+  ]
+}
