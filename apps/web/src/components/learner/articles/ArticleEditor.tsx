@@ -279,10 +279,31 @@ function EditorForm({
         </div>
       </div>
 
-      <p className="rounded-md border border-border bg-sunken p-3 text-sm">
-        本文はあなた自身の言葉で書いてください。構成のたたき台や問題の案は Claude のスキルで作れます
-        (スキルの入手方法は準備中です)。
-      </p>
+      <div className="space-y-1 rounded-md border border-border bg-sunken p-3 text-sm">
+        <p>
+          本文はあなた自身の言葉で書いてください。構成のたたき台や問題の案は、Claude
+          のスキルで作れます。
+        </p>
+        <p className="flex flex-wrap gap-x-4">
+          <a href="/skills/stella-article-outline.zip" download className="text-brand underline">
+            たたき台のスキル (zip)
+          </a>
+          <a href="/skills/stella-article-quiz.zip" download className="text-brand underline">
+            問題の案のスキル (zip)
+          </a>
+        </p>
+        <p>
+          Claude アプリの設定のスキルから zip をアップロードします。
+          <a
+            href="https://support.claude.com/en/articles/12512180-use-skills-in-claude"
+            target="_blank"
+            rel="noreferrer"
+            className="text-brand underline"
+          >
+            Use Skills in Claude
+          </a>
+        </p>
+      </div>
 
       {meta.withdrawnByAdmin && (
         <div role="alert" className="space-y-1 rounded-md border border-danger p-3 text-sm">

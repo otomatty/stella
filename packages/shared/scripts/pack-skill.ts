@@ -2,6 +2,7 @@ import { lstat, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { articleSkillSourceHash } from "./article-skill-source";
+import { articleQuizSkillSourceHash } from "./article-quiz-skill-source";
 import { bookSkillSourceHash } from "./book-skill-source";
 import { createZip, type ZipEntry } from "./skill-zip";
 
@@ -10,6 +11,7 @@ const defaultName = "stella-book";
 const bundledSkills = new Map([
   ["stella-book", { script: "book", sourceHash: bookSkillSourceHash }],
   ["stella-article", { script: "article", sourceHash: articleSkillSourceHash }],
+  ["stella-article-quiz", { script: "article-quiz", sourceHash: articleQuizSkillSourceHash }],
 ]);
 const nameLimit = 64;
 const descriptionLimit = 200;
