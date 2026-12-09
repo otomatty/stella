@@ -377,8 +377,7 @@
           "say": "開始できるかを返す関数を見ましょう。",
           "part": {
             "line": 1,
-            "text": "canStartGame",
-            "note": "試合を始める"
+            "text": "canStartGame"
           },
           "figure": {
             "show": ["a", "b", "c", "ab", "bc"]
@@ -388,8 +387,7 @@
           "say": "関数と引数の名前は、書く人が決めます。",
           "part": {
             "line": 1,
-            "text": "isSunny",
-            "note": "晴れている"
+            "text": "isSunny"
           },
           "figure": {
             "pulse": ["a"]
@@ -585,8 +583,7 @@
           "say": "晴れでなければ雨として、中止の条件を考えましょう。",
           "part": {
             "line": 1,
-            "text": "shouldCancelGame",
-            "note": "試合を中止する"
+            "text": "shouldCancelGame"
           },
           "figure": {
             "show": ["a", "b", "c", "ab", "bc"]
@@ -657,8 +654,7 @@
           "say": "開始できるかの結果から、中止かを調べましょう。",
           "part": {
             "line": 1,
-            "text": "shouldCancelByStart",
-            "note": "中止するか"
+            "text": "shouldCancelByStart"
           },
           "figure": {
             "show": ["a", "b", "c", "ab", "bc"]
@@ -872,8 +868,7 @@
           "say": "遊園地の乗り物でも考えましょう。",
           "part": {
             "line": 1,
-            "text": "canRide",
-            "note": "乗れるか"
+            "text": "canRide"
           },
           "figure": {
             "show": ["a", "b", "c", "ab", "bc"]

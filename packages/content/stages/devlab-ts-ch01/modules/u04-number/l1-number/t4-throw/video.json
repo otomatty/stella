@@ -396,8 +396,7 @@
           "say": "予約には、一席以上が必要です。",
           "part": {
             "line": 1,
-            "text": "seats",
-            "note": "席数"
+            "text": "seats"
           },
           "figure": {
             "show": ["a", "b", "ab"],

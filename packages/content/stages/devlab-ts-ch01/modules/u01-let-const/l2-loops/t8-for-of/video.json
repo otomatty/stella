@@ -304,8 +304,7 @@
           "say": "取り出した文字には、自分で名前を付けましょう。",
           "part": {
             "line": 1,
-            "text": "c of",
-            "note": "c は文字"
+            "text": "c of"
           },
           "figure": {
             "pulse": ["step"]
@@ -359,8 +358,7 @@
           "say": "文字の数を、最初はゼロにしておきましょう。",
           "part": {
             "line": 1,
-            "text": "count",
-            "note": "個数"
+            "text": "count"
           },
           "figure": {
             "tag": {

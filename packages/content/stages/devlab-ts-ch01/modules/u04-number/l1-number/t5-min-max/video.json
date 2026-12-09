@@ -311,8 +311,7 @@
           "say": "結果を入れる変数の名前は、自分で決めます。",
           "part": {
             "line": 1,
-            "text": "wettest",
-            "note": "雨量の最大"
+            "text": "wettest"
           },
           "figure": {
             "pulse": ["b"]

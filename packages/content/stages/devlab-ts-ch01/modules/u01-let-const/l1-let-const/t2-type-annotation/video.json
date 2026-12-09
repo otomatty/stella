@@ -372,8 +372,7 @@
           "speech": "ナンバーは、数値という意味の英語です。",
           "part": {
             "line": 1,
-            "text": "number",
-            "note": "数値"
+            "text": "number"
           },
           "figure": {
             "tag": {
@@ -729,8 +728,7 @@
           "speech": "ひとつめのナンバーは、かっこの中です。",
           "part": {
             "line": 1,
-            "text": "age: number",
-            "note": "1つめ"
+            "text": "age: number"
           },
           "figure": {
             "pulse": ["ain"]

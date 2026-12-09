@@ -470,8 +470,7 @@
           "say": "空の名札なら、取り出せる文字がありません。",
           "part": {
             "line": 1,
-            "text": "badgeText",
-            "note": "名札の文字"
+            "text": "badgeText"
           },
           "figure": {
             "pulse": ["c"]

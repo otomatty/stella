@@ -479,8 +479,7 @@
           "speech": "アイテムは、品物という意味の英語です。",
           "part": {
             "line": 1,
-            "text": "item",
-            "note": "品物"
+            "text": "item"
           }
         },
         {

@@ -468,8 +468,7 @@
           "speech": "シェアは、分け合うという意味の英語です。",
           "part": {
             "line": 1,
-            "text": "share",
-            "note": "分け合う"
+            "text": "share"
           }
         },
         {
@@ -657,8 +656,7 @@
           "speech": "ハーブは、半分にするという意味の英語です。",
           "part": {
             "line": 1,
-            "text": "halve",
-            "note": "半分にする"
+            "text": "halve"
           }
         },
         {
