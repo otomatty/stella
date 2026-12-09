@@ -1,12 +1,4 @@
-import type {
-  AdminArticleSummary,
-  ArticleImportPreview,
-  ArticleView,
-} from "@stella/shared/articles/article-api";
-import {
-  ARTICLE_PACKAGE_LIMITS,
-  type ArticlePackage,
-} from "@stella/shared/articles/article-package";
+import type { AdminArticleSummary, ArticleView } from "@stella/shared/articles/article-api";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { signAccessToken } from "../lib/auth-jwt.js";
 import { json, mountTestApp, request } from "../testing/route-harness.js";
@@ -17,28 +9,16 @@ import { articlesRoute } from "./articles.js";
 const ROOT = "/api/admin/articles";
 const SECRET = "admin-articles-test-secret";
 
-function sample(): ArticlePackage {
-  return {
-    format: "stella-article",
-    version: 1,
-    id: "a111b03f-0b32-41f0-ac3c-fba07eec5500",
-    title: "資料を整理する",
-    summary: "資料を見つけやすくする手順",
-    keyPoints: ["分類する", "記録する", "検索する"],
-    body: "## 資料の整理\n\n資料を分類して、あとから見つけられるようにします。",
-    tags: ["資料"],
-    questions: Array.from({ length: 4 }, (_, index) => ({
-      id: `q${index + 1}`,
-      kind: "single",
-      prompt: `資料はどこで探しますか (${index + 1})`,
-      options: [
-        { label: "目録", correct: true },
-        { label: "日誌", correct: false },
-      ],
-      explanation: "目録には資料の一覧があります。",
-    })),
-  };
-}
+const questions = Array.from({ length: 4 }, (_, index) => ({
+  id: `q${index + 1}`,
+  kind: "single",
+  prompt: `資料はどこで探しますか (${index + 1})`,
+  options: [
+    { label: "目録", correct: true },
+    { label: "日誌", correct: false },
+  ],
+  explanation: "目録には資料の一覧があります。",
+}));
 
 describe("管理者の記事 API", () => {
   let database: ReturnType<typeof sqliteD1>;
@@ -81,33 +61,29 @@ describe("管理者の記事 API", () => {
     });
   }
 
-  async function createArticle() {
-    const response = await send(`${ROOT}/import`, "POST", sample());
-    expect(response.status).toBe(201);
-    const saved = await json<{ id: string; mode: string }>(response);
-    expect(saved.mode).toBe("create");
-    expect(saved.id).not.toBe(sample().id);
-    return { id: saved.id, path: `${ROOT}/${saved.id}` };
+  /** 受講者が書いた下書きの記事を DB に直接置く。 */
+  function createArticle() {
+    const id = crypto.randomUUID();
+    database.sqlite
+      .prepare(
+        `INSERT INTO articles (id, package_id, title, summary, key_points, body, tags, questions,
+          content_hash, status, author_id, created_by, created_at, updated_at)
+         VALUES (?, ?, '資料を整理する', '資料を見つけやすくする手順', ?, ?, '["資料"]', ?, 'hash',
+          'draft', 'student', 'student', 1, 1)`,
+      )
+      .run(
+        id,
+        crypto.randomUUID(),
+        JSON.stringify(["分類する", "記録する", "検索する"]),
+        "## 資料の整理\n\n資料を分類して、あとから見つけられるようにします。",
+        JSON.stringify(questions),
+      );
+    return { id, path: `${ROOT}/${id}` };
   }
-
-  it("新規の取り込みでは作者が取り込んだ管理者になり、更新では変わらない", async () => {
-    const { id } = await createArticle();
-    const author = () =>
-      (
-        database.sqlite.prepare("SELECT author_id FROM articles WHERE id = ?").get(id) as {
-          author_id: string;
-        }
-      ).author_id;
-    expect(author()).toBe("admin");
-    database.sqlite.prepare("UPDATE articles SET author_id = 'student' WHERE id = ?").run(id);
-    expect((await send(`${ROOT}/import`, "POST", sample())).status).toBe(200);
-    expect(author()).toBe("student");
-  });
 
   it("管理者以外の呼び出しを拒否する", async () => {
     for (const [path, method] of [
       [ROOT, "GET"],
-      [`${ROOT}/import`, "POST"],
       [`${ROOT}/id`, "PATCH"],
       [`${ROOT}/id`, "DELETE"],
     ]) {
@@ -116,106 +92,8 @@ describe("管理者の記事 API", () => {
     }
   });
 
-  it("壊れた JSON、不正な形式、上限を超える UTF-8 のファイルを拒否する", async () => {
-    for (const invalid of ["{", { ...sample(), version: 2 }]) {
-      const response = await send(`${ROOT}/import`, "POST", invalid);
-      expect(response.status).toBe(400);
-      expect(await json(response)).toEqual({
-        error: expect.any(String),
-        errors: [expect.any(String)],
-      });
-    }
-    const tooLarge = "あ".repeat(ARTICLE_PACKAGE_LIMITS.maxBytes / 3 + 1);
-    expect((await send(`${ROOT}/import?dryRun=1`, "POST", tooLarge)).status).toBe(413);
-    expect(await json(await send(ROOT))).toEqual([]);
-  });
-
-  it("確認では書き込まず、更新で公開状態と本文・要点・問題の差分を返す", async () => {
-    const article = sample();
-    const previewPath = `${ROOT}/import?dryRun=1`;
-    expect(await json<ArticleImportPreview>(await send(previewPath, "POST", article))).toEqual({
-      mode: "create",
-      published: false,
-      title: article.title,
-      questionCount: 4,
-      bodyLength: article.body.length,
-      warnings: [expect.any(String)],
-    });
-    expect(await json(await send(ROOT))).toEqual([]);
-
-    const { id, path } = await createArticle();
-    expect(await json(await send(previewPath, "POST", article))).toMatchObject({
-      mode: "update",
-      published: false,
-      changes: {
-        bodyChanged: false,
-        keyPointsChanged: false,
-        addedQuestions: 0,
-        changedQuestions: 0,
-        removedQuestions: 0,
-      },
-    });
-    const { publishedAt } = await json<AdminArticleSummary>(
-      await send(path, "PATCH", { status: "published" }),
-    );
-    const publicPath = `/api/articles/${id}`;
-    const original = await json<ArticleView>(await send(publicPath));
-    const before = await json<AdminArticleSummary[]>(await send(ROOT));
-    article.body += "\n\n分類の手順を追加します。";
-    article.keyPoints[0] = "用途ごとに分類する";
-    article.questions[0].options.reverse();
-    article.questions[1].explanation = "目録を使うと資料を検索できます。";
-    article.questions[2].options[0].correct = false;
-    article.questions[2].options[1].correct = true;
-    article.questions[3].id = "new-question";
-    expect(
-      await json<ArticleImportPreview>(await send(previewPath, "POST", article)),
-    ).toMatchObject({
-      mode: "update",
-      published: true,
-      changes: {
-        bodyChanged: true,
-        keyPointsChanged: true,
-        addedQuestions: 1,
-        changedQuestions: 3,
-        removedQuestions: 1,
-      },
-    });
-    expect(await json(await send(ROOT))).toEqual(before);
-    expect(await json(await send(publicPath))).toEqual(original);
-
-    const response = await send(`${ROOT}/import`, "POST", article);
-    expect(response.status).toBe(200);
-    expect(await json(response)).toEqual({ id, mode: "update" });
-    expect(await json(await send(ROOT))).toMatchObject([
-      {
-        id,
-        packageId: article.id,
-        status: "published",
-        publishedAt,
-        revision: 2,
-        questionCount: 4,
-      },
-    ]);
-    const updated = await json<ArticleView>(await send(publicPath));
-    expect(updated.body).toBe(article.body);
-    expect(updated.contentHash).not.toBe(original.contentHash);
-    const stale = await send(`${publicPath}/quiz`, "POST", { contentHash: original.contentHash });
-    expect(stale.status).toBe(409);
-    expect(
-      database.sqlite
-        .prepare(
-          "SELECT target_id, metadata FROM audit_logs WHERE action = 'article_import' ORDER BY rowid",
-        )
-        .all(),
-    ).toEqual([
-      { target_id: id, metadata: '{"mode":"create","revision":1}' },
-      { target_id: id, metadata: '{"mode":"update","revision":2}' },
-    ]);
-  });
-
   it("最初の公開日時を保ち、状態変更と削除を監査ログに記録する", async () => {
-    const { id, path } = await createArticle();
+    const { id, path } = createArticle();
     expect(await json(await send(ROOT))).toMatchObject([
       {
         id,
@@ -249,7 +127,6 @@ describe("管理者の記事 API", () => {
         .prepare("SELECT action FROM audit_logs WHERE target_id = ? ORDER BY rowid")
         .all(id),
     ).toEqual([
-      { action: "article_import" },
       { action: "article_publish" },
       { action: "article_withdraw" },
       { action: "article_unpublish" },
@@ -259,7 +136,7 @@ describe("管理者の記事 API", () => {
   });
 
   it("記事を公開しても、公開の通知は作らない", async () => {
-    const { path } = await createArticle();
+    const { path } = createArticle();
     const sent = () =>
       database.sqlite
         .prepare("SELECT id FROM notifications WHERE type = 'article_published'")
@@ -274,12 +151,11 @@ describe("管理者の記事 API", () => {
     for (const status of ["withdrawn", "published"]) {
       expect((await send(path, "PATCH", { status })).status).toBe(200);
     }
-    expect((await send(`${ROOT}/import`, "POST", sample())).status).toBe(200);
     expect(sent()).toEqual([]);
   });
 
   it("受講者だけを集計し、記事の削除で進み具合と受験を消す", async () => {
-    const { id, path } = await createArticle();
+    const { id, path } = createArticle();
     // 管理者も他人の記事として解く (作者の閲覧・クイズは記録しないため、作者を外す)。
     database.sqlite.prepare("UPDATE articles SET author_id = NULL WHERE id = ?").run(id);
     const publicPath = `/api/articles/${id}`;

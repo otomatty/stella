@@ -1,6 +1,6 @@
 # 記事
 
-作成日 2026-12-09 / 状態: 段階 A を実装済み (読める範囲の判定、公開時の通知は作らない、未読のバッジ)。段階 B 以降は未実装。今の実装は、管理者だけが書き、受講者に公開する形です ([本と記事の復習クイズ](reading-review.md) の 8 節の段階 1〜4)
+作成日 2026-12-09 / 状態: 段階 A〜C を実装済み。段階 D (報告と見回り) は未実装 ([本と記事の復習クイズ](reading-review.md) の 8 節の段階 1〜4)
 
 ## 1. 位置づけ
 
@@ -116,16 +116,16 @@ AI が書いたかどうかは、サーバーでは判定できません。ス�
 
 ### 4.2 配布するスキル
 
-今のスキル `stella-article` は、本文を整えて取り込み用ファイルを作ります。本文を AI が書くことになるので退役し、次の 2 つに分けます。
+旧スキル `stella-article` は、本文を整えて取り込み用ファイルを作りました。本文を AI が書くことになるので、退役させました (2026-12-09)。代わりに次の 2 つを配ります。
 
 | スキル | 入力 | 出力 | しないこと |
 | --- | --- | --- | --- |
 | ① `stella-article-outline` (たたき台) | テーマ・読者・手元のメモ | 見出しの案、各節で答える問い、想定する読者。各節の本文の位置に `〔ここに書く〕` を置いた Markdown | 本文の文章を書かない。メモの文を言い換えて本文にしない |
 | ② `stella-article-quiz` (問題の案) | 作者が書いた本文 | 問題の JSON (`{"questions": [...]}`)。共通の問題の形 ([reading-review.md](reading-review.md) の 3 節) に従う | 本文に無い事実を問わない。本文を書き換えない |
 
-- ②は、同梱の検査スクリプトで問題の形を確かめてから渡します。今の `article.mjs` の問題の検査を使います。
-- どちらのスキルも、本文に社外秘・個人情報・認証情報が無いかを確かめます。見つけたときは、その箇所を引用せずに伝えて作業を止めます。今の `stella-article` の「守ること」を引き継ぎます。
-- 配布: `bun run skills:pack` で zip を作り、Web の静的ファイルとして出します。エディターに「スキルを入手」のリンクを置き、Claude アプリへの入れ方を案内します。同じ配信元からの読み込みなので、CSP に配信元を足す必要はありません。
+- ②は、同梱の検査スクリプトで問題の形を確かめてから渡します。旧スキルの検査を引き継ぎ、`article-quiz.mjs` で検査します。
+- どちらのスキルも、本文に社外秘・個人情報・認証情報が無いかを確かめます。見つけたときは、その箇所を引用せずに伝えて作業を止めます。旧 `stella-article` の「守ること」を引き継ぎました。
+- 配布: `apps/web/vite-plugins/pack-article-skills.ts` がビルドのたびに zip を作り、`/skills/<名前>.zip` で配ります。Web の静的ファイルとして出します。エディターに「スキルを入手」のリンクを置き、Claude アプリへの入れ方を案内します。同じ配信元からの読み込みなので、CSP に配信元を足す必要はありません。
 - 置き場所: `.claude/skills/stella-article-outline/` と `.claude/skills/stella-article-quiz/`。
 
 ### 4.3 形式の上限
@@ -162,7 +162,7 @@ AI が書いたかどうかは、サーバーでは判定できません。ス�
 | 削除 | ○ | ○ | × |
 | 報告 | × | × | ○ (読める記事だけ) |
 
-- 作者は `articles.author_id` です。編集・削除の API は、作者が本人であることを UPDATE / DELETE の条件で確かめます。今の取り込みは `package_id` の upsert で作者を確かめていないので、この経路は退役します (8.2 節)。
+- 作者は `articles.author_id` です。編集・削除の API は、作者が本人であることを UPDATE / DELETE の条件で確かめます。旧取り込みは `package_id` の upsert で作者を確かめていなかったので、この経路は退役させました (8.2 節)。
 - 作者を消すと、記事も消えます (`author_id` の CASCADE)。ほかの人の進み具合・受験記録・復習カードも CASCADE で消えます。期が終わったら応募者のデータを消す、という受講者の削除の方針に合わせます。
 - 監査ログには、管理者の取り下げ・削除を残します。作者自身の操作は監査ログに残しません (記事の行の日時と `revision` で追えます)。
 
@@ -245,15 +245,15 @@ select coalesce(sum(min(n, 3)), 0) from (
 | 管理者 | `DELETE /api/admin/articles/:id` | 削除します |
 | 管理者 | `PATCH /api/admin/groups/:id` | `allowArticles` を足します。連携のグループでも変更できます |
 
-管理者の `POST /api/admin/articles/import` は、エディターができた段階で退役します。
+管理者の `POST /api/admin/articles/import` は退役させました (2026-12-09)。
 
 ## 9. 段階
 
 | 段階 | 内容 | D1 |
 | --- | --- | --- |
-| A | 読める範囲の判定 (`article-access.ts`) を一覧・画面・クイズ・復習に入れる。通知ベルを止め、未読のバッジを出す | `articles` の列、`article_groups`、`groups.allow_articles` |
-| B | 記事エディターと作者の API。投稿の上限。自分の記事のクイズを記録しない。XP の 1 日 3 本 | なし |
-| C | スキル 2 つと配布。`stella-article` と管理者の取り込みを退役 | なし |
+| A | 読める範囲の判定 (`article-access.ts`) を一覧・画面・クイズ・復習に入れる。通知ベルを止め、未読のバッジを出す。実装済み | `articles` の列、`article_groups`、`groups.allow_articles` |
+| B | 記事エディターと作者の API。投稿の上限。自分の記事のクイズを記録しない。XP の 1 日 3 本。実装済み | なし |
+| C | スキル 2 つと配布。`stella-article` と管理者の取り込みを退役。実装済み | なし |
 | D | 報告と管理画面の見回り | `article_reports` |
 
 段階 A の時点では書くのは管理者だけなので、範囲の判定を先に入れても受講者の見え方は変わりません。段階 B で受講者が書けるようになります。
@@ -274,11 +274,13 @@ select coalesce(sum(min(n, 3)), 0) from (
 - XP の計算。`apps/api/src/lib/skill-map-data.ts`、`packages/shared/src/skill-map/xp.ts`
 - サイドバーのバッジ。`apps/web/src/components/shell/sidebar-nav.ts`、`apps/web/src/components/shell/AppSidebar.tsx`、`apps/web/src/components/shell/AppShell.tsx`
 - 本文の描画。`apps/web/src/components/learner/ExplanationMarkdown.tsx`
-- 今のスキル。`.claude/skills/stella-article/`、`packages/shared/scripts/pack-skill.ts`
+- スキル。`.claude/skills/stella-article-outline/`、`.claude/skills/stella-article-quiz/`、`packages/shared/scripts/pack-skill.ts`
 - D1 の外部キー。[Foreign keys](https://developers.cloudflare.com/d1/sql-api/foreign-keys/)
 - スキルの導入。[Use Skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
 ## 付録 A. 今の実装 (2026-12-08 の仕様)
+
+取り込み (`.stellaarticle.json`) と `stella-article` は 2026-12-09 に退役させました。
 
 見直しを実装するまでの、今の記事の仕様です。[本と記事の復習クイズ](reading-review.md) の 4 節から移しました (2026-12-09)。
 

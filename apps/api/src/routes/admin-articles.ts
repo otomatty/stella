@@ -1,33 +1,13 @@
 import type { AuditAction } from "@stella/shared/admin/audit-actions";
-import type {
-  AdminArticleSummary,
-  ArticleImportPreview,
-  ArticleStatus,
-} from "@stella/shared/articles/article-api";
-import {
-  ARTICLE_PACKAGE_LIMITS,
-  type ArticlePackage,
-  articlePackageWarnings,
-  parseArticlePackageText,
-  summarizeArticlePackage,
-} from "@stella/shared/articles/article-package";
-import { and, desc, eq, type SQL, sql } from "drizzle-orm";
+import type { AdminArticleSummary, ArticleStatus } from "@stella/shared/articles/article-api";
+import { desc, eq, type SQL, sql } from "drizzle-orm";
 import { type Context, Hono } from "hono";
 import type { Db } from "../db/client.js";
 import { articleProgress, articles } from "../db/schema.js";
 import type { Env } from "../env.js";
-import { deleteStaleArticleCards } from "../lib/article-cards.js";
 import { clientIp, recordAudit } from "../lib/audit.js";
-import {
-  ApiError,
-  type Caller,
-  errorResponse,
-  getCaller,
-  requireAdmin,
-  requireReturning,
-} from "../lib/authz.js";
+import { ApiError, type Caller, errorResponse, getCaller, requireAdmin } from "../lib/authz.js";
 import { learnerOnly } from "../lib/learner-scope.js";
-import { sha256Hex } from "../lib/lesson-revision.js";
 
 type AdminArticlesEnv = { Bindings: Env; Variables: { db: Db; caller: Caller } };
 export const adminArticlesRoute = new Hono<AdminArticlesEnv>();
@@ -109,140 +89,6 @@ function summarize(row: Awaited<ReturnType<typeof articleSummaries>>[number]): A
 adminArticlesRoute.get(ROOT, async (c) => {
   const rows = await articleSummaries(c.var.db);
   return c.json(rows.map(summarize));
-});
-
-async function readImportText(request: Request): Promise<string | null> {
-  const { maxBytes } = ARTICLE_PACKAGE_LIMITS;
-  if (Number(request.headers.get("Content-Length")) > maxBytes) return null;
-  if (!request.body) return "";
-  const reader = request.body.getReader();
-  const decoder = new TextDecoder();
-  const chunks: string[] = [];
-  let size = 0;
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > maxBytes) {
-        await reader.cancel().catch(() => undefined);
-        return null;
-      }
-      chunks.push(decoder.decode(value, { stream: true }));
-    }
-    chunks.push(decoder.decode());
-    return chunks.join("");
-  } finally {
-    reader.releaseLock();
-  }
-}
-
-async function previewImport(db: Db, pkg: ArticlePackage): Promise<ArticleImportPreview> {
-  const [previous] = await db
-    .select({
-      body: articles.body,
-      keyPoints: articles.keyPoints,
-      questions: articles.questions,
-      status: articles.status,
-    })
-    .from(articles)
-    .where(eq(articles.packageId, pkg.id));
-  const preview: ArticleImportPreview = {
-    mode: previous ? "update" : "create",
-    published: previous?.status === "published",
-    ...summarizeArticlePackage(pkg),
-    warnings: articlePackageWarnings(pkg),
-  };
-  if (previous) {
-    const previousById = new Map(previous.questions.map((question) => [question.id, question]));
-    let addedQuestions = 0;
-    let changedQuestions = 0;
-    for (const question of pkg.questions) {
-      const old = previousById.get(question.id);
-      if (!old) {
-        addedQuestions++;
-        continue;
-      }
-      previousById.delete(question.id);
-      if (
-        old.prompt !== question.prompt ||
-        old.explanation !== question.explanation ||
-        JSON.stringify(old.options) !== JSON.stringify(question.options)
-      ) {
-        changedQuestions++;
-      }
-    }
-    preview.changes = {
-      bodyChanged: previous.body !== pkg.body,
-      keyPointsChanged: JSON.stringify(previous.keyPoints) !== JSON.stringify(pkg.keyPoints),
-      addedQuestions,
-      changedQuestions,
-      removedQuestions: previousById.size,
-    };
-  }
-  return preview;
-}
-
-adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
-  const { db, caller } = c.var;
-  const text = await readImportText(c.req.raw);
-  if (text === null) {
-    return c.json(
-      { error: `記事ファイルは ${ARTICLE_PACKAGE_LIMITS.maxBytes} バイトまでです` },
-      413,
-    );
-  }
-  const parsed = parseArticlePackageText(text);
-  if (!parsed.ok) {
-    return c.json({ error: "記事ファイルの形式を確認してください", errors: parsed.errors }, 400);
-  }
-  const pkg = parsed.value;
-  if (c.req.query("dryRun") === "1") return c.json(await previewImport(db, pkg));
-
-  const { keyPoints, body, questions, title, summary, tags } = pkg;
-  const contentHash = await sha256Hex(JSON.stringify({ keyPoints, body, questions }));
-  const content = { title, summary, tags, keyPoints, body, questions, contentHash };
-  const now = new Date();
-  const [previous] = await db
-    .select({ id: articles.id, questions: articles.questions, revision: articles.revision })
-    .from(articles)
-    .where(eq(articles.packageId, pkg.id));
-  const saveArticle = db
-    .insert(articles)
-    .values({
-      ...content,
-      packageId: pkg.id,
-      createdBy: caller.id,
-      authorId: caller.id,
-      createdAt: now,
-      updatedAt: now,
-    })
-    .onConflictDoUpdate({
-      target: articles.packageId,
-      set: { ...content, revision: sql`${articles.revision} + 1`, updatedAt: now },
-      // 差分を読んだ版が今も現行のときだけ上書きする。新規 (読んだときは行が無い) なのに
-      // 先に別の取り込みが作っていた場合も上書きしない (戻りが空になり 409)。
-      // 削除して同じ packageId で作り直された別の記事 (id が違う) も上書きしない。
-      setWhere: previous
-        ? and(eq(articles.id, previous.id), eq(articles.revision, previous.revision))
-        : sql`0`,
-    })
-    .returning({ id: articles.id, revision: articles.revision });
-  // 問題文・選択肢・正解が変わった問題と、消えた問題の復習カードは、記事の更新と同じ batch で
-  // 消す (ログは CASCADE)。解説だけの変更はカードを保つ。差分を取った版 (revision) が今も
-  // 現行のときだけ、upsert より前に消す (同時の取り込みが古い差分で新しい版のカードを消さない)。
-  const [, saved] = await db.batch([
-    deleteStaleArticleCards(db, eq(articles.packageId, pkg.id), previous ?? null, questions),
-    saveArticle,
-  ]);
-  // 読んだあとに別の取り込みが入った (upsert が効かなかった) ときは何も書かれていない。
-  if (saved.length === 0) {
-    throw new ApiError("同時に更新されました。もう一度取り込んでください", 409);
-  }
-  const { id, revision } = requireReturning(saved, "記事の取り込み");
-  const mode = revision === 1 ? "create" : "update";
-  await auditArticle(c, "article_import", id, { mode, revision });
-  return c.json({ id, mode }, mode === "create" ? 201 : 200);
 });
 
 adminArticlesRoute.patch(`${ROOT}/:id`, async (c) => {

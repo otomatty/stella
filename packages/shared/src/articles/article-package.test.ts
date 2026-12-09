@@ -2,14 +2,11 @@ import { describe, expect, it } from "vitest";
 import type { ReadingQuestion } from "../reading/question.js";
 import {
   ARTICLE_OUTLINE_MARKER,
-  ARTICLE_PACKAGE_EXTENSION,
-  type ArticlePackage,
-  articlePackageWarnings,
+  type ArticleContent,
   parseArticleContent,
-  parseArticlePackage,
-  parseArticlePackageText,
-  summarizeArticlePackage,
 } from "./article-package.js";
+
+const parseArticle = (input: unknown) => parseArticleContent(input, "publish");
 
 function question(index: number): ReadingQuestion {
   return {
@@ -24,11 +21,8 @@ function question(index: number): ReadingQuestion {
   };
 }
 
-function article(): ArticlePackage {
+function article(): ArticleContent {
   return {
-    format: "stella-article",
-    version: 1,
-    id: "e61ad4d4-28a6-4f26-8d8e-4324bda632e8",
     title: "ファイル名で版を見分ける",
     summary: "ファイル名に日付と版を入れます。",
     keyPoints: ["日付の順をそろえる", "版は v1、v2 のように付ける", "名前の付け方をそろえる"],
@@ -41,10 +35,8 @@ function article(): ArticlePackage {
 it("正しい記事を正規化し、JSON から同じ形で読み直せる", () => {
   const expected = article();
   const [first, ...rest] = expected.questions;
-  const result = parseArticlePackage({
+  const result = parseArticle({
     ...expected,
-    format: " stella-article ",
-    id: ` ${expected.id.toUpperCase()} `,
     title: ` ${expected.title} `,
     tags: [" ファイル操作 "],
     questions: [
@@ -52,32 +44,18 @@ it("正しい記事を正規化し、JSON から同じ形で読み直せる", ()
       ...rest,
     ],
   });
-  expect(ARTICLE_PACKAGE_EXTENSION).toBe(".stellaarticle.json");
   expect(result).toEqual({ ok: true, value: expected });
-  expect(parseArticlePackageText(JSON.stringify(expected))).toEqual(result);
+  expect(parseArticle(JSON.parse(JSON.stringify(expected)))).toEqual(result);
 });
 
-it("形式、版、UUID、未知の項目を検査する", () => {
-  expect(parseArticlePackage(null)).toEqual({
+it("オブジェクトでない入力と未知の項目を拒否する", () => {
+  expect(parseArticle(null)).toEqual({
     ok: false,
     errors: ["article: オブジェクトにしてください"],
   });
-  expect(
-    parseArticlePackage({
-      ...article(),
-      format: "stella-book",
-      version: "1",
-      id: "abc",
-      slug: "x",
-    }),
-  ).toEqual({
+  expect(parseArticle({ ...article(), id: "abc", slug: "x" })).toEqual({
     ok: false,
-    errors: [
-      "slug: 知らない項目です",
-      'format: "stella-article" を指定してください',
-      "version: 1 を指定してください",
-      "id: UUID を指定してください",
-    ],
+    errors: ["id: 知らない項目です", "slug: 知らない項目です"],
   });
 });
 
@@ -100,11 +78,11 @@ it("各項目の上限ちょうどの入力を受け付ける", () => {
       explanation: "e".repeat(2000),
     })),
   };
-  expect(parseArticlePackage(max)).toEqual({ ok: true, value: max });
+  expect(parseArticle(max)).toEqual({ ok: true, value: max });
 
   const min = { ...article(), title: "t", summary: "s", body: "b", keyPoints: ["a", "b", "c"] };
-  expect(parseArticlePackage({ ...min, tags: [] }).ok).toBe(true);
-  expect(parseArticlePackage({ ...min, tags: ["t"] }).ok).toBe(true);
+  expect(parseArticle({ ...min, tags: [] }).ok).toBe(true);
+  expect(parseArticle({ ...min, tags: ["t"] }).ok).toBe(true);
 });
 
 it.each([
@@ -127,7 +105,7 @@ it.each([
     "3〜10 個の配列にしてください",
   ],
 ] as const)("%s が範囲外なら拒否する", (field, changes, error) => {
-  expect(parseArticlePackage({ ...article(), ...changes })).toEqual({
+  expect(parseArticle({ ...article(), ...changes })).toEqual({
     ok: false,
     errors: [`${field}: ${error}`],
   });
@@ -135,7 +113,7 @@ it.each([
 
 it("空の文字列と正規化後のタグの重複を拒否する", () => {
   expect(
-    parseArticlePackage({
+    parseArticle({
       ...article(),
       title: " ",
       summary: " ",
@@ -172,7 +150,7 @@ it("問題と選択肢の上限を共通の規則で検査する", () => {
     question(1),
     question(2),
   ];
-  const result = parseArticlePackage({ ...article(), questions });
+  const result = parseArticle({ ...article(), questions });
   if (result.ok) throw new Error("上限を超えた問題を読み込みました");
   expect(result.errors).toEqual([
     "questions[0].id: 英小文字・数字・-・_ の 1〜64 文字で指定してください",
@@ -190,7 +168,7 @@ it("画像は Markdown の各項目で拒否し、コード中の画像の例は
   const image = "![図](fig.png)";
   const input = article();
   const [first, ...rest] = input.questions;
-  const result = parseArticlePackage({
+  const result = parseArticle({
     ...input,
     summary: image,
     keyPoints: [image, "二", "三"],
@@ -216,13 +194,13 @@ it("画像は Markdown の各項目で拒否し、コード中の画像の例は
       "questions[0].explanation",
     ].map((field) => `${field}: 画像の記法は使えません`),
   });
-  expect(parseArticlePackage({ ...input, body: `\`\`\`md\n${image}\n\`\`\`` }).ok).toBe(true);
+  expect(parseArticle({ ...input, body: `\`\`\`md\n${image}\n\`\`\`` }).ok).toBe(true);
 });
 
 it("問題の page、選択肢の未知項目、問題 ID の重複を拒否する", () => {
   const first = question(0);
   expect(
-    parseArticlePackage({
+    parseArticle({
       ...article(),
       questions: [
         {
@@ -244,25 +222,6 @@ it("問題の page、選択肢の未知項目、問題 ID の重複を拒否す�
   });
 });
 
-it("UTF-8 で上限ちょうどの JSON を受け付け、超過と壊れた JSON を拒否する", () => {
-  const input = article();
-  const json = JSON.stringify(input);
-  const atLimit = json.padEnd(json.length + 300_000 - new TextEncoder().encode(json).length, " ");
-  expect(parseArticlePackageText(atLimit)).toEqual({ ok: true, value: input });
-  expect(parseArticlePackageText(`${atLimit} `)).toEqual({
-    ok: false,
-    errors: ["article: UTF-8 で 300000 バイトまでです"],
-  });
-  expect(parseArticlePackageText("{".repeat(300_001))).toEqual({
-    ok: false,
-    errors: ["article: UTF-8 で 300000 バイトまでです"],
-  });
-  expect(parseArticlePackageText("{")).toEqual({
-    ok: false,
-    errors: ["article: JSON として読めません"],
-  });
-});
-
 it("項目ごとの上限内でも、正規化した JSON の容量が上限を超えるなら拒否する", () => {
   const input = {
     ...article(),
@@ -277,62 +236,16 @@ it("項目ごとの上限内でも、正規化した JSON の容量が上限を�
       explanation: "\0".repeat(2000),
     })),
   };
-  expect(parseArticlePackage(input)).toEqual({
+  expect(parseArticle(input)).toEqual({
     ok: false,
     errors: ["article: UTF-8 で 300000 バイトまでです"],
   });
 });
 
-it("本文が 300 文字未満なら警告し、題と問題数と本文の長さをまとめる", () => {
-  const input = { ...article(), body: "文".repeat(299) };
-  expect(articlePackageWarnings(input)).toEqual(["記事: 本文が 300 文字未満です"]);
-  expect(articlePackageWarnings({ ...input, body: "文".repeat(300) })).toEqual([]);
-  expect(summarizeArticlePackage(input)).toEqual({
-    title: input.title,
-    questionCount: 3,
-    bodyLength: 299,
-  });
-});
-
-it("対象が 5 問以上で正解が単独最長の割合が 70% 以上なら警告する", () => {
-  const input = { ...article(), body: "文".repeat(300) };
-  const questions = Array.from(
-    { length: 10 },
-    (_, index): ReadingQuestion => ({
-      ...question(index),
-      options: [
-        { label: index < 7 ? "最長の選択肢" : "同じ", correct: true },
-        { label: "長さ", correct: false },
-        { label: "短", correct: false },
-      ],
-    }),
-  );
-  expect(articlePackageWarnings({ ...input, questions })).toEqual([
-    "記事全体: 選択肢が 3 個以上の「1 つ選ぶ」問題 10 問のうち、7 問で正解がほかのどの選択肢よりも長いです (q1、q2、q3、q4、q5、q6、q7)",
-  ]);
-  expect(articlePackageWarnings({ ...input, questions: questions.slice(1) })).toEqual([]);
-  expect(articlePackageWarnings({ ...input, questions: questions.slice(0, 5) })).toHaveLength(1);
-  const multiple: ReadingQuestion = {
-    ...questions[4],
-    kind: "multiple",
-    options: [
-      { label: "最長の選択肢", correct: true },
-      { label: "長さ", correct: true },
-      { label: "短", correct: false },
-    ],
-  };
-  expect(
-    articlePackageWarnings({
-      ...input,
-      questions: [...questions.slice(0, 4), multiple, question(5)],
-    }),
-  ).toEqual([]);
-});
-
 describe("parseArticleContent", () => {
-  const { format: _f, version: _v, id: _i, ...content } = article();
+  const content = article();
 
-  it("公開は取り込みと同じ規則で、同じ内容を通す", () => {
+  it("公開は全項目の規則で、同じ内容を通す", () => {
     expect(parseArticleContent(content, "publish")).toEqual({ ok: true, value: content });
     const result = parseArticleContent(
       { ...content, questions: content.questions.slice(0, 2) },

@@ -1,8 +1,7 @@
 import type { AdminArticleSummary, ArticleStatus } from "@stella/shared/articles/article-api";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { ArticleImport } from "@/components/admin/articles/ArticleImport";
 import { useAppShell } from "@/components/shell/app-shell-context";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -107,143 +106,131 @@ function AdminArticlesPage() {
   const busy = loading || pending;
   return (
     <>
-      <ArticleImport
-        disabled={busy || remove !== null}
-        onImported={() => {
-          toast.success("記事を取り込みました");
-          reloadList();
-        }}
-      >
-        {(chooseFile) => (
-          <div className="mx-auto max-w-6xl space-y-5">
-            <header className="flex flex-wrap items-center justify-between gap-3">
-              <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold">
-                記事
-              </h1>
-              <Button disabled={busy} onClick={chooseFile}>
-                ファイルを選ぶ
-              </Button>
-            </header>
-            <p className="text-sm text-ink-3">
-              .stellaarticle.json ファイルを選ぶか、このページにドロップしてください。
-            </p>
-            {loadFailed && (
-              <div className="flex flex-wrap items-center gap-2">
-                <p role="alert">記事の一覧を読み込めませんでした</p>
-                <Button size="sm" onClick={reloadList} disabled={busy}>
-                  読み直す
-                </Button>
-              </div>
-            )}
-            {loading && (
-              <p role="status" className="text-sm text-ink-3">
-                記事を読み込んでいます
-              </p>
-            )}
-            {!loading && !loadFailed && articles?.length === 0 && (
-              <p className="text-sm text-ink-3">まだ記事はありません</p>
-            )}
-            {articles && articles.length > 0 && (
-              <ul aria-label="記事一覧" className="space-y-3">
-                {articles.map((article) => (
-                  <li
-                    key={article.id}
-                    className="space-y-3 break-words rounded-xl border border-border bg-card p-4"
-                  >
-                    <div className="flex flex-wrap items-start gap-2">
-                      <h2 className="min-w-0 font-semibold">{article.title}</h2>
-                      <Badge variant={article.status === "published" ? "success" : "default"}>
-                        {articleStatusLabel[article.status]}
-                      </Badge>
-                    </div>
-                    {article.tags.length > 0 && (
-                      <ul aria-label="タグ" className="flex flex-wrap gap-1">
-                        {article.tags.map((tag) => (
-                          <li key={tag}>
-                            <Badge>{tag}</Badge>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3 lg:grid-cols-6">
-                      <div>
-                        <dt className="text-ink-3">問題数</dt>
-                        <dd>{article.questionCount} 問</dd>
-                      </div>
-                      <div>
-                        <dt className="text-ink-3">取り込み回数</dt>
-                        <dd>{article.revision} 回</dd>
-                      </div>
-                      <div>
-                        <dt className="text-ink-3">公開日</dt>
-                        <dd>
-                          {article.publishedAt ? (
-                            <time dateTime={article.publishedAt}>
-                              {formatArticleDate(article.publishedAt)}
-                            </time>
-                          ) : (
-                            "—"
-                          )}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-ink-3">更新日</dt>
-                        <dd>
-                          <time dateTime={article.updatedAt}>
-                            {formatArticleDate(article.updatedAt)}
-                          </time>
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="text-ink-3">開いた受講者</dt>
-                        <dd>{article.learnerCount.opened} 人</dd>
-                      </div>
-                      <div>
-                        <dt className="text-ink-3">合格した受講者</dt>
-                        <dd>{article.learnerCount.passed} 人</dd>
-                      </div>
-                    </dl>
-                    <div className="flex flex-wrap gap-2">
-                      {articleStatusTargets[article.status].map((target) => (
-                        <Button
-                          key={target}
-                          size="sm"
-                          variant={target === "published" ? "primary" : "outline"}
-                          disabled={busy || loadFailed}
-                          onClick={() => void changeArticle(article.id, target)}
-                        >
-                          {articleStatusAction[target]}
-                        </Button>
-                      ))}
-                      {article.status === "published" && (
-                        <Button
-                          size="sm"
-                          disabled={busy || loadFailed}
-                          onClick={() => openArticleAsLearner(article.id)}
-                        >
-                          受講者の画面で見る
-                        </Button>
-                      )}
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={busy || loadFailed}
-                        onClick={(event) => {
-                          deleteTrigger.current = event.currentTarget;
-                          setDeleteError(null);
-                          setRemove(article);
-                        }}
-                      >
-                        削除
-                      </Button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
+      <div className="mx-auto max-w-6xl space-y-5">
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold">
+            記事
+          </h1>
+          <Button asChild>
+            <Link to="/articles/new">記事を書く</Link>
+          </Button>
+        </header>
+        <p className="text-sm text-ink-3">記事は受講者の画面の「記事を書く」から書けます。</p>
+        {loadFailed && (
+          <div className="flex flex-wrap items-center gap-2">
+            <p role="alert">記事の一覧を読み込めませんでした</p>
+            <Button size="sm" onClick={reloadList} disabled={busy}>
+              読み直す
+            </Button>
           </div>
         )}
-      </ArticleImport>
+        {loading && (
+          <p role="status" className="text-sm text-ink-3">
+            記事を読み込んでいます
+          </p>
+        )}
+        {!loading && !loadFailed && articles?.length === 0 && (
+          <p className="text-sm text-ink-3">まだ記事はありません</p>
+        )}
+        {articles && articles.length > 0 && (
+          <ul aria-label="記事一覧" className="space-y-3">
+            {articles.map((article) => (
+              <li
+                key={article.id}
+                className="space-y-3 break-words rounded-xl border border-border bg-card p-4"
+              >
+                <div className="flex flex-wrap items-start gap-2">
+                  <h2 className="min-w-0 font-semibold">{article.title}</h2>
+                  <Badge variant={article.status === "published" ? "success" : "default"}>
+                    {articleStatusLabel[article.status]}
+                  </Badge>
+                </div>
+                {article.tags.length > 0 && (
+                  <ul aria-label="タグ" className="flex flex-wrap gap-1">
+                    {article.tags.map((tag) => (
+                      <li key={tag}>
+                        <Badge>{tag}</Badge>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3 lg:grid-cols-6">
+                  <div>
+                    <dt className="text-ink-3">問題数</dt>
+                    <dd>{article.questionCount} 問</dd>
+                  </div>
+                  <div>
+                    <dt className="text-ink-3">版</dt>
+                    <dd>第 {article.revision} 版</dd>
+                  </div>
+                  <div>
+                    <dt className="text-ink-3">公開日</dt>
+                    <dd>
+                      {article.publishedAt ? (
+                        <time dateTime={article.publishedAt}>
+                          {formatArticleDate(article.publishedAt)}
+                        </time>
+                      ) : (
+                        "—"
+                      )}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-ink-3">更新日</dt>
+                    <dd>
+                      <time dateTime={article.updatedAt}>
+                        {formatArticleDate(article.updatedAt)}
+                      </time>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-ink-3">開いた受講者</dt>
+                    <dd>{article.learnerCount.opened} 人</dd>
+                  </div>
+                  <div>
+                    <dt className="text-ink-3">合格した受講者</dt>
+                    <dd>{article.learnerCount.passed} 人</dd>
+                  </div>
+                </dl>
+                <div className="flex flex-wrap gap-2">
+                  {articleStatusTargets[article.status].map((target) => (
+                    <Button
+                      key={target}
+                      size="sm"
+                      variant={target === "published" ? "primary" : "outline"}
+                      disabled={busy || loadFailed}
+                      onClick={() => void changeArticle(article.id, target)}
+                    >
+                      {articleStatusAction[target]}
+                    </Button>
+                  ))}
+                  {article.status === "published" && (
+                    <Button
+                      size="sm"
+                      disabled={busy || loadFailed}
+                      onClick={() => openArticleAsLearner(article.id)}
+                    >
+                      受講者の画面で見る
+                    </Button>
+                  )}
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={busy || loadFailed}
+                    onClick={(event) => {
+                      deleteTrigger.current = event.currentTarget;
+                      setDeleteError(null);
+                      setRemove(article);
+                    }}
+                  >
+                    削除
+                  </Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
       <Dialog
         open={remove !== null}
         onOpenChange={(open) => {

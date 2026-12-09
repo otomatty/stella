@@ -34,7 +34,6 @@ const LABELS = {
   user_enable: "ユーザー復帰",
   user_delete: "ユーザーの削除",
   // 記事
-  article_import: "記事の取り込み",
   article_publish: "記事の公開",
   article_withdraw: "記事の取り下げ",
   article_unpublish: "記事を下書きに戻す",
@@ -91,6 +90,8 @@ const LABELS = {
  * `AUDIT_ACTION_FILTER_LABELS` が両方を混ぜて作るので、 定義が 2 か所に割れることもない。
  */
 const DEPRECATED_LABELS: Record<string, string> = {
+  // 管理者の記事の取り込みは 2026-12-09 に退役した (過去の記録の表示用)。
+  article_import: "記事の取り込み (旧)",
   material_withdraw: "配布資料を配信から外す",
   material_restore: "配布資料を配信に戻す",
   course_publish: "ステージ公開 (旧)",

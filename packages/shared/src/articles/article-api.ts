@@ -143,19 +143,3 @@ export interface AdminArticleSummary {
   updatedAt: string;
   learnerCount: { opened: number; passed: number };
 }
-
-export interface ArticleImportPreview {
-  mode: "create" | "update";
-  published: boolean;
-  title: string;
-  questionCount: number;
-  bodyLength: number;
-  warnings: string[];
-  changes?: {
-    bodyChanged: boolean;
-    keyPointsChanged: boolean;
-    addedQuestions: number;
-    changedQuestions: number;
-    removedQuestions: number;
-  };
-}

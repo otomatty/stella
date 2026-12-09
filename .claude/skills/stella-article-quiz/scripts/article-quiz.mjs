@@ -1,5 +1,5 @@
 // 生成したファイルです。手で直さず、bun run article-quiz:bundle で作り直してください。
-// source-hash: ecdc44f5703e82d85ae1fca8645327bd0d1050c2c9d40d976e1c117d9a58768e
+// source-hash: 5e4f8ca9e2eabc7f51af473da13ded9307e2b7633bcb10f36ffaf6ceab5f706d
 // biome-ignore-all format: Bun の生成物です。
 // biome-ignore-all lint: 生成元の TypeScript を検査します。
 // packages/shared/scripts/article-quiz-cli.ts

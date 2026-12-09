@@ -6,14 +6,13 @@ import type {
   ArticleSaveRequest,
   ArticleSaveResult,
   AuthorArticleSummary,
-  ArticleImportPreview,
   ArticleQuizResult,
   ArticleStatus,
   ArticleSummary,
   ArticleUnreadCount,
   ArticleView,
 } from "@stella/shared/articles/article-api";
-import { ApiClientError, apiFetch, apiFetchRaw } from "@/lib/api-client";
+import { ApiClientError, apiFetch } from "@/lib/api-client";
 
 const ARTICLES = "/api/articles";
 const ADMIN_ARTICLES = "/api/admin/articles";
@@ -54,26 +53,6 @@ export function listAdminArticles(signal?: AbortSignal): Promise<AdminArticleSum
   return apiFetch(ADMIN_ARTICLES, { signal });
 }
 
-export function importArticle(
-  text: string,
-  dryRun: true,
-  signal?: AbortSignal,
-): Promise<ArticleImportPreview>;
-export function importArticle(
-  text: string,
-  dryRun: false,
-  signal?: AbortSignal,
-): Promise<{ id: string; mode: "create" | "update" }>;
-export async function importArticle(text: string, dryRun: boolean, signal?: AbortSignal) {
-  const response = await apiFetchRaw(`${ADMIN_ARTICLES}/import${dryRun ? "?dryRun=1" : ""}`, {
-    method: "POST",
-    contentType: "application/json",
-    body: text,
-    signal,
-  });
-  return response.json();
-}
-
 export function setArticleStatus(
   id: string,
   status: ArticleStatus,
@@ -84,22 +63,6 @@ export function setArticleStatus(
 
 export function deleteArticle(id: string, signal?: AbortSignal): Promise<void> {
   return apiFetch(adminArticlePath(id), { method: "DELETE", signal });
-}
-
-export function articleImportErrors(error: unknown): string[] {
-  if (error instanceof ApiClientError) {
-    const data = error.data;
-    if (data && typeof data === "object") {
-      if (error.status === 400 && "errors" in data && Array.isArray(data.errors)) {
-        const messages = data.errors.filter(
-          (message): message is string => typeof message === "string",
-        );
-        if (messages.length) return messages;
-      }
-      if ("error" in data && typeof data.error === "string") return [data.error];
-    }
-  }
-  return ["記事を取り込めませんでした"];
 }
 
 export function listMyArticles(signal?: AbortSignal): Promise<AuthorArticleSummary[]> {
