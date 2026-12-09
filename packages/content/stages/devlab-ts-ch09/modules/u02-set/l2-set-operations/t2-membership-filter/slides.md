@@ -2,7 +2,7 @@
 id: 2-2-2
 title: 別の集合にあるかで候補を選ぶ
 takeaway: "Set の has を filter の条件に使うと、別の集合にもある値と、無い値を選び分けられます。"
-introduces: [共通部分, 差集合, 対称差]
+introduces: [交差, 差, 対称差分]
 requires: [Set.has, 和集合]
 header: "開発ラボG 課題 第1部"
 sourceRefs: [SRC-mdn-js-set-has-20261209, SRC-mdn-js-array-filter, SRC-mdn-js-set-constructor-20261209, SRC-mdn-js-set-20261209]
@@ -43,7 +43,7 @@ const both = new Set(
 console.log([...both]); // [ '画面' ]
 ```
 
-`filter` の条件に、別の Set の `has` を使います。両方にある値は共通部分です。
+`filter` の条件に、別の Set の `has` を使います。両方にある値は交差です。
 
 <!-- ノート: 午後に入っている設備だけが残ります。 -->
 
@@ -60,7 +60,7 @@ console.log(onlyMorning); // [ '机' ]
 
 `has` の結果を反転すると、別の Set に無い値が残ります。左右を替えて同じ選び方をし、つなげると片方だけの設備になります。
 
-<!-- ノート: 左にあって右に無い値が差集合です。 -->
+<!-- ノート: 左にあって右に無い値が差です。 -->
 
 ---
 

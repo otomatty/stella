@@ -82,12 +82,12 @@
           "quote": "コンストラクタに配列を渡すと、値がSetに格納されます。"
         },
         {
-          "ref": "SRC-typescriptbook-builtin-api-set",
-          "quote": "TypeScriptでSetの型注釈をする場合は、Set<string>のようにSet要素の型を型変数に指定します。"
-        },
-        {
           "ref": "SRC-mdn-js-set-size-20261209",
           "quote": "The size accessor property of Set instances returns the number of (unique) elements in this set."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
         }
       ],
       "motion": "local:request-cards",

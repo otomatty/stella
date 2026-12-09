@@ -342,6 +342,14 @@
         {
           "ref": "SRC-mdn-js-map-get-20261209",
           "quote": "The get() method of Map instances returns the value corresponding to the key in this Map, or undefined if there is none."
+        },
+        {
+          "ref": "SRC-typescript-lib-es2015-collection-6-0-2-20261209",
+          "quote": "interface ReadonlyMap<K, V> {"
+        },
+        {
+          "ref": "SRC-typescript-lib-es2015-collection-6-0-2-20261209",
+          "quote": "get(key: K): V | undefined;"
         }
       ],
       "code": [
@@ -371,11 +379,11 @@
           ],
           "term": {
             "text": "ReadonlyMap",
-            "note": "読むだけの Map"
+            "note": "読む操作だけの型"
           }
         },
         {
-          "say": "Map を渡して、get で値を読めます。",
+          "say": "ReadonlyMap の引数でも、get で値を読めます。",
           "type": [
             4
           ]

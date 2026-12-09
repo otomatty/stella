@@ -300,6 +300,10 @@
         {
           "ref": "SRC-mdn-js-map-set-20261209",
           "quote": "The set() method of Map instances adds a new entry with a specified key and value to this Map, or updates an existing entry if the key already exists."
+        },
+        {
+          "ref": "SRC-mdn-js-map-get-20261209",
+          "quote": "The get() method of Map instances returns the value corresponding to the key in this Map, or undefined if there is none."
         }
       ],
       "role": "answer",
@@ -336,7 +340,7 @@
           ]
         },
         {
-          "say": "undefined はキーがないときで、base には A1 があります。",
+          "say": "undefined は get の未登録の結果で、A1 は登録済みです。",
           "focus": [
             5
           ],

@@ -195,16 +195,16 @@
       "title": "部屋ごとに時刻の配列をためる",
       "sources": [
         {
-          "ref": "SRC-mdn-js-map-get-20261209",
-          "quote": "The get() method of Map instances returns the value corresponding to the key in this Map, or undefined if there is none."
-        },
-        {
           "ref": "SRC-mdn-js-map-set-20261209",
           "quote": "The set() method of Map instances adds a new entry with a specified key and value to this Map, or updates an existing entry if the key already exists."
         },
         {
           "ref": "SRC-typescriptbook-builtin-api-map",
           "quote": "Null合体演算子と組み合わせることによってgetメソッドで値を取得できなかったときにデフォルトの値を代入することができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() メソッドは配列の末尾に要素を追加します。"
         }
       ],
       "code": [

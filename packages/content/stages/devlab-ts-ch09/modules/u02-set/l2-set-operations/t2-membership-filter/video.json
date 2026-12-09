@@ -89,8 +89,8 @@
           "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
         },
         {
-          "ref": "SRC-mdn-js-set-constructor-20261209",
-          "quote": "all of its elements will be added to the new Set."
+          "ref": "SRC-mdn-js-set-intersection-ja-20261209",
+          "quote": "数学的な記法では、交差 (intersection) は次のように定義されます。"
         }
       ],
       "code": [
@@ -123,10 +123,10 @@
           }
         },
         {
-          "say": "両方にある設備を、共通部分と呼びます。",
+          "say": "両方にある設備を、交差と呼びます。",
           "type": [5],
           "term": {
-            "text": "共通部分",
+            "text": "交差",
             "ruby": "きょうつうぶぶん",
             "note": "両方にある値の集まり"
           }
@@ -238,6 +238,10 @@
         {
           "ref": "SRC-mdn-js-set-has-20261209",
           "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
+        },
+        {
+          "ref": "SRC-mdn-js-set-difference-ja-20261209",
+          "quote": "数学的な記法では、差 (difference) は次のように定義されます。"
         }
       ],
       "code": [
@@ -261,9 +265,9 @@
           "focus": [2]
         },
         {
-          "say": "左にあって右に無い設備を、差集合と呼びます。",
+          "say": "左にあって右に無い設備を、差と呼びます。",
           "term": {
-            "text": "差集合",
+            "text": "差",
             "ruby": "さしゅうごう",
             "note": "左にあって右に無い値"
           }
@@ -378,8 +382,8 @@
           "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
         },
         {
-          "ref": "SRC-mdn-js-set-20261209",
-          "quote": "You can iterate through the elements of a set in insertion order."
+          "ref": "SRC-mdn-js-set-symmetric-difference-ja-20261209",
+          "quote": "数学的な記法では、対称差分 (symmetric difference) は次のように定義されます。"
         }
       ],
       "code": [
@@ -405,7 +409,7 @@
           "focus": [4]
         },
         {
-          "say": "片方だけにある集まりを、対称差と呼びます。",
+          "say": "片方だけにある集まりを、対称差分と呼びます。",
           "part": {
             "line": 4,
             "text": "...onlyAfternoon"

@@ -96,16 +96,16 @@
       "title": "組を選んで別の Map にする",
       "sources": [
         {
-          "ref": "SRC-mdn-js-spread-syntax-20261209",
-          "quote": "The spread (...) syntax allows an iterable, such as an array or string, to be expanded in places where zero or more arguments (for function calls) or elements (for array literals) are expected."
-        },
-        {
-          "ref": "SRC-mdn-js-map-20261209",
-          "quote": "A Map object is iterated by key-value pairs — a for...of loop returns a 2-member array of [key, value] for each iteration."
-        },
-        {
           "ref": "SRC-mdn-js-map-constructor-20261209",
           "quote": "If an iterable object (such as an array) is passed, all of its elements will be added to the new Map."
+        },
+        {
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "filter() メソッドは反復処理メソッドです。指定された callbackFn 関数を配列の各要素に対して一度ずつ呼び出し、 callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        },
+        {
+          "ref": "SRC-mdn-js-map-size-20261209",
+          "quote": "The size accessor property of Map instances returns the number of elements in this map."
         }
       ],
       "code": [
@@ -155,12 +155,16 @@
       "title": "組を作り直す",
       "sources": [
         {
-          "ref": "SRC-mdn-js-spread-syntax-20261209",
-          "quote": "The spread (...) syntax allows an iterable, such as an array or string, to be expanded in places where zero or more arguments (for function calls) or elements (for array literals) are expected."
-        },
-        {
           "ref": "SRC-mdn-js-map-constructor-20261209",
           "quote": "If an iterable object (such as an array) is passed, all of its elements will be added to the new Map."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        },
+        {
+          "ref": "SRC-typescriptbook-values-types-variables-tuple",
+          "quote": "タプルの型は簡単で[]を書いて中に型を書くだけです。"
         }
       ],
       "code": [
@@ -258,12 +262,16 @@
       "title": "filter の件数の答え",
       "sources": [
         {
-          "ref": "SRC-mdn-js-spread-syntax-20261209",
-          "quote": "The spread (...) syntax allows an iterable, such as an array or string, to be expanded in places where zero or more arguments (for function calls) or elements (for array literals) are expected."
+          "ref": "SRC-mdn-js-array-filter",
+          "quote": "filter() メソッドは反復処理メソッドです。指定された callbackFn 関数を配列の各要素に対して一度ずつ呼び出し、 callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
         },
         {
-          "ref": "SRC-mdn-js-map-20261209",
-          "quote": "A Map object is iterated by key-value pairs — a for...of loop returns a 2-member array of [key, value] for each iteration."
+          "ref": "SRC-mdn-js-map-size-20261209",
+          "quote": "The size accessor property of Map instances returns the number of elements in this map."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
         }
       ],
       "role": "answer",

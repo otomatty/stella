@@ -276,6 +276,10 @@
         {
           "ref": "SRC-mdn-js-map-20261209",
           "quote": "A Map object is iterated by key-value pairs — a for...of loop returns a 2-member array of [key, value] for each iteration."
+        },
+        {
+          "ref": "SRC-mdn-js-map-get-20261209",
+          "quote": "The get() method of Map instances returns the value corresponding to the key in this Map, or undefined if there is none."
         }
       ],
       "code": [
@@ -370,6 +374,10 @@
         {
           "ref": "SRC-mdn-js-map-20261209",
           "quote": "A Map object is iterated by key-value pairs — a for...of loop returns a 2-member array of [key, value] for each iteration."
+        },
+        {
+          "ref": "SRC-mdn-js-map-get-20261209",
+          "quote": "The get() method of Map instances returns the value corresponding to the key in this Map, or undefined if there is none."
         }
       ],
       "role": "answer",

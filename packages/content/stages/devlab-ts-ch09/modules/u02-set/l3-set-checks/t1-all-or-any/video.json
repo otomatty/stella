@@ -268,8 +268,8 @@
           "quote": "The every() method of Array instances returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true."
         },
         {
-          "ref": "SRC-mdn-js-set-20261209",
-          "quote": "A.isSubsetOf(B) Boolean"
+          "ref": "SRC-mdn-js-set-is-subset-of-ja-20261209",
+          "quote": "数学的な記法では、部分集合は次のように定義されます。"
         }
       ],
       "code": [

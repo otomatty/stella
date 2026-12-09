@@ -101,11 +101,11 @@
         },
         {
           "ref": "SRC-mdn-js-array-sort-20261203",
-          "quote": "This is what a stable sorting algorithm guarantees."
+          "quote": "Since version 10 (or ECMAScript 2019), the specification dictates that Array.prototype.sort is stable."
         },
         {
           "ref": "SRC-mdn-js-array-sort-20261203",
-          "quote": "Alternatively, you can do a shallow copy before calling sort(), using the spread syntax or Array.from()."
+          "quote": "It's important to note that students that have the same grade (for example, Alex and Devlin), will remain in the same order as before calling the sort. This is what a stable sorting algorithm guarantees."
         }
       ],
       "motion": "local:rank-cards",
@@ -145,8 +145,12 @@
           "quote": "The sort() method of Array instances sorts the elements of an array in place and returns the reference to the same array, now sorted."
         },
         {
-          "ref": "SRC-mdn-js-array-sort-20261203",
-          "quote": "Alternatively, you can do a shallow copy before calling sort(), using the spread syntax or Array.from()."
+          "ref": "SRC-mdn-js-optional-chaining-20261130",
+          "quote": "obj または func が null または undefined の場合は undefined です。"
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "noUncheckedIndexedAccessはインデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にするコンパイラオプションです。"
         }
       ],
       "code": [
@@ -172,7 +176,7 @@
           ]
         },
         {
-          "say": "先頭を読むと、undefined になります。",
+          "say": "先頭の組がないので、読むと undefined になります。",
           "type": [
             2
           ]
@@ -234,7 +238,11 @@
         },
         {
           "ref": "SRC-mdn-js-array-sort-20261203",
-          "quote": "This is what a stable sorting algorithm guarantees."
+          "quote": "Since version 10 (or ECMAScript 2019), the specification dictates that Array.prototype.sort is stable."
+        },
+        {
+          "ref": "SRC-mdn-js-array-sort-20261203",
+          "quote": "It's important to note that students that have the same grade (for example, Alex and Devlin), will remain in the same order as before calling the sort. This is what a stable sorting algorithm guarantees."
         }
       ],
       "role": "answer",
