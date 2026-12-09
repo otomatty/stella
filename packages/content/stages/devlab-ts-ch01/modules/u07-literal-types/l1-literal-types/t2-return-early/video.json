@@ -569,8 +569,7 @@
           },
           "part": {
             "line": 1,
-            "text": "parcelBand",
-            "note": "荷物の区分"
+            "text": "parcelBand"
           }
         },
         {

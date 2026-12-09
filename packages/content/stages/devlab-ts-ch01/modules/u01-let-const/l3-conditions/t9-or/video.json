@@ -265,8 +265,7 @@
           },
           "part": {
             "line": 1,
-            "text": "a",
-            "note": "金額の条件"
+            "text": "a"
           }
         },
         {
@@ -288,8 +287,7 @@
           "say": "左側が、一つ目の条件です。",
           "part": {
             "line": 5,
-            "text": "a ||",
-            "note": "左の条件"
+            "text": "a ||"
           },
           "figure": {
             "pulse": ["card1"]
@@ -299,8 +297,7 @@
           "say": "右側が合うだけでも、中の処理に進みます。",
           "part": {
             "line": 5,
-            "text": "|| b",
-            "note": "右の条件"
+            "text": "|| b"
           },
           "figure": {
             "pulse": ["card2"]

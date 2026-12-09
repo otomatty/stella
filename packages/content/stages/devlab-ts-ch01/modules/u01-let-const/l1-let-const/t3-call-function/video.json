@@ -755,8 +755,7 @@
           "speech": "バッグは、袋という意味の英語です。",
           "part": {
             "line": 1,
-            "text": "Bag",
-            "note": "袋"
+            "text": "Bag"
           }
         },
         {
@@ -973,8 +972,7 @@
           "speech": "エクスポートは、ほかのファイルから使えるようにする印です。",
           "part": {
             "line": 2,
-            "text": "export",
-            "note": "外へ出す"
+            "text": "export"
           }
         },
         {

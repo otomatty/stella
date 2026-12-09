@@ -396,8 +396,7 @@
           "say": "目印より手前に、十一歩ずれていました。",
           "part": {
             "line": 1,
-            "text": "shift",
-            "note": "ずれ"
+            "text": "shift"
           },
           "figure": {
             "show": ["a", "b", "ab"],

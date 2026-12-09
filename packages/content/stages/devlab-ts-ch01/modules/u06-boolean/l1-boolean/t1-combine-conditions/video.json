@@ -583,8 +583,7 @@
           "say": "晴れでなければ雨として、中止の条件を考えましょう。",
           "part": {
             "line": 1,
-            "text": "shouldCancelGame",
-            "note": "試合を中止する"
+            "text": "shouldCancelGame"
           },
           "figure": {
             "show": ["a", "b", "c", "ab", "bc"]
@@ -655,8 +654,7 @@
           "say": "開始できるかの結果から、中止かを調べましょう。",
           "part": {
             "line": 1,
-            "text": "shouldCancelByStart",
-            "note": "中止するか"
+            "text": "shouldCancelByStart"
           },
           "figure": {
             "show": ["a", "b", "c", "ab", "bc"]
@@ -870,8 +868,7 @@
           "say": "遊園地の乗り物でも考えましょう。",
           "part": {
             "line": 1,
-            "text": "canRide",
-            "note": "乗れるか"
+            "text": "canRide"
           },
           "figure": {
             "show": ["a", "b", "c", "ab", "bc"]

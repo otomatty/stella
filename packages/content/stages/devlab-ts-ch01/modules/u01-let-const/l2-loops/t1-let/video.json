@@ -370,8 +370,7 @@
           "say": "関数で、元の値段を受け取ります。",
           "part": {
             "line": 1,
-            "text": "price",
-            "note": "値段"
+            "text": "price"
           },
           "figure": {
             "tag": {
@@ -384,8 +383,7 @@
           "speech": "受け取った五百円を、金額の変数に入れましょう。",
           "part": {
             "line": 3,
-            "text": "amount",
-            "note": "金額"
+            "text": "amount"
           },
           "figure": {
             "tag": {

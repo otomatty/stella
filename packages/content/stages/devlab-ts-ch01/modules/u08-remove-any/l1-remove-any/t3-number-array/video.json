@@ -509,8 +509,7 @@
           "speech": "フォーオブで取り出す値は、一日ぶんの歩数です。",
           "part": {
             "line": 5,
-            "text": "step",
-            "note": "一日ぶんの歩数"
+            "text": "step"
           },
           "figure": {
             "tag": {

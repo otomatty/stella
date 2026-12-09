@@ -456,8 +456,7 @@
           "speech": "この風量の候補は、一、二、三の三つです。",
           "part": {
             "line": 1,
-            "text": "step",
-            "note": "段階"
+            "text": "step"
           },
           "figure": {
             "pulse": ["a"]

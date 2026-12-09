@@ -397,8 +397,7 @@
           "say": "苗を百二十一個、正方形に並べます。",
           "part": {
             "line": 1,
-            "text": "seedlings",
-            "note": "苗"
+            "text": "seedlings"
           },
           "figure": {
             "show": ["a", "b", "ab"],

@@ -253,8 +253,7 @@
           "say": "先に来た青を、結果に入れます。",
           "part": {
             "line": 1,
-            "text": "result",
-            "note": "結果"
+            "text": "result"
           },
           "figure": {
             "tag": {
@@ -266,8 +265,7 @@
           "say": "次に来た文字は、紫です。",
           "part": {
             "line": 3,
-            "text": "c",
-            "note": "新しい文字"
+            "text": "c"
           },
           "figure": {
             "tag": {

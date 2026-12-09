@@ -274,8 +274,7 @@
           "say": "最初の区切りまでは、始めの値を書きましょう。",
           "part": {
             "line": 3,
-            "text": "let i = 1",
-            "note": "i は周の番号"
+            "text": "let i = 1"
           },
           "figure": {
             "tag": {
@@ -287,8 +286,7 @@
           "say": "真ん中は、くり返しを続ける条件になります。",
           "part": {
             "line": 3,
-            "text": "i <= 5",
-            "note": "続ける条件"
+            "text": "i <= 5"
           },
           "figure": {
             "pulse": ["step"]
