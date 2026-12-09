@@ -1,0 +1,568 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`catch (failure) { if (failure instanceof SyntaxError) return null; throw failure; }` を使い、`JSON.parse(\"{\")` の失敗を `null` にし、ほかの例外は外へ届けられる。種類を分類するときは `new RangeError(...)` を `\"RangeError\"` にできる。",
+    "stuck": "catch ですべての失敗を同じ値に置き換え、受付機の故障まで隠してしまいやすい。",
+    "points": [
+      "catch の中で種類を確かめ、扱える失敗だけ処理して、それ以外は投げ直します。"
+    ],
+    "leaveOut": [
+      "独自のエラーのクラス",
+      "catch の中での型注釈"
+    ]
+  },
+  "summary": [
+    "読めない票は SyntaxError で見分けます。",
+    "扱えない失敗は、投げ直して外へ届けます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "予約票の文字",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "読めない票",
+          "icon": "question",
+          "at": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "受付機の故障",
+          "icon": "flag",
+          "at": [
+            3,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "予約票が読めないとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "Thrown if the string to parse is not valid JSON."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "When a catch block is used, the catch block is executed when any exception is thrown from within the try block."
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "予約票の文字を読んで、予約の内容を取り出します。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "読めない票のときは、入力をやり直してもらいたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "別の故障のときは、処理の外へ知らせたいと思います。",
+          "show": [
+            "n2"
+          ],
+          "pulse": [
+            "n2"
+          ]
+        },
+        {
+          "say": "届いた失敗を、ここで扱えるかどうか、どう見分けますか。",
+          "pulse": [
+            "n1",
+            "n2"
+          ],
+          "mark": [
+            {
+              "on": "n2",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "broken-slip",
+      "kind": "code",
+      "title": "壊れた予約票を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "Thrown if the string to parse is not valid JSON."
+        },
+        {
+          "ref": "SRC-mdn-js-syntaxerror-20261204",
+          "quote": "The SyntaxError object represents an error when trying to interpret syntactically invalid code."
+        }
+      ],
+      "code": [
+        "const slip = \"{\";",
+        "try {",
+        "  JSON.parse(slip);",
+        "} catch (failure) {",
+        "  if (failure instanceof Error) console.log(failure.name); // SyntaxError",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "壊れた予約票を、JSON.parse で読みます。",
+          "focus": [
+            0,
+            2
+          ]
+        },
+        {
+          "say": "読めない文字のときは、SyntaxError が投げられます。",
+          "focus": [
+            2
+          ],
+          "term": {
+            "text": "SyntaxError",
+            "note": "読めない文字の例外"
+          }
+        },
+        {
+          "say": "catch の中の記録に、その種類の名前が出ます。",
+          "focus": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slip-quiz",
+      "kind": "code",
+      "title": "値が抜けた予約票",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "Thrown if the string to parse is not valid JSON."
+        },
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "Subclasses like TypeError and SyntaxError provide their own name properties."
+        }
+      ],
+      "code": [
+        "const slip = '{\"room\": }';",
+        "try {",
+        "  JSON.parse(slip);",
+        "} catch (failure) {",
+        "  if (failure instanceof Error) console.log(failure.name);",
+        "}",
+        "// A: TypeError",
+        "// B: SyntaxError",
+        "// C: RangeError"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "beats": [
+        {
+          "say": "この予約票を読むと、記録される名前は、どれでしょうか。",
+          "type": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "slip-answer",
+      "kind": "code",
+      "title": "値が抜けた予約票の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "Thrown if the string to parse is not valid JSON."
+        },
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "Subclasses like TypeError and SyntaxError provide their own name properties."
+        }
+      ],
+      "code": [
+        "const slip = '{\"room\": }';",
+        "try {",
+        "  JSON.parse(slip);",
+        "} catch (failure) {",
+        "  if (failure instanceof Error) console.log(failure.name); // SyntaxError",
+        "}",
+        "// A: TypeError",
+        "// B: SyntaxError",
+        "// C: RangeError"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            7
+          ],
+          "part": {
+            "line": 7,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "TypeError は、値の種類が合わないときの名前です。",
+          "focus": [
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "値が抜けた票は読めないので、SyntaxError です。",
+          "focus": [
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "RangeError は、範囲の外のときの名前です。",
+          "focus": [
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "catch-all",
+      "kind": "code",
+      "title": "どの失敗も null にする",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "When a catch block is used, the catch block is executed when any exception is thrown from within the try block."
+        },
+        {
+          "ref": "SRC-mdn-js-json-parse-20261204",
+          "quote": "Thrown if the string to parse is not valid JSON."
+        }
+      ],
+      "code": [
+        "const broken = () => \"{\";",
+        "const offline = (): string => {",
+        "  throw new RangeError(\"受付機の故障\");",
+        "};",
+        "function readSlip(read: () => string): unknown {",
+        "  try {",
+        "    return JSON.parse(read());",
+        "  } catch {",
+        "    return null;",
+        "  }",
+        "}",
+        "console.log(readSlip(broken), readSlip(offline)); // null null"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "予約票を読む関数に、文字を返す関数を渡します。",
+          "focus": [
+            4,
+            6
+          ]
+        },
+        {
+          "say": "どんな失敗も、catch が受けて null を返します。",
+          "focus": [
+            7,
+            8
+          ]
+        },
+        {
+          "say": "壊れた票は、null で困りません。",
+          "focus": [
+            0
+          ]
+        },
+        {
+          "say": "でも、受付機の故障まで、null になってしまいます。",
+          "focus": [
+            1,
+            2,
+            3,
+            11
+          ],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narrow-catch",
+      "kind": "motion",
+      "title": "拾う失敗を絞る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "A common use case for this is to only catch (and silence) a small subset of expected errors, and then re-throw the error in other cases:"
+        },
+        {
+          "ref": "SRC-mdn-js-syntaxerror-20261204",
+          "quote": "SyntaxError is a subclass of Error."
+        }
+      ],
+      "motion": "local:narrow-catch",
+      "beats": [
+        {
+          "say": "壊れた票も、受付機の故障も、同じ catch に届きます。"
+        },
+        {
+          "say": "どちらも null になり、故障が見えなくなります。"
+        },
+        {
+          "say": "そこで、catch で受けた失敗の種類を確かめます。"
+        },
+        {
+          "say": "読めない票のときだけ、null を返します。"
+        },
+        {
+          "say": "それ以外の失敗は、そのまま投げ直します。"
+        },
+        {
+          "say": "扱える失敗だけを拾い、故障は外へ届きます。"
+        }
+      ]
+    },
+    {
+      "id": "kind",
+      "kind": "code",
+      "title": "種類の名前を返す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptでエラーの型によってエラーハンドリングを分岐したい場合は、catchブロックの中で分岐を書く方法で対応します。"
+        },
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "RangeError is a subclass of Error."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "instanceofは継承関係をチェックすることもできます。"
+        }
+      ],
+      "code": [
+        "function kindOf(failure: unknown): string {",
+        "  if (failure instanceof TypeError) return \"TypeError\";",
+        "  if (failure instanceof RangeError) return \"RangeError\";",
+        "  if (failure instanceof SyntaxError) return \"SyntaxError\";",
+        "  if (failure instanceof Error) return \"Error\";",
+        "  return \"unknown\";",
+        "}",
+        "console.log(kindOf(new RangeError(\"範囲外\"))); // RangeError"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "種類の名前を返すときは、具体的な種類から確かめます。",
+          "focus": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "say": "どの種類も、Error の子として扱えます。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "Error は最後に確かめ、当たらなければ unknown です。",
+          "focus": [
+            4,
+            5
+          ]
+        },
+        {
+          "say": "RangeError を渡すと、RangeError と返ります。",
+          "focus": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kind-quiz",
+      "kind": "code",
+      "title": "Error を先に確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "instanceofは継承関係をチェックすることもできます。"
+        },
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "RangeError is a subclass of Error."
+        }
+      ],
+      "code": [
+        "function kindOf(failure: unknown): string {",
+        "  if (failure instanceof Error) return \"Error\";",
+        "  if (failure instanceof RangeError) return \"RangeError\";",
+        "  return \"unknown\";",
+        "}",
+        "console.log(kindOf(new RangeError(\"範囲外\")));",
+        "// A: RangeError",
+        "// B: Error",
+        "// C: unknown"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "beats": [
+        {
+          "say": "この並びで最後に記録される名前は、どれでしょうか。",
+          "type": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "kind-answer",
+      "kind": "code",
+      "title": "Error を先に確かめるの答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+          "quote": "instanceofは継承関係をチェックすることもできます。"
+        },
+        {
+          "ref": "SRC-mdn-js-rangeerror-20261204",
+          "quote": "RangeError is a subclass of Error."
+        }
+      ],
+      "code": [
+        "function kindOf(failure: unknown): string {",
+        "  if (failure instanceof Error) return \"Error\";",
+        "  if (failure instanceof RangeError) return \"RangeError\";",
+        "  return \"unknown\";",
+        "}",
+        "console.log(kindOf(new RangeError(\"範囲外\"))); // Error",
+        "// A: RangeError",
+        "// B: Error",
+        "// C: unknown"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            7
+          ],
+          "part": {
+            "line": 7,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "RangeError の判定は、先の Error のあとです。",
+          "focus": [
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "RangeError も Error の子なので、先に当たります。",
+          "focus": [
+            7
+          ],
+          "mark": [
+            {
+              "line": 7,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "Error の子なので、unknown にはなりません。",
+          "focus": [
+            8
+          ],
+          "mark": [
+            {
+              "line": 8,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    }
+  ]
+}

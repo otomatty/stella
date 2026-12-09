@@ -1,0 +1,408 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`class BookingFieldError extends Error` に `readonly field: string` を持たせ、`super(detail)` のあと `this.name = \"BookingFieldError\"` と項目を設定する。作った値から `\"roomCode\"`、`\"部屋番号が空です\"`、`\"BookingFieldError\"` を読める。",
+    "stuck": "理由の文だけでは、どの欄の失敗かを呼び出し側が受け取れない。",
+    "points": [
+      "Error を継承したクラスに、super で案内文を渡し、欄の名前などの情報を足します。"
+    ],
+    "leaveOut": [
+      "親子のクラスの使い分け",
+      "cause を持たせる書き方"
+    ]
+  },
+  "summary": [
+    "super に案内文を渡すと message に入ります。",
+    "欄の名前は field に持たせます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "空の予約票",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "失敗した欄",
+          "icon": "flag",
+          "at": [
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    "inherit": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "Error",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "独自エラー",
+          "icon": "flag",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "どの欄で失敗したか",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-error-20261209",
+          "quote": "You might want to define your own error types deriving from Error to be able to throw new MyError() and use instanceof MyError to check the kind of error in the exception handler."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "例外にはErrorオブジェクトを使い、throw構文で例外を投げます。"
+        }
+      ],
+      "board": "purpose",
+      "beats": [
+        {
+          "say": "予約票の欄が空だと、予約を受け付けられません。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "案内文と一緒に、どの欄で失敗したかも伝えたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "理由の文に加えて、欄の情報を運ぶには、どう書けばよいでしょうか。",
+          "pulse": [
+            "n0",
+            "n1"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extends-error",
+      "kind": "code",
+      "title": "Error を継承する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-classes-extends-20261209",
+          "quote": "The extends keyword is used in class declarations or class expressions to create a class that is a child of another class."
+        },
+        {
+          "ref": "SRC-typescriptbook-object-oriented-class-class-inheritance",
+          "quote": "サブクラスにコンストラクタを書く場合、スーパークラスのコンストラクタは必ず呼び出す必要があります。"
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "A string corresponding to the value passed to the Error() constructor as the first argument."
+        }
+      ],
+      "code": [
+        "class BookingFieldError extends Error {",
+        "  constructor(detail: string) {",
+        "    super(detail);",
+        "  }",
+        "}",
+        "const empty = new BookingFieldError(\"部屋番号が空です\");",
+        "console.log(empty.message); // 部屋番号が空です"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "Error を継承したクラスを作ります。",
+          "focus": [
+            0
+          ],
+          "term": {
+            "text": "独自エラー",
+            "ruby": "どくじえらー",
+            "note": "Error を継承した自作"
+          }
+        },
+        {
+          "say": "super に文を渡すと、親の Error が message に持ちます。",
+          "focus": [
+            1,
+            2
+          ]
+        },
+        {
+          "say": "作った値から、message で案内文を読めます。",
+          "focus": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "field-name",
+      "kind": "code",
+      "title": "欄と名前を足す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-super-20261209",
+          "quote": "It calls the parent class's constructor and binds the parent class's public fields, after which the derived class's constructor can further access and modify this."
+        },
+        {
+          "ref": "SRC-mdn-js-error-name-20261204",
+          "quote": "It represents the name for the type of error."
+        },
+        {
+          "ref": "SRC-mdn-js-error-20261209",
+          "quote": "You might want to define your own error types deriving from Error to be able to throw new MyError() and use instanceof MyError to check the kind of error in the exception handler."
+        }
+      ],
+      "code": [
+        "class BookingFieldError extends Error {",
+        "  readonly field: string;",
+        "  constructor(field: string, detail: string) {",
+        "    super(detail);",
+        "    this.name = \"BookingFieldError\";",
+        "    this.field = field;",
+        "  }",
+        "}",
+        "const empty = new BookingFieldError(\"roomCode\", \"部屋番号が空です\");",
+        "console.log(empty.field, empty.message, empty.name);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "コードでは、親の Error が案内文の message を持ちます。",
+          "focus": [
+            3
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ],
+            "tag": {
+              "n0": "message"
+            }
+          }
+        },
+        {
+          "say": "子のクラスには、欄の名前を読み取り専用の field で足します。",
+          "focus": [
+            1,
+            5
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "field"
+            }
+          }
+        },
+        {
+          "say": "name には、このクラスの名前を設定します。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "tag": {
+              "n1": "name"
+            }
+          }
+        },
+        {
+          "say": "作った値から、欄の名前と案内文を読めます。",
+          "focus": [
+            8,
+            9
+          ]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "inherit"
+      },
+      "reset": true
+    },
+    {
+      "id": "field-quiz",
+      "kind": "code",
+      "title": "欄の名前を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-super-20261209",
+          "quote": "It calls the parent class's constructor and binds the parent class's public fields, after which the derived class's constructor can further access and modify this."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "A string corresponding to the value passed to the Error() constructor as the first argument."
+        }
+      ],
+      "code": [
+        "class BookingFieldError extends Error {",
+        "  readonly field: string;",
+        "  constructor(field: string, detail: string) {",
+        "    super(detail);",
+        "    this.name = \"BookingFieldError\";",
+        "    this.field = field;",
+        "  }",
+        "}",
+        "const empty = new BookingFieldError(\"roomCode\", \"部屋番号が空です\");",
+        "console.log(empty.field);",
+        "// A: 部屋番号が空です",
+        "// B: roomCode",
+        "// C: BookingFieldError"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "beats": [
+        {
+          "say": "最後の行で記録される値は、どれでしょうか。",
+          "type": [
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "field-answer",
+      "kind": "code",
+      "title": "欄の名前を読むの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-super-20261209",
+          "quote": "It calls the parent class's constructor and binds the parent class's public fields, after which the derived class's constructor can further access and modify this."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "A string corresponding to the value passed to the Error() constructor as the first argument."
+        }
+      ],
+      "code": [
+        "class BookingFieldError extends Error {",
+        "  readonly field: string;",
+        "  constructor(field: string, detail: string) {",
+        "    super(detail);",
+        "    this.name = \"BookingFieldError\";",
+        "    this.field = field;",
+        "  }",
+        "}",
+        "const empty = new BookingFieldError(\"roomCode\", \"部屋番号が空です\");",
+        "console.log(empty.field); // roomCode",
+        "// A: 部屋番号が空です",
+        "// B: roomCode",
+        "// C: BookingFieldError"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            11
+          ],
+          "part": {
+            "line": 11,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "案内文は message で、field ではありません。",
+          "focus": [
+            10
+          ],
+          "mark": [
+            {
+              "line": 10,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "field には、最初の引数の欄の名前が入ります。",
+          "focus": [
+            11
+          ],
+          "mark": [
+            {
+              "line": 11,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "クラスの名前は、name に設定した値です。",
+          "focus": [
+            12
+          ],
+          "mark": [
+            {
+              "line": 12,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    }
+  ]
+}

@@ -1,9 +1,216 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch09/u04-error@6",
-  "contentHash": "bc62525eab263383fc0854ba903222a2a3d8ba8c8fb7f80e7d73ac7941b867af",
+  "unitId": "devlab-ts-ch09/u04-error@7",
+  "contentHash": "e7e7d18f944dfdd593982c8afc82c051ea2c1358a5d0ca881da250438bc027e3",
   "environmentRef": "ts-test-01@1",
   "uses": [
+    {
+      "contentId": "l1-error-kinds/t1-reject-input/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-throw-20261201",
+        "SRC-typescriptbook-statements-never",
+        "SRC-mdn-js-typeerror-20261209",
+        "SRC-mdn-js-rangeerror-20261204",
+        "SRC-mdn-js-error-name-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。入力の失敗に合う例外を投げることの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-error-kinds/t2-selective-catch/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-json-parse-20261204",
+        "SRC-mdn-js-syntaxerror-20261204",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-error-name-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+        "SRC-mdn-js-rangeerror-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。種類を確かめ、扱える例外だけ拾うことの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-error-kinds/knowledge.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-throw-20261201",
+        "SRC-typescriptbook-statements-never",
+        "SRC-mdn-js-typeerror-20261209",
+        "SRC-mdn-js-rangeerror-20261204",
+        "SRC-mdn-js-error-name-20261204",
+        "SRC-mdn-js-json-parse-20261204",
+        "SRC-mdn-js-syntaxerror-20261204",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptbook-object-oriented-class-instanceof-operator"
+      ],
+      "usedFor": "教材独自の知識問題。エラーの種類の読み方と結果の確かめ。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-custom-errors/t1-extend-error/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-classes-extends-20261209",
+        "SRC-mdn-js-super-20261209",
+        "SRC-mdn-js-error-20261209",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-js-error-name-20261204",
+        "SRC-typescriptbook-object-oriented-class-class-inheritance",
+        "SRC-typescriptbook-statements-exception"
+      ],
+      "usedFor": "スライドと絵コンテで参照。受付に必要な情報を持つエラーを作ることの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-custom-errors/t2-subtypes/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-classes-extends-20261209",
+        "SRC-mdn-js-error-20261209",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+        "SRC-typescriptbook-statements-exception"
+      ],
+      "usedFor": "スライドと絵コンテで参照。親子のエラーから案内を選ぶことの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-custom-errors/t3-log-record/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-mdn-js-string-function",
+        "SRC-mdn-js-error-name-20261204",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-js-error-20261209"
+      ],
+      "usedFor": "スライドと絵コンテで参照。届いた理由を記録用の形にそろえることの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-custom-errors/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-classes-extends-20261209",
+        "SRC-mdn-js-super-20261209",
+        "SRC-mdn-js-error-20261209",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-js-error-name-20261204",
+        "SRC-typescriptbook-object-oriented-class-class-inheritance",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-typescriptbook-object-oriented-class-instanceof-operator",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-js-string-function"
+      ],
+      "usedFor": "教材独自の知識問題。独自のエラーの読み方と結果の確かめ。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-pass-failures/t1-cause-chain/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-error-cause-20261204",
+        "SRC-mdn-js-error-constructor-20261205",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-js-instanceof-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。エラーに残した原因をたどることの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-pass-failures/t2-return-outcome/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-return-20261209",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-js-string-function",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-mdn-js-error-cause-20261204"
+      ],
+      "usedFor": "スライドと絵コンテで参照。失敗時の結果を呼び出し側に返すことの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-pass-failures/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-error-cause-20261204",
+        "SRC-mdn-js-error-constructor-20261205",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-js-string-function"
+      ],
+      "usedFor": "教材独自の知識問題。失敗を渡すの読み方と結果の確かめ。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-close-and-collect/t1-finally/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-js-array-push"
+      ],
+      "usedFor": "スライドと絵コンテで参照。受付の終わりを必ず記録することの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-close-and-collect/t2-aggregate/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-aggregateerror-20261209",
+        "SRC-mdn-js-aggregateerror-constructor-20261209",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-array-push",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-mdn-js-throw-20261201"
+      ],
+      "usedFor": "スライドと絵コンテで参照。失敗を集めてまとめて伝えることの根拠。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-close-and-collect/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptbook-statements-exception",
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-js-array-push",
+        "SRC-mdn-js-aggregateerror-20261209",
+        "SRC-mdn-js-aggregateerror-constructor-20261209",
+        "SRC-mdn-js-instanceof-20261204",
+        "SRC-mdn-js-throw-20261201"
+      ],
+      "usedFor": "教材独自の知識問題。後片付けとまとめの読み方と結果の確かめ。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
     {
       "contentId": "tasks/q04/README.md",
       "environmentRef": "ts-test-02@1",

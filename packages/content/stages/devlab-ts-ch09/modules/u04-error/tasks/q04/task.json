@@ -23,31 +23,38 @@
   "problems": [
     {
       "id": "q04-01-fail",
-      "title": "message を持つ Error を必ず投げる"
+      "title": "message を持つ Error を必ず投げる",
+      "after": "4-1-1"
     },
     {
       "id": "q04-02-error-message",
-      "title": "error が Error ならその message、そうでなければ \"不明なエラー\" を返す"
+      "title": "error が Error ならその message、そうでなければ \"不明なエラー\" を返す",
+      "after": "4-2-3"
     },
     {
       "id": "q04-03-check-range",
-      "title": "n が min 以上 max 以下ならそのまま返す"
+      "title": "n が min 以上 max 以下ならそのまま返す",
+      "after": "4-1-1"
     },
     {
       "id": "q04-04-require-string",
-      "title": "value が文字列ならそのまま返す"
+      "title": "value が文字列ならそのまま返す",
+      "after": "4-1-1"
     },
     {
       "id": "q04-05-parse-json-or-null",
-      "title": "text を JSON.parse で読んで返す"
+      "title": "text を JSON.parse で読んで返す",
+      "after": "4-1-2"
     },
     {
       "id": "q04-06-error-kind",
-      "title": "TypeError なら \"TypeError\"、RangeError なら \"RangeError\"、SyntaxError なら \"SyntaxError\"、それ以外の Error なら \"Error\"、Error でなければ \"unknown\" を返す"
+      "title": "TypeError なら \"TypeError\"、RangeError なら \"RangeError\"、SyntaxError なら \"SyntaxError\"、それ以外の Error なら \"Error\"、Error でなければ \"unknown\" を返す",
+      "after": "4-1-2"
     },
     {
       "id": "q04-07-validation-error",
       "title": "Error を継承したクラス ValidationError を書く",
+      "after": "4-2-1",
       "style": [
         {
           "kind": "use",
@@ -64,6 +71,7 @@
     {
       "id": "q04-08-timeout-error",
       "title": "Error を継承したクラス TimeoutError を書く",
+      "after": "4-2-1",
       "style": [
         {
           "kind": "use",
@@ -79,55 +87,68 @@
     },
     {
       "id": "q04-09-http-status-of",
-      "title": "error が HttpError ならその status、そうでなければ undefined を返す"
+      "title": "error が HttpError ならその status、そうでなければ undefined を返す",
+      "after": "4-2-2"
     },
     {
       "id": "q04-10-is-not-found",
-      "title": "error が NotFoundError、または status が 404 の HttpError なら true"
+      "title": "error が NotFoundError、または status が 404 の HttpError なら true",
+      "after": "4-2-2"
     },
     {
       "id": "q04-11-to-http-error",
-      "title": "status が 404 なら NotFoundError、それ以外なら HttpError を作って返す"
+      "title": "status が 404 なら NotFoundError、それ以外なら HttpError を作って返す",
+      "after": "4-2-2"
     },
     {
       "id": "q04-12-status-message",
-      "title": "NotFoundError なら \"見つかりません\"、それ以外の HttpError なら `通信エラー`、それ以外の Error なら message、Error でなければ \"不明なエラー\" を返す"
+      "title": "NotFoundError なら \"見つかりません\"、それ以外の HttpError なら `通信エラー`、それ以外の Error なら message、Error でなければ \"不明なエラー\" を返す",
+      "after": "4-2-2"
     },
     {
       "id": "q04-13-wrap-error",
-      "title": "message を持つ新しい Error を作って返す"
+      "title": "message を持つ新しい Error を作って返す",
+      "after": "4-3-1"
     },
     {
       "id": "q04-14-root-cause",
-      "title": "error の cause をたどり、いちばん元の原因を返す"
+      "title": "error の cause をたどり、いちばん元の原因を返す",
+      "after": "4-3-1"
     },
     {
       "id": "q04-15-try-or",
-      "title": "fn を呼んでその値を返す"
+      "title": "fn を呼んでその値を返す",
+      "after": "4-3-2"
     },
     {
       "id": "q04-16-attempt",
-      "title": "fn が値を返したら { ok: true, value }、例外を投げたら { ok: false, error } を返す"
+      "title": "fn が値を返したら { ok: true, value }、例外を投げたら { ok: false, error } を返す",
+      "after": "4-3-2"
     },
     {
       "id": "q04-17-collect-errors",
-      "title": "fns を順番にすべて呼び、投げられたエラーの message を集めた配列を返す"
+      "title": "fns を順番にすべて呼び、投げられたエラーの message を集めた配列を返す",
+      "after": "4-4-2"
     },
     {
       "id": "q04-18-with-finally",
-      "title": "fn の値を返す"
+      "title": "fn の値を返す",
+      "after": "4-4-1"
     },
     {
       "id": "q04-19-validate-all",
-      "title": "values に負の数があれば AggregateError を投げる"
+      "title": "values に負の数があれば AggregateError を投げる",
+      "after": "4-4-2"
     },
     {
       "id": "q04-20-error-to-json",
-      "title": "error が Error なら { name, message }、そうでなければ { name: \"Unknown\", message: String } を返す"
+      "title": "error が Error なら { name, message }、そうでなければ { name: \"Unknown\", message: String } を返す",
+      "after": "4-2-3"
     },
     {
       "id": "q04-error",
-      "title": "Error（応用問題）"
+      "title": "Error（応用問題）",
+      "after": "4-4-2"
     }
   ],
   "submit": {
