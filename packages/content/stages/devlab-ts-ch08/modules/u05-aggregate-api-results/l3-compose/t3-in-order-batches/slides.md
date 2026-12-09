@@ -85,7 +85,7 @@ async function namesInGroups(ids: readonly number[], size: number) {
 const started = Date.now();
 console.log(await namesInGroups([1, 3, 2, 4, 5], 3));
 // ["月の花子", "会員3", "会員2", "会員4", "会員5"]
-console.log(Date.now() - started); // 約 0.6 秒
+console.log((Date.now() - started) / 1000); // 約 0.6 秒
 ```
 
 総合問題では、4-2・4-3 の `timeout`・`tryAsync`・`withRetry` の書き方を同じファイルに写して使えます。

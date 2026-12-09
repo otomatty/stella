@@ -166,7 +166,8 @@
         "  const book = { id: 1, title: \"月の本\", copies: 3 };",
         "  const data = request.endsWith(\"/books\") ? [book] : book;",
         "  return new Response(JSON.stringify(data));",
-        "};"
+        "};",
+        "const base = \"https://library.example\";"
       ],
       "show": true,
       "beats": [

@@ -5,7 +5,7 @@ takeaway: "手続きごとに成功と失敗を分けて記録すると、失敗
 introduces: []
 requires: [async, await, Promise, catch, return await, Promise.allSettled, allSettled の status]
 header: "開発ラボG 課題 第1部"
-sourceRefs: [SRC-mdn-js-try-catch-20261204, SRC-mdn-js-promise-all-settled-20261209, SRC-mdn-js-await-20261209, SRC-mdn-js-instanceof-20261204, SRC-mdn-js-return-20261209]
+sourceRefs: [SRC-mdn-js-try-catch-20261204, SRC-mdn-js-promise-all-settled-20261209, SRC-mdn-js-await-20261209, SRC-mdn-js-instanceof-20261204, SRC-mdn-js-return-20261209, SRC-mdn-js-async-function-20261209, SRC-mdn-js-error-message-20261204]
 ---
 
 <!-- _class: lead -->

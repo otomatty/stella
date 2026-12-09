@@ -150,7 +150,7 @@
       "beats": [
         {
           "say": "今回は三つの返事のうち、真ん中だけが失敗します。",
-          "focus": [2],
+          "focus": [1],
           "figure": {
             "pulse": ["n0"],
             "show": ["n0"]
@@ -241,8 +241,8 @@
       "title": "返事に付く札の答え",
       "sources": [
         {
-          "ref": "SRC-mdn-js-promise-all-settled-20261209",
-          "quote": "Asynchronously fulfilled, when all promises in the given iterable have settled (either fulfilled or rejected)."
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "The message data property of an Error instance is a human-readable description of the error."
         },
         {
           "ref": "SRC-mdn-js-promise-all-settled-20261209",
@@ -313,15 +313,15 @@
       "sources": [
         {
           "ref": "SRC-mdn-js-promise-all-settled-20261209",
-          "quote": "The value that the promise was fulfilled with."
-        },
-        {
-          "ref": "SRC-mdn-js-promise-all-settled-20261209",
           "quote": "The reason that the promise was rejected with."
         },
         {
           "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
           "quote": "\"Property '{0}' does not exist on type '{1}'.\": { \"category\": \"Error\", \"code\": 2339"
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "Only present if status is \"fulfilled\". The value that the promise was fulfilled with."
         }
       ],
       "motion": "local:read-outcome",
@@ -352,12 +352,12 @@
       "title": "冊数と失敗の理由をそれぞれ残す",
       "sources": [
         {
-          "ref": "SRC-mdn-js-promise-all-settled-20261209",
-          "quote": "A string, either \"fulfilled\" or \"rejected\", indicating the eventual state of the promise."
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "The message data property of an Error instance is a human-readable description of the error."
         },
         {
-          "ref": "SRC-mdn-js-promise-all-settled-20261209",
-          "quote": "The value that the promise was fulfilled with."
+          "ref": "SRC-mdn-js-instanceof-20261204",
+          "quote": "The instanceof operator tests to see if the prototype property of a constructor appears anywhere in the prototype chain of an object."
         },
         {
           "ref": "SRC-mdn-js-promise-all-settled-20261209",
@@ -365,7 +365,9 @@
         }
       ],
       "code": [
-        "const counts: number[] = [];",
+        "const jobs = [Promise.resolve(3), Promise.reject(new Error(\"貸出中です\"))];",
+        "Promise.allSettled(jobs).then((slips) => {",
+        "  const counts: number[] = [];",
         "  const reasons: string[] = [];",
         "  for (const result of slips) {",
         "    if (result.status === \"fulfilled\") {",
@@ -382,23 +384,23 @@
       "beats": [
         {
           "say": "for で、一件ずつ受け取った結果を見ます。",
-          "focus": [2]
-        },
-        {
-          "say": "成功した分は、冊数の配列に足します。",
           "focus": [4]
         },
         {
-          "say": "失敗した分は、理由を型の分からない値として受け取ります。",
+          "say": "成功した分は、冊数の配列に足します。",
           "focus": [6]
         },
         {
+          "say": "失敗した分は、理由を型の分からない値として受け取ります。",
+          "focus": [8]
+        },
+        {
           "say": "Error かを確かめてから、失敗の文字を配列に足します。",
-          "focus": [7]
+          "focus": [9]
         },
         {
           "say": "この例では、3 冊と貸出中の理由が残ります。",
-          "focus": [10]
+          "focus": [12]
         }
       ]
     }

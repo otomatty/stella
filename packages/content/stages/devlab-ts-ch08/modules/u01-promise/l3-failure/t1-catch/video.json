@@ -192,7 +192,7 @@
       "code": [
         "const stock = Promise.reject(new Error(\"貸出中です\"));",
         "const copies = stock.catch(() => 0);",
-        "copies.then((count) => console.log(count)); // 0",
+        "copies.then((count) => console.log(count));",
         "// A: 失敗した理由",
         "// B: 代わりの 0 冊",
         "// C: 元の取り寄せ票"

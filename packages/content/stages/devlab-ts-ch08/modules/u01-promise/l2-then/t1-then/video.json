@@ -192,7 +192,7 @@
         "const slip = Promise.resolve(\"月の本\");",
         "const titleSize =",
         "  slip.then((title) => title.length);",
-        "titleSize.then((size) => console.log(size)); // 3",
+        "titleSize.then((size) => console.log(size));",
         "// A: Promise<string>",
         "// B: number",
         "// C: Promise<number>"

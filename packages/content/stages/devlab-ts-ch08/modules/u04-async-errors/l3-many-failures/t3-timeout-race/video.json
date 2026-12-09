@@ -112,6 +112,12 @@
         }
       ],
       "code": [
+        "function pickupAfter(ms: number): Promise<string> {",
+        "  return new Promise((resolve) => {",
+        "    setTimeout(() => resolve(\"取り寄せ票21\"), ms);",
+        "  });",
+        "}",
+        "",
         "function timeoutAfter(ms: number): Promise<never> {",
         "  return new Promise((_, reject) => {",
         "    setTimeout(() => {",
@@ -124,12 +130,12 @@
       "beats": [
         {
           "say": "timeoutAfter が待つ時間の上限を受け取ります。",
-          "focus": [0]
+          "focus": [6]
         },
         {
           "say": "タイマーが動いたら失敗にします。",
           "part": {
-            "line": 3,
+            "line": 9,
             "text": "reject"
           }
         }

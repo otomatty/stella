@@ -121,7 +121,8 @@
         "    : key === \"broken\" ? 500 : 200;",
         "  const content = JSON.stringify({ id: 1, title: \"月の本\", copies: 3 });",
         "  return new Response(content, { status: code });",
-        "};"
+        "};",
+        "const base = \"https://library.example\";"
       ],
       "show": true,
       "beats": [
@@ -223,6 +224,33 @@
         {
           "say": "catch で失敗の理由を読み、HTTP 404 と出します。",
           "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "book-shape",
+      "kind": "code",
+      "title": "本の形を確かめる準備",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; copies: number };",
+        "function isBook(data: unknown): data is Book {",
+        "  return typeof data === \"object\" && data !== null",
+        "    && \"id\" in data && typeof data.id === \"number\"",
+        "    && \"title\" in data && typeof data.title === \"string\"",
+        "    && \"copies\" in data && typeof data.copies === \"number\";",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "本文を確かめるために、前に習った型述語を用意します。",
+          "focus": [1]
         }
       ]
     },
@@ -410,23 +438,28 @@
         }
       ],
       "code": [
+        "async function findCatalogBook(url: string): Promise<Book | null> {",
+        "  const res = await fetch(url);",
+        "  if (res.status === 404) return null;",
+        "  if (!res.ok) throw new Error(`HTTP ${res.status}`);",
         "  const data: unknown = await res.json();",
         "  if (!isBook(data)) throw new Error(\"本の形が違います\");",
-        "  return data;"
+        "  return data;",
+        "}"
       ],
       "show": true,
       "beats": [
         {
           "say": "成功した返事だけ、ここで本文を読みます。",
-          "focus": [0]
+          "focus": [4]
         },
         {
           "say": "本の形を確かめてから、月の本を返します。",
-          "focus": [1]
+          "focus": [5]
         },
         {
           "say": "本か null が届くので、戻り値は Promise に包みます。",
-          "focus": [2]
+          "focus": [0]
         }
       ]
     }

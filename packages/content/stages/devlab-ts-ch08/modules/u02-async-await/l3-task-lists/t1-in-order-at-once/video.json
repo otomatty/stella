@@ -262,8 +262,8 @@
           "quote": "Sequential composition can also be done more succinctly with async/await:"
         },
         {
-          "ref": "SRC-mdn-js-promise-constructor-20261209",
-          "quote": "The executor is called synchronously (as soon as the Promise is constructed) with the resolveFunc and rejectFunc functions as arguments."
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "Setting length to a value smaller than the current length truncates the array — elements beyond the new length are deleted."
         },
         {
           "ref": "SRC-mdn-js-await-20261209",
@@ -271,6 +271,7 @@
         }
       ],
       "code": [
+        "starts.length = 0;",
         "const jobs: (() => Promise<string>)[] = [startA, startB];",
         "async function processSlips(): Promise<string[]> {",
         "  const results: string[] = [];",
@@ -283,8 +284,12 @@
       "show": true,
       "beats": [
         {
+          "say": "前の例の開始記録を空にして、比べ直します。",
+          "focus": [0]
+        },
+        {
           "say": "依頼用紙に当たるのが、jobs に入れる関数です。",
-          "focus": [0],
+          "focus": [1],
           "figure": {
             "show": ["n0"],
             "pulse": ["n0"]
@@ -292,11 +297,11 @@
         },
         {
           "say": "丸かっこを付けずに並べると、開始の記録は空です。",
-          "focus": [6]
+          "focus": [7]
         },
         {
           "say": "一周目の丸かっこで、取り寄せの依頼を出します。",
-          "focus": [3],
+          "focus": [4],
           "figure": {
             "show": ["n1"],
             "pulse": ["n1"],
@@ -307,7 +312,7 @@
         },
         {
           "say": "届いてから、貸出票の印刷を頼みます。",
-          "focus": [3],
+          "focus": [4],
           "figure": {
             "show": ["n2"],
             "pulse": ["n2"],
@@ -318,7 +323,7 @@
         },
         {
           "say": "この例では、結果を a、b の順に受け取ります。",
-          "focus": [7]
+          "focus": [8]
         }
       ],
       "panel": {

@@ -345,7 +345,7 @@
       "code": [
         "const started = Date.now();",
         "const ticket = await requestPickup(pickupDesk(), 3, 100);",
-        "console.log(ticket, Date.now() - started); // 取り寄せ票21、約 0.2 秒"
+        "console.log(ticket, Date.now() - started); // 取り寄せ票21、約 200 ミリ秒"
       ],
       "show": true,
       "beats": [

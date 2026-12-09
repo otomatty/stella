@@ -76,7 +76,7 @@ async function requestPickup(job: () => Promise<string>, max: number, ms: number
 
 const started = Date.now();
 const ticket = await requestPickup(pickupDesk(), 3, 100);
-console.log(ticket, Date.now() - started); // 取り寄せ票21、約 0.2 秒
+console.log(ticket, Date.now() - started); // 取り寄せ票21、約 200 ミリ秒
 
 try {
   await requestPickup(pickupDesk(true), 3, 100);

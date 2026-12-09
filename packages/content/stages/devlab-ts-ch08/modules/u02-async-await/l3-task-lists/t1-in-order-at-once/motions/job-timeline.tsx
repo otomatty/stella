@@ -7,6 +7,7 @@ const calls = ["for (const job of jobs) {", "  results.push(await job());", "}"]
 const all = ["const promises = jobs.map((job) => job());", "return await Promise.all(promises);"];
 const left = 1070;
 const scale = 1.25;
+const parallelDuration = 300;
 const requests = [
   { label: "取り寄せ", serialStart: 0, duration: 300, color: BLUE },
   { label: "印刷", serialStart: 300, duration: 200, color: VIOLET },
@@ -15,6 +16,7 @@ const requests = [
 export default function JobTimeline({ beats }: MotionProps) {
   const time = useCurrentFrame() / useVideoConfig().fps;
   const simultaneous = fadeAt(time, beats[1].start, 1);
+  const elapsed = simultaneous * parallelDuration;
   const finish = fadeAt(time, beats[2].start, 0.4);
   const totals = fadeAt(time, beats[3].start, 0.4);
   return (
@@ -76,7 +78,7 @@ export default function JobTimeline({ beats }: MotionProps) {
             <rect
               x={left}
               y={526 + index * 79}
-              width={duration * scale * simultaneous}
+              width={Math.min(elapsed, duration) * scale}
               height={62}
               rx={12}
               fill={color}
@@ -93,11 +95,16 @@ export default function JobTimeline({ beats }: MotionProps) {
           </g>
         );
       })}
-      <path d={`M${left + 300 * scale} 517v165`} stroke={BLUE} strokeWidth={4} opacity={finish} />
+      <path
+        d={`M${left + parallelDuration * scale} 517v165`}
+        stroke={BLUE}
+        strokeWidth={4}
+        opacity={finish}
+      />
       <Text x={left + 500 * scale} y={373} size={34} opacity={totals}>
         約 500 ms
       </Text>
-      <Text x={left + 300 * scale} y={752} size={34} opacity={totals}>
+      <Text x={left + parallelDuration * scale} y={752} size={34} opacity={totals}>
         約 300 ms
       </Text>
     </svg>

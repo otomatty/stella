@@ -127,7 +127,7 @@
 - **q02 の問15 は `countFound`、問16 は `firstAdult` です。** どちらもループの中の `try`・`catch` で解けるので、2-2-2 にまとめます。問16 は最初に見つかった時点で止めるため、`return` をループの中に書きます。
 - **q02 の応用問題には、解説を書く欄があります。** 本文は `FetchUser` を引数で受け取る形で、解説の文章は、どのテストも確かめません。動画では扱わず、2-3-2 の補足で一言触れるだけにします。
 - **q03 問8〜問11 は、型の確認の形が同じです。** `Array.isArray` と `every(isBook)` を 3-2-2 で見せます。`encodeURIComponent` (問11) は 05章 6-2-3 で習っています。問6 (1 件の型述語) も 3-2-2 にまとめるので、レッスン一覧では問5・問7 (3-2-1) が問6 より先に並びます。
-- **q03 は、課題の `sources` に fetch・Response・URLSearchParams の資料がありません。** 台帳に足す候補を下に挙げます。
+- **q03 は、課題の `sources` に fetch・Response・URLSearchParams の資料がありません。** 動画に使う登録済みの資料を下に挙げます。
 - **q04 問13・問14 は、新しい書き方がありません。** 「確かめて `throw`」は 03章・04章で習った書き方を `async` 関数の中で使うだけです。4-1-3 で、`async` 関数の中の `throw` が返す Promise を失敗にすることを、値の確認と包み直しの 2 つの場面で 1 本にまとめて示します。
 - **q04 問12 の解答例は、タイマーを止めません。** 手元の Node 22 で、`Promise.race` に使ったタイマーを止めずにいると、プログラムの終了が 3 秒遅れることを確かめました。テストは `clearTimeout` を求めないので、4-3-3 は動作の説明にとどめ、`clearTimeout` は補足で一言だけ触れます。
 - **q04 問17・問18 は、問9〜問16 より前の動画で解けます。** 問17・問18 は `retry` の `catch` の中に待ちと判断を足すだけです。レッスン一覧では問17・問18 が問9〜問16 の前に並びます。
@@ -154,7 +154,7 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 この単元が終わると、受講者は、待つ値を `Promise` で作り、`then`・`catch`・`finally` でつなぎ、複数の `Promise` を `all`・`race`・`allSettled` でまとめられます。
 
-単元は `u01-promise`、10 トピック、予定時間は 3 時間です。`SRC-typescriptbook-asynchronous`・`SRC-typescriptbook-asynchronous-promise` は Promise の説明の根拠に使います。`setTimeout`・`Promise.all`・`finally` などの個別の資料は、台帳に `draft` で足す予定です (下の「台帳に足す候補」)。
+単元は `u01-promise`、10 トピック、予定時間は 3 時間です。`SRC-typescriptbook-asynchronous`・`SRC-typescriptbook-asynchronous-promise` は Promise の説明の根拠に使います。`setTimeout`・`Promise.all`・`finally` などの個別の資料は、台帳に `draft` で登録済みです (下の「参照元の登録状況」)。
 
 ### レッスン 1-1 Promise を作る
 
@@ -215,7 +215,7 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 | 2-1-2 | `l1-await-basics/t2-sequential` | await を並べると待ちが足し算になる | `const a = await stockAt(1); const b = await stockAt(2); return a + b;` で、300 ミリ秒ずつの待ちが合計で約 0.6 秒かかり、合計の冊数 8 を返せる。`for (const id of ids) { titles.push(await titleOf(id)); }` で題名を 1 冊ずつ順に集め、`await pause(100)` で `Promise<void>` を待つと、値は受け取れないが次の行が待たされる。 | 2 つの分館の在庫を、1 つ目が届いたら 2 つ目を問い合わせて合計したい。本の番号の一覧から題名を 1 冊ずつ順に取り寄せ、少し待ってから返却の手続きを進めたい。 | 待ちを 1 つずつ順に行い、結果を合わせるには、どう書けばよいでしょうか。 | コードと図。順序: ① 時間の線の上に、1 つ目の待ちのあとに 2 つ目の待ちが続く。`Date.now()` の差が約 600 ミリ秒と出る → ② `for...of` の 1 周ごとに `await` の待ちが入り、`titles` の配列が 1 つずつ増える → ③ `pause` の票は中身が空 (`void`) で、`await` はその票が決まるまで次の行を止める | — | 問7・問9・問17 | 新方式 |
 | 2-1-3 | `l1-await-basics/t3-at-once` | 同時に待って、そろってから使う | `const [a, b] = await Promise.all([stockAt(1), stockAt(2)]); return a + b;` で、300 ミリ秒ずつの待ちが約 0.3 秒で終わり、合計の冊数 8 を返せる。`const books = await Promise.all(ids.map((id) => findBook(id)));` で `Book[]` を受け取れ、`await` を付け忘れると `books[0].title` が `Promise<Book>` の中に無く `TS2339` になる。 | 2 つの分館の在庫を、同時に問い合わせて合計したい。本の番号の一覧から、全部の本を同時に取り寄せて、そろったら題名を並べたい。 | 複数の待ちを同時に行い、結果を受け取るには、どう書けばよいでしょうか。 | コードと図。順序: ① 2-1-2 の時間の線を重ね、2 本の待ちが並んで進み、全体が約 0.3 秒になる。`const [a, b]` が 1-4-1 のタプルの分割代入であることを一言で結ぶ → ② `map` が約束の配列を作り、`all` が配列の約束にまとめる 2 段の図 → ③ 間違うコード: `await` を忘れた `Promise<Book>[]` の `TS2339` を見せ、`Promise.all` に渡す形に直す | — | 問8・問10・問11・問12 | 新方式 |
 
-2-1-1 は `async`・`await` の最初の動画です。1-2-1 の `then` 版と見比べて、書き方が変わるだけで中身は同じ `Promise` であることを示します。`async` 関数の戻り値に `Promise<T>` を書かないと `TS1064` (`The return type of an async function or method must be the global Promise<T> type. Did you mean to write 'Promise<number>'?`) が出ることは、TypeScript 7.0.2 で確かめました。`TS1308` は、`'await' expressions are only allowed within async functions and at the top levels of modules.` です。2-1-1 は `async` 関数とアロー関数を 1 本で見せるので、問5 と問6 は同じトピックに並びます。2-1-2 の `pause` は 1-1-2 の `new Promise` で作る関数です。課題の `wait` と同名にならないよう、教材例では `pause` を使います。2-1-2 は `await` を並べる形、`for...of` の中の `await`、`Promise<void>` を待つ形を、「順に待つ」1 本で見せます。2-1-3 の `TS2339` は、`Property 'title' does not exist on type 'Promise<Book>'.` で、TypeScript 7.0.2 で確かめました。2-1-3 は `Promise.all` で 2 つを待つ形と、`map` と `Promise.all` で配列を待つ形を 1 本で見せます。問11・問12 は、同時に取得した配列から最大・平均を求める問題です。最大や平均は 02章の `for` と `if` で足ります。問12 の解答例は `reduce` ですが、動画では `for` 文で足します (解答例は `reduce` だが、`for` 文で解けます)。
+2-1-1 は `async`・`await` の最初の動画です。1-2-1 の `then` 版と見比べて、書き方が変わるだけで中身は同じ `Promise` であることを示します。`async` 関数の戻り値の型に `string` などの非 Promise 型を明示すると `TS1064` (`The return type of an async function or method must be the global Promise<T> type. Did you mean to write 'Promise<string>'?`) が出ることは、TypeScript 7.0.2 で確かめました。`TS1308` は、`'await' expressions are only allowed within async functions and at the top levels of modules.` です。2-1-1 は `async` 関数とアロー関数を 1 本で見せるので、問5 と問6 は同じトピックに並びます。2-1-2 の `pause` は 1-1-2 の `new Promise` で作る関数です。課題の `wait` と同名にならないよう、教材例では `pause` を使います。2-1-2 は `await` を並べる形、`for...of` の中の `await`、`Promise<void>` を待つ形を、「順に待つ」1 本で見せます。2-1-3 の `TS2339` は、`Property 'title' does not exist on type 'Promise<Book>'.` で、TypeScript 7.0.2 で確かめました。2-1-3 は `Promise.all` で 2 つを待つ形と、`map` と `Promise.all` で配列を待つ形を 1 本で見せます。問11・問12 は、同時に取得した配列から最大・平均を求める問題です。最大や平均は 02章の `for` と `if` で足ります。問12 の解答例は `reduce` ですが、動画では `for` 文で足します (解答例は `reduce` だが、`for` 文で解けます)。
 
 ### レッスン 2-2 await の失敗を拾う
 
@@ -239,7 +239,7 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 
 この単元が終わると、受講者は、`fetch` で取得した返事を、成功かどうかと形を確かめてから使い、`GET`・`POST`・`PATCH`・`DELETE` を書けます。
 
-単元は `u03-fetch`、9 トピック、予定時間は 2.75 時間です。`SRC-typescriptbook-asynchronous-async`・`SRC-typescriptbook-asynchronous-await` は `await` の根拠に使い、`fetch`・`Response`・`URLSearchParams`・`Headers` の資料は台帳に `draft` で足す予定です (下の「台帳に足す候補」)。
+単元は `u03-fetch`、9 トピック、予定時間は 2.75 時間です。`SRC-typescriptbook-asynchronous-async`・`SRC-typescriptbook-asynchronous-await` は `await` の根拠に使い、`fetch`・`Response` の個別項目・`URLSearchParams` のコンストラクターと `toString()` の資料は台帳に `draft` で登録済みです (下の「参照元の登録状況」)。
 
 動画の `fetch` は、すべて返事を用意した `fetch` への差し替えで見せます。差し替えは 3-1-1 で 1 回説明し (方針 8)、以降の動画は例の冒頭に置くだけにします。本物の通信を 1 場面だけ見せたいときは、画面外で Node の `http.createServer` による `localhost` の小さなサーバーを立てて呼びます (確かめる予定)。
 
@@ -346,7 +346,7 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 | ID | パス | テーマ (題) | ゴール | やりたいこと | 問い | 見せ方 | 導入する語 | あとに出す問題 | 動画 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 5-3-1 | `l3-compose/t1-two-stage` | 1 段目の結果を使って 2 段目を同時に取得する | `const loans = await fetchLoans(id); const notes = await Promise.all(loans.map((loan) => fetchRemarks(loan.id)));` で、貸出の一覧を得てから、それぞれの貸出の書き込みを同時に取得して 1 つの配列に並べられる。 | 会員の貸出の一覧を取り寄せ、それぞれの本に付いた書き込みを、全部同時に取り寄せたい。 | 1 つ目の結果を使って、2 つ目の取得を同時に始めるには、どう書けばよいでしょうか。 | コードと図。時間の線に、1 段目の待ち → 2 段目の同時の待ちが並ぶ。書き込みの数の合計 (問18) と、本文だけを並べる形 (問10) の 2 つの出口に分かれる | — | 問10・問18 | 新方式 |
-| 5-3-2 | `l3-compose/t2-per-id` | 番号ごとに複数の取得を束ねる | `await Promise.allSettled(ids.map(async (id) => { const [member, loans] = await Promise.all([fetchMember(id), fetchLoans(id)]); return { name: member.name, loanCount: loans.length }; }))` で、番号ごとに会員と貸出を同時に取って束ね、取れなかった会員は除いて `ids` の順に並べられる。外側を `Promise.all` にすれば、1 人でも失敗したときは全体が失敗になる。 | 会員番号の一覧から、貸出がいちばん多い人を調べたい。貸出の一覧に、貸りた人の名前を付けたい。 | 番号ごとに、複数の取得を組み合わせた 1 つの値を作るには、どう書けばよいでしょうか。 | コードと図。番号ごとの小さな `Promise.all` が並び、その外側に全体を `allSettled` (失敗した人は除く) か `Promise.all` (失敗したら全体が失敗) で束ねる 2 重の図 | — | 問15・問16 | 新方式 |
+| 5-3-2 | `l3-compose/t2-per-id` | 番号ごとに複数の取得を束ねる | `await Promise.allSettled(ids.map(async (id) => { const [member, loans] = await Promise.all([fetchMember(id), fetchLoans(id)]); return { name: member.name, loanCount: loans.length }; }))` で、番号ごとに会員と貸出を同時に取って束ね、取れなかった会員は除いて `ids` の順に並べられる。外側を `Promise.all` にすれば、1 人でも失敗したときは全体が失敗になる。 | 会員番号の一覧から、貸出がいちばん多い人を調べたい。貸出の一覧に、借りた人の名前を付けたい。 | 番号ごとに、複数の取得を組み合わせた 1 つの値を作るには、どう書けばよいでしょうか。 | コードと図。番号ごとの小さな `Promise.all` が並び、その外側に全体を `allSettled` (失敗した人は除く) か `Promise.all` (失敗したら全体が失敗) で束ねる 2 重の図 | — | 問15・問16 | 新方式 |
 | 5-3-3 | `l3-compose/t3-in-order-batches` | 順番に試す・区切って順番に動かす | `for (const id of ids) { try { return (await fetchMember(id)).name; } catch { continue; } }` で、最初に取れた会員の名前を返せる。`for (let i = 0; i < ids.length; i += size) { const group = ids.slice(i, i + size); … await Promise.all(group.map(…)) … }` で、`size` 人ずつ同時に、区切りどうしは順番に取得して、`ids` の順に名前を並べられる。`size` が 1 未満なら `Error` を投げる。 | 会員番号の候補を前から順に試し、最初に取り寄せできた会員の名前を使いたい。会員番号の一覧が多いので、3 人ずつ区切って取り寄せ、一度に問い合わせる数を抑えたい。 | 候補を前から順に試して取れたところで止める書き方と、決まった数ずつ同時に、区切りどうしは順番に動かす書き方は、どう書けばよいでしょうか。 | コードと図。順序: ① 2-2-2 のループに、`return` で止まる矢印を足す。後ろの候補には届かない → ② 07章 8-1-4 の `slice` による区切りに、区切りごとの `Promise.all` を重ねる。時間の線に、3 人ぶんの待ちが段ごとに並ぶ | — | 問19・問20・総合問題 | 新方式 |
 
 5-3-1 の問10 は、投稿ごとのコメントの `text` を 1 つの配列にまとめる問題で、解答例は `flat` を使います。動画では、`for` 文の中で `push` して 1 つの配列にする形で見せます (解答例は `flat` だが、`for` 文で解ける)。問18 の合計も同じ 2 段の取得で、解答例は `reduce` です。5-3-2 は番号ごとの束ねで、外側の `allSettled` と `Promise.all` の選び方は 5-2-1 の続きです。問15 は失敗した人を除く `allSettled`、問16 は失敗したら全体が失敗の `Promise.all` です。問16 の解答例は `flatMap` ですが、動画では `for` 文で `push` します (解答例は `flatMap` だが、`for` 文で解けます)。5-3-3 は最初に取れたもので止める形と区切りを、「順番に動かす `for` の中に、同時に動かす `Promise.all` を入れる」形として 1 本で見せます。問19 の形は q02〜q04 で習った書き方なので、動画では 2 行の見直しにとどめます。総合問題 (`loadProfile`・`loadUsers`・`loadDashboard`・`formatDashboard`) は、`timeout`・`tryAsync`・`withRetry` を同じファイルの中に自分で書く必要があります。4-2・4-3 の書き方を写す形で足ります。5-3-3 の補足で、そのことを一言で伝えます。5-3-3 の `slice` による区切りは 07章 8-1-4 の既習です。
@@ -358,21 +358,58 @@ ID は単元・レッスン・トピックの順です。パスは各単元の `
 - **発展1 `mapWithLimit`。** 配列の要素に非同期の関数を当てるとき、同時に動かす数の上限を決めます。解答例は、`items.entries()` の 1 つの反復子を、上限の数の働き手が共有して取り合う形です。`SRC-typescriptbook-asynchronous-promise`・`SRC-typescriptbook-asynchronous-await` を参照します。
 - **発展2 `dedupe`。** 同じ引数で呼ばれた非同期の関数を、1 回だけ動かして結果を共有します。解答例は、`Map` に進行中の Promise を覚え、失敗したときは覚えを消す形です。`Map` は 09章で習うので、ここでは調べながら解く問題として扱います。`SRC-typescriptbook-builtin-api-map` を参照します。
 
-## 台帳に足す候補
+## 参照元の登録状況
 
-次の資料は、使う箇所を絞って台帳に `draft` で足す候補です。今回は `sources/registry.json` を変えていません。URL は、2026-12-08 に取得を試し、すべて応答が 200 であることを確かめました。
+### draft で登録済み
 
-- Promise の全体、`Promise` のコンストラクター、`then`・`catch`・`finally`・`resolve`・`reject` (q01 全体)。 [MDN Promise](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise)、[MDN Promise() コンストラクター](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise)、[MDN Promise.prototype.then()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/then)、[MDN Promise.prototype.catch()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch)、[MDN Promise.prototype.finally()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/finally)、[MDN Promise.resolve()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/resolve)、[MDN Promise.reject()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/reject)
-- q01 問13〜問19 の `Promise.all`・`allSettled`・`race`。 [MDN Promise.all()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)、[MDN Promise.allSettled()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled)、[MDN Promise.race()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/race)。`Promise.any` は課題で使わないので、候補に入れるかは使うときに決めます。 [MDN Promise.any()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/any)
-- Promise の使い方の案内 (1-2 の `then` のつなぎ方)。 [MDN Promise の使用](https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide/Using_promises)
-- `async`・`await` (q02・q04)。 [MDN async function](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/async_function)、[MDN await](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/await)
-- q01 問3 の `setTimeout`。 [MDN setTimeout()](https://developer.mozilla.org/ja/docs/Web/API/Window/setTimeout)。4-3-3 の補足で `clearTimeout` に触れるなら、 [MDN clearTimeout()](https://developer.mozilla.org/ja/docs/Web/API/Window/clearTimeout)
-- q03 の `fetch` と `Response` (3-1)。 [MDN fetch()](https://developer.mozilla.org/ja/docs/Web/API/Window/fetch)、[MDN Fetch API の使用](https://developer.mozilla.org/ja/docs/Web/API/Fetch_API/Using_Fetch)、[MDN Response](https://developer.mozilla.org/ja/docs/Web/API/Response)、[MDN Response.ok](https://developer.mozilla.org/ja/docs/Web/API/Response/ok)、[MDN Response.status](https://developer.mozilla.org/ja/docs/Web/API/Response/status)、[MDN Response.json()](https://developer.mozilla.org/ja/docs/Web/API/Response/json)、[MDN Response.text()](https://developer.mozilla.org/ja/docs/Web/API/Response/text)
-- q03 の送る書き方 (3-3)。 [MDN URLSearchParams](https://developer.mozilla.org/ja/docs/Web/API/URLSearchParams)、[MDN Headers](https://developer.mozilla.org/ja/docs/Web/API/Headers)、[MDN HTTP リクエストメソッド](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Methods)、[MDN HTTP レスポンスステータスコード](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Status)、[MDN 404 Not Found](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Status/404)、[MDN Authorization ヘッダー](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Authorization)、[MDN Content-Type ヘッダー](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Content-Type)
-- q04 問12 の打ち切り (4-3-3 の補足、`AbortController` を自習で調べるときの出典)。 [MDN AbortController](https://developer.mozilla.org/ja/docs/Web/API/AbortController)
-- 解答例が使う `reduce`・`flat`・`flatMap` (動画では扱いません。受講者が調べるときの出典)。 [MDN Array.prototype.reduce()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)、[MDN Array.prototype.flat()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/flat)、[MDN Array.prototype.flatMap()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap)
+この章のために、次の MDN 資料 30 件を `sources/registry.json` に `draft` で登録しました。
 
-`Awaited` は台帳に `SRC-typescriptbook-type-reuse-utility-types-awaited` が登録済みです。`Error` の `cause` (`SRC-mdn-js-error-cause-20261204`)、`try`・`catch` (`SRC-mdn-js-try-catch-20261204`)、`JSON.parse` (`SRC-mdn-js-json-parse-20261204`)、`encodeURIComponent` (`SRC-mdn-js-encodeuricomponent-20261205`)、`Array.isArray` (`SRC-mdn-js-array-isarray-20261204`)、`for...of` (`SRC-mdn-js-for-of-20261205`) も登録済みです。各単元の `references.json` の `sourceRefs` は、現在 `SRC-typescriptbook-asynchronous` 系の 4 件と `SRC-typescriptbook-statements-exception`、`SRC-typescriptbook-builtin-api-map` だけです。動画の根拠は、上の候補を台帳に足してから、絵コンテの場面の `sources` に写します。
+- [Promise.resolve()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/resolve) (`SRC-mdn-js-promise-resolve-20261208`)
+- [Promise.reject()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/reject) (`SRC-mdn-js-promise-reject-20261208`)
+- [Promise.prototype.then()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then) (`SRC-mdn-js-promise-then-20261208`)
+- [Window: setTimeout() method](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout) (`SRC-mdn-api-window-set-timeout-20261209`)
+- [Promise() constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/Promise) (`SRC-mdn-js-promise-constructor-20261209`)
+- [Promise.prototype.catch()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch) (`SRC-mdn-js-promise-catch-20261209`)
+- [Promise.prototype.finally()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/finally) (`SRC-mdn-js-promise-finally-20261209`)
+- [Promise.all()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all) (`SRC-mdn-js-promise-all-20261209`)
+- [Promise.race()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/race) (`SRC-mdn-js-promise-race-20261209`)
+- [Promise.allSettled()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled) (`SRC-mdn-js-promise-all-settled-20261209`)
+- [Using promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises) (`SRC-mdn-js-using-promises-20261209`)
+- [Window: fetch() method](https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch) (`SRC-mdn-api-fetch-20261208`)
+- [Response: Response() constructor](https://developer.mozilla.org/en-US/docs/Web/API/Response/Response) (`SRC-mdn-api-response-constructor-20261208`)
+- [Response: status property](https://developer.mozilla.org/en-US/docs/Web/API/Response/status) (`SRC-mdn-api-response-status-20261208`)
+- [Response: ok property](https://developer.mozilla.org/en-US/docs/Web/API/Response/ok) (`SRC-mdn-api-response-ok-20261208`)
+- [globalThis](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/globalThis) (`SRC-mdn-js-globalthis-20261208`)
+- [await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await) (`SRC-mdn-js-await-20261209`)
+- [for...of](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of) (`SRC-mdn-js-for-of-20261209`)
+- [return](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return) (`SRC-mdn-js-return-20261209`)
+- [Response: text() method](https://developer.mozilla.org/en-US/docs/Web/API/Response/text) (`SRC-mdn-api-response-text-20261209`)
+- [Response: json() method](https://developer.mozilla.org/en-US/docs/Web/API/Response/json) (`SRC-mdn-api-response-json-20261209`)
+- [URLSearchParams: URLSearchParams() constructor](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/URLSearchParams) (`SRC-mdn-api-url-search-params-constructor-20261209`)
+- [URLSearchParams: toString() method](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams/toString) (`SRC-mdn-api-url-search-params-to-string-20261209`)
+- [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) (`SRC-mdn-api-using-fetch-20261209`)
+- [HTTP request methods](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods) (`SRC-mdn-http-methods-20261209`)
+- [DELETE request method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/DELETE) (`SRC-mdn-http-delete-20261209`)
+- [Authorization header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Authorization) (`SRC-mdn-http-authorization-20261209`)
+- [404 Not Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404) (`SRC-mdn-http-status-404-20261209`)
+- [Window: clearTimeout() method](https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout) (`SRC-mdn-api-window-clear-timeout-20261209`)
+- [async function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function) (`SRC-mdn-js-async-function-20261209`)
+
+`Awaited`、`Error.cause`、`try...catch`、`JSON.parse`、`encodeURIComponent`、`Array.isArray` の資料は従来の台帳にあります。単元ごとの利用箇所は `references.json` に、動画で使う引用は各場面の `sources` に記録しています。
+
+### 未登録の候補
+
+- [MDN Promise](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise)
+- [MDN Promise.any()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/any)
+- [MDN Response](https://developer.mozilla.org/ja/docs/Web/API/Response)
+- [MDN URLSearchParams](https://developer.mozilla.org/ja/docs/Web/API/URLSearchParams)
+- [MDN Headers](https://developer.mozilla.org/ja/docs/Web/API/Headers)
+- [MDN HTTP レスポンスステータスコード](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Status)
+- [MDN Content-Type ヘッダー](https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/Content-Type)
+- [MDN AbortController](https://developer.mozilla.org/ja/docs/Web/API/AbortController)
+- [MDN Array.prototype.reduce()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce)
+- [MDN Array.prototype.flat()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/flat)
+- [MDN Array.prototype.flatMap()](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap)
 
 ## 動画の絵コンテ
 

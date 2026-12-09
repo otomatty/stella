@@ -26,26 +26,22 @@ label.then((text) => console.log(text));
 
 </details>
 
-### Q2. 最後にどの記録が出ますか？
+### Q2. 次の約束から届く値は何ですか？
 <!-- kind: single; skills: devlab-ts-ch08; topic: t2-return-throw -->
 
 ```ts
-const loanNumber = Promise.resolve("不明");
-loanNumber.then(() => {
-  throw new Error("確認が必要");
-}).then(
-  () => console.log("手続きへ"),
-  () => console.log("要確認"),
-);
+const copies = Promise.resolve(2);
+const total = copies.then((count) => Promise.resolve(count + 3));
+total.then((count) => console.log(count));
 ```
 
-- A. 「要確認」だけ
-- B. 「手続きへ」だけ
-- C. 「手続きへ」「要確認」の順
+- A. 元の冊数の `2`
+- B. 追加した冊数の `3`
+- C. 足し合わせた冊数の `5`
 
 <details>
 <summary>解答</summary>
 
-**A** — `then` に渡した関数が例外を投げると、その `then` が返した約束は失敗になります。次の `then` の失敗用の関数が実行されます。
+**C** — `then` に渡した関数が約束を返すと、次の約束はその結果を受け取ります。この例では足し合わせた冊数が届きます。
 
 </details>

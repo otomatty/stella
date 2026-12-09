@@ -216,7 +216,7 @@
         "for (const step of steps) {",
         "  current = current.then(step);",
         "}",
-        "current.then((copies) => console.log(copies)); // 8",
+        "current.then((copies) => console.log(copies));",
         "// A: 6 冊",
         "// B: 7 冊",
         "// C: 8 冊"

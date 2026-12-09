@@ -5,7 +5,7 @@ takeaway: "Promise.allSettled で全件の結果を受け取り、status を見�
 introduces: [Promise.allSettled, allSettled の status]
 requires: [Promise, Promise.resolve, Promise.reject, Promise.all, catch, then]
 header: "開発ラボG 課題 第1部"
-sourceRefs: [SRC-mdn-js-promise-all-20261209, SRC-mdn-js-promise-all-settled-20261209, SRC-typescript-compiler-diagnostics-6-0-2-20261203]
+sourceRefs: [SRC-mdn-js-promise-all-20261209, SRC-mdn-js-promise-all-settled-20261209, SRC-typescript-compiler-diagnostics-6-0-2-20261203, SRC-mdn-js-error-message-20261204, SRC-mdn-js-instanceof-20261204]
 ---
 
 <!-- _class: lead -->

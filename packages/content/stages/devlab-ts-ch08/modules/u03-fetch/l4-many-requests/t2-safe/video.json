@@ -89,7 +89,8 @@
         "  if (path === \"missing\") return new Response(\"無し\", { status: 404 });",
         "  if (path === \"broken\") return new Response(\"JSON ではない\");",
         "  return new Response(JSON.stringify({ title: \"月の本\" }));",
-        "};"
+        "};",
+        "const base = \"https://library.example\";"
       ],
       "show": true,
       "beats": [
@@ -298,6 +299,16 @@
         }
       ],
       "code": [
+        "async function readBookOrNothing(url: string): Promise<unknown> {",
+        "  try {",
+        "    const res = await fetch(url);",
+        "    if (!res.ok) throw new Error(`HTTP ${res.status}`);",
+        "    const data: unknown = await res.json();",
+        "    return data;",
+        "  } catch {",
+        "    return undefined;",
+        "  }",
+        "}",
         "for (const path of [\"offline\", \"missing\", \"broken\", \"moon\"]) {",
         "  const value = await readBookOrNothing(base + \"/books/\" + path);",
         "  console.log(path, value);",
@@ -307,16 +318,16 @@
       "beats": [
         {
           "say": "今度は、さきほどの関数を四つの例で呼び出します。",
-          "focus": [0]
+          "focus": [10]
         },
         {
           "say": "通信と四百四と本文の失敗は、どれも undefined です。",
-          "focus": [2],
+          "focus": [12],
           "row": [0]
         },
         {
           "say": "成功したときは、本文を読み取った値を受け取れます。",
-          "focus": [2],
+          "focus": [12],
           "row": [1]
         }
       ],

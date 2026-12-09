@@ -38,9 +38,10 @@ sourceRefs: [SRC-typescriptbook-asynchronous, SRC-mdn-js-promise-resolve-2026120
 
 ```ts
 const slip: Promise<string> = Promise.resolve("月の本");
+slip.then((title) => console.log(title)); // 月の本
 ```
 
-`slip` の型は `Promise<string>` です。山かっこの `string` は、成功したときに受け取る題名の型です。
+`slip` の型は `Promise<string>` です。山かっこの `string` は、成功したときに受け取る題名の型です。最後の行で、届いた題名を表示します。
 
 <!-- ノート: 「月の本」は受け取る値で、slip はその値を受け取る約束です。 -->
 
@@ -52,10 +53,12 @@ const slip: Promise<string> = Promise.resolve("月の本");
 function unavailableSlip(): Promise<never> {
   return Promise.reject(new Error("貸出中です"));
 }
-unavailableSlip().catch(() => {});
+unavailableSlip().catch((reason: unknown) => {
+  console.log(reason instanceof Error ? reason.message : reason); // 貸出中です
+});
 ```
 
-`never` は成功の値が届かないことを表します。最後の行は、例を実行するときに失敗を受け取るためのものです。
+`never` は成功の値が届かないことを表します。末尾の `catch` で失敗を受け取り、理由を表示します。
 
 <!-- ノート: 理由の Error は失敗として届きます。動作確認では末尾の catch で失敗を受け取ります。 -->
 

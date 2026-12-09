@@ -63,6 +63,14 @@ try {
 # 404 だけは null にする
 
 ```ts
+type Book = { id: number; title: string; copies: number };
+function isBook(data: unknown): data is Book {
+  return typeof data === "object" && data !== null
+    && "id" in data && typeof data.id === "number"
+    && "title" in data && typeof data.title === "string"
+    && "copies" in data && typeof data.copies === "number";
+}
+
 async function findCatalogBook(url: string): Promise<Book | null> {
   const res = await fetch(url);
   if (res.status === 404) return null;

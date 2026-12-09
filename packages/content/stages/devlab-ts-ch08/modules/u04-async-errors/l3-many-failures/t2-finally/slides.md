@@ -5,7 +5,7 @@ takeaway: "try の中で手続きを待ち、finally の中で片付けも待つ
 introduces: []
 requires: [async, await, Promise, new Promise, setTimeout, resolve, finally, return await]
 header: "開発ラボG 課題 第1部"
-sourceRefs: [SRC-mdn-js-try-catch-20261204, SRC-mdn-js-return-20261209, SRC-mdn-js-promise-constructor-20261209, SRC-mdn-api-window-set-timeout-20261209, SRC-mdn-js-await-20261209]
+sourceRefs: [SRC-mdn-js-try-catch-20261204, SRC-mdn-js-return-20261209, SRC-mdn-js-promise-constructor-20261209, SRC-mdn-api-window-set-timeout-20261209, SRC-mdn-js-await-20261209, SRC-mdn-js-async-function-20261209]
 ---
 
 <!-- _class: lead -->

@@ -17,7 +17,8 @@ const lines = [
 export default function ReadResponse({ beats }: MotionProps) {
   const { time, enter } = useResponseTime(beats);
   const result = enter(2);
-  const named = enter(3);
+  // 用語「Response」の文はオーバーレイに渡るため、motion の添字 4 は status の文。
+  const named = enter(4);
   return (
     <svg width={1920} height={1080} viewBox="0 0 1920 1080" aria-hidden="true">
       <CodePane

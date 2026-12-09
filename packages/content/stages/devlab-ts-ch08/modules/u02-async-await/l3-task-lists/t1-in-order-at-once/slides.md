@@ -5,7 +5,7 @@ takeaway: "手続きは関数のまま並べ、動かしたい時点で一件ず
 introduces: []
 requires: [async, await, Promise, new Promise, resolve, setTimeout, Promise.all, then]
 header: "開発ラボG 課題 第1部"
-sourceRefs: [SRC-mdn-js-using-promises-20261209, SRC-mdn-js-promise-constructor-20261209, SRC-mdn-js-promise-all-20261209, SRC-mdn-js-await-20261209]
+sourceRefs: [SRC-mdn-js-using-promises-20261209, SRC-mdn-js-promise-constructor-20261209, SRC-mdn-js-promise-all-20261209, SRC-mdn-js-await-20261209, SRC-mdn-js-array-length-20261204]
 ---
 
 <!-- _class: lead -->

@@ -11,6 +11,7 @@ const lines = [
   "",
   "",
   "",
+  "",
   "}",
 ];
 
@@ -32,8 +33,9 @@ export default function ReadOutcome({ beats }: MotionProps) {
           { line: 2, to: "    counts.push(result.value);", at: beats[3].start },
           { line: 3, to: "  } else {", at: beats[4].start },
           { line: 4, to: "    const reason: unknown = result.reason;", at: beats[4].start },
-          { line: 5, to: "    reasons.push(String(reason));", at: beats[4].start },
-          { line: 6, to: "  }", at: beats[4].start },
+          { line: 5, to: "    reasons.push(reason instanceof Error", at: beats[4].start },
+          { line: 6, to: '      ? reason.message : "不明な失敗");', at: beats[4].start },
+          { line: 7, to: "  }", at: beats[4].start },
         ]}
         underlines={[
           { line: 2, text: "result.value", color: BLUE, from: beats[3].start },

@@ -116,6 +116,47 @@
       ]
     },
     {
+      "id": "setup",
+      "kind": "code",
+      "title": "貸出と片付けの準備",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "The setTimeout() method of the Window interface sets a timer which executes a function or specified piece of code once the timer expires."
+        },
+        {
+          "ref": "SRC-mdn-js-async-function-20261209",
+          "quote": "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function, or rejected with an exception uncaught within the async function."
+        }
+      ],
+      "code": [
+        "function pause(ms: number): Promise<void> {",
+        "  return new Promise((resolve) => setTimeout(resolve, ms));",
+        "}",
+        "async function issueLoan(log: string[], available = true): Promise<string> {",
+        "  await pause(300);",
+        "  log.push(available ? \"手続き完了\" : \"手続き失敗\");",
+        "  if (!available) throw new Error(\"貸出中\");",
+        "  return \"貸出票21\";",
+        "}",
+        "async function tidyShelf(log: string[]): Promise<void> {",
+        "  await pause(0);",
+        "  log.push(\"片付け\");",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "貸出手続きでは、結果が決まったときに記録します。",
+          "focus": [5]
+        },
+        {
+          "say": "片付けも、終わったら同じ配列に記録します。",
+          "focus": [11]
+        }
+      ]
+    },
+    {
       "id": "early",
       "kind": "code",
       "title": "片付けが先に動く",
@@ -379,8 +420,10 @@
         }
       ],
       "code": [
+        "const early: string[] = [];",
         "await tidyTooSoon(early);",
         "console.log(early); // [\"片付け\", \"手続き完了\"]",
+        "const inOrder: string[] = [];",
         "await lendAndTidy(inOrder);",
         "console.log(inOrder); // [\"手続き完了\", \"片付け\"]"
       ],

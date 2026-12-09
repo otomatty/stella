@@ -6,20 +6,16 @@ sourceRefs: [SRC-mdn-js-promise-resolve-20261208, SRC-mdn-js-promise-reject-2026
 
 理解の自己確認です。選考の判定には使いません。
 
-### Q1. 貸出中を表す Error は、どちらに渡りますか？
+### Q1. この約束はどんな結果になりますか？
 <!-- kind: single; skills: devlab-ts-ch08; topic: t1-resolve-reject -->
 
 ```ts
 const slip = Promise.resolve(new Error("貸出中です"));
-slip.then(
-  () => console.log("成功"),
-  () => console.log("失敗"),
-);
 ```
 
-- A. 「成功」と表示する
-- B. 「失敗」と表示する
-- C. 何も表示せず終わる
+- A. 成功し、値として Error が届く
+- B. 失敗し、理由として Error が届く
+- C. 成功し、値として文字列が届く
 
 <details>
 <summary>解答</summary>
