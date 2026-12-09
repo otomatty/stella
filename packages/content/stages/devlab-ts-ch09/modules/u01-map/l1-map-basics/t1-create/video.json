@@ -55,8 +55,8 @@
           "quote": "If an iterable object (such as an array) is passed, all of its elements will be added to the new Map."
         },
         {
-          "ref": "SRC-typescriptbook-builtin-api-map",
-          "quote": "Mapにはひとつのキーについてはひとつの値のみを格納できます。"
+          "ref": "SRC-mdn-js-map-constructor-20261209",
+          "quote": "Each element must be an object with two properties: 0 and 1, which correspond to the key and value (for example, [[1, \"one\"],[2, \"two\"]]). If you don't specify this parameter, or its value is null or undefined, the new Map is empty."
         },
         {
           "ref": "SRC-mdn-js-map-size-20261209",

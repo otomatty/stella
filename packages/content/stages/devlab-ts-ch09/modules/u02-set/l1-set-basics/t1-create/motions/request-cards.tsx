@@ -62,10 +62,9 @@ export default function RequestCards({ beats }: MotionProps) {
           { at: beats[2].start, lines: [1] },
           { at: beats[3].start, lines: [1] },
           { at: beats[4].start, lines: [1] },
-          { at: beats[5].start, lines: [2] },
-          { at: beats[6].start, lines: [2, 3] },
+          { at: beats[5].start, lines: [2, 3] },
         ]}
-        swaps={[{ line: 3, to: "// 2", at: beats[6].start }]}
+        swaps={[{ line: 3, to: "// 2", at: beats[5].start }]}
         underlines={[
           { line: 0, text: "requests", color: BLUE, from: beats[0].start },
           { line: 1, text: "fixtureCodes", color: VIOLET, from: beats[1].start },
