@@ -1,0 +1,394 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const loans = await fetchLoans(memberId); return loans.length;` や `loans.map((loan) => loan.title)` で、取得した配列の件数・題名の配列・最大の番号に整えて返せる。",
+    "stuck": "一覧を受け取る行と、件数・題名・最大の番号を作る行を区別できない。",
+    "points": [
+      "取得を待ってから、一覧を必要な形に整えて返します。"
+    ],
+    "leaveOut": [
+      "並べ替えによる最大値の取得"
+    ]
+  },
+  "summary": [
+    "一覧を待ってから、件数と題名を読みます。",
+    "最大の番号は一件ずつ比べて残します。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "会員の貸出",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "件数・題名・最新",
+          "icon": "result",
+          "at": [
+            2,
+            1
+          ]
+        }
+      ],
+      "links": []
+    },
+    "shapes": {
+      "cols": 2,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "貸出の一覧",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "件数",
+          "icon": "result",
+          "at": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "題名",
+          "icon": "result",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n3",
+          "label": "最大の番号",
+          "icon": "result",
+          "at": [
+            2,
+            2
+          ]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "beats": [
+        {
+          "say": "会員の貸出の一覧を取り寄せます。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "件数と題名の並びと、いちばん新しい貸出を調べたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "取得した一覧から、知りたい形の値を取り出して返すには、どう書けばよいでしょうか。",
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extract",
+      "kind": "code",
+      "title": "貸出の一覧から件数と題名を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        }
+      ],
+      "code": [
+        "const loans = await fetchLoans(1);",
+        "const count = loans.length;",
+        "const titles = loans.map((loan) => loan.title);",
+        "console.log(count, titles);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "まず貸出の一覧が届くのを待ちます。",
+          "focus": [
+            0
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "一覧の長さを読んで、三件と分かります。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "3件"
+            }
+          }
+        },
+        {
+          "say": "一件ずつ題名を取り出して並べます。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ],
+            "tag": {
+              "n2": "3つ"
+            }
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "shapes"
+      },
+      "reset": true
+    },
+    {
+      "id": "newest",
+      "kind": "code",
+      "title": "一件ずつ比べて最大の番号を残す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "let newest: Loan | undefined;",
+        "for (const loan of loans) {",
+        "  if (newest === undefined || loan.id > newest.id) newest = loan;",
+        "}",
+        "console.log(newest?.id); // 15"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "貸出を前から一件ずつ比べます。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n0",
+              "n3"
+            ],
+            "pulse": [
+              "n3"
+            ]
+          }
+        },
+        {
+          "say": "番号が大きくなったときに候補を入れ替えます。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n3"
+            ],
+            "pulse": [
+              "n3"
+            ]
+          }
+        },
+        {
+          "say": "最後の番号は十二で、候補には十五が残ります。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n3"
+            ],
+            "pulse": [
+              "n3"
+            ],
+            "tag": {
+              "n3": "15"
+            }
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "shapes"
+      },
+      "reset": false
+    },
+    {
+      "kind": "code",
+      "code": [
+        "const loanIds = [11, 15, 12];",
+        "// A: 先頭の十一",
+        "// B: 途中の十五",
+        "// C: 最後の十二"
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "id": "quiz",
+      "title": "番号が最大の貸出",
+      "role": "quiz",
+      "think": 5,
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "一件ずつ比べると、どの番号が残るでしょうか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "code": [
+        "const loanIds = [11, 15, 12];",
+        "// A: 先頭の十一",
+        "// B: 途中の十五",
+        "// C: 最後の十二"
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "id": "answer",
+      "title": "答えを確かめる",
+      "role": "answer",
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "十一は最初の候補ですが、十五より小さい番号です。",
+          "focus": [
+            1
+          ],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "十五は十一より大きく、十二と比べても残ります。",
+          "focus": [
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "十二は最後に見ますが、十五を超えません。",
+          "focus": [
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

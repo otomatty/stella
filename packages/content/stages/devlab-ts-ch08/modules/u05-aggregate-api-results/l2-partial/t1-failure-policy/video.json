@@ -1,0 +1,452 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`try { const [member, loans] = await Promise.all([…]); return { member, loans }; } catch { return null; }` で、どちらかの取得が失敗したときは `null` を返せる。取れた分だけ使うときは、`Promise.allSettled(ids.map((id) => fetchMember(id)))` の結果を `for` で見て、`status` が `\"fulfilled\"` の `value` だけを `ids` の順に並べて返せる。",
+    "stuck": "一件の失敗を、用途に関係なく同じ方法で処理してしまう。",
+    "points": [
+      "全部そろって使うなら失敗時に null を返し、一部でも使えるなら成功の値を残します。"
+    ],
+    "leaveOut": [
+      "失敗の位置から元の番号を調べる手順"
+    ]
+  },
+  "summary": [
+    "画面用の二つがそろわなければ、null を返します。",
+    "取れた人を並べるなら、成功の値だけを足します。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "会員の画面",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "取れた会員の一覧",
+          "icon": "result",
+          "at": [
+            2,
+            1
+          ]
+        }
+      ],
+      "links": []
+    },
+    "null-route": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "会員＋貸出",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "貸出が失敗",
+          "icon": "file",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "null",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    },
+    "keep-route": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "1・9・3 の結果",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "9 は失敗",
+          "icon": "file",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "1・3 を残す",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "It rejects when any of the input's promises rejects, with this first rejection reason."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "The fulfillment value is an array of objects, each describing the outcome of one promise in the iterable, in the order of the promises passed, regardless of completion order."
+        }
+      ],
+      "beats": [
+        {
+          "say": "どちらかが取れない会員の画面は、無しとして扱いたいと思います。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "会員の一覧には、取り寄せできた人だけを並べたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "失敗が混ざったときの二つの扱いを、どう書き分ければよいでしょうか。",
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "all-or-null",
+      "kind": "code",
+      "title": "会員画面に必要な二つの取得",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "It rejects when any of the input's promises rejects, with this first rejection reason."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "code": [
+        "async function shelfOrEmpty(id: number) {",
+        "  try {",
+        "    const [member, loans] = await Promise.all([",
+        "      fetchMember(id), fetchLoans(id),",
+        "    ]);",
+        "    return { member, loans };",
+        "  } catch {",
+        "    return null;",
+        "  }",
+        "}",
+        "console.log(await shelfOrEmpty(2)); // null"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "会員と貸出が両方そろえば、画面用の値を返します。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "会員二の貸出は失敗するので、catch に入ります。",
+          "focus": [
+            6
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "このとき画面用の値は null にします。",
+          "focus": [
+            7
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "null-route"
+      },
+      "reset": true
+    },
+    {
+      "id": "keep",
+      "kind": "code",
+      "title": "三人のうち取れた二人を残す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "The fulfillment value is an array of objects, each describing the outcome of one promise in the iterable, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "Only present if status is \"fulfilled\"."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
+        }
+      ],
+      "code": [
+        "const ids = [1, 9, 3];",
+        "const outcomes = await Promise.allSettled(ids.map((id) => fetchMember(id)));",
+        "const available: Member[] = [];",
+        "for (const item of outcomes) {",
+        "  if (item.status === \"fulfilled\") available.push(item.value);",
+        "}",
+        "console.log(available.map((person) => person.name)); // [\"月の花子\", \"会員3\"]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "全員の取り寄せ結果を、番号の順に受け取ります。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "会員九の位置は失敗なので、一覧に足しません。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "成功した月の花子と会員三は、元の順に残ります。",
+          "focus": [
+            6
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "keep-route"
+      },
+      "reset": true
+    },
+    {
+      "kind": "code",
+      "code": [
+        "const ids = [1, 9, 3];",
+        "// A: allSettled で成功だけ拾う",
+        "// B: all でそろった値を使う",
+        "// C: all の失敗を null にする"
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "Only present if status is \"fulfilled\"."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "It rejects when any of the input's promises rejects, with this first rejection reason."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "id": "quiz",
+      "title": "取れた分だけ返す道具",
+      "role": "quiz",
+      "think": 5,
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "会員九が失敗しても、残りを一覧で使うにはどれでしょうか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "code": [
+        "const ids = [1, 9, 3];",
+        "// A: allSettled で成功だけ拾う",
+        "// B: all でそろった値を使う",
+        "// C: all の失敗を null にする"
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "Only present if status is \"fulfilled\"."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "It rejects when any of the input's promises rejects, with this first rejection reason."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "id": "answer",
+      "title": "答えを確かめる",
+      "role": "answer",
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "成功した二人の値を取り出せます。",
+          "focus": [
+            1
+          ],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "会員九が失敗すると、全体が失敗します。",
+          "focus": [
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "失敗を受け取れますが、返す値は null です。",
+          "focus": [
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

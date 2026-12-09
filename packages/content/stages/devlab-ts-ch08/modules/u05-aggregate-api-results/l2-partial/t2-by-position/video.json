@@ -1,0 +1,489 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`allSettled` の結果の添字 `index` と `ids[index]` を対応させ、失敗した位置の id を集めて `[9, 8]` のように返せる。会員と貸出の 2 つの結果を同じ位置どうしで `{ name, loanCount }` に組み、両方取れた会員だけを `ids` の順に並べられる。",
+    "stuck": "失敗を先に取り除いて位置がずれ、別の会員の貸出を組み合わせてしまう。",
+    "points": [
+      "失敗の位置を残したまま、元の番号や別の取得結果と同じ位置どうしで対応づけます。"
+    ],
+    "leaveOut": [
+      "並びが異なる二つの配列を番号で探し直す方法"
+    ]
+  },
+  "summary": [
+    "失敗を取り除く前に、同じ位置の番号や結果を読みます。",
+    "両方が成功した位置では、名前と貸出件数を組にできます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "取れなかった番号",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "会員名と貸出件数",
+          "icon": "result",
+          "at": [
+            2,
+            1
+          ]
+        }
+      ],
+      "links": []
+    },
+    "missing-positions": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "0  1  成功",
+          "icon": "check",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "1  9  失敗",
+          "icon": "file",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "2  8  失敗",
+          "icon": "file",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": []
+    },
+    "zip-positions": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "0 会員○ 貸出○",
+          "icon": "check",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "1 会員○ 貸出×",
+          "icon": "file",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "2 会員× 貸出○",
+          "icon": "file",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "The fulfillment value is an array of objects, each describing the outcome of one promise in the iterable, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-array-entries-20261204",
+          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+        }
+      ],
+      "beats": [
+        {
+          "say": "取り寄せできなかった会員番号を、記録に残したいと思います。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "取れた会員の名前と貸出件数を、一行ずつ表に並べたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "元の番号や別の結果と対応づけるには、どう書けばよいでしょうか。",
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "kind": "code",
+      "title": "失敗した位置から会員番号を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "The fulfillment value is an array of objects, each describing the outcome of one promise in the iterable, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-array-entries-20261204",
+          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+        },
+        {
+          "ref": "SRC-typescriptbook-tsconfig-nouncheckedindexedaccess",
+          "quote": "noUncheckedIndexedAccessはインデックス型のプロパティや配列要素を参照したときundefinedのチェックを必須にするコンパイラオプションです。"
+        }
+      ],
+      "code": [
+        "const ids = [1, 9, 8];",
+        "const outcomes = await Promise.allSettled(ids.map((id) => fetchMember(id)));",
+        "const missing: number[] = [];",
+        "for (const [index, item] of outcomes.entries()) {",
+        "  const id = ids[index];",
+        "  if (id !== undefined && item.status === \"rejected\") missing.push(id);",
+        "}",
+        "console.log(missing); // [9, 8]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "元の番号と結果は同じ順に並びます。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "位置が一の失敗は、元の並びでは会員九です。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "課題の設定では、添字で読んだ値があるか確かめます。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "位置が二の会員八も足すと、九と八が残ります。",
+          "focus": [
+            7
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "missing-positions"
+      },
+      "reset": true
+    },
+    {
+      "id": "zip",
+      "kind": "code",
+      "title": "同じ位置から名前と貸出件数を読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "The fulfillment value is an array of objects, each describing the outcome of one promise in the iterable, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "Only present if status is \"fulfilled\"."
+        },
+        {
+          "ref": "SRC-mdn-js-continue-20261204",
+          "quote": "The continue statement terminates execution of the statements in the current iteration of the current or labeled loop, and continues execution of the loop with the next iteration."
+        }
+      ],
+      "code": [
+        "const requested = [1, 2, 9];",
+        "const [members, loans] = await Promise.all([",
+        "  Promise.allSettled(requested.map((id) => fetchMember(id))),",
+        "  Promise.allSettled(requested.map((id) => fetchLoans(id))),",
+        "]);",
+        "const rows: { name: string; loanCount: number }[] = [];",
+        "for (const [index, person] of members.entries()) {",
+        "  const list = loans[index];",
+        "  if (person.status !== \"fulfilled\" || list?.status !== \"fulfilled\") continue;",
+        "  rows.push({ name: person.value.name, loanCount: list.value.length });",
+        "}",
+        "console.log(rows); // [{ name: \"月の花子\", loanCount: 3 }]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "二つの結果を同じ位置どうしで見ます。",
+          "focus": [
+            7
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "位置が一では貸出が失敗したので、行を作りません。",
+          "focus": [
+            8
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "位置が二では会員が失敗したので、ここも飛ばします。",
+          "focus": [
+            8
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        },
+        {
+          "say": "両方が取れた月の花子だけが表に残ります。",
+          "focus": [
+            11
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "zip-positions"
+      },
+      "reset": true
+    },
+    {
+      "kind": "code",
+      "code": [
+        "const requested = [1, 2, 9];",
+        "// A: 配列ごとに失敗を除いて組む",
+        "// B: 同じ位置を見てから行を選ぶ",
+        "// C: 完了した順に一行ずつ組む"
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "The fulfillment value is an array of objects, each describing the outcome of one promise in the iterable, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-array-entries-20261204",
+          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+        }
+      ],
+      "id": "quiz",
+      "title": "失敗を除く場所",
+      "role": "quiz",
+      "think": 5,
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "会員と貸出の情報を組にするとき、どの順で処理するでしょうか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "code": [
+        "const requested = [1, 2, 9];",
+        "// A: 配列ごとに失敗を除いて組む",
+        "// B: 同じ位置を見てから行を選ぶ",
+        "// C: 完了した順に一行ずつ組む"
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "The fulfillment value is an array of objects, each describing the outcome of one promise in the iterable, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-array-entries-20261204",
+          "quote": "The entries() method of Array instances returns a new array iterator object that contains the key/value pairs for each index in the array."
+        }
+      ],
+      "id": "answer",
+      "title": "答えを確かめる",
+      "role": "answer",
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "片方だけが失敗すると、後ろの結果の位置がずれます。",
+          "focus": [
+            1
+          ],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "先に同じ位置を見れば、同じ会員の結果を読めます。",
+          "focus": [
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "完了の順で組むと、別の会員の結果が混ざります。",
+          "focus": [
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "task-note",
+      "kind": "code",
+      "title": "件数だけ取れない場合の補足",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "Only present if status is \"fulfilled\"."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": [
+        "const loanCount = list?.status === \"fulfilled\"",
+        "  ? list.value.length",
+        "  : null;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "問十四では、投稿だけが取れない人も表に残します。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "この場合は件数を null にします。",
+          "part": {
+            "line": 2,
+            "text": "null"
+          }
+        }
+      ],
+      "role": "note"
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`await Promise.allSettled(ids.map(async (id) => { const [member, loans] = await Promise.all([fetchMember(id), fetchLoans(id)]); return { name: member.name, loanCount: loans.length }; }))` で、番号ごとに会員と貸出を同時に取って束ね、取れなかった会員は除いて `ids` の順に並べられる。外側を `Promise.all` にすれば、1 人でも失敗したときは全体が失敗になる。",
+    "stuck": "別の番号の取得が混ざるか、一人の中の失敗と全体の失敗を同じ場所で扱ってしまう。",
+    "points": [
+      "会員番号ごとに取得を一組にして、外側で全体の失敗の扱いを選びます。"
+    ],
+    "leaveOut": [
+      "会員と貸出の結果を別々の配列で管理する方法"
+    ]
+  },
+  "summary": [
+    "番号ごとに、会員と貸出を一組にします。",
+    "外側で、一部を使うか全員分を待つかを選びます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "貸出が多い会員",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "名前を付けた貸出",
+          "icon": "result",
+          "at": [
+            2,
+            1
+          ]
+        }
+      ],
+      "links": []
+    },
+    "one-shelf": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "同じ会員番号",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "名前・件数・貸出",
+          "icon": "result",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "outer-choice": {
+      "cols": 2,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "3・2・1 の組",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "2 の組だけ失敗",
+          "icon": "file",
+          "at": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "各組の結果",
+          "icon": "result",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n3",
+          "label": "全体が失敗",
+          "icon": "result",
+          "at": [
+            2,
+            2
+          ]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "The fulfillment value is an array of objects, each describing the outcome of one promise in the iterable, in the order of the promises passed, regardless of completion order."
+        }
+      ],
+      "beats": [
+        {
+          "say": "会員の中で、貸出がいちばん多い人を調べたいと思います。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "貸出の一覧には、借りた人の名前を付けたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "番号ごとに取得を一つの値にまとめるには、どう書けばよいでしょうか。",
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-shelf",
+      "kind": "code",
+      "title": "一つの番号から二つを取得",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-destructuring-20261204",
+          "quote": "The destructuring syntax is a JavaScript syntax that makes it possible to unpack values from arrays, or properties from objects, into distinct variables."
+        },
+        {
+          "ref": "SRC-mdn-js-array-length-20261204",
+          "quote": "The length data property of an Array instance represents the number of slots in that array."
+        }
+      ],
+      "code": [
+        "async function fetchShelf(id: number) {",
+        "  const [member, loans] = await Promise.all([",
+        "    fetchMember(id), fetchLoans(id),",
+        "  ]);",
+        "  return { name: member.name, loanCount: loans.length, loans };",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一人分の会員と貸出を、同じ番号で取得します。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "二つがそろうと、名前と件数と一覧の組になります。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "one-shelf"
+      },
+      "reset": true
+    },
+    {
+      "id": "outer",
+      "kind": "code",
+      "title": "番号ごとの組を外側でまとめて待つ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-map-20261203",
+          "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "The fulfillment value is an array of objects, each describing the outcome of one promise in the iterable, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "It rejects when any of the input's promises rejects, with this first rejection reason."
+        }
+      ],
+      "code": [
+        "const jobs = [3, 2, 1].map(fetchShelf);",
+        "const outcomes = await Promise.allSettled(jobs);",
+        "// 全員分が必須なら、外側に Promise.all を使う"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "番号ごとに、会員と貸出の一組を作ります。",
+          "focus": [
+            0
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "会員二は、貸出が取れず一人分の組が失敗します。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "外側を allSettled にすると、ほかの組も受け取れます。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        },
+        {
+          "say": "外側が all なら、一人の失敗で全体が失敗します。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n3"
+            ],
+            "pulse": [
+              "n3"
+            ]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "outer-choice"
+      },
+      "reset": true
+    },
+    {
+      "kind": "code",
+      "code": [
+        "const jobs = [3, 2, 1].map(fetchShelf);",
+        "// A: all で全員の組を待つ",
+        "// B: allSettled で成功の組を残す",
+        "// C: 会員の取得だけを待つ"
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "It rejects when any of the input's promises rejects, with this first rejection reason."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "The fulfillment value is an array of objects, each describing the outcome of one promise in the iterable, in the order of the promises passed, regardless of completion order."
+        }
+      ],
+      "id": "quiz",
+      "title": "会員二の貸出が失敗",
+      "role": "quiz",
+      "think": 5,
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "全員分がそろったときだけ使うには、外側をどうするでしょうか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "code": [
+        "const jobs = [3, 2, 1].map(fetchShelf);",
+        "// A: all で全員の組を待つ",
+        "// B: allSettled で成功の組を残す",
+        "// C: 会員の取得だけを待つ"
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "It rejects when any of the input's promises rejects, with this first rejection reason."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "The fulfillment value is an array of objects, each describing the outcome of one promise in the iterable, in the order of the promises passed, regardless of completion order."
+        }
+      ],
+      "id": "answer",
+      "title": "答えを確かめる",
+      "role": "answer",
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "一人の組が失敗すれば、外側も失敗します。",
+          "focus": [
+            1
+          ],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "成功した組だけでは、全員分がそろいません。",
+          "focus": [
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "会員の情報だけでは、貸出を組にできません。",
+          "focus": [
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leader",
+      "kind": "code",
+      "title": "成功した組の中で件数を比べる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-settled-20261209",
+          "quote": "Only present if status is \"fulfilled\"."
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order."
+        },
+        {
+          "ref": "SRC-mdn-js-continue-20261204",
+          "quote": "The continue statement terminates execution of the statements in the current iteration of the current or labeled loop, and continues execution of the loop with the next iteration."
+        }
+      ],
+      "code": [
+        "const outcomes = await Promise.allSettled([3, 2, 1].map(fetchShelf));",
+        "let busiest: { name: string; loanCount: number } | undefined;",
+        "for (const item of outcomes) {",
+        "  if (item.status !== \"fulfilled\") continue;",
+        "  const { name, loanCount } = item.value;",
+        "  if (busiest === undefined || loanCount > busiest.loanCount) {",
+        "    busiest = { name, loanCount };",
+        "  }",
+        "}",
+        "console.log(busiest?.name); // 月の花子"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "失敗した会員二を飛ばします。",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "say": "会員三の一件と、月の花子の三件を比べます。",
+          "focus": [
+            5
+          ]
+        },
+        {
+          "say": "件数がいちばん多い月の花子が残ります。",
+          "focus": [
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "labeled",
+      "kind": "code",
+      "title": "貸出ごとに借りた人の名前を付ける",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order."
+        },
+        {
+          "ref": "SRC-mdn-js-array-push",
+          "quote": "push() は Array インスタンスのメソッドで、配列の末尾に指定された要素を追加します。"
+        }
+      ],
+      "code": [
+        "const shelves = await Promise.all([3, 1].map(fetchShelf));",
+        "const labeled: { title: string; borrower: string }[] = [];",
+        "for (const shelf of shelves) {",
+        "  for (const loan of shelf.loans) {",
+        "    labeled.push({ title: loan.title, borrower: shelf.name });",
+        "  }",
+        "}",
+        "console.log(labeled[0]); // { title: \"風の地図\", borrower: \"会員3\" }",
+        "console.log(labeled.length); // 4"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "ここでは二人とも取れたところで一覧を作ります。",
+          "focus": [
+            0
+          ]
+        },
+        {
+          "say": "一件ごとに題名と借りた人の名前を組にします。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "借りた人の名前が付いた貸出が四件並びます。",
+          "focus": [
+            8
+          ]
+        }
+      ]
+    }
+  ]
+}

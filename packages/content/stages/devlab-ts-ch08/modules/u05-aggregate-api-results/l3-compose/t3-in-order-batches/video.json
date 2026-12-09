@@ -1,0 +1,598 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`for (const id of ids) { try { return (await fetchMember(id)).name; } catch { continue; } }` で、最初に取れた会員の名前を返せる。`for (let i = 0; i < ids.length; i += size) { const group = ids.slice(i, i + size); … await Promise.all(group.map(…)) … }` で、`size` 人ずつ同時に、区切りどうしは順番に取得して、`ids` の順に名前を並べられる。`size` が 1 未満なら `Error` を投げる。",
+    "stuck": "最初の成功の後も次の候補を試してしまうか、すべての区切りを一度に起動してしまう。",
+    "points": [
+      "順番に試すなら成功で止め、まとめて試すなら一区切りがそろってから次に進みます。"
+    ],
+    "leaveOut": [
+      "区切りが失敗したあとの再試行"
+    ]
+  },
+  "summary": [
+    "最初に取れた名前を返すと、次の候補には進みません。",
+    "一区切りの取得がそろったら、次の区切りに進みます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "最初に取れた会員",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "3人ずつ取り寄せ",
+          "icon": "result",
+          "at": [
+            2,
+            1
+          ]
+        }
+      ],
+      "links": []
+    },
+    "first-route": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "9 は失敗",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "1 で名前を返す",
+          "icon": "check",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "3 は呼ばない",
+          "icon": "file",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    },
+    "batches": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "1・3・2 を開始",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "3人がそろう",
+          "icon": "check",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "4・5 を開始",
+          "icon": "file",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    },
+    "task": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "timeout",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "tryAsync",
+          "icon": "file",
+          "at": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "withRetry",
+          "icon": "file",
+          "at": [
+            3,
+            1
+          ]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        }
+      ],
+      "beats": [
+        {
+          "say": "候補を前から試し、最初に取れた会員の名前を使いたいと思います。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "会員が多いときは、三人ずつに区切って取り寄せたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "前から試すときと区切って待つときは、どう書き分ければよいでしょうか。",
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "kind": "code",
+      "title": "最初に取れた名前を返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-continue-20261204",
+          "quote": "The continue statement terminates execution of the statements in the current iteration of the current or labeled loop, and continues execution of the loop with the next iteration."
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the Promise is rejected, the rejected value is thrown."
+        }
+      ],
+      "code": [
+        "// 候補は [9, 1, 3]",
+        "return (await fetchMember(id)).name;",
+        "// catch の中",
+        "continue;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "会員九は失敗し、次の候補に進みます。",
+          "focus": [
+            3
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "月の花子が取れたところで返すので、会員三は試しません。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n1",
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "first-route"
+      },
+      "reset": true
+    },
+    {
+      "id": "group",
+      "kind": "code",
+      "title": "一区切りの中だけ同時に取り寄せる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        }
+      ],
+      "code": [
+        "if (size < 1) throw new Error(\"区切りは1人以上です\");",
+        "const names: string[] = [];",
+        "for (let i = 0; i < ids.length; i += size) {",
+        "  const group = ids.slice(i, i + size);",
+        "  const members = await Promise.all(group.map((id) => fetchMember(id)));",
+        "  for (const person of members) names.push(person.name);",
+        "}",
+        "return names;"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "ここでは先頭から三人を切り出します。",
+          "focus": [
+            3
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "三人の取得を始め、そろうのを待ちます。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "三人の名前を足したら、次の二人に進みます。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "batches"
+      },
+      "reset": true
+    },
+    {
+      "id": "group-waits",
+      "kind": "motion",
+      "title": "区切りの待ちをたどる",
+      "motion": "local:group-waits",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "最初の区切りの三人は、同時に取り寄せ始めます。"
+        },
+        {
+          "say": "三人がそろうまで、次の区切りには進みません。"
+        },
+        {
+          "say": "次の区切りの二人を、ここから同時に取り寄せます。"
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "code": [
+        "const requested = [1, 3, 2, 4, 5];",
+        "// A: 最初に五人とも始めるとき",
+        "// B: 先の三人が全員そろったあと",
+        "// C: 先の三人のうち一人が届いたあと"
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        }
+      ],
+      "id": "quiz",
+      "title": "次の区切りが始まるとき",
+      "role": "quiz",
+      "think": 5,
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "三人ずつ取るとき、会員四の取得はいつ始まるでしょうか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "code",
+      "code": [
+        "const requested = [1, 3, 2, 4, 5];",
+        "// A: 最初に五人とも始めるとき",
+        "// B: 先の三人が全員そろったあと",
+        "// C: 先の三人のうち一人が届いたあと"
+      ],
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-array-slice-20261203",
+          "quote": "The slice() method of Array instances returns a shallow copy of a portion of an array into a new array object selected from start to end (end not included) where start and end represent the index of items in that array."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        }
+      ],
+      "id": "answer",
+      "title": "答えを確かめる",
+      "role": "answer",
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "最初に始めるのは、一つ目の三人です。",
+          "focus": [
+            1
+          ],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "一つ目がそろってから次の区切りを始めます。",
+          "focus": [
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "先の区切りは、一人届いただけでは終わりません。",
+          "focus": [
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-batch",
+      "kind": "code",
+      "title": "名前の順と区切りの待ちを確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-js-date",
+          "quote": "現在の時刻に対応する数値、すなわち UTC の 1970 年 1 月 1 日 00:00:00 からのミリ秒数を表す数値を返します。うるう秒は無視します。"
+        },
+        {
+          "ref": "SRC-mdn-api-window-set-timeout-20261209",
+          "quote": "The setTimeout() function is commonly used to call a function that is executed just once, after a delay."
+        }
+      ],
+      "code": [
+        "const started = Date.now();",
+        "console.log(await namesInGroups([1, 3, 2, 4, 5], 3));",
+        "// [\"月の花子\", \"会員3\", \"会員2\", \"会員4\", \"会員5\"]",
+        "console.log(Date.now() - started); // 約 0.6 秒"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "会員の名前は、元の番号の順に並びます。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "区切りごとに約〇・三秒待ち、合わせて約〇・六秒でした。",
+          "focus": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guard-size",
+      "kind": "code",
+      "title": "人数が一未満なら先に止める",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "throw 文は、ユーザー定義の例外を発生させます。"
+        },
+        {
+          "ref": "SRC-mdn-js-for-20261204",
+          "quote": "An expression to be evaluated at the end of each loop iteration."
+        }
+      ],
+      "code": [
+        "if (size < 1) throw new Error(\"区切りは1人以上です\");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一未満なら、区切りを作る前にエラーを投げます。",
+          "part": {
+            "line": 0,
+            "text": "size < 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "final-task",
+      "kind": "board",
+      "role": "note",
+      "title": "総合問題の補足",
+      "board": "task",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "関数、メソッドの前にasyncキーワードをつけると、たとえその関数内でPromiseが返されていなくても、戻り値の型をPromiseで包んで返します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "awaitはPromiseの値が解決されるまで実行を待機して、解決された値を返します。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "総合問題では第四単元の三つの関数を、同じファイルに写せます。",
+          "show": [
+            "n0",
+            "n1",
+            "n2"
+          ],
+          "pulse": [
+            "n0",
+            "n1",
+            "n2"
+          ]
+        }
+      ]
+    }
+  ]
+}
