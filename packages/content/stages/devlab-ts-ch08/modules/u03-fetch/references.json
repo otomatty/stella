@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch08/u03-fetch@6",
-  "contentHash": "9de388276b50ab3827686ba343d81b431b3e1f94da2b0c39e98d935411a0e7bd",
+  "unitId": "devlab-ts-ch08/u03-fetch@7",
+  "contentHash": "9933f248c7b2634c3b4d81afc113606d1d461c6339f9677a6602b15e7c2e7a3b",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -15,6 +15,186 @@
       ],
       "usedFor": "スライドと絵コンテで参照。fetch が Response を返すこと、404 のときの status と ok、練習用の差し替えの根拠。",
       "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-response/t2-text-json/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-api-response-text-20261209",
+        "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-api-response-status-20261208",
+        "SRC-mdn-api-response-json-20261209",
+        "SRC-typescriptbook-statements-unknown"
+      ],
+      "usedFor": "本文を読むメソッド、await、unknown の扱いと型検査の診断を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-checked-json/t1-not-ok/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-api-response-ok-20261208",
+        "SRC-mdn-api-fetch-20261208",
+        "SRC-mdn-api-response-status-20261208",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-js-error-message-20261204",
+        "SRC-mdn-http-status-404-20261209",
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-api-response-json-20261209",
+        "SRC-typescriptbook-functions-type-guard-functions",
+        "SRC-typescriptbook-asynchronous-async"
+      ],
+      "usedFor": "404 の意味、Response.ok と status、throw が catch に届く流れを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-checked-json/t2-guard/slides.md",
+      "sourceRefs": [
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-mdn-api-fetch-20261208",
+        "SRC-typescriptbook-functions-type-guard-functions",
+        "SRC-mdn-api-response-json-20261209",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-js-for-of-20261209"
+      ],
+      "usedFor": "型述語、unknown の絞り込み、配列と要素の検査を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-requests/t1-query/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-api-url-search-params-constructor-20261209",
+        "SRC-mdn-api-fetch-20261208",
+        "SRC-mdn-api-url-search-params-to-string-20261209",
+        "SRC-mdn-api-using-fetch-20261209"
+      ],
+      "usedFor": "URLSearchParams の引数、疑問符を含まない文字列、空白の変換を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-requests/t2-post/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-api-using-fetch-20261209",
+        "SRC-mdn-api-fetch-20261208",
+        "SRC-mdn-js-json-stringify-20261204",
+        "SRC-mdn-api-response-ok-20261208",
+        "SRC-mdn-api-response-json-20261209",
+        "SRC-typescriptbook-functions-type-guard-functions"
+      ],
+      "usedFor": "POST の指定、JSON の本文とヘッダー、成功判定と型述語を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-requests/t3-method-headers/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-http-methods-20261209",
+        "SRC-mdn-api-fetch-20261208",
+        "SRC-mdn-api-using-fetch-20261209",
+        "SRC-mdn-http-delete-20261209",
+        "SRC-mdn-api-response-ok-20261208",
+        "SRC-mdn-http-authorization-20261209",
+        "SRC-mdn-api-response-text-20261209"
+      ],
+      "usedFor": "HTTP の PATCH と DELETE、fetch の既定の GET、Authorization ヘッダーを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-many-requests/t1-all-or-first/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-promise-all-20261209",
+        "SRC-mdn-api-fetch-20261208",
+        "SRC-mdn-api-response-text-20261209",
+        "SRC-mdn-js-for-of-20261209",
+        "SRC-mdn-api-response-ok-20261208",
+        "SRC-mdn-js-return-20261209"
+      ],
+      "usedFor": "Promise.all の待ち方と値の並び、text の返す Promise、ループと return を参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-many-requests/t2-safe/slides.md",
+      "sourceRefs": [
+        "SRC-mdn-js-await-20261209",
+        "SRC-mdn-api-fetch-20261208",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-mdn-api-response-ok-20261208",
+        "SRC-mdn-api-response-json-20261209",
+        "SRC-mdn-api-response-text-20261209"
+      ],
+      "usedFor": "fetch の通信失敗、Response.ok、JSON の構文エラー、await と catch の流れを参照。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-response/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-api-fetch-20261208",
+        "SRC-mdn-api-response-ok-20261208",
+        "SRC-mdn-api-response-status-20261208",
+        "SRC-mdn-api-response-text-20261209",
+        "SRC-mdn-js-await-20261209"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l2-checked-json/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-http-status-404-20261209",
+        "SRC-mdn-api-response-ok-20261208",
+        "SRC-mdn-js-try-catch-20261204",
+        "SRC-typescriptbook-statements-unknown",
+        "SRC-typescriptbook-functions-type-guard-functions"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l3-requests/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-api-url-search-params-constructor-20261209",
+        "SRC-mdn-api-url-search-params-to-string-20261209",
+        "SRC-mdn-api-using-fetch-20261209",
+        "SRC-mdn-http-authorization-20261209",
+        "SRC-mdn-api-response-text-20261209"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l4-many-requests/knowledge.md",
+      "sourceRefs": [
+        "SRC-mdn-js-for-of-20261209",
+        "SRC-mdn-api-response-ok-20261208",
+        "SRC-mdn-js-return-20261209",
+        "SRC-mdn-api-response-json-20261209",
+        "SRC-mdn-js-await-20261209"
+      ],
+      "usedFor": "知識問題の正誤と解答の根拠を参照。",
+      "authorship": "original-exercise",
       "reuse": "concept-reference",
       "reviewStatus": "draft"
     },

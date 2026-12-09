@@ -1,0 +1,638 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`isBook(data: unknown): data is Book` で形を確かめ、`Book` として返せる。配列は `Array.isArray(data)` と `items.every(isBook)` で確かめ、違う形があれば失敗にする。確かめた本を一件ずつ `Book[]` に集める。",
+    "stuck": "配列と分かっただけで、中身も本だと思って使ってしまう。",
+    "points": [
+      "受け取った JSON は unknown で受け、本の形を型述語で確かめてから使います。"
+    ],
+    "leaveOut": [
+      "入れ子のオブジェクトの検査"
+    ]
+  },
+  "summary": [
+    "isBook で題名や冊数の型を確かめます。",
+    "一覧は配列か確かめてから、every で各要素を調べます。",
+    "本だと確かめた要素を、一件ずつ新しい配列に集めます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "蔵書の情報",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "本として使う",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "single": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "unknown",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "isBook",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "Book",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    },
+    "array": {
+      "cols": 2,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "unknown",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "配列",
+          "icon": "repeat",
+          "at": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "unknown[]",
+          "icon": "result",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n3",
+          "label": "集めた本",
+          "icon": "check",
+          "at": [
+            2,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "id": "p2",
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "図書室でしたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型からobject型へ安全に絞り込むには、プロパティをひとつひとつチェックする必要があります。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "蔵書のサイトから、本の情報が届きました。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "題名と冊数が正しい形か確かめたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "一覧の中身も全部、本だと確かめるにはどう書きますか。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "kind": "code",
+      "title": "実行の準備",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-fetch-20261208",
+          "quote": "The promise resolves to the Response object representing the response to your request."
+        }
+      ],
+      "code": [
+        "globalThis.fetch = async (input): Promise<Response> => {",
+        "  const request = String(input);",
+        "  const book = { id: 1, title: \"月の本\", copies: 3 };",
+        "  const data = request.endsWith(\"/books\") ? [book] : book;",
+        "  return new Response(JSON.stringify(data));",
+        "};"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室の返事は、この例の冒頭で用意します。",
+          "focus": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "define-guard",
+      "kind": "code",
+      "title": "本の形を一つずつ確認する",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型からobject型へ安全に絞り込むには、プロパティをひとつひとつチェックする必要があります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        }
+      ],
+      "code": [
+        "type Book = { id: number; title: string; copies: number };",
+        "function isBook(data: unknown): data is Book {",
+        "  return typeof data === \"object\" && data !== null",
+        "    && \"id\" in data && typeof data.id === \"number\"",
+        "    && \"title\" in data && typeof data.title === \"string\"",
+        "    && \"copies\" in data && typeof data.copies === \"number\";",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "本には番号と題名と冊数が必要です。",
+          "focus": [
+            0
+          ]
+        },
+        {
+          "say": "この型述語は、前に学んだ書き方と同じです。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "まず、値が null 以外のオブジェクトかを見ます。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "番号があり、数として読めることを確かめます。",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "say": "同じように、題名は文字列かを調べます。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "最後に、冊数が数であることを確かめます。",
+          "focus": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-one-book",
+      "kind": "code",
+      "title": "確かめた本を返す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-response-json-20261209",
+          "quote": "It returns a promise which resolves with the result of parsing the body text as JSON."
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        }
+      ],
+      "code": [
+        "async function readCatalogBook(url: string): Promise<Book> {",
+        "  const res = await fetch(url);",
+        "  const data: unknown = await res.json();",
+        "  if (!isBook(data)) throw new Error(\"本の形が違います\");",
+        "  return data;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "本文を読む行では、まだ値の形は分かりません。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "isBook が false なら、ここで失敗にします。",
+          "focus": [
+            3
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "確認を通った data を、本として返します。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "single"
+      },
+      "reset": true
+    },
+    {
+      "id": "check-every-book",
+      "kind": "code",
+      "title": "一覧の中身まで確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型を配列型に絞り込みたいときはArray.isArray()を使います。加えて、さらに配列要素までチェックすると、より安全なチェック処理になります。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "return value.every((e) => typeof e === \"number\");"
+        },
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        }
+      ],
+      "code": [
+        "async function readCatalog(url: string): Promise<Book[]> {",
+        "  const res = await fetch(url);",
+        "  const data: unknown = await res.json();",
+        "  if (!Array.isArray(data)) throw new Error(\"配列ではありません\");",
+        "  const items: unknown[] = data;",
+        "  if (!items.every(isBook)) throw new Error(\"本の形が違います\");",
+        "  const books: Book[] = [];",
+        "  for (const item of items) {",
+        "    if (isBook(item)) books.push(item);",
+        "  }",
+        "  return books;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "本文を読んだ時点では、まだ配列かも分かりません。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "まず、配列かどうかを確かめます。",
+          "focus": [
+            3
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "各要素の形をまだ知らないので、unknown の配列で受けます。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        },
+        {
+          "say": "every で、すべての要素が本か確かめます。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n3"
+            ],
+            "pulse": [
+              "n3"
+            ]
+          }
+        },
+        {
+          "say": "本だと確かめた要素を、一件ずつ books に追加します。",
+          "focus": [
+            8
+          ],
+          "figure": {
+            "show": [
+              "n3"
+            ],
+            "pulse": [
+              "n3"
+            ]
+          }
+        },
+        {
+          "say": "集めた本の一覧を返します。",
+          "focus": [
+            10
+          ]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "array"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "配列の中に形の違う値があるとき",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "return value.every((e) => typeof e === \"number\");"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型からobject型へ安全に絞り込むには、プロパティをひとつひとつチェックする必要があります。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "code": [
+        "if (!items.every(isBook)) throw new Error();",
+        "// A: 一覧を本の配列として返す",
+        "// B: その一冊を飛ばして返す",
+        "// C: 本の形が違うので失敗にする"
+      ],
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "一冊だけ冊数が文字列なら、この確認はどうなりますか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "答えを確かめる",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "return value.every((e) => typeof e === \"number\");"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-unknown",
+          "quote": "unknown型からobject型へ安全に絞り込むには、プロパティをひとつひとつチェックする必要があります。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        }
+      ],
+      "code": [
+        "if (!items.every(isBook)) throw new Error();",
+        "// A: 一覧を本の配列として返す",
+        "// B: その一冊を飛ばして返す",
+        "// C: 本の形が違うので失敗にする"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは C です。",
+          "focus": [
+            3
+          ],
+          "part": {
+            "line": 3,
+            "text": "C:"
+          }
+        },
+        {
+          "say": "A は、すべての要素が確認を通るときです。",
+          "focus": [
+            1
+          ],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B のように飛ばさず、確認の段階で失敗にします。",
+          "focus": [
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、every が false なので起こります。",
+          "focus": [
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "use-checked-books",
+      "kind": "code",
+      "title": "確認した一覧から必要な値を取る",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-functions-type-guard-functions",
+          "quote": "animal is Duckの部分が型述語です。これで関数isDuck()がtrueを返す時のifのブロックの中ではanimalはDuck型として解釈されるようになります。"
+        },
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order."
+        }
+      ],
+      "code": [
+        "const books = await readCatalog(base + \"/books\");",
+        "console.log(books.map((book) => book.title));",
+        "let available = 0;",
+        "for (const book of books) {",
+        "  if (book.copies > 0) available += 1;",
+        "}",
+        "console.log(available);"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "確認済みの本なら、一覧から題名を取り出せます。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "冊数を見て、貸し出せる本を数えることもできます。",
+          "focus": [
+            4
+          ]
+        },
+        {
+          "say": "この例では、月の本が一種類あります。",
+          "focus": [
+            6
+          ]
+        }
+      ]
+    }
+  ]
+}

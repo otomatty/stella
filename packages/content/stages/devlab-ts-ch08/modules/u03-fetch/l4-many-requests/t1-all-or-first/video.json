@@ -1,0 +1,576 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`await Promise.all(urls.map((url) => fetch(url)))` で返事を同時に受け取り、続けて `Promise.all(responses.map((res) => res.text()))` で本文の配列にできる。順に試すときは、`for` の中で `res.ok` なら `return await res.text()` として、最初に成功した返事の本文を返し、それより後ろには問い合わせない。",
+    "stuck": "同時に全部そろえるときと、最初の成功で止めるときに同じ書き方を選んでしまう。",
+    "points": [
+      "分館の返事を全部使うときは同時に待ち、一つだけ使うときは前から順に試します。"
+    ],
+    "leaveOut": [
+      "通信自体が失敗した候補を飛ばす処理"
+    ]
+  },
+  "summary": [
+    "返事をそろえてから、本文をまとめて待ちます。",
+    "順に試すときは、最初に ok の返事が来たところで止めます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "三つの分館",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "全件と最初の一件",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "all": {
+      "cols": 2,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "fetch",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "返事がそろう",
+          "icon": "repeat",
+          "at": [
+            2,
+            1
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "text",
+          "icon": "result",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n3",
+          "label": "本文がそろう",
+          "icon": "check",
+          "at": [
+            2,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "id": "p2",
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "first": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "東",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "西",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "北",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "図書室でしたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all accepts an iterable of promises, so if you are using it to run several async functions concurrently, you need to call the async functions and use the returned promises."
+        }
+      ],
+      "beats": [
+        {
+          "say": "図書室には、東と西と北の分館があります。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "全館の返事が欲しいときと、一館で足りるときがあります。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "同時に全部取る書き方と、成功した一館で止める書き方はどう違いますか。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "kind": "code",
+      "title": "実行の準備",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-fetch-20261208",
+          "quote": "The promise resolves to the Response object representing the response to your request."
+        }
+      ],
+      "code": [
+        "globalThis.fetch = async (input): Promise<Response> => {",
+        "  const branch = String(input).split(\"/\").at(-1);",
+        "  const missing = branch === \"east\";",
+        "  console.log(\"問い合わせ\", branch);",
+        "  await new Promise<void>((resolve) => setTimeout(resolve, 300));",
+        "  return new Response(missing ? \"無し\" : branch, {",
+        "    status: missing ? 404 : 200,",
+        "  });",
+        "};",
+        "const urls = [\"east\", \"west\", \"north\"].map(",
+        "  (branch) => \"https://library.example/branches/\" + branch,",
+        ");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室の返事は、この例の冒頭で用意します。",
+          "focus": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "all-texts",
+      "kind": "code",
+      "title": "同時に待つ段が二つある",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "Promise.all accepts an iterable of promises, so if you are using it to run several async functions concurrently, you need to call the async functions and use the returned promises."
+        },
+        {
+          "ref": "SRC-mdn-js-promise-all-20261209",
+          "quote": "The fulfillment value is an array of fulfillment values, in the order of the promises passed, regardless of completion order."
+        },
+        {
+          "ref": "SRC-mdn-api-response-text-20261209",
+          "quote": "It returns a promise that resolves with a String."
+        }
+      ],
+      "code": [
+        "const started = Date.now();",
+        "const responses = await Promise.all(urls.map((url) => fetch(url)));",
+        "const texts = await Promise.all(responses.map((res) => res.text()));",
+        "console.log(texts);",
+        "console.log(Date.now() - started, \"ms\");"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "map で三つの分館に問い合わせを始めます。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "最初の all で、全館から返事が来るまで待ちます。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "今度は、それぞれの返事から本文を読み始めます。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        },
+        {
+          "say": "二度目の all で、全館の本文を待ちます。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n3"
+            ],
+            "pulse": [
+              "n3"
+            ]
+          }
+        },
+        {
+          "say": "本文が候補の順に並びます。",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "say": "この実行では、約〇点三秒かかります。",
+          "focus": [
+            4
+          ]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "all"
+      },
+      "reset": true
+    },
+    {
+      "id": "first-ok",
+      "kind": "code",
+      "title": "候補を前から試す",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order."
+        },
+        {
+          "ref": "SRC-mdn-api-response-ok-20261208",
+          "quote": "The ok read-only property of the Response interface contains a Boolean stating whether the response was successful (status in the range 200-299) or not."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "A function immediately stops at the point where return is called."
+        }
+      ],
+      "code": [
+        "async function firstBranchText(",
+        "  urls: readonly string[],",
+        "): Promise<string | null> {",
+        "  for (const url of urls) {",
+        "    const res = await fetch(url);",
+        "    if (res.ok) return await res.text();",
+        "  }",
+        "  return null;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一館で足りるときは、候補を一つずつ試します。",
+          "focus": [
+            3
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ],
+            "tag": {
+              "n0": "404"
+            }
+          }
+        },
+        {
+          "say": "東では成功しないので、次の西に問い合わせます。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "200"
+            }
+          }
+        },
+        {
+          "say": "西の返事が成功し、ここで本文を返します。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "西"
+            }
+          }
+        },
+        {
+          "say": "関数がここで終わるので、北には問い合わせません。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ],
+            "tag": {
+              "n2": "未実行"
+            }
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "first"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "最初の成功で止まるとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order."
+        },
+        {
+          "ref": "SRC-mdn-api-response-ok-20261208",
+          "quote": "The ok read-only property of the Response interface contains a Boolean stating whether the response was successful (status in the range 200-299) or not."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "A function immediately stops at the point where return is called."
+        }
+      ],
+      "code": [
+        "if (res.ok) return await res.text();",
+        "// A: 東と西の二館",
+        "// B: 西と北の二館",
+        "// C: 東と西と北の三館"
+      ],
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "東が四百四で西が成功なら、問い合わせるのはどの分館ですか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "答えを確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order."
+        },
+        {
+          "ref": "SRC-mdn-api-response-ok-20261208",
+          "quote": "The ok read-only property of the Response interface contains a Boolean stating whether the response was successful (status in the range 200-299) or not."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "A function immediately stops at the point where return is called."
+        }
+      ],
+      "code": [
+        "if (res.ok) return await res.text();",
+        "// A: 東と西の二館",
+        "// B: 西と北の二館",
+        "// C: 東と西と北の三館"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [
+            1
+          ],
+          "part": {
+            "line": 1,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A の順に試し、西の本文を返して終わります。",
+          "focus": [
+            1
+          ],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、候補の先頭にある東を飛ばしています。",
+          "focus": [
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、西で終わったあとに北まで進んでいます。",
+          "focus": [
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "elapsed",
+      "kind": "code",
+      "title": "問い合わせの時間を確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-for-of-20261209",
+          "quote": "A for...of loop operates on the values sourced from an iterable one by one in sequential order."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "A function immediately stops at the point where return is called."
+        }
+      ],
+      "code": [
+        "const start = Date.now();",
+        "console.log(await firstBranchText(urls)); // west",
+        "console.log(Date.now() - start, \"ms\"); // 約 0.6 秒"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "前から試した場合、東と西の二回ぶん待ちます。",
+          "focus": [
+            1
+          ]
+        },
+        {
+          "say": "この実行では、約〇点六秒で西の本文が出ます。",
+          "focus": [
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

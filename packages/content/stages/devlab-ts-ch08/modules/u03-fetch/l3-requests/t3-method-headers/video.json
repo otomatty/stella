@@ -1,0 +1,542 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`{ method: \"PATCH\", … }` と `{ method: \"DELETE\" }` で、本の情報の一部の更新と、本の削除を書き分けられる。`headers: { Authorization: \\`Bearer ${token}\\` }` で、会員だけが見られる返事を取り寄せられる。",
+    "stuck": "更新と削除で本文の要否が違うことや、本人確認を付ける場所を取り違える。",
+    "points": [
+      "更新・削除・本人確認つきの取得は、fetch の二つ目の引数を替えて書き分けます。"
+    ],
+    "leaveOut": [
+      "認証用の値の発行"
+    ]
+  },
+  "summary": [
+    "PATCH で本の情報の一部を更新します。",
+    "DELETE には送る本文を付けません。",
+    "本人確認に使う情報は Authorization に付けます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "冊数の変更と削除",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "会員の貸出一覧",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "patch": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "PATCH",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "冊数だけ",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "delete": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "DELETE",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "本文なし",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "auth": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "貸出一覧",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "本人確認",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "図書室でしたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-http-methods-20261209",
+          "quote": "The POST method submits an entity to the specified resource, often causing a change in state or side effects on the server."
+        }
+      ],
+      "beats": [
+        {
+          "say": "登録した本の冊数を替えたり、登録を消したりします。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "会員だけが見られる貸出の一覧も取り寄せたいと思います。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "更新や削除と、本人確認つきの取得をどう書き分けますか。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "kind": "code",
+      "title": "実行の準備",
+      "sources": [
+        {
+          "ref": "SRC-mdn-api-fetch-20261208",
+          "quote": "The promise resolves to the Response object representing the response to your request."
+        }
+      ],
+      "code": [
+        "globalThis.fetch = async (_input, init): Promise<Response> => {",
+        "  if (init?.method === \"PATCH\" && typeof init.body === \"string\") {",
+        "    return new Response(null, { status: 204 });",
+        "  }",
+        "  if (init?.method === \"DELETE\" && init.body === undefined) {",
+        "    return new Response(null, { status: 204 });",
+        "  }",
+        "  if (new Headers(init?.headers).get(\"Authorization\") === \"Bearer demo\") {",
+        "    return new Response(\"貸出は 2 件です\");",
+        "  }",
+        "  return new Response(\"会員証が必要です\", { status: 401 });",
+        "};"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "図書室の返事は、この例の冒頭で用意します。",
+          "focus": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patch-book",
+      "kind": "code",
+      "title": "更新では冊数だけを送る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-http-methods-20261209",
+          "quote": "The PATCH method applies partial modifications to a resource."
+        },
+        {
+          "ref": "SRC-mdn-api-using-fetch-20261209",
+          "quote": "Request headers give the server information about the request: for example, in a POST request, the Content-Type header tells the server the format of the request's body."
+        },
+        {
+          "ref": "SRC-mdn-api-response-ok-20261208",
+          "quote": "The ok read-only property of the Response interface contains a Boolean stating whether the response was successful (status in the range 200-299) or not."
+        }
+      ],
+      "code": [
+        "const updated = await fetch(base + \"/books/moon\", {",
+        "  method: \"PATCH\",",
+        "  headers: { \"Content-Type\": \"application/json\" },",
+        "  body: JSON.stringify({ copies: 5 }),",
+        "});",
+        "console.log(updated.ok); // true"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "登録に使った POST の札を、PATCH に替えます。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "冊数だけ替えるので、本文には copies を入れます。",
+          "focus": [
+            3
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "この例では、更新が成功して true が出ます。",
+          "focus": [
+            5
+          ]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "patch"
+      },
+      "reset": true
+    },
+    {
+      "id": "delete-book",
+      "kind": "code",
+      "title": "削除の依頼には本文を付けない",
+      "sources": [
+        {
+          "ref": "SRC-mdn-http-delete-20261209",
+          "quote": "Requests using DELETE should only be used to delete data and shouldn't contain a body."
+        },
+        {
+          "ref": "SRC-mdn-api-response-ok-20261208",
+          "quote": "The ok read-only property of the Response interface contains a Boolean stating whether the response was successful (status in the range 200-299) or not."
+        }
+      ],
+      "code": [
+        "const removed = await fetch(base + \"/books/moon\", {",
+        "  method: \"DELETE\",",
+        "});",
+        "console.log(removed.ok); // true"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "本を削除するときは、method を DELETE に替えます。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "この依頼では本文を送らないので、body はありません。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "依頼が成功したかは、ok で確かめます。",
+          "focus": [
+            3
+          ]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "delete"
+      },
+      "reset": true
+    },
+    {
+      "id": "fetch-member-loans",
+      "kind": "code",
+      "title": "会員の情報を添えて取得する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-http-authorization-20261209",
+          "quote": "The HTTP Authorization request header can be used to provide credentials that authenticate a user agent with a server, allowing access to protected resources."
+        },
+        {
+          "ref": "SRC-mdn-api-using-fetch-20261209",
+          "quote": "By default, fetch() makes a GET request, but you can use the method option to use a different request method:"
+        },
+        {
+          "ref": "SRC-mdn-api-response-text-20261209",
+          "quote": "It returns a promise that resolves with a String."
+        }
+      ],
+      "code": [
+        "const token = \"demo\";",
+        "const loans = await fetch(base + \"/members/me/loans\", {",
+        "  headers: { Authorization: `Bearer ${token}` },",
+        "});",
+        "console.log(await loans.text()); // 貸出は 2 件です"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "貸出の一覧を取るときは、取得先の URL を替えます。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "headers に、会員用の確認情報を加えます。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "このサイトでは、Bearer のあとに会員の値を付けます。",
+          "part": {
+            "line": 2,
+            "text": "Bearer"
+          }
+        },
+        {
+          "say": "この例では、貸出が二件だと読めます。",
+          "focus": [
+            4
+          ]
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "auth"
+      },
+      "reset": true
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "本人確認を添える場所",
+      "sources": [
+        {
+          "ref": "SRC-mdn-http-authorization-20261209",
+          "quote": "The HTTP Authorization request header can be used to provide credentials that authenticate a user agent with a server, allowing access to protected resources."
+        },
+        {
+          "ref": "SRC-mdn-api-using-fetch-20261209",
+          "quote": "By default, fetch() makes a GET request, but you can use the method option to use a different request method:"
+        },
+        {
+          "ref": "SRC-mdn-api-using-fetch-20261209",
+          "quote": "To set a request body, pass it as the body option:"
+        }
+      ],
+      "code": [
+        "const token = \"demo\";",
+        "// A: method の POST に続けて書く",
+        "// B: headers の Authorization に書く",
+        "// C: body の JSON の中に書く"
+      ],
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "会員用の確認情報は、二つ目の引数のどこに書きますか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "答えを確かめる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-http-authorization-20261209",
+          "quote": "The HTTP Authorization request header can be used to provide credentials that authenticate a user agent with a server, allowing access to protected resources."
+        },
+        {
+          "ref": "SRC-mdn-api-using-fetch-20261209",
+          "quote": "By default, fetch() makes a GET request, but you can use the method option to use a different request method:"
+        },
+        {
+          "ref": "SRC-mdn-api-using-fetch-20261209",
+          "quote": "To set a request body, pass it as the body option:"
+        }
+      ],
+      "code": [
+        "const token = \"demo\";",
+        "// A: method の POST に続けて書く",
+        "// B: headers の Authorization に書く",
+        "// C: body の JSON の中に書く"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            2
+          ],
+          "part": {
+            "line": 2,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A は、依頼の種類を指定する場所です。",
+          "focus": [
+            1
+          ],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B で、本人確認に使う情報を添えます。",
+          "focus": [
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C は、送信する本文の場所です。",
+          "focus": [
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    }
+  ]
+}
