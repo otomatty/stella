@@ -1,0 +1,607 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`try { return await job(); } catch { return await job(); }` で、1 回目が失敗しても 2 回目の結果を返し、2 回目も失敗したらその失敗が呼び出し側へ出る。これを `let lastError: unknown; for (let attempt = 1; attempt <= max; attempt++) { try { return await job(); } catch (error) { lastError = error; } } throw lastError;` に広げ、最大 `max` 回まで試し、全部失敗したら最後の失敗を投げる。",
+    "stuck": "上限をやり直した回数と取り違えたり、全部の失敗から最初のものを返したりする。",
+    "points": [
+      "失敗を受けたら上限まで呼び直し、全部失敗したら最後の失敗を投げます。"
+    ],
+    "leaveOut": [
+      "待ち時間とやり直す条件"
+    ]
+  },
+  "summary": [
+    "失敗したら同じ処理を呼び直します。",
+    "上限まで成功しなければ最後の失敗を返します。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "貸出手続き",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "もう一度",
+          "icon": "check",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "once": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "最初の受付",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "やり直す",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "呼び出し側",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        },
+        {
+          "id": "p1",
+          "from": "n1",
+          "to": "n2"
+        }
+      ]
+    },
+    "many": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "いまの回数",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "成功した回",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "最後の失敗",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "貸出をもう一度受け付ける",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "貸出の手続きが失敗したら、もう一回だけやり直したいとします。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "何回か試して全部失敗したら、最後の失敗を知らせたいとします。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ]
+        },
+        {
+          "say": "同じ手続きを上限まで繰り返すには、どう書けばよいでしょうか。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "once",
+      "kind": "code",
+      "title": "同じ手続きを一度呼び直す",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-await",
+          "quote": "拒否されたPromiseをreturnする前にawaitしたときは、その関数内で例外が発生します。"
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        },
+        {
+          "ref": "SRC-mdn-js-async-function-20261209",
+          "quote": "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function, or rejected with an exception uncaught within the async function."
+        }
+      ],
+      "code": [
+        "async function renewLoanOnce(job: () => Promise<string>) {",
+        "  try {",
+        "    return await job();",
+        "  } catch {",
+        "    return await job();",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "job は一回分の貸出手続きです。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ]
+          }
+        },
+        {
+          "say": "一度目が失敗したら、ここでもう一度呼びます。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ]
+          }
+        },
+        {
+          "say": "ここで失敗したら、呼び出し側に届きます。",
+          "focus": [
+            4
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ]
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "once"
+      },
+      "reset": true
+    },
+    {
+      "id": "loop",
+      "kind": "code",
+      "title": "上限まで試し最後の失敗を控える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the promise is rejected, the await expression throws the rejected value."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "async function renewLoan(job: () => Promise<string>, max: number) {",
+        "  let lastError: unknown;",
+        "  for (let attempt = 1; attempt <= max; attempt++) {",
+        "    try {",
+        "      const ticket = await job();",
+        "      return { ticket, attempts: attempt };",
+        "    } catch (error) {",
+        "      lastError = error;",
+        "    }",
+        "  }",
+        "  throw lastError;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "最初の手続きも数に入るので、一から始めます。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ],
+            "tag": {
+              "n0": "1 回目"
+            }
+          }
+        },
+        {
+          "say": "最初の失敗は lastError に控えます。",
+          "focus": [
+            7
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ],
+            "tag": {
+              "n2": "受付エラー1"
+            }
+          }
+        },
+        {
+          "say": "二回目も失敗なら、控えを入れ替えます。",
+          "focus": [
+            7
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ],
+            "tag": {
+              "n2": "受付エラー2"
+            }
+          }
+        },
+        {
+          "say": "三回目で成功したら、この行で関数を終えます。",
+          "focus": [
+            5
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "3 回目"
+            }
+          }
+        },
+        {
+          "say": "成功したときに、呼んだ回数も返せます。",
+          "part": {
+            "line": 5,
+            "text": "attempt"
+          },
+          "figure": {
+            "tag": {
+              "n1": "回数も返す"
+            }
+          }
+        },
+        {
+          "say": "全部失敗なら、最後に控えた失敗を投げます。",
+          "focus": [
+            10
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ],
+            "tag": {
+              "n2": "受付エラー3"
+            }
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "many"
+      },
+      "reset": true
+    },
+    {
+      "id": "last-error",
+      "kind": "code",
+      "title": "最後の失敗を投げる",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-throw-20261201",
+          "quote": "throw 文は、文が使用できるすべてのコンテキストで有効です。その実行により例外が生成され、コールスタックを遡って伝播します。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-exception",
+          "quote": "JavaScriptのthrowは例外を投げる構文です。"
+        },
+        {
+          "ref": "SRC-mdn-js-async-function-20261209",
+          "quote": "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function, or rejected with an exception uncaught within the async function."
+        }
+      ],
+      "code": [
+        "async function renewLoan(job: () => Promise<string>, max: number) {",
+        "  let lastError: unknown;",
+        "  for (let attempt = 1; attempt <= max; attempt++) {",
+        "    try {",
+        "      const ticket = await job();",
+        "      return { ticket, attempts: attempt };",
+        "    } catch (error) {",
+        "      lastError = error;",
+        "    }",
+        "  }",
+        "  throw lastError;",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "最後に受けた失敗を、そのまま投げ直します。",
+          "part": {
+            "line": 10,
+            "text": "lastError"
+          }
+        }
+      ],
+      "role": "note"
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "成功せず三回試したとき",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the promise is rejected, the await expression throws the rejected value."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        },
+        {
+          "ref": "SRC-mdn-js-async-function-20261209",
+          "quote": "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function, or rejected with an exception uncaught within the async function."
+        }
+      ],
+      "code": [
+        "await renewLoan(loanDesk(3), 3);",
+        "// A: 受付エラー一が呼び出し側へ届く",
+        "// B: 受付エラー三が呼び出し側へ届く",
+        "// C: 四回目の貸出票が呼び出し側へ届く"
+      ],
+      "show": [
+        0
+      ],
+      "beats": [
+        {
+          "say": "最初の三回が失敗すると、どの結果になるでしょうか。",
+          "type": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "成功せず三回試したときの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the promise is rejected, the await expression throws the rejected value."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        },
+        {
+          "ref": "SRC-mdn-js-async-function-20261209",
+          "quote": "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function, or rejected with an exception uncaught within the async function."
+        }
+      ],
+      "code": [
+        "await renewLoan(loanDesk(3), 3);",
+        "// A: 受付エラー一が呼び出し側へ届く",
+        "// B: 受付エラー三が呼び出し側へ届く",
+        "// C: 四回目の貸出票が呼び出し側へ届く"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            2
+          ],
+          "part": {
+            "line": 2,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A の一回目の失敗は次の失敗で上書きします。",
+          "focus": [
+            1
+          ],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B は上限まで試したときの最後の失敗です。",
+          "focus": [
+            2
+          ],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C の四回目は呼びません。",
+          "focus": [
+            3
+          ],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "observed",
+      "kind": "code",
+      "title": "同じ貸出手続きの結果",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If a Promise is passed to an await expression, it waits for the Promise to be fulfilled and returns the fulfilled value."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        },
+        {
+          "ref": "SRC-mdn-js-return-20261209",
+          "quote": "The return statement ends function execution and specifies a value to be returned to the function caller."
+        }
+      ],
+      "code": [
+        "console.log(await renewLoanOnce(loanDesk(1)));",
+        "console.log(await renewLoan(loanDesk(2), 3));"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "一度呼び直したときに、貸出票を受け取ります。",
+          "row": [
+            0
+          ]
+        },
+        {
+          "say": "上限を三回にすると、三回目の成功も受け取れます。",
+          "row": [
+            1
+          ]
+        }
+      ],
+      "panel": {
+        "kind": "calls",
+        "rows": [
+          {
+            "call": "最初の 1 回が失敗",
+            "result": "貸出票21"
+          },
+          {
+            "call": "最初の 2 回が失敗",
+            "result": "貸出票21、3 回目"
+          }
+        ]
+      }
+    }
+  ]
+}

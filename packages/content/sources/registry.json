@@ -10271,6 +10271,40 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "SRC-mdn-api-window-clear-timeout-20261209",
+      "title": "Window: clearTimeout() method",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/clearTimeout",
+      "section": "Window: clearTimeout() method",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-09",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-async-function-20261209",
+      "title": "async function",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+      "section": "Description",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-09",
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

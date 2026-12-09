@@ -22,87 +22,108 @@
   "problems": [
     {
       "id": "q04-01-safe-run",
-      "title": "task を待ち、成功ならその値、失敗なら undefined を返す"
+      "title": "task を待ち、成功ならその値、失敗なら undefined を返す",
+      "after": "4-1-1"
     },
     {
       "id": "q04-02-run-or",
-      "title": "task を待ち、成功ならその値、失敗なら fallback を返す"
+      "title": "task を待ち、成功ならその値、失敗なら fallback を返す",
+      "after": "4-1-1"
     },
     {
       "id": "q04-03-error-text",
-      "title": "成功なら \"OK\"、Error で失敗したらその message、Error でないもので失敗したら \"不明なエラー\" を返す"
+      "title": "成功なら \"OK\"、Error で失敗したらその message、Error でないもので失敗したら \"不明なエラー\" を返す",
+      "after": "4-1-1"
     },
     {
       "id": "q04-04-to-result",
-      "title": "成功なら { ok: true, value }、失敗なら { ok: false, message } を返す"
+      "title": "成功なら { ok: true, value }、失敗なら { ok: false, message } を返す",
+      "after": "4-1-2"
     },
     {
       "id": "q04-05-with-context",
-      "title": "失敗したら `${context}: ${元の message}` の Error を投げ直す"
+      "title": "失敗したら `${context}: ${元の message}` の Error を投げ直す",
+      "after": "4-1-3"
     },
     {
       "id": "q04-06-retry-once",
-      "title": "task を呼び、失敗したら1回だけやり直す"
+      "title": "task を呼び、失敗したら1回だけやり直す",
+      "after": "4-2-1"
     },
     {
       "id": "q04-07-retry",
-      "title": "成功するまで、全部で attempts 回まで task を呼ぶ"
+      "title": "成功するまで、全部で attempts 回まで task を呼ぶ",
+      "after": "4-2-1"
     },
     {
       "id": "q04-08-attempts-needed",
-      "title": "成功するまで、全部で max 回まで task を呼び、成功までに呼んだ回数を返す"
+      "title": "成功するまで、全部で max 回まで task を呼び、成功までに呼んだ回数を返す",
+      "after": "4-2-1"
     },
     {
       "id": "q04-09-first-success",
-      "title": "tasks を前から順番に試し、最初に成功した値を返す"
+      "title": "tasks を前から順番に試し、最初に成功した値を返す",
+      "after": "4-3-1"
     },
     {
       "id": "q04-10-count-failures",
-      "title": "tasks をすべて同時に呼び、失敗した数を返す"
+      "title": "tasks をすべて同時に呼び、失敗した数を返す",
+      "after": "4-3-1"
     },
     {
       "id": "q04-11-with-cleanup",
-      "title": "task の結果を返す"
+      "title": "task の結果を返す",
+      "after": "4-3-2"
     },
     {
       "id": "q04-12-with-timeout",
-      "title": "task が ms ミリ秒以内に終われば、その値を返す"
+      "title": "task が ms ミリ秒以内に終われば、その値を返す",
+      "after": "4-3-3"
     },
     {
       "id": "q04-13-parse-age",
-      "title": "taskを待ち、0 以上の整数に変換して返す"
+      "title": "taskを待ち、0 以上の整数に変換して返す",
+      "after": "4-1-3"
     },
     {
       "id": "q04-14-assert-ok",
-      "title": "taskを待ち、ok なら status を返す"
+      "title": "taskを待ち、ok なら status を返す",
+      "after": "4-1-3"
     },
     {
       "id": "q04-15-log-errors",
-      "title": "tasks を前から順番に呼ぶ"
+      "title": "tasks を前から順番に呼ぶ",
+      "after": "4-3-1"
     },
     {
       "id": "q04-16-failed-indexes",
-      "title": "tasks をすべて同時に呼び、失敗した task の位置の配列を返す"
+      "title": "tasks をすべて同時に呼び、失敗した task の位置の配列を返す",
+      "after": "4-3-1"
     },
     {
       "id": "q04-17-retry-with-delay",
-      "title": "retry と同じだが、失敗するたびに wait で ms ミリ秒待ってからやり直す"
+      "title": "retry と同じだが、失敗するたびに wait で ms ミリ秒待ってからやり直す",
+      "after": "4-2-2"
     },
     {
       "id": "q04-18-retry-if",
-      "title": "retry と同じだが、失敗したときに shouldRetry が false なら、やり直さずにその失敗をすぐ投げる"
+      "title": "retry と同じだが、失敗したときに shouldRetry が false なら、やり直さずにその失敗をすぐ投げる",
+      "after": "4-2-2"
     },
     {
       "id": "q04-19-finally-log",
-      "title": "log に \"開始\" を足してから task を待つ"
+      "title": "log に \"開始\" を足してから task を待つ",
+      "after": "4-3-2"
     },
     {
       "id": "q04-20-settle-all",
-      "title": "tasks をすべて同時に呼び、{ values: 成功した値の配列, errors: 失敗の message の配列 } を返す"
+      "title": "tasks をすべて同時に呼び、{ values: 成功した値の配列, errors: 失敗の message の配列 } を返す",
+      "after": "4-3-1"
     },
     {
       "id": "q04-async-errors",
-      "title": "非同期のエラー処理（応用問題）"
+      "title": "非同期のエラー処理（応用問題）",
+      "after": "4-3-3"
     }
   ],
   "submit": {

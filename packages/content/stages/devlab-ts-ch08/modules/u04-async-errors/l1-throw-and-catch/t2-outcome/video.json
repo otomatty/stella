@@ -1,0 +1,441 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`{ ok: true, value }` か `{ ok: false, message }` のユニオン型 `Outcome<T>` を返し、呼び出し側が `if (outcome.ok)` で分けて使える。",
+    "stuck": "失敗の文も成功した値も同じ場所に入れ、後から見分けられなくなる。",
+    "points": [
+      "成功と失敗の値に ok を付けて返すと、受け取った側で中身を分けて使えます。"
+    ],
+    "leaveOut": [
+      "別の名前で作るユニオン型の比較"
+    ]
+  },
+  "summary": [
+    "成功の値と失敗の文を別々の形に入れます。",
+    "受け取った側では ok を見ます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 1,
+      "rows": 2,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "貸出手続き",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "受け取る結果",
+          "icon": "check",
+          "at": [
+            1,
+            2
+          ]
+        }
+      ],
+      "links": [
+        {
+          "id": "p0",
+          "from": "n0",
+          "to": "n1"
+        }
+      ]
+    },
+    "outcome": {
+      "cols": 1,
+      "rows": 3,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "Promise",
+          "icon": "file",
+          "at": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "n1",
+          "label": "貸出票",
+          "icon": "repeat",
+          "at": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "n2",
+          "label": "失敗の文",
+          "icon": "result",
+          "at": [
+            1,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "貸出結果を渡す",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-async-function-20261209",
+          "quote": "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function, or rejected with an exception uncaught within the async function."
+        }
+      ],
+      "beats": [
+        {
+          "say": "貸出の手続きが成功したか、失敗したかを知らせたいとします。",
+          "show": [
+            "n0"
+          ],
+          "pulse": [
+            "n0"
+          ]
+        },
+        {
+          "say": "結果を一つの値にして、どちらの場合も受け渡します。",
+          "show": [
+            "n0"
+          ],
+          "pulse": []
+        },
+        {
+          "say": "失敗を例外ではなく値として返すには、どう書けばよいでしょうか。",
+          "show": [
+            "n1"
+          ],
+          "pulse": [
+            "n1"
+          ],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shapes",
+      "kind": "code",
+      "title": "受け渡す値の二つの形",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-asynchronous-async",
+          "quote": "この例ではPromiseではない定数を返していますがasync関数はその戻り値をPromiseで包んでいます。"
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptは制御フローと型ガードにより、処理の流れに応じて変数の型を絞り込むことができます。"
+        }
+      ],
+      "code": [
+        "type Outcome<T> =",
+        "  | { ok: true; value: T }",
+        "  | { ok: false; message: string };"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "Promise で渡す値の形を Outcome にまとめます。",
+          "focus": [
+            0
+          ],
+          "figure": {
+            "show": [
+              "n0"
+            ],
+            "pulse": [
+              "n0"
+            ],
+            "tag": {
+              "n0": "Outcome"
+            }
+          }
+        },
+        {
+          "say": "成功なら、貸出票を value に入れます。",
+          "focus": [
+            1
+          ],
+          "figure": {
+            "show": [
+              "n1"
+            ],
+            "pulse": [
+              "n1"
+            ],
+            "tag": {
+              "n1": "成功"
+            }
+          }
+        },
+        {
+          "say": "失敗なら、理由の文を message に入れます。",
+          "focus": [
+            2
+          ],
+          "figure": {
+            "show": [
+              "n2"
+            ],
+            "pulse": [
+              "n2"
+            ],
+            "tag": {
+              "n2": "失敗"
+            }
+          }
+        }
+      ],
+      "panel": {
+        "kind": "figure",
+        "board": "outcome"
+      },
+      "reset": true
+    },
+    {
+      "id": "pack",
+      "kind": "code",
+      "title": "手続きの結果を包む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If the promise is rejected, the await expression throws the rejected value."
+        },
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "The message data property of an Error instance is a human-readable description of the error."
+        }
+      ],
+      "code": [
+        "async function loanOutcome(available: boolean): Promise<Outcome<string>> {",
+        "  try {",
+        "    return { ok: true, value: await issueLoan(available) };",
+        "  } catch (error) {",
+        "    const message = error instanceof Error ? error.message : \"不明なエラー\";",
+        "    return { ok: false, message };",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "貸出の結果を、成功か失敗かの形で返します。",
+          "focus": [
+            0
+          ]
+        },
+        {
+          "say": "貸出ができたときは、貸出票を入れます。",
+          "focus": [
+            2
+          ]
+        },
+        {
+          "say": "失敗の理由は Error かを確かめてから読みます。",
+          "part": {
+            "line": 4,
+            "text": "instanceof Error"
+          }
+        },
+        {
+          "say": "失敗の文も、返す値の一部です。",
+          "focus": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "失敗した貸出から読む項目",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptは制御フローと型ガードにより、処理の流れに応じて変数の型を絞り込むことができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-async-function-20261209",
+          "quote": "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function, or rejected with an exception uncaught within the async function."
+        }
+      ],
+      "code": [
+        "const outcome = await loanOutcome(false);",
+        "if (!outcome.ok) {",
+        "  console.log(outcome.message);",
+        "}",
+        "// A: 貸出票を値の欄から読む",
+        "// B: 貸出中を理由の欄から読む",
+        "// C: 貸出中の例外が外へ届く"
+      ],
+      "show": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "beats": [
+        {
+          "say": "貸出中のとき、どの結果になるでしょうか。",
+          "type": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "role": "quiz",
+      "think": 5
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "失敗した貸出から読む項目の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-try-catch-20261204",
+          "quote": "If any statement within the try block (or in a function called from within the try block) throws an exception, control is immediately shifted to the catch block."
+        },
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptは制御フローと型ガードにより、処理の流れに応じて変数の型を絞り込むことができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-async-function-20261209",
+          "quote": "Each time when an async function is called, it returns a new Promise which will be resolved with the value returned by the async function, or rejected with an exception uncaught within the async function."
+        }
+      ],
+      "code": [
+        "const outcome = await loanOutcome(false);",
+        "if (!outcome.ok) {",
+        "  console.log(outcome.message);",
+        "}",
+        "// A: 貸出票を値の欄から読む",
+        "// B: 貸出中を理由の欄から読む",
+        "// C: 貸出中の例外が外へ届く"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは B です。",
+          "focus": [
+            5
+          ],
+          "part": {
+            "line": 5,
+            "text": "B:"
+          }
+        },
+        {
+          "say": "A の貸出票は成功したときに読みます。",
+          "focus": [
+            4
+          ],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "B の文は失敗した結果の message にあります。",
+          "focus": [
+            5
+          ],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "C の例外は内側で受けています。",
+          "focus": [
+            6
+          ],
+          "mark": [
+            {
+              "line": 6,
+              "kind": "cross"
+            }
+          ]
+        }
+      ],
+      "role": "answer"
+    },
+    {
+      "id": "read",
+      "kind": "code",
+      "title": "成功と失敗から中身を読む",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard",
+          "quote": "TypeScriptは制御フローと型ガードにより、処理の流れに応じて変数の型を絞り込むことができます。"
+        },
+        {
+          "ref": "SRC-mdn-js-await-20261209",
+          "quote": "If a Promise is passed to an await expression, it waits for the Promise to be fulfilled and returns the fulfilled value."
+        },
+        {
+          "ref": "SRC-mdn-js-error-message-20261204",
+          "quote": "The message data property of an Error instance is a human-readable description of the error."
+        }
+      ],
+      "code": [
+        "for (const available of [true, false]) {",
+        "  const outcome = await loanOutcome(available);",
+        "  if (outcome.ok) {",
+        "    console.log(outcome.value); // 貸出票21",
+        "  } else {",
+        "    console.log(outcome.message); // 貸出中",
+        "  }",
+        "}"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "受け取った結果を ok で分けます。",
+          "part": {
+            "line": 2,
+            "text": "outcome.ok"
+          }
+        },
+        {
+          "say": "成功した分は貸出票を読みます。",
+          "focus": [
+            3
+          ]
+        },
+        {
+          "say": "失敗した分は貸出中という文を読みます。",
+          "focus": [
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}
