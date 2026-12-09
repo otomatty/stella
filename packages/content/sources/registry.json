@@ -11036,6 +11036,91 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "SRC-mdn-js-set-union-ja-20261209",
+      "title": "Set.prototype.union()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Set/union",
+      "section": "解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-09",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-set-intersection-ja-20261209",
+      "title": "Set.prototype.intersection()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Set/intersection",
+      "section": "解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-09",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-set-difference-ja-20261209",
+      "title": "Set.prototype.difference()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Set/difference",
+      "section": "解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-09",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-set-symmetric-difference-ja-20261209",
+      "title": "Set.prototype.symmetricDifference()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Set/symmetricDifference",
+      "section": "解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-09",
+      "review": {
+        "status": "draft"
+      }
+    },
+    {
+      "id": "SRC-mdn-js-set-is-subset-of-ja-20261209",
+      "title": "Set.prototype.isSubsetOf()",
+      "publisher": "MDN Web Docs contributors",
+      "url": "https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Set/isSubsetOf",
+      "section": "解説",
+      "kind": "reference",
+      "language": "ja",
+      "documentVersion": {
+        "kind": "rolling",
+        "revision": null
+      },
+      "checkedAt": "2026-12-09",
+      "review": {
+        "status": "draft"
+      }
     }
   ]
 }

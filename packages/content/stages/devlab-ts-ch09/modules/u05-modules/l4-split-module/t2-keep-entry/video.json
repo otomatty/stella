@@ -1,0 +1,290 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`booking-rules.ts` に規則、`booking-caption.ts` に既定の表示関数、`booking-slots.ts` に型と予約一覧の処理を置く。`booking-entry.ts` の再公開により、従来の場所から読み込んだ `captionForSlot(\"A1\")` が `\"A1の予約\"` と返る。",
+    "stuck": "移したあとで、使う側の読み込み先まで書き換えてしまう。",
+    "points": [
+      "定義を別のファイルへ移し、元のファイルには再公開だけを書くと、使う側の読み込み先を変えずに済みます。"
+    ],
+    "leaveOut": ["再公開をまとめて書く省略形"]
+  },
+  "summary": [
+    "定義は、役割ごとのファイルへ移します。",
+    "元の公開口には、再公開だけを書きます。",
+    "使う側は、読み込み先も呼び出しも変わりません。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "予約の規則",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "表示",
+          "icon": "file",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "一覧の処理",
+          "icon": "result",
+          "at": [3, 1]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "This is often useful when creating a single module concentrating various exports from various modules (usually called a \"barrel module\")."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "This is called a \"barrel module\" because it doesn't do anything other than aggregating exports from all other modules."
+        }
+      ],
+      "beats": [
+        {
+          "say": "予約の規則が、一つのファイルに入っています。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "表示と一覧の処理も、同じファイルに入っています。",
+          "show": ["n0", "n1", "n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "役割ごとに分けても、画面の読み込み先を保つには、どう書けばよいでしょうか。",
+          "show": ["n0", "n1", "n2"],
+          "pulse": ["n2"],
+          "mark": [
+            {
+              "on": "n2",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "split-rules",
+      "kind": "motion",
+      "title": "規則を分けて読み込む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "After the export keyword, you can use let, const, and var declarations, as well as function or class declarations."
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Named import: import { export1, export2 } from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "You use the import statement, followed by a comma-separated list of the names you want to import wrapped in curly braces, followed by the keyword from, followed by the module specifier."
+        }
+      ],
+      "motion": "local:split-rules",
+      "beats": [
+        {
+          "say": "規則のファイルでは、上限の数を名前付きで公開します。"
+        },
+        {
+          "say": "右は、予約一覧の処理を書いたファイルです。"
+        },
+        {
+          "say": "一覧のファイルは、規則のファイルから上限を読み込みます。"
+        },
+        {
+          "say": "上限の数まで、予約を取り出すときに使います。"
+        }
+      ]
+    },
+    {
+      "id": "split-caption",
+      "kind": "motion",
+      "title": "表示を分けて読み込む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "So you can also default-export a function directly when you declare it:"
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Default import: import defaultExport from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "You can name this import however you want"
+        }
+      ],
+      "motion": "local:split-caption",
+      "beats": [
+        {
+          "say": "表示のファイルでは、見出しの関数を既定で公開します。"
+        },
+        {
+          "say": "右の一覧のファイルは、その関数を読み込みます。"
+        },
+        {
+          "say": "読み込んだ関数は、予約一件ごとの見出しに使います。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "読み込み先の選び方",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "With cyclic imports, an imported module may not have finished evaluating, so an imported binding may still be uninitialized."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "The exports referenced in shapes.js basically get redirected through the file and don't really exist there"
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "This is often useful when creating a single module concentrating various exports from various modules (usually called a \"barrel module\")."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "export { bookingCaptions } from \"./booking-slots\";  // booking-entry.ts",
+        "// A: \"./booking-rules\"",
+        "// B: \"./booking-entry\"",
+        "// C: \"./booking-view\""
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "一覧のファイルが上限を読み込む先は、どれがよいでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "読み込み先の選び方の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "With cyclic imports, an imported module may not have finished evaluating, so an imported binding may still be uninitialized."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "The exports referenced in shapes.js basically get redirected through the file and don't really exist there"
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "This is often useful when creating a single module concentrating various exports from various modules (usually called a \"barrel module\")."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "export { bookingCaptions } from \"./booking-slots\";  // booking-entry.ts",
+        "// A: \"./booking-rules\"",
+        "// B: \"./booking-entry\"",
+        "// C: \"./booking-view\""
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [1],
+          "part": {
+            "line": 1,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、定義したファイルを直接読み込みます。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B の公開口は、一覧のファイルを再公開しています。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、公開口を使う画面で、定義はありません。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keep-entry",
+      "kind": "motion",
+      "title": "元の公開口を保つ",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "You can use the export ... from syntax to directly import and re-export in one line."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "The only exception is the default import import x from \"mod\", for which export x from \"mod\" does not exist, and you must use the special export { default } from syntax."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "This is called a \"barrel module\" because it doesn't do anything other than aggregating exports from all other modules."
+        }
+      ],
+      "motion": "local:keep-entry",
+      "beats": [
+        {
+          "say": "元の公開口には、再公開だけを書きます。"
+        },
+        {
+          "say": "規則は、名前を保ったまま再公開します。"
+        },
+        {
+          "say": "既定の関数は、default as で名前を付けて再公開します。"
+        },
+        {
+          "say": "一覧の関数と型も、一覧のファイルから再公開します。"
+        },
+        {
+          "say": "予約の画面は、前と同じ公開口から読み込みます。"
+        },
+        {
+          "say": "呼び出しも前と同じで、出力は A1の予約です。"
+        }
+      ]
+    }
+  ]
+}

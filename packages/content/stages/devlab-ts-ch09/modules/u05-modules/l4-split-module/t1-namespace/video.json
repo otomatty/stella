@@ -1,0 +1,240 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`export * as roomRules from \"./room-rules\"` と公開口に書き、使う側で `import { roomRules } from \"./booking-entry\"` と読むと `roomRules.FLOOR_LABEL` は `\"東棟\"` になる。",
+    "stuck": "まとまりの名前を、既定の公開や全体のまとめと取り違える。",
+    "points": [
+      "export * as 名前 from で、別のファイルの公開をまとまりのまま再公開でき、使う側は名前付きで受け取れます。"
+    ],
+    "leaveOut": ["export * from"]
+  },
+  "summary": [
+    "アスタリスクと as で、一式を一つの名前にして渡します。",
+    "使う側は、まとまりの名前を波かっこで選びます。",
+    "中の値は、ドットで選びます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "部屋の決まり",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "予約画面の公開口",
+          "icon": "result",
+          "at": [2, 1]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "This is often useful when creating a single module concentrating various exports from various modules (usually called a \"barrel module\")."
+        }
+      ],
+      "beats": [
+        {
+          "say": "部屋の決まりは、予約画面の公開口の下のファイルにあります。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "公開口から、部屋の決まりをまとまりで使えるようにしたいと思います。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "公開されている一式を、まとまりのまま渡すには、どう書けばよいでしょうか。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reexport-namespace",
+      "kind": "motion",
+      "title": "まとまりのまま再公開する",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "Most of the \"import from\" syntaxes have \"export from\" counterparts."
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Namespace import: import * as name from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "This grabs all the exports available inside module.js, and makes them available as members of an object Module, effectively giving it its own namespace."
+        }
+      ],
+      "motion": "local:reexport-namespace",
+      "beats": [
+        {
+          "say": "左は、部屋の決まりを公開しているファイルです。"
+        },
+        {
+          "say": "右は、予約画面の公開口です。"
+        },
+        {
+          "say": "export の後ろに、アスタリスクと as、まとまりの名前を書きます。"
+        },
+        {
+          "say": "左の公開は、roomRules という一つの名前にまとまります。"
+        }
+      ]
+    },
+    {
+      "id": "use-namespace-entry",
+      "kind": "motion",
+      "title": "まとまりを名前付きで読む",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Named import: import { export1, export2 } from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "Most of the \"import from\" syntaxes have \"export from\" counterparts."
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "myModule represents a namespace object which contains all exports as properties."
+        }
+      ],
+      "motion": "local:use-namespace-entry",
+      "beats": [
+        {
+          "say": "左は公開口、右は予約の画面です。"
+        },
+        {
+          "say": "まとまりの名前は、波かっこで選んで読み込みます。"
+        },
+        {
+          "say": "まとまりの中の値は、ドットで選びます。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "まとまりの読み込み",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Named import: import { export1, export2 } from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "myModule represents a namespace object which contains all exports as properties."
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Default import: import defaultExport from \"module-name\";"
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "export * as roomRules from \"./room-rules\";  // booking-entry.ts",
+        "// A: import { roomRules } from \"./booking-entry\";",
+        "// B: import * as roomRules from \"./booking-entry\";",
+        "// C: import roomRules from \"./booking-entry\";"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "roomRules.FLOOR_LABEL と書けるのは、どれでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "まとまりの読み込みの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Named import: import { export1, export2 } from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "myModule represents a namespace object which contains all exports as properties."
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Default import: import defaultExport from \"module-name\";"
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "export * as roomRules from \"./room-rules\";  // booking-entry.ts",
+        "// A: import { roomRules } from \"./booking-entry\";",
+        "// B: import * as roomRules from \"./booking-entry\";",
+        "// C: import roomRules from \"./booking-entry\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [1],
+          "part": {
+            "line": 1,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、公開口が付けた名前を、波かっこで選びます。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、公開口の全体をまとめるので、一段多く必要です。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、既定の公開を探しますが、ここにはありません。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

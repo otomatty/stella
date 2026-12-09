@@ -1,0 +1,227 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`const morningSeats = 6; const eveningSeats = 10; export { morningSeats, eveningSeats };` と書き、使う側が 5-1-1 の形で読み込むと合計 `16` を得られる。",
+    "stuck": "どの名前が公開されているかを、宣言の位置から探してしまう。",
+    "points": [
+      "宣言はそのまま書き、ファイルの最後で export { 名前 } とまとめると、その名前だけを公開できます。"
+    ],
+    "leaveOut": ["別名での公開"]
+  },
+  "summary": [
+    "宣言は、ふつうに書きます。",
+    "最後の波かっこに並べた名前だけが公開されます。",
+    "読み込む側は、前と同じ形で書きます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "席数の定義",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "公開する項目",
+          "icon": "result",
+          "at": [2, 1]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-import-export-require",
+          "quote": "JavaScriptのモジュールでは、デフォルトで変数や関数などは非公開になるわけです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "ファイルの上のほうで、席数を三つ定義しています。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "外から使える項目は、ファイルの最後を見れば分かるようにしたいと思います。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "定義した名前を、一か所で選んで公開するには、どう書けばよいでしょうか。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "export-list",
+      "kind": "motion",
+      "title": "末尾で公開する名前を選ぶ",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-import-export-require",
+          "quote": "JavaScriptのモジュールは、明示的にexportをつけた値だけが公開され、他のモジュールから参照できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "You can also use the export { name1, name2 } syntax to export a list of names declared elsewhere."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Equivalently, you can export things you already declared elsewhere inside this module by using export followed by a comma-separated list of variable names within curly braces:"
+        }
+      ],
+      "motion": "local:export-list",
+      "beats": [
+        {
+          "say": "左のファイルでは、席数を三つ定義しています。"
+        },
+        {
+          "say": "ファイルの最後に、公開する名前を波かっこで並べます。"
+        },
+        {
+          "say": "この書き方を、エクスポートリストと呼びます。",
+          "term": {
+            "text": "エクスポートリスト",
+            "ruby": "エクスポートリスト",
+            "note": "公開する名前の一覧"
+          }
+        },
+        {
+          "say": "朝と夜の席数だけを並べたので、この二つが公開されます。"
+        },
+        {
+          "say": "並べなかった三つ目は、このファイルの中だけで使います。"
+        },
+        {
+          "say": "右では、公開された二つを、名前で選んで読み込みます。"
+        },
+        {
+          "say": "二つの席数を足すと、十六になります。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "読み込める名前",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-import-export-require",
+          "quote": "JavaScriptのモジュールは、明示的にexportをつけた値だけが公開され、他のモジュールから参照できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "You can also use the export { name1, name2 } syntax to export a list of names declared elsewhere."
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"Module '{0}' declares '{1}' locally, but it is not exported.\": { \"category\": \"Error\", \"code\": 2459"
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const morningSeats = 6;",
+        "const eveningSeats = 10;",
+        "export { morningSeats };",
+        "// A: import { morningSeats } from \"./room-seats\";",
+        "// B: import { eveningSeats } from \"./room-seats\";",
+        "// C: import { morningSeats, eveningSeats } from \"./room-seats\";"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "別のファイルから読み込めるのは、どの書き方でしょうか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "読み込める名前の答え",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-import-export-require",
+          "quote": "JavaScriptのモジュールは、明示的にexportをつけた値だけが公開され、他のモジュールから参照できます。"
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "You can also use the export { name1, name2 } syntax to export a list of names declared elsewhere."
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"Module '{0}' declares '{1}' locally, but it is not exported.\": { \"category\": \"Error\", \"code\": 2459"
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const morningSeats = 6;",
+        "const eveningSeats = 10;",
+        "export { morningSeats };",
+        "// A: import { morningSeats } from \"./room-seats\";",
+        "// B: import { eveningSeats } from \"./room-seats\";",
+        "// C: import { morningSeats, eveningSeats } from \"./room-seats\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [3],
+          "part": {
+            "line": 3,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、リストに書いた名前だけを読み込んでいます。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B の夜の席数は、リストに書いていません。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、リストに無い夜の席数も読もうとしています。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

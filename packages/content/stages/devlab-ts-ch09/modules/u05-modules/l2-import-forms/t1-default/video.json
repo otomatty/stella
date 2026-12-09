@@ -1,0 +1,220 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`export default bookingHeading` で関数を公開し、使う側で `import headingForBooking from \"./booking-heading\"` と書く。`headingForBooking(\"A1\")` は `\"A1の予約\"` を返す。",
+    "stuck": "名前付きの読み込みと同じように、波かっこを付けてしまう。",
+    "points": [
+      "export default で公開した一つは、使う側で波かっこなしの import に好きな名前を付けて受け取れます。"
+    ],
+    "leaveOut": ["既定と名前付きを同じファイルに置くこと"]
+  },
+  "summary": [
+    "ファイルの既定の公開は、export default で書きます。",
+    "受け取る側は、波かっこなしで名前を付けます。",
+    "受け取る名前は、公開側の名前と違ってかまいません。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "見出しの専用ファイル",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "主な処理",
+          "icon": "result",
+          "at": [2, 1]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-import-export-require",
+          "quote": "module.exportsと異なりひとつのファイルはひとつのexport defaultしか許されていなく複数書くと動作しません。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "見出しを作る専用のファイルがあります。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "そのファイルの主な処理を、予約の一覧から使いたいと思います。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "ファイルの既定の一つを、手元の名前で受け取るには、どう書けばよいでしょうか。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "default-import",
+      "kind": "motion",
+      "title": "既定の公開を受け取る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Unlike named exports, default exports have no names associated with them."
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Default import: import defaultExport from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "You can name this import however you want"
+        }
+      ],
+      "motion": "local:default-import",
+      "beats": [
+        {
+          "say": "左のファイルには、見出しを作る関数が一つあります。"
+        },
+        {
+          "say": "ファイルの最後に、export default と関数の名前を書きます。"
+        },
+        {
+          "say": "default で公開する一つを、デフォルトエクスポートと呼びます。",
+          "term": {
+            "text": "デフォルトエクスポート",
+            "ruby": "デフォルトエクスポート",
+            "note": "ファイルの既定の公開"
+          }
+        },
+        {
+          "say": "右では、波かっこを付けずに、import の後ろへ名前を書きます。"
+        },
+        {
+          "say": "この名前は、左の関数の名前と違っていてかまいません。"
+        },
+        {
+          "say": "呼び出すと、A1の予約が出力されます。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "既定の受け取り方",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Default import: import defaultExport from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Unlike named exports, default exports have no names associated with them."
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "When importing this module, named exports must be referred to by the exact same name (optionally renaming it with as), but the default export can be imported with any name."
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "export default bookingHeading;",
+        "// A: import headingForBooking from \"./booking-heading\";",
+        "// B: import { headingForBooking } from \"./booking-heading\";",
+        "// C: import { bookingHeading } from \"./booking-heading\";"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "別の名前 headingForBooking で受け取るのは、どれでしょうか。",
+          "type": [1, 2, 3]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "既定の受け取り方の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Default import: import defaultExport from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Unlike named exports, default exports have no names associated with them."
+        },
+        {
+          "ref": "SRC-mdn-js-export-20261209",
+          "quote": "When importing this module, named exports must be referred to by the exact same name (optionally renaming it with as), but the default export can be imported with any name."
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "export default bookingHeading;",
+        "// A: import headingForBooking from \"./booking-heading\";",
+        "// B: import { headingForBooking } from \"./booking-heading\";",
+        "// C: import { bookingHeading } from \"./booking-heading\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [1],
+          "part": {
+            "line": 1,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、波かっこなしで、手元の名前を書いています。",
+          "focus": [1],
+          "mark": [
+            {
+              "line": 1,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、波かっこなので、名前付きの公開を探します。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、関数の名前でも、名前付きの公開ではありません。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

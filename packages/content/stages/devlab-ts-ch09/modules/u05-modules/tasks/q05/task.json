@@ -23,26 +23,32 @@
   "problems": [
     {
       "id": "q05-01-double",
+      "after": "5-1-1",
       "title": "下の関数 double を、名前付き export にする"
     },
     {
       "id": "q05-02-max-items",
+      "after": "5-1-1",
       "title": "下の定数 MAX_ITEMS を export する"
     },
     {
       "id": "q05-03-point",
+      "after": "5-2-3",
       "title": "下の型 Point を export する"
     },
     {
       "id": "q05-04-add",
+      "after": "5-1-2",
       "title": "下の2つの関数 add と sub を、最後の export { … } の1行でまとめて export する"
     },
     {
       "id": "q05-05-square",
+      "after": "5-1-3",
       "title": "下の関数 internalSquare を、square という名前で export する"
     },
     {
       "id": "q05-06-with-tax",
+      "after": "5-1-1",
       "title": "q05-modules.lib から priceWithTax を import し、それを使って、税込みの金額を返す withTax を書く",
       "style": [
         {
@@ -54,10 +60,12 @@
     },
     {
       "id": "q05-07-price-label",
+      "after": "5-1-3",
       "title": "formatYen を yen という名前で import し、yen を使って priceLabel を書く"
     },
     {
       "id": "q05-08-welcome",
+      "after": "5-2-1",
       "title": "q05-modules.lib のデフォルト exportを import し、greet の後ろに \"！\" を付けて返す welcome を書く",
       "style": [
         {
@@ -69,6 +77,7 @@
     },
     {
       "id": "q05-09-site-title",
+      "after": "5-2-2",
       "title": "q05-modules.lib の export をすべて shop という名前でまとめて import し、shop.SITE_NAME を使って siteTitle を書く",
       "style": [
         {
@@ -80,62 +89,77 @@
     },
     {
       "id": "q05-10-cheapest",
+      "after": "5-2-3",
       "title": "型 Product を import type で import し、cheapest で値段がいちばん安い商品を返す"
     },
     {
       "id": "q05-11-format-yen",
+      "after": "5-3-1",
       "title": "q05-modules.lib の formatYen を、このファイルからそのまま re-export する"
     },
     {
       "id": "q05-12-taxed",
+      "after": "5-3-1",
       "title": "q05-modules.lib の priceWithTax を、taxed という名前で re-export する"
     },
     {
       "id": "q05-13-greet-user",
+      "after": "5-3-1",
       "title": "q05-modules.lib のデフォルト export を、greetUser という名前で re-export する"
     },
     {
       "id": "q05-14-product",
+      "after": "5-3-2",
       "title": "q05-modules.lib の型 Product を、型として re-export する"
     },
     {
       "id": "q05-15-library",
+      "after": "5-4-1",
       "title": "q05-modules.lib の export をすべて、library という名前のまとまりとして re-export する"
     },
     {
       "id": "q05-16-farewell",
+      "after": "5-2-1",
       "title": "下の関数 farewell を、このファイルのデフォルト export にする"
     },
     {
       "id": "q05-17-half",
+      "after": "5-1-1",
       "title": "export const half = … の形で、n の半分を返すアロー関数を export する"
     },
     {
       "id": "q05-18-catalog",
+      "after": "5-1-1",
       "title": "SITE_NAME と products を import し、\"サンプル商店: りんご、みかん、ぶどう\" の形の文字列を返す catalog を書く"
     },
     {
       "id": "q05-19-tax-label",
+      "after": "5-1-1",
       "title": "TAX_RATE を import し、\"消費税 10%\" の形の文字列を返す taxLabel を書く"
     },
     {
       "id": "q05-20-stack",
+      "after": "5-1-1",
       "title": "下のクラス Stack を export する"
     },
     {
       "id": "q05-modules-price",
+      "after": "5-4-2",
       "title": "モジュールに分ける: TAX_RATE と priceWithTax（応用問題）"
     },
     {
       "id": "q05-modules-format",
+      "after": "5-4-2",
       "title": "モジュールに分ける: formatYen（応用問題）"
     },
     {
       "id": "q05-modules-cart",
+      "after": "5-4-2",
       "title": "モジュールに分ける: カートの計算（応用問題）"
     },
     {
       "id": "q05-modules",
+      "after": "5-4-2",
       "title": "モジュールに分ける（総合問題）"
     }
   ],

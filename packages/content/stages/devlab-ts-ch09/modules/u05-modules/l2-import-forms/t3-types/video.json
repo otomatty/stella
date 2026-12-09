@@ -1,0 +1,299 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`export type BookingSlot = { roomCode: string }` を `import type { BookingSlot } from \"./booking-types\"` で読み、`const slot: BookingSlot = { roomCode: \"A1\" };` から `\"A1\"` を出せる。",
+    "stuck": "型と値の読み込みを区別せず、型を値として使ってしまう。",
+    "points": [
+      "データの形は export type で公開し、使う側で import type で読み込めます。値と並べるなら import { type 名前 } とも書けます。"
+    ],
+    "leaveOut": ["型の再公開"]
+  },
+  "summary": [
+    "型は、export type で公開できます。",
+    "型だけを読むときは、import type と書きます。",
+    "値と並べるときは、型の前に type を付けます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 2,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "予約枠の形",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "ほかのファイル",
+          "icon": "result",
+          "at": [2, 1]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-typescriptbook-import-export-require",
+          "quote": "実務でアプリケーションを作る場合、複数のJavaScriptファイルを組み合わせて、ひとつのアプリケーションを成すことが多いです。"
+        }
+      ],
+      "beats": [
+        {
+          "say": "予約枠は、部屋の番号を持つデータです。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "ファイルが違っても、予約枠の項目名と型をそろえたいと思います。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "データの形だけを、別のファイルから使うには、どう書けばよいでしょうか。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"],
+          "mark": [
+            {
+              "on": "n1",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type-import",
+      "kind": "motion",
+      "title": "型を公開して読み込む",
+      "sources": [
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"'{0}' cannot be used as a value because it was exported using 'export type'.\": { \"category\": \"Error\", \"code\": 1362"
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"'{0}' cannot be used as a value because it was imported using 'import type'.\": { \"category\": \"Error\", \"code\": 1361"
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Named import: import { export1, export2 } from \"module-name\";"
+        }
+      ],
+      "motion": "local:type-import",
+      "beats": [
+        {
+          "say": "左は、予約枠の形を type で決めたファイルです。"
+        },
+        {
+          "say": "型の宣言の前にも、export を付けて公開します。"
+        },
+        {
+          "say": "型だけを読み込む書き方を、import type と呼びます。",
+          "term": {
+            "text": "import type",
+            "ruby": "インポートタイプ",
+            "note": "型だけを読み込む"
+          }
+        },
+        {
+          "say": "右では、import の後ろに type を付けて、型だけを読み込みます。"
+        },
+        {
+          "say": "読み込んだ型は、変数の型として書けます。"
+        },
+        {
+          "say": "予約枠の部屋の番号は、A1 です。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "型だけの読み込み",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Named import: import { export1, export2 } from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Default import: import defaultExport from \"module-name\";"
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"'{0}' cannot be used as a value because it was imported using 'import type'.\": { \"category\": \"Error\", \"code\": 1361"
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "export type BookingSlot = { roomCode: string };",
+        "export const FIRST_SLOT: BookingSlot = { roomCode: \"A1\" };",
+        "// A: import type { BookingSlot } from \"./booking-types\";",
+        "// B: import type BookingSlot from \"./booking-types\";",
+        "// C: import type { FIRST_SLOT } from \"./booking-types\";"
+      ],
+      "show": [0, 1],
+      "beats": [
+        {
+          "say": "型の BookingSlot だけを読み込むのは、どれでしょうか。",
+          "type": [2, 3, 4]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "型だけの読み込みの答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Named import: import { export1, export2 } from \"module-name\";"
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Default import: import defaultExport from \"module-name\";"
+        },
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"'{0}' cannot be used as a value because it was imported using 'import type'.\": { \"category\": \"Error\", \"code\": 1361"
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "export type BookingSlot = { roomCode: string };",
+        "export const FIRST_SLOT: BookingSlot = { roomCode: \"A1\" };",
+        "// A: import type { BookingSlot } from \"./booking-types\";",
+        "// B: import type BookingSlot from \"./booking-types\";",
+        "// C: import type { FIRST_SLOT } from \"./booking-types\";"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [2],
+          "part": {
+            "line": 2,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、型の名前を波かっこで選んで読み込みます。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、波かっこが無いので、既定の公開を受け取る形です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C が読み込むのは、型ではなく値の名前です。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "value-as-type",
+      "kind": "code",
+      "title": "値を型として読むと",
+      "sources": [
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"'{0}' cannot be used as a value because it was imported using 'import type'.\": { \"category\": \"Error\", \"code\": 1361"
+        }
+      ],
+      "code": [
+        "import type { FIRST_SLOT } from \"./booking-types\";",
+        "",
+        "console.log(FIRST_SLOT); // TS1361"
+      ],
+      "show": [],
+      "beats": [
+        {
+          "say": "値の FIRST_SLOT を、import type で読み込んでみます。",
+          "type": [0, 2]
+        },
+        {
+          "say": "値として使うと、TS1361 のエラーになります。",
+          "speech": "値として使うと、ティーエス せんさんびゃくろくじゅういち のエラーになります。",
+          "focus": [2],
+          "mark": [
+            {
+              "line": 2,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "import type で読んだ名前は、値としては使えません。",
+          "focus": [0]
+        }
+      ]
+    },
+    {
+      "id": "mixed-list",
+      "kind": "code",
+      "title": "値と型を一緒に読む",
+      "sources": [
+        {
+          "ref": "SRC-typescript-compiler-diagnostics-6-0-2-20261203",
+          "quote": "\"The 'type' modifier cannot be used on a named import when 'import type' is used on its import statement.\": { \"category\": \"Error\", \"code\": 2206"
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "Named import: import { export1, export2 } from \"module-name\";"
+        }
+      ],
+      "code": [
+        "import { type BookingSlot, FIRST_SLOT } from \"./booking-types\";",
+        "",
+        "const slots: BookingSlot[] = [FIRST_SLOT];",
+        "console.log(slots.length); // 1"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "値と型を一緒に読むときは、型の名前の前にだけ type を付けます。",
+          "part": {
+            "line": 0,
+            "text": "type BookingSlot"
+          }
+        },
+        {
+          "say": "型は型として、値は値として使えます。",
+          "focus": [2]
+        },
+        {
+          "say": "予約枠の配列の件数は、一になります。",
+          "focus": [3]
+        }
+      ]
+    }
+  ]
+}

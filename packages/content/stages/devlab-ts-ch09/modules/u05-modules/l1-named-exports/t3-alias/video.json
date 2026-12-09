@@ -1,0 +1,238 @@
+{
+  "schema": 2,
+  "brief": {
+    "goal": "`export { internalCapacity as reservedSeats }` と `import { reservedSeats as seatsForBooking } from \"./room-rules\"` で、公開側の `internalCapacity` を使う側の `seatsForBooking` として読み、値 `6` を得られる。",
+    "stuck": "公開側と読み込み側のどちらの名前を使うのか、取り違える。",
+    "points": [
+      "as を使うと、公開するときの名前と、読み込んだ側で使う名前を、それぞれ変えられます。"
+    ],
+    "leaveOut": ["デフォルトの公開"]
+  },
+  "summary": [
+    "公開側では、as の後ろに公開する名前を書きます。",
+    "読み込む側でも、as で別の名前を付けられます。",
+    "読み込んだ側では、別名だけが使えます。"
+  ],
+  "boards": {
+    "purpose": {
+      "cols": 3,
+      "rows": 1,
+      "nodes": [
+        {
+          "id": "n0",
+          "label": "内部の名前",
+          "icon": "file",
+          "at": [1, 1]
+        },
+        {
+          "id": "n1",
+          "label": "予約向けの名前",
+          "icon": "file",
+          "at": [2, 1]
+        },
+        {
+          "id": "n2",
+          "label": "画面向けの名前",
+          "icon": "result",
+          "at": [3, 1]
+        }
+      ],
+      "links": []
+    }
+  },
+  "scenes": [
+    {
+      "id": "purpose",
+      "kind": "board",
+      "title": "やりたいこと",
+      "board": "purpose",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Inside your import and export statement's curly braces, you can use the keyword as along with a new feature name, to change the identifying name you will use for a feature inside the top-level module."
+        }
+      ],
+      "beats": [
+        {
+          "say": "ファイルの中では、定員の名前が internalCapacity です。",
+          "show": ["n0"],
+          "pulse": ["n0"]
+        },
+        {
+          "say": "外には、予約向けの名前で公開したいと思います。",
+          "show": ["n0", "n1"],
+          "pulse": ["n1"]
+        },
+        {
+          "say": "使う画面では、画面に合う名前で読みたいと思います。",
+          "show": ["n0", "n1", "n2"],
+          "pulse": ["n2"]
+        },
+        {
+          "say": "同じ値に付く名前を、ファイルの境目でどう変えればよいでしょうか。",
+          "show": ["n0", "n1", "n2"],
+          "pulse": ["n2"],
+          "mark": [
+            {
+              "on": "n2",
+              "kind": "question"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rename-across",
+      "kind": "motion",
+      "title": "境目で名前を付け替える",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Inside your import and export statement's curly braces, you can use the keyword as along with a new feature name, to change the identifying name you will use for a feature inside the top-level module."
+        },
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "You can rename an export when importing it. For example, this inserts shortName into the current scope."
+        },
+        {
+          "ref": "SRC-typescriptbook-import-export-require",
+          "quote": "1番目の場合のimportで名前を変更するときは、requireのとき(分割代入)と異なりasという表記を使って変更します。"
+        }
+      ],
+      "motion": "local:rename-across",
+      "beats": [
+        {
+          "say": "左のファイルでは、定員を internalCapacity と呼んでいます。"
+        },
+        {
+          "say": "as を使って付ける、もう一つの名前を別名と呼びます。",
+          "term": {
+            "text": "別名",
+            "ruby": "べつめい",
+            "note": "もう一つの名前"
+          }
+        },
+        {
+          "say": "公開するときに、as の後ろへ予約向けの名前を書きます。"
+        },
+        {
+          "say": "使う側が読み込むときの名前は、reservedSeats になります。"
+        },
+        {
+          "say": "読み込む側でも、as の後ろへ、画面に合う名前を書けます。"
+        },
+        {
+          "say": "このファイルの中では、seatsForBooking の名前で使います。"
+        },
+        {
+          "say": "名前は、境目ごとに別々に付け替えられます。"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "kind": "code",
+      "title": "使える名前",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "You can rename an export when importing it. For example, this inserts shortName into the current scope."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Inside your import and export statement's curly braces, you can use the keyword as along with a new feature name, to change the identifying name you will use for a feature inside the top-level module."
+        },
+        {
+          "ref": "SRC-typescriptbook-import-export-require",
+          "quote": "JavaScriptのモジュールは、明示的にexportをつけた値だけが公開され、他のモジュールから参照できます。"
+        }
+      ],
+      "role": "quiz",
+      "think": 5,
+      "code": [
+        "const internalCapacity = 6;",
+        "export { internalCapacity as reservedSeats };",
+        "import { reservedSeats as seatsForBooking } from \"./room-rules\";",
+        "// A: seatsForBooking",
+        "// B: reservedSeats",
+        "// C: internalCapacity"
+      ],
+      "show": [0, 1, 2],
+      "beats": [
+        {
+          "say": "読み込んだ側のファイルで、値を使える名前はどれでしょうか。",
+          "type": [3, 4, 5]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "code",
+      "title": "使える名前の答え",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-import-20261209",
+          "quote": "You can rename an export when importing it. For example, this inserts shortName into the current scope."
+        },
+        {
+          "ref": "SRC-mdn-js-modules-guide-20261209",
+          "quote": "Inside your import and export statement's curly braces, you can use the keyword as along with a new feature name, to change the identifying name you will use for a feature inside the top-level module."
+        },
+        {
+          "ref": "SRC-typescriptbook-import-export-require",
+          "quote": "JavaScriptのモジュールは、明示的にexportをつけた値だけが公開され、他のモジュールから参照できます。"
+        }
+      ],
+      "role": "answer",
+      "code": [
+        "const internalCapacity = 6;",
+        "export { internalCapacity as reservedSeats };",
+        "import { reservedSeats as seatsForBooking } from \"./room-rules\";",
+        "// A: seatsForBooking",
+        "// B: reservedSeats",
+        "// C: internalCapacity"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "答えは A です。",
+          "focus": [3],
+          "part": {
+            "line": 3,
+            "text": "A:"
+          }
+        },
+        {
+          "say": "A は、読み込む側で付けた別名で、ここで使う名前です。",
+          "focus": [3],
+          "mark": [
+            {
+              "line": 3,
+              "kind": "check"
+            }
+          ]
+        },
+        {
+          "say": "B は、公開された名前ですが、別名に付け替えました。",
+          "focus": [4],
+          "mark": [
+            {
+              "line": 4,
+              "kind": "cross"
+            }
+          ]
+        },
+        {
+          "say": "C は、左のファイルの中だけの名前です。",
+          "focus": [5],
+          "mark": [
+            {
+              "line": 5,
+              "kind": "cross"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
