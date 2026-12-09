@@ -266,10 +266,6 @@
         {
           "ref": "SRC-mdn-js-array-every-20261209",
           "quote": "The every() method of Array instances returns false if it finds an element in the array that does not satisfy the provided testing function. Otherwise, it returns true."
-        },
-        {
-          "ref": "SRC-mdn-js-set-is-subset-of-ja-20261209",
-          "quote": "数学的な記法では、部分集合は次のように定義されます。"
         }
       ],
       "code": [
@@ -296,6 +292,36 @@
           "focus": [3]
         },
         {
+          "say": "件数が同じで全部入っていれば、同じ設備です。",
+          "type": [4],
+          "focus": [4]
+        }
+      ]
+    },
+    {
+      "id": "same-set-term",
+      "kind": "code",
+      "title": "部分集合という呼び名",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-is-subset-of-ja-20261209",
+          "quote": "数学的な記法では、部分集合は次のように定義されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-is-subset-of-ja-20261209",
+          "quote": "isSubsetOf() は Set インスタンスのメソッドで、集合を取り、この Set のすべての要素が与えられた集合にあることを示す論理値を返します。"
+        }
+      ],
+      "code": [
+        "const roomFixtures = new Set<string>([\"画面\", \"机\"]);",
+        "const other = new Set<string>([\"机\", \"画面\"]);",
+        "const sameSize = other.size === roomFixtures.size;",
+        "const sameAll = [...other].every((code) => roomFixtures.has(code));",
+        "console.log(sameSize && sameAll); // true"
+      ],
+      "show": true,
+      "beats": [
+        {
           "say": "全部入っている関係を、部分集合と呼びます。",
           "term": {
             "text": "部分集合",
@@ -303,11 +329,6 @@
             "note": "全部が相手に入る集まり"
           },
           "focus": [3]
-        },
-        {
-          "say": "件数が同じで全部入っていれば、同じ設備です。",
-          "type": [4],
-          "focus": [4]
         }
       ]
     },

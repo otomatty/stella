@@ -231,12 +231,12 @@
           "quote": "Iterable objects include instances of built-ins such as Array, String, TypedArray, Map, Set"
         },
         {
-          "ref": "SRC-mdn-js-set-20261209",
-          "quote": "You can iterate through the elements of a set in insertion order."
-        },
-        {
           "ref": "SRC-mdn-js-array-join",
           "quote": "join() は Array インスタンスのメソッドで、この配列のすべての要素を、カンマまたは指定された区切り文字列で区切って連結した新しい文字列を返します。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-constructor-20261209",
+          "quote": "If an iterable object (such as an array) is passed, all of its elements will be added to the new Set."
         }
       ],
       "code": [
@@ -263,7 +263,7 @@
           "focus": [1]
         },
         {
-          "say": "join でつなぐと、届いた順の文字列になります。",
+          "say": "join でつなぐと、1 つの文字列になります。",
           "type": [2],
           "focus": [2]
         }

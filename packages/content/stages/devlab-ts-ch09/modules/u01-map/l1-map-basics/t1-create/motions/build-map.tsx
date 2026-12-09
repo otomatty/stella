@@ -46,7 +46,16 @@ export default function BuildMap({ beats }: MotionProps) {
       <g opacity={enter(2)}>
         <path d="M 1460 345 L 1460 405" stroke={PINK} strokeWidth={6} />
         <path d="M 1460 425 l -16 -30 l 32 0 z" fill={PINK} />
-        <rect x={1100} y={440} width={720} height={250} rx={20} fill="#f7f8fb" stroke={LINE} strokeWidth={4} />
+        <rect
+          x={1100}
+          y={440}
+          width={720}
+          height={250}
+          rx={20}
+          fill="#f7f8fb"
+          stroke={LINE}
+          strokeWidth={4}
+        />
         <Text x={1130} y={488} size={34} fill="#5C5C66" weight={500} anchor="start">
           capacityByRoom
         </Text>
@@ -60,7 +69,16 @@ export default function BuildMap({ beats }: MotionProps) {
         </Text>
       </g>
       <g opacity={enter(4)}>
-        <rect x={1100} y={730} width={340} height={100} rx={16} fill="#fff" stroke={PINK} strokeWidth={4} />
+        <rect
+          x={1100}
+          y={730}
+          width={340}
+          height={100}
+          rx={16}
+          fill="#fff"
+          stroke={PINK}
+          strokeWidth={4}
+        />
         <Text x={1180} y={795} size={38} fill={PINK}>
           size
         </Text>
@@ -69,7 +87,17 @@ export default function BuildMap({ beats }: MotionProps) {
         </Text>
       </g>
       <g opacity={enter(6)}>
-        <rect x={1480} y={730} width={340} height={100} rx={16} fill="#f7f8fb" stroke={LINE} strokeWidth={4} strokeDasharray="12 8" />
+        <rect
+          x={1480}
+          y={730}
+          width={340}
+          height={100}
+          rx={16}
+          fill="#f7f8fb"
+          stroke={LINE}
+          strokeWidth={4}
+          strokeDasharray="12 8"
+        />
         <Text x={1560} y={795} size={34} fill="#5C5C66">
           empty
         </Text>

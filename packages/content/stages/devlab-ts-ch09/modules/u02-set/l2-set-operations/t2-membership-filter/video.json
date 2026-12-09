@@ -87,10 +87,6 @@
         {
           "ref": "SRC-mdn-js-set-has-20261209",
           "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
-        },
-        {
-          "ref": "SRC-mdn-js-set-intersection-ja-20261209",
-          "quote": "数学的な記法では、交差 (intersection) は次のように定義されます。"
         }
       ],
       "code": [
@@ -123,16 +119,43 @@
           }
         },
         {
-          "say": "両方にある設備を、交差と呼びます。",
+          "say": "残るのは、画面だけです。",
           "type": [5],
-          "term": {
-            "text": "交差",
-            "ruby": "きょうつうぶぶん",
-            "note": "両方にある値の集まり"
-          }
+          "focus": [5]
+        }
+      ]
+    },
+    {
+      "id": "both-term",
+      "kind": "code",
+      "title": "交差という呼び名",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-intersection-ja-20261209",
+          "quote": "数学的な記法では、交差 (intersection) は次のように定義されます。"
         },
         {
-          "say": "残るのは、画面だけです。",
+          "ref": "SRC-mdn-js-set-intersection-ja-20261209",
+          "quote": "intersection() は Set インスタンスのメソッドで、集合を受け取り、この集合と指定された集合の両方にある要素の入った新しい集合を返します。"
+        }
+      ],
+      "code": [
+        "const morning = new Set<string>([\"画面\", \"机\"]);",
+        "const afternoon = new Set<string>([\"マイク\", \"画面\"]);",
+        "const both = new Set(",
+        "  [...morning].filter((code) => afternoon.has(code)),",
+        ");",
+        "console.log([...both]); // [ '画面' ]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "両方にある設備を、交差と呼びます。",
+          "term": {
+            "text": "交差",
+            "ruby": "こうさ",
+            "note": "両方にある値の集まり"
+          },
           "focus": [5]
         }
       ]
@@ -238,10 +261,6 @@
         {
           "ref": "SRC-mdn-js-set-has-20261209",
           "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
-        },
-        {
-          "ref": "SRC-mdn-js-set-difference-ja-20261209",
-          "quote": "数学的な記法では、差 (difference) は次のように定義されます。"
         }
       ],
       "code": [
@@ -265,17 +284,42 @@
           "focus": [2]
         },
         {
-          "say": "左にあって右に無い設備を、差と呼びます。",
-          "term": {
-            "text": "差",
-            "ruby": "さしゅうごう",
-            "note": "左にあって右に無い値"
-          }
-        },
-        {
           "say": "残るのは、机だけです。",
           "type": [3],
           "focus": [3]
+        }
+      ]
+    },
+    {
+      "id": "only-left-term",
+      "kind": "code",
+      "title": "差という呼び名",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-difference-ja-20261209",
+          "quote": "数学的な記法では、差 (difference) は次のように定義されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-difference-ja-20261209",
+          "quote": "difference() は Set インスタンスのメソッドで、集合を一つ受け取り、この Set に含まれており、与えられた集合に含まれない要素を含む新しい Set を返します。"
+        }
+      ],
+      "code": [
+        "const morning = new Set<string>([\"画面\", \"机\"]);",
+        "const afternoon = new Set<string>([\"マイク\", \"画面\"]);",
+        "const onlyMorning = [...morning].filter((code) => !afternoon.has(code));",
+        "console.log(onlyMorning); // [ '机' ]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "左にあって右に無い設備を、差と呼びます。",
+          "term": {
+            "text": "差",
+            "ruby": "さ",
+            "note": "左にあって右に無い値"
+          },
+          "focus": [2]
         }
       ]
     },
@@ -380,10 +424,6 @@
         {
           "ref": "SRC-mdn-js-set-has-20261209",
           "quote": "The has() method of Set instances returns a boolean indicating whether the specified value exists in this Set or not."
-        },
-        {
-          "ref": "SRC-mdn-js-set-symmetric-difference-ja-20261209",
-          "quote": "数学的な記法では、対称差分 (symmetric difference) は次のように定義されます。"
         }
       ],
       "code": [
@@ -409,13 +449,6 @@
           "focus": [4]
         },
         {
-          "say": "片方だけにある集まりを、対称差分と呼びます。",
-          "part": {
-            "line": 4,
-            "text": "...onlyAfternoon"
-          }
-        },
-        {
           "say": "机とマイクが、準備が片方だけの設備です。",
           "mark": [
             {
@@ -423,6 +456,35 @@
               "kind": "check"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "either-term",
+      "kind": "code",
+      "title": "対称差分という呼び名",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-set-symmetric-difference-ja-20261209",
+          "quote": "数学的な記法では、対称差分 (symmetric difference) は次のように定義されます。"
+        },
+        {
+          "ref": "SRC-mdn-js-set-symmetric-difference-ja-20261209",
+          "quote": "symmetricDifference() は Set インスタンスのメソッドで、集合を受け取り、この Set と与えられた集合のどちらかにあるが、両方にはない要素の入った新しい Set を返します。"
+        }
+      ],
+      "code": [
+        "const morning = new Set<string>([\"画面\", \"机\"]);",
+        "const afternoon = new Set<string>([\"マイク\", \"画面\"]);",
+        "const onlyMorning = [...morning].filter((code) => !afternoon.has(code));",
+        "const onlyAfternoon = [...afternoon].filter((code) => !morning.has(code));",
+        "console.log([...onlyMorning, ...onlyAfternoon]); // [ '机', 'マイク' ]"
+      ],
+      "show": true,
+      "beats": [
+        {
+          "say": "片方だけにある集まりを、対称差分と呼びます。",
+          "focus": [4]
         }
       ]
     }

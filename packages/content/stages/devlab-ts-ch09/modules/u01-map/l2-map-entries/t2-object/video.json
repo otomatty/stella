@@ -6,10 +6,7 @@
     "points": [
       "Object.fromEntries で Map をオブジェクトにし、Object.entries と new Map で Map に戻す。"
     ],
-    "leaveOut": [
-      "文字列以外のキーのオブジェクトへの変換",
-      "JSON への変換"
-    ]
+    "leaveOut": ["文字列以外のキーのオブジェクトへの変換", "JSON への変換"]
   },
   "summary": [
     "fromEntries は組をオブジェクトにします。",
@@ -24,19 +21,13 @@
           "id": "n0",
           "label": "定員の Map",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "オブジェクト",
           "icon": "repeat",
-          "at": [
-            1,
-            2
-          ]
+          "at": [1, 2]
         }
       ]
     }
@@ -56,30 +47,18 @@
       "beats": [
         {
           "say": "定員表を、オブジェクトで受け渡したいと思います。",
-          "show": [
-            "n0"
-          ],
-          "pulse": [
-            "n0"
-          ]
+          "show": ["n0"],
+          "pulse": ["n0"]
         },
         {
           "say": "受け取った側では、また番号から検索したいです。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ]
+          "show": ["n1"],
+          "pulse": ["n1"]
         },
         {
           "say": "番号と定員の組を保って、2 つの形を行き来するには、どう書けばよいでしょうか。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ],
+          "show": ["n1"],
+          "pulse": ["n1"],
           "mark": [
             {
               "on": "n1",
@@ -108,15 +87,11 @@
         "const roomSheet = Object.fromEntries(capacityByRoom);",
         "console.log(roomSheet.B2); // 10"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "Map からオブジェクトには、fromEntries を使います。",
-          "type": [
-            1
-          ],
+          "type": [1],
           "term": {
             "text": "fromEntries",
             "note": "組をオブジェクトにする"
@@ -131,9 +106,7 @@
         },
         {
           "say": "B2 のプロパティを読むと、10 です。",
-          "type": [
-            2
-          ]
+          "type": [2]
         }
       ]
     },
@@ -157,27 +130,19 @@
         "const lookup = new Map(entries);",
         "console.log(lookup.get(\"B2\")); // 10"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "受け取ったオブジェクトは、まず組の配列に戻します。",
-          "type": [
-            1
-          ]
+          "type": [1]
         },
         {
           "say": "その組の配列を、new Map に渡します。",
-          "type": [
-            2
-          ]
+          "type": [2]
         },
         {
           "say": "これで B2 の定員を、get で引けます。",
-          "type": [
-            3
-          ]
+          "type": [3]
         }
       ]
     },
@@ -205,19 +170,11 @@
         "// B: 10",
         "// C: undefined"
       ],
-      "show": [
-        0,
-        1,
-        2
-      ],
+      "show": [0, 1, 2],
       "beats": [
         {
           "say": "オブジェクトにした roomSheet の B2 は、どれでしょうか。",
-          "type": [
-            3,
-            4,
-            5
-          ]
+          "type": [3, 4, 5]
         }
       ]
     },
@@ -248,17 +205,11 @@
       "beats": [
         {
           "say": "答えは B です。",
-          "focus": [
-            0,
-            1,
-            2
-          ]
+          "focus": [0, 1, 2]
         },
         {
           "say": "組の配列を返すのは、Object.entries です。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "mark": [
             {
               "line": 3,
@@ -268,9 +219,7 @@
         },
         {
           "say": "B2 はプロパティになり、読むと 10 です。",
-          "focus": [
-            4
-          ],
+          "focus": [4],
           "mark": [
             {
               "line": 4,
@@ -280,9 +229,7 @@
         },
         {
           "say": "B2 は台帳にあるので、変換しても undefined になりません。",
-          "focus": [
-            5
-          ],
+          "focus": [5],
           "mark": [
             {
               "line": 5,

@@ -40,7 +40,15 @@ export default function RankCards({ beats }: MotionProps) {
         underlines={[{ line: 4, text: "b[1] - a[1]", color: VIOLET, from: beats[1].start }]}
       />
       <g opacity={enter(0)}>
-        <Text x={X0} y={330} size={34} fill="#5C5C66" weight={500} anchor="start" opacity={1 - move}>
+        <Text
+          x={X0}
+          y={330}
+          size={34}
+          fill="#5C5C66"
+          weight={500}
+          anchor="start"
+          opacity={1 - move}
+        >
           追加した順
         </Text>
         <Text x={X0} y={330} size={34} fill="#5C5C66" weight={500} anchor="start" opacity={move}>
@@ -52,7 +60,16 @@ export default function RankCards({ beats }: MotionProps) {
         const first = c.room === "B2" ? enter(4) : 0;
         return (
           <g key={c.room} opacity={enter(0)}>
-            <rect x={x} y={370} width={220} height={150} rx={18} fill="#fff" stroke={first > 0 ? PINK : LINE} strokeWidth={first > 0 ? 6 : 3} />
+            <rect
+              x={x}
+              y={370}
+              width={220}
+              height={150}
+              rx={18}
+              fill="#fff"
+              stroke={first > 0 ? PINK : LINE}
+              strokeWidth={first > 0 ? 6 : 3}
+            />
             <Text x={x + 110} y={438} size={48} fill={BLUE}>
               {c.room}
             </Text>
@@ -63,7 +80,17 @@ export default function RankCards({ beats }: MotionProps) {
         );
       })}
       <g opacity={enter(2)}>
-        <rect x={X0 + STEP - 12} y={356} width={220 + STEP + 24} height={178} rx={26} fill="none" stroke={PINK} strokeWidth={4} strokeDasharray="14 10" />
+        <rect
+          x={X0 + STEP - 12}
+          y={356}
+          width={220 + STEP + 24}
+          height={178}
+          rx={26}
+          fill="none"
+          stroke={PINK}
+          strokeWidth={4}
+          strokeDasharray="14 10"
+        />
         <Text x={X0 + STEP + 240} y={590} size={40} fill={PINK}>
           比較の結果は 0
         </Text>
@@ -80,7 +107,16 @@ export default function RankCards({ beats }: MotionProps) {
         </Text>
       </g>
       <g opacity={enter(4)}>
-        <rect x={X0 + 160} y={770} width={520} height={110} rx={16} fill="#fff" stroke={LINE} strokeWidth={3} />
+        <rect
+          x={X0 + 160}
+          y={770}
+          width={520}
+          height={110}
+          rx={16}
+          fill="#fff"
+          stroke={LINE}
+          strokeWidth={3}
+        />
         <Text x={X0 + 260} y={843} size={34}>
           出力
         </Text>

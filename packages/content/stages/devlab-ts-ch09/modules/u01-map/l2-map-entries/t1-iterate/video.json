@@ -3,13 +3,8 @@
   "brief": {
     "goal": "`[...capacityByRoom.keys()]` は `[\"A1\", \"B2\"]`、`values()` を足すと `16` になる。`for (const [room, seats] of capacityByRoom)` で組を受け取り、定員が異なる例で `6 → \"A1\"` の逆引きを作れる。",
     "stuck": "Map のキーや値を、配列のように添字で読もうとする。",
-    "points": [
-      "keys・values・entries と Map 自体の for...of で、追加順にキー・値・組を取り出す。"
-    ],
-    "leaveOut": [
-      "forEach メソッド",
-      "Map.groupBy"
-    ]
+    "points": ["keys・values・entries と Map 自体の for...of で、追加順にキー・値・組を取り出す。"],
+    "leaveOut": ["forEach メソッド", "Map.groupBy"]
   },
   "summary": [
     "keys と values は追加順の反復可能な並びです。",
@@ -25,19 +20,13 @@
           "id": "n0",
           "label": "部屋の台帳",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "取り出す部分",
           "icon": "repeat",
-          "at": [
-            1,
-            2
-          ]
+          "at": [1, 2]
         }
       ]
     }
@@ -57,30 +46,18 @@
       "beats": [
         {
           "say": "部屋番号の一覧と、全室の定員の合計を出したいと思います。",
-          "show": [
-            "n0"
-          ],
-          "pulse": [
-            "n0"
-          ]
+          "show": ["n0"],
+          "pulse": ["n0"]
         },
         {
           "say": "定員から部屋番号を引く表も、作りたいです。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ]
+          "show": ["n1"],
+          "pulse": ["n1"]
         },
         {
           "say": "同じ台帳から、必要な部分だけ順に取り出すには、どう書けばよいでしょうか。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ],
+          "show": ["n1"],
+          "pulse": ["n1"],
           "mark": [
             {
               "on": "n1",
@@ -113,15 +90,11 @@
         "const rooms = [...capacityByRoom.keys()];",
         "console.log(rooms); // [\"A1\", \"B2\"]"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "番号の一覧は、keys で取り出します。",
-          "type": [
-            1
-          ],
+          "type": [1],
           "term": {
             "text": "Map.keys",
             "note": "キーを追加順に返す"
@@ -129,9 +102,7 @@
         },
         {
           "say": "keys が返すのは、配列ではなく反復可能なものです。",
-          "focus": [
-            1
-          ]
+          "focus": [1]
         },
         {
           "say": "スプレッドで広げると、配列になります。",
@@ -142,9 +113,7 @@
         },
         {
           "say": "追加した順に、A1、B2 と並びます。",
-          "type": [
-            2
-          ]
+          "type": [2]
         }
       ]
     },
@@ -172,33 +141,23 @@
         "for (const seats of capacityByRoom.values()) { total += seats; }",
         "console.log(total); // 16"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "定員だけを取り出すには、values を使います。",
-          "type": [
-            2
-          ]
+          "type": [2]
         },
         {
           "say": "for of で、定員を 1 つずつ受け取ります。",
-          "focus": [
-            2
-          ]
+          "focus": [2]
         },
         {
           "say": "受け取った定員を、total に足していきます。",
-          "type": [
-            1
-          ]
+          "type": [1]
         },
         {
           "say": "全室の定員の合計は、16 です。",
-          "type": [
-            3
-          ]
+          "type": [3]
         }
       ]
     },
@@ -227,17 +186,11 @@
         "}",
         "console.log([...capacityByRoom.entries()]); // [[\"A1\", 6], [\"B2\", 10]]"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "Map をそのまま for of に渡すと、組が順に届きます。",
-          "type": [
-            1,
-            2,
-            3
-          ]
+          "type": [1, 2, 3]
         },
         {
           "say": "組の左がキー、右が値です。",
@@ -248,15 +201,11 @@
         },
         {
           "say": "A1 の組のあとに、B2 の組が届きます。",
-          "focus": [
-            2
-          ]
+          "focus": [2]
         },
         {
           "say": "entries は、同じ組を同じ順に取り出します。",
-          "type": [
-            4
-          ],
+          "type": [4],
           "term": {
             "text": "Map.entries",
             "note": "組を追加順に返す"
@@ -290,29 +239,19 @@
         "}",
         "console.log(roomBySeats.get(6)); // A1"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "定員から番号を引く表は、組の左右を入れ替えます。",
-          "type": [
-            1
-          ]
+          "type": [1]
         },
         {
           "say": "定員をキー、番号を値にして、set します。",
-          "type": [
-            2,
-            3,
-            4
-          ]
+          "type": [2, 3, 4]
         },
         {
           "say": "定員 6 で引くと、A1 を読めます。",
-          "type": [
-            5
-          ]
+          "type": [5]
         }
       ]
     },
@@ -343,22 +282,11 @@
         "// B: \"B2\"",
         "// C: undefined"
       ],
-      "show": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
+      "show": [0, 1, 2, 3, 4, 5],
       "beats": [
         {
           "say": "A1 も B2 も定員 6 のとき、6 で引くと何でしょうか。",
-          "type": [
-            6,
-            7,
-            8
-          ]
+          "type": [6, 7, 8]
         }
       ]
     },
@@ -396,20 +324,11 @@
       "beats": [
         {
           "say": "答えは B です。",
-          "focus": [
-            0,
-            1,
-            2,
-            3,
-            4,
-            5
-          ]
+          "focus": [0, 1, 2, 3, 4, 5]
         },
         {
           "say": "A1 は先に入っても、同じキーへの set で上書きされます。",
-          "focus": [
-            6
-          ],
+          "focus": [6],
           "mark": [
             {
               "line": 6,
@@ -419,9 +338,7 @@
         },
         {
           "say": "あとの set が値を上書きするので、B2 が残ります。",
-          "focus": [
-            7
-          ],
+          "focus": [7],
           "mark": [
             {
               "line": 7,
@@ -431,9 +348,7 @@
         },
         {
           "say": "undefined はキーがないときで、6 は登録されています。",
-          "focus": [
-            8
-          ],
+          "focus": [8],
           "mark": [
             {
               "line": 8,

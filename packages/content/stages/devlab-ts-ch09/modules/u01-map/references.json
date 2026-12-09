@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch09/u01-map@6",
-  "contentHash": "307bc4a16531003c5a743ca27e016a94fcae452db5fb53e546ed584b29bc164f",
+  "contentHash": "c68fa55f320df43af4e56f3280bf35b5b9083e0851392d4160118ad3869220da",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {
@@ -99,10 +99,7 @@
     },
     {
       "contentId": "l3-map-results/t2-rank/slides.md",
-      "sourceRefs": [
-        "SRC-mdn-js-map-20261209",
-        "SRC-mdn-js-array-sort-20261203"
-      ],
+      "sourceRefs": ["SRC-mdn-js-map-20261209", "SRC-mdn-js-array-sort-20261203"],
       "usedFor": "スライドと絵コンテで参照。sort の比較と同点の順の保持を参照。",
       "authorship": "original",
       "reuse": "concept-reference",
@@ -174,9 +171,7 @@
     {
       "contentId": "tasks/q01/README.md",
       "environmentRef": "ts-test-02@1",
-      "sourceRefs": [
-        "SRC-typescriptbook-builtin-api-map"
-      ],
+      "sourceRefs": ["SRC-typescriptbook-builtin-api-map"],
       "usedFor": "教材独自の課題。サバイバルTypeScript の組み込みの API とモジュールの範囲の書き方を、ドリルと応用問題で書く受入条件",
       "authorship": "original-exercise",
       "reuse": "concept-reference",

@@ -3,13 +3,8 @@
   "brief": {
     "goal": "`capacityByRoom.get(\"C3\") ?? 0` で未登録の定員は `0`、`capacityByRoom.has(\"C3\")` は `false` と出せる。",
     "stuck": "get が undefined を返す場面と、登録の有無を調べる has を取り違える。",
-    "points": [
-      "get は値か undefined を返し、has はキーの登録の有無を真偽値で返す。"
-    ],
-    "leaveOut": [
-      "値の更新",
-      "has のあとに get を呼ぶ書き方の型の扱い"
-    ]
+    "points": ["get は値か undefined を返し、has はキーの登録の有無を真偽値で返す。"],
+    "leaveOut": ["値の更新", "has のあとに get を呼ぶ書き方の型の扱い"]
   },
   "summary": [
     "get は値か undefined を返します。",
@@ -25,19 +20,13 @@
           "id": "n0",
           "label": "部屋の台帳",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "定員と登録",
           "icon": "repeat",
-          "at": [
-            1,
-            2
-          ]
+          "at": [1, 2]
         }
       ]
     }
@@ -57,30 +46,18 @@
       "beats": [
         {
           "say": "指定された部屋の定員を、台帳で調べます。",
-          "show": [
-            "n0"
-          ],
-          "pulse": [
-            "n0"
-          ]
+          "show": ["n0"],
+          "pulse": ["n0"]
         },
         {
           "say": "そもそも登録済みかも、知りたいと思います。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ]
+          "show": ["n1"],
+          "pulse": ["n1"]
         },
         {
           "say": "部屋番号から、定員と登録の有無をどう調べればよいでしょうか。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ],
+          "show": ["n1"],
+          "pulse": ["n1"],
           "mark": [
             {
               "on": "n1",
@@ -109,9 +86,7 @@
         "console.log(capacityByRoom.get(\"B2\")); // 10",
         "console.log(capacityByRoom.get(\"C3\")); // undefined"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "台帳には、A1 が六人、B2 が十人と登録してあります。",
@@ -122,9 +97,7 @@
         },
         {
           "say": "キーから値を引くには、get を使います。",
-          "type": [
-            1
-          ],
+          "type": [1],
           "term": {
             "text": "Map.get",
             "note": "キーの値を引く"
@@ -132,15 +105,11 @@
         },
         {
           "say": "B2 の定員は 10 です。",
-          "focus": [
-            1
-          ]
+          "focus": [1]
         },
         {
           "say": "登録のないキーでは、undefined を返します。",
-          "type": [
-            2
-          ]
+          "type": [2]
         }
       ]
     },
@@ -163,9 +132,7 @@
         "const seats = capacityByRoom.get(\"C3\") ?? 0;",
         "console.log(seats); // 0"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "未登録の部屋の定員は、0 として扱いたいとします。",
@@ -176,9 +143,7 @@
         },
         {
           "say": "Null 合体演算子を付けると、undefined のとき 0 です。",
-          "type": [
-            1
-          ],
+          "type": [1],
           "part": {
             "line": 1,
             "text": "?? 0"
@@ -186,9 +151,7 @@
         },
         {
           "say": "C3 の定員は、0 になりました。",
-          "type": [
-            2
-          ]
+          "type": [2]
         }
       ]
     },
@@ -211,15 +174,11 @@
         "console.log(capacityByRoom.has(\"A1\")); // true",
         "console.log(capacityByRoom.has(\"C3\")); // false"
       ],
-      "show": [
-        0
-      ],
+      "show": [0],
       "beats": [
         {
           "say": "登録されているかは、has で調べます。",
-          "type": [
-            1
-          ],
+          "type": [1],
           "term": {
             "text": "Map.has",
             "note": "キーの有無を返す"
@@ -227,15 +186,11 @@
         },
         {
           "say": "A1 は登録済みなので、true です。",
-          "focus": [
-            1
-          ]
+          "focus": [1]
         },
         {
           "say": "C3 は登録がないので、false です。",
-          "type": [
-            2
-          ]
+          "type": [2]
         }
       ]
     },
@@ -262,18 +217,11 @@
         "// B: false",
         "// C: undefined"
       ],
-      "show": [
-        0,
-        1
-      ],
+      "show": [0, 1],
       "beats": [
         {
           "say": "定員 0 の D4 に has を使うと、何を返すでしょうか。",
-          "type": [
-            2,
-            3,
-            4
-          ]
+          "type": [2, 3, 4]
         }
       ]
     },
@@ -303,16 +251,11 @@
       "beats": [
         {
           "say": "答えは A です。",
-          "focus": [
-            0,
-            1
-          ]
+          "focus": [0, 1]
         },
         {
           "say": "has は登録の有無だけを見るので、D4 は true です。",
-          "focus": [
-            2
-          ],
+          "focus": [2],
           "mark": [
             {
               "line": 2,
@@ -322,9 +265,7 @@
         },
         {
           "say": "false は登録がないときの値で、D4 は登録済みです。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "mark": [
             {
               "line": 3,
@@ -334,9 +275,7 @@
         },
         {
           "say": "undefined は、has が返す値ではありません。",
-          "focus": [
-            4
-          ],
+          "focus": [4],
           "mark": [
             {
               "line": 4,

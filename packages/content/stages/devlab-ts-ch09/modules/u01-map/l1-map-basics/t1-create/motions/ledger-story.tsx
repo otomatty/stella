@@ -12,7 +12,16 @@ export default function LedgerStory({ beats }: MotionProps) {
   const { enter } = useTime(beats);
   return (
     <svg width={1920} height={1080} viewBox="0 0 1920 1080" aria-hidden="true">
-      <rect x={380} y={170} width={1160} height={660} rx={28} fill="#fffdf6" stroke="#d9c9a3" strokeWidth={5} />
+      <rect
+        x={380}
+        y={170}
+        width={1160}
+        height={660}
+        rx={28}
+        fill="#fffdf6"
+        stroke="#d9c9a3"
+        strokeWidth={5}
+      />
       <Text x={960} y={250} size={48} fill="#7a6a3a" opacity={enter(0)}>
         会議室の台帳
       </Text>
@@ -27,13 +36,31 @@ export default function LedgerStory({ beats }: MotionProps) {
         return (
           <g key={row.room}>
             <g opacity={enter(0)}>
-              <rect x={480} y={row.y} width={240} height={110} rx={16} fill="#f5f8ff" stroke={BLUE} strokeWidth={4} />
+              <rect
+                x={480}
+                y={row.y}
+                width={240}
+                height={110}
+                rx={16}
+                fill="#f5f8ff"
+                stroke={BLUE}
+                strokeWidth={4}
+              />
               <Text x={600} y={row.y + 74} size={52} fill={BLUE}>
                 {row.room}
               </Text>
             </g>
             <g opacity={enter(1)}>
-              <rect x={1180} y={row.y} width={280} height={110} rx={16} fill="#faf6ff" stroke={VIOLET} strokeWidth={4} />
+              <rect
+                x={1180}
+                y={row.y}
+                width={280}
+                height={110}
+                rx={16}
+                fill="#faf6ff"
+                stroke={VIOLET}
+                strokeWidth={4}
+              />
               <Text x={1320} y={row.y + 74} size={52} fill={VIOLET}>
                 {row.seats}
               </Text>
@@ -48,7 +75,17 @@ export default function LedgerStory({ beats }: MotionProps) {
               <path d={`M 1164 ${row.y + 55} l -30 -16 l 0 32 z`} fill={PINK} />
             </g>
             <g opacity={enter(2) * (1 - enter(4))}>
-              <rect x={466} y={row.y - 14} width={1008} height={138} rx={22} fill="none" stroke={PINK} strokeWidth={4} strokeDasharray="14 10" />
+              <rect
+                x={466}
+                y={row.y - 14}
+                width={1008}
+                height={138}
+                rx={22}
+                fill="none"
+                stroke={PINK}
+                strokeWidth={4}
+                strokeDasharray="14 10"
+              />
             </g>
           </g>
         );

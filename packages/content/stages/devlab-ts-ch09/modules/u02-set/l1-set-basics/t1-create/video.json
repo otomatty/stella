@@ -86,8 +86,8 @@
           "quote": "The size accessor property of Set instances returns the number of (unique) elements in this set."
         },
         {
-          "ref": "SRC-mdn-js-array-length-20261204",
-          "quote": "The length data property of an Array instance represents the number of slots in that array."
+          "ref": "SRC-typescriptbook-builtin-api-set",
+          "quote": "TypeScriptでSetの型注釈をする場合は、Set<string>のようにSet要素の型を型変数に指定します。"
         }
       ],
       "motion": "local:request-cards",
@@ -107,8 +107,8 @@
           "say": "new Set に配列を渡すと、要素が Set に入ります。"
         },
         {
-          "say": "山かっこの string は、入れる値の型です。",
-          "speech": "山かっこのストリングは、入れる値の型です。"
+          "say": "山かっこの string は、Set の要素の型です。",
+          "speech": "山かっこのストリングは、Set の要素の型です。"
         },
         {
           "say": "画面と机の札が、順に Set へ入ります。"
@@ -120,7 +120,7 @@
           "say": "size は Set に入った件数で、2 です。"
         },
         {
-          "say": "元の配列は 3 件で、Set は 2 件です。"
+          "say": "コードのとおり、配列は 3 要素で、Set は 2 件です。"
         }
       ]
     },

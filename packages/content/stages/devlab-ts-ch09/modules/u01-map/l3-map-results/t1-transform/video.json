@@ -6,10 +6,7 @@
     "points": [
       "Map を組の配列に広げて filter や map で選び直し、new Map に渡して別の Map を作る。"
     ],
-    "leaveOut": [
-      "Map.groupBy",
-      "元の Map を変える書き方"
-    ]
+    "leaveOut": ["Map.groupBy", "元の Map を変える書き方"]
   },
   "summary": [
     "Map を広げると組の配列になります。",
@@ -25,19 +22,13 @@
           "id": "n0",
           "label": "元の定員表",
           "icon": "file",
-          "at": [
-            1,
-            1
-          ]
+          "at": [1, 1]
         },
         {
           "id": "n1",
           "label": "別の表",
           "icon": "repeat",
-          "at": [
-            1,
-            2
-          ]
+          "at": [1, 2]
         }
       ]
     }
@@ -57,30 +48,18 @@
       "beats": [
         {
           "say": "定員が八人以上の部屋だけの表を作りたいと思います。",
-          "show": [
-            "n0"
-          ],
-          "pulse": [
-            "n0"
-          ]
+          "show": ["n0"],
+          "pulse": ["n0"]
         },
         {
           "say": "机の配置を変えて、定員を二倍にした表も作りたいです。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ]
+          "show": ["n1"],
+          "pulse": ["n1"]
         },
         {
           "say": "元の表を残して、条件や計算を各組に当てるには、どう書けばよいでしょうか。",
-          "show": [
-            "n1"
-          ],
-          "pulse": [
-            "n1"
-          ],
+          "show": ["n1"],
+          "pulse": ["n1"],
           "mark": [
             {
               "on": "n1",
@@ -96,12 +75,45 @@
       "title": "組を選んで別の Map にする",
       "sources": [
         {
-          "ref": "SRC-mdn-js-map-constructor-20261209",
-          "quote": "If an iterable object (such as an array) is passed, all of its elements will be added to the new Map."
+          "ref": "SRC-mdn-js-spread-syntax-20261209",
+          "quote": "The spread (...) syntax allows an iterable, such as an array or string, to be expanded in places where zero or more arguments (for function calls) or elements (for array literals) are expected."
         },
         {
           "ref": "SRC-mdn-js-array-filter",
           "quote": "filter() メソッドは反復処理メソッドです。指定された callbackFn 関数を配列の各要素に対して一度ずつ呼び出し、 callbackFn が真値を返したすべての要素からなる新しい配列を生成します。"
+        }
+      ],
+      "code": [
+        "const capacityByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 10]]);",
+        "const pairs = [...capacityByRoom];",
+        "const kept = pairs.filter((entry) => entry[1] >= 8);",
+        "const large = new Map(kept);",
+        "console.log(large.size, capacityByRoom.size); // 1 2"
+      ],
+      "show": [0],
+      "beats": [
+        {
+          "say": "まず、台帳をスプレッドで組の配列に広げます。",
+          "type": [1]
+        },
+        {
+          "say": "組の右が定員なので、8 以上の組だけを残します。",
+          "type": [2],
+          "part": {
+            "line": 2,
+            "text": "entry[1] >= 8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "filter-pairs-build",
+      "kind": "code",
+      "title": "残した組から Map を作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-constructor-20261209",
+          "quote": "If an iterable object (such as an array) is passed, all of its elements will be added to the new Map."
         },
         {
           "ref": "SRC-mdn-js-map-size-20261209",
@@ -115,37 +127,15 @@
         "const large = new Map(kept);",
         "console.log(large.size, capacityByRoom.size); // 1 2"
       ],
-      "show": [
-        0
-      ],
+      "show": [0, 1, 2],
       "beats": [
         {
-          "say": "まず、台帳をスプレッドで組の配列に広げます。",
-          "type": [
-            1
-          ]
-        },
-        {
-          "say": "組の右が定員なので、8 以上の組だけを残します。",
-          "type": [
-            2
-          ],
-          "part": {
-            "line": 2,
-            "text": "entry[1] >= 8"
-          }
-        },
-        {
           "say": "残った組を、new Map に渡します。",
-          "type": [
-            3
-          ]
+          "type": [3]
         },
         {
           "say": "B2 だけの表ができ、元の台帳は 2 部屋のままです。",
-          "type": [
-            4
-          ]
+          "type": [4]
         }
       ]
     },
@@ -154,10 +144,6 @@
       "kind": "code",
       "title": "組を作り直す",
       "sources": [
-        {
-          "ref": "SRC-mdn-js-map-constructor-20261209",
-          "quote": "If an iterable object (such as an array) is passed, all of its elements will be added to the new Map."
-        },
         {
           "ref": "SRC-mdn-js-array-map-20261203",
           "quote": "The map() method of Array instances creates a new array populated with the results of calling a provided function on every element in the calling array."
@@ -176,24 +162,15 @@
         "const doubled = new Map(grown);",
         "console.log(doubled.get(\"A1\"), doubled.get(\"B2\")); // 12 20"
       ],
-      "show": [
-        0,
-        1
-      ],
+      "show": [0, 1],
       "beats": [
         {
           "say": "定員を二倍にした表は、組を作り直して作ります。",
-          "focus": [
-            1
-          ]
+          "focus": [1]
         },
         {
           "say": "map で、組ごとに番号と二倍の定員を返します。",
-          "type": [
-            2,
-            3,
-            4
-          ]
+          "type": [2, 3, 4]
         },
         {
           "say": "返す組には、番号と定員のタプルの型を書きます。",
@@ -201,18 +178,41 @@
             "line": 2,
             "text": "[string, number]"
           }
+        }
+      ]
+    },
+    {
+      "id": "map-pairs-build",
+      "kind": "code",
+      "title": "作り直した組から Map を作る",
+      "sources": [
+        {
+          "ref": "SRC-mdn-js-map-constructor-20261209",
+          "quote": "If an iterable object (such as an array) is passed, all of its elements will be added to the new Map."
         },
         {
+          "ref": "SRC-mdn-js-map-get-20261209",
+          "quote": "The get() method of Map instances returns the value corresponding to the key in this Map, or undefined if there is none."
+        }
+      ],
+      "code": [
+        "const capacityByRoom = new Map<string, number>([[\"A1\", 6], [\"B2\", 10]]);",
+        "const pairs = [...capacityByRoom];",
+        "const grown = pairs.map(([room, seats]): [string, number] => {",
+        "  return [room, seats * 2];",
+        "});",
+        "const doubled = new Map(grown);",
+        "console.log(doubled.get(\"A1\"), doubled.get(\"B2\")); // 12 20"
+      ],
+      "show": [0, 1, 2, 3, 4],
+      "beats": [
+        {
           "say": "作り直した組を、new Map に渡します。",
-          "type": [
-            5
-          ]
+          "type": [5]
         },
         {
           "say": "A1 は 12、B2 は 20 になりました。",
-          "type": [
-            6
-          ]
+          "type": [6]
         }
       ]
     },
@@ -240,19 +240,11 @@
         "// B: 1 2",
         "// C: 2 2"
       ],
-      "show": [
-        0,
-        1,
-        2
-      ],
+      "show": [0, 1, 2],
       "beats": [
         {
           "say": "定員 8 以上の組を残したとき、件数はどれでしょうか。",
-          "type": [
-            3,
-            4,
-            5
-          ]
+          "type": [3, 4, 5]
         }
       ]
     },
@@ -287,17 +279,11 @@
       "beats": [
         {
           "say": "答えは B です。",
-          "focus": [
-            0,
-            1,
-            2
-          ]
+          "focus": [0, 1, 2]
         },
         {
           "say": "1 1 なら台帳も 1 部屋になりますが、絞っても台帳は変わりません。",
-          "focus": [
-            3
-          ],
+          "focus": [3],
           "mark": [
             {
               "line": 3,
@@ -307,9 +293,7 @@
         },
         {
           "say": "kept は B2 の 1 件で、台帳は 2 部屋のままです。",
-          "focus": [
-            4
-          ],
+          "focus": [4],
           "mark": [
             {
               "line": 4,
@@ -319,9 +303,7 @@
         },
         {
           "say": "2 2 なら絞れておらず、A1 は 6 なので外れます。",
-          "focus": [
-            5
-          ],
+          "focus": [5],
           "mark": [
             {
               "line": 5,
