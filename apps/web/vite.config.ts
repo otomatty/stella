@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 
 import { copyPdfjsAssets } from "./vite-plugins/copy-pdfjs-assets.js";
 import { buildInfo } from "./vite-plugins/build-info.js";
+import { packArticleSkills } from "./vite-plugins/pack-article-skills.js";
 import { noPrivateContent } from "./vite-plugins/no-private-content.js";
 import { securityHeaders } from "./vite-plugins/security-headers.js";
 
@@ -45,6 +46,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     copyPdfjsAssets(),
+    packArticleSkills(__dirname),
     securityHeaders(),
     buildInfo(version, commit),
   ],

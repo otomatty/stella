@@ -13,6 +13,7 @@ export interface GroupSummary {
   stageCount: number;
   shareProgress: boolean;
   shareActivity: boolean;
+  allowArticles: boolean;
   updatedAt: string;
 }
 

@@ -1,12 +1,10 @@
-// 生成したファイルです。手で直さず、bun run article:bundle で作り直してください。
-// source-hash: 348505ced30d09c61328f859a997116f5ec177973f4737f3e8a9d89795bc3c4d
+// 生成したファイルです。手で直さず、bun run article-quiz:bundle で作り直してください。
+// source-hash: c5fc97f64dd05e5ccfee44f4cb2509a711e5e6c426a4a55fe1701b69e41dc56e
 // biome-ignore-all format: Bun の生成物です。
 // biome-ignore-all lint: 生成元の TypeScript を検査します。
-// packages/shared/scripts/article-package-cli.ts
-import { randomUUID } from "node:crypto";
+// packages/shared/scripts/article-quiz-cli.ts
 import { createReadStream } from "node:fs";
-import { realpath, rename, unlink, writeFile } from "node:fs/promises";
-import { basename, dirname, join, resolve } from "node:path";
+import { resolve } from "node:path";
 
 // packages/shared/src/reading/markdown-check.ts
 function fenceOpening(line) {
@@ -14,20 +12,6 @@ function fenceOpening(line) {
   if (!marker)
     return;
   return !marker[1].startsWith("`") || !marker[2].includes("`") ? marker[1] : undefined;
-}
-function closeOpenFence(text) {
-  let fence;
-  for (const line of text.split(/\r\n?|\n/)) {
-    const marker = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
-    if (fence) {
-      if (marker?.[1].startsWith(fence) && !marker[2].trim())
-        fence = undefined;
-      continue;
-    }
-    fence = fenceOpening(line);
-  }
-  return fence ? `${text}
-${fence}` : text;
 }
 function stripFencedCode(text) {
   let fence;
@@ -308,9 +292,6 @@ function readReadingQuestions(input, field, validator, { min, max, questionIds =
 }
 
 // packages/shared/src/articles/article-package.ts
-var ARTICLE_PACKAGE_FORMAT = "stella-article";
-var ARTICLE_PACKAGE_VERSION = 1;
-var ARTICLE_PACKAGE_EXTENSION = ".stellaarticle.json";
 var ARTICLE_PACKAGE_LIMITS = {
   ...READING_QUESTION_LIMITS,
   ...READING_QUESTION_WARNING_LIMITS,
@@ -327,176 +308,19 @@ var ARTICLE_PACKAGE_LIMITS = {
   maxQuestions: 10,
   shortBodyLength: 300
 };
-var limits2 = ARTICLE_PACKAGE_LIMITS;
-var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-function parseArticlePackage(input) {
-  const validator = new ReadingValidator("article");
-  const article = validator.record(input, "", [
-    "format",
-    "version",
-    "id",
-    "title",
-    "summary",
-    "keyPoints",
-    "body",
-    "tags",
-    "questions"
-  ]);
-  if (!article)
-    return { ok: false, errors: validator.errors };
-  if (typeof article.format !== "string" || article.format.trim() !== ARTICLE_PACKAGE_FORMAT) {
-    validator.add("format", `"${ARTICLE_PACKAGE_FORMAT}" を指定してください`);
-  }
-  if (article.version !== ARTICLE_PACKAGE_VERSION) {
-    validator.add("version", `${ARTICLE_PACKAGE_VERSION} を指定してください`);
-  }
-  const id = typeof article.id === "string" ? article.id.trim().toLowerCase() : "";
-  if (!UUID.test(id))
-    validator.add("id", "UUID を指定してください");
-  const title = validator.string(article.title, "title", limits2.maxTitleLength);
-  const summary = validator.string(article.summary, "summary", limits2.maxSummaryLength, true);
-  const keyPoints = validator.list(article.keyPoints, "keyPoints", limits2.minKeyPoints, limits2.maxKeyPoints).map((point, index) => validator.string(point, `keyPoints[${index}]`, limits2.maxKeyPointLength, true));
-  const body = validator.string(article.body, "body", limits2.maxBodyLength, true);
-  const seenTags = new Set;
-  const tags = validator.list(article.tags, "tags", 0, limits2.maxTags).map((tag, index) => {
-    const field = `tags[${index}]`;
-    const value = validator.string(tag, field, limits2.maxTagLength);
-    if (value)
-      validator.unique(value, field, seenTags);
-    return value;
-  });
-  const questions = readReadingQuestions(article.questions, "questions", validator, {
-    min: limits2.minQuestions,
-    max: limits2.maxQuestions
-  });
-  if (validator.errors.length)
-    return { ok: false, errors: validator.errors };
-  const value = {
-    format: ARTICLE_PACKAGE_FORMAT,
-    version: ARTICLE_PACKAGE_VERSION,
-    id,
-    title,
-    summary,
-    keyPoints,
-    body,
-    tags,
-    questions
-  };
-  return exceedsByteLimit(JSON.stringify(value)) ? articleTooLarge() : { ok: true, value };
-}
-function exceedsByteLimit(text) {
-  return text.length > limits2.maxBytes || new TextEncoder().encode(text).length > limits2.maxBytes;
-}
-function articleTooLarge() {
-  return { ok: false, errors: [`article: UTF-8 で ${limits2.maxBytes} バイトまでです`] };
-}
-function parseArticlePackageText(text) {
-  if (exceedsByteLimit(text))
-    return articleTooLarge();
-  let input;
-  try {
-    input = JSON.parse(text);
-  } catch {
-    return { ok: false, errors: ["article: JSON として読めません"] };
-  }
-  return parseArticlePackage(input);
-}
-function articlePackageWarnings(pkg) {
-  const warnings = [];
-  const lengthWarning = longestCorrectAnswerWarning("記事全体", [pkg]);
-  if (lengthWarning)
-    warnings.push(lengthWarning);
-  if (pkg.body.length < limits2.shortBodyLength) {
-    warnings.push(`記事: 本文が ${limits2.shortBodyLength} 文字未満です`);
-  }
-  return warnings;
-}
-function summarizeArticlePackage(pkg) {
-  return { title: pkg.title, questionCount: pkg.questions.length, bodyLength: pkg.body.length };
-}
 
-// packages/shared/src/articles/article-preview.ts
-function listItem(text) {
-  return `- ${text.replace(/\r?\n/g, `
-  `)}`;
-}
-function optionItem(label, correct) {
-  const text = closeOpenFence(label);
-  if (!correct)
-    return listItem(text);
-  const firstLine = label.split(/\r?\n/, 1)[0];
-  return listItem(fenceOpening(firstLine) ? `✅
-
-${text}` : `✅ ${text}`);
-}
-function renderArticlePreview(pkg) {
-  const title = pkg.title.replace(/\s*\r?\n\s*/g, " ");
-  const sections = [
-    `# ${title}`,
-    "## 要約",
-    closeOpenFence(pkg.summary),
-    "## 要点",
-    pkg.keyPoints.map((point) => listItem(closeOpenFence(point))).join(`
-`),
-    "## 本文",
-    closeOpenFence(pkg.body.replace(/\r(?!\n)/g, `
-`)),
-    "## 問題"
-  ];
-  for (const [index, question] of pkg.questions.entries()) {
-    const kind = question.kind === "single" ? "1 つ選ぶ" : "すべて選ぶ";
-    sections.push(`### 問 ${index + 1} (${question.id} / ${kind})`, closeOpenFence(question.prompt));
-    sections.push(question.options.map(({ label, correct }) => optionItem(label, correct)).join(`
-`));
-    sections.push(`**解説**
-
-${closeOpenFence(question.explanation)}`);
-  }
-  return `${sections.join(`
-
-`)}
-`;
-}
-
-// packages/shared/scripts/article-package-cli.ts
+// packages/shared/scripts/article-quiz-cli.ts
 var usage = `使い方
-  article new <ファイル> --title <題>
-  article check <ファイル>
-  article preview <ファイル> [--out <ファイル>]`;
+  article-quiz check <ファイル>
+  ファイルは {"questions": [...]} か、問題の配列を書いた JSON です。
+  エラーがあれば終了コード 1、警告だけなら 0 で終わります。`;
+var maxBytes = ARTICLE_PACKAGE_LIMITS.maxBytes;
 function showErrors(errors) {
   for (const error of errors)
     console.error(error.replace(/[\r\n]+/g, " "));
   return 1;
 }
-async function newArticle(path, title) {
-  const { minTextLength, maxTitleLength } = ARTICLE_PACKAGE_LIMITS;
-  const trimmedTitle = title.trim();
-  if (trimmedTitle.length < minTextLength || trimmedTitle.length > maxTitleLength) {
-    throw new Error(`${path}.title: ${minTextLength}〜${maxTitleLength} 文字で指定してください`);
-  }
-  const draft = {
-    format: ARTICLE_PACKAGE_FORMAT,
-    version: ARTICLE_PACKAGE_VERSION,
-    id: randomUUID(),
-    title: trimmedTitle,
-    summary: "",
-    keyPoints: [],
-    body: "",
-    tags: [],
-    questions: []
-  };
-  try {
-    await writeFile(path, `${JSON.stringify(draft, null, 2)}
-`, { flag: "wx" });
-  } catch (error) {
-    if (error.code === "EEXIST") {
-      throw new Error(`${path}: すでにあります`);
-    }
-    throw error;
-  }
-}
-async function readArticleText(path) {
-  const { maxBytes } = ARTICLE_PACKAGE_LIMITS;
+async function readText(path) {
   const chunks = [];
   for await (const chunk of createReadStream(path, { end: maxBytes }))
     chunks.push(chunk);
@@ -505,65 +329,45 @@ async function readArticleText(path) {
     throw new Error(`${path}: UTF-8 で ${maxBytes} バイトまでです`);
   return bytes.toString("utf8");
 }
-function previewPath(path) {
-  const base = path.endsWith(ARTICLE_PACKAGE_EXTENSION) ? path.slice(0, -ARTICLE_PACKAGE_EXTENSION.length) : path;
-  return `${base}.stellaarticle.preview.md`;
-}
-async function writePreview(input, output, pkg) {
-  const existing = await realpath(output).catch((error) => {
-    if (error.code !== "ENOENT")
-      throw error;
-    return null;
-  });
-  if (input === output || existing !== null && existing === await realpath(input)) {
-    throw new Error(`${output}: 記事ファイルをプレビューで上書きできません`);
-  }
-  const temporary = join(dirname(output), `.${basename(output)}.${randomUUID()}.tmp`);
-  try {
-    await writeFile(temporary, renderArticlePreview(pkg), { flag: "wx" });
-    await rename(temporary, output);
-  } catch (error) {
-    await unlink(temporary).catch(() => {
-      return;
-    });
-    throw error;
-  }
-}
 async function main(args) {
-  const [command, target, flag, value] = args;
-  if (!target || target.startsWith("--"))
-    return showUsage();
-  const cwd = process.env.INIT_CWD ?? process.cwd();
-  const path = resolve(cwd, target);
-  const hasOption = args.length === 4 && !!value && !value.startsWith("--");
-  if (command === "new" && hasOption && flag === "--title") {
-    await newArticle(path, value);
-    console.info(path);
+  if (args.includes("--help") || args.includes("-h")) {
+    console.info(usage);
     return 0;
   }
-  const check = command === "check" && args.length === 2;
-  const preview = command === "preview" && (args.length === 2 || hasOption && flag === "--out");
-  if (!check && !preview)
-    return showUsage();
-  const result = parseArticlePackageText(await readArticleText(path));
-  if (!result.ok) {
-    return showErrors(result.errors.map((error) => error.startsWith("article:") ? `${path}${error.slice("article".length)}` : `${path}.${error}`));
+  const [command, target] = args;
+  if (command !== "check" || !target || args.length !== 2 || target.startsWith("--")) {
+    console.error(usage);
+    return 1;
   }
-  if (preview) {
-    const output = value === undefined ? previewPath(path) : resolve(cwd, value);
-    await writePreview(path, output, result.value);
-    console.info(output);
-  } else {
-    const { title, questionCount, bodyLength } = summarizeArticlePackage(result.value);
-    console.info(`${title} — ${questionCount} 問・本文 ${bodyLength} 文字`);
-    for (const warning of articlePackageWarnings(result.value))
-      console.warn(`警告 ${warning}`);
+  const path = resolve(process.env.INIT_CWD ?? process.cwd(), target);
+  let input;
+  try {
+    input = JSON.parse(await readText(path));
+  } catch (error) {
+    if (error instanceof SyntaxError)
+      return showErrors([`${path}: JSON として読めません`]);
+    throw error;
   }
+  const validator = new ReadingValidator("quiz");
+  let list = input;
+  if (!Array.isArray(input)) {
+    const record = validator.record(input, "", ["questions"]);
+    if (!record)
+      return showErrors(validator.errors.map((error) => `${path}: ${error}`));
+    list = record.questions;
+  }
+  const questions = readReadingQuestions(list, "questions", validator, {
+    min: ARTICLE_PACKAGE_LIMITS.minQuestions,
+    max: ARTICLE_PACKAGE_LIMITS.maxQuestions
+  });
+  if (validator.errors.length) {
+    return showErrors(validator.errors.map((error) => `${path}: ${error}`));
+  }
+  console.info(`${questions.length} 問`);
+  const warning = longestCorrectAnswerWarning("問題", [{ questions }]);
+  if (warning)
+    console.warn(`警告 ${warning}`);
   return 0;
-}
-function showUsage() {
-  console.error(usage);
-  return 1;
 }
 try {
   process.exitCode = await main(process.argv.slice(2));

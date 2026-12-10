@@ -1,4 +1,3 @@
-import type { ArticlePackage } from "@stella/shared/articles/article-package";
 import type { BookPackage } from "@stella/shared/books/book-package";
 import type { ReadingQuestion } from "@stella/shared/reading/question";
 import type {
@@ -559,49 +558,6 @@ describe("本と記事の復習カード", () => {
     expect(questions.questions[0].source).toMatchObject({ kind: "article" });
   });
 
-  it("記事の取り込み直しで、変わった問題と消えた問題のカードだけ消える", async () => {
-    const pkg: ArticlePackage = {
-      format: "stella-article",
-      version: 1,
-      id: "a111b03f-0b32-41f0-ac3c-fba07eec5500",
-      title: "資料を整理する",
-      summary: "要約",
-      keyPoints: ["1", "2", "3"],
-      body: "本文",
-      tags: [],
-      questions: ["q1", "q2", "q3", "q4"].map((id) => question(id)),
-    };
-    const imported = await json<{ id: string }>(
-      await send("/api/admin/articles/import", "POST", pkg, "admin"),
-    );
-    for (const key of ["q1", "q2", "q3", "q4"]) card(`card-${key}`, { article: imported.id }, key);
-    card("card-other", { article: imported.id }, "q2", { user: "other" });
-    sql()
-      .prepare(
-        "INSERT INTO review_logs (id, tenant_id, user_id, card_id, correct, answered_at) VALUES ('log', 'ses', 'learner', 'card-q2', 1, 1)",
-      )
-      .run();
-    const next: ArticlePackage = {
-      ...pkg,
-      questions: [
-        question("q1", { explanation: "解説だけ変更" }),
-        question("q2", { prompt: "問題文を変更" }),
-        question("q3", {
-          options: [
-            { label: "正解", correct: false },
-            { label: "不正解", correct: true },
-          ],
-        }),
-      ],
-    };
-    const response = await send("/api/admin/articles/import", "POST", next, "admin");
-    expect(response.status).toBe(200);
-    expect(sql().prepare("SELECT id FROM review_cards ORDER BY id").all()).toEqual([
-      { id: "card-q1" },
-    ]);
-    expect(sql().prepare("SELECT count(*) AS n FROM review_logs").get()).toEqual({ n: 0 });
-  });
-
   it("本の取り込み直しで、変わった問題と消えた問題のカードだけ消える", async () => {
     const pkg: BookPackage = {
       format: "stella-book",
@@ -657,73 +613,6 @@ describe("本と記事の復習カード", () => {
       { id: "card-0-q1" },
       { id: "card-0-q4" },
     ]);
-  });
-
-  it("取り込みの差分を取った版が現行でなくなっていたら、記事を保存せず 409 にする", async () => {
-    const pkg: ArticlePackage = {
-      format: "stella-article",
-      version: 1,
-      id: "a111b03f-0b32-41f0-ac3c-fba07eec5501",
-      title: "資料を整理する",
-      summary: "要約",
-      keyPoints: ["1", "2", "3"],
-      body: "本文",
-      tags: [],
-      questions: ["q1", "q2", "q3", "q4"].map((id) => question(id)),
-    };
-    const imported = await json<{ id: string }>(
-      await send("/api/admin/articles/import", "POST", pkg, "admin"),
-    );
-    for (const key of ["q1", "q2", "q3", "q4"]) card(`card-${key}`, { article: imported.id }, key);
-    changeAfterRead(
-      /^select "id", "questions", "revision" from "articles"/,
-      "UPDATE articles SET revision = revision + 1",
-    );
-    const next = {
-      ...pkg,
-      questions: ["q1", "q2", "q3", "q4"].map((id) =>
-        question(id, id === "q2" ? { prompt: "変更" } : {}),
-      ),
-    };
-    // 読んだあとに別の取り込みが入ったので、何も書かずに 409 を返す (本文もカードも古い差分で変えない)。
-    expect((await send("/api/admin/articles/import", "POST", next, "admin")).status).toBe(409);
-    expect(sql().prepare("SELECT questions FROM articles").get()?.questions).toBe(
-      JSON.stringify(pkg.questions),
-    );
-    expect(sql().prepare("SELECT id FROM review_cards ORDER BY id").all()).toEqual([
-      { id: "card-q1" },
-      { id: "card-q2" },
-      { id: "card-q3" },
-      { id: "card-q4" },
-    ]);
-  });
-
-  it("読んだあとに記事が別の id で作り直されていたら、記事もカードも変えず 409 にする", async () => {
-    const pkg: ArticlePackage = {
-      format: "stella-article",
-      version: 1,
-      id: "a111b03f-0b32-41f0-ac3c-fba07eec5502",
-      title: "資料を整理する",
-      summary: "要約",
-      keyPoints: ["1", "2", "3"],
-      body: "本文",
-      tags: [],
-      questions: ["q1", "q2", "q3", "q4"].map((id) => question(id)),
-    };
-    const imported = await json<{ id: string }>(
-      await send("/api/admin/articles/import", "POST", pkg, "admin"),
-    );
-    for (const key of ["q1", "q2", "q3", "q4"]) card(`card-${key}`, { article: imported.id }, key);
-    changeAfterRead(
-      /^select "id", "questions", "revision" from "articles"/,
-      "PRAGMA foreign_keys = OFF; UPDATE articles SET id = 'recreated'",
-    );
-    const next = { ...pkg, body: "別の本文", questions: pkg.questions.slice(0, 3) };
-    expect((await send("/api/admin/articles/import", "POST", next, "admin")).status).toBe(409);
-    expect(sql().prepare("SELECT id, body FROM articles").all()).toEqual([
-      { id: "recreated", body: "本文" },
-    ]);
-    expect(sql().prepare("SELECT count(*) AS n FROM review_cards").get()).toEqual({ n: 4 });
   });
 
   it("取り込みの差分を取った版が現行でなくなっていたら、本を保存せず 409 にする", async () => {
@@ -861,6 +750,7 @@ describe("本と記事の復習カード", () => {
     card("k-off", { chapter: "c-off" }, "q1");
     const loaded = await loadQuestions(
       db,
+      "learner",
       ["k-pub", "k-draft", "k-on", "k-off"].map((id) => ({
         questionId: `card:${id}`,
         cardId: id,

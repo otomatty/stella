@@ -308,7 +308,7 @@ srsRoute.get("/api/srs/today", async (c) => {
     }
 
     const review: SrsTodaySummary<SrsTodayQuestion> = {
-      questions: (await loadQuestions(db, picked)).map((question) => ({
+      questions: (await loadQuestions(db, caller.id, picked)).map((question) => ({
         ...question,
         relearn: relearnIds.has(question.id),
       })),

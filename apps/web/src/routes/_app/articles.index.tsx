@@ -38,7 +38,19 @@ function ArticlesPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-5">
-      <h1 className="text-2xl font-bold">記事</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-2xl font-bold">記事</h1>
+        {backendEnabled && (
+          <div className="flex items-center gap-3">
+            <Link to="/articles/mine" className="text-sm text-brand underline">
+              自分の記事
+            </Link>
+            <Button variant="primary" asChild>
+              <Link to="/articles/new">記事を書く</Link>
+            </Button>
+          </div>
+        )}
+      </div>
       {tags.length > 0 && (
         <fieldset aria-label="タグで絞り込む" className="flex flex-wrap gap-2">
           <Button
@@ -81,13 +93,16 @@ function ArticlesPage() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h2 className="min-w-0 font-semibold">{article.title}</h2>
-                  <Badge variant={article.progress.status === "passed" ? "success" : "default"}>
-                    {articleProgressLabel[article.progress.status]}
-                  </Badge>
+                  <div className="flex flex-wrap items-center gap-1">
+                    {article.isNew ? <Badge>新着</Badge> : null}
+                    <Badge variant={article.progress.status === "passed" ? "success" : "default"}>
+                      {articleProgressLabel[article.progress.status]}
+                    </Badge>
+                  </div>
                 </div>
                 <p className="text-sm">{article.summary}</p>
                 <p className="text-xs text-ink-3">
-                  公開日{" "}
+                  {article.authorName ? `${article.authorName} ・ ` : ""}公開日{" "}
                   <time dateTime={article.publishedAt}>
                     {formatArticleDate(article.publishedAt)}
                   </time>

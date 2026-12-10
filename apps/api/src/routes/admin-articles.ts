@@ -1,46 +1,31 @@
 import type { AuditAction } from "@stella/shared/admin/audit-actions";
 import type {
+  AdminArticleDetail,
+  AdminArticleReportCount,
   AdminArticleSummary,
-  ArticleImportPreview,
-  ArticleStatus,
+  ArticleReport,
 } from "@stella/shared/articles/article-api";
-import {
-  ARTICLE_PACKAGE_LIMITS,
-  type ArticlePackage,
-  articlePackageWarnings,
-  parseArticlePackageText,
-  summarizeArticlePackage,
-} from "@stella/shared/articles/article-package";
-import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
-import { keptReadingQuestionIds } from "@stella/shared/reading/question";
-import { and, desc, eq, exists, type SQL, sql } from "drizzle-orm";
+import { ARTICLE_REPORT_REASON_MAX } from "@stella/shared/articles/article-api";
+import { and, desc, eq, type SQL, sql } from "drizzle-orm";
 import { type Context, Hono } from "hono";
 import type { Db } from "../db/client.js";
-import { articleProgress, articles, notifications, reviewCards } from "../db/schema.js";
+import {
+  articleGroups,
+  articleProgress,
+  articleReports,
+  articles,
+  groups,
+  profiles,
+} from "../db/schema.js";
 import type { Env } from "../env.js";
 import { clientIp, recordAudit } from "../lib/audit.js";
-import {
-  ApiError,
-  type Caller,
-  errorResponse,
-  getCaller,
-  requireAdmin,
-  requireReturning,
-} from "../lib/authz.js";
+import { ApiError, type Caller, errorResponse, getCaller, requireAdmin } from "../lib/authz.js";
 import { learnerOnly } from "../lib/learner-scope.js";
-import { sha256Hex } from "../lib/lesson-revision.js";
-import { notInIds } from "../lib/sql-in.js";
 
 type AdminArticlesEnv = { Bindings: Env; Variables: { db: Db; caller: Caller } };
 export const adminArticlesRoute = new Hono<AdminArticlesEnv>();
 
 const ROOT = "/api/admin/articles";
-const statusActions = {
-  published: "article_publish",
-  withdrawn: "article_withdraw",
-  draft: "article_unpublish",
-} satisfies Record<ArticleStatus, AuditAction>;
-
 adminArticlesRoute.use(`${ROOT}/*`, async (c, next) => {
   c.header("Cache-Control", "no-store");
   const { caller, db } = await getCaller(c);
@@ -74,34 +59,65 @@ function auditArticle(
   });
 }
 
+const openReportsOf = sql<number>`(select count(*) from ${articleReports}
+  where ${articleReports.articleId} = ${articles.id} and ${articleReports.resolvedAt} is null)`;
+
 function articleSummaries(db: Db, filter?: SQL) {
   const learnerProgress = sql`${articleProgress.articleId} = ${articles.id}
     and ${learnerOnly(articleProgress.userId)}`;
-  return db
-    .select({
-      id: articles.id,
-      packageId: articles.packageId,
-      title: articles.title,
-      status: articles.status,
-      tags: articles.tags,
-      questionCount: sql<number>`json_array_length(${articles.questions})`,
-      revision: articles.revision,
-      publishedAt: articles.publishedAt,
-      updatedAt: articles.updatedAt,
-      opened: sql<number>`(select count(${articleProgress.openedAt}) from ${articleProgress}
+  return (
+    db
+      .select({
+        id: articles.id,
+        packageId: articles.packageId,
+        title: articles.title,
+        status: articles.status,
+        tags: articles.tags,
+        questionCount: sql<number>`json_array_length(${articles.questions})`,
+        revision: articles.revision,
+        publishedAt: articles.publishedAt,
+        updatedAt: articles.updatedAt,
+        audience: articles.audience,
+        authorName: profiles.displayName,
+        groupNames: sql<string>`(select json_group_array(name) from (
+        select ${groups.name} as name from ${articleGroups}
+        join ${groups} on ${groups.id} = ${articleGroups.groupId}
+        where ${articleGroups.articleId} = ${articles.id}
+        order by ${groups.name}, ${groups.id}))`,
+        openReports: openReportsOf,
+        opened: sql<number>`(select count(${articleProgress.openedAt}) from ${articleProgress}
         where ${learnerProgress})`,
-      passed: sql<number>`(select count(${articleProgress.passedAt}) from ${articleProgress}
+        passed: sql<number>`(select count(${articleProgress.passedAt}) from ${articleProgress}
         where ${learnerProgress})`,
-    })
-    .from(articles)
-    .where(filter)
-    .orderBy(desc(articles.updatedAt), articles.id);
+      })
+      .from(articles)
+      .leftJoin(profiles, eq(profiles.id, articles.authorId))
+      .where(filter)
+      // 未解決の報告のある記事を、報告の多い順に先頭へ。残りは更新の新しい順。
+      .orderBy(sql`${openReportsOf} desc`, desc(articles.updatedAt), articles.id)
+  );
+}
+
+function groupNamesOf(audience: string, json: string): string[] {
+  return audience === "groups" ? (JSON.parse(json) as string[]) : [];
 }
 
 function summarize(row: Awaited<ReturnType<typeof articleSummaries>>[number]): AdminArticleSummary {
-  const { publishedAt, updatedAt, opened, passed, ...article } = row;
+  const {
+    publishedAt,
+    updatedAt,
+    opened,
+    passed,
+    authorName,
+    groupNames,
+    openReports,
+    ...article
+  } = row;
   return {
     ...article,
+    authorName: authorName ?? null,
+    groupNames: groupNamesOf(article.audience, groupNames),
+    openReports: Number(openReports),
     publishedAt: publishedAt?.toISOString() ?? null,
     updatedAt: updatedAt.toISOString(),
     learnerCount: { opened, passed },
@@ -113,196 +129,143 @@ adminArticlesRoute.get(ROOT, async (c) => {
   return c.json(rows.map(summarize));
 });
 
-async function readImportText(request: Request): Promise<string | null> {
-  const { maxBytes } = ARTICLE_PACKAGE_LIMITS;
-  if (Number(request.headers.get("Content-Length")) > maxBytes) return null;
-  if (!request.body) return "";
-  const reader = request.body.getReader();
-  const decoder = new TextDecoder();
-  const chunks: string[] = [];
-  let size = 0;
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > maxBytes) {
-        await reader.cancel().catch(() => undefined);
-        return null;
-      }
-      chunks.push(decoder.decode(value, { stream: true }));
-    }
-    chunks.push(decoder.decode());
-    return chunks.join("");
-  } finally {
-    reader.releaseLock();
-  }
-}
-
-async function previewImport(db: Db, pkg: ArticlePackage): Promise<ArticleImportPreview> {
-  const [previous] = await db
-    .select({
-      body: articles.body,
-      keyPoints: articles.keyPoints,
-      questions: articles.questions,
-      status: articles.status,
-    })
-    .from(articles)
-    .where(eq(articles.packageId, pkg.id));
-  const preview: ArticleImportPreview = {
-    mode: previous ? "update" : "create",
-    published: previous?.status === "published",
-    ...summarizeArticlePackage(pkg),
-    warnings: articlePackageWarnings(pkg),
-  };
-  if (previous) {
-    const previousById = new Map(previous.questions.map((question) => [question.id, question]));
-    let addedQuestions = 0;
-    let changedQuestions = 0;
-    for (const question of pkg.questions) {
-      const old = previousById.get(question.id);
-      if (!old) {
-        addedQuestions++;
-        continue;
-      }
-      previousById.delete(question.id);
-      if (
-        old.prompt !== question.prompt ||
-        old.explanation !== question.explanation ||
-        JSON.stringify(old.options) !== JSON.stringify(question.options)
-      ) {
-        changedQuestions++;
-      }
-    }
-    preview.changes = {
-      bodyChanged: previous.body !== pkg.body,
-      keyPointsChanged: JSON.stringify(previous.keyPoints) !== JSON.stringify(pkg.keyPoints),
-      addedQuestions,
-      changedQuestions,
-      removedQuestions: previousById.size,
-    };
-  }
-  return preview;
-}
-
-adminArticlesRoute.post(`${ROOT}/import`, async (c) => {
-  const { db, caller } = c.var;
-  const text = await readImportText(c.req.raw);
-  if (text === null) {
-    return c.json(
-      { error: `記事ファイルは ${ARTICLE_PACKAGE_LIMITS.maxBytes} バイトまでです` },
-      413,
-    );
-  }
-  const parsed = parseArticlePackageText(text);
-  if (!parsed.ok) {
-    return c.json({ error: "記事ファイルの形式を確認してください", errors: parsed.errors }, 400);
-  }
-  const pkg = parsed.value;
-  if (c.req.query("dryRun") === "1") return c.json(await previewImport(db, pkg));
-
-  const { keyPoints, body, questions, title, summary, tags } = pkg;
-  const contentHash = await sha256Hex(JSON.stringify({ keyPoints, body, questions }));
-  const content = { title, summary, tags, keyPoints, body, questions, contentHash };
-  const now = new Date();
-  const [previous] = await db
-    .select({ id: articles.id, questions: articles.questions, revision: articles.revision })
-    .from(articles)
-    .where(eq(articles.packageId, pkg.id));
-  const saveArticle = db
-    .insert(articles)
-    .values({ ...content, packageId: pkg.id, createdBy: caller.id, createdAt: now, updatedAt: now })
-    .onConflictDoUpdate({
-      target: articles.packageId,
-      set: { ...content, revision: sql`${articles.revision} + 1`, updatedAt: now },
-      // 差分を読んだ版が今も現行のときだけ上書きする。新規 (読んだときは行が無い) なのに
-      // 先に別の取り込みが作っていた場合も上書きしない (戻りが空になり 409)。
-      // 削除して同じ packageId で作り直された別の記事 (id が違う) も上書きしない。
-      setWhere: previous
-        ? and(eq(articles.id, previous.id), eq(articles.revision, previous.revision))
-        : sql`0`,
-    })
-    .returning({ id: articles.id, revision: articles.revision });
-  // 問題文・選択肢・正解が変わった問題と、消えた問題の復習カードは、記事の更新と同じ batch で
-  // 消す (ログは CASCADE)。解説だけの変更はカードを保つ。差分を取った版 (revision) が今も
-  // 現行のときだけ、upsert より前に消す (同時の取り込みが古い差分で新しい版のカードを消さない)。
-  const [, saved] = await db.batch([
-    db.delete(reviewCards).where(
-      and(
-        eq(
-          reviewCards.articleId,
-          db.select({ id: articles.id }).from(articles).where(eq(articles.packageId, pkg.id)),
-        ),
-        notInIds(
-          reviewCards.questionKey,
-          keptReadingQuestionIds(previous?.questions ?? [], questions),
-        ),
-        exists(
-          db
-            .select({ one: sql`1` })
-            .from(articles)
-            .where(
-              and(
-                eq(articles.packageId, pkg.id),
-                eq(articles.id, previous?.id ?? ""),
-                eq(articles.revision, previous?.revision ?? 0),
-              ),
-            ),
-        ),
-      ),
-    ),
-    saveArticle,
-  ]);
-  // 読んだあとに別の取り込みが入った (upsert が効かなかった) ときは何も書かれていない。
-  if (saved.length === 0) {
-    throw new ApiError("同時に更新されました。もう一度取り込んでください", 409);
-  }
-  const { id, revision } = requireReturning(saved, "記事の取り込み");
-  const mode = revision === 1 ? "create" : "update";
-  await auditArticle(c, "article_import", id, { mode, revision });
-  return c.json({ id, mode }, mode === "create" ? 201 : 200);
+// `:id` より先に登録する。後だと report-count が記事 ID として読まれる。
+adminArticlesRoute.get(`${ROOT}/report-count`, async (c) => {
+  const [row] = await c.var.db
+    .select({ count: sql<number>`count(distinct ${articleReports.articleId})`.mapWith(Number) })
+    .from(articleReports)
+    .where(sql`${articleReports.resolvedAt} is null`);
+  const result: AdminArticleReportCount = { count: row?.count ?? 0 };
+  return c.json(result);
 });
 
-adminArticlesRoute.patch(`${ROOT}/:id`, async (c) => {
-  const status = (await c.req.json<{ status?: unknown } | null>().catch(() => null))?.status;
-  if (status !== "published" && status !== "withdrawn" && status !== "draft") {
-    throw new ApiError("記事の状態を確認してください", 400);
-  }
+adminArticlesRoute.get(`${ROOT}/:id`, async (c) => {
   const { db } = c.var;
   const id = c.req.param("id");
-  const scope = eq(articles.id, id);
+  // 記事・グループ名・報告を同じ時点で読む。
+  const [[row], groupRows, reportRows] = await db.batch([
+    db
+      .select({
+        id: articles.id,
+        title: articles.title,
+        summary: articles.summary,
+        keyPoints: articles.keyPoints,
+        body: articles.body,
+        tags: articles.tags,
+        questions: articles.questions,
+        status: articles.status,
+        audience: articles.audience,
+        authorName: profiles.displayName,
+        revision: articles.revision,
+        publishedAt: articles.publishedAt,
+        updatedAt: articles.updatedAt,
+        withdrawReason: articles.withdrawReason,
+      })
+      .from(articles)
+      .leftJoin(profiles, eq(profiles.id, articles.authorId))
+      .where(eq(articles.id, id)),
+    db
+      .select({ name: groups.name })
+      .from(articleGroups)
+      .innerJoin(groups, eq(groups.id, articleGroups.groupId))
+      .where(eq(articleGroups.articleId, id))
+      .orderBy(groups.name, groups.id),
+    db
+      .select({
+        reason: articleReports.reason,
+        createdAt: articleReports.createdAt,
+        resolvedAt: articleReports.resolvedAt,
+        reporterName: profiles.displayName,
+      })
+      .from(articleReports)
+      .leftJoin(profiles, eq(profiles.id, articleReports.reporterId))
+      .where(eq(articleReports.articleId, id))
+      .orderBy(desc(articleReports.createdAt), articleReports.reporterId),
+  ]);
+  if (!row) throw new ApiError("記事が見つかりません", 404);
+  const reports: ArticleReport[] = reportRows.map((report) => ({
+    reason: report.reason,
+    createdAt: report.createdAt.toISOString(),
+    resolvedAt: report.resolvedAt?.toISOString() ?? null,
+    reporterName: report.reporterName ?? null,
+  }));
+  const { publishedAt, updatedAt, authorName, ...article } = row;
+  const result: AdminArticleDetail = {
+    ...article,
+    authorName: authorName ?? null,
+    publishedAt: publishedAt?.toISOString() ?? null,
+    updatedAt: updatedAt.toISOString(),
+    groupNames: row.audience === "groups" ? groupRows.map(({ name }) => name) : [],
+    reports,
+  };
+  return c.json(result);
+});
+
+// 管理者ができるのは「取り下げ」と「問題なしとして閉じる」だけ。公開・下書きへの変更は作者の操作。
+adminArticlesRoute.patch(`${ROOT}/:id`, async (c) => {
+  const body = await c.req.json<Record<string, unknown> | null>().catch(() => null);
+  const action = body?.action;
+  if (action !== "withdraw" && action !== "resolve") {
+    throw new ApiError("操作を確認してください", 400);
+  }
+  const { db, caller } = c.var;
+  const id = c.req.param("id");
   const now = new Date();
-  // 初めて公開するとき (更新前の published_at が NULL) だけ、有効な受講者全員へ 1 人 1 通送る。
-  // 1 文の INSERT ... SELECT にしてバインド数を人数に比例させず、状態の UPDATE より前に置く。
-  // 通知 ID は記事と宛先から決まるので、競合しても重複しない。
-  const announce = db
-    .insert(notifications)
-    .select(sql`
-      select 'article-published:' || a.id || ':' || p.id, p.id, ${LEGACY_TENANT_ID},
-        'article_published', '新しい記事が公開されました', a.title,
-        json_object('article_id', a.id, 'title', a.title), 0, ${now.getTime()}
-      from ${articles} a, profiles p
-      where a.id = ${id} and a.published_at is null and ${Number(status === "published")} = 1
-        and p.role = 'student' and p.disabled = 0
-    `)
-    .onConflictDoNothing({ target: notifications.id });
-  const [, , [row]] = await db.batch([
-    announce,
+  if (action === "resolve") {
+    const [, [row]] = await db.batch([
+      db
+        .update(articleReports)
+        .set({ resolvedAt: now })
+        .where(and(eq(articleReports.articleId, id), sql`${articleReports.resolvedAt} is null`)),
+      articleSummaries(db, eq(articles.id, id)),
+    ]);
+    if (!row) throw new ApiError("記事が見つかりません", 404);
+    await auditArticle(c, "article_reports_resolve", id);
+    return c.json(summarize(row));
+  }
+
+  const reason = typeof body?.reason === "string" ? body.reason.trim() : "";
+  if (reason.length < 1 || [...reason].length > ARTICLE_REPORT_REASON_MAX) {
+    throw new ApiError(
+      `取り下げの理由は 1〜${ARTICLE_REPORT_REASON_MAX} 文字で入力してください`,
+      400,
+    );
+  }
+  const published = and(eq(articles.id, id), eq(articles.status, "published"));
+  // 報告の解決は、公開中の記事を取り下げるときだけ (同じ batch で状態と一緒に動かす)。
+  const [, withdrawn, [row]] = await db.batch([
+    db
+      .update(articleReports)
+      .set({ resolvedAt: now })
+      .where(
+        and(
+          eq(articleReports.articleId, id),
+          sql`${articleReports.resolvedAt} is null`,
+          sql`exists (select 1 from ${articles} where ${published})`,
+        ),
+      ),
     db
       .update(articles)
       .set({
-        status,
+        status: "withdrawn",
+        withdrawnBy: caller.id,
+        withdrawReason: reason,
+        // 作者の古い画面は 409 になり、読み込み直すと理由が見える。
+        revision: sql`${articles.revision} + 1`,
         updatedAt: now,
-        publishedAt:
-          status === "published"
-            ? sql`coalesce(${articles.publishedAt}, ${now.getTime()})`
-            : undefined,
       })
-      .where(scope),
-    articleSummaries(db, scope),
+      .where(published)
+      .returning({ id: articles.id }),
+    articleSummaries(db, eq(articles.id, id)),
   ]);
+  if (!withdrawn.length) {
+    const [exists] = await db.select({ id: articles.id }).from(articles).where(eq(articles.id, id));
+    throw exists
+      ? new ApiError("公開中の記事だけ取り下げられます", 409)
+      : new ApiError("記事が見つかりません", 404);
+  }
+  await auditArticle(c, "article_withdraw", id, { reasonLength: [...reason].length });
   if (!row) throw new ApiError("記事が見つかりません", 404);
-  await auditArticle(c, statusActions[status], id);
   return c.json(summarize(row));
 });
 

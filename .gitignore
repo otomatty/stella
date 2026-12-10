@@ -11,6 +11,9 @@ dist
 # Generated at build time from pdfjs-dist (cmaps + standard_fonts)
 apps/web/public/pdfjs/
 
+# Generated at build time: 記事のスキルの zip
+apps/web/public/skills/
+
 # 教材ビルド生成物（.svg は正本なのでコミットする）
 packages/content/stages/**/slides.pptx
 packages/content/stages/**/*.diagram.png

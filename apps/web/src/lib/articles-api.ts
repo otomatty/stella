@@ -1,12 +1,19 @@
 import type {
+  AdminArticleDetail,
+  AdminArticleReportCount,
   AdminArticleSummary,
-  ArticleImportPreview,
+  ArticleAudienceGroup,
+  ArticleCreateRequest,
+  ArticleEditView,
+  ArticleSaveRequest,
+  ArticleSaveResult,
+  AuthorArticleSummary,
   ArticleQuizResult,
-  ArticleStatus,
   ArticleSummary,
+  ArticleUnreadCount,
   ArticleView,
 } from "@stella/shared/articles/article-api";
-import { ApiClientError, apiFetch, apiFetchRaw } from "@/lib/api-client";
+import { ApiClientError, apiFetch } from "@/lib/api-client";
 
 const ARTICLES = "/api/articles";
 const ADMIN_ARTICLES = "/api/admin/articles";
@@ -20,6 +27,10 @@ export interface ArticleAnswer {
 
 export function listArticles(signal?: AbortSignal): Promise<ArticleSummary[]> {
   return apiFetch(ARTICLES, { signal });
+}
+
+export function getArticleUnreadCount(signal?: AbortSignal): Promise<ArticleUnreadCount> {
+  return apiFetch(`${ARTICLES}/unread-count`, { signal });
 }
 
 export function fetchArticle(id: string, signal?: AbortSignal): Promise<ArticleView> {
@@ -43,50 +54,87 @@ export function listAdminArticles(signal?: AbortSignal): Promise<AdminArticleSum
   return apiFetch(ADMIN_ARTICLES, { signal });
 }
 
-export function importArticle(
-  text: string,
-  dryRun: true,
-  signal?: AbortSignal,
-): Promise<ArticleImportPreview>;
-export function importArticle(
-  text: string,
-  dryRun: false,
-  signal?: AbortSignal,
-): Promise<{ id: string; mode: "create" | "update" }>;
-export async function importArticle(text: string, dryRun: boolean, signal?: AbortSignal) {
-  const response = await apiFetchRaw(`${ADMIN_ARTICLES}/import${dryRun ? "?dryRun=1" : ""}`, {
-    method: "POST",
-    contentType: "application/json",
-    body: text,
-    signal,
-  });
-  return response.json();
+export function getAdminArticle(id: string, signal?: AbortSignal): Promise<AdminArticleDetail> {
+  return apiFetch(adminArticlePath(id), { signal });
 }
 
-export function setArticleStatus(
+export function getAdminArticleReportCount(signal?: AbortSignal): Promise<AdminArticleReportCount> {
+  return apiFetch(`${ADMIN_ARTICLES}/report-count`, { signal });
+}
+
+/** 公開中の記事を、理由を付けて取り下げる。理由は作者に表示される。 */
+export function withdrawArticle(
   id: string,
-  status: ArticleStatus,
+  reason: string,
   signal?: AbortSignal,
 ): Promise<AdminArticleSummary> {
-  return apiFetch(adminArticlePath(id), { method: "PATCH", body: { status }, signal });
+  return apiFetch(adminArticlePath(id), {
+    method: "PATCH",
+    body: { action: "withdraw", reason },
+    signal,
+  });
+}
+
+/** 取り下げずに、未解決の報告を「問題なし」として閉じる。 */
+export function resolveArticleReports(
+  id: string,
+  signal?: AbortSignal,
+): Promise<AdminArticleSummary> {
+  return apiFetch(adminArticlePath(id), { method: "PATCH", body: { action: "resolve" }, signal });
+}
+
+export function reportArticle(
+  id: string,
+  reason: string,
+  signal?: AbortSignal,
+): Promise<{ ok: true }> {
+  return apiFetch(`${articlePath(id)}/report`, { method: "POST", body: { reason }, signal });
 }
 
 export function deleteArticle(id: string, signal?: AbortSignal): Promise<void> {
   return apiFetch(adminArticlePath(id), { method: "DELETE", signal });
 }
 
-export function articleImportErrors(error: unknown): string[] {
+export function listMyArticles(signal?: AbortSignal): Promise<AuthorArticleSummary[]> {
+  return apiFetch(`${ARTICLES}/mine`, { signal });
+}
+
+export function listArticleAudienceGroups(signal?: AbortSignal): Promise<ArticleAudienceGroup[]> {
+  return apiFetch(`${ARTICLES}/audience-groups`, { signal });
+}
+
+export function createArticle(
+  request: ArticleCreateRequest,
+  signal?: AbortSignal,
+): Promise<{ id: string; revision: number }> {
+  return apiFetch(ARTICLES, { method: "POST", body: request, signal });
+}
+
+export function fetchArticleForEdit(id: string, signal?: AbortSignal): Promise<ArticleEditView> {
+  return apiFetch(`${articlePath(id)}/edit`, { signal });
+}
+
+export function saveArticle(
+  id: string,
+  request: ArticleSaveRequest,
+  signal?: AbortSignal,
+): Promise<ArticleSaveResult> {
+  return apiFetch(articlePath(id), { method: "PATCH", body: request, signal });
+}
+
+export function deleteMyArticle(id: string, signal?: AbortSignal): Promise<void> {
+  return apiFetch(articlePath(id), { method: "DELETE", signal });
+}
+
+export type ArticleSaveError = { kind: "conflict" } | { kind: "message"; message: string };
+
+/** 保存・作成の失敗を、画面の出し分け (409 は読み込み直し、それ以外はサーバーの文) にそろえる。 */
+export function articleSaveError(error: unknown): ArticleSaveError {
   if (error instanceof ApiClientError) {
-    const data = error.data;
-    if (data && typeof data === "object") {
-      if (error.status === 400 && "errors" in data && Array.isArray(data.errors)) {
-        const messages = data.errors.filter(
-          (message): message is string => typeof message === "string",
-        );
-        if (messages.length) return messages;
-      }
-      if ("error" in data && typeof data.error === "string") return [data.error];
+    if (error.status === 409) return { kind: "conflict" };
+    if (error.status === 400 || error.status === 403 || error.status === 429) {
+      return { kind: "message", message: error.message };
     }
   }
-  return ["記事を取り込めませんでした"];
+  return { kind: "message", message: "保存できませんでした" };
 }

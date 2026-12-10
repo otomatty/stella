@@ -848,6 +848,20 @@
       "when": 1795046400039,
       "tag": "0123_book_import_token",
       "breakpoints": true
+    },
+    {
+      "idx": 122,
+      "version": "6",
+      "when": 1795046400040,
+      "tag": "0124_article_audience",
+      "breakpoints": true
+    },
+    {
+      "idx": 123,
+      "version": "6",
+      "when": 1795046400041,
+      "tag": "0125_article_reports",
+      "breakpoints": true
     }
   ]
 }

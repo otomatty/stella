@@ -15,6 +15,7 @@ import {
   sections,
   stages,
 } from "../db/schema.js";
+import { readablePublishedArticle } from "./article-access.js";
 import type { Caller } from "./authz.js";
 
 /** 章・記事の JSON (`questions`) に、カードの `question_key` の問題が今もあるか。 */
@@ -26,7 +27,7 @@ function hasQuestionKey(questions: SQL | { getSQL(): SQL }) {
  * 出題できる本人のカード。出どころごとの条件は次のとおり。
  * - ステージ: 公開中のステージを受講中で、復習に対応する設問 (format 1 か `knowledge`)。
  * - 本: 本人の本で「復習に入れる」がオン、本人の `books_enabled` がオン、問題が章に今もある。
- * - 記事: 公開中で、問題が今もある。
+ * - 記事: 本人が読める公開中で、問題が今もある。
  *
  * 呼び出し元は続けて `.orderBy` / `.limit` / 集計を足せる。
  */
@@ -82,7 +83,7 @@ export function selectAccessibleCards<T extends SelectedFields>(
           ),
           and(
             isNotNull(reviewCards.articleId),
-            eq(articles.status, "published"),
+            readablePublishedArticle(caller.id),
             hasQuestionKey(articles.questions),
           ),
         ),

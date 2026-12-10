@@ -1,0 +1,37 @@
+{
+  "questions": [
+    {
+      "id": "q01",
+      "kind": "single",
+      "prompt": "開室中の風見図書室で、借りた本はどこに置きますか。",
+      "options": [
+        { "label": "青い棚", "correct": true },
+        { "label": "返却を記録した本が並ぶ緑の棚", "correct": false },
+        { "label": "入口の返却箱", "correct": false }
+      ],
+      "explanation": "開室中は、まだ返却を記録していない本を青い棚に置きます。緑の棚は記録済みの本、返却箱は閉室後に返す本の置き場所です。"
+    },
+    {
+      "id": "q02",
+      "kind": "multiple",
+      "prompt": "緑の棚に移った本について、当てはまるものをすべて選んでください。",
+      "options": [
+        { "label": "返却は記録済みである", "correct": true },
+        { "label": "手続きをせず家へ持ち帰れる", "correct": false },
+        { "label": "利用者が手に取れる", "correct": true }
+      ],
+      "explanation": "係は返却を記録してから本を緑の棚へ移します。利用者は本を手に取れますが、家へ持ち帰るには貸し出しの手続きが必要です。"
+    },
+    {
+      "id": "q03",
+      "kind": "single",
+      "prompt": "閉室後に返却箱へ入れた本は、いつ返却が記録されますか。",
+      "options": [
+        { "label": "入口の返却箱に本が入った時点", "correct": false },
+        { "label": "次の開室日", "correct": true },
+        { "label": "その日の閉室時間が終わる時点", "correct": false }
+      ],
+      "explanation": "返却箱を開けて返却を記録するのは、係が次に開室する日です。箱へ入れるだけでは記録は更新されません。"
+    }
+  ]
+}

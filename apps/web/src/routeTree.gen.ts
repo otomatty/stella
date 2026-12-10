@@ -43,7 +43,8 @@ import { Route as AppAdminEnrollmentsRouteImport } from './routes/_app/admin/enr
 import { Route as AppAdminIntegrationsRouteImport } from './routes/_app/admin/integrations'
 import { Route as AppAdminReportRouteImport } from './routes/_app/admin/report'
 import { Route as AppArticlesIndexRouteImport } from './routes/_app/articles.index'
-import { Route as AppArticlesArticleIdRouteImport } from './routes/_app/articles.$articleId'
+import { Route as AppArticlesMineRouteImport } from './routes/_app/articles.mine'
+import { Route as AppArticlesNewRouteImport } from './routes/_app/articles.new'
 import { Route as AppBooksIndexRouteImport } from './routes/_app/books.index'
 import { Route as AppCertificatesIndexRouteImport } from './routes/_app/certificates.index'
 import { Route as AppCertificatesCertIdRouteImport } from './routes/_app/certificates.$certId'
@@ -58,6 +59,8 @@ import { Route as AppAdminGroupsIndexRouteImport } from './routes/_app/admin/gro
 import { Route as AppAdminGroupsGroupIdRouteImport } from './routes/_app/admin/groups.$groupId'
 import { Route as AppAdminUsersIndexRouteImport } from './routes/_app/admin/users.index'
 import { Route as AppAdminUsersUserIdRouteImport } from './routes/_app/admin/users.$userId'
+import { Route as AppArticlesArticleIdIndexRouteImport } from './routes/_app/articles.$articleId.index'
+import { Route as AppArticlesArticleIdEditRouteImport } from './routes/_app/articles.$articleId.edit'
 import { Route as AppBooksBookIdIndexRouteImport } from './routes/_app/books.$bookId.index'
 import { Route as AppBooksBookIdChapterIdRouteImport } from './routes/_app/books.$bookId.$chapterId'
 import { Route as AppCoursesCourseIdIndexRouteImport } from './routes/_app/courses.$courseId.index'
@@ -235,9 +238,14 @@ const AppArticlesIndexRoute = AppArticlesIndexRouteImport.update({
   path: '/articles/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppArticlesArticleIdRoute = AppArticlesArticleIdRouteImport.update({
-  id: '/articles/$articleId',
-  path: '/articles/$articleId',
+const AppArticlesMineRoute = AppArticlesMineRouteImport.update({
+  id: '/articles/mine',
+  path: '/articles/mine',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppArticlesNewRoute = AppArticlesNewRouteImport.update({
+  id: '/articles/new',
+  path: '/articles/new',
   getParentRoute: () => AppRoute,
 } as any)
 const AppBooksIndexRoute = AppBooksIndexRouteImport.update({
@@ -311,6 +319,18 @@ const AppAdminUsersUserIdRoute = AppAdminUsersUserIdRouteImport.update({
   path: '/users/$userId',
   getParentRoute: () => AppAdminRoute,
 } as any)
+const AppArticlesArticleIdIndexRoute =
+  AppArticlesArticleIdIndexRouteImport.update({
+    id: '/articles/$articleId/',
+    path: '/articles/$articleId/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppArticlesArticleIdEditRoute =
+  AppArticlesArticleIdEditRouteImport.update({
+    id: '/articles/$articleId/edit',
+    path: '/articles/$articleId/edit',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppBooksBookIdIndexRoute = AppBooksBookIdIndexRouteImport.update({
   id: '/books/$bookId/',
   path: '/books/$bookId/',
@@ -382,7 +402,8 @@ export interface FileRoutesByFullPath {
   '/admin/enrollments': typeof AppAdminEnrollmentsRoute
   '/admin/integrations': typeof AppAdminIntegrationsRoute
   '/admin/report': typeof AppAdminReportRoute
-  '/articles/$articleId': typeof AppArticlesArticleIdRoute
+  '/articles/mine': typeof AppArticlesMineRoute
+  '/articles/new': typeof AppArticlesNewRoute
   '/certificates/$certId': typeof AppCertificatesCertIdRoute
   '/groups/$groupId': typeof AppGroupsGroupIdRoute
   '/library/$': typeof AppLibrarySplatRoute
@@ -397,9 +418,11 @@ export interface FileRoutesByFullPath {
   '/stages/': typeof AppStagesIndexRoute
   '/admin/groups/$groupId': typeof AppAdminGroupsGroupIdRoute
   '/admin/users/$userId': typeof AppAdminUsersUserIdRoute
+  '/articles/$articleId/edit': typeof AppArticlesArticleIdEditRoute
   '/books/$bookId/$chapterId': typeof AppBooksBookIdChapterIdRoute
   '/admin/groups/': typeof AppAdminGroupsIndexRoute
   '/admin/users/': typeof AppAdminUsersIndexRoute
+  '/articles/$articleId/': typeof AppArticlesArticleIdIndexRoute
   '/books/$bookId/': typeof AppBooksBookIdIndexRoute
   '/courses/$courseId/': typeof AppCoursesCourseIdIndexRoute
   '/stages/$stageId/': typeof AppStagesStageIdIndexRoute
@@ -438,7 +461,8 @@ export interface FileRoutesByTo {
   '/admin/enrollments': typeof AppAdminEnrollmentsRoute
   '/admin/integrations': typeof AppAdminIntegrationsRoute
   '/admin/report': typeof AppAdminReportRoute
-  '/articles/$articleId': typeof AppArticlesArticleIdRoute
+  '/articles/mine': typeof AppArticlesMineRoute
+  '/articles/new': typeof AppArticlesNewRoute
   '/certificates/$certId': typeof AppCertificatesCertIdRoute
   '/groups/$groupId': typeof AppGroupsGroupIdRoute
   '/library/$': typeof AppLibrarySplatRoute
@@ -453,9 +477,11 @@ export interface FileRoutesByTo {
   '/stages': typeof AppStagesIndexRoute
   '/admin/groups/$groupId': typeof AppAdminGroupsGroupIdRoute
   '/admin/users/$userId': typeof AppAdminUsersUserIdRoute
+  '/articles/$articleId/edit': typeof AppArticlesArticleIdEditRoute
   '/books/$bookId/$chapterId': typeof AppBooksBookIdChapterIdRoute
   '/admin/groups': typeof AppAdminGroupsIndexRoute
   '/admin/users': typeof AppAdminUsersIndexRoute
+  '/articles/$articleId': typeof AppArticlesArticleIdIndexRoute
   '/books/$bookId': typeof AppBooksBookIdIndexRoute
   '/courses/$courseId': typeof AppCoursesCourseIdIndexRoute
   '/stages/$stageId': typeof AppStagesStageIdIndexRoute
@@ -497,7 +523,8 @@ export interface FileRoutesById {
   '/_app/admin/enrollments': typeof AppAdminEnrollmentsRoute
   '/_app/admin/integrations': typeof AppAdminIntegrationsRoute
   '/_app/admin/report': typeof AppAdminReportRoute
-  '/_app/articles/$articleId': typeof AppArticlesArticleIdRoute
+  '/_app/articles/mine': typeof AppArticlesMineRoute
+  '/_app/articles/new': typeof AppArticlesNewRoute
   '/_app/certificates/$certId': typeof AppCertificatesCertIdRoute
   '/_app/groups/$groupId': typeof AppGroupsGroupIdRoute
   '/_app/library/$': typeof AppLibrarySplatRoute
@@ -512,9 +539,11 @@ export interface FileRoutesById {
   '/_app/stages/': typeof AppStagesIndexRoute
   '/_app/admin/groups/$groupId': typeof AppAdminGroupsGroupIdRoute
   '/_app/admin/users/$userId': typeof AppAdminUsersUserIdRoute
+  '/_app/articles/$articleId/edit': typeof AppArticlesArticleIdEditRoute
   '/_app/books/$bookId/$chapterId': typeof AppBooksBookIdChapterIdRoute
   '/_app/admin/groups/': typeof AppAdminGroupsIndexRoute
   '/_app/admin/users/': typeof AppAdminUsersIndexRoute
+  '/_app/articles/$articleId/': typeof AppArticlesArticleIdIndexRoute
   '/_app/books/$bookId/': typeof AppBooksBookIdIndexRoute
   '/_app/courses/$courseId/': typeof AppCoursesCourseIdIndexRoute
   '/_app/stages/$stageId/': typeof AppStagesStageIdIndexRoute
@@ -556,7 +585,8 @@ export interface FileRouteTypes {
     | '/admin/enrollments'
     | '/admin/integrations'
     | '/admin/report'
-    | '/articles/$articleId'
+    | '/articles/mine'
+    | '/articles/new'
     | '/certificates/$certId'
     | '/groups/$groupId'
     | '/library/$'
@@ -571,9 +601,11 @@ export interface FileRouteTypes {
     | '/stages/'
     | '/admin/groups/$groupId'
     | '/admin/users/$userId'
+    | '/articles/$articleId/edit'
     | '/books/$bookId/$chapterId'
     | '/admin/groups/'
     | '/admin/users/'
+    | '/articles/$articleId/'
     | '/books/$bookId/'
     | '/courses/$courseId/'
     | '/stages/$stageId/'
@@ -612,7 +644,8 @@ export interface FileRouteTypes {
     | '/admin/enrollments'
     | '/admin/integrations'
     | '/admin/report'
-    | '/articles/$articleId'
+    | '/articles/mine'
+    | '/articles/new'
     | '/certificates/$certId'
     | '/groups/$groupId'
     | '/library/$'
@@ -627,9 +660,11 @@ export interface FileRouteTypes {
     | '/stages'
     | '/admin/groups/$groupId'
     | '/admin/users/$userId'
+    | '/articles/$articleId/edit'
     | '/books/$bookId/$chapterId'
     | '/admin/groups'
     | '/admin/users'
+    | '/articles/$articleId'
     | '/books/$bookId'
     | '/courses/$courseId'
     | '/stages/$stageId'
@@ -670,7 +705,8 @@ export interface FileRouteTypes {
     | '/_app/admin/enrollments'
     | '/_app/admin/integrations'
     | '/_app/admin/report'
-    | '/_app/articles/$articleId'
+    | '/_app/articles/mine'
+    | '/_app/articles/new'
     | '/_app/certificates/$certId'
     | '/_app/groups/$groupId'
     | '/_app/library/$'
@@ -685,9 +721,11 @@ export interface FileRouteTypes {
     | '/_app/stages/'
     | '/_app/admin/groups/$groupId'
     | '/_app/admin/users/$userId'
+    | '/_app/articles/$articleId/edit'
     | '/_app/books/$bookId/$chapterId'
     | '/_app/admin/groups/'
     | '/_app/admin/users/'
+    | '/_app/articles/$articleId/'
     | '/_app/books/$bookId/'
     | '/_app/courses/$courseId/'
     | '/_app/stages/$stageId/'
@@ -945,11 +983,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppArticlesIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/articles/$articleId': {
-      id: '/_app/articles/$articleId'
-      path: '/articles/$articleId'
-      fullPath: '/articles/$articleId'
-      preLoaderRoute: typeof AppArticlesArticleIdRouteImport
+    '/_app/articles/mine': {
+      id: '/_app/articles/mine'
+      path: '/articles/mine'
+      fullPath: '/articles/mine'
+      preLoaderRoute: typeof AppArticlesMineRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/articles/new': {
+      id: '/_app/articles/new'
+      path: '/articles/new'
+      fullPath: '/articles/new'
+      preLoaderRoute: typeof AppArticlesNewRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/books/': {
@@ -1049,6 +1094,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/users/$userId'
       preLoaderRoute: typeof AppAdminUsersUserIdRouteImport
       parentRoute: typeof AppAdminRoute
+    }
+    '/_app/articles/$articleId/': {
+      id: '/_app/articles/$articleId/'
+      path: '/articles/$articleId'
+      fullPath: '/articles/$articleId/'
+      preLoaderRoute: typeof AppArticlesArticleIdIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/articles/$articleId/edit': {
+      id: '/_app/articles/$articleId/edit'
+      path: '/articles/$articleId/edit'
+      fullPath: '/articles/$articleId/edit'
+      preLoaderRoute: typeof AppArticlesArticleIdEditRouteImport
+      parentRoute: typeof AppRoute
     }
     '/_app/books/$bookId/': {
       id: '/_app/books/$bookId/'
@@ -1167,7 +1226,8 @@ interface AppRouteChildren {
   AppTrainingRoute: typeof AppTrainingRoute
   AppUsersRoute: typeof AppUsersRoute
   AppIndexRoute: typeof AppIndexRoute
-  AppArticlesArticleIdRoute: typeof AppArticlesArticleIdRoute
+  AppArticlesMineRoute: typeof AppArticlesMineRoute
+  AppArticlesNewRoute: typeof AppArticlesNewRoute
   AppCertificatesCertIdRoute: typeof AppCertificatesCertIdRoute
   AppGroupsGroupIdRoute: typeof AppGroupsGroupIdRoute
   AppReviewsSubmissionIdRoute: typeof AppReviewsSubmissionIdRoute
@@ -1178,7 +1238,9 @@ interface AppRouteChildren {
   AppCoursesIndexRoute: typeof AppCoursesIndexRoute
   AppGroupsIndexRoute: typeof AppGroupsIndexRoute
   AppStagesIndexRoute: typeof AppStagesIndexRoute
+  AppArticlesArticleIdEditRoute: typeof AppArticlesArticleIdEditRoute
   AppBooksBookIdChapterIdRoute: typeof AppBooksBookIdChapterIdRoute
+  AppArticlesArticleIdIndexRoute: typeof AppArticlesArticleIdIndexRoute
   AppBooksBookIdIndexRoute: typeof AppBooksBookIdIndexRoute
   AppCoursesCourseIdIndexRoute: typeof AppCoursesCourseIdIndexRoute
   AppStagesStageIdIndexRoute: typeof AppStagesStageIdIndexRoute
@@ -1208,7 +1270,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppTrainingRoute: AppTrainingRoute,
   AppUsersRoute: AppUsersRoute,
   AppIndexRoute: AppIndexRoute,
-  AppArticlesArticleIdRoute: AppArticlesArticleIdRoute,
+  AppArticlesMineRoute: AppArticlesMineRoute,
+  AppArticlesNewRoute: AppArticlesNewRoute,
   AppCertificatesCertIdRoute: AppCertificatesCertIdRoute,
   AppGroupsGroupIdRoute: AppGroupsGroupIdRoute,
   AppReviewsSubmissionIdRoute: AppReviewsSubmissionIdRoute,
@@ -1219,7 +1282,9 @@ const AppRouteChildren: AppRouteChildren = {
   AppCoursesIndexRoute: AppCoursesIndexRoute,
   AppGroupsIndexRoute: AppGroupsIndexRoute,
   AppStagesIndexRoute: AppStagesIndexRoute,
+  AppArticlesArticleIdEditRoute: AppArticlesArticleIdEditRoute,
   AppBooksBookIdChapterIdRoute: AppBooksBookIdChapterIdRoute,
+  AppArticlesArticleIdIndexRoute: AppArticlesArticleIdIndexRoute,
   AppBooksBookIdIndexRoute: AppBooksBookIdIndexRoute,
   AppCoursesCourseIdIndexRoute: AppCoursesCourseIdIndexRoute,
   AppStagesStageIdIndexRoute: AppStagesStageIdIndexRoute,

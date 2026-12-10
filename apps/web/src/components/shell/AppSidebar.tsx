@@ -94,6 +94,7 @@ export const AppSidebar = ({
               (link) => {
                 const count = counts?.[link.id];
                 const showBadge = typeof count === "number" && count > 0;
+                const badgeLabel = typeof count === "number" && count >= 100 ? "99+" : count;
                 const Icon = link.icon;
                 return (
                   <SidebarMenuItem key={link.id}>
@@ -107,7 +108,7 @@ export const AppSidebar = ({
                       <Icon size={15} />
                       <span className="flex-1 truncate">{link.label}</span>
                     </SidebarMenuButton>
-                    {showBadge ? <SidebarMenuBadge>{count}</SidebarMenuBadge> : null}
+                    {showBadge ? <SidebarMenuBadge>{badgeLabel}</SidebarMenuBadge> : null}
                   </SidebarMenuItem>
                 );
               },

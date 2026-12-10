@@ -59,6 +59,7 @@ function groupSummaries(db: Db, filter?: SQL) {
       stageCount: sql<number>`(select count(*) from ${groupStages} where ${groupStages.groupId} = ${groups.id})`,
       shareProgress: groups.shareProgress,
       shareActivity: groups.shareActivity,
+      allowArticles: groups.allowArticles,
       updatedAt: groups.updatedAt,
     })
     .from(groups)
@@ -85,6 +86,12 @@ async function readBody(c: Context<AdminGroupsEnv>) {
   if (!body || typeof body !== "object" || Array.isArray(body))
     throw new ApiError("変更内容はオブジェクトで指定してください", 400);
   return body;
+}
+
+function readOptionalBoolean(value: unknown, label: string): boolean | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== "boolean") throw new ApiError(`${label} は真偽値で指定してください`, 400);
+  return value;
 }
 
 function readName(value: unknown, limit: number, label: string) {
@@ -146,6 +153,7 @@ adminGroupsRoute.post(ROOT, async (c) => {
         stageCount: 0,
         shareProgress: saved.shareProgress,
         shareActivity: saved.shareActivity,
+        allowArticles: saved.allowArticles,
         updatedAt: saved.updatedAt,
       },
     },
@@ -200,30 +208,43 @@ adminGroupsRoute.get(`${ROOT}/:id`, async (c) => {
 adminGroupsRoute.patch(`${ROOT}/:id`, async (c) => {
   const db = c.get("db");
   const group = await requireGroup(db, c.req.param("id"));
-  const { name, shareProgress, shareActivity } = await readBody(c);
+  const { name, shareProgress, shareActivity, allowArticles } = await readBody(c);
+  // 名前の変更だけ、管理者作成のグループに限る。公開設定は連携のグループでも変える。
   if (name !== undefined) requireAdminOwnedGroup(group);
-  if (shareProgress !== undefined && typeof shareProgress !== "boolean")
-    throw new ApiError("shareProgress は真偽値で指定してください", 400);
-  if (shareActivity !== undefined && typeof shareActivity !== "boolean")
-    throw new ApiError("shareActivity は真偽値で指定してください", 400);
+  const progress = readOptionalBoolean(shareProgress, "shareProgress");
+  const activity = readOptionalBoolean(shareActivity, "shareActivity");
+  const articles = readOptionalBoolean(allowArticles, "allowArticles");
   if (name !== undefined) {
     await createOrRenameGroup(db, {
       id: group.id,
       name: readName(name, 200, "グループ名"),
-      shareProgress,
-      shareActivity,
+      shareProgress: progress,
+      shareActivity: activity,
+      allowArticles: articles,
     });
-  } else if (shareProgress !== undefined) {
-    await createOrRenameGroup(db, { id: group.id, shareProgress, shareActivity });
-  } else if (shareActivity !== undefined) {
-    await createOrRenameGroup(db, { id: group.id, shareActivity });
+  } else if (progress !== undefined) {
+    await createOrRenameGroup(db, {
+      id: group.id,
+      shareProgress: progress,
+      shareActivity: activity,
+      allowArticles: articles,
+    });
+  } else if (activity !== undefined) {
+    await createOrRenameGroup(db, {
+      id: group.id,
+      shareActivity: activity,
+      allowArticles: articles,
+    });
+  } else if (articles !== undefined) {
+    await createOrRenameGroup(db, { id: group.id, allowArticles: articles });
   } else {
     throw new ApiError("変更内容を指定してください", 400);
   }
   await auditGroup(c, "group_update", group.id, {
     renamed: name !== undefined,
-    shareProgress,
-    shareActivity,
+    shareProgress: progress,
+    shareActivity: activity,
+    allowArticles: articles,
   });
   return c.json({ ok: true });
 });

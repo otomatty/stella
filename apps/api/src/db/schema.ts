@@ -21,7 +21,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 import type { AnySQLiteColumn } from "drizzle-orm/sqlite-core";
-import type { ArticleStatus } from "@stella/shared/articles/article-api";
+import type { ArticleAudience, ArticleStatus } from "@stella/shared/articles/article-api";
 import type { BookQuestion } from "@stella/shared/books/book-package";
 import type { VideoScene } from "@stella/shared/lessons/comments";
 import { LEGACY_TENANT_ID } from "@stella/shared/legacy-tenant";
@@ -2122,6 +2122,7 @@ export const APP_TABLES = [
   "articles",
   "article_progress",
   "article_quiz_attempts",
+  "article_reports",
   "review_cards",
   "review_logs",
   "enrollments",
@@ -2159,6 +2160,8 @@ export const groups = sqliteTable(
     externalKey: text("external_key"),
     shareProgress: integer("share_progress", { mode: "boolean" }).notNull().default(false),
     shareActivity: integer("share_activity", { mode: "boolean" }).notNull().default(false),
+    /** 記事の公開範囲に使えるか。migration 0124 で追加。既定はオフ。 */
+    allowArticles: integer("allow_articles", { mode: "boolean" }).notNull().default(false),
     createdBy: text("created_by").references(() => profiles.id, { onDelete: "set null" }),
     name: text("name").notNull(),
     createdAt: tsNow("created_at"),
@@ -2176,6 +2179,7 @@ export const groups = sqliteTable(
     ),
     check("groups_share_progress_check", sql`${t.shareProgress} IN (0, 1)`),
     check("groups_share_activity_check", sql`${t.shareActivity} IN (0, 1)`),
+    check("groups_allow_articles_check", sql`${t.allowArticles} IN (0, 1)`),
   ],
 );
 export const groupMembers = sqliteTable(
@@ -2532,10 +2536,40 @@ export const articles = sqliteTable(
     createdBy: text("created_by").references(() => profiles.id, { onDelete: "set null" }),
     createdAt: tsNow("created_at"),
     updatedAt: tsNowUpd("updated_at"),
+    /** 作者。migration 0124 で追加。既存行は created_by を写す。削除すると記事も消える。 */
+    authorId: text("author_id").references(() => profiles.id, { onDelete: "cascade" }),
+    audience: text("audience").$type<ArticleAudience>().notNull().default("app"),
+    withdrawnBy: text("withdrawn_by").references(() => profiles.id, { onDelete: "set null" }),
+    withdrawReason: text("withdraw_reason"),
+    /** 「本文は自分の言葉で書きました」を確認した日時 (ミリ秒)。 */
+    ownWordsConfirmedAt: ts("own_words_confirmed_at"),
   },
   (t) => [
     index("articles_status_published_idx").on(t.status, t.publishedAt),
+    index("articles_author_idx").on(t.authorId),
     check("articles_status_check", sql`${t.status} in ('draft', 'published', 'withdrawn')`),
+    check("articles_audience_check", sql`${t.audience} in ('app', 'groups')`),
+    check(
+      "articles_withdraw_reason_check",
+      sql`${t.withdrawReason} is null or length(${t.withdrawReason}) <= 500`,
+    ),
+  ],
+);
+
+/** グループ公開の記事が、どのグループのメンバーに見えるか。 */
+export const articleGroups = sqliteTable(
+  "article_groups",
+  {
+    articleId: text("article_id")
+      .notNull()
+      .references(() => articles.id, { onDelete: "cascade" }),
+    groupId: text("group_id")
+      .notNull()
+      .references(() => groups.id, { onDelete: "cascade" }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.articleId, t.groupId] }),
+    index("article_groups_group_idx").on(t.groupId),
   ],
 );
 
@@ -2579,5 +2613,27 @@ export const articleQuizAttempts = sqliteTable(
     index("article_quiz_attempts_user_idx").on(t.userId, t.submittedAt),
     index("article_quiz_attempts_article_idx").on(t.articleId),
     check("article_quiz_attempts_passed_check", sql`${t.passed} in (0, 1)`),
+  ],
+);
+
+/** 記事の報告 (migration 0125)。1 人が同じ記事に送れるのは 1 回。解決済みも残す。 */
+export const articleReports = sqliteTable(
+  "article_reports",
+  {
+    articleId: text("article_id")
+      .notNull()
+      .references(() => articles.id, { onDelete: "cascade" }),
+    reporterId: text("reporter_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    reason: text("reason").notNull(),
+    resolvedAt: ts("resolved_at"),
+    createdAt: tsNow("created_at"),
+  },
+  (t) => [
+    primaryKey({ columns: [t.articleId, t.reporterId] }),
+    index("article_reports_reporter_idx").on(t.reporterId),
+    index("article_reports_open_idx").on(t.resolvedAt, t.articleId),
+    check("article_reports_reason_check", sql`length(${t.reason}) between 1 and 500`),
   ],
 );
