@@ -130,6 +130,7 @@ function EditorForm({
     withdrawReason: view?.withdrawReason ?? null,
   });
   const [busy, setBusy] = useState(false);
+  const [creating, setCreating] = useState(false);
   const [conflict, setConflict] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialogs>(null);
@@ -184,6 +185,7 @@ function EditorForm({
   async function submit(status?: ArticleStatus) {
     if (busy) return;
     setBusy(true);
+    if (id === null) setCreating(true);
     setConflict(false);
     setMessage(null);
     const content = editorContent(state);
@@ -245,6 +247,8 @@ function EditorForm({
       else setMessage(failure.message);
     } finally {
       setBusy(false);
+      // 作成済みなら編集画面へ移るまで入力を止めたままにする。
+      if (!created) setCreating(false);
     }
   }
 
@@ -360,7 +364,7 @@ function EditorForm({
         ))}
       </div>
 
-      <fieldset disabled={busy && id === null} className="contents">
+      <fieldset disabled={creating} className="contents">
         <div className="grid gap-5 lg:grid-cols-2">
           <div className={tab === "edit" ? "space-y-4" : "hidden space-y-4 lg:block"}>
             <Field
