@@ -386,11 +386,13 @@
         "rows": [
           {
             "call": "describeLoan(returned)",
-            "result": "\"海の図鑑は12月5日に返却済みです\""
+            "result": "返却済みの文",
+            "note": "\"海の図鑑は12月5日に返却済みです\""
           },
           {
             "call": "describeLoan(pending)",
-            "result": "\"海の図鑑は貸出中です\""
+            "result": "貸出中の文",
+            "note": "\"海の図鑑は貸出中です\""
           }
         ]
       },
