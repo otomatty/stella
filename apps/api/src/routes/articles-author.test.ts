@@ -199,6 +199,30 @@ describe("作者の記事 API", () => {
     expect(count("articles WHERE status = 'published'")).toBe(1);
   });
 
+  it("取り下げた管理者が消えても、理由が残る限り作者は再公開できない", async () => {
+    const { id } = await create();
+    await publish(id, 1);
+    database.sqlite
+      .prepare(
+        "UPDATE articles SET status = 'withdrawn', withdrawn_by = NULL, withdraw_reason = '理由' WHERE id = ?",
+      )
+      .run(id);
+    expect((await publish(id, 1)).status).toBe(403);
+    const [mine] = await json<AuthorArticleSummary[]>(await send(`${ROOT}/mine`));
+    expect(mine).toMatchObject({ withdrawnByAdmin: true });
+  });
+
+  it("作者自身の取り下げ (withdrawnBy・理由とも null) は再公開できる", async () => {
+    const { id } = await create();
+    await publish(id, 1);
+    database.sqlite
+      .prepare(
+        "UPDATE articles SET status = 'withdrawn', withdrawn_by = NULL, withdraw_reason = NULL WHERE id = ?",
+      )
+      .run(id);
+    expect((await publish(id, 1)).status).toBe(200);
+  });
+
   it("管理者が取り下げた記事は作者が再公開できない", async () => {
     const { id } = await create();
     await publish(id, 1);
@@ -261,8 +285,27 @@ describe("作者の記事 API", () => {
     expect((await publish(none.id, 1)).status).toBe(400);
     const app = await send(`${ROOT}/${id}`, "PATCH", { revision: 2, audience: "app" });
     expect(app.status).toBe(200);
+    // 公開範囲だけの変更でも版が上がり、古い版からの保存は 409。
+    expect(await json(app)).toMatchObject({ id, revision: 3 });
+    const stale = await send(`${ROOT}/${id}`, "PATCH", {
+      revision: 2,
+      content: { ...publishable, title: "古い版" },
+    });
+    expect(stale.status).toBe(409);
     expect(count(`article_groups WHERE article_id = '${id}'`)).toBe(0);
     expect(await readable("reader")).toBe(1);
+  });
+
+  it("上限を超える作成は 429 で、記事もグループの行も残さない", async () => {
+    for (let i = 0; i < 20; i++) await create({ title: `下書き ${i}` });
+    const over = await send(ROOT, "POST", {
+      content: publishable,
+      audience: "groups",
+      groupIds: ["open"],
+    });
+    expect(over.status).toBe(429);
+    expect(count("articles")).toBe(20);
+    expect(count("article_groups")).toBe(0);
   });
 
   it("上限: 下書き 21 本目と、その日 6 本目の公開は 429", async () => {

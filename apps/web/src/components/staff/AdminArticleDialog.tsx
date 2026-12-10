@@ -3,7 +3,7 @@ import {
   type AdminArticleSummary,
   ARTICLE_REPORT_REASON_MAX,
 } from "@stella/shared/articles/article-api";
-import { useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 import { ExplanationMarkdown } from "@/components/learner/ExplanationMarkdown";
 import { InlineMarkdown } from "@/components/learner/InlineMarkdown";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +28,7 @@ export function AdminArticleDialog({
   onChanged,
   onDelete,
   onOpenAsLearner,
+  returnFocusRef,
 }: {
   article: AdminArticleSummary | null;
   onClose: () => void;
@@ -35,6 +36,8 @@ export function AdminArticleDialog({
   onChanged: (message: string) => void;
   onDelete: (article: AdminArticleSummary) => void;
   onOpenAsLearner: (id: string) => void;
+  /** 閉じたときにフォーカスを戻す、一覧の記事名のボタン。 */
+  returnFocusRef?: RefObject<HTMLElement | null>;
 }) {
   const [detail, setDetail] = useState<AdminArticleDetail | null>(null);
   const [failed, setFailed] = useState(false);
@@ -101,9 +104,17 @@ export function AdminArticleDialog({
         if (!open && !pending) onClose();
       }}
     >
-      <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
+      <DialogContent
+        className="max-h-[90vh] max-w-3xl overflow-y-auto"
+        onCloseAutoFocus={(event) => {
+          const target = returnFocusRef?.current;
+          if (!target?.isConnected) return;
+          event.preventDefault();
+          target.focus();
+        }}
+      >
         <DialogHeader>
-          <DialogTitle className="break-words">{article?.title}</DialogTitle>
+          <DialogTitle className="break-words">{detail?.title ?? article?.title}</DialogTitle>
           <DialogDescription>管理者は、状態と公開範囲を問わず記事を読めます。</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 px-6 break-words">

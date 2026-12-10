@@ -196,7 +196,7 @@ describe("管理者の記事 API", () => {
     const row = await json<AdminArticleSummary>(
       await send(path, "PATCH", { action: "withdraw", reason: " 個人情報を含むため " }),
     );
-    expect(row).toMatchObject({ status: "withdrawn", openReports: 0 });
+    expect(row).toMatchObject({ status: "withdrawn", openReports: 0, revision: 2 });
     expect(
       database.sqlite
         .prepare("SELECT status, withdrawn_by, withdraw_reason FROM articles WHERE id = ?")
@@ -219,11 +219,21 @@ describe("管理者の記事 API", () => {
     expect(audit.map((entry) => entry.action)).toEqual(["article_withdraw"]);
     expect(audit[0]?.metadata).not.toContain("個人情報");
     expect(JSON.parse(audit[0]?.metadata ?? "{}")).toEqual({ reasonLength: 9 });
-    // 作者は管理者が取り下げた記事を再公開できない。
+    // 作者の古い画面 (版 1) は 409。読み込み直した版 2 でも再公開は 403。
+    expect(
+      (
+        await send(
+          `/api/articles/${id}`,
+          "PATCH",
+          { revision: 1, status: "published", ownWords: true },
+          "student",
+        )
+      ).status,
+    ).toBe(409);
     const response = await send(
       `/api/articles/${id}`,
       "PATCH",
-      { revision: 1, status: "published", ownWords: true },
+      { revision: 2, status: "published", ownWords: true },
       "student",
     );
     expect(response.status).toBe(403);
@@ -279,9 +289,9 @@ describe("管理者の記事 API", () => {
     ).toBe(false);
     expect((await send(path, "POST", { reason: "500" }, "r2")).status).toBe(201);
     expect((await send(path, "POST", { reason: "あ".repeat(500) }, "admin")).status).toBe(201);
-    // 取り下げた記事は読めないので 404。
+    // 取り下げた記事は読めないので、作者ではない読者の報告も 404。
     database.sqlite.prepare("UPDATE articles SET status = 'withdrawn' WHERE id = ?").run(id);
-    expect((await send(path, "POST", { reason: "誤り" }, "student")).status).toBe(404);
+    expect((await send(path, "POST", { reason: "誤り" }, "r1")).status).toBe(404);
   });
 
   it("report-count は未解決の報告のある記事の数を返す", async () => {
@@ -312,7 +322,13 @@ describe("管理者の記事 API", () => {
 
   it("記事の公開では通知を作らない", async () => {
     const { id } = createArticle();
-    publish(id);
+    const published = await send(
+      `/api/articles/${id}`,
+      "PATCH",
+      { revision: 1, status: "published", ownWords: true },
+      "student",
+    );
+    expect(published.status).toBe(200);
     expect(
       database.sqlite
         .prepare("SELECT id FROM notifications WHERE type = 'article_published'")

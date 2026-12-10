@@ -2,6 +2,7 @@ import type { ArticleView } from "@stella/shared/articles/article-api";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArticleReport } from "@/components/learner/articles/ArticleReport";
+import { ARTICLE_OPENED } from "@/hooks/useArticleUnreadCount";
 import { ArticleQuiz } from "@/components/learner/articles/ArticleQuiz";
 import { ExplanationMarkdown } from "@/components/learner/ExplanationMarkdown";
 import { InlineMarkdown } from "@/components/learner/InlineMarkdown";
@@ -32,7 +33,10 @@ function Article({ articleId }: { articleId: string }) {
     const controller = new AbortController();
     void fetchArticle(articleId, controller.signal).then(
       (article) => {
-        if (!controller.signal.aborted) setView(article);
+        if (controller.signal.aborted) return;
+        setView(article);
+        // 取得で閲覧が記録されるので、サイドバーの未読の数を取り直す。
+        window.dispatchEvent(new Event(ARTICLE_OPENED));
       },
       (error) => {
         if (controller.signal.aborted) return;
@@ -99,7 +103,7 @@ function Article({ articleId }: { articleId: string }) {
               </ul>
             )}
           </header>
-          {quiz ? (
+          {quiz && view.questions.length > 0 ? (
             <ArticleQuiz view={view} onReload={openAgain} onMissing={() => setError("missing")} />
           ) : (
             <>
@@ -114,9 +118,13 @@ function Article({ articleId }: { articleId: string }) {
                 </ul>
               </section>
               <ExplanationMarkdown bookContent>{view.body}</ExplanationMarkdown>
-              <Button variant="primary" onClick={() => setQuiz(true)}>
-                クイズに進む
-              </Button>
+              {view.questions.length > 0 ? (
+                <Button variant="primary" onClick={() => setQuiz(true)}>
+                  クイズに進む
+                </Button>
+              ) : (
+                <p className="text-sm text-ink-3">問題はまだありません</p>
+              )}
             </>
           )}
           {!view.isAuthor && view.status === "published" && (

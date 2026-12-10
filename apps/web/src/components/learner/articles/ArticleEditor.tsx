@@ -138,6 +138,13 @@ function EditorForm({
 
   const saved = useRef(editorSnapshot(state));
   const bypass = useRef(false);
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
   const dirty = editorSnapshot(state) !== saved.current;
   const dirtyRef = useRef(dirty);
   dirtyRef.current = dirty;
@@ -160,9 +167,12 @@ function EditorForm({
 
   function patch(update: Partial<EditorState>) {
     setState((previous) => ({ ...previous, ...update }));
+    // 前回の保存エラーは、入力を変えたら消す (版の衝突は読み込み直すまで残す)。
+    setMessage(null);
   }
 
   function goToEdit(articleIdToOpen: string) {
+    if (!mountedRef.current) return;
     bypass.current = true;
     void navigate({
       to: "/articles/$articleId/edit",
@@ -182,6 +192,7 @@ function EditorForm({
     let currentId = id;
     let revision = meta.revision;
     let created = false;
+    const withdrawOnly = status === "withdrawn" && currentId !== null;
     try {
       if (!currentId) {
         const result = await createArticle({ content, ...audience });
@@ -194,17 +205,23 @@ function EditorForm({
       }
       let nextStatus = meta.status;
       if (!created || status) {
-        const result = await saveArticle(currentId, {
-          revision,
-          content,
-          ...audience,
-          ...(status ? { status } : {}),
-          ...(status === "published" ? { ownWords: true } : {}),
-        });
+        // 取り下げは状態だけを送る。編集中の内容は保存しない。
+        const result = await saveArticle(
+          currentId,
+          withdrawOnly
+            ? { revision, status }
+            : {
+                revision,
+                content,
+                ...audience,
+                ...(status ? { status } : {}),
+                ...(status === "published" ? { ownWords: true } : {}),
+              },
+        );
         revision = result.revision;
         nextStatus = result.status;
       }
-      saved.current = snapshot;
+      if (!withdrawOnly) saved.current = snapshot;
       setMeta((previous) => ({ ...previous, revision, status: nextStatus }));
       setDialog(null);
       toast.success(
@@ -343,200 +360,207 @@ function EditorForm({
         ))}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <div className={tab === "edit" ? "space-y-4" : "hidden space-y-4 lg:block"}>
-          <Field
-            id={`${uid}-title`}
-            label="題"
-            count={state.title.length}
-            max={limits.maxTitleLength}
-          >
-            <Input
+      <fieldset disabled={busy && id === null} className="contents">
+        <div className="grid gap-5 lg:grid-cols-2">
+          <div className={tab === "edit" ? "space-y-4" : "hidden space-y-4 lg:block"}>
+            <Field
               id={`${uid}-title`}
-              value={state.title}
-              onChange={(event) => patch({ title: event.target.value })}
-            />
-          </Field>
-          <Field
-            id={`${uid}-summary`}
-            label="要約"
-            count={state.summary.length}
-            max={limits.maxSummaryLength}
-          >
-            <Textarea
+              label="題"
+              count={state.title.length}
+              max={limits.maxTitleLength}
+            >
+              <Input
+                id={`${uid}-title`}
+                value={state.title}
+                onChange={(event) => patch({ title: event.target.value })}
+              />
+            </Field>
+            <Field
               id={`${uid}-summary`}
-              value={state.summary}
-              onChange={(event) => patch({ summary: event.target.value })}
-            />
-          </Field>
-          <fieldset className="space-y-2">
-            <legend className="mb-1.5 text-xs font-medium text-ink-2">
-              要点 ({limits.minKeyPoints}〜{limits.maxKeyPoints} 個)
-            </legend>
-            {state.keyPoints.map((point, i) => (
-              // 要点には ID が無く、順番が識別子。
-              // biome-ignore lint/suspicious/noArrayIndexKey: 並べ替えのない順序つきの欄。
-              <div key={i} className="flex items-center gap-2">
-                <Input
-                  value={point}
-                  aria-label={`要点 ${i + 1}`}
-                  onChange={(event) =>
+              label="要約"
+              count={state.summary.length}
+              max={limits.maxSummaryLength}
+            >
+              <Textarea
+                id={`${uid}-summary`}
+                value={state.summary}
+                onChange={(event) => patch({ summary: event.target.value })}
+              />
+            </Field>
+            <fieldset className="space-y-2">
+              <legend className="mb-1.5 text-xs font-medium text-ink-2">
+                要点 ({limits.minKeyPoints}〜{limits.maxKeyPoints} 個)
+              </legend>
+              {state.keyPoints.map((point, i) => (
+                // 要点には ID が無く、順番が識別子。
+                // biome-ignore lint/suspicious/noArrayIndexKey: 並べ替えのない順序つきの欄。
+                <div key={i} className="flex items-center gap-2">
+                  <Input
+                    value={point}
+                    aria-label={`要点 ${i + 1}`}
+                    onChange={(event) =>
+                      patch({
+                        keyPoints: state.keyPoints.map((value, at) =>
+                          at === i ? event.target.value : value,
+                        ),
+                      })
+                    }
+                  />
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={state.keyPoints.length <= limits.minKeyPoints}
+                    aria-label={`要点 ${i + 1} を消す`}
+                    onClick={() =>
+                      patch({ keyPoints: state.keyPoints.filter((_, at) => at !== i) })
+                    }
+                  >
+                    消す
+                  </Button>
+                </div>
+              ))}
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={state.keyPoints.length >= limits.maxKeyPoints}
+                onClick={() => patch({ keyPoints: [...state.keyPoints, ""] })}
+              >
+                要点を足す
+              </Button>
+            </fieldset>
+            <Field
+              id={`${uid}-body`}
+              label="本文 (Markdown)"
+              count={state.body.length}
+              max={limits.maxBodyLength}
+            >
+              <Textarea
+                id={`${uid}-body`}
+                className="min-h-80 font-mono"
+                value={state.body}
+                onChange={(event) => patch({ body: event.target.value })}
+              />
+            </Field>
+            {issues.markers > 0 && (
+              <p role="status" className="text-sm text-warning">
+                「〔ここに書く〕」があと {issues.markers}{" "}
+                か所残っています。残っていると公開できません。
+              </p>
+            )}
+            <div>
+              <label
+                htmlFor={`${uid}-tags`}
+                className="mb-1.5 block text-xs font-medium text-ink-2"
+              >
+                タグ (コンマ区切り、{limits.maxTags} 個まで。今 {tagCount} 個)
+              </label>
+              <Input
+                id={`${uid}-tags`}
+                value={state.tagsText}
+                onChange={(event) => patch({ tagsText: event.target.value })}
+              />
+            </div>
+          </div>
+          <div className={tab === "preview" ? "" : "hidden lg:block"}>{preview}</div>
+        </div>
+
+        <section className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold">
+              問題 ({state.questions.length} 問。公開には {limits.minQuestions}〜
+              {limits.maxQuestions} 問)
+            </h2>
+            <div className="flex gap-2">
+              <Button size="sm" variant="outline" onClick={() => setDialog("paste")}>
+                問題を貼り付ける
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={state.questions.length >= limits.maxQuestions}
+                onClick={() =>
+                  patch({ questions: [...state.questions, newQuestion(state.questions)] })
+                }
+              >
+                問題を足す
+              </Button>
+            </div>
+          </div>
+          {state.questions.length === 0 ? (
+            <p className="text-sm text-ink-3">まだ問題がありません</p>
+          ) : (
+            <ol className="space-y-3">
+              {state.questions.map((question, index) => (
+                <ArticleQuestionCard
+                  key={question.id}
+                  question={question}
+                  index={index}
+                  total={state.questions.length}
+                  onChange={(next) =>
                     patch({
-                      keyPoints: state.keyPoints.map((value, at) =>
-                        at === i ? event.target.value : value,
-                      ),
+                      questions: state.questions.map((item, at) => (at === index ? next : item)),
                     })
                   }
+                  onMove={(direction) => {
+                    const questions = [...state.questions];
+                    const target = index + direction;
+                    [questions[index], questions[target]] = [questions[target], questions[index]];
+                    patch({ questions });
+                  }}
+                  onRemove={() =>
+                    patch({ questions: state.questions.filter((_, at) => at !== index) })
+                  }
                 />
-                <Button
-                  size="sm"
-                  variant="outline"
-                  disabled={state.keyPoints.length <= limits.minKeyPoints}
-                  aria-label={`要点 ${i + 1} を消す`}
-                  onClick={() => patch({ keyPoints: state.keyPoints.filter((_, at) => at !== i) })}
-                >
-                  消す
-                </Button>
-              </div>
-            ))}
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={state.keyPoints.length >= limits.maxKeyPoints}
-              onClick={() => patch({ keyPoints: [...state.keyPoints, ""] })}
-            >
-              要点を足す
-            </Button>
-          </fieldset>
-          <Field
-            id={`${uid}-body`}
-            label="本文 (Markdown)"
-            count={state.body.length}
-            max={limits.maxBodyLength}
-          >
-            <Textarea
-              id={`${uid}-body`}
-              className="min-h-80 font-mono"
-              value={state.body}
-              onChange={(event) => patch({ body: event.target.value })}
+              ))}
+            </ol>
+          )}
+        </section>
+
+        <fieldset className="space-y-2 rounded-xl border border-border bg-card p-4">
+          <legend className="px-1 text-sm font-semibold">公開範囲</legend>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="radio"
+              name={`${uid}-audience`}
+              checked={state.audience === "app"}
+              onChange={() => patch({ audience: "app" })}
             />
-          </Field>
-          {issues.markers > 0 && (
-            <p role="status" className="text-sm text-warning">
-              「〔ここに書く〕」があと {issues.markers}{" "}
-              か所残っています。残っていると公開できません。
+            全体 (有効な利用者全員)
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="radio"
+              name={`${uid}-audience`}
+              checked={state.audience === "groups"}
+              onChange={() => patch({ audience: "groups" })}
+            />
+            グループ
+          </label>
+          {state.audience === "groups" &&
+            (choices.length === 0 ? (
+              <p className="pl-6 text-sm text-ink-3">記事を出せるグループがありません</p>
+            ) : (
+              <ul className="space-y-1 pl-6">
+                {choices.map((group) => (
+                  <li key={group.id}>
+                    <label className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        checked={state.groupIds.includes(group.id)}
+                        onChange={(event) => toggleGroup(group.id, event.target.checked)}
+                      />
+                      {group.name}
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          {state.audience === "groups" && hiddenGroups.length > 0 && (
+            <p role="status" className="pl-6 text-sm text-warning">
+              このグループではあなたを仲間の一覧に出していませんが、記事を出すと作者名が読者に見えます。
             </p>
           )}
-          <div>
-            <label htmlFor={`${uid}-tags`} className="mb-1.5 block text-xs font-medium text-ink-2">
-              タグ (コンマ区切り、{limits.maxTags} 個まで。今 {tagCount} 個)
-            </label>
-            <Input
-              id={`${uid}-tags`}
-              value={state.tagsText}
-              onChange={(event) => patch({ tagsText: event.target.value })}
-            />
-          </div>
-        </div>
-        <div className={tab === "preview" ? "" : "hidden lg:block"}>{preview}</div>
-      </div>
-
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-semibold">
-            問題 ({state.questions.length} 問。公開には {limits.minQuestions}〜{limits.maxQuestions}{" "}
-            問)
-          </h2>
-          <div className="flex gap-2">
-            <Button size="sm" variant="outline" onClick={() => setDialog("paste")}>
-              問題を貼り付ける
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={state.questions.length >= limits.maxQuestions}
-              onClick={() =>
-                patch({ questions: [...state.questions, newQuestion(state.questions)] })
-              }
-            >
-              問題を足す
-            </Button>
-          </div>
-        </div>
-        {state.questions.length === 0 ? (
-          <p className="text-sm text-ink-3">まだ問題がありません</p>
-        ) : (
-          <ol className="space-y-3">
-            {state.questions.map((question, index) => (
-              <ArticleQuestionCard
-                key={question.id}
-                question={question}
-                index={index}
-                total={state.questions.length}
-                onChange={(next) =>
-                  patch({
-                    questions: state.questions.map((item, at) => (at === index ? next : item)),
-                  })
-                }
-                onMove={(direction) => {
-                  const questions = [...state.questions];
-                  const target = index + direction;
-                  [questions[index], questions[target]] = [questions[target], questions[index]];
-                  patch({ questions });
-                }}
-                onRemove={() =>
-                  patch({ questions: state.questions.filter((_, at) => at !== index) })
-                }
-              />
-            ))}
-          </ol>
-        )}
-      </section>
-
-      <fieldset className="space-y-2 rounded-xl border border-border bg-card p-4">
-        <legend className="px-1 text-sm font-semibold">公開範囲</legend>
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="radio"
-            name={`${uid}-audience`}
-            checked={state.audience === "app"}
-            onChange={() => patch({ audience: "app" })}
-          />
-          全体 (有効な利用者全員)
-        </label>
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="radio"
-            name={`${uid}-audience`}
-            checked={state.audience === "groups"}
-            onChange={() => patch({ audience: "groups" })}
-          />
-          グループ
-        </label>
-        {state.audience === "groups" &&
-          (choices.length === 0 ? (
-            <p className="pl-6 text-sm text-ink-3">記事を出せるグループがありません</p>
-          ) : (
-            <ul className="space-y-1 pl-6">
-              {choices.map((group) => (
-                <li key={group.id}>
-                  <label className="flex items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      checked={state.groupIds.includes(group.id)}
-                      onChange={(event) => toggleGroup(group.id, event.target.checked)}
-                    />
-                    {group.name}
-                  </label>
-                </li>
-              ))}
-            </ul>
-          ))}
-        {state.audience === "groups" && hiddenGroups.length > 0 && (
-          <p role="status" className="pl-6 text-sm text-warning">
-            このグループではあなたを仲間の一覧に出していませんが、記事を出すと作者名が読者に見えます。
-          </p>
-        )}
+        </fieldset>
       </fieldset>
 
       {(saveIssues.length > 0 || (canPublish && issues.publish.length > 0)) && (

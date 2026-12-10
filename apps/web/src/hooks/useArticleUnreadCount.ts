@@ -2,6 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getArticleUnreadCount } from "@/lib/articles-api";
 import { isBackendConfigured } from "@/lib/backend";
 
+/** 記事を開いた (閲覧が記録された) あと、サイドバーの未読の数を取り直させる。 */
+export const ARTICLE_OPENED = "stella:article-opened";
+
 export function useArticleUnreadCount(userId: string | null, enabled: boolean, pathname: string) {
   const [result, setResult] = useState<{ userId: string; count: number } | null>(null);
   const pending = useRef<AbortController | null>(null);
@@ -23,6 +26,12 @@ export function useArticleUnreadCount(userId: string | null, enabled: boolean, p
     void refetch();
     return () => pending.current?.abort();
   }, [refetch, pathname]);
+
+  useEffect(() => {
+    const onOpened = () => void refetch();
+    window.addEventListener(ARTICLE_OPENED, onOpened);
+    return () => window.removeEventListener(ARTICLE_OPENED, onOpened);
+  }, [refetch]);
 
   return { count: enabled && result?.userId === userId ? result.count : null };
 }

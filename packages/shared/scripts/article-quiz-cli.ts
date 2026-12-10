@@ -42,11 +42,14 @@ async function main(args: string[]): Promise<number> {
     if (error instanceof SyntaxError) return showErrors([`${path}: JSON として読めません`]);
     throw error;
   }
-  const list =
-    input !== null && typeof input === "object" && !Array.isArray(input) && "questions" in input
-      ? (input as { questions: unknown }).questions
-      : input;
   const validator = new ReadingValidator("quiz");
+  let list: unknown = input;
+  if (!Array.isArray(input)) {
+    // Web の貼り付けと同じく、トップレベルの知らない項目は断る。
+    const record = validator.record(input, "", ["questions"]);
+    if (!record) return showErrors(validator.errors.map((error) => `${path}: ${error}`));
+    list = record.questions;
+  }
   const questions = readReadingQuestions(list, "questions", validator, {
     min: ARTICLE_PACKAGE_LIMITS.minQuestions,
     max: ARTICLE_PACKAGE_LIMITS.maxQuestions,

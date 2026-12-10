@@ -19,7 +19,7 @@ import {
   READING_PASS_SCORE,
   readingScore,
 } from "@stella/shared/reading/grading";
-import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { Hono } from "hono";
 import type { Db } from "../db/client.js";
@@ -149,8 +149,13 @@ function jstDayStart(now: number): number {
   return Math.floor((now + JST_OFFSET_MS) / DAY_MS) * DAY_MS - JST_OFFSET_MS;
 }
 
-function withdrawnByAdmin(row: { withdrawnBy: string | null; authorId: string | null }): boolean {
-  return row.withdrawnBy !== null && row.withdrawnBy !== row.authorId;
+function withdrawnByAdmin(row: {
+  withdrawnBy: string | null;
+  withdrawReason: string | null;
+  authorId: string | null;
+}): boolean {
+  // 取り下げた管理者のアカウントが消えて withdrawnBy が null になっても、理由が残る限り管理者の取り下げ。
+  return row.withdrawReason !== null && row.withdrawnBy !== row.authorId;
 }
 
 async function readJsonBody(c: {
@@ -276,39 +281,37 @@ articlesRoute.post(ROOT, async (c) => {
   const groupIds = audience === "groups" ? (readGroupIds(body.groupIds) ?? []) : [];
   await requireAddableGroups(db, userId, groupIds);
 
-  const [counted] = await db
-    .select({ n: sql<number>`count(*)`.mapWith(Number) })
-    .from(articles)
-    .where(and(eq(articles.authorId, userId), inArray(articles.status, ["draft", "withdrawn"])));
-  if ((counted?.n ?? 0) >= ARTICLE_AUTHOR_LIMITS.maxUnpublished) {
-    throw new ApiError(`下書きは ${ARTICLE_AUTHOR_LIMITS.maxUnpublished} 本までです`, 429);
-  }
-
   const content = parsed.value;
   const id = crypto.randomUUID();
   const now = new Date();
   const contentHash = await hashContent(content);
-  const insertArticle = db.insert(articles).values({
-    id,
-    packageId: crypto.randomUUID(),
-    ...content,
-    contentHash,
-    status: "draft",
-    audience,
-    createdBy: userId,
-    authorId: userId,
-    createdAt: now,
-    updatedAt: now,
-  });
+  // 件数の確認と INSERT を 1 文にして、同時の作成でも上限を超えさせない。
+  // 列の並びは schema の定義順 (drizzle が列名つきで出す)。
+  const ms = now.getTime();
+  const insertArticle = db.insert(articles).select(sql`
+    select ${id}, ${crypto.randomUUID()}, ${content.title}, ${content.summary},
+      ${JSON.stringify(content.keyPoints)}, ${content.body}, ${JSON.stringify(content.tags)},
+      ${JSON.stringify(content.questions)}, ${contentHash}, 'draft', null, 1, ${userId}, ${ms}, ${ms},
+      ${userId}, ${audience}, null, null, null
+    where (
+      select count(*) from ${articles}
+      where ${articles.authorId} = ${userId} and ${articles.status} in ('draft', 'withdrawn')
+    ) < ${ARTICLE_AUTHOR_LIMITS.maxUnpublished}
+  `);
   const writes: [BatchItem<"sqlite">, ...BatchItem<"sqlite">[]] = [insertArticle];
   if (groupIds.length) {
     writes.push(
       db.insert(articleGroups).select(sql`
         select ${id}, value from json_each(${JSON.stringify(groupIds)})
+        where exists (select 1 from ${articles} where ${articles.id} = ${id})
       `),
     );
   }
   await db.batch(writes);
+  const [created] = await db.select({ id: articles.id }).from(articles).where(eq(articles.id, id));
+  if (!created) {
+    throw new ApiError(`下書きは ${ARTICLE_AUTHOR_LIMITS.maxUnpublished} 本までです`, 429);
+  }
   return c.json({ id, revision: 1 }, 201);
 });
 
@@ -343,7 +346,11 @@ articlesRoute.get(`${ROOT}/:id/edit`, async (c) => {
   const result: ArticleEditView = {
     ...rest,
     groupIds: (await groupIdsOf(db, [id])).get(id) ?? [],
-    withdrawnByAdmin: withdrawnByAdmin({ withdrawnBy, authorId }),
+    withdrawnByAdmin: withdrawnByAdmin({
+      withdrawnBy,
+      withdrawReason: row.withdrawReason,
+      authorId,
+    }),
   };
   return c.json(result);
 });
@@ -382,6 +389,7 @@ articlesRoute.patch(`${ROOT}/:id`, async (c) => {
       audience: articles.audience,
       publishedAt: articles.publishedAt,
       withdrawnBy: articles.withdrawnBy,
+      withdrawReason: articles.withdrawReason,
       authorId: articles.authorId,
     })
     .from(articles)
@@ -483,7 +491,7 @@ articlesRoute.patch(`${ROOT}/:id`, async (c) => {
     .update(articles)
     .set({
       ...(contentGiven ? { ...content, contentHash: await hashContent(content) } : {}),
-      ...(contentChanged ? { revision: sql`${articles.revision} + 1` } : {}),
+      ...(contentChanged || groupsChanged ? { revision: sql`${articles.revision} + 1` } : {}),
       status: to,
       audience,
       updatedAt: new Date(now),

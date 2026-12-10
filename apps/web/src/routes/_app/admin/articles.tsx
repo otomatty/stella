@@ -200,6 +200,7 @@ function AdminArticlesPage() {
       </div>
       <AdminArticleDialog
         article={detail}
+        returnFocusRef={detailTrigger}
         onClose={() => setDetail(null)}
         onChanged={(message) => {
           setDetail(null);

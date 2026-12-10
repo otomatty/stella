@@ -142,28 +142,28 @@ adminArticlesRoute.get(`${ROOT}/report-count`, async (c) => {
 adminArticlesRoute.get(`${ROOT}/:id`, async (c) => {
   const { db } = c.var;
   const id = c.req.param("id");
-  const [row] = await db
-    .select({
-      id: articles.id,
-      title: articles.title,
-      summary: articles.summary,
-      keyPoints: articles.keyPoints,
-      body: articles.body,
-      tags: articles.tags,
-      questions: articles.questions,
-      status: articles.status,
-      audience: articles.audience,
-      authorName: profiles.displayName,
-      revision: articles.revision,
-      publishedAt: articles.publishedAt,
-      updatedAt: articles.updatedAt,
-      withdrawReason: articles.withdrawReason,
-    })
-    .from(articles)
-    .leftJoin(profiles, eq(profiles.id, articles.authorId))
-    .where(eq(articles.id, id));
-  if (!row) throw new ApiError("記事が見つかりません", 404);
-  const [groupRows, reportRows] = await Promise.all([
+  // 記事・グループ名・報告を同じ時点で読む。
+  const [[row], groupRows, reportRows] = await db.batch([
+    db
+      .select({
+        id: articles.id,
+        title: articles.title,
+        summary: articles.summary,
+        keyPoints: articles.keyPoints,
+        body: articles.body,
+        tags: articles.tags,
+        questions: articles.questions,
+        status: articles.status,
+        audience: articles.audience,
+        authorName: profiles.displayName,
+        revision: articles.revision,
+        publishedAt: articles.publishedAt,
+        updatedAt: articles.updatedAt,
+        withdrawReason: articles.withdrawReason,
+      })
+      .from(articles)
+      .leftJoin(profiles, eq(profiles.id, articles.authorId))
+      .where(eq(articles.id, id)),
     db
       .select({ name: groups.name })
       .from(articleGroups)
@@ -182,6 +182,7 @@ adminArticlesRoute.get(`${ROOT}/:id`, async (c) => {
       .where(eq(articleReports.articleId, id))
       .orderBy(desc(articleReports.createdAt), articleReports.reporterId),
   ]);
+  if (!row) throw new ApiError("記事が見つかりません", 404);
   const reports: ArticleReport[] = reportRows.map((report) => ({
     reason: report.reason,
     createdAt: report.createdAt.toISOString(),
@@ -232,7 +233,7 @@ adminArticlesRoute.patch(`${ROOT}/:id`, async (c) => {
   }
   const published = and(eq(articles.id, id), eq(articles.status, "published"));
   // 報告の解決は、公開中の記事を取り下げるときだけ (同じ batch で状態と一緒に動かす)。
-  const [, withdrawn] = await db.batch([
+  const [, withdrawn, [row]] = await db.batch([
     db
       .update(articleReports)
       .set({ resolvedAt: now })
@@ -245,9 +246,17 @@ adminArticlesRoute.patch(`${ROOT}/:id`, async (c) => {
       ),
     db
       .update(articles)
-      .set({ status: "withdrawn", withdrawnBy: caller.id, withdrawReason: reason, updatedAt: now })
+      .set({
+        status: "withdrawn",
+        withdrawnBy: caller.id,
+        withdrawReason: reason,
+        // 作者の古い画面は 409 になり、読み込み直すと理由が見える。
+        revision: sql`${articles.revision} + 1`,
+        updatedAt: now,
+      })
       .where(published)
       .returning({ id: articles.id }),
+    articleSummaries(db, eq(articles.id, id)),
   ]);
   if (!withdrawn.length) {
     const [exists] = await db.select({ id: articles.id }).from(articles).where(eq(articles.id, id));
@@ -256,7 +265,6 @@ adminArticlesRoute.patch(`${ROOT}/:id`, async (c) => {
       : new ApiError("記事が見つかりません", 404);
   }
   await auditArticle(c, "article_withdraw", id, { reasonLength: [...reason].length });
-  const [row] = await articleSummaries(db, eq(articles.id, id));
   if (!row) throw new ApiError("記事が見つかりません", 404);
   return c.json(summarize(row));
 });

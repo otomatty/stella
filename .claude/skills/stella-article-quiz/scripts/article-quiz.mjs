@@ -1,5 +1,5 @@
 // 生成したファイルです。手で直さず、bun run article-quiz:bundle で作り直してください。
-// source-hash: 5e4f8ca9e2eabc7f51af473da13ded9307e2b7633bcb10f36ffaf6ceab5f706d
+// source-hash: c5fc97f64dd05e5ccfee44f4cb2509a711e5e6c426a4a55fe1701b69e41dc56e
 // biome-ignore-all format: Bun の生成物です。
 // biome-ignore-all lint: 生成元の TypeScript を検査します。
 // packages/shared/scripts/article-quiz-cli.ts
@@ -348,8 +348,14 @@ async function main(args) {
       return showErrors([`${path}: JSON として読めません`]);
     throw error;
   }
-  const list = input !== null && typeof input === "object" && !Array.isArray(input) && "questions" in input ? input.questions : input;
   const validator = new ReadingValidator("quiz");
+  let list = input;
+  if (!Array.isArray(input)) {
+    const record = validator.record(input, "", ["questions"]);
+    if (!record)
+      return showErrors(validator.errors.map((error) => `${path}: ${error}`));
+    list = record.questions;
+  }
   const questions = readReadingQuestions(list, "questions", validator, {
     min: ARTICLE_PACKAGE_LIMITS.minQuestions,
     max: ARTICLE_PACKAGE_LIMITS.maxQuestions
