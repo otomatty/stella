@@ -570,9 +570,10 @@
             "text": ">= 80"
           },
           "figure": {
-            "pulse": ["card0"],
+            "pulse": ["card1"],
             "tag": {
-              "card0": "false"
+              "card0": "70",
+              "card1": "80点未満"
             }
           },
           "speech": "七十 点は 八十 点以上ではありません。"
@@ -586,7 +587,7 @@
           "figure": {
             "pulse": ["card1"],
             "tag": {
-              "card1": "true"
+              "card1": "60点以上"
             }
           },
           "speech": "六十 点以上には当てはまります。"

@@ -549,9 +549,10 @@
             "text": "prev + curr"
           },
           "figure": {
-            "pulse": ["card0"],
+            "pulse": ["card0", "card1"],
             "tag": {
-              "card0": "5"
+              "card0": "2",
+              "card1": "3"
             }
           },
           "speech": "二 と 三 を足して 五 を作ります。"
@@ -563,10 +564,7 @@
             "text": "prev = curr"
           },
           "figure": {
-            "pulse": ["card1"],
-            "tag": {
-              "card1": "3"
-            }
+            "pulse": ["card1"]
           },
           "speech": "元の一つ前の値は 三 でした。"
         },
@@ -577,10 +575,7 @@
             "text": "curr = next"
           },
           "figure": {
-            "pulse": ["card2"],
-            "tag": {
-              "card2": "5"
-            }
+            "pulse": ["card2"]
           },
           "speech": "新しい一つ前には、足して作った 五 が入ります。",
           "pause": 1

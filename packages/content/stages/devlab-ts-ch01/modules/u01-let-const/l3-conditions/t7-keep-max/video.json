@@ -550,9 +550,9 @@
             "text": "4"
           },
           "figure": {
-            "pulse": ["card0"],
+            "pulse": ["card2"],
             "tag": {
-              "card0": "4"
+              "card2": "4"
             }
           },
           "speech": "最初の候補は 四 です。"
@@ -564,9 +564,11 @@
             "text": "9"
           },
           "figure": {
-            "pulse": ["card1"],
+            "pulse": ["card1", "card2"],
             "tag": {
-              "card1": "9"
+              "card0": "9",
+              "card1": "9 > 4",
+              "card2": "9"
             }
           },
           "speech": "九 のほうが大きいので、候補を入れ替えます。"
@@ -578,9 +580,10 @@
             "text": "7 > max"
           },
           "figure": {
-            "pulse": ["card2"],
+            "pulse": ["card1"],
             "tag": {
-              "card2": "false"
+              "card0": "7",
+              "card1": "7 ≦ 9"
             }
           },
           "speech": "七 は 九 より大きくありません。"
@@ -592,10 +595,7 @@
             "text": "max = 7"
           },
           "figure": {
-            "pulse": ["card0"],
-            "tag": {
-              "card0": "9"
-            }
+            "pulse": ["card2"]
           },
           "speech": "最後の更新はしないので、九が残ります。",
           "pause": 1
