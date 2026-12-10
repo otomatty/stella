@@ -194,7 +194,7 @@ Settings → Secrets and variables → Actions で設定する。
 `CLOUDFLARE_ACCOUNT_ID` は正本の `accountId` と同じアカウントにする。
 `CLOUDFLARE_API_TOKEN` には Workers Scripts Edit / D1 Edit / Account 読み取り / Workers R2 Storage Edit / Workers KV Storage Edit が必要。KV は `OAUTH_KV`（`stella-oauth`）を API の Worker にバインドするため。
 `VITE_SERVER_URL` は受講者用の Web のオリジン (`https://stella.saedgewell.workers.dev`) で、正本の `healthOrigin` と揃える。
-Web の Worker (`apps/web/worker`) が `/api/*` を API へ中継するので、画面と API は同じオリジンになる (ログインの Cookie のため)。旧ホストの Worker `stella-web` は 2026-12 に退役した。デプロイのヘルスチェック後に `Retire legacy web Worker` が本番に残っている Worker を削除する。
+Web の Worker (`apps/web/worker`) が `/api/*` を API へ中継するので、画面と API は同じオリジンになる (ログインの Cookie のため)。旧ホストの Worker `stella-web` は 2026-12 に退役した。
 教材の配信 URL は `VITE_MATERIALS_BASE_URL` に入れる。
 Web と VS Code 拡張のリリースワークフローも、スクリーンショットを公開 R2 にアップロードするときに `CLOUDFLARE_API_TOKEN`・`CLOUDFLARE_ACCOUNT_ID`・`VITE_MATERIALS_BASE_URL` を読む。
 
@@ -235,7 +235,7 @@ Better Auth がセッションを作って Web の `/auth/callback` へ戻す。
 
 ## 失敗時の再デプロイ（自動ロールバックなし）
 
-デプロイは直列で、deploy:prepare → 教材の変更判定 → 画像 → 配布 PDF（`lesson-pdf/`）の削除予約 → migrate → 教材 R2 の CORS → `BETTER_AUTH_SECRET`・`ANTHROPIC_API_KEY`・任意の `OPENAI_API_KEY` の同期 → api → seed → 指紋の記録 → web → deploy:health:check → 本棚 R2 の片付け → 旧 Worker の片付けの順で進む。画像のアップロード・seed・指紋の記録は教材が変わった場合だけ実行する。動画はこの順に入らない。api 成功・web 失敗などの部分失敗時に自動ロールバックはしない。
+デプロイは直列で、deploy:prepare → 教材の変更判定 → 画像 → 配布 PDF（`lesson-pdf/`）の削除予約 → migrate → 教材 R2 の CORS → `BETTER_AUTH_SECRET`・`ANTHROPIC_API_KEY`・任意の `OPENAI_API_KEY` の同期 → api → seed → 指紋の記録 → web → deploy:health:check → 本棚 R2 の片付けの順で進む。画像のアップロード・seed・指紋の記録は教材が変わった場合だけ実行する。動画はこの順に入らない。api 成功・web 失敗などの部分失敗時に自動ロールバックはしない。
 
 - **web だけ失敗**: 修正 push、または Actions で該当 `deploy.yml` を Re-run。
 - **migrate 失敗**: スキーマ側を修正して再 push（api/web は動かない）。
