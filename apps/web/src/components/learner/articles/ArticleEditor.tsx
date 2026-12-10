@@ -131,6 +131,7 @@ function EditorForm({
   });
   const [busy, setBusy] = useState(false);
   const [creating, setCreating] = useState(false);
+  const locked = busy || creating;
   const [conflict, setConflict] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [dialog, setDialog] = useState<Dialogs>(null);
@@ -183,7 +184,7 @@ function EditorForm({
   }
 
   async function submit(status?: ArticleStatus) {
-    if (busy) return;
+    if (busy || creating) return;
     setBusy(true);
     if (id === null) setCreating(true);
     setConflict(false);
@@ -253,7 +254,7 @@ function EditorForm({
   }
 
   async function remove() {
-    if (!id || busy) return;
+    if (!id || busy || creating) return;
     setBusy(true);
     try {
       await deleteMyArticle(id);
@@ -602,7 +603,7 @@ function EditorForm({
       <div className="flex flex-wrap items-center gap-2">
         <Button
           variant="outline"
-          disabled={busy || saveIssues.length > 0 || !state.title.trim()}
+          disabled={locked || saveIssues.length > 0 || !state.title.trim()}
           onClick={() => void submit()}
         >
           {meta.status === "draft" ? "下書きを保存" : "変更を保存"}
@@ -610,7 +611,7 @@ function EditorForm({
         {canPublish && (
           <Button
             variant="primary"
-            disabled={busy || issues.publish.length > 0}
+            disabled={locked || issues.publish.length > 0}
             onClick={() => {
               setOwnWords(false);
               setDialog("publish");
@@ -620,7 +621,7 @@ function EditorForm({
           </Button>
         )}
         {published && (
-          <Button variant="outline" disabled={busy} onClick={() => setDialog("withdraw")}>
+          <Button variant="outline" disabled={locked} onClick={() => setDialog("withdraw")}>
             取り下げる
           </Button>
         )}
@@ -632,7 +633,7 @@ function EditorForm({
           </Button>
         )}
         {id && (
-          <Button variant="destructive" disabled={busy} onClick={() => setDialog("delete")}>
+          <Button variant="destructive" disabled={locked} onClick={() => setDialog("delete")}>
             削除する
           </Button>
         )}
@@ -667,12 +668,12 @@ function EditorForm({
             本文は自分の言葉で書きました (AI に本文を書かせていません)
           </label>
           <DialogFooter>
-            <Button variant="outline" disabled={busy} onClick={() => setDialog(null)}>
+            <Button variant="outline" disabled={locked} onClick={() => setDialog(null)}>
               やめる
             </Button>
             <Button
               variant="primary"
-              disabled={!ownWords || busy}
+              disabled={!ownWords || locked}
               onClick={() => void submit("published")}
             >
               {busy ? "公開中" : "公開する"}
@@ -692,10 +693,10 @@ function EditorForm({
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" disabled={busy} onClick={() => setDialog(null)}>
+            <Button variant="outline" disabled={locked} onClick={() => setDialog(null)}>
               やめる
             </Button>
-            <Button variant="primary" disabled={busy} onClick={() => void submit("withdrawn")}>
+            <Button variant="primary" disabled={locked} onClick={() => void submit("withdrawn")}>
               取り下げる
             </Button>
           </DialogFooter>
@@ -710,10 +711,10 @@ function EditorForm({
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" disabled={busy} onClick={() => setDialog(null)}>
+            <Button variant="outline" disabled={locked} onClick={() => setDialog(null)}>
               やめる
             </Button>
-            <Button variant="destructive" disabled={busy} onClick={() => void remove()}>
+            <Button variant="destructive" disabled={locked} onClick={() => void remove()}>
               削除する
             </Button>
           </DialogFooter>
