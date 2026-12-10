@@ -561,9 +561,10 @@
             "text": "a % b"
           },
           "figure": {
-            "pulse": ["card0"],
+            "pulse": ["card1"],
             "tag": {
-              "card0": "2"
+              "card0": "10 と 4",
+              "card1": "2"
             }
           },
           "speech": "十 を 四 で割ると、余りは 二 になります。"
@@ -575,10 +576,7 @@
             "text": "a = b"
           },
           "figure": {
-            "pulse": ["card1"],
-            "tag": {
-              "card1": "4"
-            }
+            "pulse": ["card2"]
           },
           "speech": "先に移すのは、元の割る数の 四 です。"
         },
@@ -589,10 +587,7 @@
             "text": "b = r"
           },
           "figure": {
-            "pulse": ["card2"],
-            "tag": {
-              "card2": "2"
-            }
+            "pulse": ["card1", "card2"]
           },
           "speech": "最後に余りの 二 を入れます。",
           "pause": 1

@@ -511,7 +511,7 @@
           "figure": {
             "pulse": ["card0"],
             "tag": {
-              "card0": "true"
+              "card0": "0"
             }
           },
           "speech": "左では、十五 を 五 で割った余りが ゼロ になります。"
@@ -525,7 +525,7 @@
           "figure": {
             "pulse": ["card1"],
             "tag": {
-              "card1": "true"
+              "card1": "0"
             }
           },
           "speech": "右でも、十五 を 三 で割った余りは ゼロ です。"

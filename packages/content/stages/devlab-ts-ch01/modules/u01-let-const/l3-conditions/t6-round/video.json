@@ -486,9 +486,10 @@
             "text": "7.6"
           },
           "figure": {
-            "pulse": ["card0"],
+            "pulse": ["card1"],
             "tag": {
-              "card0": "0.6"
+              "card0": "7.6",
+              "card1": "0.6"
             }
           },
           "speech": "小数部分は ゼロ点六 です。"
@@ -500,10 +501,7 @@
             "text": "Math.round"
           },
           "figure": {
-            "pulse": ["card1"],
-            "tag": {
-              "card1": "8"
-            }
+            "pulse": ["card2"]
           },
           "speech": "ゼロ点五 以上なので、大きいほうに丸めます。"
         },
@@ -514,10 +512,7 @@
             "text": "rounded"
           },
           "figure": {
-            "pulse": ["card2"],
-            "tag": {
-              "card2": "7"
-            }
+            "pulse": []
           },
           "speech": "マスフロアなら、結果は七です。",
           "pause": 1

@@ -481,9 +481,10 @@
             "text": "3 > 5"
           },
           "figure": {
-            "pulse": ["card0"],
+            "pulse": ["card1"],
             "tag": {
-              "card0": "false"
+              "card0": "3 と 5",
+              "card1": "false"
             }
           },
           "speech": "三 は 五 より大きくありません。"
@@ -495,10 +496,7 @@
             "text": "boolean"
           },
           "figure": {
-            "pulse": ["card1"],
-            "tag": {
-              "card1": "二通り"
-            }
+            "pulse": ["card1"]
           },
           "speech": "大きさを比べた結果も、ブーリアンの値です。"
         },

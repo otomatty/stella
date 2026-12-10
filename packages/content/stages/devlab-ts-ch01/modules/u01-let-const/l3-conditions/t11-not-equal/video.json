@@ -558,9 +558,10 @@
             "text": "n ="
           },
           "figure": {
-            "pulse": ["card0"],
+            "pulse": ["card2"],
             "tag": {
-              "card0": "1回"
+              "card0": "4",
+              "card2": "1回"
             }
           },
           "speech": "四 が 二 になり、一回増えます。"
@@ -572,9 +573,9 @@
             "text": "steps++"
           },
           "figure": {
-            "pulse": ["card1"],
+            "pulse": ["card2"],
             "tag": {
-              "card1": "2回"
+              "card2": "2回"
             }
           },
           "speech": "二 が 一 になり、もう一回増えました。"
@@ -586,9 +587,9 @@
             "text": "!=="
           },
           "figure": {
-            "pulse": ["card2"],
+            "pulse": ["card1"],
             "tag": {
-              "card2": "終わり"
+              "card1": "1 で止まる"
             }
           },
           "pause": 1

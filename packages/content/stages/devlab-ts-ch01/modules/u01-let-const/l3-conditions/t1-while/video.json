@@ -555,9 +555,10 @@
             "text": "n ="
           },
           "figure": {
-            "pulse": ["card0"],
+            "pulse": ["card1"],
             "tag": {
-              "card0": "4"
+              "card0": "8",
+              "card1": "8 → 4"
             }
           },
           "speech": "八 を半分にして、四 になります。"
@@ -571,7 +572,7 @@
           "figure": {
             "pulse": ["card1"],
             "tag": {
-              "card1": "2 → 1"
+              "card1": "4→2→1"
             }
           },
           "speech": "四 と 二 のときも中に入りました。"

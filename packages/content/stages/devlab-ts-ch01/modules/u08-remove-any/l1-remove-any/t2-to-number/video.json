@@ -651,7 +651,10 @@
             "text": "\"7\""
           },
           "figure": {
-            "pulse": ["a"]
+            "pulse": ["a"],
+            "tag": {
+              "a": "\"7\"（文字列）"
+            }
           }
         },
         {
@@ -662,8 +665,9 @@
             "text": "Number(potCountText)"
           },
           "figure": {
+            "pulse": ["a"],
             "tag": {
-              "b": "7"
+              "a": "7（数値）"
             }
           }
         },
@@ -675,7 +679,10 @@
             "text": "+ 2"
           },
           "figure": {
-            "pulse": ["c"]
+            "pulse": ["b", "c"],
+            "tag": {
+              "b": "＋2"
+            }
           },
           "pause": 1
         }
