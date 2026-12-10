@@ -152,6 +152,11 @@ jobs:
         continue-on-error: true
         run: bun run apps/api/scripts/retire-library-storage.ts
 
+      # 旧 URL の Worker `stella-web` の片付け (2026-12)。消えたら、この step とスクリプトは消してよい。
+      - name: Retire legacy web Worker
+        continue-on-error: true
+        run: bun run apps/api/scripts/retire-legacy-web-worker.ts
+
   # 本番反映と health check が通ってから Web の Release を作る。
   release-web:
     needs: deploy

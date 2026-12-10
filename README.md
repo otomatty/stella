@@ -425,7 +425,7 @@ Variables（`VITE_SERVER_URL` / `VITE_MATERIALS_BASE_URL`）の設定が必要�
 
 Phase C の初回切替は [インフラ移行手順](docs/stella-infrastructure-migration.md) に従う。
 全セッションが失効するため、告知とメンテナンス中の D1 / R2 移行を済ませてからマージする。
-本番 API は `https://stella-api.saedgewell.workers.dev`、Web は `https://stella.saedgewell.workers.dev`。
+本番 API は公開 URL を持たず、Web のオリジン `https://stella.saedgewell.workers.dev` の `/api/*` から呼ぶ。
 
 Deploy は教材処理の前に `bun run deploy:prepare` を実行し、`stella-db` の実 ID を取得する。
 Git 上のゼロ UUID はローカル専用で、本番デプロイには使わない。

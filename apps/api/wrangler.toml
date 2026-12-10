@@ -6,6 +6,11 @@ compatibility_flags = ["nodejs_compat"]
 # saedgewell@gmail.com's Account
 account_id = "175c04a4465bcc9815b21176a852f0c0"
 
+# API の公開 URL は出さない。画面の Worker `stella` がサービスバインディングで呼ぶ。
+# cron は公開 URL に関係なく動く。preview_urls は省くと既存の設定が残るので明示する。
+workers_dev = false
+preview_urls = false
+
 # D1 へのクエリが多いため、Worker を D1 の近くで動かす。
 [placement]
 mode = "smart"
