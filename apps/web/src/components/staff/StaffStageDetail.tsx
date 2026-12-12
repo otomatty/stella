@@ -287,13 +287,10 @@ function TaskTableHeader() {
 
 function StaffStageDetailSkeleton({ back, tab }: { back: ReactNode; tab: StaffStageTab }) {
   return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-live="polite"
-      aria-label="読み込み中"
-      className="space-y-5"
-    >
+    <div className="space-y-5">
+      <span role="status" aria-busy="true" aria-live="polite" className="sr-only">
+        ステージを読み込んでいます
+      </span>
       <PageHeader
         className="mb-0"
         back={back}
@@ -326,7 +323,10 @@ function StaffStageDetailSkeleton({ back, tab }: { back: ReactNode; tab: StaffSt
           </>
         }
       />
-      <Card className="flex flex-wrap gap-x-8 gap-y-3 p-4 text-[13px] tabular-nums">
+      <Card
+        aria-hidden="true"
+        className="flex flex-wrap gap-x-8 gap-y-3 p-4 text-[13px] tabular-nums"
+      >
         <div className="flex items-center gap-1">
           受講中 <Skeleton aria-hidden="true" className="h-3.5 w-4" />
         </div>
@@ -334,7 +334,7 @@ function StaffStageDetailSkeleton({ back, tab }: { back: ReactNode; tab: StaffSt
           人の確認待ち <Skeleton aria-hidden="true" className="h-3.5 w-4" />
         </div>
       </Card>
-      <Tabs value={tab}>
+      <Tabs value={tab} aria-hidden="true">
         <TabsList aria-label="ステージ詳細">
           <TabsTrigger value="tasks" disabled className="disabled:opacity-100">
             課題
@@ -350,76 +350,102 @@ function StaffStageDetailSkeleton({ back, tab }: { back: ReactNode; tab: StaffSt
             受講者
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="tasks" tabIndex={-1} className="min-w-0 space-y-4">
-          <FilterBar className="text-[13px] lg:gap-4">
-            <FilterField
-              label="種別"
-              htmlFor="staff-task-kind"
-              className="lg:[&>label]:text-[13px] lg:[&>label]:text-inherit"
-            >
-              <NativeSelect id="staff-task-kind" className="w-full sm:w-auto" size="sm" disabled>
-                <option value="all">すべて</option>
-                {Object.entries(TASK_KIND_LABELS).map(([kind, label]) => (
-                  <option key={kind} value={kind}>
-                    {label}
-                  </option>
-                ))}
-              </NativeSelect>
-            </FilterField>
-            <FilterField
-              label="題か ID を検索"
-              htmlFor="staff-task-query"
-              className="lg:[&>label]:text-[13px] lg:[&>label]:text-inherit"
-            >
-              <Input id="staff-task-query" className="w-full sm:w-64 lg:w-full" disabled />
-            </FilterField>
-            <label
-              className="col-span-2 flex items-center gap-2 py-1.5 sm:col-span-1"
-              htmlFor="staff-task-waiting"
-            >
-              <input id="staff-task-waiting" type="checkbox" disabled />
-              人の確認待ちがある課題だけ
-            </label>
-          </FilterBar>
-          <Card className="min-w-0">
-            <Table>
-              <TaskTableHeader />
-              <TableBody aria-hidden="true">
-                {["first-unit", "second-unit"].map((unit) => (
-                  <Fragment key={unit}>
-                    <TableRow className="bg-sunken">
-                      <TableCell colSpan={TASK_TABLE_HEADINGS.length}>
-                        <div className="flex h-[21px] items-center">
-                          <Skeleton className="h-3.5 w-64 max-w-full" />
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                    {["first-task", "second-task"].map((task) => (
-                      <TableRow key={task}>
-                        <TableCell>
-                          <div className="flex h-5 items-center">
-                            <Skeleton className="h-3.5 w-48 max-w-full" />
-                          </div>
+        {tab === "tasks" ? (
+          <div className="mt-5 min-w-0 space-y-4">
+            <FilterBar className="text-[13px] lg:gap-4">
+              <FilterField
+                label="種別"
+                htmlFor="staff-task-kind"
+                className="lg:[&>label]:text-[13px] lg:[&>label]:text-inherit"
+              >
+                <NativeSelect id="staff-task-kind" className="w-full sm:w-auto" size="sm" disabled>
+                  <option value="all">すべて</option>
+                  {Object.entries(TASK_KIND_LABELS).map(([kind, label]) => (
+                    <option key={kind} value={kind}>
+                      {label}
+                    </option>
+                  ))}
+                </NativeSelect>
+              </FilterField>
+              <FilterField
+                label="題か ID を検索"
+                htmlFor="staff-task-query"
+                className="lg:[&>label]:text-[13px] lg:[&>label]:text-inherit"
+              >
+                <Input id="staff-task-query" className="w-full sm:w-64 lg:w-full" disabled />
+              </FilterField>
+              <label
+                className="col-span-2 flex items-center gap-2 py-1.5 sm:col-span-1"
+                htmlFor="staff-task-waiting"
+              >
+                <input id="staff-task-waiting" type="checkbox" disabled />
+                人の確認待ちがある課題だけ
+              </label>
+            </FilterBar>
+            <Card className="min-w-0">
+              <Table>
+                <TaskTableHeader />
+                <TableBody aria-hidden="true">
+                  {["first-unit", "second-unit"].map((unit) => (
+                    <Fragment key={unit}>
+                      <TableRow className="bg-sunken">
+                        <TableCell colSpan={TASK_TABLE_HEADINGS.length}>
                           <div className="flex h-[21px] items-center">
-                            <Skeleton className="h-2.5 w-14 max-w-full" />
+                            <Skeleton className="h-3.5 w-64 max-w-full" />
                           </div>
                         </TableCell>
-                        <TableCell>
-                          <Skeleton className="h-3.5 w-10 max-w-full" />
-                        </TableCell>
-                        {TASK_TABLE_HEADINGS.slice(2).map((title) => (
-                          <TableCell key={title} className="text-right">
-                            <Skeleton className="ml-auto h-3.5 w-6 max-w-full" />
-                          </TableCell>
-                        ))}
                       </TableRow>
-                    ))}
-                  </Fragment>
-                ))}
-              </TableBody>
-            </Table>
+                      {["first-task", "second-task"].map((task) => (
+                        <TableRow key={task}>
+                          <TableCell>
+                            <div className="flex h-5 items-center">
+                              <Skeleton className="h-3.5 w-48 max-w-full" />
+                            </div>
+                            <div className="flex h-[21px] items-center">
+                              <Skeleton className="h-2.5 w-14 max-w-full" />
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <Skeleton className="h-3.5 w-10 max-w-full" />
+                          </TableCell>
+                          {TASK_TABLE_HEADINGS.slice(2).map((title) => (
+                            <TableCell key={title} className="text-right">
+                              <Skeleton className="ml-auto h-3.5 w-6 max-w-full" />
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      ))}
+                    </Fragment>
+                  ))}
+                </TableBody>
+              </Table>
+            </Card>
+          </div>
+        ) : tab === "learners" ? (
+          <div className="mt-5 space-y-4">
+            <span className="text-sm text-brand">成績台帳で開く</span>
+            <Card>
+              <TableSkeleton headings={LEARNERS_TABLE_HEADINGS} cellContentClassName="h-20" />
+            </Card>
+          </div>
+        ) : (
+          <Card className="mt-5">
+            <div className="flex items-center gap-3 p-4">
+              <div className="flex h-[21px] items-center">
+                <Skeleton className="h-3.5 w-36 max-w-full" />
+              </div>
+              <Skeleton className="h-3 w-32" />
+            </div>
+            <ul className="divide-y divide-border border-t border-border">
+              {["w-40", "w-48", "w-36", "w-56"].map((width) => (
+                <li key={width} className="flex min-h-11 items-center gap-2 px-4 py-3">
+                  <Skeleton className="h-5 w-14 shrink-0 rounded-full" />
+                  <Skeleton className={`h-3.5 max-w-full ${width}`} />
+                </li>
+              ))}
+            </ul>
           </Card>
-        </TabsContent>
+        )}
       </Tabs>
     </div>
   );

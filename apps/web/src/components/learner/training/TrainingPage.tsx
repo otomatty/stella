@@ -166,15 +166,10 @@ export function TrainingPage({ enabled, onAnswered }: TrainingPageProps) {
 
 function TrainingHomeSkeleton() {
   return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-live="polite"
-      aria-label="特訓を読み込み中"
-      className="space-y-7"
-    >
+    <div role="status" aria-busy="true" aria-live="polite" className="space-y-7">
+      <span className="sr-only">特訓を読み込んでいます</span>
       <section
-        aria-label="今日の特訓"
+        aria-hidden="true"
         className="flex flex-wrap items-center gap-6 rounded-2xl border border-border-2 bg-card p-6 sm:p-8"
       >
         <RadialProgress size={112} thickness={10} aria-hidden="true">
@@ -199,7 +194,7 @@ function TrainingHomeSkeleton() {
         </Button>
       </section>
 
-      <div className="flex flex-wrap items-stretch gap-5">
+      <div className="flex flex-wrap items-stretch gap-5" aria-hidden="true">
         <section className="min-w-0 flex-[999_1_480px] space-y-3">
           <h2 className="flex items-center gap-2 text-[15px] font-semibold">
             <TrendingUp aria-hidden="true" className="size-5 text-brand" />

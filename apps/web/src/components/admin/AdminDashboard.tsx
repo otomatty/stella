@@ -540,8 +540,9 @@ const DEMO_MONTHS = [
 
 function DashboardSkeleton() {
   return (
-    <div role="status" aria-busy="true" aria-live="polite" aria-label="集計を読み込み中">
-      <div className="grid gap-3 mb-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+    <div role="status" aria-busy="true" aria-live="polite">
+      <span className="sr-only">集計を読み込んでいます</span>
+      <div className="grid gap-3 mb-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4" aria-hidden="true">
         {["アクティブ受講者", "ステージ完了率", "修了証 発行数", "平均学習時間"].map((label) => (
           <KpiCard
             key={label}
@@ -564,7 +565,10 @@ function DashboardSkeleton() {
         ))}
       </div>
 
-      <div className="grid gap-4 mb-6 grid-cols-1 lg:grid-cols-[2fr_minmax(0,1fr)]">
+      <div
+        className="grid gap-4 mb-6 grid-cols-1 lg:grid-cols-[2fr_minmax(0,1fr)]"
+        aria-hidden="true"
+      >
         <Card>
           <CardHeader>
             <CardTitle>新規受講登録の推移</CardTitle>
@@ -591,7 +595,7 @@ function DashboardSkeleton() {
         </Card>
       </div>
 
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-[2fr_minmax(0,1fr)]">
+      <div className="grid gap-4 grid-cols-1 lg:grid-cols-[2fr_minmax(0,1fr)]" aria-hidden="true">
         <Card className="overflow-hidden">
           <CardHeader>
             <CardTitle>課題別つまずき分析</CardTitle>

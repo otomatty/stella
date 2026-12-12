@@ -257,13 +257,7 @@ export function UserDetailContent({
 
 function UserAdminDetailSkeleton() {
   return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-live="polite"
-      aria-label="ユーザーの詳細を読み込んでいます"
-      className="space-y-4"
-    >
+    <div className="space-y-4">
       <nav aria-label="パンくず" className="text-sm text-ink-3">
         <ol className="flex flex-wrap gap-2">
           <li>
@@ -275,7 +269,10 @@ function UserAdminDetailSkeleton() {
           </li>
         </ol>
       </nav>
-      <Card className="p-4 sm:p-5">
+      <span role="status" aria-busy="true" aria-live="polite" className="sr-only">
+        ユーザーの詳細を読み込んでいます
+      </span>
+      <Card className="p-4 sm:p-5" aria-hidden="true">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
             <Skeleton aria-hidden="true" className="size-10 shrink-0 rounded-full" />
@@ -300,7 +297,7 @@ function UserAdminDetailSkeleton() {
           <Skeleton aria-hidden="true" className="ml-auto h-7 w-32 rounded-full" />
         </div>
       </Card>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-hidden="true">
         <Card className="space-y-1.5 p-3.5">
           <h2 className="text-xs font-medium text-ink-3">レベル</h2>
           <div className="flex flex-wrap items-center gap-2">
@@ -333,7 +330,10 @@ function UserAdminDetailSkeleton() {
           </Card>
         ))}
       </div>
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div
+        className="grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+        aria-hidden="true"
+      >
         <div className="min-w-0 space-y-4">
           <Card>
             <CardHeader className="justify-between">
@@ -347,7 +347,7 @@ function UserAdminDetailSkeleton() {
                     key={weeks}
                     type="button"
                     disabled
-                    aria-pressed={weeks === 4}
+                    aria-pressed={weeks === 12}
                     className="px-2.5 py-1.5 text-xs aria-pressed:bg-brand-soft aria-pressed:font-semibold aria-pressed:text-brand-ink [&+&]:border-l [&+&]:border-border"
                   >
                     {weeks}週

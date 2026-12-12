@@ -484,13 +484,10 @@ function StaffTaskDetailSkeleton({ back, tab }: { back: ReactNode; tab: StaffTas
     passed: 0,
   });
   return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-live="polite"
-      aria-label="課題詳細を読み込んでいます"
-      className="space-y-5"
-    >
+    <div className="space-y-5">
+      <span role="status" aria-busy="true" aria-live="polite" className="sr-only">
+        課題詳細を読み込んでいます
+      </span>
       <PageHeader
         className="mb-0"
         back={back}
@@ -514,7 +511,7 @@ function StaffTaskDetailSkeleton({ back, tab }: { back: ReactNode; tab: StaffTas
           </>
         }
       />
-      <Tabs value={tab}>
+      <Tabs value={tab} aria-hidden="true">
         <TabsList aria-label="課題詳細">
           {tabs.map(({ value, label }) => (
             <TabsTrigger key={value} value={value} disabled className="disabled:opacity-100">
@@ -522,8 +519,8 @@ function StaffTaskDetailSkeleton({ back, tab }: { back: ReactNode; tab: StaffTas
             </TabsTrigger>
           ))}
         </TabsList>
-        <TabsContent value="overview" tabIndex={-1}>
-          <div className="grid items-start gap-4 lg:grid-cols-2">
+        {tab === "overview" ? (
+          <div className="mt-5 grid items-start gap-4 lg:grid-cols-2">
             <Panel title="求めること">
               <div aria-hidden="true" className="flex h-5 items-center">
                 <Skeleton className="h-3 w-64 max-w-full" />
@@ -547,7 +544,15 @@ function StaffTaskDetailSkeleton({ back, tab }: { back: ReactNode; tab: StaffTas
               <p className="text-xs text-ink-3">受講者だけの人数です。管理者は含みません。</p>
             </Panel>
           </div>
-        </TabsContent>
+        ) : (
+          <Card className="mt-5 p-4">
+            {["w-4/5", "w-2/3", "w-3/4"].map((width) => (
+              <div key={width} className="flex h-5 items-center">
+                <Skeleton className={`h-3.5 ${width}`} />
+              </div>
+            ))}
+          </Card>
+        )}
       </Tabs>
     </div>
   );

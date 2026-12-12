@@ -119,8 +119,9 @@ export function ReviewSession({ enabled, trainingCount, onAnswered }: ReviewSess
 
 function ReviewSessionSkeleton() {
   return (
-    <div role="status" aria-busy="true" aria-live="polite" aria-label="今日の復習を読み込み中">
-      <Card>
+    <div role="status" aria-busy="true" aria-live="polite">
+      <span className="sr-only">今日の復習を読み込んでいます</span>
+      <Card aria-hidden="true">
         <CardHeader className="flex-col items-stretch" aria-hidden="true">
           <div className="flex h-4 items-center">
             <Skeleton className="h-2.5 w-14" />

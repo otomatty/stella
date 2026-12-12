@@ -308,8 +308,9 @@ export function PublicLessonPage({ lessonId }: { lessonId: string }) {
 
 function PublicUnitListSkeleton() {
   return (
-    <div role="status" aria-busy="true" aria-live="polite" aria-label="導入案内を読み込んでいます">
-      <Button type="button" variant="accent" size="lg" className="mb-6" disabled>
+    <div role="status" aria-busy="true" aria-live="polite">
+      <span className="sr-only">導入案内を読み込んでいます</span>
+      <Button type="button" variant="accent" size="lg" className="mb-6" aria-hidden="true" disabled>
         最初から読む
         <ChevronRight size={14} aria-hidden="true" />
       </Button>
@@ -346,7 +347,8 @@ function PublicUnitListSkeleton() {
 
 function PublicLessonSkeleton() {
   return (
-    <div role="status" aria-busy="true" aria-live="polite" aria-label="教材を読み込んでいます">
+    <div role="status" aria-busy="true" aria-live="polite">
+      <span className="sr-only">教材を読み込んでいます</span>
       <div aria-hidden="true">
         <div className="mb-2 flex h-5 flex-wrap items-center gap-1.5">
           <Skeleton className="h-5 w-20 rounded-full" />
@@ -362,7 +364,7 @@ function PublicLessonSkeleton() {
         <Skeleton className="aspect-video w-full rounded-sm border border-border" />
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      <div className="mt-4 flex flex-wrap items-center gap-3" aria-hidden="true">
         <Button type="button" variant="outline" disabled>
           <ChevronLeft size={14} aria-hidden="true" />
           前へ

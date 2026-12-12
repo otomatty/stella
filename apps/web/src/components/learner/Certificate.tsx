@@ -112,14 +112,9 @@ function LiveCertificates({ stages, userId }: { stages: Stage[]; userId: string 
 
 function CertificateListSkeleton() {
   return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-live="polite"
-      aria-label="修了証を読み込んでいます"
-      className="min-w-0"
-    >
-      <section aria-labelledby="issued-h" className="space-y-3.5">
+    <div role="status" aria-busy="true" aria-live="polite" className="min-w-0">
+      <span className="sr-only">修了証を読み込んでいます</span>
+      <section aria-hidden="true" className="space-y-3.5">
         <SectionTitle id="issued-h">
           発行済み
           <span aria-hidden="true" className="h-5 w-6 animate-pulse rounded-full bg-muted" />

@@ -229,9 +229,9 @@ function CertificateVerifySkeleton() {
       role="status"
       aria-busy="true"
       aria-live="polite"
-      aria-label="検証中"
       className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card"
     >
+      <span className="sr-only">修了証を検証しています</span>
       <div className="flex flex-wrap items-start gap-4 px-5 py-6 sm:px-7" aria-hidden="true">
         <Skeleton className="size-12 shrink-0 rounded-full" />
         <div className="min-w-0 flex-[1_1_320px] space-y-1">

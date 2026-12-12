@@ -507,7 +507,10 @@ export function StageDetailSkeleton({ onBack }: { onBack: () => void }) {
         <ChevronLeft size={14} />
         <span>ステージ一覧に戻る</span>
       </button>
-      <div role="status" aria-busy="true" aria-live="polite" aria-label="読み込み中">
+      <div>
+        <span role="status" aria-busy="true" aria-live="polite" className="sr-only">
+          ステージの詳細を読み込んでいます
+        </span>
         <div
           aria-hidden="true"
           className="grid gap-6 items-start grid-cols-1 lg:grid-cols-[1fr_320px]"

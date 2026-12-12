@@ -695,14 +695,9 @@ function StaffIslandDetail({
 
 function StageManagementPanelSkeleton() {
   return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-live="polite"
-      aria-label="目次を読み込んでいます"
-      className="flex flex-col gap-4"
-    >
-      <div>
+    <div role="status" aria-busy="true" aria-live="polite" className="flex flex-col gap-4">
+      <span className="sr-only">目次を読み込んでいます</span>
+      <div aria-hidden="true">
         <label htmlFor="staff-stage-search" className="text-[12px] text-ink-3">
           ステージを探す
         </label>
@@ -713,7 +708,7 @@ function StageManagementPanelSkeleton() {
           className="mt-1 h-9"
         />
       </div>
-      <nav aria-label="ステージ一覧の目次">
+      <nav aria-hidden="true">
         <h2 className="text-[12px] font-semibold">ステージ一覧の目次</h2>
         <p className="text-[11px] text-ink-4">押すとその場所へ寄ります</p>
         <h3 className="mb-1 mt-3 text-[11px] text-ink-3">本土 · Basic</h3>

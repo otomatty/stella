@@ -288,12 +288,8 @@ function ReviewResultSkeleton({ backLabel, onBack }: { backLabel: string; onBack
         <ChevronLeft size={14} />
         {backLabel}
       </button>
-      <div
-        role="status"
-        aria-busy="true"
-        aria-live="polite"
-        aria-label="提出結果を読み込んでいます"
-      >
+      <div role="status" aria-busy="true" aria-live="polite">
+        <span className="sr-only">提出結果を読み込んでいます</span>
         <div className="flex items-start justify-between gap-3 mb-6" aria-hidden="true">
           <div className="w-full max-w-80 min-w-0">
             <div className="flex h-[38.4px] items-center">
@@ -306,7 +302,7 @@ function ReviewResultSkeleton({ backLabel, onBack }: { backLabel: string; onBack
           <Skeleton className="h-5 w-20 shrink-0 rounded-full" />
         </div>
 
-        <div className="grid gap-4" style={{ gridTemplateColumns: "1fr 1fr" }}>
+        <div className="grid gap-4" style={{ gridTemplateColumns: "1fr 1fr" }} aria-hidden="true">
           <div className="flex flex-col gap-4">
             {["管理者からの総評", "ルーブリック", "レビューコメント"].map((title) => (
               <Card key={title}>

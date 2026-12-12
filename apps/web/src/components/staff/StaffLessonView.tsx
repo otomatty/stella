@@ -268,13 +268,10 @@ function StaffLessonViewSkeleton({ back }: { back: ReactNode }) {
     </div>
   );
   return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-live="polite"
-      aria-label="教材を読み込んでいます"
-      className="space-y-5"
-    >
+    <div className="space-y-5">
+      <span role="status" aria-busy="true" aria-live="polite" className="sr-only">
+        教材を読み込んでいます
+      </span>
       <PageHeader
         className="mb-0"
         back={back}

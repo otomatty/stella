@@ -81,12 +81,10 @@ export function UnstartedStageDetail({
 
 function UnstartedStageDetailSkeleton() {
   return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-live="polite"
-      aria-label="ステージの詳細を読み込んでいます"
-    >
+    <>
+      <span role="status" aria-busy="true" aria-live="polite" className="sr-only">
+        ステージの詳細を読み込んでいます
+      </span>
       <PageContainer size="narrow">
         <PageHeader
           back={
@@ -120,6 +118,6 @@ function UnstartedStageDetailSkeleton() {
           </div>
         </div>
       </PageContainer>
-    </div>
+    </>
   );
 }

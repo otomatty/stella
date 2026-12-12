@@ -471,8 +471,9 @@ function QuizPlayerSkeleton() {
   const submitHint = "すべての設問に回答してください";
 
   return (
-    <div role="status" aria-busy="true" aria-live="polite" aria-label="クイズを読み込んでいます">
-      <div className="mb-5 flex items-center gap-3 text-xs text-ink-3">
+    <div role="status" aria-busy="true" aria-live="polite">
+      <span className="sr-only">クイズを読み込んでいます</span>
+      <div className="mb-5 flex items-center gap-3 text-xs text-ink-3" aria-hidden="true">
         <span className="inline-flex items-center gap-1">
           全 <Skeleton className="h-3 w-3" aria-hidden="true" /> 問 · 配点{" "}
           <Skeleton className="h-3 w-4" aria-hidden="true" /> 点
@@ -483,7 +484,7 @@ function QuizPlayerSkeleton() {
         </span>
       </div>
 
-      <Card className="p-6">
+      <Card className="p-6" aria-hidden="true">
         <div className="mb-2 flex h-5 items-center gap-1.5">
           <span className="text-[11.5px] font-semibold text-ink-3">問題 1</span>
           <Skeleton className="h-5 w-16 rounded-full" aria-hidden="true" />
@@ -520,13 +521,19 @@ function QuizPlayerSkeleton() {
         </div>
       </Card>
 
-      <div className="mt-5 hidden items-center justify-between gap-2.5 border-t border-border pt-4 sm:flex">
+      <div
+        className="mt-5 hidden items-center justify-between gap-2.5 border-t border-border pt-4 sm:flex"
+        aria-hidden="true"
+      >
         <span className="text-[11.5px] text-ink-3">{submitHint}</span>
         <Button type="button" variant="accent" disabled>
           確認する
         </Button>
       </div>
-      <div className="fixed inset-x-0 bottom-0 z-[80] border-t border-border bg-card sm:hidden">
+      <div
+        className="fixed inset-x-0 bottom-0 z-[80] border-t border-border bg-card sm:hidden"
+        aria-hidden="true"
+      >
         <div className="pl-4 pr-[88px] pt-2 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
           <div className="mb-1.5 text-[11px] text-ink-3">{submitHint}</div>
           <div className="flex h-12 items-center">
