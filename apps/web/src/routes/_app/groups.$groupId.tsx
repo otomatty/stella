@@ -9,7 +9,7 @@ import { RoleGuard } from "@/components/shell/RoleGuard";
 import { UserAvatar } from "@/components/ui/avatar";
 import { FadeMore } from "@/components/ui/fade-more";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
-import { Skeleton, SkeletonRows } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { ApiClientError } from "@/lib/api-client";
 import {
@@ -50,6 +50,7 @@ function GroupProgressPage() {
   const showBackLink = !(myGroups.status === "ready" && myGroups.groups.length === 1);
   const unavailable = !backendEnabled || currentUserId === null || role !== "learner";
   const showSharedSections = !unavailable && group?.shareProgress && group.shareActivity;
+  const loadingGroup = !unavailable && myGroups.status === "loading";
 
   useEffect(() => {
     if (!showSharedSections || !timelineSection) return;
@@ -106,9 +107,18 @@ function GroupProgressPage() {
           ref={header}
           className="sticky top-[var(--shell-header-height)] z-[9] border-b border-border bg-background/90 pt-2 backdrop-blur"
         >
-          <h1 className="min-w-0 break-words pb-2 text-2xl font-bold">
-            {group?.name ?? "グループ"}
-          </h1>
+          {loadingGroup ? (
+            <div className="pb-2">
+              <h1 className="sr-only">グループ</h1>
+              <div className="flex h-8 items-center" aria-hidden="true">
+                <Skeleton className="h-6 w-48 max-w-full" />
+              </div>
+            </div>
+          ) : (
+            <h1 className="min-w-0 break-words pb-2 text-2xl font-bold">
+              {group?.name ?? "グループ"}
+            </h1>
+          )}
           {showSharedSections && (
             <nav aria-label="このページの中" className="flex flex-wrap gap-x-5">
               {groupSections.map(({ id, label }) => (
@@ -157,8 +167,8 @@ function GroupProgressPage() {
               <GroupTimeline groupId={groupId} />
             ) : null}
           </div>
-        ) : !unavailable && myGroups.status === "loading" ? (
-          <SkeletonRows />
+        ) : loadingGroup ? (
+          <GroupPageSkeleton />
         ) : (
           <p role="alert">
             {!unavailable && myGroups.status === "error" && !myGroups.accessDenied
@@ -214,58 +224,64 @@ function GroupProgress({ groupId }: { groupId: string }) {
 }
 
 function PeerBandsSkeleton() {
-  const segments = ["1", "2", "3", "4", "5", "6", "7", "8"];
-
   return (
     <div role="status" aria-busy="true" aria-live="polite">
       <span className="sr-only">仲間の進捗を読み込んでいます</span>
-      <div className="space-y-4" aria-hidden="true">
-        <div className="overflow-x-auto p-1">
-          <div className="min-w-[239px] space-y-2 sm:min-w-[670px]">
-            <div className="grid h-4 items-center border border-transparent px-3 sm:grid-cols-[200px_200px_minmax(0,1fr)] sm:gap-3">
-              <Skeleton className="hidden h-3 w-12 sm:block" />
-              <Skeleton className="hidden h-3 w-8 sm:block" />
-              <div className="flex gap-[3px] sm:gap-1">
-                {segments.map((key) => (
-                  <div key={key} className="flex min-w-[24px] flex-1 justify-center">
-                    <Skeleton className="h-2.5 w-4" />
-                  </div>
-                ))}
-              </div>
+      <PeerBandsPlaceholder />
+    </div>
+  );
+}
+
+function PeerBandsPlaceholder() {
+  const segments = ["1", "2", "3", "4", "5", "6", "7", "8"];
+
+  return (
+    <div className="space-y-4" aria-hidden="true">
+      <div className="overflow-x-auto p-1">
+        <div className="min-w-[239px] space-y-2 sm:min-w-[670px]">
+          <div className="grid h-4 items-center border border-transparent px-3 sm:grid-cols-[200px_200px_minmax(0,1fr)] sm:gap-3">
+            <Skeleton className="hidden h-3 w-12 sm:block" />
+            <Skeleton className="hidden h-3 w-8 sm:block" />
+            <div className="flex gap-[3px] sm:gap-1">
+              {segments.map((key) => (
+                <div key={key} className="flex min-w-[24px] flex-1 justify-center">
+                  <Skeleton className="h-2.5 w-4" />
+                </div>
+              ))}
             </div>
-            {["first", "second", "third", "fourth"].map((key) => (
-              <div key={key} className="rounded-xl border border-border bg-card">
-                <div className="grid grid-cols-1 items-center gap-2 px-3 py-2 sm:grid-cols-[200px_200px_minmax(0,1fr)] sm:gap-3 sm:py-3">
-                  <div className="flex h-6 min-w-0 items-center justify-between gap-2 sm:justify-start">
-                    <Skeleton className="h-4 w-24" />
-                    <Skeleton className="h-3 w-12 sm:hidden" />
-                  </div>
-                  <div className="hidden sm:block">
-                    <div className="flex h-5 items-center">
-                      <Skeleton className="h-3.5 w-28" />
-                    </div>
-                  </div>
-                  <div className="flex gap-[3px] sm:gap-1">
-                    {segments.map((key) => (
-                      <div
-                        key={key}
-                        className="flex min-h-[24px] min-w-[24px] flex-[1_1_0%] items-center"
-                      >
-                        <Skeleton className="h-3.5 w-full rounded-[4px] sm:h-5" />
-                      </div>
-                    ))}
+          </div>
+          {["first", "second", "third", "fourth"].map((key) => (
+            <div key={key} className="rounded-xl border border-border bg-card">
+              <div className="grid grid-cols-1 items-center gap-2 px-3 py-2 sm:grid-cols-[200px_200px_minmax(0,1fr)] sm:gap-3 sm:py-3">
+                <div className="flex h-6 min-w-0 items-center justify-between gap-2 sm:justify-start">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-3 w-12 sm:hidden" />
+                </div>
+                <div className="hidden sm:block">
+                  <div className="flex h-5 items-center">
+                    <Skeleton className="h-3.5 w-28" />
                   </div>
                 </div>
+                <div className="flex gap-[3px] sm:gap-1">
+                  {segments.map((key) => (
+                    <div
+                      key={key}
+                      className="flex min-h-[24px] min-w-[24px] flex-[1_1_0%] items-center"
+                    >
+                      <Skeleton className="h-3.5 w-full rounded-[4px] sm:h-5" />
+                    </div>
+                  ))}
+                </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-wrap gap-x-4 gap-y-2">
-          <Skeleton className="h-3 w-12" />
-          <Skeleton className="h-3 w-14" />
-          <Skeleton className="h-3 w-14" />
-          <Skeleton className="h-3 w-24" />
-        </div>
+      </div>
+      <div className="flex flex-wrap gap-x-4 gap-y-2">
+        <Skeleton className="h-3 w-12" />
+        <Skeleton className="h-3 w-14" />
+        <Skeleton className="h-3 w-14" />
+        <Skeleton className="h-3 w-24" />
       </div>
     </div>
   );
@@ -688,5 +704,32 @@ function PeerLegend({
         </>
       ) : null}
     </ul>
+  );
+}
+
+function GroupPageSkeleton() {
+  return (
+    <div role="status" aria-busy="true" aria-live="polite" className="space-y-6">
+      <span className="sr-only">グループを読み込んでいます</span>
+      <section className="space-y-3 rounded-xl border border-border bg-card p-4" aria-hidden="true">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <div className="flex items-center gap-1 font-semibold">
+            <h2>今週の目標: 課題の合格</h2>
+            <Skeleton className="h-4 w-5" aria-hidden="true" />
+            <span aria-hidden="true">件</span>
+          </div>
+          <Skeleton className="h-3 w-24" aria-hidden="true" />
+        </div>
+        <div className="flex h-6 items-center gap-3" aria-hidden="true">
+          <Skeleton className="h-2 w-full rounded-full" />
+          <Skeleton className="h-3.5 w-16 shrink-0" />
+        </div>
+      </section>
+
+      <section className={cn(sectionScrollMargin, "space-y-3")} aria-hidden="true">
+        <h2 className="text-lg font-semibold">仲間の進捗</h2>
+        <PeerBandsPlaceholder />
+      </section>
+    </div>
   );
 }

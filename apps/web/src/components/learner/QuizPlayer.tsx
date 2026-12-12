@@ -12,7 +12,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Check, X, CheckCircle, Loader2, HelpCircle } from "@/lib/icons";
-import { SkeletonRows } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -191,7 +191,7 @@ export function QuizPlayer({ lessonId, onComplete }: QuizPlayerProps) {
   const outOfAttempts = attemptsLeft === 0 && history != null && !history.passed;
 
   if (loading) {
-    return <SkeletonRows rows={4} className="py-6" />;
+    return <QuizPlayerSkeleton />;
   }
 
   if (!quiz || quiz.questions.length === 0) {
@@ -463,6 +463,86 @@ export function QuizPlayer({ lessonId, onComplete }: QuizPlayerProps) {
           </div>
         </>
       ) : null}
+    </div>
+  );
+}
+
+function QuizPlayerSkeleton() {
+  const submitHint = "すべての設問に回答してください";
+
+  return (
+    <div role="status" aria-busy="true" aria-live="polite">
+      <span className="sr-only">クイズを読み込んでいます</span>
+      <div className="mb-5 flex items-center gap-3 text-xs text-ink-3" aria-hidden="true">
+        <span className="inline-flex items-center gap-1">
+          全 <Skeleton className="h-3 w-3" aria-hidden="true" /> 問 · 配点{" "}
+          <Skeleton className="h-3 w-4" aria-hidden="true" /> 点
+        </span>
+        <span className="text-ink-4">·</span>
+        <span className="inline-flex items-center gap-1">
+          合格ライン <Skeleton className="h-3 w-4" aria-hidden="true" /> %
+        </span>
+      </div>
+
+      <Card className="p-6" aria-hidden="true">
+        <div className="mb-2 flex h-5 items-center gap-1.5">
+          <span className="text-[11.5px] font-semibold text-ink-3">問題 1</span>
+          <Skeleton className="h-5 w-16 rounded-full" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 text-[11.5px] text-ink-3">
+            配点 <Skeleton className="h-3 w-3" aria-hidden="true" /> 点
+          </span>
+        </div>
+        <div className="mb-1.5" aria-hidden="true">
+          <div className="flex h-[22px] items-center">
+            <Skeleton className="h-4 w-4/5" />
+          </div>
+          <div className="flex h-[22px] items-center">
+            <Skeleton className="h-4 w-3/5" />
+          </div>
+        </div>
+        <div className="mb-4 flex h-4 items-center" aria-hidden="true">
+          <Skeleton className="h-3 w-48 max-w-full" />
+        </div>
+
+        <div aria-hidden="true">
+          {["A", "B", "C", "D"].map((letter) => (
+            <div
+              key={letter}
+              className="mb-2 flex w-full items-start gap-3 rounded-md border border-border-2 bg-card p-3.5"
+            >
+              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-[1.5px] border-border-strong text-[11px] font-semibold text-ink-3">
+                {letter}
+              </span>
+              <div className="flex h-[22.75px] flex-1 items-center">
+                <Skeleton className="h-3.5 w-3/4" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      <div
+        className="mt-5 hidden items-center justify-between gap-2.5 border-t border-border pt-4 sm:flex"
+        aria-hidden="true"
+      >
+        <span className="text-[11.5px] text-ink-3">{submitHint}</span>
+        <Button type="button" variant="accent" disabled>
+          確認する
+        </Button>
+      </div>
+      <div
+        className="fixed inset-x-0 bottom-0 z-[80] border-t border-border bg-card sm:hidden"
+        aria-hidden="true"
+      >
+        <div className="pl-4 pr-[88px] pt-2 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+          <div className="mb-1.5 text-[11px] text-ink-3">{submitHint}</div>
+          <div className="flex h-12 items-center">
+            <Button type="button" variant="accent" className="w-full" disabled>
+              確認する
+            </Button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

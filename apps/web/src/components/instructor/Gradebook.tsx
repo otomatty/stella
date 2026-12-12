@@ -14,7 +14,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Award, CheckCircle, Download, Loader2 } from "@/lib/icons";
 import { NativeSelect } from "@/components/ui/native-select";
-import { SkeletonRows } from "@/components/ui/skeleton";
+import { TableSkeleton } from "@/components/ui/skeleton";
 import { PageHeader } from "@/components/common/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -36,6 +36,9 @@ import { downloadCsv } from "@/lib/csv";
 interface GradebookProps {
   stages: Stage[];
 }
+
+const GRADEBOOK_HEADINGS = ["受講者", "教材", "クイズ", "課題", "状態", "操作"] as const;
+const GRADEBOOK_RIGHT_ALIGNED_COLUMNS: readonly number[] = [5];
 
 export const Gradebook = ({ stages }: GradebookProps) => {
   const [stageId, setStageId] = useState<string>(() => stages[0]?.id ?? "");
@@ -139,7 +142,13 @@ export const Gradebook = ({ stages }: GradebookProps) => {
           (現在はデモ表示のため利用できません)。
         </div>
       ) : loading ? (
-        <SkeletonRows rows={5} className="py-6" />
+        <Card className="overflow-hidden">
+          <TableSkeleton
+            headings={GRADEBOOK_HEADINGS}
+            alignRight={GRADEBOOK_RIGHT_ALIGNED_COLUMNS}
+            cellContentClassName="h-9"
+          />
+        </Card>
       ) : !data ? (
         <div className="text-[13px] text-ink-3">ステージを選択してください。</div>
       ) : data.rows.length === 0 ? (
@@ -171,12 +180,16 @@ function GradebookTable({
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>受講者</TableHead>
-            <TableHead>教材</TableHead>
-            <TableHead>クイズ</TableHead>
-            <TableHead>課題</TableHead>
-            <TableHead>状態</TableHead>
-            <TableHead className="text-right">操作</TableHead>
+            {GRADEBOOK_HEADINGS.map((heading, column) => (
+              <TableHead
+                key={heading}
+                className={
+                  GRADEBOOK_RIGHT_ALIGNED_COLUMNS.includes(column) ? "text-right" : undefined
+                }
+              >
+                {heading}
+              </TableHead>
+            ))}
           </TableRow>
         </TableHeader>
         <TableBody>

@@ -21,7 +21,7 @@ import { LessonTypeIcon, lessonTypeLabel } from "@/components/learner/StageDetai
 import { LessonMarkdown, PlainMarkdownSlides } from "@/components/learner/MarkdownSlides";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { SkeletonRows } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { usePublicLesson, usePublicUnits } from "@/hooks/usePublicContent";
 import { getSession, loadSession, signInWithGoogle, subscribeToAuth } from "@/lib/auth-client";
 import { isBackendConfigured } from "@/lib/backend";
@@ -179,7 +179,7 @@ export function PublicStartPage() {
       </ol>
 
       {loading ? (
-        <SkeletonRows rows={4} />
+        <PublicUnitListSkeleton />
       ) : error ? (
         <p className="rounded-md border border-border bg-card p-4 text-[12.5px] text-ink-3">
           案内を読み込めませんでした。時間をおいて開き直してください。
@@ -229,7 +229,7 @@ export function PublicLessonPage({ lessonId }: { lessonId: string }) {
       </Link>
 
       {loading ? (
-        <SkeletonRows rows={6} />
+        <PublicLessonSkeleton />
       ) : error ? (
         <p className="rounded-md border border-border bg-card p-4 text-[12.5px] text-ink-3">
           教材を読み込めませんでした。時間をおいて開き直してください。
@@ -303,5 +303,88 @@ export function PublicLessonPage({ lessonId }: { lessonId: string }) {
 
       <NextSteps />
     </PublicShell>
+  );
+}
+
+function PublicUnitListSkeleton() {
+  return (
+    <div role="status" aria-busy="true" aria-live="polite">
+      <span className="sr-only">導入案内を読み込んでいます</span>
+      <Button type="button" variant="accent" size="lg" className="mb-6" aria-hidden="true" disabled>
+        最初から読む
+        <ChevronRight size={14} aria-hidden="true" />
+      </Button>
+      <div className="space-y-4" aria-hidden="true">
+        {["first", "second", "third"].map((key) => (
+          <section key={key} className="overflow-hidden rounded-lg border border-border bg-card">
+            <div className="border-b border-border px-4 py-3">
+              <div className="flex h-[18.4px] items-center">
+                <Skeleton className="h-3 w-28" />
+              </div>
+              <div className="flex h-6 items-center">
+                <Skeleton className="h-4 w-48 max-w-full" />
+              </div>
+            </div>
+            <ul className="divide-y divide-border">
+              {["w-4/5", "w-3/5", "w-2/3"].map((width) => (
+                <li key={width} className="flex items-center gap-3 px-4 py-3">
+                  <Skeleton className="size-3.5 shrink-0 rounded-sm" />
+                  <div className="flex h-[21.6px] min-w-0 flex-1 items-center">
+                    <Skeleton className={`h-3.5 max-w-56 ${width}`} />
+                  </div>
+                  <Skeleton className="h-3 w-12 shrink-0" />
+                  <Skeleton className="hidden h-3 w-8 shrink-0 sm:block" />
+                  <ChevronRight size={14} className="shrink-0 text-ink-3" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PublicLessonSkeleton() {
+  return (
+    <div role="status" aria-busy="true" aria-live="polite">
+      <span className="sr-only">教材を読み込んでいます</span>
+      <div aria-hidden="true">
+        <div className="mb-2 flex h-5 flex-wrap items-center gap-1.5">
+          <Skeleton className="h-5 w-20 rounded-full" />
+          <Skeleton className="h-3 w-32" />
+        </div>
+        <div className="flex h-[28.6px] items-center">
+          <Skeleton className="h-[22px] w-3/4 max-w-96" />
+        </div>
+        <div className="mb-5 mt-1 flex h-5 items-center gap-1">
+          <Clock size={12} className="text-ink-3" />
+          <Skeleton className="h-3 w-8" />
+        </div>
+        <Skeleton className="aspect-video w-full rounded-sm border border-border" />
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center gap-3" aria-hidden="true">
+        <Button type="button" variant="outline" disabled>
+          <ChevronLeft size={14} aria-hidden="true" />
+          前へ
+        </Button>
+        <div className="flex min-w-[56px] justify-center" aria-hidden="true">
+          <Skeleton className="h-3 w-8" />
+        </div>
+        <Button type="button" variant="outline" disabled>
+          次へ
+          <ChevronRight size={14} aria-hidden="true" />
+        </Button>
+      </div>
+
+      <div
+        className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5"
+        aria-hidden="true"
+      >
+        <Skeleton className="h-8 w-36 rounded-full" />
+        <Skeleton className="h-8 w-36 rounded-full" />
+      </div>
+    </div>
   );
 }

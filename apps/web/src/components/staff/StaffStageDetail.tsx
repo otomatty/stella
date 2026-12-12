@@ -1,4 +1,4 @@
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import type { StageWithChildren, StageGradebook } from "@stella/shared/cms/types";
 import { TASK_KIND_LABELS, type TaskKind } from "@stella/shared/tasks/manifest";
@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Skeleton, SkeletonRows } from "@/components/ui/skeleton";
+import { Skeleton, TableSkeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -40,6 +40,7 @@ import {
   prerequisitesLabel,
   LESSON_TYPE_LABELS,
   parseStaffStageTab,
+  type StaffStageTab,
   type StaffTaskFilter,
   type StaffStageSection,
 } from "./staff-stage-detail";
@@ -111,9 +112,9 @@ export function StaffStageDetail({ stageId }: { stageId: string }) {
   );
   return (
     <PageContainer size="wide" className="space-y-5">
-      {loading || error || !data || !stage || !node ? back : null}
+      {!loading && (error || !data || !stage || !node) ? back : null}
       {loading ? (
-        <StaffStageDetailSkeleton />
+        <StaffStageDetailSkeleton back={back} tab={tab} />
       ) : error ? (
         <div className="space-y-3">
           <p role="alert" className="text-sm text-danger">
@@ -284,99 +285,168 @@ function TaskTableHeader() {
   );
 }
 
-function StaffStageDetailSkeleton() {
+function StaffStageDetailSkeleton({ back, tab }: { back: ReactNode; tab: StaffStageTab }) {
   return (
-    <div
-      role="status"
-      aria-busy="true"
-      aria-live="polite"
-      aria-label="読み込み中"
-      className="space-y-5"
-    >
-      <div aria-hidden="true" className="space-y-3">
-        <div className="flex flex-wrap gap-2">
-          <Skeleton className="h-5 w-16 max-w-full rounded-full" />
-          <Skeleton className="h-5 w-12 max-w-full rounded-full" />
-        </div>
-        <Skeleton className="h-7 w-80 max-w-full" />
-        <Skeleton className="h-3.5 w-40 max-w-full" />
-        <Skeleton className="h-4 w-[28rem] max-w-full" />
-        <div className="flex flex-wrap gap-2">
-          <Skeleton className="h-8 w-36 max-w-full rounded-md" />
-          <Skeleton className="h-8 w-40 max-w-full rounded-md" />
-          <Skeleton className="h-8 w-28 max-w-full rounded-md" />
-        </div>
-      </div>
-      <Card aria-hidden="true" className="flex flex-wrap gap-x-8 gap-y-3 p-4">
-        <Skeleton className="h-4 w-20 max-w-full" />
-        <Skeleton className="h-4 w-20 max-w-full" />
-        <Skeleton className="h-4 w-24 max-w-full" />
-        <Skeleton className="h-4 w-28 max-w-full" />
-      </Card>
-      <div aria-hidden="true">
-        <div className="inline-flex max-w-full items-center gap-1 overflow-x-auto border-b border-border -mb-px [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {[
-            { tab: "tasks", width: "w-14" },
-            { tab: "outline", width: "w-10" },
-            { tab: "learners", width: "w-10" },
-          ].map(({ tab, width }) => (
-            <div key={tab} className="shrink-0 px-3.5 py-2">
-              <Skeleton className={`h-4 max-w-full ${width}`} />
-            </div>
-          ))}
-        </div>
-        <div className="mt-5 min-w-0 space-y-4">
-          <div className="flex flex-wrap items-end gap-4">
-            <div className="flex max-w-full flex-col gap-1">
-              <Skeleton className="h-3.5 w-8 max-w-full" />
-              <Skeleton className="h-8 w-24 max-w-full" />
-            </div>
-            <div className="flex min-w-0 max-w-full flex-col gap-1">
-              <Skeleton className="h-3.5 w-24 max-w-full" />
-              <Skeleton className="h-10 w-64 max-w-full" />
-            </div>
-            <div className="flex max-w-full items-center gap-2 py-1.5">
-              <Skeleton className="size-4 max-w-full shrink-0" />
-              <Skeleton className="h-3.5 w-48 max-w-full" />
-            </div>
+    <div className="space-y-5">
+      <span role="status" aria-busy="true" aria-live="polite" className="sr-only">
+        ステージを読み込んでいます
+      </span>
+      <PageHeader
+        className="mb-0"
+        back={back}
+        eyebrow={
+          <>
+            <Skeleton aria-hidden="true" className="h-5 w-16 rounded-full" />
+            <Skeleton aria-hidden="true" className="h-5 w-12 rounded-full" />
+          </>
+        }
+        title={
+          <span aria-hidden="true" className="flex items-center gap-3">
+            <span className="size-9 shrink-0 animate-pulse rounded-full border border-border bg-muted" />
+            <span className="h-[22px] min-w-0 w-80 animate-pulse rounded-md bg-muted" />
+          </span>
+        }
+        sub={
+          <div aria-hidden="true" className="flex h-4 items-center">
+            <Skeleton className="h-3 w-40 max-w-full" />
           </div>
-          <Card className="min-w-0">
-            <Table>
-              <TaskTableHeader />
-              <TableBody>
-                {["first-unit", "second-unit"].map((unit) => (
-                  <Fragment key={unit}>
-                    <TableRow className="bg-sunken">
-                      <TableCell colSpan={8}>
-                        <Skeleton className="h-4 w-64 max-w-full" />
-                      </TableCell>
-                    </TableRow>
-                    {["first-task", "second-task"].map((task) => (
-                      <TableRow key={task}>
-                        <TableCell>
-                          <Skeleton className="h-4 w-48 max-w-full" />
-                          <Skeleton className="mt-1.5 h-3 w-14 max-w-full" />
-                        </TableCell>
-                        <TableCell>
-                          <Skeleton className="h-4 w-10 max-w-full" />
-                        </TableCell>
-                        {TASK_TABLE_HEADINGS.slice(2, 7).map((title) => (
-                          <TableCell key={title} className="text-right">
-                            <Skeleton className="ml-auto h-4 w-6 max-w-full" />
-                          </TableCell>
-                        ))}
-                        <TableCell className="min-w-48">
-                          <Skeleton className="h-3.5 w-40 max-w-full" />
+        }
+        meta={
+          <div aria-hidden="true" className="flex h-[21px] items-center">
+            <Skeleton className="h-3 w-[28rem] max-w-full" />
+          </div>
+        }
+        actions={
+          <>
+            <Skeleton aria-hidden="true" className="h-7 w-36 rounded-full" />
+            <Skeleton aria-hidden="true" className="h-8 w-28 rounded-full border border-border-2" />
+          </>
+        }
+      />
+      <Card
+        aria-hidden="true"
+        className="flex flex-wrap gap-x-8 gap-y-3 p-4 text-[13px] tabular-nums"
+      >
+        <div className="flex items-center gap-1">
+          受講中 <Skeleton aria-hidden="true" className="h-3.5 w-4" />
+        </div>
+        <div className="flex items-center gap-1">
+          人の確認待ち <Skeleton aria-hidden="true" className="h-3.5 w-4" />
+        </div>
+      </Card>
+      <Tabs value={tab} aria-hidden="true">
+        <TabsList aria-label="ステージ詳細">
+          <TabsTrigger value="tasks" disabled className="disabled:opacity-100">
+            課題
+            <span
+              aria-hidden="true"
+              className="ml-0.5 h-4 w-6 animate-pulse rounded-full bg-muted"
+            />
+          </TabsTrigger>
+          <TabsTrigger value="outline" disabled className="disabled:opacity-100">
+            構成
+          </TabsTrigger>
+          <TabsTrigger value="learners" disabled className="disabled:opacity-100">
+            受講者
+          </TabsTrigger>
+        </TabsList>
+        {tab === "tasks" ? (
+          <div className="mt-5 min-w-0 space-y-4">
+            <FilterBar className="text-[13px] lg:gap-4">
+              <FilterField
+                label="種別"
+                htmlFor="staff-task-kind"
+                className="lg:[&>label]:text-[13px] lg:[&>label]:text-inherit"
+              >
+                <NativeSelect id="staff-task-kind" className="w-full sm:w-auto" size="sm" disabled>
+                  <option value="all">すべて</option>
+                  {Object.entries(TASK_KIND_LABELS).map(([kind, label]) => (
+                    <option key={kind} value={kind}>
+                      {label}
+                    </option>
+                  ))}
+                </NativeSelect>
+              </FilterField>
+              <FilterField
+                label="題か ID を検索"
+                htmlFor="staff-task-query"
+                className="lg:[&>label]:text-[13px] lg:[&>label]:text-inherit"
+              >
+                <Input id="staff-task-query" className="w-full sm:w-64 lg:w-full" disabled />
+              </FilterField>
+              <label
+                className="col-span-2 flex items-center gap-2 py-1.5 sm:col-span-1"
+                htmlFor="staff-task-waiting"
+              >
+                <input id="staff-task-waiting" type="checkbox" disabled />
+                人の確認待ちがある課題だけ
+              </label>
+            </FilterBar>
+            <Card className="min-w-0">
+              <Table>
+                <TaskTableHeader />
+                <TableBody aria-hidden="true">
+                  {["first-unit", "second-unit"].map((unit) => (
+                    <Fragment key={unit}>
+                      <TableRow className="bg-sunken">
+                        <TableCell colSpan={TASK_TABLE_HEADINGS.length}>
+                          <div className="flex h-[21px] items-center">
+                            <Skeleton className="h-3.5 w-64 max-w-full" />
+                          </div>
                         </TableCell>
                       </TableRow>
-                    ))}
-                  </Fragment>
-                ))}
-              </TableBody>
-            </Table>
+                      {["first-task", "second-task"].map((task) => (
+                        <TableRow key={task}>
+                          <TableCell>
+                            <div className="flex h-5 items-center">
+                              <Skeleton className="h-3.5 w-48 max-w-full" />
+                            </div>
+                            <div className="flex h-[21px] items-center">
+                              <Skeleton className="h-2.5 w-14 max-w-full" />
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <Skeleton className="h-3.5 w-10 max-w-full" />
+                          </TableCell>
+                          {TASK_TABLE_HEADINGS.slice(2).map((title) => (
+                            <TableCell key={title} className="text-right">
+                              <Skeleton className="ml-auto h-3.5 w-6 max-w-full" />
+                            </TableCell>
+                          ))}
+                        </TableRow>
+                      ))}
+                    </Fragment>
+                  ))}
+                </TableBody>
+              </Table>
+            </Card>
+          </div>
+        ) : tab === "learners" ? (
+          <div className="mt-5 space-y-4">
+            <span className="text-sm text-brand">成績台帳で開く</span>
+            <Card>
+              <TableSkeleton headings={LEARNERS_TABLE_HEADINGS} cellContentClassName="h-20" />
+            </Card>
+          </div>
+        ) : (
+          <Card className="mt-5">
+            <div className="flex items-center gap-3 p-4">
+              <div className="flex h-[21px] items-center">
+                <Skeleton className="h-3.5 w-36 max-w-full" />
+              </div>
+              <Skeleton className="h-3 w-32" />
+            </div>
+            <ul className="divide-y divide-border border-t border-border">
+              {["w-40", "w-48", "w-36", "w-56"].map((width) => (
+                <li key={width} className="flex min-h-11 items-center gap-2 px-4 py-3">
+                  <Skeleton className="h-5 w-14 shrink-0 rounded-full" />
+                  <Skeleton className={`h-3.5 max-w-full ${width}`} />
+                </li>
+              ))}
+            </ul>
           </Card>
-        </div>
-      </div>
+        )}
+      </Tabs>
     </div>
   );
 }
@@ -459,14 +529,14 @@ function TasksTab({
               .map((section) => (
                 <Fragment key={section.section.id}>
                   <TableRow className="bg-sunken">
-                    <TableCell colSpan={8} className="font-semibold">
+                    <TableCell colSpan={TASK_TABLE_HEADINGS.length} className="font-semibold">
                       {section.section.title} · 教材 {section.lessonCount} 件 ·{" "}
                       {section.tasks.length} 課題
                     </TableCell>
                   </TableRow>
                   {section.visible.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={8} className="text-ink-3">
+                      <TableCell colSpan={TASK_TABLE_HEADINGS.length} className="text-ink-3">
                         この単元に課題はありません
                       </TableCell>
                     </TableRow>
@@ -510,7 +580,7 @@ function TasksTab({
               ))}
             {matches.every((section) => (filtering ? section.visible.length === 0 : false)) ? (
               <TableRow>
-                <TableCell colSpan={8} className="text-ink-3">
+                <TableCell colSpan={TASK_TABLE_HEADINGS.length} className="text-ink-3">
                   該当する課題はありません
                 </TableCell>
               </TableRow>
@@ -636,6 +706,8 @@ function useTabData<T>(load: () => Promise<T>) {
   return { data, error, loaded };
 }
 
+const LEARNERS_TABLE_HEADINGS = ["受講者", "状態", "教材", "課題", "完了"] as const;
+
 function LearnersTab({ stageId }: { stageId: string }) {
   const load = useCallback(() => fetchStageGradebook(stageId), [stageId]);
   const { data, error, loaded } = useTabData<StageGradebook | null>(load);
@@ -649,7 +721,9 @@ function LearnersTab({ stageId }: { stageId: string }) {
           {error}
         </p>
       ) : !loaded ? (
-        <SkeletonRows />
+        <Card>
+          <TableSkeleton headings={LEARNERS_TABLE_HEADINGS} cellContentClassName="h-20" />
+        </Card>
       ) : !data || data.rows.length === 0 ? (
         <p className="text-sm text-ink-3">まだ受講者はいません</p>
       ) : (
@@ -657,7 +731,7 @@ function LearnersTab({ stageId }: { stageId: string }) {
           <Table>
             <TableHeader>
               <TableRow>
-                {["受講者", "状態", "教材", "課題", "完了"].map((title) => (
+                {LEARNERS_TABLE_HEADINGS.map((title) => (
                   <TableHead key={title}>{title}</TableHead>
                 ))}
               </TableRow>

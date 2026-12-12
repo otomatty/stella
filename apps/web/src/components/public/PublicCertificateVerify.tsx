@@ -112,16 +112,7 @@ export const PublicCertificateVerify = ({ certCode }: { certCode: string }) => {
         </header>
 
         {state === "loading" ? (
-          <div
-            role="status"
-            aria-busy="true"
-            aria-live="polite"
-            aria-label="検証中"
-            className="space-y-3 py-6"
-          >
-            <Skeleton className="mx-auto h-5 w-48" />
-            <Skeleton className="h-40 w-full" />
-          </div>
+          <CertificateVerifySkeleton />
         ) : (
           <>
             <section
@@ -231,3 +222,32 @@ export const PublicCertificateVerify = ({ certCode }: { certCode: string }) => {
     </main>
   );
 };
+
+function CertificateVerifySkeleton() {
+  return (
+    <section
+      role="status"
+      aria-busy="true"
+      aria-live="polite"
+      className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card"
+    >
+      <span className="sr-only">修了証を検証しています</span>
+      <div className="flex flex-wrap items-start gap-4 px-5 py-6 sm:px-7" aria-hidden="true">
+        <Skeleton className="size-12 shrink-0 rounded-full" />
+        <div className="min-w-0 flex-[1_1_320px] space-y-1">
+          <div className="flex h-[35.2px] items-center">
+            <Skeleton className="h-5 w-56 max-w-full" />
+          </div>
+          <div>
+            <div className="flex h-[23px] items-center">
+              <Skeleton className="h-3.5 w-full max-w-md" />
+            </div>
+            <div className="flex h-[23px] items-center">
+              <Skeleton className="h-3.5 w-2/3 max-w-xs" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

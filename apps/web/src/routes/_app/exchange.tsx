@@ -86,10 +86,7 @@ function ExchangeCatalog() {
         sub={balance === null ? "残高 —" : `残高 ${balance.toLocaleString("ja-JP")} pt`}
       />
       {state.status === "loading" ? (
-        <div role="status">
-          <span className="sr-only">交換できるステージを読み込んでいます</span>
-          <Skeleton className="h-40 w-full max-w-sm" />
-        </div>
+        <ExchangeCatalogSkeleton />
       ) : state.status === "error" ? (
         <div className="space-y-3">
           <p role="alert" className="text-sm text-danger">
@@ -175,5 +172,35 @@ function ExchangeCatalog() {
         ) : null}
       </Dialog>
     </PageContainer>
+  );
+}
+
+function ExchangeCatalogSkeleton() {
+  return (
+    <div role="status" aria-busy="true" aria-live="polite">
+      <span className="sr-only">交換できるステージを読み込んでいます</span>
+      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
+        <li>
+          <Card className="flex h-full flex-col overflow-hidden">
+            <Skeleton className="aspect-[16/9] w-full rounded-none border-b border-border" />
+            <div className="flex flex-1 flex-col gap-2 p-4">
+              <div className="flex h-4 items-center">
+                <Skeleton className="h-2.5 w-16" />
+              </div>
+              <div className="flex h-[22.4px] items-center">
+                <Skeleton className="h-3.5 w-2/3" />
+              </div>
+              <div className="flex h-5 items-center">
+                <Skeleton className="h-3.5 w-4/5" />
+              </div>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
+                <Skeleton className="h-3.5 w-14" />
+                <Skeleton className="h-7 w-16 rounded-full" />
+              </div>
+            </div>
+          </Card>
+        </li>
+      </ul>
+    </div>
   );
 }

@@ -25,6 +25,105 @@
   }
 })();
 </script>
+<style>
+  /* #root の直下にない場合も表示する。直下ではフェードの開始値で遅延中だけ隠す。 */
+  @property --app-splash-opacity {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+  }
+
+  body:has(.app-splash) {
+    margin: 0;
+  }
+
+  /* React が中身を置き換えても、同じ #root で表示のアニメーションを続ける。 */
+  #root:has(> .app-splash) {
+    animation: app-splash-reveal 200ms ease 250ms both;
+  }
+
+  .app-splash {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    background: #f7f7f9;
+    color: #0e0e10;
+  }
+
+  html.dark .app-splash {
+    background: #0d0d10;
+    color: #f4f4f7;
+  }
+
+  .app-splash-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    opacity: var(--app-splash-opacity, 1);
+  }
+
+  .app-splash-tile {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 55%, #b45309 100%);
+    color: #fff;
+  }
+
+  .app-splash-mark {
+    width: 62%;
+    height: 62%;
+    display: block;
+  }
+
+  .app-splash-name {
+    font: 700 13px/1.6 "Figtree", "Noto Sans JP", sans-serif;
+    letter-spacing: 0.04em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-splash-track {
+    width: 96px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #efeff2;
+    color: #5749db;
+  }
+
+  html.dark .app-splash-track {
+    background: #23232b;
+    color: #a78bfa;
+  }
+
+  .app-splash-indicator {
+    width: calc(100% / 3);
+    height: 100%;
+    border-radius: inherit;
+    background: currentColor;
+    transform: translateX(100%);
+    animation: app-splash-progress 1.4s linear infinite;
+  }
+
+  @keyframes app-splash-reveal {
+    from { --app-splash-opacity: 0; }
+    to { --app-splash-opacity: 1; }
+  }
+
+  @keyframes app-splash-progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .app-splash-indicator {
+      animation: none;
+    }
+  }
+</style>
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -34,7 +133,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;900&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
-<div id="root"></div>
+<div id="root">
+  <!-- React 側の AppSplash.tsx と同じ構造。マークアップを変えるときは両方を直す。 -->
+  <div role="status" aria-busy="true" aria-live="polite" aria-label="読み込み中" class="app-splash">
+    <div class="app-splash-content" aria-hidden="true">
+      <div class="app-splash-tile">
+        <svg viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false" class="app-splash-mark">
+          <path fill="currentColor" d="M256 92 L298 232 L448 232 L326 316 L368 456 L256 372 L144 456 L186 316 L64 232 L214 232 Z"></path>
+        </svg>
+      </div>
+      <span class="app-splash-name">STELLA</span>
+      <div class="app-splash-track">
+        <div class="app-splash-indicator"></div>
+      </div>
+    </div>
+  </div>
+</div>
 <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

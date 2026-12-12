@@ -6,8 +6,8 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { StageIconBadge } from "@/components/common/StageIcon";
 import { useAppShell } from "@/components/shell/app-shell-context";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useSkillMap } from "@/hooks/useSkillMap";
-import { StageDetailSkeleton } from "./StageDetail";
 
 export function UnstartedStageDetail({
   stageId,
@@ -34,8 +34,7 @@ export function UnstartedStageDetail({
     }
   };
 
-  if ((!map.map && !map.error) || (starting && !stage))
-    return <StageDetailSkeleton onBack={() => shell.setPage("dash")} />;
+  if ((!map.map && !map.error) || (starting && !stage)) return <UnstartedStageDetailSkeleton />;
 
   if (!stage && !map.error) return fallback;
 
@@ -77,5 +76,48 @@ export function UnstartedStageDetail({
         </div>
       )}
     </PageContainer>
+  );
+}
+
+function UnstartedStageDetailSkeleton() {
+  return (
+    <>
+      <span role="status" aria-busy="true" aria-live="polite" className="sr-only">
+        ステージの詳細を読み込んでいます
+      </span>
+      <PageContainer size="narrow">
+        <PageHeader
+          back={
+            <Link to="/" className="hover:underline">
+              ステージ一覧へ
+            </Link>
+          }
+          title={
+            <span aria-hidden="true" className="flex items-center gap-3">
+              <span className="size-9 shrink-0 animate-pulse rounded-full border border-border bg-muted" />
+              <span className="h-[19px] w-80 max-w-full animate-pulse rounded-md bg-muted sm:h-[22px]" />
+            </span>
+          }
+          sub={
+            <div aria-hidden="true" className="flex h-[21px] items-center">
+              <Skeleton className="h-3 w-20" />
+            </div>
+          }
+        />
+        <div aria-hidden="true" className="space-y-4">
+          <div>
+            <div className="flex h-5 items-center">
+              <Skeleton className="h-3.5 w-full" />
+            </div>
+            <div className="flex h-5 items-center">
+              <Skeleton className="h-3.5 w-2/3" />
+            </div>
+          </div>
+          <div className="flex h-8 items-center">
+            <Skeleton className="h-8 w-[136px] rounded-full" />
+          </div>
+        </div>
+      </PageContainer>
+    </>
   );
 }

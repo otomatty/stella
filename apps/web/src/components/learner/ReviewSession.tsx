@@ -7,7 +7,7 @@ import { getSrsToday } from "@/lib/srs-api";
 import { reviewSlotLabel } from "@/lib/today-plan";
 import { PageHeader } from "@/components/common/PageHeader";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ReviewQuestionRunner } from "./ReviewQuestionRunner";
 
@@ -70,7 +70,7 @@ export function ReviewSession({ enabled, trainingCount, onAnswered }: ReviewSess
       />
 
       {enabled && loading ? (
-        <Skeleton className="h-40 w-full" />
+        <ReviewSessionSkeleton />
       ) : loadError ? (
         <p role="alert" className="text-sm text-destructive">
           今日の復習を取得できませんでした。{loadError}
@@ -114,5 +114,43 @@ export function ReviewSession({ enabled, trainingCount, onAnswered }: ReviewSess
         />
       )}
     </>
+  );
+}
+
+function ReviewSessionSkeleton() {
+  return (
+    <div role="status" aria-busy="true" aria-live="polite">
+      <span className="sr-only">今日の復習を読み込んでいます</span>
+      <Card aria-hidden="true">
+        <CardHeader className="flex-col items-stretch" aria-hidden="true">
+          <div className="flex h-4 items-center">
+            <Skeleton className="h-2.5 w-14" />
+          </div>
+          <div>
+            <div className="flex h-[21px] items-center">
+              <Skeleton className="h-3.5 w-4/5" />
+            </div>
+            <div className="flex h-[21px] items-center">
+              <Skeleton className="h-3.5 w-3/5" />
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Skeleton aria-hidden="true" className="mb-4 h-[5px] w-full rounded-full" />
+          <div className="flex flex-col gap-2" aria-hidden="true">
+            {["w-3/5", "w-1/2", "w-2/3", "w-2/5"].map((width) => (
+              <div key={width} className="rounded-md border border-border px-3 py-2">
+                <div className="flex h-5 items-center">
+                  <Skeleton className={`h-3.5 ${width}`} />
+                </div>
+              </div>
+            ))}
+          </div>
+          <Button variant="accent" className="mt-4" disabled>
+            回答する
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

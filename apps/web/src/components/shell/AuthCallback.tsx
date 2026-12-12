@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { XCircle } from "@/lib/icons";
 import { Button } from "@/components/ui/button";
-import { PageSkeleton } from "@/components/ui/skeleton";
+import { AppSplash } from "@/components/shell/AppSplash";
 import { completeLogin } from "@/lib/auth";
 import { readStellaStorage, removeStellaStorage } from "@/lib/brand-storage";
 import { POST_LOGIN_REDIRECT_KEY } from "@/components/shell/AppShell";
@@ -52,5 +52,5 @@ export function AuthCallback() {
     );
   }
 
-  return <PageSkeleton label="ログイン処理中" />;
+  return <AppSplash label="ログイン処理中" />;
 }

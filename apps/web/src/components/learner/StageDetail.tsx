@@ -495,6 +495,8 @@ const SKELETON_CRITERIA = ["first-criterion", "second-criterion", "third-criteri
 
 /** 受講者のステージ詳細を読んでいる間。読み込み後の外枠だけを出す。 */
 export function StageDetailSkeleton({ onBack }: { onBack: () => void }) {
+  const handheld = useIsHandheld();
+
   return (
     <>
       <button
@@ -505,7 +507,10 @@ export function StageDetailSkeleton({ onBack }: { onBack: () => void }) {
         <ChevronLeft size={14} />
         <span>ステージ一覧に戻る</span>
       </button>
-      <div role="status" aria-busy="true" aria-live="polite" aria-label="読み込み中">
+      <div>
+        <span role="status" aria-busy="true" aria-live="polite" className="sr-only">
+          ステージの詳細を読み込んでいます
+        </span>
         <div
           aria-hidden="true"
           className="grid gap-6 items-start grid-cols-1 lg:grid-cols-[1fr_320px]"
@@ -513,45 +518,66 @@ export function StageDetailSkeleton({ onBack }: { onBack: () => void }) {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <Skeleton className="h-5 w-20 max-w-full rounded-full" />
-              <Skeleton className="h-3 w-10 max-w-full" />
+              <span className="text-[11.5px] text-ink-3">カテゴリ</span>
             </div>
-            <Skeleton className="h-8 w-96 max-w-full mb-2.5" />
+            <div className="mb-2.5 flex min-h-[42px] items-center gap-3">
+              <Skeleton className="size-10 shrink-0 rounded-full border border-border" />
+              <Skeleton className="h-[26px] w-96 max-w-full" />
+            </div>
             <div className="flex flex-wrap items-center gap-4 mb-6">
               {SKELETON_META.map((key) => (
-                <Skeleton key={key} className="h-4 w-20 max-w-full" />
+                <div key={key} className="flex h-[21px] items-center">
+                  <Skeleton className="h-3.5 w-20 max-w-full" />
+                </div>
               ))}
             </div>
-            <div className="mb-7 max-w-[720px] space-y-2">
-              <Skeleton className="h-4 w-full" />
-              <Skeleton className="h-4 w-2/3" />
+            <div className="mb-7 max-w-[720px]">
+              <div className="flex h-[23px] items-center">
+                <Skeleton className="h-3.5 w-full" />
+              </div>
+              <div className="flex h-[23px] items-center">
+                <Skeleton className="h-3.5 w-2/3" />
+              </div>
             </div>
             <section className="border border-border rounded-lg mb-6">
               <div className="px-4 py-3 border-b border-border flex items-center justify-between">
                 <h2 className="font-semibold text-sm">単元の課題</h2>
-                <Skeleton className="h-8 w-24 max-w-full" />
+                <Button disabled>状態を更新</Button>
               </div>
-              <TaskRowsSkeleton />
+              <TaskRowsSkeleton handheld={handheld} />
             </section>
             <Card className="mb-6">
               <CardHeader>
                 <CardTitle>シラバス</CardTitle>
                 <CardActions>
-                  <Skeleton className="h-3 w-16 max-w-full" />
+                  <div className="flex items-center gap-1 text-[11.5px] text-ink-3">
+                    <Skeleton className="h-2.5 w-8" /> 完了
+                  </div>
                 </CardActions>
               </CardHeader>
               {SKELETON_SECTIONS.map((section) => (
                 <div key={section}>
-                  <div className="flex items-center px-4 py-3 border-b border-border bg-sunken">
+                  <div className="flex min-h-[45px] items-center gap-2.5 px-4 py-3 border-b border-border bg-sunken">
                     <Skeleton className="h-3.5 w-48 max-w-full" />
-                    <Skeleton className="ml-auto h-3 w-12 max-w-full" />
+                    <div className="ml-auto flex items-center gap-1 text-[11.5px] text-ink-3">
+                      <Skeleton className="h-2.5 w-8" /> 完了
+                    </div>
                   </div>
                   {SKELETON_LESSONS.map((lesson) => (
-                    <div key={lesson} className="flex items-start gap-2.5 px-4 py-2.5">
-                      <Skeleton className="size-4 max-w-full rounded-full shrink-0" />
-                      <div>
-                        <Skeleton className="h-3.5 w-64 max-w-full" />
-                        <Skeleton className="mt-1.5 h-2.5 w-20 max-w-full" />
+                    <div
+                      key={lesson}
+                      className="flex w-full items-start gap-2.5 border-l-2 border-transparent px-4 py-2.5"
+                    >
+                      <Skeleton className="mt-0.5 size-3.5 shrink-0 rounded-full" />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex h-5 items-center">
+                          <Skeleton className="h-3 w-64 max-w-full" />
+                        </div>
+                        <div className="mt-0.5 flex h-[18px] items-center">
+                          <Skeleton className="h-2.5 w-20 max-w-full" />
+                        </div>
                       </div>
+                      <Skeleton className="mt-1 size-[13px] shrink-0" />
                     </div>
                   ))}
                 </div>
@@ -564,11 +590,12 @@ export function StageDetailSkeleton({ onBack }: { onBack: () => void }) {
                 <Skeleton className="absolute inset-0 rounded-none" />
               </div>
               <CardContent>
-                <Skeleton className="h-3 w-20 max-w-full mb-2" />
-                <Skeleton className="h-9 w-20 max-w-full" />
-                <Skeleton className="h-2 w-full mt-2 mb-4 rounded-full" />
-                <Skeleton className="h-10 w-full" />
-                <Skeleton className="mt-2 h-10 w-full" />
+                <div className="text-[11.5px] text-ink-3 mb-2">あなたの進捗</div>
+                <div className="flex h-[51px] items-center">
+                  <Skeleton className="h-8 w-20 max-w-full" />
+                </div>
+                <Skeleton className="h-[5px] w-full mt-2 mb-4 rounded-full" />
+                <Skeleton className="h-10 w-full rounded-full" />
               </CardContent>
             </Card>
             <Card>
@@ -577,7 +604,7 @@ export function StageDetailSkeleton({ onBack }: { onBack: () => void }) {
               </CardHeader>
               <CardContent className="flex flex-col gap-2.5">
                 {SKELETON_CRITERIA.map((key) => (
-                  <div key={key} className="flex items-center gap-2">
+                  <div key={key} className="flex h-5 items-center gap-2">
                     <Skeleton className="size-3.5 max-w-full rounded-full shrink-0" />
                     <Skeleton className="h-3.5 w-32 max-w-full" />
                   </div>

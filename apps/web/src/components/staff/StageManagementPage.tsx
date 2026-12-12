@@ -13,9 +13,9 @@ import { Badge } from "@/components/ui/badge";
 import { useStageIconRefresh } from "@/components/common/StageIcon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { SkeletonRows } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { ChevronDown, ChevronUp } from "@/lib/icons";
+import { ChevronDown, ChevronUp, Loader2 } from "@/lib/icons";
 import { getStaffSkillMap, type StaffSkillMapStageNode } from "@/lib/skill-map-api";
 import { hasTasksOnly, runnerLabelOf, sumStageContent } from "@/lib/stage-content";
 import { cn } from "@/lib/utils";
@@ -176,9 +176,12 @@ export function StageManagementPage({
         {!backendEnabled ? (
           <div className="tree-board h-full w-full" />
         ) : showSkeleton ? (
-          <div className="tree-board flex h-full w-full items-center justify-center px-6">
-            <SkeletonRows rows={4} className="w-full max-w-sm" />
-          </div>
+          <BoardMessage>
+            <div role="status" aria-live="polite" className="flex items-center gap-2">
+              <Loader2 aria-hidden="true" size={14} className="motion-safe:animate-spin" />
+              ステージを読み込んでいます
+            </div>
+          </BoardMessage>
         ) : showError ? (
           <BoardMessage>
             <span className="text-destructive">{error}</span>
@@ -264,7 +267,7 @@ export function StageManagementPage({
               {!backendEnabled ? (
                 <p className="text-[12.5px] text-ink-3">デモモードではステージ管理を使えません</p>
               ) : showSkeleton ? (
-                <SkeletonRows rows={3} />
+                <StageManagementPanelSkeleton />
               ) : showError ? (
                 <p className="text-[12.5px] text-destructive">{error}</p>
               ) : selectedIsland ? (
@@ -687,5 +690,47 @@ function StaffIslandDetail({
         </ol>
       </section>
     </>
+  );
+}
+
+function StageManagementPanelSkeleton() {
+  return (
+    <div role="status" aria-busy="true" aria-live="polite" className="flex flex-col gap-4">
+      <span className="sr-only">目次を読み込んでいます</span>
+      <div aria-hidden="true">
+        <label htmlFor="staff-stage-search" className="text-[12px] text-ink-3">
+          ステージを探す
+        </label>
+        <Input
+          id="staff-stage-search"
+          placeholder="ステージ名・slug"
+          disabled
+          className="mt-1 h-9"
+        />
+      </div>
+      <nav aria-hidden="true">
+        <h2 className="text-[12px] font-semibold">ステージ一覧の目次</h2>
+        <p className="text-[11px] text-ink-4">押すとその場所へ寄ります</p>
+        <h3 className="mb-1 mt-3 text-[11px] text-ink-3">本土 · Basic</h3>
+        <div className="flex min-h-[30px] items-center justify-between gap-2 px-2 py-1 text-[12px]">
+          開発スキル（本土）
+          <Skeleton aria-hidden="true" className="h-2.5 w-4" />
+        </div>
+        <div aria-hidden="true" className="flex min-h-[30px] items-center gap-2 py-1 pl-5 pr-2">
+          <Skeleton className="size-2 rounded-full" />
+          <Skeleton className="h-3 w-20" />
+          <Skeleton className="ml-auto h-2.5 w-4" />
+        </div>
+        <h3 className="mb-1 mt-3 text-[11px] text-ink-3">資格・案件など · Extra</h3>
+        <div aria-hidden="true" className="flex min-h-[30px] items-center gap-2 px-2 py-1">
+          <Skeleton className="size-2 rounded-full" />
+          <div className="flex flex-1 flex-col justify-center gap-1.5 py-1">
+            <Skeleton className="h-3 w-24" />
+            <Skeleton className="h-2.5 w-16" />
+          </div>
+          <Skeleton className="h-2.5 w-4" />
+        </div>
+      </nav>
+    </div>
   );
 }

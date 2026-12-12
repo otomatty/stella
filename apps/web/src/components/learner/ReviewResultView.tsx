@@ -4,7 +4,7 @@ import type { Submission } from "@stella/shared/review/types";
 import { CodeBlock } from "@/components/common/CodeBlock";
 import { ChevronLeft } from "@/lib/icons";
 import { Badge } from "@/components/ui/badge";
-import { SkeletonRows } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { fetchSubmissionById } from "@/lib/submissions-api";
 import { formatSubmittedAt } from "@/lib/submissions-store";
@@ -71,7 +71,7 @@ export function ReviewResultView({
   }, [submissionId]);
 
   if (loading && !submission) {
-    return <SkeletonRows rows={4} className="py-6" />;
+    return <ReviewResultSkeleton backLabel={back.label} onBack={() => setPage(back.page)} />;
   }
 
   if (error || !submission) {
@@ -274,5 +274,65 @@ function SubmittedCode({ lines }: { lines: Submission["codeLines"] }) {
       lineNumbers
       className="p-4 text-[12px]"
     />
+  );
+}
+
+function ReviewResultSkeleton({ backLabel, onBack }: { backLabel: string; onBack: () => void }) {
+  return (
+    <div className="max-w-5xl mx-auto">
+      <button
+        type="button"
+        onClick={onBack}
+        className="flex items-center gap-1 mb-4 text-ink-3 text-[12.5px] hover:text-foreground"
+      >
+        <ChevronLeft size={14} />
+        {backLabel}
+      </button>
+      <div role="status" aria-busy="true" aria-live="polite">
+        <span className="sr-only">提出結果を読み込んでいます</span>
+        <div className="flex items-start justify-between gap-3 mb-6" aria-hidden="true">
+          <div className="w-full max-w-80 min-w-0">
+            <div className="flex h-[38.4px] items-center">
+              <Skeleton className="h-6 w-full" />
+            </div>
+            <div className="mt-1 flex h-5 items-center">
+              <Skeleton className="h-3 w-4/5" />
+            </div>
+          </div>
+          <Skeleton className="h-5 w-20 shrink-0 rounded-full" />
+        </div>
+
+        <div className="grid gap-4" style={{ gridTemplateColumns: "1fr 1fr" }} aria-hidden="true">
+          <div className="flex flex-col gap-4">
+            {["管理者からの総評", "ルーブリック", "レビューコメント"].map((title) => (
+              <Card key={title}>
+                <CardHeader>
+                  <CardTitle>{title}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex items-center" aria-hidden="true">
+                  <div className="flex h-5 w-full items-center">
+                    <Skeleton className="h-3 w-3/4" />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <Card className="overflow-hidden">
+            <CardHeader>
+              <CardTitle>提出コード</CardTitle>
+            </CardHeader>
+            <CardContent className="bg-sunken" aria-hidden="true">
+              {["w-3/4", "w-1/2", "w-2/3"].map((width) => (
+                <div key={width} className="flex h-5 items-center gap-3">
+                  <Skeleton className="h-2.5 w-8 shrink-0" />
+                  <Skeleton className={`h-2.5 ${width}`} />
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
   );
 }

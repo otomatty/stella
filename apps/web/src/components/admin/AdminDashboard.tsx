@@ -68,15 +68,7 @@ function DashboardLive() {
       {error ? <Notice className="mb-4">集計の取得に失敗しました: {error}</Notice> : null}
 
       {!analytics && loading ? (
-        <div role="status" aria-busy="true" aria-live="polite" aria-label="集計を読み込み中">
-          <div className="grid gap-3 mb-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
-            <Skeleton className="h-24" />
-            <Skeleton className="h-24" />
-            <Skeleton className="h-24" />
-            <Skeleton className="h-24" />
-          </div>
-          <Skeleton className="h-64 w-full" />
-        </div>
+        <DashboardSkeleton />
       ) : !analytics ? (
         <Card className="text-center p-16 text-ink-3 text-sm">集計データがありません。</Card>
       ) : (
@@ -545,3 +537,129 @@ const DEMO_MONTHS = [
   "3月",
   "4月",
 ];
+
+function DashboardSkeleton() {
+  return (
+    <div role="status" aria-busy="true" aria-live="polite">
+      <span className="sr-only">集計を読み込んでいます</span>
+      <div className="grid gap-3 mb-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4" aria-hidden="true">
+        {["アクティブ受講者", "ステージ完了率", "修了証 発行数", "平均学習時間"].map((label) => (
+          <KpiCard
+            key={label}
+            label={label}
+            value={
+              <span aria-hidden="true" className="inline-flex h-[30px] items-center align-top">
+                <span className="h-6 w-16 animate-pulse rounded-md bg-muted" />
+              </span>
+            }
+            trend={
+              label === "平均学習時間" ? (
+                "累計 (動画視聴)"
+              ) : (
+                <div aria-hidden="true" className="flex h-[18.4px] items-center">
+                  <Skeleton className="h-2.5 w-24" />
+                </div>
+              )
+            }
+          />
+        ))}
+      </div>
+
+      <div
+        className="grid gap-4 mb-6 grid-cols-1 lg:grid-cols-[2fr_minmax(0,1fr)]"
+        aria-hidden="true"
+      >
+        <Card>
+          <CardHeader>
+            <CardTitle>新規受講登録の推移</CardTitle>
+            <CardActions>
+              <span className="text-[11.5px] text-ink-3">過去12ヶ月</span>
+            </CardActions>
+          </CardHeader>
+          <div className="overflow-x-auto p-4" aria-hidden="true">
+            <Skeleton className="h-[220px] min-w-[460px] sm:h-[260px]" />
+          </div>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>ステージ別 完了率</CardTitle>
+          </CardHeader>
+          <div className="px-4 py-3.5">
+            {["stage-1", "stage-2", "stage-3"].map((key) => (
+              <div key={key} className="mb-3.5 last:mb-0">
+                <DashboardProgressRowSkeleton />
+              </div>
+            ))}
+          </div>
+        </Card>
+      </div>
+
+      <div className="grid gap-4 grid-cols-1 lg:grid-cols-[2fr_minmax(0,1fr)]" aria-hidden="true">
+        <Card className="overflow-hidden">
+          <CardHeader>
+            <CardTitle>課題別つまずき分析</CardTitle>
+            <CardActions>
+              <span className="text-[11.5px] text-ink-3">正答率の低い順</span>
+            </CardActions>
+          </CardHeader>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>設問</TableHead>
+                <TableHead>正答率</TableHead>
+                <TableHead>受験者</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody aria-hidden="true">
+              {["question-1", "question-2", "question-3"].map((key) => (
+                <TableRow key={key}>
+                  <TableCell>
+                    <div className="flex h-[21px] items-center">
+                      <Skeleton className="h-3.5 w-40 max-w-full" />
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <Skeleton className="h-[5px] w-20 rounded-full" />
+                      <Skeleton className="h-2.5 w-7" />
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <Skeleton className="h-3.5 w-8" />
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Card>
+
+        <Card className="overflow-hidden">
+          <CardHeader>
+            <CardTitle>受講状況サマリ</CardTitle>
+          </CardHeader>
+          <div className="px-4 py-3.5 flex flex-col gap-3">
+            {["受講中", "完了", "期限切れ"].map((label) => (
+              <DashboardProgressRowSkeleton key={label} label={label} />
+            ))}
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+function DashboardProgressRowSkeleton({ label }: { label?: string }) {
+  return (
+    <div>
+      <div className="mb-1.5 flex h-[18.4px] items-center gap-2 text-xs">
+        <div className="min-w-0 flex-1 font-medium">
+          {label ?? <Skeleton aria-hidden="true" className="h-3 w-28 max-w-full" />}
+        </div>
+        <Skeleton aria-hidden="true" className="h-2.5 w-7 shrink-0" />
+        <Skeleton aria-hidden="true" className="h-3 w-8 shrink-0" />
+      </div>
+      <Skeleton aria-hidden="true" className="h-[5px] w-full rounded-full" />
+    </div>
+  );
+}
