@@ -36,7 +36,7 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
-import { SkeletonRows } from "@/components/ui/skeleton";
+import { TableSkeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
 import {
   Table,
@@ -215,7 +215,9 @@ function ReportLive() {
 
       <Card className="overflow-hidden">
         {loading && rows.length === 0 ? (
-          <SkeletonRows rows={6} className="p-4" />
+          <div className="overflow-x-auto">
+            <TableSkeleton headings={meta.headers} />
+          </div>
         ) : rows.length === 0 ? (
           <div className="py-10 text-center text-sm text-ink-3">
             {invalidPeriod

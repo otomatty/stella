@@ -18,7 +18,7 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
-import { SkeletonRows } from "@/components/ui/skeleton";
+import { TableSkeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import {
@@ -40,6 +40,8 @@ import {
 import { downloadCsv, toCsv } from "@/lib/csv";
 
 type ActionVariant = "default" | "success" | "warning" | "danger" | "info" | "accent";
+
+const AUDIT_TABLE_HEADINGS = ["日時", "実行者", "操作", "対象", "IP"] as const;
 
 // 操作種別の配色。 表示ラベルはレポート (#75) と共通の
 // `@stella/shared/admin/audit-actions` を使う。 未知の action は素のまま表示する。
@@ -281,7 +283,7 @@ function AuditLive() {
 
       <Card className="overflow-hidden">
         {loading && logs.length === 0 ? (
-          <SkeletonRows rows={6} className="p-4" />
+          <TableSkeleton headings={AUDIT_TABLE_HEADINGS} />
         ) : logs.length === 0 ? (
           <div className="py-10 text-center text-sm text-ink-3">
             {hasFilters
@@ -292,11 +294,9 @@ function AuditLive() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>日時</TableHead>
-                <TableHead>実行者</TableHead>
-                <TableHead>操作</TableHead>
-                <TableHead>対象</TableHead>
-                <TableHead>IP</TableHead>
+                {AUDIT_TABLE_HEADINGS.map((heading) => (
+                  <TableHead key={heading}>{heading}</TableHead>
+                ))}
               </TableRow>
             </TableHeader>
             <TableBody>

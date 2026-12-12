@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Skeleton, SkeletonRows } from "@/components/ui/skeleton";
+import { Skeleton, TableSkeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -636,6 +636,8 @@ function useTabData<T>(load: () => Promise<T>) {
   return { data, error, loaded };
 }
 
+const LEARNERS_TABLE_HEADINGS = ["受講者", "状態", "教材", "課題", "完了"] as const;
+
 function LearnersTab({ stageId }: { stageId: string }) {
   const load = useCallback(() => fetchStageGradebook(stageId), [stageId]);
   const { data, error, loaded } = useTabData<StageGradebook | null>(load);
@@ -649,7 +651,9 @@ function LearnersTab({ stageId }: { stageId: string }) {
           {error}
         </p>
       ) : !loaded ? (
-        <SkeletonRows />
+        <Card>
+          <TableSkeleton headings={LEARNERS_TABLE_HEADINGS} cellContentClassName="h-20" />
+        </Card>
       ) : !data || data.rows.length === 0 ? (
         <p className="text-sm text-ink-3">まだ受講者はいません</p>
       ) : (
@@ -657,7 +661,7 @@ function LearnersTab({ stageId }: { stageId: string }) {
           <Table>
             <TableHeader>
               <TableRow>
-                {["受講者", "状態", "教材", "課題", "完了"].map((title) => (
+                {LEARNERS_TABLE_HEADINGS.map((title) => (
                   <TableHead key={title}>{title}</TableHead>
                 ))}
               </TableRow>
