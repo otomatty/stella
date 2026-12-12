@@ -39,7 +39,7 @@ import { useMySubmissions } from "@/hooks/useMySubmissions";
 import { isBackendConfigured } from "@/lib/backend";
 import { fetchMyStageCompletion } from "@/lib/certificates-api";
 import { findNextLesson, resolveLessonStatus, resumeLessonId } from "@/lib/lesson-progress";
-import { presentStageProblems, problemLessonsById, problemLockReason } from "@/lib/problem-lesson";
+import { presentStageProblems, problemLessonsById } from "@/lib/problem-lesson";
 import { stageWrapupOf } from "@/lib/stage-wrapup";
 import { cn } from "@/lib/utils";
 import { openInVscode } from "@/lib/vscode-launch";
@@ -310,7 +310,6 @@ export const StageDetail = ({
                         key={l.id}
                         lesson={l}
                         status={status}
-                        lockReason={problemLockReason(problemLessons.get(l.id)?.problem)}
                         onClick={() => status !== "locked" && onOpenLesson(l.id)}
                         reviewedSubmissionId={reviewedSubmission?.id}
                         onOpenSubmission={onOpenSubmission}
@@ -431,7 +430,6 @@ export const StageDetail = ({
 const LessonRow = ({
   lesson,
   status,
-  lockReason,
   onClick,
   reviewedSubmissionId,
   onOpenSubmission,
@@ -439,7 +437,6 @@ const LessonRow = ({
   lesson: Lesson;
   /** 進捗ストアで解決済みの表示ステータス。 */
   status: LessonStatus;
-  lockReason?: string;
   onClick: () => void;
   reviewedSubmissionId?: string;
   onOpenSubmission?: (submissionId: string) => void;
@@ -474,7 +471,6 @@ const LessonRow = ({
             </>
           ) : null}
         </div>
-        {lockReason ? <div className="mt-1 text-[11px] text-ink-3">{lockReason}</div> : null}
       </div>
       {reviewedSubmissionId && onOpenSubmission ? (
         <button

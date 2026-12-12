@@ -67,12 +67,7 @@ import {
 } from "@/hooks/useLessonProgress";
 import { useStageTasks } from "@/hooks/useStageTasks";
 import { lessonSubmissionTarget } from "@/lib/lesson-submissions";
-import {
-  type ProblemLesson,
-  presentStageProblems,
-  problemLessonsById,
-  problemLockReason,
-} from "@/lib/problem-lesson";
+import { type ProblemLesson, presentStageProblems, problemLessonsById } from "@/lib/problem-lesson";
 import { useVideoLessonComments } from "@/hooks/useLessonComments";
 import { useIsNarrowViewport } from "@/hooks/useIsNarrowViewport";
 import { isBackendConfigured } from "@/lib/backend";
@@ -959,7 +954,6 @@ const LessonToc = ({
                   const status = lessonStatus(l);
                   const overview = problemOverviews.get(l.id);
                   const step = problemLessons.get(l.id)?.problem;
-                  const lockReason = problemLockReason(step);
                   const details = overview
                     ? `課題 ・ 完了 ${submittedProblemCount(overview.problem_items)}/${overview.problem_items.length}`
                     : step?.styleStatus
@@ -1009,11 +1003,6 @@ const LessonToc = ({
                             </>
                           ) : null}
                         </div>
-                        {lockReason ? (
-                          <div className="mt-1 text-[11px] font-normal text-ink-3">
-                            {lockReason}
-                          </div>
-                        ) : null}
                       </div>
                     </button>
                   );

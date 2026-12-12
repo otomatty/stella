@@ -131,7 +131,7 @@ test("問題のレッスンは手元の進捗でロックし、提出は取り�
     .getByTestId("stage-syllabus")
     .getByRole("button", { name: /問1 税込価格を返す/ });
   await expect(row).toBeDisabled();
-  await expect(row).toContainText("を終えると解けます");
+  await expect(row).not.toContainText("解けます");
 
   await page.goto(`/stages/${problemStageId}/lessons/${problemLessonId}`);
   const lesson = page.getByTestId("lesson-screen");
@@ -163,7 +163,7 @@ test("問題のレッスンは手元の進捗でロックし、提出は取り�
     `[data-testid="lesson-toc-text"][data-lesson-id="${problemLessonId}"]`,
   );
   await expect(tocRow).toBeDisabled();
-  await expect(tocRow).toContainText("を終えると解けます");
+  await expect(tocRow).not.toContainText("解けます");
   if (usesTocDrawer) {
     await page.getByRole("dialog").getByRole("button", { name: "閉じる" }).click();
   }
