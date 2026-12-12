@@ -23,6 +23,7 @@ import {
   CircleDashed,
   Contrast,
   Code,
+  Download,
   FileText,
   Clock,
   ListTree,
@@ -31,7 +32,7 @@ import {
 } from "@/lib/icons";
 import type { Stage, Section, Lesson, LessonStatus } from "@/data/types";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
@@ -1015,15 +1016,50 @@ const LessonToc = ({
   );
 };
 
+/** PDF スライドのビューアーを読み込む間、ツールと台紙の高さを保つ。 */
 const ViewerLoading = () => (
   <div
     role="status"
     aria-busy="true"
     aria-live="polite"
     aria-label="ビューアを読み込み中"
-    className="aspect-[16/9] max-h-[62vh]"
+    className="relative rounded-md border border-border bg-sunken"
   >
-    <Skeleton className="h-full w-full rounded-none" />
+    <div aria-hidden="true">
+      <div className="flex items-center gap-2 px-3 py-2 border-b border-border bg-card text-[12.5px]">
+        <span className={buttonVariants({ size: "sm", variant: "ghost" })}>
+          <FileText size={13} /> 一覧
+        </span>
+        <span className="text-ink-3">|</span>
+        <Skeleton className="h-7 w-9 rounded-full" />
+        <div className="flex min-w-16 justify-center px-1.5">
+          <Skeleton className="h-3 w-10" />
+        </div>
+        <Skeleton className="h-7 w-9 rounded-full" />
+        <span className="text-ink-3">|</span>
+        <Skeleton className="h-7 w-9 rounded-full" />
+        <Skeleton className="h-6 w-16 rounded" />
+        <Skeleton className="h-7 w-9 rounded-full" />
+        <div className="flex-1" />
+        <Skeleton className="h-7 w-9 rounded-full" />
+        <span className="inline-flex items-center gap-1 px-2 py-1 text-xs text-ink-2">
+          <Download size={13} className="shrink-0" /> ダウンロード
+        </span>
+        <Skeleton className="h-7 w-[104px] rounded-full" />
+      </div>
+      <div className="flex items-center gap-2 px-3 py-2 border-b border-border bg-card text-[11.5px] text-ink-3">
+        <span>閲覧</span>
+        <Skeleton className="h-2.5 w-9" />
+        <span>ページ</span>
+        <Skeleton className="h-2.5 w-8" />
+        <Skeleton className="h-[5px] max-w-[280px] flex-1 rounded-full" />
+      </div>
+      <div className="grid h-[min(70vh,720px)] place-items-start justify-center overflow-auto p-4">
+        <div className="p-4">
+          <Skeleton className="aspect-[16/9] w-[min(60vw,880px)]" />
+        </div>
+      </div>
+    </div>
   </div>
 );
 

@@ -126,7 +126,7 @@ export function TaskList({
           {visibleError}
         </p>
       ) : !showingStage || !loaded ? (
-        <TaskRowsSkeleton />
+        <TaskRowsSkeleton handheld={handheld} />
       ) : visibleTasks.length === 0 ? (
         <p className="p-4 text-sm text-ink-3">課題は準備中です</p>
       ) : (
@@ -160,7 +160,7 @@ export function TaskList({
 const TASK_ROW_KEYS = ["first-task", "second-task"] as const;
 
 /** 課題一覧の読み込み中。課題の行と同じ外枠を 2 行出す。 */
-export function TaskRowsSkeleton() {
+export function TaskRowsSkeleton({ handheld = false }: { handheld?: boolean }) {
   return (
     <div role="status" aria-busy="true" aria-live="polite" aria-label="課題を読み込んでいます">
       <div aria-hidden="true">
@@ -168,12 +168,18 @@ export function TaskRowsSkeleton() {
           <div key={row} className="p-4 border-b border-border last:border-0">
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex-1 min-w-48">
-                <Skeleton className="h-4 w-56 max-w-full" />
-                <Skeleton className="mt-1.5 h-3 w-32 max-w-full" />
+                <div className="flex h-5 items-center">
+                  <Skeleton className="h-3.5 w-56 max-w-full" />
+                </div>
+                <div className="mt-1 flex h-4 items-center">
+                  <Skeleton className="h-3 w-32 max-w-full" />
+                </div>
               </div>
               <Skeleton className="h-6 w-20 max-w-full rounded" />
-              <Skeleton className="h-7 w-20 max-w-full" />
-              <Skeleton className="h-8 w-28 max-w-full" />
+              {handheld ? null : <Skeleton className="h-8 w-36 max-w-full rounded-full" />}
+            </div>
+            <div className="mt-2 flex h-4 items-center">
+              <Skeleton className="h-3 w-64 max-w-full" />
             </div>
           </div>
         ))}
