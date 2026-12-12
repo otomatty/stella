@@ -10,7 +10,7 @@ import { LessonMarkdown } from "@/components/learner/MarkdownSlides";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { SkeletonRows } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -113,9 +113,9 @@ export function StaffTaskDetail({ stageId, taskId }: { stageId: string; taskId: 
   );
   return (
     <PageContainer size="wide" className="space-y-5">
-      {loading || error || !data ? back : null}
+      {!loading && (error || !data) ? back : null}
       {loading ? (
-        <SkeletonRows />
+        <StaffTaskDetailSkeleton back={back} tab={tab} />
       ) : error ? (
         <div className="space-y-3">
           <p role="alert" className="text-sm text-danger">
@@ -469,6 +469,86 @@ function Overview({
           </details>
         </Card>
       ) : null}
+    </div>
+  );
+}
+
+function StaffTaskDetailSkeleton({ back, tab }: { back: ReactNode; tab: StaffTaskTab }) {
+  const learnerCounts = staffTaskCounts({
+    started: 0,
+    localPassed: 0,
+    submitted: 0,
+    reviewing: 0,
+    waiting: 0,
+    resubmit: 0,
+    passed: 0,
+  });
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      aria-live="polite"
+      aria-label="課題詳細を読み込んでいます"
+      className="space-y-5"
+    >
+      <PageHeader
+        className="mb-0"
+        back={back}
+        eyebrow={["w-14", "w-16", "w-24", "w-20"].map((width) => (
+          <Skeleton key={width} aria-hidden="true" className={`h-5 rounded-full ${width}`} />
+        ))}
+        title={
+          <span aria-hidden="true" className="flex h-[1.5em] items-center">
+            <span className="h-[1em] w-80 max-w-full animate-pulse rounded-md bg-muted" />
+          </span>
+        }
+        sub={
+          <div aria-hidden="true" className="flex items-center font-mono text-xs leading-4">
+            <Skeleton className="my-0.5 h-3 w-40 max-w-full" />
+          </div>
+        }
+        actions={
+          <>
+            <Skeleton aria-hidden="true" className="h-7 w-36 rounded-full" />
+            <Skeleton aria-hidden="true" className="h-8 w-28 rounded-full border border-border-2" />
+          </>
+        }
+      />
+      <Tabs value={tab}>
+        <TabsList aria-label="課題詳細">
+          {tabs.map(({ value, label }) => (
+            <TabsTrigger key={value} value={value} disabled className="disabled:opacity-100">
+              {value === "statement" ? "問題" : label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        <TabsContent value="overview" tabIndex={-1}>
+          <div className="grid items-start gap-4 lg:grid-cols-2">
+            <Panel title="求めること">
+              <div aria-hidden="true" className="flex h-5 items-center">
+                <Skeleton className="h-3 w-64 max-w-full" />
+              </div>
+              <Skeleton
+                aria-hidden="true"
+                className="h-7 w-32 rounded-full border border-border-2"
+              />
+            </Panel>
+            <Panel title="受講者の状況">
+              <dl className="grid grid-cols-2 gap-3">
+                {learnerCounts.map(({ label }) => (
+                  <div key={label} className="flex justify-between gap-2">
+                    <dt>{label}</dt>
+                    <dd aria-hidden="true" className="flex h-5 shrink-0 items-center">
+                      <Skeleton className="h-3 w-5" />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="text-xs text-ink-3">受講者だけの人数です。管理者は含みません。</p>
+            </Panel>
+          </div>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

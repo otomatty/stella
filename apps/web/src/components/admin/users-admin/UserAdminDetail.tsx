@@ -5,8 +5,8 @@ import { TaskSupportPanel } from "@/components/instructor/TaskSupportPanel";
 import { MemoMessage } from "@/components/instructor/MemoMessage";
 import { FirstStepsCard } from "@/components/learner/FirstStepsCard";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
-import { SkeletonRows } from "@/components/ui/skeleton";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useFirstSteps } from "@/hooks/useFirstSteps";
 import { type AdminUserDetailData, getAdminUserDetail } from "@/lib/admin-users-api";
 import { ApiClientError } from "@/lib/api-client";
@@ -87,7 +87,7 @@ function UserAdminDetailLive({
   }, [userId]);
 
   if (error) return <DetailNotice>{error}</DetailNotice>;
-  if (!data) return <SkeletonRows className="p-4" />;
+  if (!data) return <UserAdminDetailSkeleton />;
 
   return (
     <UserDetailContent
@@ -250,6 +250,188 @@ export function UserDetailContent({
             />
           </DetailSection>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function UserAdminDetailSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      aria-live="polite"
+      aria-label="ユーザーの詳細を読み込んでいます"
+      className="space-y-4"
+    >
+      <nav aria-label="パンくず" className="text-sm text-ink-3">
+        <ol className="flex flex-wrap gap-2">
+          <li>
+            <UserListLink />
+          </li>
+          <li aria-hidden="true" className="flex items-center">
+            <span className="mr-2">›</span>
+            <Skeleton className="h-3.5 w-24" />
+          </li>
+        </ol>
+      </nav>
+      <Card className="p-4 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex min-w-0 items-start gap-3">
+            <Skeleton aria-hidden="true" className="size-10 shrink-0 rounded-full" />
+            <div className="min-w-0">
+              <div aria-hidden="true" className="flex min-h-7 flex-wrap items-center gap-2">
+                <Skeleton className="h-5 w-32 max-w-full" />
+                <Skeleton className="h-5 w-14 rounded-full" />
+                <Skeleton className="h-5 w-16 rounded-full" />
+              </div>
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-3">
+                <Skeleton aria-hidden="true" className="h-3 w-36 max-w-full" />
+                <Skeleton aria-hidden="true" className="h-3 w-20" />
+                <div className="flex items-center gap-1">
+                  登録日 <Skeleton aria-hidden="true" className="h-3 w-16" />
+                </div>
+                <div className="flex items-center gap-1">
+                  最終ログイン <Skeleton aria-hidden="true" className="h-3 w-16" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <Skeleton aria-hidden="true" className="ml-auto h-7 w-32 rounded-full" />
+        </div>
+      </Card>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Card className="space-y-1.5 p-3.5">
+          <h2 className="text-xs font-medium text-ink-3">レベル</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <Skeleton aria-hidden="true" className="size-11 rounded-full" />
+            <div>
+              <div className="flex h-6 items-center">
+                <Skeleton aria-hidden="true" className="h-4 w-16" />
+              </div>
+              <div className="flex items-center gap-1 text-xs text-ink-3">
+                次まで <Skeleton aria-hidden="true" className="h-3 w-10" /> XP
+              </div>
+            </div>
+          </div>
+        </Card>
+        {[
+          { title: "連続学習", caption: "最長" },
+          { title: "4週で学んだ日", caption: "12週で" },
+          { title: "修了したステージ" },
+        ].map(({ title, caption }) => (
+          <Card key={title} className="space-y-1.5 p-3.5">
+            <h2 className="text-xs font-medium text-ink-3">{title}</h2>
+            <div className="flex h-7 items-center">
+              <Skeleton aria-hidden="true" className="h-[18px] w-12" />
+            </div>
+            {caption && (
+              <div className="flex items-center gap-1 text-xs text-ink-3">
+                {caption} <Skeleton aria-hidden="true" className="h-3 w-8" /> 日
+              </div>
+            )}
+          </Card>
+        ))}
+      </div>
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="min-w-0 space-y-4">
+          <Card>
+            <CardHeader className="justify-between">
+              <h2 className="text-sm font-semibold">いつ学んでいるか</h2>
+              <fieldset
+                aria-label="集計期間"
+                className="inline-flex rounded-md border border-border"
+              >
+                {[4, 12, 26].map((weeks) => (
+                  <button
+                    key={weeks}
+                    type="button"
+                    disabled
+                    aria-pressed={weeks === 4}
+                    className="px-2.5 py-1.5 text-xs aria-pressed:bg-brand-soft aria-pressed:font-semibold aria-pressed:text-brand-ink [&+&]:border-l [&+&]:border-border"
+                  >
+                    {weeks}週
+                  </button>
+                ))}
+              </fieldset>
+            </CardHeader>
+            <CardContent>
+              <UserDetailSkeletonLines />
+            </CardContent>
+          </Card>
+          <DetailSection title="いまのステージ">
+            <UserDetailSkeletonLines />
+          </DetailSection>
+        </div>
+        <div className="min-w-0 space-y-4">
+          <DetailSection title="レベルと XP の内訳">
+            <div aria-hidden="true" className="mb-4 space-y-1.5">
+              <div className="flex h-4 items-center justify-between gap-2">
+                <Skeleton className="h-3 w-24" />
+                <Skeleton className="h-3 w-20" />
+              </div>
+              <Skeleton className="h-1.5 w-full rounded-full" />
+            </div>
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-border text-xs text-ink-3">
+                <tr>
+                  <th scope="col" className="pb-2 font-medium">
+                    学習内容
+                  </th>
+                  <th scope="col" className="pb-2 text-right font-medium">
+                    件数
+                  </th>
+                  <th scope="col" className="pb-2 text-right font-medium">
+                    XP
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {["レッスン", "小テスト", "修了したステージ"].map((label) => (
+                  <tr key={label}>
+                    <th scope="row" className="py-2 font-normal">
+                      {label}
+                    </th>
+                    <td className="pl-2">
+                      <Skeleton aria-hidden="true" className="ml-auto h-3.5 w-6" />
+                    </td>
+                    <td className="pl-2">
+                      <Skeleton aria-hidden="true" className="ml-auto h-3.5 w-10" />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot className="border-t border-border font-semibold">
+                <tr>
+                  <th scope="row" colSpan={2} className="pt-2">
+                    合計
+                  </th>
+                  <td className="pt-2">
+                    <Skeleton aria-hidden="true" className="ml-auto h-3.5 w-10" />
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </DetailSection>
+          {["ステージ", "確認・相談の記録", "週次の育成メモ", "アカウント"].map((title) => (
+            <DetailSection key={title} title={title}>
+              <UserDetailSkeletonLines />
+            </DetailSection>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function UserDetailSkeletonLines() {
+  return (
+    <div aria-hidden="true">
+      <div className="flex h-5 items-center">
+        <Skeleton className="h-3.5 w-44 max-w-full" />
+      </div>
+      <div className="flex h-5 items-center">
+        <Skeleton className="h-3 w-28 max-w-full" />
       </div>
     </div>
   );

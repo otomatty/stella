@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import type { StageWithChildren } from "@stella/shared/cms/types";
 import { PageContainer } from "@/components/common/PageContainer";
@@ -10,7 +10,7 @@ import { SlideLessonMedia } from "@/components/learner/SlideLessonMedia";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { SkeletonRows } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useVideoLessonComments } from "@/hooks/useLessonComments";
 import { isBackendConfigured } from "@/lib/backend";
 import { getStageWithChildren } from "@/lib/cms-api";
@@ -116,9 +116,9 @@ export function StaffLessonView({
   );
   return (
     <PageContainer size="wide" className="space-y-5">
-      {loading || error || !lesson || !data ? back : null}
+      {!loading && (error || !lesson || !data) ? back : null}
       {loading ? (
-        <SkeletonRows />
+        <StaffLessonViewSkeleton back={back} />
       ) : error ? (
         <div className="space-y-3">
           <p role="alert" className="text-sm text-danger">
@@ -247,5 +247,66 @@ export function StaffLessonView({
         </>
       )}
     </PageContainer>
+  );
+}
+
+function StaffLessonViewSkeleton({ back }: { back: ReactNode }) {
+  const outline = (
+    <div aria-hidden="true">
+      <div className="mb-2 flex h-5 items-center">
+        <Skeleton className="h-3.5 w-32" />
+      </div>
+      <ul className="space-y-1">
+        {["w-36", "w-40", "w-32", "w-44", "w-28"].map((width) => (
+          <li key={width} className="flex items-center rounded p-2">
+            <div className="flex h-5 items-center">
+              <Skeleton className={`h-3 ${width}`} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      aria-live="polite"
+      aria-label="教材を読み込んでいます"
+      className="space-y-5"
+    >
+      <PageHeader
+        className="mb-0"
+        back={back}
+        eyebrow={
+          <div aria-hidden="true" className="flex h-5 items-center">
+            <Skeleton className="h-3.5 w-32" />
+          </div>
+        }
+        title={
+          <span aria-hidden="true" className="flex h-[1.5em] items-center">
+            <span className="h-[1em] w-80 max-w-full animate-pulse rounded-md bg-muted" />
+          </span>
+        }
+        meta={
+          <div aria-hidden="true" className="flex h-6 items-center">
+            <Skeleton className="h-5 w-16 rounded-full" />
+          </div>
+        }
+      />
+      <div className="grid min-w-0 gap-6 md:grid-cols-[16rem_minmax(0,1fr)]">
+        <aside className="hidden md:block">{outline}</aside>
+        <details className="md:hidden">
+          <summary className="cursor-pointer text-sm font-semibold">教材の並び</summary>
+          <div className="mt-3">{outline}</div>
+        </details>
+        <div aria-hidden="true" className="min-w-0 space-y-5">
+          <Skeleton className="aspect-video max-h-[62vh] w-full rounded-none" />
+          <div className="flex h-6 items-center">
+            <Skeleton className="h-4 w-52 max-w-full" />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
