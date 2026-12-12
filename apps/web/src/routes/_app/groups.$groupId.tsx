@@ -9,7 +9,7 @@ import { RoleGuard } from "@/components/shell/RoleGuard";
 import { UserAvatar } from "@/components/ui/avatar";
 import { FadeMore } from "@/components/ui/fade-more";
 import { Popover, PopoverAnchor, PopoverContent } from "@/components/ui/popover";
-import { Skeleton, SkeletonRows } from "@/components/ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useRefreshOnReturn } from "@/hooks/useRefreshOnReturn";
 import { ApiClientError } from "@/lib/api-client";
 import {
@@ -50,6 +50,7 @@ function GroupProgressPage() {
   const showBackLink = !(myGroups.status === "ready" && myGroups.groups.length === 1);
   const unavailable = !backendEnabled || currentUserId === null || role !== "learner";
   const showSharedSections = !unavailable && group?.shareProgress && group.shareActivity;
+  const loadingGroup = !unavailable && myGroups.status === "loading";
 
   useEffect(() => {
     if (!showSharedSections || !timelineSection) return;
@@ -106,10 +107,19 @@ function GroupProgressPage() {
           ref={header}
           className="sticky top-[var(--shell-header-height)] z-[9] border-b border-border bg-background/90 pt-2 backdrop-blur"
         >
-          <h1 className="min-w-0 break-words pb-2 text-2xl font-bold">
-            {group?.name ?? "グループ"}
-          </h1>
-          {showSharedSections && (
+          {loadingGroup ? (
+            <div className="pb-2">
+              <h1 className="sr-only">グループ</h1>
+              <div className="flex h-8 items-center" aria-hidden="true">
+                <Skeleton className="h-6 w-48 max-w-full" />
+              </div>
+            </div>
+          ) : (
+            <h1 className="min-w-0 break-words pb-2 text-2xl font-bold">
+              {group?.name ?? "グループ"}
+            </h1>
+          )}
+          {showSharedSections ? (
             <nav aria-label="このページの中" className="flex flex-wrap gap-x-5">
               {groupSections.map(({ id, label }) => (
                 <a
@@ -123,7 +133,18 @@ function GroupProgressPage() {
                 </a>
               ))}
             </nav>
-          )}
+          ) : loadingGroup ? (
+            <div className="flex flex-wrap gap-x-5">
+              {groupSections.map(({ id, label }) => (
+                <span
+                  key={id}
+                  className="inline-flex min-h-11 items-center border-b-2 border-transparent text-sm font-medium text-ink-3"
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+          ) : null}
         </header>
         {!unavailable && group ? (
           <div className="space-y-6" key={JSON.stringify([currentUserId, groupId])}>
@@ -157,8 +178,8 @@ function GroupProgressPage() {
               <GroupTimeline groupId={groupId} />
             ) : null}
           </div>
-        ) : !unavailable && myGroups.status === "loading" ? (
-          <SkeletonRows />
+        ) : loadingGroup ? (
+          <GroupPageSkeleton />
         ) : (
           <p role="alert">
             {!unavailable && myGroups.status === "error" && !myGroups.accessDenied
@@ -688,5 +709,39 @@ function PeerLegend({
         </>
       ) : null}
     </ul>
+  );
+}
+
+function GroupPageSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      aria-live="polite"
+      aria-label="グループを読み込んでいます"
+      className="space-y-6"
+    >
+      <section className="space-y-3 rounded-xl border border-border bg-card p-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <div className="flex items-center gap-1 font-semibold">
+            <h2>今週の目標: 課題の合格</h2>
+            <Skeleton className="h-4 w-5" aria-hidden="true" />
+            <span aria-hidden="true">件</span>
+          </div>
+          <Skeleton className="h-3 w-24" aria-hidden="true" />
+        </div>
+        <div className="flex h-6 items-center gap-3" aria-hidden="true">
+          <Skeleton className="h-2 w-full rounded-full" />
+          <Skeleton className="h-3.5 w-16 shrink-0" />
+        </div>
+      </section>
+
+      <section className={cn(sectionScrollMargin, "space-y-3")}>
+        <h2 className="text-lg font-semibold">仲間の進捗</h2>
+        <div aria-hidden="true">
+          <PeerBandsSkeleton />
+        </div>
+      </section>
+    </div>
   );
 }
