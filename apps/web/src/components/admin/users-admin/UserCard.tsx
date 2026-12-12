@@ -179,14 +179,15 @@ export function UserCardList({
         </fieldset>
       </div>
       {loading ? (
-        <div className={grid} role="status" aria-label="ユーザーを読み込み中" aria-busy="true">
+        <div
+          className={grid}
+          role="status"
+          aria-label="ユーザーを読み込み中"
+          aria-busy="true"
+          aria-live="polite"
+        >
           {["first", "second", "third", "fourth"].map((key) => (
-            <div key={key} className="space-y-3 rounded-xl border border-border bg-card p-3.5">
-              <Skeleton className="h-8 w-2/3" />
-              <Skeleton className="h-5 w-full" />
-              <Skeleton className="h-19 w-full" />
-              <Skeleton className="h-5 w-3/4" />
-            </div>
+            <UserCardSkeleton key={key} />
           ))}
         </div>
       ) : (
@@ -213,5 +214,50 @@ export function UserCardList({
         ))
       )}
     </>
+  );
+}
+
+function UserCardSkeleton() {
+  return (
+    <div
+      aria-hidden="true"
+      className="flex w-full min-w-0 flex-col gap-3 rounded-xl border border-border bg-card p-3.5"
+    >
+      <div className="flex items-center gap-2">
+        <Skeleton className="size-6 shrink-0 rounded-full" />
+        <div className="min-w-0 flex-1">
+          <div className="flex h-5 items-center">
+            <Skeleton className="h-3.5 w-24 max-w-full" />
+          </div>
+          <div className="flex h-4 items-center">
+            <Skeleton className="h-3 w-36 max-w-full" />
+          </div>
+        </div>
+        <Skeleton className="h-5 w-10 shrink-0 rounded-full" />
+      </div>
+      <div className="min-h-8 space-y-1.5">
+        <div className="flex h-4 items-center justify-between gap-2">
+          <Skeleton className="h-3 w-24" />
+          <Skeleton className="h-3 w-7" />
+        </div>
+        <Skeleton className="h-[5px] w-full rounded-full" />
+      </div>
+      <div className="grid grid-cols-7 gap-1">
+        {WEEKDAYS.map((day) => (
+          <span key={day} className="text-center text-[10px] text-ink-3">
+            {day}
+          </span>
+        ))}
+        {["first-week", "second-week", "third-week", "fourth-week"].flatMap((week) =>
+          WEEKDAYS.map((day) => <Skeleton key={`${week}-${day}`} className="h-3 rounded-[3px]" />),
+        )}
+      </div>
+      <div className="mt-auto flex items-center gap-1.5 border-t border-border pt-2.5">
+        <Skeleton className="h-5 w-12 rounded-full" />
+        <div className="ml-auto flex h-4 items-center">
+          <Skeleton className="h-3 w-24" />
+        </div>
+      </div>
+    </div>
   );
 }
