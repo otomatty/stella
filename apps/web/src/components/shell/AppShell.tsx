@@ -14,6 +14,7 @@ import { useLessonProgressMap } from "@/hooks/useLessonProgress";
 import type { SearchResult } from "@stella/shared/search/types";
 
 import { AppSidebar } from "@/components/shell/AppSidebar";
+import { AppSplash } from "@/components/shell/AppSplash";
 import { Topbar } from "@/components/shell/Topbar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { LoginScreen } from "@/components/shell/LoginScreen";
@@ -24,7 +25,6 @@ import { AppShellContext, type AppShellValue } from "@/components/shell/app-shel
 import { StageClearDialog } from "@/components/learner/StageClearDialog";
 import { DevModeFab } from "@/components/common/DevModeFab";
 import { TweaksPanel } from "@/components/common/TweaksPanel";
-import { PageSkeleton } from "@/components/ui/skeleton";
 import { usePendingReviewCount, useSubmissionsAutoRefresh } from "@/hooks/useSubmissions";
 import { useArticleReportCount } from "@/hooks/useArticleReportCount";
 import { useArticleUnreadCount } from "@/hooks/useArticleUnreadCount";
@@ -569,7 +569,7 @@ export function AppShell() {
 
   if (backendEnabled) {
     if (authLoading) {
-      return <PageSkeleton label="セッション復元中" />;
+      return <AppSplash label="セッション復元中" />;
     }
     if (!session) {
       return <LoginScreen />;
