@@ -113,8 +113,8 @@ export const Sidebar = React.forwardRef<HTMLDivElement, SidebarProps>(
         />
         <div
           className={cn(
-            // z-30: 本文 / sticky ヘッダー (z-10) より上、 開発者モードの FAB (z-90) より下。
-            "fixed inset-y-0 z-30 flex h-dvh w-[var(--sidebar-width)] transition-[left,right,width] duration-200 ease-linear",
+            // z-chrome: 本文 / sticky ヘッダー (z-10) より上、 浮いたボタン (z-fab) より下。
+            "fixed inset-y-0 z-chrome flex h-dvh w-[var(--sidebar-width)] transition-[left,right,width] duration-200 ease-linear",
             side === "left"
               ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]"
               : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",

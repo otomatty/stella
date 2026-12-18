@@ -1,0 +1,8 @@
+or {
+  JsStringLiteralExpression() as $s,
+  JsTemplateChunkElement() as $s,
+  JsxString() as $s
+} where {
+  $s <: r".*(?:^|[^A-Za-z0-9_-])-?z-(?:\[[^\]]+\]|[3-9][0-9]|[0-9]{3,})(?:$|[^A-Za-z0-9_-]).*",
+  register_diagnostic(span=$s, message="画面全体の重なりは z-chrome / z-fab / z-modal / z-floating / z-toast / z-devtools (apps/web/src/index.css) を使い、局所的な重なりは z-0〜z-29 を使ってください。", severity="error")
+}

@@ -22,6 +22,9 @@ it("reports D1 bind risks only on the intended calls and paths", async () => {
   const sqlIn = "apps/api/src/lib/sql-in.ts";
   try {
     cpSync(pluginDir, join(cwd, "apps/api/biome-plugins"), { recursive: true });
+    cpSync(join(root, "apps/web/biome-plugins"), join(cwd, "apps/web/biome-plugins"), {
+      recursive: true,
+    });
     copyFileSync(join(root, "biome.json"), join(cwd, "biome.json"));
     copyFileSync(join(root, ".gitignore"), join(cwd, ".gitignore"));
     for (const path of [

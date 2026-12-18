@@ -48,7 +48,7 @@ export function DevModeFab() {
       aria-pressed={on}
       title={on ? "開発者モード: オン（すべてのステージを表示）" : "開発者モード: オフ"}
       aria-label={on ? "開発者モードをオフにする" : "開発者モードをオンにする"}
-      className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 w-12 h-12 rounded-full shadow-lg z-[90]"
+      className="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 w-12 h-12 rounded-full shadow-lg z-fab"
     >
       <FlaskConical size={18} />
     </Button>

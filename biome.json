@@ -21,6 +21,16 @@
         "!apps/api/src/testing/**",
         "!apps/api/src/lib/sql-in.ts"
       ]
+    },
+    {
+      "path": "./apps/web/biome-plugins/no-raw-z-index.grit",
+      "resolutionKind": "config",
+      "includes": [
+        "apps/web/src/**/*.ts",
+        "apps/web/src/**/*.tsx",
+        "!apps/web/src/**/*.test.ts",
+        "!apps/web/src/**/*.test.tsx"
+      ]
     }
   ],
   "files": {

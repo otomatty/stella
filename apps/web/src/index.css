@@ -90,6 +90,20 @@
 
   /* トップバーとサイドバーのロゴ行を同じ高さにする */
   --shell-header-height: 57px;
+
+  /* 画面全体の重なり順。 部品は数値ではなくこの名前で参照する。
+     chrome … 固定の枠 (PC サイドバー、 クイズのスマホ下部バー)。 本文と sticky ヘッダーより上。
+     fab    … 枠より手前の浮いたボタン。 モーダルを開いたら隠れる。
+     modal  … Dialog と Drawer。 同じ値にして、 入れ子は後から開いた方が DOM で後ろに入るので手前に出る。
+     floating … Popover / Tooltip。 modal の中から開くので必ず modal より上。
+     toast  … 操作結果の通知。 メニューの裏に隠れないよう floating より上。
+     devtools … 開発用パネル。 確認中は他の層を隠さないよう一番上。 */
+  --z-chrome: 30;
+  --z-fab: 40;
+  --z-modal: 100;
+  --z-floating: 200;
+  --z-toast: 300;
+  --z-devtools: 400;
 }
 
 /* ============================================================
@@ -1240,6 +1254,32 @@
   .tree-burst-late {
     display: none;
   }
+}
+
+/* ============================================================
+   重なり順 (z-index) — :root の --z-* を Tailwind クラスにする
+   ------------------------------------------------------------
+   部品は z-chrome / z-modal のように名前で参照する。 数値の直書きをやめて、
+   層の順番をここだけで決められるようにする。
+   ============================================================ */
+
+@utility z-chrome {
+  z-index: var(--z-chrome);
+}
+@utility z-fab {
+  z-index: var(--z-fab);
+}
+@utility z-modal {
+  z-index: var(--z-modal);
+}
+@utility z-floating {
+  z-index: var(--z-floating);
+}
+@utility z-toast {
+  z-index: var(--z-toast);
+}
+@utility z-devtools {
+  z-index: var(--z-devtools);
 }
 
 /* ============================================================

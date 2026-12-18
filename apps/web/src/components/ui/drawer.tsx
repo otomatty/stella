@@ -7,6 +7,9 @@
  * - `direction` で bottom / top / left / right から出す
  * - ハンドルのドラッグでスワイプ閉じ
  * を足している。
+ *
+ * 重なりは Dialog と同じ modal 層 (`z-modal`)。 入れ子は後から開いた方が DOM で後ろに入るので手前に出る。
+ * 中から開く Popover / Tooltip は floating 層で、 必ずこの層より上。
  */
 
 import * as React from "react";
@@ -44,7 +47,7 @@ const DISMISS_AXIS: Record<DrawerDirection, { axis: "x" | "y"; sign: 1 | -1 }> =
 };
 
 const drawerContentVariants = cva(
-  "fixed z-[100] flex flex-col overflow-hidden bg-card text-foreground shadow-lg outline-hidden",
+  "fixed z-modal flex flex-col overflow-hidden bg-card text-foreground shadow-lg outline-hidden",
   {
     variants: {
       direction: {
@@ -72,7 +75,7 @@ const DrawerOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-[100] bg-black/60 data-[state=open]:animate-drawer-overlay-in data-[state=closed]:animate-drawer-overlay-out",
+      "fixed inset-0 z-modal bg-black/60 data-[state=open]:animate-drawer-overlay-in data-[state=closed]:animate-drawer-overlay-out",
       className,
     )}
     {...props}
