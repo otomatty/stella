@@ -62,8 +62,9 @@ export interface RunStepResult {
   /** 一行の要約 (例 "8 件中 7 件が合格")。 */
   summary: string;
   tests?: TestCaseResult[];
+  /** lint の指摘。整形で直す行の指摘も入る。 */
   lint?: LintFinding[];
-  /** 整形が必要なファイルや、見つからなかったファイル。 */
+  /** 整形が必要なファイルや、見つからなかったファイル。整形の行の指摘は lint に入る。 */
   files?: string[];
   /** 失敗・エラーのときの出力の末尾。 */
   logTail?: string;

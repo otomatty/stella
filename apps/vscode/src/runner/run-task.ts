@@ -53,12 +53,13 @@ import {
 } from "./files.js";
 import { protectedTaskFiles } from "../task-distribution.js";
 import { buildPlan } from "./plans.js";
-import { childEnv, type ProcessOutcome, type ProcessSpec, runProcess } from "./process.js";
+import { childEnv, runProcess } from "./process.js";
 import { prepareSharedBun, type SharedToolsPaths } from "./shared-tools.js";
 import {
   bunFormatStep,
   bunPreparationStep,
   type CiRunInput,
+  formatSourceText,
   type StepContext,
   type StepDefinition,
   TIMEOUTS,
@@ -392,10 +393,55 @@ export function sameTaskRoot(
   );
 }
 
-type PrepareTaskOptions = Pick<
+export type PrepareTaskOptions = Pick<
   RunTaskOptions,
   "root" | "manifest" | "signal" | "log" | "platform" | "env" | "toolchain" | "sharedTools"
 >;
+
+const FORMAT_PATH_ERROR = "課題フォルダーの中のファイルだけ整形できます";
+const FORMAT_DISABLED = "この課題は整形を確かめません";
+
+/** 課題フォルダーからの `/` 区切りの相対パスか。外・絶対パス・NUL は受け付けない。 */
+function formatRelativePath(root: string, file: string): string | undefined {
+  if (!file || file.includes("\0") || path.isAbsolute(file) || path.win32.isAbsolute(file)) {
+    return undefined;
+  }
+  const resolved = path.resolve(root, file);
+  const relative = path.relative(root, resolved);
+  if (
+    relative === "" ||
+    relative === ".." ||
+    relative.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relative)
+  ) {
+    return undefined;
+  }
+  return relative.split(path.sep).join("/");
+}
+
+/**
+ * 確認と同じ道具で、1 ファイル分のテキストを整形する。
+ * パスが課題フォルダーの外を指すときと、整形を確かめない課題では実行しない。
+ */
+export async function formatTaskText(
+  options: PrepareTaskOptions & { file: string; text: string },
+): Promise<{ ok: true; text: string } | { ok: false; summary: string }> {
+  if (!options.manifest.checks.format) return { ok: false, summary: FORMAT_DISABLED };
+  const platform = options.platform ?? process.platform;
+  const root = normalizeTaskRoot(options.root, platform);
+  const file = formatRelativePath(root, options.file);
+  if (!file) return { ok: false, summary: FORMAT_PATH_ERROR };
+  try {
+    const formatted = await formatSourceText(await createStepContext(options), file, options.text);
+    if (!formatted.ok) return { ok: false, summary: formatted.outcome.summary };
+    return { ok: true, text: formatted.text };
+  } catch (error) {
+    return {
+      ok: false,
+      summary: `整形できませんでした: ${error instanceof Error ? error.message : String(error)}`,
+    };
+  }
+}
 
 async function createStepContext(
   options: PrepareTaskOptions & Pick<RunTaskOptions, "ci">,
@@ -413,12 +459,10 @@ async function createStepContext(
       ? await resolveToolchain(env, platform)
       : { node: null, npm: null });
 
-  const exec = (
-    spec: Omit<ProcessSpec, "env"> & { env?: NodeJS.ProcessEnv },
-  ): Promise<ProcessOutcome> =>
+  const exec: StepContext["exec"] = ({ quiet, ...spec }) =>
     runProcess(
       { ...spec, env: spec.env ?? env },
-      { signal: options.signal, onOutput: options.log, platform },
+      { signal: options.signal, onOutput: quiet ? undefined : options.log, platform },
     );
 
   const toolVersions: StepContext["toolVersions"] = {};

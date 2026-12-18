@@ -31,6 +31,29 @@ describe("runProcess", () => {
     });
   });
 
+  it("input を子プロセスの stdin に渡して閉じる", async () => {
+    const out = await runProcess({
+      ...base,
+      args: ["-e", "process.stdin.pipe(process.stdout)"],
+      input: "hello stdin\nline 2",
+    });
+    expect(out).toMatchObject({
+      exitCode: 0,
+      stdout: "hello stdin\nline 2",
+      timedOut: false,
+    });
+  });
+
+  it("子が stdin を読まずに終わっても、input の書き込みで落ちない", async () => {
+    const out = await runProcess({
+      ...base,
+      args: ["-e", "process.exit(0)"],
+      input: "x".repeat(100_000),
+    });
+    expect(out.exitCode).toBe(0);
+    expect(out.timedOut).toBe(false);
+  });
+
   it("シェルを通さないので、引数の記号はそのまま渡る", async () => {
     const out = await runProcess({
       ...base,

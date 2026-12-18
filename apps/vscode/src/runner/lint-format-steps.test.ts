@@ -6,7 +6,14 @@ import type { TaskManifest } from "@stella/shared/tasks/manifest";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildPlan } from "./plans.js";
 import type { ProcessOutcome } from "./process.js";
-import { bunFormatStep, oxlintStep, requiredPackages, type StepContext } from "./steps.js";
+import {
+  bunFormatStep,
+  formatSourceText,
+  formatStep,
+  oxlintStep,
+  requiredPackages,
+  type StepContext,
+} from "./steps.js";
 
 const legacy: TaskManifest = {
   schemaVersion: 1,
@@ -282,14 +289,6 @@ describe("bun fmt の手順", () => {
   it.each([
     [{ exitCode: 0 }, { status: "passed", summary: "整形済みです" }],
     [
-      { exitCode: 1, stdout: "./src/a.ts\r\n[a].ts\n a.ts\n" },
-      {
-        status: "failed",
-        files: ["src/a.ts", "[a].ts", " a.ts"],
-        summary: expect.stringContaining("3 件"),
-      },
-    ],
-    [
       { exitCode: 2, stderr: fixture("bun-fmt-syntax-error.txt") },
       { status: "failed", summary: expect.stringContaining("構文の誤りがあるため") },
     ],
@@ -297,7 +296,7 @@ describe("bun fmt の手順", () => {
       { exitCode: 2, stderr: "error: formatter configuration is invalid" },
       { status: "error", summary: "bun fmt を実行できませんでした" },
     ],
-  ])("終了結果 %j を読む", async (outcome, expected) => {
+  ])("成功と道具の失敗は終了結果 %j を読む", async (outcome, expected) => {
     const { ctx, exec } = await context(outcome);
     const bin = path.join(path.dirname(ctx.root), "stella-tools", "bun");
     ctx.prepareBun = vi.fn().mockResolvedValue(bin);
@@ -316,6 +315,79 @@ describe("bun fmt の手順", () => {
       cwd: ctx.root,
       timeoutMs: expect.any(Number),
     });
+  });
+
+  it("整形が必要なときは一覧を読み、stdin で整形して行の指摘を付ける", async () => {
+    const { ctx, exec } = await context();
+    const bin = path.join(path.dirname(ctx.root), "stella-tools", "bun");
+    ctx.prepareBun = vi.fn().mockResolvedValue(bin);
+    await mkdir(path.join(ctx.root, "src"));
+    await writeFile(path.join(ctx.root, "src/a.ts"), "if (response.ok ) {\n");
+    exec
+      .mockResolvedValueOnce(
+        processOutcome({
+          exitCode: 1,
+          stdout: "./src/a.ts\r\n[a].ts\n a.ts\n",
+        }),
+      )
+      .mockResolvedValueOnce(processOutcome({ stdout: "if (response.ok) {\n" }));
+
+    expect(await bunFormatStep.run(ctx)).toMatchObject({
+      status: "failed",
+      files: ["src/a.ts", "[a].ts", " a.ts"],
+      summary:
+        "整形が必要なファイルが 3 件あります。「整形して直す」を押すと、確認と同じ道具で直せます",
+      lint: [
+        expect.objectContaining({
+          file: "src/a.ts",
+          ruleId: "format/other",
+          message: "整形後: if (response.ok) {",
+        }),
+      ],
+    });
+    expect(exec.mock.calls.map(([spec]) => spec)).toEqual([
+      {
+        file: bin,
+        args: [
+          "fmt",
+          "--list-different",
+          "--ignore-unknown",
+          "--no-script",
+          "./src/a.ts",
+          "./src/b.ts",
+          "./README.md",
+        ],
+        cwd: ctx.root,
+        timeoutMs: expect.any(Number),
+      },
+      {
+        file: bin,
+        args: ["fmt", "--stdin-filepath=src/a.ts", "--no-script"],
+        cwd: ctx.root,
+        timeoutMs: expect.any(Number),
+        input: "if (response.ok ) {\n",
+        quiet: true,
+      },
+    ]);
+  });
+
+  it("stdin の整形に失敗しても要修正のままで、ファイル一覧は残す", async () => {
+    const { ctx, exec } = await context();
+    const bin = path.join(path.dirname(ctx.root), "stella-tools", "bun");
+    ctx.prepareBun = vi.fn().mockResolvedValue(bin);
+    await mkdir(path.join(ctx.root, "src"));
+    await writeFile(path.join(ctx.root, "src/a.ts"), "if (response.ok ) {\n");
+    exec
+      .mockResolvedValueOnce(processOutcome({ exitCode: 1, stdout: "src/a.ts\n" }))
+      .mockResolvedValueOnce(processOutcome({ exitCode: 2, stderr: "error: Unexpected" }));
+
+    const outcome = await bunFormatStep.run(ctx);
+    expect(outcome).toMatchObject({
+      status: "failed",
+      files: ["src/a.ts"],
+      summary: expect.stringContaining("1 件"),
+    });
+    expect(outcome.lint).toBeUndefined();
   });
 
   it("共有の道具を準備できないときは課題の bun を使わず、環境の問題にする", async () => {
@@ -341,5 +413,92 @@ describe("bun fmt の手順", () => {
     const outcome = await bunFormatStep.run(ctx);
     expect(outcome.status).toBe("failed");
     expect(outcome.logTail).not.toContain(ctx.root);
+  });
+});
+
+describe("Prettier の手順", () => {
+  it("整形が必要なときは stdin で整形して行の指摘を付ける", async () => {
+    const { ctx, exec } = await context();
+    ctx.manifest = legacy;
+    ctx.submitFiles = ["src/a.ts"];
+    const prettier = await installBin(ctx.root, "prettier", "bin/prettier.cjs");
+    await mkdir(path.join(ctx.root, "src"));
+    await writeFile(path.join(ctx.root, "src/a.ts"), "if (response.ok ) {\n");
+    exec
+      .mockResolvedValueOnce(processOutcome({ exitCode: 1, stdout: "src/a.ts\n" }))
+      .mockResolvedValueOnce(processOutcome({ stdout: "if (response.ok) {\n" }));
+
+    expect(await formatStep.run(ctx)).toMatchObject({
+      status: "failed",
+      files: ["src/a.ts"],
+      summary:
+        "整形が必要なファイルが 1 件あります。「整形して直す」を押すと、確認と同じ道具で直せます",
+      lint: [
+        expect.objectContaining({
+          file: "src/a.ts",
+          ruleId: "format/other",
+          message: "整形後: if (response.ok) {",
+        }),
+      ],
+    });
+    expect(exec.mock.calls.map(([spec]) => spec)).toEqual([
+      {
+        file: process.execPath,
+        args: [prettier, "--list-different", "--ignore-unknown", "./src/a.ts"],
+        cwd: ctx.root,
+        timeoutMs: expect.any(Number),
+      },
+      {
+        file: process.execPath,
+        args: [prettier, "--stdin-filepath=src/a.ts"],
+        cwd: ctx.root,
+        timeoutMs: expect.any(Number),
+        input: "if (response.ok ) {\n",
+        quiet: true,
+      },
+    ]);
+  });
+
+  it("stdin の整形に失敗しても要修正のままで、ファイル一覧は残す", async () => {
+    const { ctx, exec } = await context();
+    ctx.manifest = legacy;
+    ctx.submitFiles = ["src/a.ts"];
+    await installBin(ctx.root, "prettier", "bin/prettier.cjs");
+    await mkdir(path.join(ctx.root, "src"));
+    await writeFile(path.join(ctx.root, "src/a.ts"), "if (response.ok ) {\n");
+    exec
+      .mockResolvedValueOnce(processOutcome({ exitCode: 1, stdout: "src/a.ts\n" }))
+      .mockResolvedValueOnce(
+        processOutcome({
+          exitCode: 2,
+          stderr: "SyntaxError: Unexpected token",
+        }),
+      );
+
+    const outcome = await formatStep.run(ctx);
+    expect(outcome).toMatchObject({
+      status: "failed",
+      files: ["src/a.ts"],
+      summary: expect.stringContaining("1 件"),
+    });
+    expect(outcome.lint).toBeUndefined();
+  });
+});
+
+describe("formatSourceText", () => {
+  it("出力が切り詰められたときは、整形後のソースをログに載せずに失敗にする", async () => {
+    const { ctx } = await context({
+      exitCode: 0,
+      stdout: "export const SECRET_BODY = 1;\n",
+      truncated: true,
+    });
+    ctx.prepareBun = async () => process.execPath;
+    const result = await formatSourceText(ctx, "src/a.ts", "export const SECRET_BODY = 1  ;\n");
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.outcome.summary).toBe(
+      "整形後のファイルが大きすぎるため、bun fmt の結果を使えません",
+    );
+    expect(result.outcome.logTail).toBeUndefined();
   });
 });

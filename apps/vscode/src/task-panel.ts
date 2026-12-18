@@ -151,7 +151,7 @@ function renderPassedTests(tests: readonly TestCaseResult[] = []): string {
     .join("")}</ul></details>`;
 }
 
-function renderStep(step: RunStepResult, counts: TestCounts): string {
+function renderStep(step: RunStepResult, counts: TestCounts, root?: string): string {
   const parts: string[] = [
     `<section class="step ${step.status}">`,
     `<h3><span class="mark">${STEP_MARKS[step.status]}</span> ${escapeHtml(step.label)} <span class="time">${seconds(step.durationMs)}</span>${step.tests?.length ? testBar(counts, true) : ""}</h3>`,
@@ -181,7 +181,14 @@ function renderStep(step: RunStepResult, counts: TestCounts): string {
   }
   if (step.files && step.files.length > 0) {
     parts.push(
-      `<ul class="files">${step.files.map((f) => `<li><code>${escapeHtml(f)}</code></li>`).join("")}</ul>`,
+      `<ul class="files">${step.files
+        .map((f) => {
+          const name = `<code>${escapeHtml(f)}</code>`;
+          if (step.id !== "format" || step.status !== "failed" || !root) return `<li>${name}</li>`;
+          const args = `?${escapeHtml(encodeURIComponent(JSON.stringify([root, f])))}`;
+          return `<li>${name} ${commandControl("整形して直す", `command:stella.formatWithChecker${args}`, true)}</li>`;
+        })
+        .join("")}</ul>`,
     );
   }
   if (step.logTail) {
@@ -252,7 +259,7 @@ function renderResult(input: Extract<TaskPanelInput, { kind: "result" }>): {
       step.status === "error" ||
       (step.id === "style" && step.lint?.length)
     ) {
-      repairs.push(renderStep(step, tests));
+      repairs.push(renderStep(step, tests, input.root));
     } else {
       passedSteps.push(renderPassedStep(step));
     }
@@ -445,6 +452,7 @@ export function showTaskPanel(input: TaskPanelInput, options: { reveal?: boolean
         "stella.showRunLog",
         "stella.submitTask",
         "stella.consultTask",
+        "stella.formatWithChecker",
       ],
     });
     trackTaskSidePanel(currentPanel);
@@ -528,7 +536,7 @@ function taskReadmePage(input: TaskReadmeInput, reportInitialLayout: boolean): s
   const bodyClass = [input.check ? "checking" : "", busy ? "busy" : ""].filter(Boolean).join(" ");
   const content = busy
     ? body.replace(
-        /<a\b([^>]*\bhref="command:stella\.(?:submitTask|runTask|consultTask)(?:\?[^"]*)?"[^>]*)>/g,
+        /<a\b([^>]*\bhref="command:stella\.(?:submitTask|runTask|consultTask|formatWithChecker)(?:\?[^"]*)?"[^>]*)>/g,
         '<a$1 aria-disabled="true" tabindex="-1">',
       )
     : body;
@@ -573,7 +581,7 @@ function taskReadmePage(input: TaskReadmeInput, reportInitialLayout: boolean): s
       text-align: left;
     }
     body.checking .now-card, #check-progress:empty { display: none; }
-    body.busy a[href^="command:stella.submitTask"], body.busy a[href^="command:stella.runTask"], body.busy a[href^="command:stella.consultTask"] { pointer-events: none; opacity: 0.5; cursor: default; }
+    body.busy a[href^="command:stella.submitTask"], body.busy a[href^="command:stella.runTask"], body.busy a[href^="command:stella.consultTask"], body.busy a[href^="command:stella.formatWithChecker"] { pointer-events: none; opacity: 0.5; cursor: default; }
 ${CHECK_PROGRESS_CSS}${GUIDE_CSS}${FAILED_TEST_CSS}
   </style>
 </head>
@@ -587,6 +595,7 @@ ${content}
     "stella.submitTask",
     "stella.runTask",
     "stella.consultTask",
+    "stella.formatWithChecker",
   ].map((id) => 'a[href^="' + commandLink + id + '"]').join(", ");
   const applyBusy = (busy) => {
     document.body.classList.toggle("busy", busy);

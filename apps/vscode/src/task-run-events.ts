@@ -26,12 +26,13 @@ export interface TaskCheckFinished {
   saved: boolean;
 }
 
-export type TaskBusy = "check" | "submit" | "diagnose";
+export type TaskBusy = "check" | "submit" | "diagnose" | "format";
 
 export const TASK_BUSY_LABEL: Record<TaskBusy, string> = {
   check: "$(sync~spin) 確認中…",
   submit: "$(sync~spin) 提出中…",
   diagnose: "$(sync~spin) 開発環境を診断中…",
+  format: "$(sync~spin) 整形中…",
 };
 
 const started = new vscode.EventEmitter<TaskCheckStarted>();

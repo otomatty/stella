@@ -231,13 +231,47 @@ describe("確認結果の診断", () => {
       expect(forFile("src.ts")).toMatchObject([
         {
           source: "STELLA (整形)",
-          message: "整形が必要です。保存時の整形か「ドキュメントのフォーマット」で直してください",
+          message: "整形が必要です。電球の「STELLA: 確認と同じ道具で整形して直す」で直せます",
           severity: 1,
           range: fileStart,
         },
       ]);
     },
   );
+
+  it("整形の行の指摘は STELLA (整形) になり、同じファイルの先頭の診断は出さない", async () => {
+    await finish([
+      step("format", "整形 (bun fmt)", {
+        files: ["src.ts", "other.ts"],
+        lint: [
+          lint("src.ts", {
+            severity: "warning",
+            ruleId: "format/other",
+            message: "整形後: const x = 1;",
+          }),
+        ],
+      }),
+    ]);
+    expect(forFile("src.ts")).toMatchObject([
+      {
+        source: "STELLA (整形)",
+        code: "format/other",
+        message: "整形後: const x = 1;",
+        severity: 1,
+        range: {
+          start: { line: 2, character: 3 },
+          end: { line: 2, character: Number.MAX_SAFE_INTEGER },
+        },
+      },
+    ]);
+    expect(forFile("other.ts")).toMatchObject([
+      {
+        source: "STELLA (整形)",
+        message: "整形が必要です。電球の「STELLA: 確認と同じ道具で整形して直す」で直せます",
+        range: fileStart,
+      },
+    ]);
+  });
 
   it("失敗したテストの行と期待・実際を出し、行が分からない場合は先頭に出す", async () => {
     await writeFile(path.join(root, "sample.test.ts"), '// テスト\ntest("add", fn);');

@@ -10,6 +10,7 @@ import { contentHash, verifyTaskSubmission } from "@stella/shared/tasks/submissi
 import { describe, expect, it, vi } from "vitest";
 import {
   findTaskRoot,
+  formatTaskText,
   importedEditableFiles,
   loadTask,
   normalizeTaskRoot,
@@ -159,6 +160,143 @@ async function vitestTask(source: string): Promise<{ root: string; npmCli: strin
   await writeFile(npmCli, FAKE_NPM);
   return { root, npmCli };
 }
+
+const FAKE_PRETTIER_STDIN = `
+const chunks = [];
+process.stdin.on("data", (chunk) => chunks.push(chunk));
+process.stdin.on("end", () => {
+  const text = Buffer.concat(chunks).toString("utf8");
+  if (text.includes("(((")) {
+    require("node:fs").writeSync(2, "[error] stdin: SyntaxError: Unexpected token (2:1)");
+    process.exit(2);
+  }
+  process.stdout.write(text.replaceAll("  ;", ";"));
+});
+`;
+
+describe("formatTaskText", () => {
+  async function prettierTask(): Promise<{ root: string; npmCli: string }> {
+    const { root, npmCli } = await vitestTask("export const f = 1;\n");
+    await writeFile(path.join(root, "node_modules/prettier/cli.cjs"), FAKE_PRETTIER_STDIN);
+    return { root, npmCli };
+  }
+
+  it("確認と同じ Prettier でテキストを整形する", async () => {
+    const { root, npmCli } = await prettierTask();
+    try {
+      const result = await formatTaskText({
+        root,
+        manifest: manifest(),
+        file: "src/filter.js",
+        text: "export const f = 1  ;\n",
+        toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
+      });
+      expect(result).toEqual({ ok: true, text: "export const f = 1;\n" });
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("整形後の本文を実行ログに流さない", async () => {
+    const { root, npmCli } = await prettierTask();
+    try {
+      const log = vi.fn();
+      const result = await formatTaskText({
+        root,
+        manifest: manifest(),
+        file: "src/filter.js",
+        text: "export const SECRET_BODY = 1  ;\n",
+        log,
+        toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
+      });
+      expect(result).toEqual({
+        ok: true,
+        text: "export const SECRET_BODY = 1;\n",
+      });
+      expect(log.mock.calls.map(([text]) => String(text)).join("")).not.toContain("SECRET_BODY");
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("整形を確かめない課題では実行しない", async () => {
+    const { root, npmCli } = await prettierTask();
+    try {
+      const result = await formatTaskText({
+        root,
+        manifest: manifest({ checks: { lint: true, format: false } }),
+        file: "src/filter.js",
+        text: "export const f = 1  ;\n",
+        toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
+      });
+      expect(result).toEqual({
+        ok: false,
+        summary: "この課題は整形を確かめません",
+      });
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it.each(["../outside.js", "/tmp/outside.js", "C:\\outside.js", "src/filter.js\0.ts", ""])(
+    "課題フォルダーの外・絶対パス・NUL は実行せずに失敗にする: %j",
+    async (file) => {
+      const { root, npmCli } = await prettierTask();
+      try {
+        const result = await formatTaskText({
+          root,
+          manifest: manifest(),
+          file,
+          text: "export const f = 1  ;\n",
+          toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
+        });
+        expect(result).toEqual({
+          ok: false,
+          summary: "課題フォルダーの中のファイルだけ整形できます",
+        });
+      } finally {
+        await rm(root, { recursive: true, force: true });
+      }
+    },
+  );
+
+  it("道具が失敗したら要約を返す", async () => {
+    const { root, npmCli } = await prettierTask();
+    try {
+      const result = await formatTaskText({
+        root,
+        manifest: manifest(),
+        file: "src/filter.js",
+        text: "export const f = (((\n",
+        toolchain: { node: NODE, npm: { file: NODE, prefixArgs: [npmCli] } },
+      });
+      expect(result.ok).toBe(false);
+      if (result.ok) return;
+      expect(result.summary).toMatch(/構文の誤り/);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+
+  it("toolchain 2 で共有の bun が無ければ準備の失敗を返す", async () => {
+    const root = await makeTask({ "src/filter.js": "export const f = 1;\n" });
+    try {
+      const result = await formatTaskText({
+        root,
+        manifest: manifest({ toolchain: 2 }),
+        file: "src/filter.js",
+        text: "export const f = 1;\n",
+        toolchain: { node: NODE, npm: null },
+      });
+      expect(result).toEqual({
+        ok: false,
+        summary: "整形の道具 (bun) を準備できませんでした。ネットワークの接続を確認してください",
+      });
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+});
 
 describe("prepareTaskDependencies", () => {
   it("toolchain 2 は課題の依存を用意してから共有の bun を準備する", async () => {

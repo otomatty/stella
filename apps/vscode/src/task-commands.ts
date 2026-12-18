@@ -52,6 +52,7 @@ import type { CiRunInput } from "./runner/steps.js";
 import { readDistribution, SUBMIT_AGAIN } from "./task-submission.js";
 import { applyRunProgress, checkProgressLabel, emptyCheckProgress } from "./task-check-progress.js";
 import { readTestSource, resolveDiagnosticFile } from "./task-diagnostics.js";
+import { fixTaskFormatting, registerTaskFormatFix } from "./task-format-fix.js";
 import { resolveEditFiles } from "./task-guide.js";
 import {
   onTaskReadmeVisible,
@@ -1252,6 +1253,53 @@ async function openTaskFileCommand(requested: unknown, rel: unknown): Promise<vo
   });
 }
 
+async function formatWithCheckerCommand(
+  sharedTools: SharedToolsPaths,
+  target?: unknown,
+  file?: unknown,
+): Promise<void> {
+  let root: string | null = null;
+  let rel: string | undefined;
+  if (typeof target === "string" && typeof file === "string") {
+    root = await requestedTaskRoot(target);
+    const resolved = root ? resolveDiagnosticFile(root, file) : undefined;
+    rel = root && resolved ? relativeInRoot(root, resolved) : undefined;
+  } else if (isFileUri(target) && file === undefined) {
+    root = await requestedTaskRoot(target);
+    rel = root ? requestedProblemPath(root, target) : undefined;
+  } else if (target === undefined && file === undefined) {
+    root = await requestedTaskRoot(undefined);
+    rel = root ? requestedProblemPath(root, undefined) : undefined;
+  }
+  const notAllowed = "このファイルは整形して直す対象ではありません";
+  if (!root) {
+    void vscode.window.showInformationMessage("課題フォルダーのファイルを開いてから押してください");
+    return;
+  }
+  if (!rel) {
+    void vscode.window.showInformationMessage(notAllowed);
+    return;
+  }
+  try {
+    await resolveFileInRoot(root, rel);
+  } catch {
+    void vscode.window.showInformationMessage(notAllowed);
+    return;
+  }
+  const loaded = await loadTask(root);
+  if (!loaded.ok) {
+    void vscode.window.showErrorMessage(loaded.errors.join("\n"));
+    return;
+  }
+  // 整形してよいのは、提出するファイルだけ (配布のテスト・設定は対象外)。
+  if (!(await resolveEditFiles(root, loaded.manifest)).files.includes(rel)) {
+    void vscode.window.showInformationMessage(notAllowed);
+    return;
+  }
+  if (!(await requireTrust())) return;
+  await fixTaskFormatting({ root, file: rel, sharedTools });
+}
+
 async function openProblemLocation(
   requested: unknown,
   problemId: unknown,
@@ -1293,6 +1341,7 @@ export function registerTaskCommands(context: vscode.ExtensionContext): void {
     bunResourcesDir: path.join(context.extensionPath, "resources", "tools", "bun"),
   };
   registerTaskPreparation(context, output, sharedTools);
+  registerTaskFormatFix(context);
   context.subscriptions.push(
     output,
     onDidStartTaskCheck(({ root, title, target, note }) => {
@@ -1397,6 +1446,15 @@ export function registerTaskCommands(context: vscode.ExtensionContext): void {
       openTaskFileCommand(root, rel).catch((e: unknown) => {
         void vscode.window.showErrorMessage(e instanceof Error ? e.message : String(e));
       }),
+    ),
+    vscode.commands.registerCommand(
+      "stella.formatWithChecker",
+      (target?: unknown, file?: unknown) =>
+        formatWithCheckerCommand(sharedTools, target, file).catch((error: unknown) => {
+          void vscode.window.showErrorMessage(
+            error instanceof Error ? error.message : String(error),
+          );
+        }),
     ),
   );
 }
