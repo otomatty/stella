@@ -1,10 +1,18 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Notice } from "@/components/common/Notice";
 import { UserAvatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -17,6 +25,12 @@ import {
 } from "@/components/ui/table";
 import { listProfiles, type AdminProfileRow } from "@/lib/admin-users-api";
 import type { GroupMember, GroupRequest } from "@/lib/admin-groups-api";
+import {
+  removableMemberIds,
+  selectAllState,
+  summarizeNames,
+  toggleSelectAll,
+} from "@/lib/group-member-selection";
 import { GroupTime } from "./group-display";
 
 export function GroupMembers({
@@ -46,8 +60,39 @@ export function GroupMembers({
   const [peerName, setPeerName] = useState("");
   const [peerError, setPeerError] = useState<string | null>(null);
   const [hiddenError, setHiddenError] = useState<string | null>(null);
+  const [removeTargets, setRemoveTargets] = useState<{ id: string; name: string }[] | null>(null);
+  const selectAllRef = useRef<HTMLInputElement>(null);
+  const removeTriggerRef = useRef<HTMLElement | null>(null);
   const memberIds = new Set(members.map((member) => member.id));
   const candidates = results?.filter((profile) => !memberIds.has(profile.id));
+
+  const removable = removableMemberIds(members);
+  const allState = selectAllState(selected, removable);
+  const hasAdminMember = members.some((member) => member.role === "admin");
+  const removeNames = (removeTargets ?? []).map((target) => target.name);
+  const removeSummary = summarizeNames(removeNames);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 上限で allState が "some" のまま選択だけ変わるとき、クリックで外れた中間表示を戻す。
+  useEffect(() => {
+    if (selectAllRef.current) selectAllRef.current.indeterminate = allState === "some";
+  }, [allState, selected]);
+
+  useEffect(() => {
+    const present = new Set(removableMemberIds(members));
+    setSelected((current) =>
+      current.every((id) => present.has(id)) ? current : current.filter((id) => present.has(id)),
+    );
+  }, [members]);
+
+  async function confirmRemove() {
+    if (!removeTargets) return;
+    const ids = removeTargets.map((target) => target.id);
+    const label =
+      ids.length === 1 ? `${removeNames[0]}さんを外しました` : `${ids.length}人を外しました`;
+    const ok = await changeMembers("remove", ids, label);
+    setRemoveTargets(null);
+    if (ok) setSelected((current) => current.filter((id) => !ids.includes(id)));
+  }
 
   async function findLearners() {
     const query = search.trim().toLowerCase();
@@ -74,8 +119,12 @@ export function GroupMembers({
     }
   }
 
-  async function changeMembers(change: "add" | "remove", ids: string[]) {
-    if (busy || reloadFailed || ids.length === 0) return;
+  async function changeMembers(
+    change: "add" | "remove",
+    ids: string[],
+    successMessage?: string,
+  ): Promise<boolean> {
+    if (busy || reloadFailed || ids.length === 0) return false;
     setBusy(true);
     setError(null);
     try {
@@ -83,11 +132,14 @@ export function GroupMembers({
     } catch (err) {
       setError(err instanceof Error ? err.message : "メンバーを更新できませんでした");
       setBusy(false);
-      return;
+      return false;
     }
-    setSelected([]);
-    toast.success(change === "add" ? "メンバーを追加しました" : "メンバーを外しました");
+    if (change === "add") setSelected([]);
+    toast.success(
+      successMessage ?? (change === "add" ? "メンバーを追加しました" : "メンバーを外しました"),
+    );
     await reloadMembers();
+    return true;
   }
 
   async function reloadMembers() {
@@ -214,16 +266,43 @@ export function GroupMembers({
                 </ul>
               ))}
             {error && <Notice role="alert">{error}</Notice>}
-            {members.length > 0 && (
-              <Button
-                type="button"
-                className="min-h-11"
-                variant="outline"
-                disabled={busy || reloadFailed || selected.length === 0}
-                onClick={() => void changeMembers("remove", selected)}
-              >
-                選んだメンバーを外す{selected.length > 0 ? `（${selected.length}人）` : ""}
-              </Button>
+            {selected.length > 0 && (
+              <div className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-sunken px-3 py-2">
+                <p role="status" className="mr-auto text-sm font-bold">
+                  {selected.length}人を選択中
+                </p>
+                <Button
+                  type="button"
+                  className="min-h-11"
+                  variant="ghost"
+                  disabled={busy}
+                  onClick={() => setSelected([])}
+                >
+                  選択を解除
+                </Button>
+                <Button
+                  type="button"
+                  className="min-h-11"
+                  variant="outline"
+                  disabled={busy || reloadFailed}
+                  onClick={(event) => {
+                    removeTriggerRef.current = event.currentTarget;
+                    setRemoveTargets(
+                      selected.map((id) => ({
+                        id,
+                        name: members.find((member) => member.id === id)?.displayName ?? id,
+                      })),
+                    );
+                  }}
+                >
+                  {selected.length}人を外す
+                </Button>
+              </div>
+            )}
+            {hasAdminMember && (
+              <p className="text-sm text-ink-2">
+                管理者のメンバーはここから外せません。「自分の参加・離脱」から本人が離脱します。
+              </p>
             )}
           </>
         )}
@@ -248,11 +327,26 @@ export function GroupMembers({
           <Table aria-label="グループのメンバー">
             <TableHeader>
               <TableRow>
-                {editable && <TableHead>選択</TableHead>}
+                {editable && (
+                  <TableHead>
+                    <label className="inline-flex size-11 items-center justify-center">
+                      <input
+                        ref={selectAllRef}
+                        type="checkbox"
+                        className="size-5 accent-primary"
+                        aria-label="外せるメンバーをすべて選ぶ"
+                        checked={allState === "all"}
+                        disabled={busy || removable.length === 0}
+                        onChange={() => setSelected(toggleSelectAll(selected, removable))}
+                      />
+                    </label>
+                  </TableHead>
+                )}
                 {["表示名", "メール", "呼び名", "外部 ID", "参加日（日本時間）"].map((label) => (
                   <TableHead key={label}>{label}</TableHead>
                 ))}
                 <TableHead>仲間への表示</TableHead>
+                {editable && <TableHead>操作</TableHead>}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -260,24 +354,28 @@ export function GroupMembers({
                 <TableRow key={member.id}>
                   {editable && (
                     <TableCell>
-                      <label className="inline-flex size-11 items-center justify-center">
-                        <input
-                          type="checkbox"
-                          className="size-5 accent-primary"
-                          aria-label={`${member.displayName}を外す対象に選ぶ`}
-                          checked={selected.includes(member.id)}
-                          disabled={
-                            busy || (selected.length >= 100 && !selected.includes(member.id))
-                          }
-                          onChange={(event) =>
-                            setSelected(
-                              event.target.checked
-                                ? [...selected, member.id]
-                                : selected.filter((id) => id !== member.id),
-                            )
-                          }
-                        />
-                      </label>
+                      {member.role === "admin" ? (
+                        "—"
+                      ) : (
+                        <label className="inline-flex size-11 items-center justify-center">
+                          <input
+                            type="checkbox"
+                            className="size-5 accent-primary"
+                            aria-label={`${member.displayName}を外す対象に選ぶ`}
+                            checked={selected.includes(member.id)}
+                            disabled={
+                              busy || (selected.length >= 100 && !selected.includes(member.id))
+                            }
+                            onChange={(event) =>
+                              setSelected(
+                                event.target.checked
+                                  ? [...selected, member.id]
+                                  : selected.filter((id) => id !== member.id),
+                              )
+                            }
+                          />
+                        </label>
+                      )}
                     </TableCell>
                   )}
                   <TableCell className="max-w-48 break-all font-medium">
@@ -379,12 +477,90 @@ export function GroupMembers({
                       </Button>
                     </div>
                   </TableCell>
+                  {editable && (
+                    <TableCell>
+                      {member.role === "admin" ? (
+                        "—"
+                      ) : (
+                        <Button
+                          type="button"
+                          className="min-h-11"
+                          variant="outline"
+                          aria-label={`${member.displayName}をグループから外す`}
+                          disabled={busy || reloadFailed}
+                          onClick={(event) => {
+                            removeTriggerRef.current = event.currentTarget;
+                            setRemoveTargets([{ id: member.id, name: member.displayName }]);
+                          }}
+                        >
+                          外す
+                        </Button>
+                      )}
+                    </TableCell>
+                  )}
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         )}
       </CardContent>
+      <Dialog
+        open={removeTargets !== null}
+        onOpenChange={(open) => {
+          if (!open && !busy) setRemoveTargets(null);
+        }}
+      >
+        <DialogContent
+          className="max-w-md overflow-y-auto"
+          onCloseAutoFocus={(event) => {
+            const trigger = removeTriggerRef.current;
+            if (trigger?.isConnected) {
+              event.preventDefault();
+              trigger.focus();
+            }
+          }}
+        >
+          <DialogHeader>
+            <DialogTitle>
+              {removeNames.length === 1
+                ? `${removeNames[0]}さんをグループから外しますか？`
+                : `${removeNames.length}人をグループから外しますか？`}
+            </DialogTitle>
+            <DialogDescription>
+              {removeNames.length > 1 &&
+                `${removeSummary.shown.join("、")}${removeSummary.rest > 0 ? `、ほか${removeSummary.rest}人` : ""}を外します。`}
+              {removeNames.length <= 1 && "外す前に内容を確かめてください。"}
+            </DialogDescription>
+          </DialogHeader>
+          <ul className="mx-6 list-disc space-y-1 pl-5 text-sm text-ink-2">
+            <li>すでに始めたステージは「手動」の割り当てとして残ります</li>
+            <li>
+              まだ始めていないステージの割り当ては消えます（手動やほかのグループの割り当てがあれば残ります）
+            </li>
+            <li>呼び名と「仲間に非表示」の設定も消えます</li>
+          </ul>
+          <DialogFooter>
+            <Button
+              type="button"
+              className="min-h-11"
+              variant="outline"
+              disabled={busy}
+              onClick={() => setRemoveTargets(null)}
+            >
+              キャンセル
+            </Button>
+            <Button
+              type="button"
+              className="min-h-11"
+              variant="destructive"
+              disabled={busy || reloadFailed}
+              onClick={() => void confirmRemove()}
+            >
+              {busy ? "外しています…" : "外す"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </Card>
   );
 }
