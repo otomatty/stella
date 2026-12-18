@@ -36,9 +36,9 @@ const allMembers = [
 ];
 
 /** PATCH /members の本文を記録し、成功後の GET は外した人を除いて返す。 */
-async function mockGroup(page: Page, patchStatus = 200) {
+async function mockGroup(page: Page, patchStatus = 200, initialMembers = allMembers) {
   const patches: { remove?: string[] }[] = [];
-  let members = allMembers;
+  let members = initialMembers;
   await page.route(
     (url) => url.pathname.startsWith(groupPath) && url.origin === "http://127.0.0.1:8787",
     async (route) => {
@@ -146,4 +146,40 @@ test("外せなかったときはダイアログを閉じてエラーを出す",
   await expect(page.getByRole("alert").filter({ hasText: "外せませんでした" })).toBeVisible();
   expect(patches).toHaveLength(1);
   await expect(page.getByText("E2E 受講者A", { exact: true })).toBeVisible();
+});
+
+test("上限を超える一部選択のあとすべて選んでも、見出しは中間表示のまま", async ({ page }) => {
+  const manyStudents = Array.from({ length: 120 }, (_, index) =>
+    member(`e2e-student-${index + 1}`, `E2E 受講者${index + 1}`, "student"),
+  );
+  await signInAs(page, "seed-admin");
+  await mockGroup(page, 200, manyStudents);
+  await openMembers(page);
+
+  await page.getByLabel("E2E 受講者1を外す対象に選ぶ", { exact: true }).check();
+  const selectAll = page.getByLabel("外せるメンバーをすべて選ぶ");
+  await selectAll.click();
+  await expect(page.getByText("100人を選択中")).toBeVisible();
+  expect(await selectAll.evaluate((el) => (el as HTMLInputElement).indeterminate)).toBe(true);
+});
+
+test("確認ダイアログを閉じると、開いた行の「外す」にフォーカスが戻る", async ({ page }) => {
+  await signInAs(page, "seed-admin");
+  await mockGroup(page);
+  await openMembers(page);
+
+  const remove = page.getByRole("button", { name: "E2E 受講者Aをグループから外す" });
+  const dialog = page.getByRole("dialog");
+
+  await remove.click();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "キャンセル" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(remove).toBeFocused();
+
+  await remove.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(remove).toBeFocused();
 });

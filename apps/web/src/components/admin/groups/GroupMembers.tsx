@@ -62,6 +62,7 @@ export function GroupMembers({
   const [hiddenError, setHiddenError] = useState<string | null>(null);
   const [removeTargets, setRemoveTargets] = useState<{ id: string; name: string }[] | null>(null);
   const selectAllRef = useRef<HTMLInputElement>(null);
+  const removeTriggerRef = useRef<HTMLElement | null>(null);
   const memberIds = new Set(members.map((member) => member.id));
   const candidates = results?.filter((profile) => !memberIds.has(profile.id));
 
@@ -71,9 +72,10 @@ export function GroupMembers({
   const removeNames = (removeTargets ?? []).map((target) => target.name);
   const removeSummary = summarizeNames(removeNames);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 上限で allState が "some" のまま選択だけ変わるとき、クリックで外れた中間表示を戻す。
   useEffect(() => {
     if (selectAllRef.current) selectAllRef.current.indeterminate = allState === "some";
-  }, [allState]);
+  }, [allState, selected]);
 
   useEffect(() => {
     const present = new Set(members.map((member) => member.id));
@@ -283,14 +285,15 @@ export function GroupMembers({
                   className="min-h-11"
                   variant="outline"
                   disabled={busy || reloadFailed}
-                  onClick={() =>
+                  onClick={(event) => {
+                    removeTriggerRef.current = event.currentTarget;
                     setRemoveTargets(
                       selected.map((id) => ({
                         id,
                         name: members.find((member) => member.id === id)?.displayName ?? id,
                       })),
-                    )
-                  }
+                    );
+                  }}
                 >
                   {selected.length}人を外す
                 </Button>
@@ -485,9 +488,10 @@ export function GroupMembers({
                           variant="outline"
                           aria-label={`${member.displayName}をグループから外す`}
                           disabled={busy || reloadFailed}
-                          onClick={() =>
-                            setRemoveTargets([{ id: member.id, name: member.displayName }])
-                          }
+                          onClick={(event) => {
+                            removeTriggerRef.current = event.currentTarget;
+                            setRemoveTargets([{ id: member.id, name: member.displayName }]);
+                          }}
                         >
                           外す
                         </Button>
@@ -506,7 +510,16 @@ export function GroupMembers({
           if (!open && !busy) setRemoveTargets(null);
         }}
       >
-        <DialogContent className="max-w-md overflow-y-auto">
+        <DialogContent
+          className="max-w-md overflow-y-auto"
+          onCloseAutoFocus={(event) => {
+            const trigger = removeTriggerRef.current;
+            if (trigger?.isConnected) {
+              event.preventDefault();
+              trigger.focus();
+            }
+          }}
+        >
           <DialogHeader>
             <DialogTitle>
               {removeNames.length === 1
