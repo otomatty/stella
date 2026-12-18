@@ -78,7 +78,7 @@ export function GroupMembers({
   }, [allState, selected]);
 
   useEffect(() => {
-    const present = new Set(members.map((member) => member.id));
+    const present = new Set(removableMemberIds(members));
     setSelected((current) =>
       current.every((id) => present.has(id)) ? current : current.filter((id) => present.has(id)),
     );

@@ -36,7 +36,12 @@ const allMembers = [
 ];
 
 /** PATCH /members の本文を記録し、成功後の GET は外した人を除いて返す。 */
-async function mockGroup(page: Page, patchStatus = 200, initialMembers = allMembers) {
+async function mockGroup(
+  page: Page,
+  patchStatus = 200,
+  initialMembers = allMembers,
+  afterRemove?: (remaining: typeof allMembers) => typeof allMembers,
+) {
   const patches: { remove?: string[] }[] = [];
   let members = initialMembers;
   await page.route(
@@ -74,6 +79,7 @@ async function mockGroup(page: Page, patchStatus = 200, initialMembers = allMemb
           return route.fulfill({ status: patchStatus, json: { error: "外せませんでした" } });
         }
         members = members.filter((m) => !body.remove?.includes(m.id));
+        if (afterRemove) members = afterRemove(members);
         return route.fulfill({ json: { ok: true } });
       }
       return route.fulfill({ status: 404, json: { error: `unmocked ${method} ${path}` } });
@@ -161,6 +167,28 @@ test("上限を超える一部選択のあとすべて選んでも、見出し�
   await selectAll.click();
   await expect(page.getByText("100人を選択中")).toBeVisible();
   expect(await selectAll.evaluate((el) => (el as HTMLInputElement).indeterminate)).toBe(true);
+});
+
+test("一覧の取り直しで管理者になった人は選択から外れる", async ({ page }) => {
+  await signInAs(page, "seed-admin");
+  await mockGroup(page, 200, allMembers, (remaining) =>
+    remaining.map((m) => (m.id === "e2e-student-2" ? { ...m, role: "admin" as const } : m)),
+  );
+  await openMembers(page);
+
+  await page.getByLabel("E2E 受講者Aを外す対象に選ぶ").check();
+  await page.getByLabel("E2E 受講者Bを外す対象に選ぶ").check();
+  await expect(page.getByText("2人を選択中")).toBeVisible();
+
+  await page.getByRole("button", { name: "E2E 受講者Aをグループから外す" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "外す", exact: true }).click();
+
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.getByRole("cell", { name: "E2E 受講者A" })).toHaveCount(0);
+  await expect(page.getByText("E2E 受講者B", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "E2E 受講者Bをグループから外す" })).toHaveCount(0);
+  await expect(page.getByText("人を選択中")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /人を外す/ })).toHaveCount(0);
 });
 
 test("確認ダイアログを閉じると、開いた行の「外す」にフォーカスが戻る", async ({ page }) => {
