@@ -13,6 +13,79 @@ function zValue(name: (typeof LAYERS)[number]): number {
   return Number(match?.[1]);
 }
 
+/** Line comments, block comments, and JSX comment expressions are removed. Strings stay. */
+function stripComments(source: string): string {
+  let out = "";
+  let i = 0;
+  while (i < source.length) {
+    const ch = source[i] ?? "";
+    const next = source[i + 1] ?? "";
+
+    if (ch === "'" || ch === '"' || ch === "`") {
+      const quote = ch;
+      out += ch;
+      i += 1;
+      while (i < source.length) {
+        const c = source[i] ?? "";
+        out += c;
+        i += 1;
+        if (c === "\\") {
+          if (i < source.length) {
+            out += source[i] ?? "";
+            i += 1;
+          }
+          continue;
+        }
+        if (quote === "`" && c === "$" && source[i] === "{") {
+          out += "{";
+          i += 1;
+          const innerStart = i;
+          let depth = 1;
+          while (i < source.length && depth > 0) {
+            const inner = source[i] ?? "";
+            if (inner === "{") depth += 1;
+            else if (inner === "}") depth -= 1;
+            i += 1;
+          }
+          out += `${stripComments(source.slice(innerStart, i - 1))}}`;
+          continue;
+        }
+        if (c === quote) break;
+      }
+      continue;
+    }
+
+    if (ch === "/" && next === "/") {
+      i += 2;
+      while (i < source.length && source[i] !== "\n") i += 1;
+      continue;
+    }
+
+    if (ch === "/" && next === "*") {
+      i += 2;
+      while (i < source.length && !(source[i] === "*" && source[i + 1] === "/")) i += 1;
+      i += 2;
+      continue;
+    }
+
+    out += ch;
+    i += 1;
+  }
+  return out;
+}
+
+function readUi(name: string): string {
+  return stripComments(readFileSync(join(src, "components/ui", name), "utf8"));
+}
+
+function sliceBetween(source: string, start: string, end: string): string {
+  const from = source.indexOf(start);
+  expect(from, `${start} がある`).toBeGreaterThanOrEqual(0);
+  const to = source.indexOf(end, from + start.length);
+  expect(to, `${start} のあとに ${end} がある`).toBeGreaterThan(from);
+  return source.slice(from, to);
+}
+
 describe("z-index layers", () => {
   it("keeps chrome < fab < modal < floating < toast < devtools", () => {
     const values = LAYERS.map((name) => zValue(name));
@@ -30,13 +103,36 @@ describe("z-index layers", () => {
   });
 
   it("uses z-modal on Dialog and Drawer, and z-floating on Popover and Tooltip", () => {
-    const dialog = readFileSync(join(src, "components/ui/dialog.tsx"), "utf8");
-    const drawer = readFileSync(join(src, "components/ui/drawer.tsx"), "utf8");
-    const popover = readFileSync(join(src, "components/ui/popover.tsx"), "utf8");
-    const tooltip = readFileSync(join(src, "components/ui/tooltip.tsx"), "utf8");
-    expect(dialog).toContain("z-modal");
-    expect(drawer).toContain("z-modal");
-    expect(popover).toContain("z-floating");
-    expect(tooltip).toContain("z-floating");
+    const dialog = readUi("dialog.tsx");
+    const drawer = readUi("drawer.tsx");
+    const popover = readUi("popover.tsx");
+    const tooltip = readUi("tooltip.tsx");
+
+    expect(
+      sliceBetween(dialog, "<DialogPrimitive.Overlay", "<DialogPrimitive.Content"),
+      "Dialog Overlay",
+    ).toContain("z-modal");
+    expect(
+      sliceBetween(dialog, "<DialogPrimitive.Content", "<DialogPrimitive.Close"),
+      "Dialog Content",
+    ).toContain("z-modal");
+
+    expect(
+      sliceBetween(drawer, "<DialogPrimitive.Overlay", "DrawerOverlay.displayName"),
+      "Drawer Overlay",
+    ).toContain("z-modal");
+    expect(
+      sliceBetween(drawer, "const drawerContentVariants = cva(", "variants:"),
+      "Drawer Content",
+    ).toContain("z-modal");
+
+    expect(
+      sliceBetween(popover, "<PopoverPrimitive.Content", "</PopoverPrimitive.Portal>"),
+      "Popover Content",
+    ).toContain("z-floating");
+    expect(
+      sliceBetween(tooltip, "<TooltipPrimitive.Content", "</TooltipPrimitive.Portal>"),
+      "Tooltip Content",
+    ).toContain("z-floating");
   });
 });

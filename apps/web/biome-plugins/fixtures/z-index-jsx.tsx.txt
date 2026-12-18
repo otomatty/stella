@@ -1,0 +1,11 @@
+export function JsxCases() {
+  return (
+    <div>
+      <span className="z-50" />
+      <span className="sm:z-[60]" />
+      <span className="fixed z-50" />
+      <span className="z-modal" />
+      <span className="z-10" />
+    </div>
+  );
+}

@@ -27,6 +27,7 @@ it("reports raw z-index classes only on the intended strings and paths", async (
     });
     copyFileSync(join(root, "biome.json"), join(cwd, "biome.json"));
     copyFileSync(join(root, ".gitignore"), join(cwd, ".gitignore"));
+    const casesJsx = "apps/web/src/cases-jsx.tsx";
     for (const path of [
       casesTs,
       casesTsx,
@@ -38,6 +39,11 @@ it("reports raw z-index classes only on the intended strings and paths", async (
       const target = join(cwd, path);
       mkdirSync(dirname(target), { recursive: true });
       copyFileSync(join(pluginDir, "fixtures/z-index.tsx.txt"), target);
+    }
+    for (const path of [casesJsx, "apps/web/src/cases-jsx.test.tsx"]) {
+      const target = join(cwd, path);
+      mkdirSync(dirname(target), { recursive: true });
+      copyFileSync(join(pluginDir, "fixtures/z-index-jsx.tsx.txt"), target);
     }
 
     const args = [
@@ -68,10 +74,12 @@ it("reports raw z-index classes only on the intended strings and paths", async (
       return `${location.path.replaceAll("\\", "/")}:${location.start.line}`;
     });
     const detected = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+    const detectedJsx = [4, 5, 6];
     expect(actual.sort()).toEqual(
       [
         ...detected.map((line) => `${casesTs}:${line}`),
         ...detected.map((line) => `${casesTsx}:${line}`),
+        ...detectedJsx.map((line) => `${casesJsx}:${line}`),
       ].sort(),
     );
   } finally {
