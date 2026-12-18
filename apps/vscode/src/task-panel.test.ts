@@ -532,6 +532,49 @@ describe("buildTaskPanelHtml", () => {
     expect(html).not.toMatch(/<(?:script|iframe)>/);
   });
 
+  it("整形が失敗したファイルごとに、確認と同じ道具で直すボタンを出す", () => {
+    const html = buildTaskPanelHtml({
+      kind: "result",
+      root: "/w/task",
+      manifest,
+      result: result({
+        steps: [
+          {
+            id: "format",
+            label: "整形 (Prettier)",
+            status: "failed",
+            durationMs: 10,
+            summary: "整形が必要なファイルが 1 件あります",
+            files: ["src/filter.js"],
+          },
+        ],
+      }),
+    });
+    expect(html).toContain("<code>src/filter.js</code>");
+    expect(html).toContain(
+      `href="command:stella.formatWithChecker?${encodeURIComponent(JSON.stringify(["/w/task", "src/filter.js"]))}"`,
+    );
+    expect(html).toContain(">整形して直す</a>");
+    const withoutRoot = buildTaskPanelHtml({
+      kind: "result",
+      manifest,
+      result: result({
+        steps: [
+          {
+            id: "format",
+            label: "整形 (Prettier)",
+            status: "failed",
+            durationMs: 10,
+            summary: "整形が必要なファイルが 1 件あります",
+            files: ["src/filter.js"],
+          },
+        ],
+      }),
+    });
+    expect(withoutRoot).toContain("<code>src/filter.js</code>");
+    expect(withoutRoot).not.toContain("stella.formatWithChecker");
+  });
+
   it("CI と公開の課題は、控えた実行・公開先・コミットを出す (リンクは https だけ)", () => {
     const commit = "0123456789abcdef0123456789abcdef01234567";
     const html = buildTaskPanelHtml({

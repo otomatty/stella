@@ -11,8 +11,7 @@ import { expectedActual } from "./task-test-message.js";
 const MAX_DIAGNOSTICS = 300;
 const MAX_TEST_DIAGNOSTICS = 50;
 const MAX_TEST_FILE_BYTES = 512 * 1024;
-const FORMAT_MESSAGE =
-  "整形が必要です。保存時の整形か「ドキュメントのフォーマット」で直してください";
+const FORMAT_MESSAGE = "整形が必要です。電球の「STELLA: 確認と同じ道具で整形して直す」で直せます";
 
 function isWithinRoot(root: string, file: string): boolean {
   const relative = path.relative(root, file);
@@ -89,7 +88,9 @@ async function collectDiagnostics(
     }
 
     if (step.id === "format" && step.status === "failed") {
+      const lined = new Set((step.lint ?? []).map((finding) => finding.file));
       for (const name of step.files ?? []) {
+        if (lined.has(name)) continue;
         if (total >= MAX_DIAGNOSTICS) return byFile;
         const file = resolveDiagnosticFile(root, name);
         if (!file) continue;

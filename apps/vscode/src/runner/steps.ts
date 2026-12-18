@@ -68,6 +68,7 @@ import {
   resolveTsgolint,
 } from "./toolchain.js";
 import { runStaticChecks } from "./static-checks.js";
+import { formatFindings } from "./format-diff.js";
 
 export type StepOutcome = Omit<RunStepResult, "id" | "label" | "durationMs">;
 
@@ -94,7 +95,13 @@ export interface StepContext {
   ci?: CiRunInput;
   /** 手順が結果に残すもの (CI の申告)。 */
   outputs: { ci?: CiRunClaim };
-  exec: (spec: Omit<ProcessSpec, "env"> & { env?: NodeJS.ProcessEnv }) => Promise<ProcessOutcome>;
+  exec: (
+    spec: Omit<ProcessSpec, "env"> & {
+      env?: NodeJS.ProcessEnv;
+      /** true なら、出力を実行ログに流さない (整形後の本文など)。 */
+      quiet?: boolean;
+    },
+  ) => Promise<ProcessOutcome>;
 }
 
 /** CI と公開の課題で、受講者が入力する 2 つの URL。 */
@@ -490,10 +497,14 @@ function formatOutcome(
       tool === "Prettier" ? parsePrettierList(out.stdout) : parseBunFormatList(out.stdout, root);
     return {
       status: "failed",
-      summary: `整形が必要なファイルが ${files.length} 件あります。保存時の整形か「ドキュメントのフォーマット」で直してください`,
+      summary: `整形が必要なファイルが ${files.length} 件あります。「整形して直す」を押すと、確認と同じ道具で直せます`,
       files,
     };
   }
+  return formatToolFailure(out, tool);
+}
+
+function formatToolFailure(out: ProcessOutcome, tool: "Prettier" | "bun fmt"): StepOutcome {
   const syntaxError =
     tool === "Prettier"
       ? /SyntaxError/.test(out.stderr)
@@ -506,6 +517,65 @@ function formatOutcome(
     };
   }
   return errorOutcome(`${tool} を実行できませんでした`, out);
+}
+
+/**
+ * 確認と同じ整形の道具で、1 ファイル分のテキストを整形する。
+ * 拡張の「整形して直す」からも使う。
+ */
+export async function formatSourceText(
+  ctx: StepContext,
+  rel: string,
+  text: string,
+): Promise<{ ok: true; text: string } | { ok: false; outcome: StepOutcome }> {
+  const toolchain2 = ctx.manifest.toolchain === 2;
+  const tool = toolchain2 ? "bun fmt" : "Prettier";
+  let file: string;
+  let args: string[];
+  if (toolchain2) {
+    const bun = await ctx.prepareBun?.();
+    if (!bun) return { ok: false, outcome: errorOutcome(BUN_PREPARATION_ERROR) };
+    file = bun;
+    args = ["fmt", `--stdin-filepath=${rel}`, "--no-script"];
+  } else {
+    const bin = await packageBin(ctx, "prettier", "prettier", "Prettier");
+    if (isOutcome(bin)) return { ok: false, outcome: bin };
+    file = ctx.node as string;
+    args = [bin.file, `--stdin-filepath=${rel}`];
+  }
+  const out = await ctx.exec({
+    file,
+    args,
+    cwd: ctx.root,
+    timeoutMs: TIMEOUTS.format,
+    input: text,
+    quiet: true,
+  });
+  const stopped = interrupted(out, tool, "error");
+  if (stopped) return { ok: false, outcome: stopped };
+  if (out.exitCode !== 0 || out.truncated) {
+    return { ok: false, outcome: formatToolFailure(out, tool) };
+  }
+  return { ok: true, text: out.stdout };
+}
+
+const FORMAT_FINDING_FILES = 5;
+
+/** 整形が必要なファイルを読み、行の指摘を lint に足す。読めないファイルは飛ばす。 */
+async function withFormatFindings(ctx: StepContext, outcome: StepOutcome): Promise<StepOutcome> {
+  if (outcome.status !== "failed" || !outcome.files?.length) return outcome;
+  const lint: LintFinding[] = [];
+  for (const rel of outcome.files.slice(0, FORMAT_FINDING_FILES)) {
+    try {
+      const original = (await readFileInRoot(ctx.root, rel, LIMITS.fileBytes)).toString("utf8");
+      const formatted = await formatSourceText(ctx, rel, original);
+      if (!formatted.ok) continue;
+      lint.push(...formatFindings(rel, original, formatted.text));
+    } catch {
+      // 読めない・大きすぎるファイルは指摘なしで続ける。
+    }
+  }
+  return lint.length > 0 ? { ...outcome, lint } : outcome;
 }
 
 export const formatStep: StepDefinition = {
@@ -523,7 +593,8 @@ export const formatStep: StepDefinition = {
       cwd: ctx.root,
       timeoutMs: TIMEOUTS.format,
     });
-    return formatOutcome(out, "Prettier", ctx.root);
+    const outcome = await withFormatFindings(ctx, formatOutcome(out, "Prettier", ctx.root));
+    return outcome.lint ? redactStepOutcome(outcome, localPaths(ctx)) : outcome;
   },
 };
 
@@ -561,7 +632,8 @@ export const bunFormatStep: StepDefinition = {
       cwd: ctx.root,
       timeoutMs: TIMEOUTS.format,
     });
-    return redactStepOutcome(formatOutcome(out, "bun fmt", ctx.root), localPaths(ctx));
+    const outcome = await withFormatFindings(ctx, formatOutcome(out, "bun fmt", ctx.root));
+    return redactStepOutcome(outcome, localPaths(ctx));
   },
 };
 

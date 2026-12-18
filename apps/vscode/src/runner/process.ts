@@ -18,6 +18,8 @@ export interface ProcessSpec {
   cwd: string;
   env: NodeJS.ProcessEnv;
   timeoutMs: number;
+  /** 指定したときだけ、子プロセスの stdin に書いて閉じる。 */
+  input?: string;
 }
 
 /** 時間切れ・中断で止めたあと、close をこれだけ待つ。 */
@@ -234,6 +236,19 @@ export function runProcess(
       armKillGrace();
     }, spec.timeoutMs);
     options.signal?.addEventListener("abort", onAbort, { once: true });
+
+    if (spec.input !== undefined) {
+      const stdin = child.stdin;
+      if (stdin) {
+        // 子が先に終わると EPIPE になる。手順全体を落とさない。
+        stdin.on("error", () => undefined);
+        try {
+          stdin.end(spec.input);
+        } catch {
+          // すでに閉じている。
+        }
+      }
+    }
 
     child.stdout?.setEncoding("utf8");
     child.stderr?.setEncoding("utf8");

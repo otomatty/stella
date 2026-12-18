@@ -62,6 +62,7 @@ export const GUIDE_COMMANDS = [
   "stella.showTaskReadme",
   "stella.showRunLog",
   "stella.openWalkthrough",
+  "stella.formatWithChecker",
 ] as const;
 type GuideCommand = (typeof GUIDE_COMMANDS)[number];
 
@@ -595,10 +596,18 @@ function problemChecks(input: TaskGuideInput, run?: RunResult): string {
     if (
       step.status === "error" ||
       (step.status === "failed" &&
-        !lint.length &&
-        !step.tests?.some(({ status }) => status === "failed"))
+        (step.id === "format" ||
+          (!lint.length && !step.tests?.some(({ status }) => status === "failed"))))
     ) {
       details.push(`<p>${escapeHtml(step.summary)}</p>`);
+    }
+    if (step.id === "format" && step.status === "failed") {
+      for (const file of step.files ?? []) {
+        if (typeof file !== "string") continue;
+        details.push(
+          link("stella.formatWithChecker", [input.root, file], "整形して直す", "button"),
+        );
+      }
     }
   }
   return (

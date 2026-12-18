@@ -237,6 +237,19 @@ vi.mock("vscode", () => ({
         },
       };
     },
+    registerCodeActionsProvider: () => ({ dispose: vi.fn() }),
+  },
+  CodeAction: class {
+    constructor(
+      public title: string,
+      public kind: unknown,
+    ) {}
+  },
+  CodeActionKind: { QuickFix: { value: "quickfix" } },
+  WorkspaceEdit: class {
+    replace() {
+      return undefined;
+    }
   },
 }));
 
@@ -259,6 +272,13 @@ vi.mock("./api.js", async (importOriginal) => ({
 }));
 
 vi.mock("./catalog.js", () => ({ getCachedCatalog: vscodeMock.getCachedCatalog }));
+const formatFix = vi.hoisted(() => ({
+  fixTaskFormatting: vi.fn(async () => undefined),
+}));
+vi.mock("./task-format-fix.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./task-format-fix.js")>()),
+  fixTaskFormatting: formatFix.fixTaskFormatting,
+}));
 
 vi.mock("./runner/run-task.js", async (importOriginal) => {
   const original = await importOriginal<typeof import("./runner/run-task.js")>();
@@ -1052,6 +1072,62 @@ describe("課題文のパネルとコマンドから", () => {
     }
     expect(opens()).toHaveLength(1);
     expect(vscodeMock.showErrorMessage).toHaveBeenCalledTimes(5);
+  });
+
+  it("確認と同じ道具で整形するコマンドは、課題フォルダーとファイルを確かめてから実行する", async () => {
+    const { root, workspace } = await trainingTask();
+    const sharedTools = {
+      storageDir: path.join(tmpdir(), "stella-task-commands-storage"),
+      bunResourcesDir: path.join(path.resolve("apps/vscode"), "resources", "tools", "bun"),
+    };
+    await run("stella.formatWithChecker", root, "src/index.html");
+    expect(formatFix.fixTaskFormatting).toHaveBeenCalledExactlyOnceWith({
+      root,
+      file: "src/index.html",
+      sharedTools,
+    });
+    formatFix.fixTaskFormatting.mockClear();
+    await run("stella.formatWithChecker", {
+      scheme: "file",
+      fsPath: path.join(root, "src/index.html"),
+    });
+    expect(formatFix.fixTaskFormatting).toHaveBeenCalledExactlyOnceWith({
+      root,
+      file: "src/index.html",
+      sharedTools,
+    });
+    formatFix.fixTaskFormatting.mockClear();
+    state.activeFile = path.join(root, "src/index.html");
+    await run("stella.formatWithChecker");
+    expect(formatFix.fixTaskFormatting).toHaveBeenCalledExactlyOnceWith({
+      root,
+      file: "src/index.html",
+      sharedTools,
+    });
+    formatFix.fixTaskFormatting.mockClear();
+    for (const [target, file] of [
+      [root, "../outside.html"],
+      [root, "/tmp/outside.html"],
+      [workspace, "course/unit/q05/src/index.html"],
+      [root, 1],
+    ] as const) {
+      await run("stella.formatWithChecker", target, file);
+    }
+    expect(formatFix.fixTaskFormatting).not.toHaveBeenCalled();
+    expect(vscodeMock.showInformationMessage).toHaveBeenCalledTimes(4);
+    expect(vscodeMock.showInformationMessage).toHaveBeenCalledWith(
+      "このファイルは整形して直す対象ではありません",
+    );
+    // 提出するファイルでない (配布のテスト・設定・package.json) ものも整形しない。
+    vscodeMock.showInformationMessage.mockClear();
+    for (const rel of ["tests/README.md", ".stella/task.json", "package.json", "README.md"]) {
+      await run("stella.formatWithChecker", root, rel);
+    }
+    expect(formatFix.fixTaskFormatting).not.toHaveBeenCalled();
+    expect(vscodeMock.showInformationMessage).toHaveBeenCalledTimes(4);
+    state.trusted = false;
+    await run("stella.formatWithChecker", root, "src/index.html");
+    expect(formatFix.fixTaskFormatting).not.toHaveBeenCalled();
   });
 });
 

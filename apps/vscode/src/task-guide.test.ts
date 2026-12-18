@@ -460,6 +460,38 @@ it("失敗した確認のチップと指摘を表示し、テストと ESLint �
   expect(commandArgs(html, "stella.submitTask")).toEqual([[input.root, "q01"]]);
   expect(html).toContain("もう一度 確認して提出");
 
+  const formatRun: RunResult = {
+    ...run,
+    steps: [
+      {
+        ...detail,
+        id: "format",
+        label: "整形",
+        status: "failed",
+        summary: "整形が必要なファイルが 1 件あります",
+        files: ["src/q01.ts"],
+        lint: [
+          {
+            file: "src/q01.ts",
+            line: 3,
+            column: 1,
+            message: "整形後: const x = 1;",
+            ruleId: "format/other",
+            severity: "warning",
+          },
+        ],
+      },
+    ],
+  };
+  const formatHtml = buildTaskGuideHtml({ ...input, problemRun: formatRun });
+  expect(formatHtml).toContain("整形が必要なファイルが 1 件あります");
+  expect(formatHtml).toContain("整形後: const x = 1;");
+  expect(commandArgs(formatHtml, "stella.openProblemLocation")).toEqual([
+    [input.root, "q01", "src/q01.ts", 3],
+  ]);
+  expect(commandArgs(formatHtml, "stella.formatWithChecker")).toEqual([[input.root, "src/q01.ts"]]);
+  expect(formatHtml).toContain(">整形して直す</a>");
+
   const errorInput = {
     ...input,
     problemRun: {
