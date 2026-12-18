@@ -19,6 +19,7 @@ const state = vi.hoisted(() => ({
   showInformationMessage: vi.fn(),
   executeCommand: vi.fn(),
   waitForPreparation: vi.fn(),
+  withProgress: vi.fn(),
   edits: [] as { uri: unknown; range: unknown; text: string }[],
 }));
 
@@ -79,7 +80,9 @@ vi.mock("vscode", () => ({
     showTextDocument: state.showTextDocument,
     showErrorMessage: state.showErrorMessage,
     showInformationMessage: state.showInformationMessage,
+    withProgress: state.withProgress,
   },
+  ProgressLocation: { Notification: 15 },
   commands: { executeCommand: state.executeCommand },
 }));
 
@@ -160,6 +163,10 @@ beforeEach(() => {
     manifestSha256: "hash",
   });
   state.waitForPreparation.mockReturnValue(undefined);
+  state.withProgress.mockImplementation(
+    async (_options: unknown, task: (progress: unknown, token: unknown) => Promise<unknown>) =>
+      task({ report: vi.fn() }, { onCancellationRequested: vi.fn() }),
+  );
   openDocument("const x = 1  ;\n");
   state.applyEdit.mockResolvedValue(true);
   state.executeCommand.mockResolvedValue(undefined);
@@ -358,5 +365,41 @@ describe("fixTaskFormatting", () => {
       "保存できませんでした。保存してから「確認して提出」を押してください",
     );
     expect(state.showInformationMessage).not.toHaveBeenCalled();
+  });
+
+  it("準備中は進み具合を出し、取り消されたら整形も保存もしない", async () => {
+    state.waitForPreparation.mockReturnValue(Promise.resolve());
+    state.withProgress.mockImplementation(
+      async (_options: unknown, task: (progress: unknown, token: unknown) => Promise<unknown>) => {
+        let cancel: (() => void) | undefined;
+        const token = {
+          onCancellationRequested: (listener: () => void) => {
+            cancel = listener;
+          },
+        };
+        const running = task({ report: vi.fn() }, token);
+        cancel?.();
+        return running;
+      },
+    );
+    await fixTaskFormatting({ root, file, sharedTools });
+    expect(state.withProgress).toHaveBeenCalledOnce();
+    expect(state.withProgress.mock.calls[0]?.[0]).toMatchObject({
+      location: 15,
+      cancellable: true,
+    });
+    expect(state.loadTask).not.toHaveBeenCalled();
+    expect(state.formatTaskText).not.toHaveBeenCalled();
+    expect(state.applyEdit).not.toHaveBeenCalled();
+    expect(saveCalls()).toHaveLength(0);
+    expect(taskBusy()).toBeUndefined();
+  });
+
+  it("準備が無ければ進み具合を出さず、従来どおり整形する", async () => {
+    state.formatTaskText.mockResolvedValue({ ok: true, text: "const x = 1;\n" });
+    await fixTaskFormatting({ root, file, sharedTools });
+    expect(state.withProgress).not.toHaveBeenCalled();
+    expect(state.formatTaskText).toHaveBeenCalledOnce();
+    expect(saveCalls()).toHaveLength(1);
   });
 });

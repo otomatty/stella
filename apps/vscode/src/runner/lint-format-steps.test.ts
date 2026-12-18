@@ -8,6 +8,7 @@ import { buildPlan } from "./plans.js";
 import type { ProcessOutcome } from "./process.js";
 import {
   bunFormatStep,
+  formatSourceText,
   formatStep,
   oxlintStep,
   requiredPackages,
@@ -481,5 +482,23 @@ describe("Prettier の手順", () => {
       summary: expect.stringContaining("1 件"),
     });
     expect(outcome.lint).toBeUndefined();
+  });
+});
+
+describe("formatSourceText", () => {
+  it("出力が切り詰められたときは、整形後のソースをログに載せずに失敗にする", async () => {
+    const { ctx } = await context({
+      exitCode: 0,
+      stdout: "export const SECRET_BODY = 1;\n",
+      truncated: true,
+    });
+    ctx.prepareBun = async () => process.execPath;
+    const result = await formatSourceText(ctx, "src/a.ts", "export const SECRET_BODY = 1  ;\n");
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.outcome.summary).toBe(
+      "整形後のファイルが大きすぎるため、bun fmt の結果を使えません",
+    );
+    expect(result.outcome.logTail).toBeUndefined();
   });
 });

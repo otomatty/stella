@@ -553,8 +553,15 @@ export async function formatSourceText(
   });
   const stopped = interrupted(out, tool, "error");
   if (stopped) return { ok: false, outcome: stopped };
-  if (out.exitCode !== 0 || out.truncated) {
+  if (out.exitCode !== 0) {
     return { ok: false, outcome: formatToolFailure(out, tool) };
+  }
+  if (out.truncated) {
+    // stdout は整形後のソースなので、ログの末尾には載せない。
+    return {
+      ok: false,
+      outcome: errorOutcome(`整形後のファイルが大きすぎるため、${tool} の結果を使えません`),
+    };
   }
   return { ok: true, text: out.stdout };
 }

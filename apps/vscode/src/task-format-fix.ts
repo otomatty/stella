@@ -41,7 +41,26 @@ async function formatAndSave({
   sharedTools: SharedToolsPaths;
 }): Promise<void> {
   // 確認と同じく、開いた課題の依存の準備が終わってから整形する。
-  await waitForTaskPreparation(root, new AbortController().signal);
+  const controller = new AbortController();
+  const waiting = waitForTaskPreparation(root, controller.signal);
+  if (waiting) {
+    await vscode.window.withProgress(
+      {
+        location: vscode.ProgressLocation.Notification,
+        title: "整形の準備をしています",
+        cancellable: true,
+      },
+      async (progress, token) => {
+        token.onCancellationRequested(() => controller.abort());
+        progress.report({ message: "依存パッケージを準備しています" });
+        await waiting;
+      },
+    );
+    if (controller.signal.aborted) {
+      void vscode.window.showInformationMessage("整形を取り消しました");
+      return;
+    }
+  }
   const loaded = await loadTask(root);
   if (!loaded.ok) {
     void vscode.window.showErrorMessage(loaded.errors.join("\n"));
