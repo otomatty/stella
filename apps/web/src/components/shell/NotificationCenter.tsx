@@ -9,7 +9,7 @@ import { relativeTime } from "@/lib/relative-time";
  * バックエンド未設定時は通知が空のため、 ベルはバッジ無しで描画される。
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Sticker } from "lucide-react";
 import {
@@ -27,6 +27,7 @@ import {
 import { SkeletonRows } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AnnouncementFeed } from "./AnnouncementFeed";
 import { createAnnouncement } from "@/lib/notifications-api";
@@ -83,198 +84,180 @@ export const NotificationCenter = ({
 }: NotificationCenterProps) => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
   const isStaff = role === "admin";
 
-  // 外側クリック / Escape で閉じる。
-  useEffect(() => {
-    if (!open) return;
-    const onPointer = (e: MouseEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    window.addEventListener("mousedown", onPointer);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("mousedown", onPointer);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
   return (
-    <div ref={rootRef} className="relative">
-      <button
-        className="w-[34px] h-[34px] rounded-full grid place-items-center text-ink-2 hover:bg-sunken border border-transparent hover:border-border relative"
-        data-testid="notifications-toggle"
-        title="通知"
-        type="button"
-        aria-label={`通知${unreadCount > 0 ? ` (未読 ${unreadCount} 件)` : ""}`}
-        onClick={() => setOpen((v) => !v)}
-      >
-        <Bell size={16} />
-        {unreadCount > 0 ? (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[15px] h-[15px] px-1 grid place-items-center rounded-full bg-brand text-white text-[9px] font-semibold leading-none border-[1.5px] border-card">
-            {unreadCount > 9 ? "9+" : unreadCount}
-          </span>
-        ) : null}
-      </button>
-
-      {open ? (
-        <div
-          data-testid="notifications-panel"
-          className="fixed inset-x-4 top-[var(--shell-header-height)] mt-2 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:w-[380px] max-h-[70vh] flex flex-col bg-card border border-border rounded-md shadow-lg z-50 overflow-hidden"
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button
+          className="w-[34px] h-[34px] rounded-full grid place-items-center text-ink-2 hover:bg-sunken border border-transparent hover:border-border relative"
+          data-testid="notifications-toggle"
+          title="通知"
+          type="button"
+          aria-label={`通知${unreadCount > 0 ? ` (未読 ${unreadCount} 件)` : ""}`}
         >
-          <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border">
-            <div className="text-[13px] font-semibold">通知</div>
-            {unreadCount > 0 ? (
-              <span className="text-[11px] text-brand font-medium">未読 {unreadCount}</span>
-            ) : null}
-            <div className="flex-1" />
-            {unreadCount > 0 ? (
-              <button
-                type="button"
-                className="flex items-center gap-1 text-[11.5px] text-ink-3 hover:text-foreground"
-                onClick={() => onMarkAllRead()}
-              >
-                <CheckCheck size={13} />
-                すべて既読
-              </button>
-            ) : null}
+          <Bell size={16} />
+          {unreadCount > 0 ? (
+            <span className="absolute -top-0.5 -right-0.5 min-w-[15px] h-[15px] px-1 grid place-items-center rounded-full bg-brand text-white text-[9px] font-semibold leading-none border-[1.5px] border-card">
+              {unreadCount > 9 ? "9+" : unreadCount}
+            </span>
+          ) : null}
+        </button>
+      </PopoverTrigger>
+
+      <PopoverContent
+        data-testid="notifications-panel"
+        aria-label="通知"
+        align="end"
+        collisionPadding={16}
+        className="flex max-h-[70vh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-md bg-card p-0 sm:w-[380px]"
+      >
+        <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border">
+          <div className="text-[13px] font-semibold">通知</div>
+          {unreadCount > 0 ? (
+            <span className="text-[11px] text-brand font-medium">未読 {unreadCount}</span>
+          ) : null}
+          <div className="flex-1" />
+          {unreadCount > 0 ? (
             <button
               type="button"
-              className="text-ink-3 hover:text-foreground"
-              data-testid="notifications-close"
-              aria-label="閉じる"
-              onClick={() => setOpen(false)}
+              className="flex items-center gap-1 text-[11.5px] text-ink-3 hover:text-foreground"
+              onClick={() => onMarkAllRead()}
             >
-              <X size={15} />
+              <CheckCheck size={13} />
+              すべて既読
             </button>
-          </div>
-
-          {isStaff ? (
-            <AnnouncementComposer stages={stages} onCreated={onAfterCreateAnnouncement} />
           ) : null}
-
-          <Tabs defaultValue="notifications" className="min-h-0 flex flex-col">
-            <TabsList className="shrink-0 px-2" aria-label="通知とお知らせ">
-              <TabsTrigger value="notifications">通知</TabsTrigger>
-              <TabsTrigger value="announcements">お知らせ</TabsTrigger>
-            </TabsList>
-            <TabsContent value="notifications" className="mt-0 overflow-y-auto">
-              {loading ? (
-                <SkeletonRows rows={3} className="px-4 py-4" />
-              ) : notifications.length === 0 ? (
-                <div className="flex flex-col items-center justify-center gap-1.5 py-10 text-center">
-                  <Bell size={22} className="text-ink-4" />
-                  <div className="text-[12.5px] text-ink-3">通知はありません</div>
-                </div>
-              ) : (
-                notifications.map((n) => {
-                  const meta = TYPE_META[n.type] ?? TYPE_META.announcement;
-                  const Icon = meta.icon;
-                  return (
-                    <button
-                      type="button"
-                      key={n.id}
-                      onClick={() => {
-                        if (!n.read) onMarkRead(n.id);
-                        if (n.type === "group_reactions" || n.type === "group_goal_achieved") {
-                          const groupId = n.payload?.group_id;
-                          void navigate(
-                            typeof groupId === "string" && groupId
-                              ? { to: "/groups/$groupId", params: { groupId } }
-                              : { to: "/groups" },
-                          );
-                          setOpen(false);
-                        }
-                        if (n.type === "article_published") {
-                          const articleId = n.payload?.article_id;
-                          void navigate(
-                            typeof articleId === "string" && articleId
-                              ? { to: "/articles/$articleId", params: { articleId } }
-                              : { to: "/articles" },
-                          );
-                          setOpen(false);
-                        }
-                        if (
-                          (n.type === "lesson_comment" ||
-                            n.type === "lesson_comment_reply" ||
-                            n.type === "lesson_comment_mention") &&
-                          onOpenLessonThread
-                        ) {
-                          const { stage_id, lesson_id, thread_id } = n.payload ?? {};
-                          if (
-                            typeof stage_id === "string" &&
-                            stage_id &&
-                            typeof lesson_id === "string" &&
-                            lesson_id &&
-                            typeof thread_id === "string" &&
-                            thread_id
-                          ) {
-                            onOpenLessonThread(stage_id, lesson_id, thread_id);
-                            setOpen(false);
-                          }
-                        }
-                        if (n.type === "problem_style_review" && onOpenProblemLesson) {
-                          const { stage_id, lesson_id } = n.payload ?? {};
-                          if (typeof stage_id === "string" && typeof lesson_id === "string") {
-                            onOpenProblemLesson(stage_id, lesson_id);
-                            setOpen(false);
-                          }
-                        }
-                        if (
-                          (n.type === "review_completed" || n.type === "review_comment") &&
-                          onOpenSubmission
-                        ) {
-                          const submissionId = n.payload?.submission_id;
-                          if (typeof submissionId === "string" && submissionId.length > 0) {
-                            onOpenSubmission(submissionId);
-                            setOpen(false);
-                          }
-                        }
-                      }}
-                      className={cn(
-                        "w-full text-left flex gap-3 px-4 py-3 border-b border-border last:border-b-0 hover:bg-sunken transition-colors",
-                        !n.read && "bg-brand-soft/40",
-                      )}
-                    >
-                      <div className={cn("shrink-0 mt-0.5", meta.tone)}>
-                        <Icon size={16} />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <div className="font-medium text-[12.5px] leading-snug truncate">
-                            {n.title}
-                          </div>
-                          {!n.read ? (
-                            <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-brand" />
-                          ) : null}
-                        </div>
-                        {n.body ? (
-                          <div className="text-[11.5px] text-ink-3 mt-0.5 line-clamp-2">
-                            {n.body}
-                          </div>
-                        ) : null}
-                        <div className="text-[10.5px] text-ink-4 mt-1 flex items-center gap-1.5">
-                          <span>{meta.label}</span>
-                          <span>·</span>
-                          <span>{relativeTime(n.created_at)}</span>
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })
-              )}
-            </TabsContent>
-            <TabsContent value="announcements" className="mt-0 overflow-y-auto">
-              <AnnouncementFeed />
-            </TabsContent>
-          </Tabs>
+          <button
+            type="button"
+            className="text-ink-3 hover:text-foreground"
+            data-testid="notifications-close"
+            aria-label="閉じる"
+            onClick={() => setOpen(false)}
+          >
+            <X size={15} />
+          </button>
         </div>
-      ) : null}
-    </div>
+
+        {isStaff ? (
+          <AnnouncementComposer stages={stages} onCreated={onAfterCreateAnnouncement} />
+        ) : null}
+
+        <Tabs defaultValue="notifications" className="min-h-0 flex flex-col">
+          <TabsList className="shrink-0 px-2" aria-label="通知とお知らせ">
+            <TabsTrigger value="notifications">通知</TabsTrigger>
+            <TabsTrigger value="announcements">お知らせ</TabsTrigger>
+          </TabsList>
+          <TabsContent value="notifications" className="mt-0 overflow-y-auto">
+            {loading ? (
+              <SkeletonRows rows={3} className="px-4 py-4" />
+            ) : notifications.length === 0 ? (
+              <div className="flex flex-col items-center justify-center gap-1.5 py-10 text-center">
+                <Bell size={22} className="text-ink-4" />
+                <div className="text-[12.5px] text-ink-3">通知はありません</div>
+              </div>
+            ) : (
+              notifications.map((n) => {
+                const meta = TYPE_META[n.type] ?? TYPE_META.announcement;
+                const Icon = meta.icon;
+                return (
+                  <button
+                    type="button"
+                    key={n.id}
+                    onClick={() => {
+                      if (!n.read) onMarkRead(n.id);
+                      if (n.type === "group_reactions" || n.type === "group_goal_achieved") {
+                        const groupId = n.payload?.group_id;
+                        void navigate(
+                          typeof groupId === "string" && groupId
+                            ? { to: "/groups/$groupId", params: { groupId } }
+                            : { to: "/groups" },
+                        );
+                        setOpen(false);
+                      }
+                      if (n.type === "article_published") {
+                        const articleId = n.payload?.article_id;
+                        void navigate(
+                          typeof articleId === "string" && articleId
+                            ? { to: "/articles/$articleId", params: { articleId } }
+                            : { to: "/articles" },
+                        );
+                        setOpen(false);
+                      }
+                      if (
+                        (n.type === "lesson_comment" ||
+                          n.type === "lesson_comment_reply" ||
+                          n.type === "lesson_comment_mention") &&
+                        onOpenLessonThread
+                      ) {
+                        const { stage_id, lesson_id, thread_id } = n.payload ?? {};
+                        if (
+                          typeof stage_id === "string" &&
+                          stage_id &&
+                          typeof lesson_id === "string" &&
+                          lesson_id &&
+                          typeof thread_id === "string" &&
+                          thread_id
+                        ) {
+                          onOpenLessonThread(stage_id, lesson_id, thread_id);
+                          setOpen(false);
+                        }
+                      }
+                      if (n.type === "problem_style_review" && onOpenProblemLesson) {
+                        const { stage_id, lesson_id } = n.payload ?? {};
+                        if (typeof stage_id === "string" && typeof lesson_id === "string") {
+                          onOpenProblemLesson(stage_id, lesson_id);
+                          setOpen(false);
+                        }
+                      }
+                      if (
+                        (n.type === "review_completed" || n.type === "review_comment") &&
+                        onOpenSubmission
+                      ) {
+                        const submissionId = n.payload?.submission_id;
+                        if (typeof submissionId === "string" && submissionId.length > 0) {
+                          onOpenSubmission(submissionId);
+                          setOpen(false);
+                        }
+                      }
+                    }}
+                    className={cn(
+                      "w-full text-left flex gap-3 px-4 py-3 border-b border-border last:border-b-0 hover:bg-sunken transition-colors",
+                      !n.read && "bg-brand-soft/40",
+                    )}
+                  >
+                    <div className={cn("shrink-0 mt-0.5", meta.tone)}>
+                      <Icon size={16} />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <div className="font-medium text-[12.5px] leading-snug truncate">
+                          {n.title}
+                        </div>
+                        {!n.read ? (
+                          <span className="shrink-0 w-1.5 h-1.5 rounded-full bg-brand" />
+                        ) : null}
+                      </div>
+                      {n.body ? (
+                        <div className="text-[11.5px] text-ink-3 mt-0.5 line-clamp-2">{n.body}</div>
+                      ) : null}
+                      <div className="text-[10.5px] text-ink-4 mt-1 flex items-center gap-1.5">
+                        <span>{meta.label}</span>
+                        <span>·</span>
+                        <span>{relativeTime(n.created_at)}</span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })
+            )}
+          </TabsContent>
+          <TabsContent value="announcements" className="mt-0 overflow-y-auto">
+            <AnnouncementFeed />
+          </TabsContent>
+        </Tabs>
+      </PopoverContent>
+    </Popover>
   );
 };
 

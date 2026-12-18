@@ -4,6 +4,8 @@
  * 位置決め / Portal / 外側クリック / Esc / トリガーへのフォーカス復帰は
  * 導入済みの Radix Popover に任せ、 ここは menu のセマンティクス
  * (role=menu / menuitem、 ↑↓ Home End での項目移動、 選択で閉じる) だけを足す。
+ *
+ * 重なりは Popover の floating 層 (`z-floating`)。 Dialog / Drawer の中から開いても手前に出る。
  */
 
 import * as React from "react";

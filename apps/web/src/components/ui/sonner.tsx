@@ -15,6 +15,9 @@ export const Toaster = () => {
           "--normal-bg": "var(--bg-raised)",
           "--normal-text": "var(--ink)",
           "--normal-border": "var(--line)",
+          // sonner 2 は [data-sonner-toaster] に z-index: 999999999 を自前 CSS で当て、
+          // Toaster の style を同じ要素の inline に載せる。 inline が勝つのでここで層を指定する。
+          zIndex: "var(--z-toast)",
         } as CSSProperties
       }
       toastOptions={{

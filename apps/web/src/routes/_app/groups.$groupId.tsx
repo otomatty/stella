@@ -105,7 +105,7 @@ function GroupProgressPage() {
         )}
         <header
           ref={header}
-          className="sticky top-[var(--shell-header-height)] z-[9] border-b border-border bg-background/90 pt-2 backdrop-blur"
+          className="sticky top-[var(--shell-header-height)] z-5 border-b border-border bg-background/90 pt-2 backdrop-blur"
         >
           {loadingGroup ? (
             <div className="pb-2">

@@ -443,7 +443,7 @@ export function QuizPlayer({ lessonId, onComplete }: QuizPlayerProps) {
           {/* sm 未満: 画面下部固定のアクションバー。 右端は開発者モード FAB (right-6 + w-12 = 72px)
               の指定席なので、 誤タップ防止の間隔 16px を足した 88px を空けて左側いっぱいを使う。
               FAB は動かさず、 バーが FAB の台座に見えるよう背景は全幅に敷く。 */}
-          <div className="fixed inset-x-0 bottom-0 z-[80] border-t border-border bg-card sm:hidden">
+          <div className="fixed inset-x-0 bottom-0 z-chrome border-t border-border bg-card sm:hidden">
             <div className="pl-4 pr-[88px] pt-2 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
               <div className="mb-1.5 text-[11px] text-ink-3">{submitHint}</div>
               {/* 高さ 48px + 下 24px は FAB (h-12 / bottom-6) と同じ。 ボタン中心を
@@ -531,7 +531,7 @@ function QuizPlayerSkeleton() {
         </Button>
       </div>
       <div
-        className="fixed inset-x-0 bottom-0 z-[80] border-t border-border bg-card sm:hidden"
+        className="fixed inset-x-0 bottom-0 z-chrome border-t border-border bg-card sm:hidden"
         aria-hidden="true"
       >
         <div className="pl-4 pr-[88px] pt-2 pb-[calc(1.5rem+env(safe-area-inset-bottom))]">

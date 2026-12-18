@@ -36,7 +36,7 @@ const Pill = ({
 );
 
 export const TweaksPanel = ({ role, onRole }: TweaksPanelProps) => (
-  <div className="fixed bottom-5 right-5 w-[280px] bg-card border border-border rounded-lg shadow-lg p-4 z-[100] text-[13px]">
+  <div className="fixed bottom-5 right-5 w-[280px] bg-card border border-border rounded-lg shadow-lg p-4 z-devtools text-[13px]">
     <h4 className="text-[11px] font-semibold uppercase tracking-wider text-ink-3 mb-3.5 flex items-center gap-1.5">
       <Sliders size={12} />
       TWEAKS
