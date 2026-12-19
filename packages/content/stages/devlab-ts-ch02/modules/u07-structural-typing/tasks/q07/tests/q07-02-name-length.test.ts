@@ -7,3 +7,10 @@ test("問2 nameLength", () => {
   expectTypeOf(nameLength).parameters.toEqualTypeOf<[{ name: string }]>();
   expectTypeOf(nameLength).returns.toEqualTypeOf<number>();
 });
+
+test("必要な項目だけでも、ほかの項目があっても受け付ける", () => {
+  const minimal = { name: "" };
+  const extended = Object.freeze({ ...minimal, note: "追加の情報" });
+  expect(nameLength(minimal)).toBe(0);
+  expect(nameLength(extended)).toBe(0);
+});

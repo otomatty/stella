@@ -68,3 +68,17 @@ export function sumNumbers(values: readonly unknown[]): number {
   }
   return total;
 }
+
+export function numberReport(values: readonly unknown[]): { total: number; skipped: string[] } {
+  const numbers: number[] = [];
+  const skipped: string[] = [];
+  for (const v of values) {
+    const n = toNumber(v);
+    if (n === null) {
+      skipped.push(describeValue(v));
+    } else {
+      numbers.push(n);
+    }
+  }
+  return { total: sumNumbers(numbers), skipped };
+}

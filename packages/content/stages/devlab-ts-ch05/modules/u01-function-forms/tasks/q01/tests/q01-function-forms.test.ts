@@ -1,3 +1,5 @@
+import source from "../src/q01-function-forms.ts?raw";
+import { functionKind } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
 import {
   celsiusToFahrenheit,
@@ -56,4 +58,18 @@ describe("convert", () => {
     expectTypeOf(convert).parameters.toEqualTypeOf<[number, Unit, Unit]>();
     expectTypeOf(convert).returns.toEqualTypeOf<number>();
   });
+});
+
+test("境界と組み合わせ", () => {
+  expect(convert(2.346, "C", "C")).toBe(2.35);
+  expect(convert(100, "F", "C")).toBe(37.78);
+  expect(convert(100, "F", "K")).toBe(310.93);
+  expect(convert(300, "K", "F")).toBe(80.33);
+});
+
+test("関数の書き方と引数・戻り値の注釈", () => {
+  expect(functionKind(source, "celsiusToFahrenheit").kind).toBe("FunctionDeclaration");
+  expect(functionKind(source, "fahrenheitToCelsius").kind).toBe("FunctionExpression");
+  expect(functionKind(source, "kelvinToCelsius").kind).toBe("ArrowFunctionExpression");
+  expect(functionKind(source, "convert").kind).toBe("ArrowFunctionExpression");
 });

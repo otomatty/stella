@@ -5,3 +5,14 @@
 export const TAGS = ["new", "sale"];
 
 export type Tag = (typeof TAGS)[number];
+
+export function allTags(...added: Tag[]): Tag[] {
+  const tags = [...TAGS];
+  for (const value of added) {
+    const tag = value.trim();
+    if (tag !== "" && !tags.includes(tag)) {
+      tags.push(tag);
+    }
+  }
+  return tags;
+}

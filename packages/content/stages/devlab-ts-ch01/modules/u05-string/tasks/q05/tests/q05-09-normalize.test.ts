@@ -7,3 +7,8 @@ test("問9 normalize", () => {
   expectTypeOf(normalize).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(normalize).returns.toEqualTypeOf<string>();
 });
+
+test("中間の空白を残す", () => {
+  expect(normalize("  A  B\t")).toBe("a  b");
+  expect(normalize("   ")).toBe("");
+});

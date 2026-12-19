@@ -40,9 +40,20 @@ export const CATEGORY_LABELS: Record<Category, string> = {
 };
 
 export function indexByName(items: readonly Item[]): Record<string, Item> {
-  const index: Record<string, Item> = {};
-  for (const item of items) {
-    index[item.name] = item;
-  }
-  return index;
+  return Object.fromEntries(items.map((item) => [item.name, item]));
+}
+
+export function saleSummary(
+  items: readonly Item[],
+  minimum: Partial<Record<Category, number>>,
+): string[] {
+  const selected = Object.values(indexByName(items)).filter(
+    (item) => item.price >= (minimum[item.category] ?? 0),
+  );
+  const counts = countByCategory(selected);
+  const totals = totalByCategory(selected);
+  const order: Category[] = ["food", "drink", "other"];
+  return order
+    .filter((k) => counts[k] > 0)
+    .map((k) => `${CATEGORY_LABELS[k]}: ${counts[k]}件・${totals[k]}円`);
 }

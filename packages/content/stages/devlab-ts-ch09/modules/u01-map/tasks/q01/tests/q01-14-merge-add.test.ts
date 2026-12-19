@@ -15,3 +15,25 @@ test("問14 mergeAdd", () => {
   expectTypeOf(mergeAdd).parameters.toEqualTypeOf<[Map<string, number>, Map<string, number>]>();
   expectTypeOf(mergeAdd).returns.toEqualTypeOf<Map<string, number>>();
 });
+
+test("境界と組み合わせ", () => {
+  const a = new Map<string, number>([
+    ["b", 0],
+    ["a", 2],
+    ["c", 2],
+  ]);
+  const b = new Map<string, number>([
+    ["a", 3],
+    ["b", -2],
+    ["x", 0],
+  ]);
+  expect([...mergeAdd(a, b)]).toStrictEqual([
+    ["b", -2],
+    ["a", 5],
+    ["c", 2],
+    ["x", 0],
+  ]);
+  expect(a.get("a")).toBe(2);
+  expect(b.get("a")).toBe(3);
+  expect(mergeAdd(a, a).get("a")).toBe(4);
+});

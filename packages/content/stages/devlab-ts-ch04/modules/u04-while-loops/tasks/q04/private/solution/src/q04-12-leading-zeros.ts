@@ -9,3 +9,15 @@ export function leadingZeros(text: string): number {
   }
   return count;
 }
+
+export function normalizeIds(ids: readonly string[]): string[] {
+  const result: string[] = [];
+  for (const id of ids) {
+    if (id === "") {
+      break;
+    }
+    const short = id.slice(leadingZeros(id));
+    result.push(short === "" ? "0" : short);
+  }
+  return result;
+}

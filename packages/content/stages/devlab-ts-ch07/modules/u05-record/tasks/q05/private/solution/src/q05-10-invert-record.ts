@@ -3,9 +3,5 @@
 // 引数と戻り値に型注釈を付けます。
 
 export function invertRecord(record: Record<string, string>): Record<string, string> {
-  const result: Record<string, string> = {};
-  for (const [key, value] of Object.entries(record)) {
-    result[value] = key;
-  }
-  return result;
+  return Object.fromEntries(Object.entries(record).map(([k, v]) => [v, k]));
 }

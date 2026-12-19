@@ -26,3 +26,10 @@ export function quarterOf(month: number): 1 | 2 | 3 | 4 {
       throw new Error("月は1〜12にしてください");
   }
 }
+
+export function fiscalQuarter(month: number): 1 | 2 | 3 | 4 {
+  if (month < 1 || month > 12) {
+    throw new Error("月が不正です");
+  }
+  return quarterOf(month >= 4 ? month - 3 : month + 9);
+}

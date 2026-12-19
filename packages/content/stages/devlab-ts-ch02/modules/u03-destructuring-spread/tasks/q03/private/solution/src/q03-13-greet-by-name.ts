@@ -8,3 +8,8 @@ export type User = { id: number; name: string; age: number; email: string };
 export function greetByName({ name }: User): string {
   return `こんにちは、${name}さん`;
 }
+
+export function greetAs(user: User, options: { alias?: string }): string {
+  const alias = (options.alias ?? "").trim();
+  return greetByName({ ...user, name: alias === "" ? user.name : alias });
+}

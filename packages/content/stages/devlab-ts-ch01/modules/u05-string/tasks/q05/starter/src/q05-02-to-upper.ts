@@ -2,4 +2,5 @@
 //     例: toUpper("abc") → "ABC"
 // 戻り値には型注釈を付けてください。
 // toUpperCase が使えます。
+
 export function toUpper() {}

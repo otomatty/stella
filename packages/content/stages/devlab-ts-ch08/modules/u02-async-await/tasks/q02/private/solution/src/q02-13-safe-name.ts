@@ -29,3 +29,7 @@ export async function safeName(id: number): Promise<string> {
     return "不明";
   }
 }
+
+export async function safeNames(ids: readonly number[]): Promise<string[]> {
+  return await Promise.all(ids.map((id) => safeName(id)));
+}

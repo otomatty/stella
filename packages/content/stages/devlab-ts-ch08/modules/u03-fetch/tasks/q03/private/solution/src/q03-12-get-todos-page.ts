@@ -24,6 +24,9 @@ export function isTodo(value: unknown): value is Todo {
 export async function getTodosPage(page: number, perPage: number): Promise<Todo[]> {
   const query = new URLSearchParams({ page: String(page), per_page: String(perPage) });
   const res = await fetch(`${API}/todos?${query.toString()}`);
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
   const data: unknown = await res.json();
   if (!Array.isArray(data)) {
     throw new Error("TODO の形が違います");
@@ -33,4 +36,12 @@ export async function getTodosPage(page: number, perPage: number): Promise<Todo[
     throw new Error("TODO の形が違います");
   }
   return [...items];
+}
+
+export async function openTitles(pages: readonly number[], perPage: number): Promise<string[]> {
+  const lists = await Promise.all(pages.map((page) => getTodosPage(page, perPage)));
+  return lists
+    .flat()
+    .filter((todo) => !todo.done)
+    .map((todo) => todo.title);
 }

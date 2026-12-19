@@ -9,3 +9,17 @@ export function commonChars(a: string, b: string): string {
   const inB = new Set(b);
   return [...new Set(a)].filter((char) => inB.has(char)).join("");
 }
+
+export function sharedCounts(a: string, b: string): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const ch of commonChars(a, b)) {
+    out.set(ch, 0);
+  }
+  for (const ch of a + b) {
+    const old = out.get(ch);
+    if (old !== undefined) {
+      out.set(ch, old + 1);
+    }
+  }
+  return out;
+}

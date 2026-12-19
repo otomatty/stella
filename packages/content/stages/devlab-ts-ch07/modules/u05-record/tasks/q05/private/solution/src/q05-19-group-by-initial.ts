@@ -5,8 +5,26 @@
 export function groupByInitial(words: readonly string[]): Record<string, string[]> {
   const groups: Record<string, string[]> = {};
   for (const word of words) {
-    const key = word.slice(0, 1);
+    const key = Array.from(word)[0] ?? "";
     groups[key] = [...(groups[key] ?? []), word];
   }
   return groups;
+}
+
+export function initialStats(
+  words: readonly string[],
+  min: number,
+): { initial: string; count: number }[] {
+  const groups = groupByInitial(words);
+  const keys: string[] = [];
+  for (const word of words) {
+    const key = Array.from(word)[0] ?? "";
+    if (!keys.includes(key)) {
+      keys.push(key);
+    }
+  }
+  return keys
+    .map((initial) => ({ initial, count: groups[initial]?.length ?? 0 }))
+    .filter((x) => x.count >= min)
+    .sort((a, b) => b.count - a.count);
 }

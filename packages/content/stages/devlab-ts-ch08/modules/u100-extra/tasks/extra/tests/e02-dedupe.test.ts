@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { dedupe } from "../src/e02-dedupe";
+import { dedupe, loadShared } from "../src/e02-dedupe";
 
 // 呼ばれた key を記録する。failOnce の key は1回目だけ失敗する
 const createFetch = (failOnce: number[] = []) => {
@@ -64,4 +64,20 @@ describe("dedupe", () => {
     const { fn } = createFetch();
     expectTypeOf(dedupe(fn)).toEqualTypeOf<(key: number) => Promise<string>>();
   });
+});
+
+test("loadShared の確認", async () => {
+  const calls: (string | number)[] = [];
+  const fn = (key: string | number): Promise<string> => {
+    calls.push(key);
+    return key === "x" ? Promise.reject(new Error("停止")) : Promise.resolve(String(key));
+  };
+  await expect(loadShared([1, "1", 1, "x", "x"], fn)).resolves.toStrictEqual({
+    values: ["1", "1", "1"],
+    failed: ["x", "x"],
+  });
+  expect(calls).toStrictEqual([1, "1", "x"]);
+  await expect(loadShared([1], fn)).resolves.toStrictEqual({ values: ["1"], failed: [] });
+  expect(calls).toStrictEqual([1, "1", "x", 1]);
+  await expect(loadShared([], fn)).resolves.toStrictEqual({ values: [], failed: [] });
 });

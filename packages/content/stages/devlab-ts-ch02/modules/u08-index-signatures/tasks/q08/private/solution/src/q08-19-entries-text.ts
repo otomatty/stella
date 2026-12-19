@@ -8,3 +8,14 @@ export function entriesText(record: { [key: string]: number }): string {
     .map(([key, value]) => `${key}=${value}`)
     .join(", ");
 }
+
+export function selectedText(record: { [key: string]: number }, keys: readonly string[]): string {
+  const picked: { [key: string]: number } = {};
+  for (const key of keys) {
+    const n = record[key];
+    if (Object.hasOwn(record, key) && n !== undefined) {
+      picked[key] = n;
+    }
+  }
+  return Object.keys(picked).length === 0 ? "なし" : entriesText(picked);
+}

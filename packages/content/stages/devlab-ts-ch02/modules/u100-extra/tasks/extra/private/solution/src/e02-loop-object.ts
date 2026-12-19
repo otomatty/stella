@@ -40,3 +40,13 @@ export function passedNames(scores: Scores, border: number): string[] {
     .filter(([, score]) => score >= border)
     .map(([name]) => name);
 }
+
+export function classSummary(
+  scores: Scores,
+  border: number,
+): { mean: number; winner: string | undefined; passed: string[] } {
+  const count = Object.keys(scores).length;
+  const mean = count === 0 ? 0 : Math.round((totalScore(scores) / count) * 10) / 10;
+  const passed = passedNames(scores, border).sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0));
+  return { mean, winner: topScorer(scores), passed };
+}

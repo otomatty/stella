@@ -7,3 +7,13 @@ export type UserId = string | number;
 export function sameUser(a: UserId, b: UserId): boolean {
   return String(a) === String(b);
 }
+
+export function distinctIds(ids: readonly UserId[]): UserId[] {
+  const result: UserId[] = [];
+  for (const id of ids) {
+    if (!result.some((prev) => sameUser(prev, id))) {
+      result.push(id);
+    }
+  }
+  return result;
+}

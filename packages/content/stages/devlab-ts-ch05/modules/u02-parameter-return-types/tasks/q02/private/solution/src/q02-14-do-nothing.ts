@@ -5,3 +5,13 @@
 export function doNothing(): void {
   // 何もしない
 }
+
+export function recordIfNew(log: string[], text: string): boolean {
+  const value = text.trim();
+  if (value === "" || log.at(-1) === value) {
+    doNothing();
+    return false;
+  }
+  log.push(value);
+  return true;
+}

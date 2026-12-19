@@ -13,3 +13,14 @@ export function scoreRange(students: readonly Student[]): [number, number] {
   const scores = students.map((s) => s.score);
   return [Math.min(...scores), Math.max(...scores)];
 }
+
+export function rangeByGrade(
+  grade: number,
+  ...groups: (readonly Student[])[]
+): [number, number] | undefined {
+  const rows: Student[] = [];
+  for (const group of groups) {
+    rows.push(...group.filter((s) => s.grade === grade));
+  }
+  return rows.length > 0 ? scoreRange(rows) : undefined;
+}

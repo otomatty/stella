@@ -1,5 +1,14 @@
+import source from "../src/q01-typeof.ts?raw";
+import { typeOperators } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type Config, type Theme, DEFAULT_CONFIG, isTheme, mergeConfig } from "../src/q01-typeof";
+import {
+  type Config,
+  type Theme,
+  DEFAULT_CONFIG,
+  isTheme,
+  mergeConfig,
+  buildConfig,
+} from "../src/q01-typeof";
 
 describe("Config", () => {
   test("DEFAULT_CONFIG の型になっている", () => {
@@ -51,4 +60,31 @@ describe("Theme と isTheme", () => {
     expectTypeOf(isTheme).parameters.toEqualTypeOf<[string]>();
     expectTypeOf(isTheme).guards.toEqualTypeOf<Theme>();
   });
+});
+
+test("buildConfig の確認", () => {
+  expect(buildConfig({ theme: "blue" })).toBeUndefined();
+  expect(buildConfig({ theme: "light", port: 0 })).toBeUndefined();
+  expect(buildConfig({ theme: "system", port: 1.2 })).toBeUndefined();
+  expect(buildConfig({ theme: "dark", port: 65536 })).toBeUndefined();
+  expectTypeOf(buildConfig).toEqualTypeOf<
+    (input: {
+      theme: string;
+      host?: string;
+      port?: number;
+      debug?: boolean;
+    }) => { theme: Theme; settings: Config } | undefined
+  >();
+  const cfg = buildConfig({ theme: "dark", port: 1, debug: false });
+  expect(cfg).toStrictEqual({ theme: "dark", settings: { ...DEFAULT_CONFIG, port: 1 } });
+  expect(cfg?.settings.features).not.toBe(DEFAULT_CONFIG.features);
+  expect(buildConfig({ theme: "system", port: 65535 })?.settings.port).toBe(65535);
+});
+
+test("指定された型の作り方を確認する", () => {
+  const tagsConfig = typeOperators(source, "Config");
+  expect(tagsConfig, "Config").toContain("typeof DEFAULT_CONFIG");
+  const tagsTheme = typeOperators(source, "Theme");
+  expect(tagsTheme, "Theme").toContain("typeof THEMES");
+  expect(tagsTheme, "Theme").toContain("[]");
 });

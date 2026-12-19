@@ -8,6 +8,7 @@ export function parseDateParts(text: string): [number, number, number] {
   const [y, m, d] = parts.map(Number);
   if (
     parts.length !== 3 ||
+    parts.some((part) => !/^\d+$/.test(part)) ||
     y === undefined ||
     m === undefined ||
     d === undefined ||

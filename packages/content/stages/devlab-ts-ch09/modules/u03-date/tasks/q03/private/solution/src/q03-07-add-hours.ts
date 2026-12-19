@@ -5,6 +5,6 @@
 
 export function addHours(date: Date, h: number): Date {
   const result = new Date(date.getTime());
-  result.setHours(result.getHours() + h);
+  result.setTime(result.getTime() + h * 3600000);
   return result;
 }

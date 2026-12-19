@@ -10,3 +10,19 @@ export function parseVersion(text: string): [number, number, number] {
   const [major = 0, minor = 0, patch = 0] = text.split(".").map(Number);
   return [major, minor, patch];
 }
+
+export function releaseLabels(versions: readonly string[]): string[] {
+  const result: string[] = [];
+  for (const version of versions) {
+    try {
+      const [major, minor] = parseVersion(version);
+      const label = `${major}.${minor}`;
+      if (!result.includes(label)) {
+        result.push(label);
+      }
+    } catch {
+      continue;
+    }
+  }
+  return result;
+}

@@ -8,3 +8,7 @@ test("問3 isOdd", () => {
   expectTypeOf(isOdd).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(isOdd).returns.toEqualTypeOf<boolean>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(isOdd(-4)).toBe(false);
+});

@@ -1,5 +1,12 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type Flags, type Getters, type Nullable, allFlags, toNullable } from "../src/e01-mapped-types";
+import {
+  type Flags,
+  type Getters,
+  type Nullable,
+  allFlags,
+  toNullable,
+  readMasked,
+} from "../src/e01-mapped-types";
 
 type User = { name: string; age: number };
 
@@ -43,4 +50,13 @@ describe("toNullable", () => {
     const user: User = { name: "山田", age: 30 };
     expectTypeOf(toNullable(user)).toEqualTypeOf<Nullable<User>>();
   });
+});
+
+test("readMasked の確認", () => {
+  const item = { count: 0, title: "" };
+  const flags = allFlags(item, true);
+  expect(readMasked(item, flags, "count")).toBe(0);
+  expect(readMasked(item, flags, "title")).toBe("");
+  expect(readMasked(item, { ...flags, title: false }, "title")).toBeNull();
+  expectTypeOf(readMasked(item, flags, "count")).toEqualTypeOf<number | null>();
 });

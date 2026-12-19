@@ -6,3 +6,14 @@
 export function labeled(label: string, ...items: string[]): string {
   return items.length === 0 ? `[${label}]` : `[${label}] ${items.join(", ")}`;
 }
+
+export function appendLabel(log: string[], label: string, ...items: string[]): void {
+  const unique: string[] = [];
+  for (const s of items) {
+    const value = s.trim();
+    if (value !== "" && !unique.includes(value)) {
+      unique.push(value);
+    }
+  }
+  log.push(labeled(label, ...unique));
+}

@@ -19,3 +19,21 @@ export function splitBy(
   }
   return [yes, no];
 }
+
+export function groupTotals(
+  test: (n: number) => boolean,
+  ...groups: (readonly number[])[]
+): [number, number] {
+  let yes = 0;
+  let no = 0;
+  for (const row of groups) {
+    const [a, b] = splitBy(row, test);
+    for (const n of a) {
+      yes += n;
+    }
+    for (const n of b) {
+      no += n;
+    }
+  }
+  return [yes, no];
+}

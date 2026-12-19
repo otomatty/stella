@@ -4,3 +4,5 @@
 export type Profile = { name: string; email?: string; age?: number };
 
 export type ReadonlyProfile = Readonly<Profile>;
+
+export type FinalProfile = Readonly<Required<Profile>>;

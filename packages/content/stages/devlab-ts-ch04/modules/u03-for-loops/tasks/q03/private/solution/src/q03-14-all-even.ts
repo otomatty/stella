@@ -10,3 +10,13 @@ export function allEven(numbers: readonly number[]): boolean {
   }
   return true;
 }
+
+export function evenRows(rows: readonly (readonly number[])[]): number[] {
+  const result: number[] = [];
+  for (const [i, row] of rows.entries()) {
+    if (row.length > 0 && allEven(row)) {
+      result.push(i);
+    }
+  }
+  return result;
+}

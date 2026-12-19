@@ -5,3 +5,12 @@
 export function isSameName(a: { name: string }, b: { name: string }): boolean {
   return a.name === b.name;
 }
+
+export function sameMember(
+  a: { name: string; age: number },
+  b: { name: string; age: number },
+): boolean {
+  const x = a.name.trim().toLowerCase();
+  const y = b.name.trim().toLowerCase();
+  return x !== "" && a.age === b.age && isSameName({ name: x }, { name: y });
+}

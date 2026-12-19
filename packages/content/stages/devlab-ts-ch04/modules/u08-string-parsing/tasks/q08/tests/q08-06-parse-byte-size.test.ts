@@ -9,3 +9,10 @@ test("問6 parseByteSize", () => {
   expectTypeOf(parseByteSize).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(parseByteSize).returns.toEqualTypeOf<number>();
 });
+
+test("0バイトと不正な数値や単位", () => {
+  expect(parseByteSize("0B")).toBe(0);
+  expect(parseByteSize("01KB")).toBe(1024);
+  expect(() => parseByteSize("1.5MB")).toThrow(new Error("大きさではありません: 1.5MB"));
+  expect(() => parseByteSize("1kb")).toThrow(Error);
+});

@@ -6,3 +6,6 @@
 export const kmToMiles = function (km: number): number {
   return Math.round((km / 1.609) * 100) / 100;
 };
+export const roundTripMiles = function (outKm: number, backKm: number): number {
+  return Math.round((kmToMiles(outKm) + kmToMiles(backKm)) * 100) / 100;
+};

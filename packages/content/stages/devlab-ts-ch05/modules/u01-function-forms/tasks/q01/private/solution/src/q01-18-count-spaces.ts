@@ -5,3 +5,13 @@
 // 中身が1つの式なら、(n: number): number => n * 2 のように { } と return を省略できます。
 
 export const countSpaces = (text: string): number => text.split(" ").length - 1;
+
+export const wideGaps = (lines: readonly string[], limit: number): number[] => {
+  const rows: number[] = [];
+  for (const [i, line] of lines.entries()) {
+    if (countSpaces(line.trim()) > limit) {
+      rows.push(i + 1);
+    }
+  }
+  return rows;
+};

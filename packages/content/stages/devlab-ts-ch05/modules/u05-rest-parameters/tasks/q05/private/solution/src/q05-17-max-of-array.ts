@@ -8,3 +8,7 @@ export function maxOfArray(numbers: readonly number[]): number {
   }
   return Math.max(...numbers);
 }
+
+export function rowMaxima(...rows: (readonly number[])[]): (number | undefined)[] {
+  return rows.map((row) => (row.length === 0 ? undefined : maxOfArray(row)));
+}

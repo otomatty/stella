@@ -9,3 +9,11 @@ test("問7 toggleFlag", () => {
   expectTypeOf(toggleFlag).parameters.toEqualTypeOf<[{ [key: string]: boolean }, string]>();
   expectTypeOf(toggleFlag).returns.toBeVoid();
 });
+
+test("境界と組み合わせ", () => {
+  const flags = { beta: true };
+  toggleFlag(flags, "beta");
+  expect(flags).toStrictEqual({ beta: false });
+  toggleFlag(flags, "other");
+  expect(flags).toStrictEqual({ beta: false, other: true });
+});

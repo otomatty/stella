@@ -6,3 +6,6 @@
 export const negate = function (n: number): number {
   return -n;
 };
+export const cancelEntry = function (balance: number, change: number): number {
+  return balance + negate(change);
+};

@@ -7,3 +7,8 @@ test("問3 firstThree", () => {
   expectTypeOf(firstThree).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(firstThree).returns.toEqualTypeOf<string>();
 });
+
+test("3文字に満たない場合", () => {
+  expect(firstThree("青")).toBe("青");
+  expect(firstThree("")).toBe("");
+});

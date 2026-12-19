@@ -18,6 +18,16 @@
 // 説明すること（答えは、この下に // のコメントで書く）
 // - ids が10件で、1件の取得に1秒かかるとき、getUsersInOrder と getUsersAtOnce はそれぞれ何秒かかるか。
 //   順番に取得しなければならないのは、どんなときか
+//
+// 追加する関数も同じファイルから export します。
+// async function nameGroups(fetchUser: FetchUser, groups: readonly (readonly number[])[],
+// mode: "sequence" | "parallel"): Promise<string[]>
+// グループは順に処理します。各グループは重複 ID を最初だけ残してから、
+// mode に応じて getUsersInOrder または getUsersAtOnce で取得し、名前を「、」でつなぎます。
+// 空のグループは空文字です。失敗時はそのまま失敗し、次のグループを始めません。
+// getUserName、getUsersInOrder、getUsersAtOnce、getNamesText は async function で宣言してください。
+//
+// 復習　問16、問19、問20、07章Q06問14、08章Q01問13
 
 export type User = { id: number; name: string };
 export type FetchUser = (id: number) => Promise<User>;

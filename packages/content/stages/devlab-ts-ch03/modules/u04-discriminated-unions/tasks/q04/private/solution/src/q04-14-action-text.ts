@@ -8,3 +8,13 @@ export type UserAction = { kind: "click"; x: number; y: number } | { kind: "key"
 export function actionText(event: UserAction): string {
   return event.kind === "click" ? `click(${event.x}, ${event.y})` : `key(${event.key})`;
 }
+
+export function lastClick(events: readonly UserAction[]): string | undefined {
+  let result: string | undefined;
+  for (const event of events) {
+    if (event.kind === "click") {
+      result = actionText(event);
+    }
+  }
+  return result;
+}

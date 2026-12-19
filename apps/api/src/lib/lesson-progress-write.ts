@@ -123,6 +123,7 @@ export async function loadCompletedProblemSteps(
         taskId: string;
         problemId: string;
         contentHash: string;
+        creditHash: string | null;
         currentHash: string;
         status: string | null;
         updatedAt: number;
@@ -157,7 +158,7 @@ export async function loadCompletedProblemSteps(
     `
     }
     select r.rowid rowId, r.user_id userId, p.id lessonId, s.stage_id stageId, r.task_id taskId, r.problem_id problemId,
-      r.content_hash contentHash, t.content_hash currentHash, tp.status, r.updated_at updatedAt,
+      r.content_hash contentHash, r.credit_hash creditHash, t.content_hash currentHash, tp.status, r.updated_at updatedAt,
       r.first_passed_at firstPassedAt, r.source, r.path, r.sha256${options?.deferCode ? sql`` : sql`, r.code, r.files filesJson`}
     from task_problem_results r
     join tasks t on t.id = r.task_id
@@ -166,6 +167,7 @@ export async function loadCompletedProblemSteps(
     left join task_progress tp on tp.task_id = r.task_id and tp.user_id = r.user_id
     where r.user_id in problem_users
       and coalesce(r.style_status, '') not in ('pending', 'fix')
+      ${options?.excludeLegacyPass ? sql`and (r.credit_hash is null or r.path <> '')` : sql``}
       and r.task_id in (select scope.problem_task_id from lessons scope
         where scope.problem_id is not null
         ${lessonIds ? sql`and scope.id in (select value from json_each(${JSON.stringify(lessonIds)}))` : sql``})
@@ -174,7 +176,7 @@ export async function loadCompletedProblemSteps(
         ? sql``
         : sql`
       union all
-      select null, lp.user_id, p.id, p.stage_id, null, null, null, null, null,
+      select null, lp.user_id, p.id, p.stage_id, null, null, null, null, null, null,
         lp.passed_at, lp.passed_at, 'legacy-pass', null, null${options?.deferCode ? sql`` : sql`, null, null`}
       from legacy_passes lp
       join tasks t on t.id = lp.task_id and t.active = 1
@@ -211,10 +213,14 @@ export async function loadCompletedProblemSteps(
     const completed = scopes.flatMap(({ taskId, currentHash, taskPassed, rows }) =>
       countableProblemResults(rows, currentHash, taskPassed, hashes.get(taskId), (row) =>
         needed.add(row),
-      ).flatMap(({ userId, lessonId, stageId, updatedAt, firstPassedAt, source }) =>
-        lessonId && (!requested || requested.has(lessonId))
-          ? [{ userId, lessonId, stageId, updatedAt, firstPassedAt, source }]
-          : [],
+      ).flatMap(
+        ({ userId, lessonId, stageId, updatedAt, firstPassedAt, source, creditHash, path }) => {
+          if (!lessonId || (requested && !requested.has(lessonId))) return [];
+          // 0126 で旧ドリル1件から増えた19件だけは提出ファイルがない。進捗には含めて、
+          // 同じ結果を管理画面の XP・活動の集計に使う場合にも新しい提出と区別する。
+          const origin = creditHash && path === "" ? ("legacy-pass" as const) : source;
+          return [{ userId, lessonId, stageId, updatedAt, firstPassedAt, source: origin }];
+        },
       ),
     );
     if (needed.size === 0) {

@@ -11,3 +11,18 @@ export function firstIndex(words: readonly string[]): Map<string, number> {
   });
   return result;
 }
+
+export function repeated(
+  words: readonly string[],
+  min: number,
+): { word: string; first: number; count: number }[] {
+  const first = firstIndex(words);
+  const counts = new Map<string, number>();
+  for (const word of words) {
+    counts.set(word, (counts.get(word) ?? 0) + 1);
+  }
+  return [...first]
+    .map(([word, index]) => ({ word, first: index, count: counts.get(word) ?? 0 }))
+    .filter((x) => x.count >= min)
+    .sort((a, b) => b.count - a.count);
+}

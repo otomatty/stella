@@ -5,3 +5,10 @@
 export function findById<T extends { id: number }>(items: readonly T[], id: number): T | undefined {
   return items.find((item) => item.id === id);
 }
+
+export function findMany<T extends { id: number }>(
+  items: readonly T[],
+  ids: readonly number[],
+): (T | undefined)[] {
+  return ids.map((id) => findById(items, id));
+}

@@ -5,6 +5,7 @@
 //   average3(1, 2, 6) → 3
 //   average3(10, 20, 30) → 20
 // 条件: 先に合計を const の変数に入れ、そのあとで割る。
+
 export function average3(a: number, b: number, c: number): number {
   // ここに書く
 }

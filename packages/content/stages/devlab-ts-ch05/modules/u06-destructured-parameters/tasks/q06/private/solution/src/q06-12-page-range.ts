@@ -10,3 +10,19 @@ export function pageRange({ page = 1, perPage = 10 }: { page?: number; perPage?:
 } {
   return { offset: (page - 1) * perPage, limit: perPage };
 }
+
+export function pageItems({
+  items,
+  page = 1,
+  perPage = 10,
+}: {
+  items: readonly string[];
+  page?: number;
+  perPage?: number;
+}): string[] {
+  if (!Number.isInteger(page) || !Number.isInteger(perPage) || page < 1 || perPage < 1) {
+    throw new Error("指定が不正です");
+  }
+  const { offset, limit } = pageRange({ page, perPage });
+  return items.slice(offset, offset + limit);
+}

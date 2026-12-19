@@ -11,3 +11,10 @@ export function gcd(a: number, b: number): number {
   }
   return x;
 }
+
+export function ratio(a: number, b: number): string {
+  const by = gcd(a, b);
+  const x = a / by;
+  const y = b / by;
+  return `${x}:${y}`;
+}

@@ -11,3 +11,17 @@ export function flatten(nested: readonly (readonly number[])[]): number[] {
   }
   return result;
 }
+
+export function rowTotals(rows: readonly (readonly number[])[], min: number): number[] {
+  const result: number[] = [];
+  for (const row of rows) {
+    let total = 0;
+    for (const value of row) {
+      if (value >= min) {
+        total += value;
+      }
+    }
+    result.push(total);
+  }
+  return result;
+}

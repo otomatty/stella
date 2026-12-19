@@ -7,3 +7,7 @@ export const COLOR_CODES = { red: "#ff0000", green: "#00ff00", blue: "#0000ff" }
 export function colorCode(name: keyof typeof COLOR_CODES): string {
   return COLOR_CODES[name];
 }
+
+export function swatches(names: readonly (keyof typeof COLOR_CODES)[]): string[] {
+  return names.map((name) => colorCode(name));
+}

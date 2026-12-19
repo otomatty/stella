@@ -45,3 +45,24 @@ export async function postsWithAuthor(
     posts.map((p) => ({ title: p.title, author: user.name })),
   );
 }
+
+export async function byAuthor(
+  ids: readonly number[],
+): Promise<{ authors: { name: string; titles: string[] }[]; failed: number[] }> {
+  const unique = ids.filter((id, i) => ids.indexOf(id) === i);
+  const results = await Promise.allSettled(unique.map((id) => postsWithAuthor([id])));
+  const authors: { name: string; titles: string[] }[] = [];
+  const failed: number[] = [];
+  for (const [i, id] of unique.entries()) {
+    const result = results[i];
+    if (result?.status !== "fulfilled") {
+      failed.push(id);
+      continue;
+    }
+    const first = result.value[0];
+    if (first !== undefined) {
+      authors.push({ name: first.author, titles: result.value.map((x) => x.title) });
+    }
+  }
+  return { authors, failed };
+}

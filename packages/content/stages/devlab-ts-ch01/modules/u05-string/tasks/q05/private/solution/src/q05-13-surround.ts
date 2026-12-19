@@ -5,3 +5,12 @@
 export function surround(text: string, mark: string): string {
   return `${mark}${text}${mark}`;
 }
+
+export function shortTag(text: string, mark: string): string {
+  const body = text.trim();
+  if (body === "") {
+    return "";
+  }
+  const short = body.length > 5 ? `${body.slice(0, 5)}…` : body;
+  return surround(short, mark);
+}

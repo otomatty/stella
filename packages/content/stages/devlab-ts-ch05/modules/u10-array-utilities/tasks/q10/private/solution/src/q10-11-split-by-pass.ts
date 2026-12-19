@@ -9,3 +9,11 @@ export type Student = { name: string; grade: number; score: number };
 export function splitByPass(students: readonly Student[], border: number): [Student[], Student[]] {
   return [students.filter((s) => s.score >= border), students.filter((s) => s.score < border)];
 }
+
+export function passList(
+  students: readonly Student[],
+  border = 60,
+): { yes: string[]; no: string[] } {
+  const [yes, no] = splitByPass(students, border);
+  return { yes: yes.map((s) => s.name), no: no.map((s) => s.name) };
+}

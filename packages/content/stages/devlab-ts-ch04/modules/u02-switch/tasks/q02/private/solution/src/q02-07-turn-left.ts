@@ -14,3 +14,11 @@ export function turnLeft(direction: "N" | "E" | "S" | "W"): "N" | "E" | "S" | "W
       return "N";
   }
 }
+
+export function turn(direction: "N" | "E" | "S" | "W", times: number): "N" | "E" | "S" | "W" {
+  let result = direction;
+  for (let i = 0; i < times % 4; i++) {
+    result = turnLeft(result);
+  }
+  return result;
+}

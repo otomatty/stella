@@ -45,3 +45,16 @@ export function findInGrid(
   }
   return found;
 }
+
+export function firstPairRow(
+  grid: readonly (readonly number[])[],
+  target: number,
+): [number, number, number] | undefined {
+  for (const [index, row] of grid.entries()) {
+    const pair = findPair(row, target);
+    if (pair !== undefined) {
+      return [index, pair[0], pair[1]];
+    }
+  }
+  return undefined;
+}

@@ -5,3 +5,11 @@
 export function wrapError(error: unknown, message: string): Error {
   return new Error(message, { cause: error });
 }
+
+export function withLabels(reason: unknown, labels: readonly string[]): unknown {
+  let error = reason;
+  for (const label of labels) {
+    error = wrapError(error, label);
+  }
+  return error;
+}

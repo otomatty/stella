@@ -5,3 +5,13 @@
 export function sortByName<T extends { name: string }>(items: readonly T[]): T[] {
   return [...items].sort((a, b) => a.name.localeCompare(b.name));
 }
+
+export type NameSorter = typeof sortByName;
+
+export function sortedValues<T extends { name: string }, K extends keyof T>(
+  items: readonly T[],
+  key: K,
+  sort: NameSorter = sortByName,
+): T[K][] {
+  return sort(items).map((x) => x[key]);
+}

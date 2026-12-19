@@ -1,5 +1,7 @@
+import source from "../src/q01-promise.ts?raw";
+import { declaration, invoked } from "./syntax";
 import { afterEach, describe, expect, expectTypeOf, test, vi } from "vitest";
-import { delay, orDefault, sumAll, timeout, withLoading } from "../src/q01-promise";
+import { delay, orDefault, sumAll, timeout, withLoading, sumBefore } from "../src/q01-promise";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -102,4 +104,45 @@ describe("sumAll", () => {
   test("型", () => {
     expectTypeOf(sumAll).returns.toEqualTypeOf<Promise<number>>();
   });
+});
+
+test("sumBefore の確認", async () => {
+  expectTypeOf(sumBefore).toEqualTypeOf<
+    (
+      promises: readonly Promise<number>[],
+      ms: number,
+      setLoading: (busy: boolean) => void,
+    ) => Promise<number>
+  >();
+  vi.useFakeTimers();
+  const log: boolean[] = [];
+  const set = (busy: boolean): void => {
+    log.push(busy);
+  };
+  const p = sumBefore([later(4, 2), later(9, 20), Promise.reject(new Error("x"))], 10, set);
+  expect(log).toStrictEqual([true]);
+  await vi.advanceTimersByTimeAsync(9);
+  expect(log).toStrictEqual([true]);
+  await vi.advanceTimersByTimeAsync(1);
+  await expect(p).resolves.toBe(4);
+  expect(log).toStrictEqual([true, false]);
+  await expect(sumBefore([], 1, set)).resolves.toBe(0);
+  expect(log).toStrictEqual([true, false, true, false]);
+});
+
+test("終了後にタイマーを残さない", async () => {
+  vi.useFakeTimers();
+  await expect(timeout(Promise.resolve(1), 500)).resolves.toBe(1);
+  expect(vi.getTimerCount()).toBe(0);
+  await expect(timeout(Promise.reject(new Error("失敗")), 100)).rejects.toThrow("失敗");
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+test("Promise を使って処理する", () => {
+  for (const name of ["delay", "timeout", "withLoading", "orDefault", "sumAll", "sumBefore"]) {
+    expect(declaration(source, name).async, name).toBe(false);
+  }
+  expect(invoked(source, "delay", "setTimeout")).toBe(true);
+  expect(invoked(source, "timeout", "race")).toBe(true);
+  expect(invoked(source, "sumAll", "all")).toBe(true);
 });

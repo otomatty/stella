@@ -10,3 +10,17 @@ export function methodLabel(method: "GET" | "POST" | "DELETE"): "取得" | "作�
   }
   return "削除";
 }
+
+export function operation(
+  method: "GET" | "POST" | "DELETE",
+  path: string,
+  admin: boolean,
+): "取得" | "作成" | "削除" | "拒否" | "宛先不正" {
+  if (!path.trim().startsWith("/")) {
+    return "宛先不正";
+  }
+  if (method === "DELETE" && !admin) {
+    return "拒否";
+  }
+  return methodLabel(method);
+}

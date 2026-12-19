@@ -93,7 +93,10 @@ async function ownProblemFiles(
   db: Db,
   userId: string,
   taskId: string,
-  counted: ReadonlyMap<string, { source: "tests" | "manual"; contentHash: string }>,
+  counted: ReadonlyMap<
+    string,
+    { source: "tests" | "manual"; contentHash: string; creditHash?: string | null }
+  >,
 ) {
   const problemId = c.req.query("problemId");
   if (!problemId) return {};
@@ -105,6 +108,7 @@ async function ownProblemFiles(
       path: taskProblemResults.path,
       code: taskProblemResults.code,
       files: taskProblemResults.files,
+      creditFromId: taskProblemResults.creditFromId,
     })
     .from(taskProblemResults)
     .where(
@@ -113,21 +117,27 @@ async function ownProblemFiles(
         eq(taskProblemResults.userId, userId),
         eq(taskProblemResults.problemId, problemId),
         eq(taskProblemResults.contentHash, saved.contentHash),
+        saved.creditHash
+          ? eq(taskProblemResults.creditHash, saved.creditHash)
+          : isNull(taskProblemResults.creditHash),
         eq(taskProblemResults.source, "tests"),
       ),
     )
     .limit(1);
   if (!result) return { files: null };
   const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: false });
-  return {
-    files: result.files?.map(({ path, content }) => {
+  const files =
+    result.files?.map(({ path, content }) => {
       try {
         return { path, text: decoder.decode(decodeFile(content)) };
       } catch {
         return { path, text: null };
       }
-    }) ?? [{ path: result.path, text: result.code }],
-  };
+    }) ?? (result.path ? [{ path: result.path, text: result.code }] : []);
+  // 提出履歴は本人に残す。新しい問題の解答として古いコードを扱わない。
+  if (saved.creditHash)
+    return { files: null, previousFiles: files, creditFromId: result.creditFromId };
+  return { files };
 }
 
 async function stageTaskList(
@@ -348,6 +358,7 @@ async function ungatedProblemResults(
     .select({
       problemId: taskProblemResults.problemId,
       contentHash: taskProblemResults.contentHash,
+      creditHash: taskProblemResults.creditHash,
       firstPassedAt: taskProblemResults.firstPassedAt,
       styleStatus: taskProblemResults.styleStatus,
       source: taskProblemResults.source,

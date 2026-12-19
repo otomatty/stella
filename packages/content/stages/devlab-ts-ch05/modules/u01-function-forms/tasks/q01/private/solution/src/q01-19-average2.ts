@@ -5,3 +5,10 @@
 // 中身が1つの式なら、(n: number): number => n * 2 のように { } と return を省略できます。
 
 export const average2 = (a: number, b: number): number => (a + b) / 2;
+
+export const pairResults = (pairs: readonly [number, number][]): string[] => {
+  return pairs.map(([a, b]) => {
+    const score = Math.round(average2(a, b));
+    return `${score}点：${score >= 60 ? "合格" : "不合格"}`;
+  });
+};

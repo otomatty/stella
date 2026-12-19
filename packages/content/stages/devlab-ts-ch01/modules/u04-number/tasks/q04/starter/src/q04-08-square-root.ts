@@ -2,4 +2,7 @@
 //     例: squareRoot(9) → 3
 // 戻り値には型注釈を付けてください。
 // Math.sqrt が使えます。
+//
+// 復習　問7、01章Q03問8
+
 export function squareRoot() {}

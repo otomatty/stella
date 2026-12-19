@@ -7,5 +7,5 @@ export type User = { name: string; age: number };
 export type Admin = User & { role: "admin" };
 
 export function isAdmin(user: User | Admin): user is Admin {
-  return "role" in user;
+  return "role" in user && user.role === "admin";
 }

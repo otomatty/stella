@@ -59,3 +59,16 @@ export function groupByLength(words: readonly string[]): Map<number, string[]> {
   }
   return groups;
 }
+
+export function wordReport(
+  lines: readonly string[],
+  min: number,
+  n: number,
+): Map<number, string[]> {
+  let counts = new Map<string, number>();
+  for (const text of lines) {
+    counts = mergeCounts(counts, wordCount(text));
+  }
+  const selected = new Map([...counts].filter(([, value]) => value >= min));
+  return groupByLength(topWords(selected, n).map(([word]) => word));
+}

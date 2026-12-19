@@ -60,3 +60,13 @@ export class TodoReport extends Report {
     return this.todos.length === 0 ? ["なし"] : [...this.todos];
   }
 }
+
+export function renderReports(
+  reports: readonly Report[],
+  include: (title: string) => boolean,
+): string {
+  return reports
+    .filter((r) => include(r.title()))
+    .map((r) => r.render())
+    .join("\n\n");
+}

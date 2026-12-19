@@ -579,6 +579,14 @@ export const taskProgress = sqliteTable(
   }),
 );
 
+/** 0126 の適用時に既存の開発ラボGの課題を控え、教材更新時に1回だけ消費する。 */
+export const devlabPendingRevisions = sqliteTable("devlab_pending_revisions", {
+  taskId: text("task_id")
+    .primaryKey()
+    .references(() => tasks.id, { onDelete: "cascade" }),
+  beforeHash: text("before_hash").notNull(),
+});
+
 /**
  * 問題つきの課題の、問題ごとの合格したコード。1 問は 64KiB までなので R2 には置かない。
  * 課題の提出 (`submissions`) は、今の版の問題が全部そろったときだけ 1 行作る。
@@ -594,6 +602,9 @@ export const taskProblemResults = sqliteTable(
       .references(() => tasks.id, { onDelete: "cascade" }),
     problemId: text("problem_id").notNull(),
     contentHash: text("content_hash").notNull(),
+    /** 過去の合格を認めた移行先の版と元の問題。提出自体の版は contentHash に残す。 */
+    creditHash: text("credit_hash"),
+    creditFromId: text("credit_from_id"),
     path: text("path").notNull(),
     code: text("code").notNull(),
     files: safeJson<{ path: string; content: string }[]>("files"),

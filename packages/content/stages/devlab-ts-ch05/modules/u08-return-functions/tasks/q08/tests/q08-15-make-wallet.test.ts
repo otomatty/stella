@@ -14,3 +14,12 @@ test("問15 makeWallet", () => {
     balance: () => number;
   }>();
 });
+
+test("境界と組み合わせ", () => {
+  const a = makeWallet(10);
+  const b = makeWallet(1);
+  expect(a.withdraw(10)).toBe(0);
+  expect(() => a.withdraw(1)).toThrow(Error);
+  expect(a.balance()).toBe(0);
+  expect(b.balance()).toBe(1);
+});

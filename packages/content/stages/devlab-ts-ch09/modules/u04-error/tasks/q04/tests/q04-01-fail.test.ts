@@ -7,3 +7,7 @@ test("問1 fail", () => {
   expectTypeOf(fail).parameters.toEqualTypeOf<[string]>();
   expectTypeOf<[ReturnType<typeof fail>]>().toEqualTypeOf<[never]>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(() => fail("再実行")).toThrow("再実行");
+});

@@ -5,3 +5,11 @@
 export function sumPair([a, b]: [number, number]): number {
   return a + b;
 }
+
+export function pairAverages(rows: readonly [number, number][]): [number, number] {
+  const means = rows.map((row) => sumPair(row) / 2);
+  if (means.length === 0) {
+    return [0, 0];
+  }
+  return [means.filter((n) => n >= 60).length, Math.max(...means)];
+}

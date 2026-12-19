@@ -9,3 +9,7 @@ test("問1 turnRight", () => {
   expectTypeOf(turnRight).parameters.toEqualTypeOf<[Direction]>();
   expectTypeOf(turnRight).returns.toEqualTypeOf<Direction>();
 });
+
+test("4回回転したとき元の向きに戻る", () => {
+  expect(turnRight(turnRight(turnRight(turnRight("up"))))).toBe("up");
+});

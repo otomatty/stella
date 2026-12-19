@@ -10,3 +10,14 @@ export type Tagged = Named & { tags: string[] };
 export function addTag(x: Tagged, tag: string): Tagged {
   return { ...x, tags: [...x.tags, tag] };
 }
+
+export function tagAll(x: Tagged, extras: readonly string[]): Tagged {
+  let current = { ...x, tags: [...x.tags] };
+  for (const raw of extras) {
+    const tag = raw.trim();
+    if (tag !== "" && !current.tags.includes(tag)) {
+      current = addTag(current, tag);
+    }
+  }
+  return current;
+}

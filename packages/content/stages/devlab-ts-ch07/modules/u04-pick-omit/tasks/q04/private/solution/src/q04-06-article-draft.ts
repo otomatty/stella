@@ -10,3 +10,5 @@ export type Article = {
 };
 
 export type ArticleDraft = Omit<Article, "id" | "publishedAt">;
+
+export type DraftFields = keyof ArticleDraft;

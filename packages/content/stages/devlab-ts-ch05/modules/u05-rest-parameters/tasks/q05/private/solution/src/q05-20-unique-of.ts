@@ -12,3 +12,18 @@ export function uniqueOf(...items: string[]): string[] {
   }
   return result;
 }
+
+export function addTags(saved: string[], ...groups: (readonly string[])[]): string {
+  const all: string[] = [];
+  for (const group of groups) {
+    for (const raw of group) {
+      const tag = raw.trim().toLowerCase();
+      if (tag !== "" && !saved.includes(tag)) {
+        all.push(tag);
+      }
+    }
+  }
+  const added = uniqueOf(...all);
+  saved.push(...added);
+  return added.map((tag) => `#${tag}`).join(" ");
+}

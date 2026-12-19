@@ -6,3 +6,9 @@
 export function pageTitle(title: string, site = "Agora"): string {
   return `${title} | ${site}`;
 }
+
+export function shortTitle(title: string, max = 10, site = "Agora"): string {
+  const s = title.trim();
+  const name = s === "" ? "無題" : s;
+  return pageTitle(name.length > max ? `${name.slice(0, max)}…` : name, site);
+}

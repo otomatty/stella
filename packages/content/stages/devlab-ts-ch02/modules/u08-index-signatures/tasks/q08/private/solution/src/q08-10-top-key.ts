@@ -7,7 +7,7 @@ export function topKey(record: { [key: string]: number }): string | undefined {
   let top: string | undefined;
   let best = -Infinity;
   for (const [key, value] of Object.entries(record)) {
-    if (value > best) {
+    if (top === undefined || value > best) {
       top = key;
       best = value;
     }

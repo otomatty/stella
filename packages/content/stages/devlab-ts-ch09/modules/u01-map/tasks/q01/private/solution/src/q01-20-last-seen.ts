@@ -12,3 +12,22 @@ export function lastSeen(events: readonly { user: string; time: number }[]): Map
   }
   return result;
 }
+
+export function activity(
+  events: readonly { user: string; time: number }[],
+  since: number,
+  limit: number,
+): { user: string; last: number; visits: number }[] {
+  const counts = new Map<string, number>();
+  for (const { user, time } of events) {
+    if (time >= since) {
+      counts.set(user, (counts.get(user) ?? 0) + 1);
+    }
+  }
+  const last = lastSeen(events);
+  return [...last]
+    .filter(([, time]) => time >= since)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit)
+    .map(([user, time]) => ({ user, last: time, visits: counts.get(user) ?? 0 }));
+}

@@ -9,3 +9,16 @@ export function isValidUrl(text: string): boolean {
     return false;
   }
 }
+
+export function selectUrl(
+  text: string,
+  fallback: string,
+): { ok: true; url: string } | { ok: false } {
+  for (const value of [text, fallback]) {
+    const url = value.trim();
+    if (isValidUrl(url)) {
+      return { ok: true, url };
+    }
+  }
+  return { ok: false };
+}

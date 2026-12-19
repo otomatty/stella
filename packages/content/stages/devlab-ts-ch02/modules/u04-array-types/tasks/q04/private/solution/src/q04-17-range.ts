@@ -8,3 +8,7 @@ export function range(start: number, end: number): number[] {
   }
   return result;
 }
+
+export function openDays(start: number, end: number, closed: readonly number[]): number[] {
+  return range(start, end).filter((day) => day % 7 !== 0 && day % 7 !== 6 && !closed.includes(day));
+}

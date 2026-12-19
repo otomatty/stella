@@ -16,3 +16,17 @@ export function combineAll(results: readonly Result[]): Result {
   }
   return { ok: true, value: total };
 }
+
+export function settle(groups: readonly (readonly Result[])[]): Result {
+  let value = 0;
+  let index = 0;
+  for (const items of groups) {
+    index++;
+    const r = combineAll(items);
+    if (!r.ok) {
+      return { ok: false, error: `第${index}組 ${r.error}` };
+    }
+    value += r.value;
+  }
+  return { ok: true, value };
+}

@@ -7,3 +7,9 @@ test("問3 ceilTo100", () => {
   expectTypeOf(ceilTo100).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(ceilTo100).returns.toEqualTypeOf<number>();
 });
+
+test("100の倍数の直前と直後", () => {
+  expect(ceilTo100(199)).toBe(200);
+  expect(ceilTo100(200)).toBe(200);
+  expect(ceilTo100(201)).toBe(300);
+});

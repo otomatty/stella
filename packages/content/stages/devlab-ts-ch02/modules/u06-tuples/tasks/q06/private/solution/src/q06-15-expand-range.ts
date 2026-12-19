@@ -10,3 +10,8 @@ export function expandRange(range: [number, number]): number[] {
   }
   return result;
 }
+
+export function available(range: [number, number], used: readonly number[]): number[] {
+  const [a, b] = range;
+  return expandRange(a <= b ? [a, b] : [b, a]).filter((n) => !used.includes(n));
+}

@@ -5,3 +5,11 @@
 export function take(numbers: readonly number[], n: number): number[] {
   return numbers.slice(0, n);
 }
+
+export function topScores(scores: readonly number[], options: { limit?: number }): number[] {
+  const keep = scores.filter((v, i) => v >= 0 && scores.indexOf(v) === i);
+  return take(
+    keep.sort((a, b) => b - a),
+    options.limit ?? 3,
+  );
+}

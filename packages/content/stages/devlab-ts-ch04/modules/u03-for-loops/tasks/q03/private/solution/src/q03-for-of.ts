@@ -43,3 +43,20 @@ export function multiplicationTable(n: number): string[] {
   }
   return lines;
 }
+
+export function pageReport(
+  items: readonly number[],
+  size: number,
+): { totals: number[]; duplicate: string | undefined } {
+  const totals: number[] = [];
+  const keys: string[] = [];
+  for (const page of chunk(items, size)) {
+    let total = 0;
+    for (const n of page) {
+      total += n;
+    }
+    totals.push(total);
+    keys.push(String(total));
+  }
+  return { totals, duplicate: findFirstDuplicate(keys) };
+}

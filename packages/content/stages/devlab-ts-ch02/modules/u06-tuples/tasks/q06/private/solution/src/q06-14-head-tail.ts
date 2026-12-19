@@ -4,3 +4,8 @@
 export function headTail(items: readonly string[]): [string | undefined, string[]] {
   return [items[0], items.slice(1)];
 }
+
+export function nextTask(tasks: readonly string[]): [string | undefined, string[]] {
+  const items = tasks.map((t) => t.trim()).filter((t) => t !== "");
+  return headTail(items);
+}

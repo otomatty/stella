@@ -6,3 +6,10 @@
 export function isWeekendDay(day: number): boolean {
   return day === 0 || day === 6;
 }
+
+export function travelPrice(day: number, base: number): number {
+  if (!Number.isInteger(day) || day < 0 || day > 6) {
+    throw new Error("曜日が不正です");
+  }
+  return isWeekendDay(day) ? Math.floor(base / 2) : base;
+}

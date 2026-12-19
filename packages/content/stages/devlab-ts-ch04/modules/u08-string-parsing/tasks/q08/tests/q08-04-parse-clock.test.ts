@@ -9,3 +9,9 @@ test("問4 parseClock", () => {
   expectTypeOf(parseClock).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(parseClock).returns.toEqualTypeOf<number>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(() => parseClock("12: ")).toThrow(Error);
+  expect(() => parseClock("12:60")).toThrow(Error);
+  expect(parseClock("23:59")).toBe(1439);
+});

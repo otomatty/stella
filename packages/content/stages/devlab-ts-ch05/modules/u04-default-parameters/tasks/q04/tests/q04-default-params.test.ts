@@ -1,5 +1,7 @@
+import source from "../src/q04-default-params.ts?raw";
+import { declaration } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { formatPrice, paginate, repeatText } from "../src/q04-default-params";
+import { formatPrice, paginate, repeatText, pricePage } from "../src/q04-default-params";
 
 const items = Array.from({ length: 25 }, (_, i) => `item${i + 1}`);
 
@@ -55,4 +57,32 @@ describe("formatPrice", () => {
     expectTypeOf(formatPrice).parameters.toEqualTypeOf<[number, string?, boolean?]>();
     expectTypeOf(formatPrice).returns.toEqualTypeOf<string>();
   });
+});
+
+test("境界と組み合わせ", () => {
+  expect(() => paginate(["a"], 1, 0)).toThrow(Error);
+  expect(() => paginate(["a"], 1.5)).toThrow(Error);
+});
+
+test("pricePage の確認", () => {
+  expect(pricePage([1000, 200])).toBe("1,000円---200円");
+  expect(pricePage([100, 200, 300], 2, 2, true)).toBe("330円");
+  expect(pricePage([100], 2)).toBe("");
+  expect(() => pricePage([100], 0)).toThrow(Error);
+
+  expectTypeOf(pricePage).toEqualTypeOf<
+    (prices: readonly number[], page?: number, perPage?: number, tax?: boolean) => string
+  >();
+});
+
+test("引数の書き方を確かめる", () => {
+  expect(
+    declaration(source, "paginate").params.filter((p) => p.type === "AssignmentPattern").length,
+  ).toBe(2);
+  expect(
+    declaration(source, "repeatText").params.filter((p) => p.type === "AssignmentPattern").length,
+  ).toBe(2);
+  expect(
+    declaration(source, "formatPrice").params.filter((p) => p.type === "AssignmentPattern").length,
+  ).toBe(2);
 });

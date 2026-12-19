@@ -6,3 +6,21 @@
 export function inRange(n: number, min?: number, max?: number): boolean {
   return n >= (min ?? 0) && n <= (max ?? 100);
 }
+
+export function keepRange(
+  target: number[],
+  values: readonly number[],
+  min?: number,
+  max?: number,
+): number {
+  if ((min ?? 0) > (max ?? 100)) {
+    throw new RangeError("範囲が不正です");
+  }
+  const before = target.length;
+  for (const value of values) {
+    if (inRange(value, min, max)) {
+      target.push(value);
+    }
+  }
+  return target.length - before;
+}

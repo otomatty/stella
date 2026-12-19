@@ -13,3 +13,20 @@ export function medal(rank: number): "金" | "銀" | "銅" | "なし" {
   }
   return "なし";
 }
+
+export function award(
+  name: string,
+  rank: number,
+  a: number,
+  b: number,
+): "金" | "銀" | "銅" | "参加" | "失格" {
+  if (name.trim() === "" || rank < 1 || a < 0 || b < 0 || a > 100 || b > 100) {
+    return "失格";
+  }
+  const result = medal(rank);
+  const average = Math.round((a + b) / 2);
+  if (result === "なし" || average < 80) {
+    return "参加";
+  }
+  return result;
+}

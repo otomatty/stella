@@ -5,3 +5,17 @@
 export function firstOr(items: readonly string[], fallback: string): string {
   return items[0] ?? fallback;
 }
+
+export function selectLabel(
+  labels: readonly string[],
+  target: { name: string },
+  fallback: string,
+): boolean {
+  const clean = labels.map((v) => v.trim()).filter((v) => v !== "");
+  const chosen = firstOr(clean, fallback);
+  if (target.name === chosen) {
+    return false;
+  }
+  target.name = chosen;
+  return true;
+}

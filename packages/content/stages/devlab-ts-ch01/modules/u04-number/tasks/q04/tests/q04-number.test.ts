@@ -43,3 +43,9 @@ describe("percent", () => {
     expectTypeOf(percent).returns.toEqualTypeOf<number>();
   });
 });
+
+test("境界と組み合わせ", () => {
+  expect(() => roundTo(2, 1.5)).toThrow(Error);
+  expect(() => roundTo(-Infinity, 1)).toThrow(Error);
+  expect(roundTo(1.24, 0)).toBe(1);
+});

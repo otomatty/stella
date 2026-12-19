@@ -20,3 +20,13 @@ export function shouldNotify(level: LogLevel): boolean {
       return assertNever(level);
   }
 }
+
+export function notifyIndices(levels: readonly LogLevel[]): number[] {
+  const positions: number[] = [];
+  for (const [i, level] of levels.entries()) {
+    if (shouldNotify(level)) {
+      positions.push(i);
+    }
+  }
+  return positions;
+}

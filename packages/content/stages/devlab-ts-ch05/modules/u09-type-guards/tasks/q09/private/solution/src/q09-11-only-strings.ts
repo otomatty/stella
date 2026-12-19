@@ -5,3 +5,14 @@
 export function onlyStrings(values: readonly unknown[]): string[] {
   return values.filter((value): value is string => typeof value === "string");
 }
+
+export function uniqueLabels(...values: unknown[]): string[] {
+  const result: string[] = [];
+  for (const raw of onlyStrings(values)) {
+    const label = raw.trim();
+    if (label !== "" && !result.includes(label)) {
+      result.push(label);
+    }
+  }
+  return result;
+}

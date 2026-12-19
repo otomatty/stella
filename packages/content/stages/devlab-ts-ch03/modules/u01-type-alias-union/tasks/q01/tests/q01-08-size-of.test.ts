@@ -7,3 +7,9 @@ test("問8 sizeOf", () => {
   expectTypeOf(sizeOf).parameters.toEqualTypeOf<[string | number]>();
   expectTypeOf(sizeOf).returns.toEqualTypeOf<number>();
 });
+
+test("数値と数字の文字列を区別する", () => {
+  expect(sizeOf(100)).toBe(100);
+  expect(sizeOf("100")).toBe(3);
+  expect(sizeOf("")).toBe(0);
+});

@@ -11,3 +11,11 @@ export function countWhere<T>(items: readonly T[], predicate: (item: T) => boole
   }
   return count;
 }
+
+export function countField<T, K extends keyof T>(
+  items: readonly T[],
+  key: K,
+  accept: (value: T[K]) => boolean,
+): number {
+  return countWhere(items, (item) => accept(item[key]));
+}

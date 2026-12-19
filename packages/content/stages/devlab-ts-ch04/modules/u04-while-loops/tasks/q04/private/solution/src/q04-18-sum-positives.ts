@@ -11,3 +11,17 @@ export function sumPositives(numbers: readonly number[]): number {
   }
   return total;
 }
+
+export function sumUntilLimit(values: readonly number[], limit: number): number {
+  let total = 0;
+  for (const value of values) {
+    if (value <= 0) {
+      continue;
+    }
+    if (total + value > limit) {
+      break;
+    }
+    total += value;
+  }
+  return total;
+}

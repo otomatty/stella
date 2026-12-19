@@ -19,14 +19,192 @@
   "environment": "ts-test-02",
   "problems": [
     {
-      "id": "q04-inheritance-drill",
-      "title": "クラスの継承（ドリル）",
-      "after": "4-2-3"
+      "id": "q04-01-dog",
+      "title": "鳴き声を上書きする",
+      "after": "4-1-1"
+    },
+    {
+      "id": "q04-02-square",
+      "title": "親の型で正方形の面積を求める",
+      "after": "4-1-2",
+      "refs": [
+        "1-1-4",
+        "3-1-3"
+      ]
+    },
+    {
+      "id": "q04-03-part-timer",
+      "title": "給与の計算方法を変える",
+      "after": "4-1-2",
+      "refs": [
+        "2-1-1"
+      ]
+    },
+    {
+      "id": "q04-04-bicycle",
+      "title": "自転車の車輪の数を親に渡す",
+      "after": "4-1-2",
+      "refs": [
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-05-overdraft-account",
+      "title": "利用限度額まで引き出す",
+      "after": "4-1-2",
+      "refs": [
+        "1-1-4",
+        "2-1-5"
+      ]
+    },
+    {
+      "id": "q04-06-error-logger",
+      "title": "接頭辞だけを上書きする",
+      "after": "4-1-3",
+      "refs": [
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-07-polite-greeter",
+      "title": "親の挨拶に一文加える",
+      "after": "4-2-1",
+      "refs": [
+        "1-2-5",
+        "3-1-3"
+      ]
+    },
+    {
+      "id": "q04-08-double-counter",
+      "title": "増加の規則を変えて繰り返す",
+      "after": "4-2-1",
+      "refs": [
+        "1-1-4",
+        "2-1-2",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-09-food",
+      "title": "商品の種類に応じた税込表示を作る",
+      "after": "4-2-1",
+      "refs": [
+        "1-1-4",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-10-point3-d",
+      "title": "座標に高さを加えて表示する",
+      "after": "4-2-1",
+      "refs": [
+        "1-2-4",
+        "2-1-5",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-11-kind-of",
+      "title": "種類を判定して名前と組み合わせる",
+      "after": "4-2-2",
+      "refs": [
+        "1-1-4",
+        "2-1-1",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-12-roles",
+      "title": "異なる権限の利用者を一緒に表示する",
+      "after": "4-2-3",
+      "refs": [
+        "3-1-4"
+      ]
+    },
+    {
+      "id": "q04-13-square-rect",
+      "title": "正方形を含む一覧から最大の図形を探す",
+      "after": "4-2-3",
+      "refs": [
+        "1-1-4",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-14-urgent-message",
+      "title": "至急のメッセージを先に表示する",
+      "after": "4-2-3",
+      "refs": [
+        "1-2-3",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-15-countdown",
+      "title": "残り時間を指定範囲に絞る",
+      "after": "4-2-3",
+      "refs": [
+        "1-1-4",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-16-warrior",
+      "title": "攻撃を順に適用し残りの体力を記録する",
+      "after": "4-2-3",
+      "refs": [
+        "1-2-5",
+        "2-1-5",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-17-email-notifier",
+      "title": "通知先ごとの成功と失敗を記録する",
+      "after": "4-2-3",
+      "refs": [
+        "devlab-ts-ch04:5-2-1",
+        "2-1-5",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-18-child-ticket",
+      "title": "子ども料金と割引を組み合わせる",
+      "after": "4-2-3",
+      "refs": [
+        "1-2-3",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-19-unique-collection",
+      "title": "重複の扱いを変えて追加分だけ取り出す",
+      "after": "4-2-3",
+      "refs": [
+        "1-2-5",
+        "2-1-5",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q04-20-triangle",
+      "title": "複数の多角形を選別して種類別に集計する",
+      "after": "4-2-3",
+      "refs": [
+        "1-2-3",
+        "2-1-2",
+        "3-2-2"
+      ]
     },
     {
       "id": "q04-inheritance",
       "title": "クラスの継承（応用問題）",
-      "after": "4-2-3"
+      "after": "4-2-3",
+      "refs": [
+        "2-1-1",
+        "3-2-2"
+      ]
     }
   ],
   "submit": {
@@ -36,7 +214,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-object-oriented-class-class-inheritance",
     "SRC-typescriptbook-object-oriented-class-instanceof-operator"

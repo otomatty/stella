@@ -6,3 +6,11 @@ export function fahrenheitToCelsius(fahrenheit: number): number {
   const celsius = ((fahrenheit - 32) * 5) / 9;
   return Math.round(celsius * 10) / 10;
 }
+
+export function temperatureNotice(f: number, limit: number): string {
+  if (!Number.isFinite(f) || !Number.isFinite(limit)) {
+    return "測定不可";
+  }
+  const t = fahrenheitToCelsius(f);
+  return `${t.toFixed(1)}℃（${t >= limit ? "注意" : "通常"}）`;
+}

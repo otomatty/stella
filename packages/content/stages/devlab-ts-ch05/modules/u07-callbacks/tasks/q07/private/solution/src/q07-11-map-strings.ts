@@ -11,3 +11,17 @@ export function mapStrings(items: readonly string[], fn: (s: string) => string):
   }
   return result;
 }
+
+export function formatWords(
+  words: readonly string[],
+  fn: (word: string) => string,
+  separator: string,
+): string {
+  const kept: string[] = [];
+  for (const s of mapStrings(words, fn)) {
+    if (s !== "") {
+      kept.push(s);
+    }
+  }
+  return kept.join(separator);
+}

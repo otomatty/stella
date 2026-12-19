@@ -74,7 +74,7 @@ async function loadUserStudyDays(
       union all
       select user_id, updated_at from task_problem_results
       where user_id in users and updated_at >= ${startMs} and updated_at < ${endMs}
-        and source <> 'manual'
+        and source <> 'manual' and (credit_hash is null or attempts > 0)
       union all
       select user_id, submitted_at from quiz_attempts
       where user_id in users and submitted_at >= ${startMs} and submitted_at < ${endMs}

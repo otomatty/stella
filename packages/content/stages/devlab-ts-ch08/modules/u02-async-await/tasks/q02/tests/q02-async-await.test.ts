@@ -1,3 +1,5 @@
+import source from "../src/q02-async-await.ts?raw";
+import { declaration, nodes } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
 import {
   type FetchUser,
@@ -6,6 +8,7 @@ import {
   getUserName,
   getUsersAtOnce,
   getUsersInOrder,
+  nameGroups,
 } from "../src/q02-async-await";
 
 const names: Record<number, string> = { 1: "山田", 2: "佐藤", 3: "鈴木" };
@@ -79,4 +82,51 @@ describe("getNamesText", () => {
   test("型", () => {
     expectTypeOf(getNamesText).returns.toEqualTypeOf<Promise<string>>();
   });
+});
+
+test("nameGroups の確認", async () => {
+  expectTypeOf(nameGroups).toEqualTypeOf<
+    (
+      fetchUser: FetchUser,
+      groups: readonly (readonly number[])[],
+      mode: "sequence" | "parallel",
+    ) => Promise<string[]>
+  >();
+  const trace: number[] = [];
+  const load = async (id: number): Promise<User> => {
+    trace.push(id);
+    await Promise.resolve();
+    trace.push(-id);
+    return { id, name: String(id) };
+  };
+  await expect(nameGroups(load, [[2, 1, 2], [], [2]], "parallel")).resolves.toStrictEqual([
+    "2、1",
+    "",
+    "2",
+  ]);
+  expect(trace).toStrictEqual([2, 1, -2, -1, 2, -2]);
+  trace.length = 0;
+  await expect(nameGroups(load, [[1, 2]], "sequence")).resolves.toStrictEqual(["1、2"]);
+  expect(trace).toStrictEqual([1, -1, 2, -2]);
+  trace.length = 0;
+  await expect(
+    nameGroups(
+      (id) => {
+        trace.push(id);
+        return Promise.reject(new Error("失敗"));
+      },
+      [[1], [2]],
+      "parallel",
+    ),
+  ).rejects.toThrow("失敗");
+  expect(trace).toStrictEqual([1]);
+});
+
+test("非同期関数の宣言と待機", () => {
+  for (const name of ["getUserName", "getUsersInOrder", "getUsersAtOnce", "getNamesText"]) {
+    const fn = declaration(source, name);
+    expect(fn.async, name).toBe(true);
+    expect(fn.returnType, name).toBeDefined();
+    expect(nodes(fn.body, "AwaitExpression").length, name).toBeGreaterThan(0);
+  }
 });

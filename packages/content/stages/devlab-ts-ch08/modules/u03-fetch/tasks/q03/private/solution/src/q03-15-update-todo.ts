@@ -12,3 +12,17 @@ export async function updateTodo(id: number, done: boolean): Promise<boolean> {
   });
   return res.ok;
 }
+
+export async function updateMany(ids: readonly number[], done: boolean): Promise<number[]> {
+  const failed: number[] = [];
+  for (const id of ids) {
+    try {
+      if (!(await updateTodo(id, done))) {
+        failed.push(id);
+      }
+    } catch {
+      failed.push(id);
+    }
+  }
+  return failed;
+}

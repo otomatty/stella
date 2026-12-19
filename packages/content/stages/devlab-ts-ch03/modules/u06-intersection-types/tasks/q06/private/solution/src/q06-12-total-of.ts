@@ -13,3 +13,9 @@ export function totalOf(items: readonly (Named & Priced)[]): number {
   }
   return total;
 }
+
+export function selectedTotal(items: readonly (Named & Priced)[], cap: number | "無制限"): number {
+  return totalOf(
+    items.filter((item) => item.name.trim() !== "" && (cap === "無制限" || item.price <= cap)),
+  );
+}

@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { clamp, formatDuration, logLine } from "../src/q02-params-return";
+import { clamp, formatDuration, logLine, recordDurations } from "../src/q02-params-return";
 
 describe("clamp", () => {
   test("min 以上 max 以下に収める", () => {
@@ -45,4 +45,15 @@ describe("formatDuration", () => {
     expectTypeOf(formatDuration).parameters.toEqualTypeOf<[number]>();
     expectTypeOf(formatDuration).returns.toEqualTypeOf<string>();
   });
+});
+
+test("recordDurations の確認", () => {
+  expect(recordDurations([], [1, 10], 8)).toBe(9);
+  expect(recordDurations([], [], 10)).toBe(0);
+  expectTypeOf(recordDurations).toEqualTypeOf<
+    (lines: string[], values: readonly number[], max: number) => number
+  >();
+  const log = ["先"];
+  expect(recordDurations(log, [-1, 60, 100], 60)).toBe(120);
+  expect(log).toStrictEqual(["先", "[WARN] 0秒", "[INFO] 1分", "[WARN] 1分"]);
 });

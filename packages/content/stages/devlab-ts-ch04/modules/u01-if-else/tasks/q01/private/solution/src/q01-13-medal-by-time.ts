@@ -14,3 +14,13 @@ export function medalByTime(seconds: number): "金" | "銀" | "銅" | "参加賞
   }
   return "参加賞";
 }
+
+export function bestMedal(first: number | null, second: number | null): string {
+  if (first === null) {
+    return second === null ? "記録なし" : medalByTime(second);
+  }
+  if (second === null) {
+    return medalByTime(first);
+  }
+  return medalByTime(first < second ? first : second);
+}

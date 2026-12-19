@@ -9,3 +9,14 @@ export function loadSettings(text: string): unknown {
     throw new Error("設定を読めません", { cause: error });
   }
 }
+
+export function firstSettings(lines: readonly string[]): { index: number; data: unknown } | null {
+  for (const [index, text] of lines.entries()) {
+    try {
+      return { index, data: loadSettings(text) };
+    } catch {
+      continue;
+    }
+  }
+  return null;
+}

@@ -5,3 +5,9 @@
 export function measureText(measure: { value: number; unit: string }): string {
   return `${measure.value}${measure.unit}`;
 }
+
+export function distanceText(meters: number): string {
+  const unit = meters < 1000 ? "m" : "km";
+  const value = Math.round((unit === "m" ? meters : meters / 1000) * 10) / 10;
+  return measureText({ value, unit });
+}

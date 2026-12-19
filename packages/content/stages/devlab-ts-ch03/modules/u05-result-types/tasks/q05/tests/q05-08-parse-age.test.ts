@@ -10,3 +10,10 @@ test("問8 parseAge", () => {
   expectTypeOf(parseAge).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(parseAge).returns.toEqualTypeOf<Result>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(parseAge("0")).toStrictEqual({ ok: true, value: 0 });
+  expect(parseAge("150")).toStrictEqual({ ok: true, value: 150 });
+  expect(parseAge(" ")).toStrictEqual({ ok: false, error: "年齢ではありません:  " });
+  expect(parseAge("2.5")).toStrictEqual({ ok: false, error: "年齢ではありません: 2.5" });
+});

@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { QueryBuilder, Temperature } from "../src/e02-static-getter";
+import { QueryBuilder, Temperature, temperatureQuery } from "../src/e02-static-getter";
 
 describe("Temperature", () => {
   test("getter と setter", () => {
@@ -38,4 +38,17 @@ describe("QueryBuilder", () => {
     expect(builder.where("a")).toBe(builder);
     expect(builder.limit(1)).toBe(builder);
   });
+});
+
+test("temperatureQuery の確認", () => {
+  expect(temperatureQuery(Temperature.fromFahrenheit(32), new Temperature(10), 0)).toBe(
+    "WHERE celsius >= 0 AND celsius <= 10 LIMIT 0",
+  );
+  expect(temperatureQuery(new Temperature(-1), new Temperature(-1))).toBe(
+    "WHERE celsius >= -1 AND celsius <= -1",
+  );
+  expect(() => temperatureQuery(new Temperature(1), new Temperature(0))).toThrow(Error);
+  expectTypeOf(temperatureQuery).toEqualTypeOf<
+    (min: Temperature, max: Temperature, limit?: number) => string
+  >();
 });

@@ -8,3 +8,9 @@ test("問6 parseWeekday", () => {
   expectTypeOf(parseWeekday).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(parseWeekday).returns.toEqualTypeOf<Weekday | undefined>();
 });
+
+test("先頭にだけ注目する", () => {
+  expect(parseWeekday("火曜")).toBe("火");
+  expect(parseWeekday(" 水")).toBeUndefined();
+  expect(parseWeekday("")).toBeUndefined();
+});

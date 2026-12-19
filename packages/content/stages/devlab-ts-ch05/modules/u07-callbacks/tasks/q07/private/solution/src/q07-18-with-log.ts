@@ -7,3 +7,22 @@ export function withLog(log: string[], fn: (n: number) => number, x: number): nu
   log.push(`call(${x})`);
   return fn(x);
 }
+
+export function mapLogged(
+  log: string[],
+  values: readonly number[],
+  fn: (n: number) => number,
+  limit?: number,
+): number[] {
+  if (limit !== undefined && (!Number.isInteger(limit) || limit < 0)) {
+    throw new RangeError("上限が不正です");
+  }
+  const out: number[] = [];
+  for (const value of values) {
+    if (out.length === (limit ?? values.length)) {
+      break;
+    }
+    out.push(withLog(log, fn, value));
+  }
+  return out;
+}

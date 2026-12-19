@@ -28,12 +28,15 @@ export function delay(ms: number): Promise<void> {
 }
 
 export function timeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let id: number | undefined;
   const timer = new Promise<never>((_, reject) => {
-    setTimeout(() => {
+    id = setTimeout(() => {
       reject(new Error("タイムアウトしました"));
     }, ms);
   });
-  return Promise.race([promise, timer]);
+  return Promise.race([promise, timer]).finally(() => {
+    clearTimeout(id);
+  });
 }
 
 export function withLoading<T>(
@@ -52,4 +55,12 @@ export function orDefault<T>(promise: Promise<T>, fallback: T): Promise<T> {
 
 export function sumAll(promises: readonly Promise<number>[]): Promise<number> {
   return Promise.all(promises).then((values) => values.reduce((sum, n) => sum + n, 0));
+}
+
+export function sumBefore(
+  promises: readonly Promise<number>[],
+  ms: number,
+  setLoading: (busy: boolean) => void,
+): Promise<number> {
+  return withLoading(sumAll(promises.map((p) => orDefault(timeout(p, ms), 0))), setLoading);
 }

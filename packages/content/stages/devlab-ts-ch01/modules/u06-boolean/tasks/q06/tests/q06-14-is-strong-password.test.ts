@@ -9,3 +9,11 @@ test("問14 isStrongPassword", () => {
   expectTypeOf(isStrongPassword).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(isStrongPassword).returns.toEqualTypeOf<boolean>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(isStrongPassword("A1")).toBe(false);
+  expect(isStrongPassword("abcde1Z")).toBe(false);
+  expect(isStrongPassword("abcdef1Z")).toBe(true);
+  expect(isStrongPassword("abcdef12")).toBe(false);
+  expect(isStrongPassword("abcdefgZ")).toBe(false);
+});

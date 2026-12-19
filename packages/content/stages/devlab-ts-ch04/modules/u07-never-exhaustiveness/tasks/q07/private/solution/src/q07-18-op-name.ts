@@ -20,3 +20,11 @@ export function opName(op: Op): "足し算" | "引き算" | "掛け算" {
       return assertNever(op);
   }
 }
+
+export function operationText(value: unknown, a: number, b: number): string {
+  if (value !== "add" && value !== "sub" && value !== "mul") {
+    throw new Error("演算不正");
+  }
+  const result = value === "add" ? a + b : value === "sub" ? a - b : a * b;
+  return `${opName(value)}: ${result}`;
+}

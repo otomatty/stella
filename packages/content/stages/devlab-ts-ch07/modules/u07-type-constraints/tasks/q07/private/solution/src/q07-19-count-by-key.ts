@@ -9,7 +9,30 @@ export function countByKey<T, K extends string>(
   const counts: Partial<Record<K, number>> = {};
   for (const item of items) {
     const key = keyFn(item);
-    counts[key] = (counts[key] ?? 0) + 1;
+    const old = Object.hasOwn(counts, key) ? (counts[key] ?? 0) : 0;
+    Object.defineProperty(counts, key, {
+      value: old + 1,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   }
   return counts;
+}
+
+export function countChosen<T, K extends string>(
+  rows: readonly T[],
+  allowed: readonly K[],
+  classify: (row: T) => K,
+): { key: K; count: number }[] {
+  const counts = countByKey(rows, classify);
+  const seen: K[] = [];
+  const result: { key: K; count: number }[] = [];
+  for (const key of allowed) {
+    if (!seen.includes(key)) {
+      seen.push(key);
+      result.push({ key, count: Object.hasOwn(counts, key) ? (counts[key] ?? 0) : 0 });
+    }
+  }
+  return result;
 }

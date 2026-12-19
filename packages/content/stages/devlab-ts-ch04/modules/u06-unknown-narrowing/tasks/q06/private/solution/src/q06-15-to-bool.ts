@@ -8,3 +8,10 @@ export function toBool(value: unknown): boolean {
   }
   return value === "true";
 }
+
+export function flag(record: unknown, fallback: boolean): boolean {
+  if (typeof record === "object" && record !== null && "enabled" in record) {
+    return toBool(record.enabled);
+  }
+  return fallback;
+}

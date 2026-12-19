@@ -21,7 +21,10 @@ export function getUser(id: number): Promise<User> {
     : Promise.resolve(user);
 }
 
-export async function missingIds(ids: readonly number[]): Promise<number[]> {
-  const results = await Promise.allSettled(ids.map((id) => getUser(id)));
+export async function missingIds(
+  ids: readonly number[],
+  load: typeof getUser = getUser,
+): Promise<number[]> {
+  const results = await Promise.allSettled(ids.map((id) => load(id)));
   return ids.filter((_, i) => results[i]?.status === "rejected");
 }

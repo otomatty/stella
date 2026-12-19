@@ -5,3 +5,16 @@
 export function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
+
+export function errorLines(errors: readonly unknown[]): string[] {
+  const lines: string[] = [];
+  let i = 0;
+  for (const error of errors) {
+    i++;
+    const message = messageOf(error);
+    if (message !== "") {
+      lines.push(`${i} ${message}`);
+    }
+  }
+  return lines;
+}

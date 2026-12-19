@@ -7,3 +7,8 @@ test("問5 categoryName", () => {
   expectTypeOf(categoryName).parameters.toEqualTypeOf<[Category]>();
   expectTypeOf(categoryName).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(categoryName("food")).toBe("食べ物");
+  expect(categoryName("other")).toBe("その他");
+});

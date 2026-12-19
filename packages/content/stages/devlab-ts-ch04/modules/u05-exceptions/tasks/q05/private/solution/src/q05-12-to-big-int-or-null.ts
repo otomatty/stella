@@ -9,3 +9,18 @@ export function toBigIntOrNull(text: string): bigint | null {
     return null;
   }
 }
+
+export function bigTotal(inputs: readonly string[]): bigint | null {
+  let count = 0;
+  let total = 0n;
+  for (const text of inputs) {
+    if (text.trim() !== "") {
+      const value = toBigIntOrNull(text);
+      if (value !== null) {
+        count++;
+        total += value;
+      }
+    }
+  }
+  return count === 0 ? null : total;
+}

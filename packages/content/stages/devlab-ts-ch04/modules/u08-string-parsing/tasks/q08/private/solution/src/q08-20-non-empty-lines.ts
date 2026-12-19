@@ -12,3 +12,30 @@ export function nonEmptyLines(text: string): string[] {
   }
   return result;
 }
+
+export function runLines(text: string): { result: number; errors: string[] } {
+  let result = 0;
+  const errors: string[] = [];
+  for (const line of nonEmptyLines(text)) {
+    const [cmd = "", arg, ...rest] = line.split(/\s+/);
+    const op = cmd.toLowerCase();
+    if (op === "end" && arg === undefined) {
+      break;
+    }
+    if (arg === undefined || rest.length !== 0 || !/^-?\d+$/.test(arg)) {
+      errors.push(line);
+      continue;
+    }
+    switch (op) {
+      case "add":
+        result += Number(arg);
+        break;
+      case "sub":
+        result -= Number(arg);
+        break;
+      default:
+        errors.push(line);
+    }
+  }
+  return { result, errors };
+}

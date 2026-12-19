@@ -1,5 +1,12 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type Command, type RunResult, execute, parseCommand, run, runAll } from "../src/q08-command";
+import {
+  type Command,
+  type RunResult,
+  execute,
+  parseCommand,
+  run,
+  runAll,
+} from "../src/q08-command";
 
 describe("parseCommand", () => {
   test("コマンドを読み取る", () => {
@@ -71,4 +78,15 @@ describe("runAll", () => {
     expectTypeOf(runAll).parameters.toEqualTypeOf<[readonly string[]]>();
     expectTypeOf(runAll).returns.toEqualTypeOf<string[]>();
   });
+});
+
+test("エラーの後も次の行を実行する", () => {
+  expect(runAll([" sub 2 5 ", "div 1 0", "mul -2 3", "add 1.5 0.5"])).toStrictEqual([
+    "sub 2 5 = -3",
+    "エラー: 0で割ることはできません",
+    "mul -2 3 = -6",
+    "add 1.5 0.5 = 2",
+  ]);
+  expect(run("add 1 Infinity")).toStrictEqual({ ok: false, error: "数値ではありません: Infinity" });
+  expect(run("add 1 2 3").ok).toBe(false);
 });

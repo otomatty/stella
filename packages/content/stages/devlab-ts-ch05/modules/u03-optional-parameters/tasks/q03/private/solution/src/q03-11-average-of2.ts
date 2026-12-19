@@ -6,3 +6,7 @@
 export function averageOf2(a: number, b?: number): number {
   return b === undefined ? a : (a + b) / 2;
 }
+
+export function scoreLine(a: number, b?: number): string {
+  return `${b === undefined ? 1 : 2}回：${averageOf2(a, b).toFixed(1)}点`;
+}

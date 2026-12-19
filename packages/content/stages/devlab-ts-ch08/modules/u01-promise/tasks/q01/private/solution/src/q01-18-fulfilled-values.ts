@@ -8,3 +8,17 @@ export function fulfilledValues(promises: Promise<number>[]): Promise<number[]> 
     results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : [])),
   );
 }
+
+export function successfulTotal(
+  promises: Promise<number>[],
+  accept: (n: number) => boolean,
+): Promise<{ sum: number; selected: number; failed: number }> {
+  return fulfilledValues(promises).then((values) => {
+    const chosen = values.filter((n) => accept(n));
+    return {
+      sum: chosen.reduce((s, n) => s + n, 0),
+      selected: chosen.length,
+      failed: promises.length - values.length,
+    };
+  });
+}

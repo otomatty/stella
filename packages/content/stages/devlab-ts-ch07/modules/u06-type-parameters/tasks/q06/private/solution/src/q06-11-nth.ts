@@ -6,3 +6,7 @@
 export function nth<T>(items: readonly T[], index: number): T | undefined {
   return index < 0 ? items[items.length + index] : items[index];
 }
+
+export function atIndices<T>(items: readonly T[], ...indexes: number[]): (T | undefined)[] {
+  return indexes.map((i) => nth(items, i));
+}

@@ -2,5 +2,7 @@
 //     例: const get = onlyOnce(() => 42); get() → 42
 // 引数には型注釈を付け、戻り値の型は (x: number) => number のように書いてください。
 // 外側の関数に状態を持たせ、返す関数から読み書きしてください。
+//
+// 復習　問5、問6、05章Q07問12
 
 export function onlyOnce() {}

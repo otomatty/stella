@@ -15,3 +15,13 @@ export type AuthorInfo = Pick<Article, "author"> & { articleCount: number };
 export function authorInfo(articles: readonly Article[], author: string): AuthorInfo {
   return { author, articleCount: articles.filter((a) => a.author === author).length };
 }
+
+export function authors(articles: readonly Article[], min: number): AuthorInfo[] {
+  const names: string[] = [];
+  for (const { author } of articles) {
+    if (!names.includes(author)) {
+      names.push(author);
+    }
+  }
+  return names.map((name) => authorInfo(articles, name)).filter((x) => x.articleCount >= min);
+}

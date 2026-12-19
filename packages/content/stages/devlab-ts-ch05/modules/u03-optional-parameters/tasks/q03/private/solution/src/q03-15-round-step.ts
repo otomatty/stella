@@ -7,3 +7,14 @@ export function roundStep(n: number, step?: number): number {
   const s = step ?? 1;
   return Math.round(n / s) * s;
 }
+
+export function roundedMean(numbers: readonly number[], step?: number): number | undefined {
+  if (numbers.length === 0) {
+    return undefined;
+  }
+  let sum = 0;
+  for (const n of numbers) {
+    sum += n;
+  }
+  return roundStep(sum / numbers.length, step);
+}

@@ -12,3 +12,10 @@ export function olderName(
 ): string {
   return b.age > a.age ? b.name : a.name;
 }
+
+export function senior(
+  a: { name: string; age: number },
+  b: { name: string; age: number },
+): { name: string; gap: number } {
+  return { name: olderName(a, b), gap: Math.abs(a.age - b.age) };
+}

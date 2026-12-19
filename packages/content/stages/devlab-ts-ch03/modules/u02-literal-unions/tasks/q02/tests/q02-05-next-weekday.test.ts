@@ -8,3 +8,8 @@ test("問5 nextWeekday", () => {
   expectTypeOf(nextWeekday).parameters.toEqualTypeOf<[Weekday]>();
   expectTypeOf(nextWeekday).returns.toEqualTypeOf<Weekday>();
 });
+
+test("週をまたいで2営業日進める", () => {
+  expect(nextWeekday(nextWeekday("木"))).toBe("月");
+  expect(nextWeekday(nextWeekday("金"))).toBe("火");
+});

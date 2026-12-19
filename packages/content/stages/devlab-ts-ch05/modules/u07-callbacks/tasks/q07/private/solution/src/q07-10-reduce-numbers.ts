@@ -15,3 +15,11 @@ export function reduceNumbers(
   }
   return acc;
 }
+
+export function sumSelected(
+  numbers: readonly number[],
+  keep: (n: number) => boolean,
+  initial: number,
+): number {
+  return reduceNumbers(numbers, (acc, n) => (keep(n) ? acc + n : acc), initial);
+}

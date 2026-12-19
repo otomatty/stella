@@ -5,6 +5,7 @@ import {
   companyLabel,
   departmentOf,
   findEmail,
+  profileRows,
 } from "../src/q03-null-undefined";
 
 const full: Profile = {
@@ -71,4 +72,29 @@ describe("findEmail", () => {
     expectTypeOf(findEmail).parameters.toEqualTypeOf<[{ [name: string]: string }, string]>();
     expectTypeOf(findEmail).returns.toEqualTypeOf<string | null>();
   });
+});
+
+test("profileRows の確認", () => {
+  expect(
+    profileRows(
+      [
+        { name: "空", company: null },
+        { name: "月", bio: "A", company: { name: "星", department: "開発" } },
+      ],
+      { 月: "" },
+    ),
+  ).toStrictEqual([
+    { label: "空 / フリー / 未設定", complete: false },
+    { label: "月 / 星（開発） / 開発", complete: true },
+  ]);
+  expect(profileRows([{ name: "A", bio: "紹介", company: { name: "B" } }], {})).toStrictEqual([
+    { label: "A / B / 未設定", complete: false },
+  ]);
+  expect(profileRows([], {})).toStrictEqual([]);
+  expectTypeOf(profileRows).toEqualTypeOf<
+    (
+      profiles: readonly Profile[],
+      emails: { [name: string]: string },
+    ) => { label: string; complete: boolean }[]
+  >();
 });

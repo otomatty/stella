@@ -7,3 +7,14 @@
 export function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
+
+export function dailyHours(dates: readonly Date[]): Map<number, Set<number>> {
+  const result = new Map<number, Set<number>>();
+  for (const d of dates) {
+    const key = startOfDay(d).getTime();
+    const hours = result.get(key) ?? new Set<number>();
+    hours.add(d.getHours());
+    result.set(key, hours);
+  }
+  return result;
+}

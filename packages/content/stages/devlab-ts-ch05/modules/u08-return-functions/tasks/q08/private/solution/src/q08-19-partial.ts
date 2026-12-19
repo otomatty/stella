@@ -5,3 +5,16 @@
 export function partial(fn: (a: number, b: number) => number, a: number): (b: number) => number {
   return (b) => fn(a, b);
 }
+
+export function makeFold(
+  fn: (total: number, value: number) => number,
+  start: number,
+): (...values: number[]) => number {
+  let total = start;
+  return (...values) => {
+    for (const n of values) {
+      total = partial(fn, total)(n);
+    }
+    return total;
+  };
+}

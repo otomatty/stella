@@ -6,3 +6,10 @@
 export const percentText = function (ratio: number): string {
   return `${Math.round(ratio * 100)}%`;
 };
+
+export const progress = function (done: number, total: number): string {
+  if (total <= 0) {
+    return "未設定";
+  }
+  return percentText(Math.max(0, Math.min(1, done / total)));
+};

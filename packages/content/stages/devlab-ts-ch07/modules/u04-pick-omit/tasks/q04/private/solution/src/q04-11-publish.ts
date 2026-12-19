@@ -13,3 +13,11 @@ export type Article = {
 export function publish(draft: Omit<Article, "id" | "publishedAt">, id: number, at: Date): Article {
   return { ...draft, id, publishedAt: at };
 }
+
+export function publishBatch(
+  drafts: readonly Omit<Article, "id" | "publishedAt">[],
+  start: number,
+  at: Date,
+): Article[] {
+  return drafts.map((draft, i) => publish(draft, start + i, at));
+}

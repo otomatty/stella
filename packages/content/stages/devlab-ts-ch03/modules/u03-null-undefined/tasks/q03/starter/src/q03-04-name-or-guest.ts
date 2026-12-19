@@ -2,5 +2,7 @@
 //     例: nameOrGuest(null) → "ゲスト"
 // 引数と戻り値に型注釈を付ける。
 // ?? で、値がない場合を扱う。
+//
+// 復習　問2、問3、02章Q02問1
 
 export function nameOrGuest() {}

@@ -7,3 +7,8 @@ test("問1 lengthOf", () => {
   expectTypeOf(lengthOf).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(lengthOf).returns.toEqualTypeOf<number>();
 });
+
+test("空白も1文字として数える", () => {
+  expect(lengthOf(" a  ")).toBe(4);
+  expect(lengthOf("\n日本")).toBe(3);
+});

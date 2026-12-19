@@ -4,3 +4,9 @@
 export function average2(a: number, b: number): number {
   return (a + b) / 2;
 }
+
+export function boundedAverage(a: number, b: number): number {
+  const x = Math.max(0, Math.min(a, 100));
+  const y = Math.max(0, Math.min(b, 100));
+  return Math.round(average2(x, y));
+}

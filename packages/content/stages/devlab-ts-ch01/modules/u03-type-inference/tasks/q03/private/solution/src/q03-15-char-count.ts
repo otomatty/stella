@@ -4,3 +4,8 @@
 export function charCount(text: string) {
   return text.length;
 }
+
+export function room(text: string, limit: number) {
+  const remaining = limit - charCount(text);
+  return remaining < 0 ? undefined : remaining;
+}

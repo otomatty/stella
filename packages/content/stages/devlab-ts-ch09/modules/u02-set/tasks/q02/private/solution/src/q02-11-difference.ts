@@ -7,3 +7,18 @@
 export function difference(a: Set<number>, b: Set<number>): Set<number> {
   return new Set([...a].filter((n) => !b.has(n)));
 }
+
+export function removedIds(
+  before: Set<number>,
+  after: Set<number>,
+  names: ReadonlyMap<number, string>,
+): string[] {
+  const out: string[] = [];
+  for (const id of difference(before, after)) {
+    const name = names.get(id);
+    if (name !== undefined) {
+      out.push(name);
+    }
+  }
+  return out;
+}

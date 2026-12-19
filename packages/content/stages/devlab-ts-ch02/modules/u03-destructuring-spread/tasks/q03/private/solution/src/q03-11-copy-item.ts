@@ -9,3 +9,8 @@ export type Item = { id: number; name: string; price: number; stock: number };
 export function copyItem(item: Item): Item {
   return { ...item };
 }
+
+export function duplicateItem(item: Item, id: number): Item {
+  const copy = copyItem(item);
+  return { ...copy, id, name: `${copy.name}（複製）`, stock: 0 };
+}

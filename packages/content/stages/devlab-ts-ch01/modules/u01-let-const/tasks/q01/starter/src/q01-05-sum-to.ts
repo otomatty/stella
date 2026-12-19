@@ -6,6 +6,7 @@
 //   sumTo(1) → 1
 //   sumTo(0) → 0
 // 条件: for 文でくり返す。合計は let の変数に入れて足していき、くり返し以外では const を使う。
+
 export function sumTo(n: number): number {
   // ここに書く
 }

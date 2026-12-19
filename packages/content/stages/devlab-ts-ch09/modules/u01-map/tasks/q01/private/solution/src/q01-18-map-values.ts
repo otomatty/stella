@@ -9,3 +9,12 @@ export function mapValues(
 ): Map<string, number> {
   return new Map([...scores].map(([key, value]): [string, number] => [key, fn(value)]));
 }
+
+export function adjust(
+  scores: Map<string, number>,
+  transform: (n: number) => number,
+  min: number,
+): Map<string, number> {
+  const mapped = mapValues(scores, transform);
+  return new Map([...mapped].filter(([, n]) => n >= min).sort((a, b) => b[1] - a[1]));
+}

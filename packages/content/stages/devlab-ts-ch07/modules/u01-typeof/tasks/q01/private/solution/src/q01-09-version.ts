@@ -5,3 +5,7 @@
 export const VERSION = "1.2.3";
 
 export type Version = typeof VERSION;
+
+export function isVersion(text: string): text is Version {
+  return text === VERSION;
+}

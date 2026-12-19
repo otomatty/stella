@@ -11,3 +11,16 @@ export function totalStock(products: readonly Product[], key: "price" | "stock")
   }
   return total;
 }
+
+export type NumericKey = "price" | "stock";
+export function stockReport(
+  products: readonly Product[],
+  key: NumericKey,
+  fields: readonly (keyof Product)[],
+  labels: Record<keyof Product, string>,
+  accept: (product: Product) => boolean,
+): { total: number; rows: string[] } {
+  const items = products.filter((p) => accept(p)).sort((a, b) => b[key] - a[key]);
+  const rows = items.map((p) => fields.map((k) => `${labels[k]}=${p[k]}`).join(", "));
+  return { total: totalStock(items, key), rows };
+}

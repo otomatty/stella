@@ -8,3 +8,9 @@ test("問12 formatBytes", () => {
   expectTypeOf(formatBytes).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(formatBytes).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(formatBytes(1023)).toBe("1023 B");
+  expect(formatBytes(1024)).toBe("1.0 KB");
+  expect(formatBytes(1048576)).toBe("1.0 MB");
+});

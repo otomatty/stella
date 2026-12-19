@@ -8,3 +8,20 @@ export function logDone(promise: Promise<number>, log: string[]): Promise<number
     log.push("done");
   });
 }
+
+export function checkedDouble(p: Promise<number>, log: string[]): Promise<number> {
+  return logDone(
+    p
+      .then((n) => {
+        if (n < 0) {
+          throw new Error("負の値");
+        }
+        return n * 2;
+      })
+      .catch((error: unknown) => {
+        log.push("失敗");
+        throw error;
+      }),
+    log,
+  );
+}

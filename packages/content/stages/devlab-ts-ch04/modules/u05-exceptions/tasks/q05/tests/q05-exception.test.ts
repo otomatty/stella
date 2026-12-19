@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { errorMessage, parseAge, parseAges, safeParseAge } from "../src/q05-exception";
+import { errorMessage, parseAge, parseAges, safeParseAge, fareReport } from "../src/q05-exception";
 
 describe("parseAge", () => {
   test("年齢を数値にする", () => {
@@ -61,4 +61,16 @@ describe("parseAges", () => {
     expectTypeOf(parseAges).parameters.toEqualTypeOf<[readonly string[]]>();
     expectTypeOf(parseAges).returns.toEqualTypeOf<{ ages: number[]; errors: string[] }>();
   });
+});
+
+test("fareReport の確認", () => {
+  expect(fareReport(["0", "x", "12", "13", "151"], true)).toStrictEqual({
+    total: 180,
+    errors: ["年齢として読めません: x", "年齢として読めません: 151"],
+  });
+  expect(fareReport(["5", "6", "12", "13"], false)).toStrictEqual({ total: 480, errors: [] });
+  expect(fareReport([], true)).toStrictEqual({ total: 0, errors: [] });
+  expectTypeOf(fareReport).toEqualTypeOf<
+    (inputs: readonly string[], weekend: boolean) => { total: number; errors: string[] }
+  >();
 });

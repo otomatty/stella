@@ -1,5 +1,14 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type Box, box, first, last, pair, repeat, unbox } from "../src/q06-type-variables";
+import {
+  type Box,
+  box,
+  first,
+  last,
+  pair,
+  repeat,
+  unbox,
+  edgeBoxes,
+} from "../src/q06-type-variables";
 
 const numbers: number[] = [3, 1, 2];
 const words: string[] = ["a", "b"];
@@ -61,4 +70,54 @@ describe("Box", () => {
     const b: Box<number> = { value: 1 };
     expectTypeOf(unbox(b)).toEqualTypeOf<number>();
   });
+});
+
+test("edgeBoxes の確認", () => {
+  const result = edgeBoxes([1, 2], ["x", "y"], 2);
+  expect(result).toStrictEqual([{ value: [1, "y"] }, { value: [1, "y"] }]);
+  expect(result[0]).not.toBe(result[1]);
+  expect(edgeBoxes([], ["y"], 1)).toStrictEqual([]);
+  expect(edgeBoxes([undefined], [false], 1)).toStrictEqual([{ value: [undefined, false] }]);
+  expect(edgeBoxes(["x"], [true], 0)).toStrictEqual([]);
+});
+
+test("異なる型でも引数と戻り値の対応を保つ", () => {
+  expectTypeOf(first).toEqualTypeOf<<T>(items: readonly T[]) => T | undefined>();
+  expectTypeOf(first<number>).returns.toEqualTypeOf<number | undefined>();
+  expectTypeOf(first<{ id: number; active: boolean }>).returns.toEqualTypeOf<
+    { id: number; active: boolean } | undefined
+  >();
+  expectTypeOf(last).toEqualTypeOf<<T>(items: readonly T[]) => T | undefined>();
+  expectTypeOf(last<number>).returns.toEqualTypeOf<number | undefined>();
+  expectTypeOf(last<{ id: number; active: boolean }>).returns.toEqualTypeOf<
+    { id: number; active: boolean } | undefined
+  >();
+  expectTypeOf(repeat).toEqualTypeOf<<T>(value: T, times: number) => T[]>();
+  expectTypeOf(repeat<number>).returns.toEqualTypeOf<number[]>();
+  expectTypeOf(repeat<{ id: number; active: boolean }>).returns.toEqualTypeOf<
+    { id: number; active: boolean }[]
+  >();
+  expectTypeOf(pair).toEqualTypeOf<<A, B>(a: A, b: B) => [A, B]>();
+  expectTypeOf(pair<number, string>).returns.toEqualTypeOf<[number, string]>();
+  expectTypeOf(pair<{ id: number; active: boolean }, boolean>).returns.toEqualTypeOf<
+    [{ id: number; active: boolean }, boolean]
+  >();
+  expectTypeOf(box).toEqualTypeOf<<T>(value: T) => Box<T>>();
+  expectTypeOf(box<number>).returns.toEqualTypeOf<Box<number>>();
+  expectTypeOf(box<{ id: number; active: boolean }>).returns.toEqualTypeOf<
+    Box<{ id: number; active: boolean }>
+  >();
+  expectTypeOf(unbox).toEqualTypeOf<<T>(box: Box<T>) => T>();
+  expectTypeOf(unbox<number>).returns.toEqualTypeOf<number>();
+  expectTypeOf(unbox<{ id: number; active: boolean }>).returns.toEqualTypeOf<{
+    id: number;
+    active: boolean;
+  }>();
+  expectTypeOf(edgeBoxes).toEqualTypeOf<
+    <A, B>(items: readonly A[], labels: readonly B[], copies: number) => Box<[A, B]>[]
+  >();
+  expectTypeOf(edgeBoxes<number, string>).returns.toEqualTypeOf<Box<[number, string]>[]>();
+  expectTypeOf(edgeBoxes<{ id: number; active: boolean }, boolean>).returns.toEqualTypeOf<
+    Box<[{ id: number; active: boolean }, boolean]>[]
+  >();
 });

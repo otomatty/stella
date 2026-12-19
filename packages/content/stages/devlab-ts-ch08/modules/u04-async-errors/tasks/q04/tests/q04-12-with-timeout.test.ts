@@ -1,4 +1,6 @@
 // このファイルは書き換えないでください
+import source from "../src/q04-12-with-timeout.ts?raw";
+import { declaration } from "./syntax";
 import { afterEach, expect, expectTypeOf, test, vi } from "vitest";
 import { wait, withTimeout, type Task } from "../src/q04-12-with-timeout";
 afterEach(() => {
@@ -24,4 +26,17 @@ test("問12 withTimeout", async () => {
   await check;
   expectTypeOf(withTimeout).parameters.toEqualTypeOf<[Task, number]>();
   expectTypeOf(withTimeout).returns.toEqualTypeOf<Promise<number>>();
+});
+
+test("境界と組み合わせ", async () => {
+  vi.useFakeTimers();
+  await expect(withTimeout(() => Promise.resolve(0), 100)).resolves.toBe(0);
+  await expect(withTimeout(() => Promise.reject(new Error("先に失敗")), 100)).rejects.toThrow(
+    "先に失敗",
+  );
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+test("非同期の実行と例外処理", () => {
+  expect(declaration(source, "withTimeout").async).toBe(true);
 });

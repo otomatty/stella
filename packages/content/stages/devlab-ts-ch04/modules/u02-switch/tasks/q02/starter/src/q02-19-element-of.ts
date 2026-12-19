@@ -3,4 +3,13 @@
 // 引数と戻り値に型注釈を付けます。
 // switch 文で分けます。
 // 同じ処理になる case は続けて並べます。
+//
+// 追加する関数も同じファイルから export します。
+// elementVote(signs: readonly ("牡羊" | "獅子" | "射手" | "牡牛" | "乙女" | "山羊")[]): "火" | "地" | "同数"
+// 各星座を elementOf で分類し、多い方を返します。空の一覧も同数です。
+// 例　elementVote(["牡羊","獅子","乙女"]) → "火"
+// elementOf は function で宣言し、引数を switch で2つ以上の case に分けてください。
+//
+// 復習　問7、問16、問17、03章Q07問19、04章Q01問11
+
 export function elementOf() {}

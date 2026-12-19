@@ -13,3 +13,11 @@ export function dim(light: Light, amount: number): Light {
   const brightness = light.brightness - amount;
   return brightness <= 0 ? { state: "off" } : { state: "on", brightness };
 }
+
+export function dimBy(light: Light, amounts: readonly number[]): Light {
+  let current = light;
+  for (const amount of amounts) {
+    current = dim(current, amount);
+  }
+  return current;
+}

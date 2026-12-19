@@ -7,3 +7,7 @@ test("問6 isDefinedNumber", () => {
   expectTypeOf(isDefinedNumber).parameters.toEqualTypeOf<[number | undefined]>();
   expectTypeOf(isDefinedNumber).guards.toEqualTypeOf<number>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(isDefinedNumber(NaN)).toBe(true);
+});

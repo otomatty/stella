@@ -11,10 +11,24 @@ export function orderTotal(
   let total = 0;
   for (const [item, quantity] of Object.entries(order)) {
     const price = prices[item];
-    if (price === undefined) {
+    if (!Object.hasOwn(prices, item) || price === undefined) {
       throw new Error(`${item} の価格がありません`);
     }
     total += price * quantity;
   }
   return total;
+}
+
+export function combinedTotal(
+  prices: { [item: string]: number },
+  orders: readonly { [item: string]: number }[],
+): number {
+  let merged: { [item: string]: number } = {};
+  for (const order of orders) {
+    for (const [name, qty] of Object.entries(order)) {
+      const prev = Object.hasOwn(merged, name) ? (merged[name] ?? 0) : 0;
+      merged = { ...merged, [name]: prev + qty };
+    }
+  }
+  return orderTotal(prices, merged);
 }

@@ -39,3 +39,23 @@ export function describeShape(shape: Shape): string {
       return `三角形（底辺 ${shape.base}・高さ ${shape.height}）`;
   }
 }
+
+export function largestShape(
+  shapes: readonly (Shape | null)[],
+  minimum: number,
+): { label: string; area: number } | null {
+  let best: Shape | null = null;
+  let greatest = -Infinity;
+  for (const shape of shapes) {
+    if (shape !== null) {
+      const size = area(shape);
+      if (size >= minimum && size > greatest) {
+        greatest = size;
+        best = shape;
+      }
+    }
+  }
+  return best === null
+    ? null
+    : { label: describeShape(best), area: Math.round(greatest * 10) / 10 };
+}

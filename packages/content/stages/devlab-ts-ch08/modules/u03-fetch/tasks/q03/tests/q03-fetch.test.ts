@@ -1,3 +1,5 @@
+import source from "../src/q03-fetch.ts?raw";
+import { declaration, nodes } from "./syntax";
 import { afterEach, beforeEach, describe, expect, expectTypeOf, test, vi } from "vitest";
 import {
   type NewPost,
@@ -8,6 +10,7 @@ import {
   getUser,
   isUser,
   searchUsers,
+  publishFor,
 } from "../src/q03-fetch";
 
 // 本物の通信をしないように、fetch を差し替える
@@ -128,4 +131,39 @@ describe("createPost", () => {
     expectTypeOf(createPost).parameters.toEqualTypeOf<[NewPost]>();
     expectTypeOf(createPost).returns.toEqualTypeOf<Promise<number>>();
   });
+});
+
+test("publishFor の確認", async () => {
+  expectTypeOf(publishFor).toEqualTypeOf<
+    (keyword: string, title: string) => Promise<{ created: number[]; failedUsers: number[] }>
+  >();
+  respond([
+    { id: 2, name: "A" },
+    { id: 3, name: "B" },
+    { id: 2, name: "C" },
+    { id: 4, name: "D" },
+  ]);
+  respond({ id: 7 }, 201);
+  respond({}, 403);
+  respond({ id: 8 }, 201);
+  await expect(publishFor("a&b", "連絡")).resolves.toStrictEqual({
+    created: [7, 8],
+    failedUsers: [3],
+  });
+  expect(fetchMock.mock.calls[0]?.[0]).toBe(`${API_URL}/users?q=a%26b`);
+  expect(fetchMock.mock.calls[2]?.[1]?.body).toBe(JSON.stringify({ userId: 3, title: "連絡" }));
+  respond([], 503);
+  await expect(publishFor("a", "x")).rejects.toThrow("HTTP 503");
+  respond([]);
+  await expect(publishFor("a", "")).resolves.toStrictEqual({ created: [], failedUsers: [] });
+  expect(fetchMock).toHaveBeenCalledTimes(6);
+});
+
+test("非同期関数の宣言と待機", () => {
+  for (const name of ["getJson", "getUser", "searchUsers", "createPost"]) {
+    const fn = declaration(source, name);
+    expect(fn.async, name).toBe(true);
+    expect(fn.returnType, name).toBeDefined();
+    expect(nodes(fn.body, "AwaitExpression").length, name).toBeGreaterThan(0);
+  }
 });

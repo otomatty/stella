@@ -7,3 +7,8 @@ test("問9 formatTime", () => {
   expectTypeOf(formatTime).parameters.toEqualTypeOf<[Date]>();
   expectTypeOf(formatTime).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(formatTime(new Date(2026, 0, 1, 0, 0))).toBe("00:00");
+  expect(formatTime(new Date(2026, 0, 2, 23, 5))).toBe("23:05");
+});

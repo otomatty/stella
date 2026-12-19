@@ -8,3 +8,8 @@ test("問7 signText", () => {
   expectTypeOf(signText).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(signText).returns.toEqualTypeOf<"正" | "負" | "ゼロ">();
 });
+
+test("絶対値が1未満の場合", () => {
+  expect(signText(0.5)).toBe("正");
+  expect(signText(-0.5)).toBe("負");
+});

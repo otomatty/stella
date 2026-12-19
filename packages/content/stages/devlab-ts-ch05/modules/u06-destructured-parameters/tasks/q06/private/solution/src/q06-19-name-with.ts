@@ -9,3 +9,18 @@ export function nameWith(
 ): string {
   return `${last}${separator}${first}`;
 }
+
+export function memberCard({
+  first,
+  last,
+  separator = " ",
+  role,
+}: {
+  first: string;
+  last: string;
+  separator?: string;
+  role?: string;
+}): string {
+  const name = nameWith({ first: first.trim(), last: last.trim() }, separator);
+  return role === undefined ? name : `[${role}] ${name}`;
+}

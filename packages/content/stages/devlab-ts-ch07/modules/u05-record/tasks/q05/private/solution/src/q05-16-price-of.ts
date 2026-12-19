@@ -7,3 +7,12 @@ export type Category = "food" | "drink" | "other";
 export function priceOf(prices: Record<Category, number>, category: Category): number {
   return prices[category];
 }
+
+export function priceLines(
+  prices: Record<Category, number>,
+  orders: readonly { category: Category; count: number }[],
+): { category: Category; subtotal: number }[] {
+  return orders
+    .filter((x) => x.count !== 0)
+    .map((x) => ({ category: x.category, subtotal: priceOf(prices, x.category) * x.count }));
+}

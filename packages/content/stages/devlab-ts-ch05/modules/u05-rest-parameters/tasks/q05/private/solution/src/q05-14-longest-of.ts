@@ -12,3 +12,8 @@ export function longestOf(...words: string[]): string {
   }
   return longest;
 }
+
+export function longestPreview(max = 5, ...words: string[]): string {
+  const text = longestOf(...words.map((word) => word.trim()));
+  return text.length > max ? `${text.slice(0, max)}…` : text;
+}

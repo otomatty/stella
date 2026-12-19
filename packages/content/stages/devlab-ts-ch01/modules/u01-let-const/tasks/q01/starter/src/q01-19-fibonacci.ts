@@ -7,6 +7,14 @@
 //   fibonacci(1) → 1
 //   fibonacci(2) → 1
 // 条件: 前の 2 つの値を let の変数に覚えておき、くり返しで更新していく。
+//
+// 追加する関数も同じファイルから export します。
+// export function evenFibSum(n: number): number { }
+// 0番目から n 番目までに現れる偶数の項だけを足します。n は0〜20の整数。fibonacci を使い、合計を let で覚えます。
+// 例　evenFibSum(6) → 10
+//
+// 復習　問5、問12、問17
+
 export function fibonacci(n: number): number {
   // ここに書く
 }

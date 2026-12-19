@@ -15,7 +15,7 @@
 //    例: formatPrice(1000) → "1,000円"、formatPrice(1000, "円", true) → "1,100円"
 
 export function paginate(items: readonly string[], page = 1, perPage = 10): string[] {
-  if (page < 1) {
+  if (page < 1 || !Number.isInteger(page) || perPage < 1 || !Number.isInteger(perPage)) {
     throw new Error("page は1以上にしてください");
   }
   const start = (page - 1) * perPage;
@@ -29,4 +29,9 @@ export function repeatText(text: string, times = 2, separator = ""): string {
 export function formatPrice(price: number, currency = "円", withTax = false): string {
   const amount = withTax ? Math.floor((price * 110) / 100) : price;
   return `${amount.toLocaleString("ja-JP")}${currency}`;
+}
+
+export function pricePage(prices: readonly number[], page = 1, perPage = 10, tax = false): string {
+  const items = prices.map((price) => formatPrice(price, "円", tax));
+  return paginate(items, page, perPage).join(repeatText("-", 3));
 }

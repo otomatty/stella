@@ -7,3 +7,10 @@ export function minValue(numbers: readonly number[]): number {
   }
   return Math.min(...numbers);
 }
+
+export function spreadOf(numbers: readonly number[]): number {
+  if (numbers.length === 0) {
+    return 0;
+  }
+  return Math.max(...numbers) - minValue(numbers);
+}

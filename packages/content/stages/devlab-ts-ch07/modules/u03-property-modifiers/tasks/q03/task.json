@@ -41,7 +41,10 @@
           "description": "すべてのプロパティを必須にする Required を使います"
         }
       ],
-      "after": "3-1-2"
+      "after": "3-1-2",
+      "refs": [
+        "1-1-1"
+      ]
     },
     {
       "id": "q03-03-readonly-options",
@@ -53,7 +56,10 @@
           "description": "すべてのプロパティを読み取り専用にする Readonly を使います"
         }
       ],
-      "after": "3-1-3"
+      "after": "3-1-3",
+      "refs": [
+        "1-1-1"
+      ]
     },
     {
       "id": "q03-04-readonly-profile",
@@ -65,92 +71,158 @@
           "description": "すべてのプロパティを読み取り専用にする Readonly を使います"
         }
       ],
-      "after": "3-1-3"
+      "after": "3-1-3",
+      "refs": [
+        "1-1-1"
+      ]
     },
     {
       "id": "q03-05-with-defaults",
       "title": "一部だけ指定した Partial<Options> を受け取り、足りないところを DEFAULT_OPTIONS で補った Options を返す",
-      "after": "3-1-1"
+      "after": "3-1-3",
+      "refs": [
+        "1-2-2"
+      ]
     },
     {
       "id": "q03-06-patch-options",
       "title": "options を patchで上書きした、新しい Options を返す",
-      "after": "3-1-1"
+      "after": "3-1-3",
+      "refs": [
+        "1-2-2"
+      ]
     },
     {
       "id": "q03-07-complete-profile",
       "title": "Profile の足りないところを、email は \"\"、age は 0 で補って Required<Profile> を返す",
-      "after": "3-1-2"
+      "after": "3-1-3",
+      "refs": [
+        "1-2-2"
+      ]
     },
     {
       "id": "q03-08-freeze-options",
       "title": "options のコピーを Object.freeze して、Readonly<Options> として返す",
-      "after": "3-1-4"
+      "after": "3-1-4",
+      "refs": [
+        "1-2-2"
+      ]
     },
     {
       "id": "q03-09-is-complete",
       "title": "email と age の両方があれば true",
-      "after": "3-2-2"
+      "after": "3-2-2",
+      "refs": [
+        "devlab-ts-ch05:9-1-3",
+        "1-2-2"
+      ]
     },
     {
       "id": "q03-10-count-set",
       "title": "Partial<Options> のうち、値が入っているプロパティの数を返す",
-      "after": "3-2-1"
+      "after": "3-2-2",
+      "refs": [
+        "2-2-3"
+      ]
     },
     {
       "id": "q03-11-merge-patches",
       "title": "いくつかの Partial<Options> を、前から順に重ねた Partial<Options> を返す",
-      "after": "3-2-1"
+      "after": "3-2-2",
+      "refs": [
+        "devlab-ts-ch05:5-2-3",
+        "1-2-2"
+      ]
     },
     {
       "id": "q03-12-update-email",
       "title": "Readonly<Profile> を受け取り、email だけを変えた新しい Readonly<Profile> を返す",
-      "after": "3-1-3"
+      "after": "3-2-2",
+      "refs": [
+        "1-2-2",
+        "2-2-2"
+      ]
     },
     {
       "id": "q03-13-require-email",
       "title": "email を返す",
-      "after": "3-1-2"
+      "after": "3-2-2",
+      "refs": [
+        "devlab-ts-ch04:5-2-1",
+        "devlab-ts-ch06:4-2-3",
+        "1-2-2"
+      ]
     },
     {
       "id": "q03-14-diff-options",
       "title": "a と b で値が違うプロパティだけを、b の値で持つ Partial<Options> を返す",
-      "after": "3-2-1"
+      "after": "3-2-2",
+      "refs": [
+        "2-2-2"
+      ]
     },
     {
       "id": "q03-15-toggle-bold",
       "title": "Readonly<Options> を受け取り、bold を反転した新しい Options を返す",
-      "after": "3-1-3"
+      "after": "3-2-2",
+      "refs": [
+        "1-2-2",
+        "2-2-2"
+      ]
     },
     {
       "id": "q03-16-size-or",
       "title": "Partial<Options> の size を返す",
-      "after": "3-1-1"
+      "after": "3-2-2",
+      "refs": [
+        "1-2-2",
+        "2-2-2"
+      ]
     },
     {
       "id": "q03-17-describe-options",
       "title": "Readonly<Options> を \"12px black\" の形にする",
-      "after": "3-1-3"
+      "after": "3-2-2",
+      "refs": [
+        "1-2-2",
+        "2-3-1"
+      ]
     },
     {
       "id": "q03-18-fill-profile",
       "title": "profile の足りないところを defaultsで補った Required<Profile> を返す",
-      "after": "3-1-2"
+      "after": "3-2-2",
+      "refs": [
+        "1-2-2",
+        "2-2-3"
+      ]
     },
     {
       "id": "q03-19-empty-patch",
       "title": "何も指定していない Partial<Options>を返す",
-      "after": "3-2-1"
+      "after": "3-2-2",
+      "refs": [
+        "1-2-2",
+        "2-3-1"
+      ]
     },
     {
       "id": "q03-20-reset-keys",
-      "title": "options の、keys に並べたプロパティだけを DEFAULT_OPTIONS の値に戻した新しい Options を返す",
-      "after": "3-2-3"
+      "title": "設定の更新と初期化を適用し、変更項目を返す",
+      "after": "3-2-3",
+      "refs": [
+        "1-1-1",
+        "2-1-1"
+      ]
     },
     {
       "id": "q03-partial-required-readonly",
       "title": "Partial・Required・Readonly（応用問題）",
-      "after": "3-2-3"
+      "after": "3-2-3",
+      "refs": [
+        "1-2-2",
+        "2-2-2"
+      ]
     }
   ],
   "submit": {

@@ -11,3 +11,11 @@ export function discountRate(total: number): number {
   }
   return 0;
 }
+
+export function bill(total: number, member: boolean): number {
+  if (!member) {
+    return total;
+  }
+  const discount = Math.floor(total * discountRate(total));
+  return total - discount;
+}

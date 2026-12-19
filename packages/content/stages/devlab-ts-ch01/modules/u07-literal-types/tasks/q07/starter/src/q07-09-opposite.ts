@@ -6,4 +6,7 @@
 //   opposite("east") → "west"
 //   opposite("west") → "east"
 // 条件: 引数も戻り値も、4 つの方角のリテラル型を | でつないだ型注釈にする。string とは書かない。
+//
+// 復習　問5、問8、01章Q03問8
+
 export function opposite() {}

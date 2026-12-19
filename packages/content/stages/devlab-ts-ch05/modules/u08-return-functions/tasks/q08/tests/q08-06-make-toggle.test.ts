@@ -8,3 +8,9 @@ test("問6 makeToggle", () => {
   expectTypeOf(makeToggle).parameters.toEqualTypeOf<[boolean]>();
   expectTypeOf(makeToggle).returns.toEqualTypeOf<() => boolean>();
 });
+
+test("境界と組み合わせ", () => {
+  const a = makeToggle(false);
+  const b = makeToggle(true);
+  expect([a(), b(), a(), a(), b()]).toStrictEqual([true, false, false, true, true]);
+});

@@ -58,6 +58,7 @@ const passed = (status: string | null) => status === "passed" || status === "ai-
 interface ProblemRow {
   problemId: string;
   contentHash: string;
+  creditHash: string | null;
   source: "tests" | "manual";
   firstPassedAt: number;
   path?: string;
@@ -119,7 +120,7 @@ function problemCodeBytes(needed: SQL) {
 }
 
 function problemResultMetadata(candidates: SQL) {
-  return sql`select b.user_id,b.task_id,b.problemId,b.contentHash,b.source,b.firstPassedAt,
+  return sql`select b.user_id,b.task_id,b.problemId,b.contentHash,b.creditHash,b.source,b.firstPassedAt,
       b.dependenciesJson,b.currentDependenciesJson,b.codeBytes,
       case when b.codeBytes is not null then b.resultRowId end resultRowId,
       case when b.codeBytes is not null then b.resultUpdatedAt end resultUpdatedAt,
@@ -182,10 +183,10 @@ async function loadProblemImports(db: Db, rows: Iterable<ScopedProblemRow>) {
 }
 
 const liveProblemCandidate = sql`r.user_id,r.task_id,r.problem_id problemId,r.content_hash contentHash,
-  r.source,r.first_passed_at firstPassedAt,0 sequence,null dependenciesJson,
+  r.credit_hash creditHash,r.source,r.first_passed_at firstPassedAt,0 sequence,null dependenciesJson,
   case when r.content_hash=t.content_hash then r.problem_dependencies end currentDependenciesJson,
   r.rowid resultRowId,r.updated_at resultUpdatedAt,r.sha256 resultSha256,
-  ${problemCodeBytes(sql`r.source='tests' and r.content_hash<>t.content_hash and coalesce(tp.status,'') not in ('passed','ai-passed')`)} codeBytes`;
+  ${problemCodeBytes(sql`r.source='tests' and r.credit_hash is null and r.content_hash<>t.content_hash and coalesce(tp.status,'') not in ('passed','ai-passed')`)} codeBytes`;
 
 type GroupProgressQuery = { stage?: string; at?: string; cursor?: string };
 
@@ -322,7 +323,7 @@ export async function readGroupProgress(
             join tasks t on t.id=r.task_id join sections u on u.id=t.section_id join (${scope}) s on s.id=u.stage_id
             left join task_progress tp on tp.user_id=r.user_id and tp.task_id=r.task_id
             where t.active=1 and t.variant_of is null and coalesce(r.style_status, '') not in ('pending', 'fix')`
-          : sql`select h.user_id,h.task_id,h.problemId,h.contentHash,h.source,h.firstPassedAt,h.sequence,
+          : sql`select h.user_id,h.task_id,h.problemId,h.contentHash,null creditHash,h.source,h.firstPassedAt,h.sequence,
               h.dependenciesJson,null currentDependenciesJson,r.rowid resultRowId,
               r.updated_at resultUpdatedAt,r.sha256 resultSha256,
               ${problemCodeBytes(sql`r.rowid is not null`)} codeBytes
@@ -518,13 +519,13 @@ export async function readIntegrationEvents(db: Db, groupId: string, after?: str
         where coalesce(r.style_status, '') not in ('pending', 'fix')`)}
     )
     select 1 event_row,page.*,t.definition,t.content_hash,tp.status,
-      null problemId,null contentHash,null firstPassedAt,null dependenciesJson,null currentDependenciesJson,
+      null problemId,null contentHash,null creditHash,null firstPassedAt,null dependenciesJson,null currentDependenciesJson,
       null codeBytes,null resultRowId,null resultUpdatedAt,null resultSha256
     from page left join tasks t on t.id=page.task_id
       left join task_progress tp on tp.user_id=page.user_id and tp.task_id=page.task_id
     union all
     select 0,null,null,null,null,user_id,null,null,task_id,source,null,null,null,null,null,null,
-      problemId,contentHash,firstPassedAt,dependenciesJson,currentDependenciesJson,
+      problemId,contentHash,creditHash,firstPassedAt,dependenciesJson,currentDependenciesJson,
       codeBytes,resultRowId,resultUpdatedAt,resultSha256
     from problem_rows
     order by seq`);

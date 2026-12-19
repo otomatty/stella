@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type Book, addItem, removeAt, sortByPrice } from "../src/q05-non-destructive";
+import { type Book, addItem, removeAt, sortByPrice, replaceBook } from "../src/q05-non-destructive";
 
 const shelf = (): Book[] => [
   { title: "TypeScript入門", price: 2800 },
@@ -67,4 +67,48 @@ describe("sortByPrice", () => {
     expectTypeOf(sortByPrice).parameters.toEqualTypeOf<[readonly Book[]]>();
     expectTypeOf(sortByPrice).returns.toEqualTypeOf<Book[]>();
   });
+});
+
+test("replaceBook の確認", () => {
+  expect(
+    replaceBook(
+      Object.freeze([
+        { title: "a", price: 100 },
+        { title: "b", price: 30 },
+        { title: "c", price: 80 },
+      ]),
+      0,
+      { title: "d", price: 30 },
+      { maxPrice: 30 },
+    ),
+  ).toStrictEqual([
+    { title: "b", price: 30 },
+    { title: "d", price: 30 },
+  ]);
+  expect(
+    replaceBook([{ title: "a", price: 1 }], 0, { title: "b", price: 50 }, { maxPrice: 0 }),
+  ).toStrictEqual([]);
+  expect(
+    replaceBook(
+      [
+        { title: "a", price: 30 },
+        { title: "b", price: 10 },
+      ],
+      1,
+      { title: "d", price: 2 },
+      {},
+    ),
+  ).toStrictEqual([
+    { title: "d", price: 2 },
+    { title: "a", price: 30 },
+  ]);
+  expect(() => replaceBook([], 0, { title: "z", price: 10 }, {})).toThrow(Error);
+  expectTypeOf(replaceBook).toEqualTypeOf<
+    (
+      books: readonly Book[],
+      index: number,
+      replacement: Book,
+      options: { maxPrice?: number },
+    ) => Book[]
+  >();
 });

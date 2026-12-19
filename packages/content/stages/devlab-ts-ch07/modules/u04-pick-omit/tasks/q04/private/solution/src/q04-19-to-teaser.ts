@@ -13,6 +13,22 @@ export type Article = {
 export type Teaser = Pick<Article, "title"> & { excerpt: string };
 
 export function toTeaser(article: Article): Teaser {
-  const excerpt = article.body.length > 10 ? `${article.body.slice(0, 10)}…` : article.body;
+  const excerpt =
+    Array.from(article.body).length > 10
+      ? `${Array.from(article.body).slice(0, 10).join("")}…`
+      : article.body;
   return { title: article.title, excerpt };
+}
+
+export function teasers(
+  articles: readonly Article[],
+  accept: (summary: Pick<Article, "id" | "title">) => boolean,
+): (Teaser & Pick<Article, "id">)[] {
+  const out: (Teaser & Pick<Article, "id">)[] = [];
+  for (const a of articles) {
+    if (accept({ id: a.id, title: a.title })) {
+      out.push({ ...toTeaser(a), id: a.id });
+    }
+  }
+  return out;
 }

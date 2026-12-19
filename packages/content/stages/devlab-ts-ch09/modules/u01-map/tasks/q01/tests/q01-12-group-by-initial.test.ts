@@ -8,3 +8,12 @@ test("問12 groupByInitial", () => {
   ]);
   expectTypeOf(groupByInitial).returns.toEqualTypeOf<Map<string, string[]>>();
 });
+
+test("境界と組み合わせ", () => {
+  expect([...groupByInitial(["🌸a", "", "🌼", "🌸b"])]).toStrictEqual([
+    ["🌸", ["🌸a", "🌸b"]],
+    ["", [""]],
+    ["🌼", ["🌼"]],
+  ]);
+  expect(groupByInitial([]).size).toBe(0);
+});

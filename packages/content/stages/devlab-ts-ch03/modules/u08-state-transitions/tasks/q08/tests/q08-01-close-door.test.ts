@@ -7,3 +7,10 @@ test("問1 closeDoor", () => {
   expectTypeOf(closeDoor).parameters.toEqualTypeOf<[Door]>();
   expectTypeOf(closeDoor).returns.toEqualTypeOf<Door>();
 });
+
+test("状態を変更する場合と元のオブジェクトを返す場合", () => {
+  const before = Object.freeze({ state: "open" });
+  const unchanged = Object.freeze({ state: "locked", key: "A" });
+  expect(closeDoor(unchanged)).toBe(unchanged);
+  expect(closeDoor(before)).toStrictEqual({ state: "closed" });
+});

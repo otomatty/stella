@@ -7,3 +7,10 @@ test("問6 addIfNumbers", () => {
   expectTypeOf(addIfNumbers).parameters.toEqualTypeOf<[unknown, unknown]>();
   expectTypeOf(addIfNumbers).returns.toEqualTypeOf<number | null>();
 });
+
+test("片方だけが数のときは加算しない", () => {
+  expect(addIfNumbers(0, 0)).toBe(0);
+  expect(addIfNumbers(1, "2")).toBe(null);
+  expect(addIfNumbers(null, 3)).toBe(null);
+  expect(addIfNumbers(NaN, 1)).toBe(NaN);
+});

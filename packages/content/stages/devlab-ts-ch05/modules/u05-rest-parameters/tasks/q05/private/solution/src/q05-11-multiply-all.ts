@@ -10,3 +10,7 @@ export function multiplyAll(...numbers: number[]): number {
   }
   return result;
 }
+
+export function productWithin(max: number, ...factors: number[]): number {
+  return Math.min(max, multiplyAll(...factors));
+}

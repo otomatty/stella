@@ -21,7 +21,10 @@ export function getUser(id: number): Promise<User> {
     : Promise.resolve(user);
 }
 
-export async function namesOf(ids: readonly number[]): Promise<string[]> {
-  const users = await Promise.all(ids.map((id) => getUser(id)));
+export async function namesOf(
+  ids: readonly number[],
+  load: typeof getUser = getUser,
+): Promise<string[]> {
+  const users = await Promise.all(ids.map((id) => load(id)));
   return users.map((u) => u.name);
 }

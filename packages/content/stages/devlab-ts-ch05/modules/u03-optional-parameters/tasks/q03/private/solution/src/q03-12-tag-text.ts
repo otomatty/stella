@@ -6,3 +6,14 @@
 export function tagText(name: string, color?: string): string {
   return color === undefined ? `<${name}>` : `<${name}:${color}>`;
 }
+
+export function tagLine(names: readonly string[], color?: string): string {
+  const tags: string[] = [];
+  for (const name of names) {
+    const clean = name.trim();
+    if (clean !== "") {
+      tags.push(tagText(clean, color));
+    }
+  }
+  return tags.join(" ");
+}

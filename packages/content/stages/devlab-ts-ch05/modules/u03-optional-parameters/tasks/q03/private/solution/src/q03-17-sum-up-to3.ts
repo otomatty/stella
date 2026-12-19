@@ -6,3 +6,9 @@
 export function sumUpTo3(a: number, b?: number, c?: number): number {
   return a + (b ?? 0) + (c ?? 0);
 }
+
+export function meanUpTo3(a: number, b?: number, c?: number): number | null {
+  const count = 1 + (b === undefined ? 0 : 1) + (c === undefined ? 0 : 1);
+  const total = sumUpTo3(a, b, c);
+  return Number.isFinite(total) ? total / count : null;
+}

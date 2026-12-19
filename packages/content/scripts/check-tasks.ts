@@ -18,6 +18,7 @@ import {
   taskCheckCacheInput,
   taskCheckCacheKey,
 } from "./lib/task-check-cache.js";
+import { chapterPractice, courseProgressionIssues } from "./lib/devlab-progression.js";
 import { taskCheckChangedStages } from "./lib/task-check-changed.js";
 import { DependencyPool, runTaskChecks, taskCheckConcurrency } from "./lib/task-check-pool.js";
 import { BUN_RESOURCES_DIR, mutantsFail, solutionPasses } from "./lib/task-run-check.js";
@@ -78,6 +79,10 @@ function changedStages(): Set<string> | undefined {
 const changedStageIds = changed ? changedStages() : undefined;
 
 const { tasks, codingRules } = buildContentManifest();
+// 前のQの変更も後続に影響する。実行結果のキャッシュや --changed より先に全章を突き合わせる。
+const progression = courseProgressionIssues(chapterPractice(tasks));
+if (progression.length)
+  throw new Error(["開発ラボGの演習を見直してください", ...progression].join("\n"));
 // コーディング規則の正本 (07 §6.4.1)。課題が指す規則の存在・範囲・導入済みかは
 // buildContentManifest が確かめる。正本そのものが無いことはここで止める。
 if (!codingRules.some((rule) => rule.scope === "common"))

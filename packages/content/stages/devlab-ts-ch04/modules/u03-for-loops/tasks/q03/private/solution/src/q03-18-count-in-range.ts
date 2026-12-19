@@ -11,3 +11,16 @@ export function countInRange(numbers: readonly number[], min: number, max: numbe
   }
   return count;
 }
+
+export function histogram(
+  values: readonly number[],
+  ranges: readonly [number, number][],
+): number[] {
+  const out: number[] = [];
+  for (const [a, b] of ranges) {
+    const min = a <= b ? a : b;
+    const max = a <= b ? b : a;
+    out.push(countInRange(values, min, max));
+  }
+  return out;
+}

@@ -6,3 +6,7 @@
 export const isMultipleOf7 = function (n: number): boolean {
   return n % 7 === 0;
 };
+
+export const weekCounts = function (days: readonly number[]): number[] {
+  return days.filter((day) => day > 0 && isMultipleOf7(day)).map((day) => day / 7);
+};

@@ -1,6 +1,8 @@
-// 問1 getUser と getPosts を同時に呼び（Promise.all）、{ user, posts } を返す。どちらかが失敗したら、その失敗を投げる
+// 問1 getUser と getPosts を同時に呼び（Promise.all）、{ user, posts } を返す。
+// どちらかが失敗したら、その失敗を投げる
 //     例: userWithPosts(2) → { user: { id: 2, name: "佐藤" }, posts: [id 12 の投稿] } で解決する
 // async と await を使ってください。
+// userWithPosts は async function で宣言してください。
 
 export type User = { id: number; name: string };
 

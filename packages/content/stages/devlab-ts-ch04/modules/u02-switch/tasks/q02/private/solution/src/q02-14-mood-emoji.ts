@@ -12,3 +12,9 @@ export function moodEmoji(mood: "happy" | "sad" | "angry"): "😊" | "😢" | "�
       return "😠";
   }
 }
+
+export function reaction(name: string, mood: "happy" | "sad" | "angry" | null): string {
+  const s = name.trim();
+  const label = s === "" ? "匿名" : s;
+  return mood === null ? label : `${label} ${moodEmoji(mood)}`;
+}

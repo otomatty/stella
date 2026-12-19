@@ -7,3 +7,8 @@ test("問8 dateText", () => {
   expectTypeOf(dateText).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(dateText).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(dateText(new Date(NaN))).toBe("日付ではありません");
+  expect(dateText(new Date("2026-01-01T00:30:00+09:00"))).toBe("2025-12-31");
+});

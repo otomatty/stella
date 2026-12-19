@@ -6,3 +6,15 @@
 export function recover(promise: Promise<number>): Promise<number> {
   return promise.catch(() => 0);
 }
+
+export function readOrZero(text: Promise<string>): Promise<number> {
+  return recover(
+    text.then((s) => {
+      const n = Number(s);
+      if (Number.isNaN(n)) {
+        throw new Error("変換失敗");
+      }
+      return n;
+    }),
+  );
+}

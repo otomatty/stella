@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { applyRule, countIf, findFirst, repeatCall } from "../src/q07-callback";
+import { applyRule, countIf, findFirst, repeatCall, checkout } from "../src/q07-callback";
 
 describe("applyRule", () => {
   test("それぞれに rule を当てはめる", () => {
@@ -55,4 +55,47 @@ describe("repeatCall", () => {
     expectTypeOf(repeatCall).parameters.toEqualTypeOf<[number, (i: number) => void]>();
     expectTypeOf(repeatCall).returns.toBeVoid();
   });
+});
+
+test("checkout の確認", () => {
+  expect(checkout({ rule: (n) => n - 1, log: [] }, [1, 3], [0])).toStrictEqual({
+    total: 2,
+    count: 2,
+    first: 0,
+  });
+  expect(checkout({ rule: (n) => n * 2, minimum: 10, log: [] }, [1, 2])).toStrictEqual({
+    total: 0,
+    count: 0,
+    first: undefined,
+  });
+  expect(checkout({ rule: (n) => n, log: [] })).toStrictEqual({
+    total: 0,
+    count: 0,
+    first: undefined,
+  });
+
+  expectTypeOf(checkout).toEqualTypeOf<
+    (
+      options: { rule: (n: number) => number; minimum?: number; log: string[] },
+      ...baskets: (readonly number[])[]
+    ) => { total: number; count: number; first: number | undefined }
+  >();
+  const log = ["前"];
+  const seen: number[] = [];
+  expect(
+    checkout(
+      {
+        log,
+        rule: (n) => {
+          seen.push(n);
+          return n * 3;
+        },
+        minimum: 6,
+      },
+      Object.freeze([1, 2]),
+      [4],
+    ),
+  ).toStrictEqual({ total: 18, count: 2, first: 6 });
+  expect(log).toStrictEqual(["前", "3: 除外", "6: 採用", "12: 採用"]);
+  expect(seen).toStrictEqual([1, 2, 4]);
 });

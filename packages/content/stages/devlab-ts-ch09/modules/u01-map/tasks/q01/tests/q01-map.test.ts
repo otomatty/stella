@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { groupByLength, mergeCounts, topWords, wordCount } from "../src/q01-map";
+import { groupByLength, mergeCounts, topWords, wordCount, wordReport } from "../src/q01-map";
 
 describe("wordCount", () => {
   test("単語ごとに数える", () => {
@@ -89,4 +89,17 @@ describe("groupByLength", () => {
   test("型", () => {
     expectTypeOf(groupByLength).returns.toEqualTypeOf<Map<number, string[]>>();
   });
+});
+
+test("wordReport の確認", () => {
+  expectTypeOf(wordReport).toEqualTypeOf<
+    (lines: readonly string[], min: number, n: number) => Map<number, string[]>
+  >();
+  expect([...wordReport(["A bb cc a", "BB CC cc"], 2, 3)]).toStrictEqual([
+    [2, ["cc", "bb"]],
+    [1, ["a"]],
+  ]);
+  expect([...wordReport(["a B a B"], 1, 1)]).toStrictEqual([[1, ["a"]]]);
+  expect(wordReport([" "], 0, 2).size).toBe(0);
+  expect(wordReport(["q q"], 1, 0).size).toBe(0);
 });

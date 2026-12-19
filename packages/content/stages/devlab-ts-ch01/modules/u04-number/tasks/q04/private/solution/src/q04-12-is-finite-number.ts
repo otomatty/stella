@@ -5,3 +5,7 @@
 export function isFiniteNumber(n: number): boolean {
   return Number.isFinite(n);
 }
+
+export function usableRoot(n: number): number | undefined {
+  return isFiniteNumber(n) && n >= 0 ? Math.sqrt(n) : undefined;
+}

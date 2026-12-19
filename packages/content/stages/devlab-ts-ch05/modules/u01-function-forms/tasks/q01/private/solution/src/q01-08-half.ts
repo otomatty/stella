@@ -6,3 +6,7 @@
 export const half = function (n: number): number {
   return n / 2;
 };
+export const splitBill = function (total: number): [number, number] {
+  const each = half(total);
+  return [Math.ceil(each), Math.floor(each)];
+};

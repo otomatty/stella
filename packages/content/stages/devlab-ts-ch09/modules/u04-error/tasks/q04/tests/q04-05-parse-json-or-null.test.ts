@@ -9,3 +9,9 @@ test("問5 parseJsonOrNull", () => {
   expectTypeOf(parseJsonOrNull).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(parseJsonOrNull).returns.toEqualTypeOf<unknown>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(parseJsonOrNull("false")).toBe(false);
+  expect(parseJsonOrNull("0")).toBe(0);
+  expect(parseJsonOrNull("[")).toBe(null);
+});

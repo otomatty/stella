@@ -25,3 +25,8 @@ export async function ageAfter(id: number, years: number): Promise<number> {
   const user = await fetchUser(id);
   return user.age + years;
 }
+
+export async function adultAfter(id: number, years: number): Promise<boolean> {
+  const age = await ageAfter(id, years);
+  return age >= 20;
+}

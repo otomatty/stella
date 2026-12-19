@@ -6,3 +6,18 @@
 export function perimeter({ width, height }: { width: number; height: number }): number {
   return (width + height) * 2;
 }
+
+export function frameCost({
+  width,
+  height,
+  unit = 100,
+}: {
+  width: number;
+  height: number;
+  unit?: number;
+}): number {
+  if (width <= 0 || height <= 0) {
+    throw new Error("辺が不正です");
+  }
+  return perimeter({ width, height }) * unit;
+}

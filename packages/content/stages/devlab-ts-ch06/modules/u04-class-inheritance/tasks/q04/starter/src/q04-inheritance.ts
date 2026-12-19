@@ -14,6 +14,16 @@
 //    Manager が混ざっていても、それぞれのクラスの annualSalary が呼ばれる
 //
 // 4. countManagers(employees): Manager の人数を返す。instanceof を使う
+//
+// 追加する関数も同じファイルから export します。
+// department(employees: readonly Employee[], min: number): { managers: number; annual: number; names: string[] }
+// 年収が min 以上の人を選んで countManagers と payroll で集計し、
+// 対象者の describe の結果を年収の降順で names に入れます。同額なら入力順で、元の配列は変更しません。
+// 例　department(Object.freeze([new Employee("林",10),new Manager("海",9,2),new Employee("山",9)]),
+//   120) → {managers:1,annual:246,names:["海（月給 9円）・部下 2人","林（月給 10円）"]}
+// countManagers は function で宣言します。
+//
+// 復習　問3、問15、問20、06章Q02問1、06章Q03問11
 
 export class Employee {}
 

@@ -11,3 +11,10 @@ export type Robot = { name: string; version: number };
 export function namesOf(items: readonly { name: string }[]): string[] {
   return items.map((item) => item.name);
 }
+
+export function alphabetical(items: readonly { name: string }[]): string[] {
+  return namesOf(items)
+    .map((name) => name.trim())
+    .filter((name) => name !== "")
+    .sort();
+}

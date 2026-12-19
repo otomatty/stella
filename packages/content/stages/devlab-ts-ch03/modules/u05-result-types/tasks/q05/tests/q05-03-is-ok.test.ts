@@ -7,3 +7,8 @@ test("問3 isOk", () => {
   expectTypeOf(isOk).parameters.toEqualTypeOf<[Result]>();
   expectTypeOf(isOk).returns.toEqualTypeOf<boolean>();
 });
+
+test("値の有無ではなく ok の値を見る", () => {
+  expect(isOk({ ok: false, error: "" })).toBe(false);
+  expect(isOk({ ok: true, value: 0 })).toBe(true);
+});

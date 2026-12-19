@@ -6,6 +6,9 @@
 //   countChar("banana", "z") → 0
 //   countChar("", "a") → 0
 // 条件: for-of で text を1文字ずつ見る。数は let の変数で数え、取り出した文字は const で受け取る。
+//
+// 復習　問5
+
 export function countChar(text: string, char: string): number {
   // ここに書く
 }

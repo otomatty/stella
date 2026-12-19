@@ -9,3 +9,11 @@ export type Paper = { width: number; height: number };
 export function perimeterOf(x: { width: number; height: number }): number {
   return (x.width + x.height) * 2;
 }
+
+export function frameTotal(shapes: readonly { width: number; height: number }[]): number {
+  let total = 0;
+  for (const shape of shapes) {
+    total += perimeterOf(shape);
+  }
+  return total;
+}

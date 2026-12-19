@@ -11,3 +11,23 @@ export function stockStatus(stock: number): "在庫あり" | "残りわずか" |
   }
   return "在庫あり";
 }
+
+export function delivery(
+  stock: number,
+  count: number,
+  price: number,
+  hour: number,
+  member: boolean,
+): { status: string; fee: number; total: number } {
+  if (count <= 0 || count > stock) {
+    throw new Error("注文数が不正です");
+  }
+  const subtotal = count * price;
+  let fee = 500;
+  if (member || subtotal >= 5000) {
+    fee = 0;
+  } else if (hour >= 22 || hour < 5) {
+    fee = Math.round(fee * 1.2);
+  }
+  return { status: stockStatus(stock - count), fee, total: subtotal + fee };
+}

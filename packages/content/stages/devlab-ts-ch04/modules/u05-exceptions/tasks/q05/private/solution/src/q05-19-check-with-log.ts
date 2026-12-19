@@ -12,3 +12,17 @@ export function checkWithLog(log: string[], text: string): boolean {
     log.push("checked");
   }
 }
+
+export function inspectUntilBad(log: string[], texts: readonly string[]): number {
+  let count = 0;
+  for (const text of texts) {
+    if (text.trim() === "") {
+      continue;
+    }
+    if (!checkWithLog(log, text)) {
+      break;
+    }
+    count++;
+  }
+  return count;
+}

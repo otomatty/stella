@@ -1,5 +1,14 @@
+import source from "../src/q07-never.ts?raw";
+import { declaration, nodes } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type Shape, type TaskStatus, area, assertNever, statusLabel } from "../src/q07-never";
+import {
+  type Shape,
+  type TaskStatus,
+  area,
+  assertNever,
+  statusLabel,
+  reviewArea,
+} from "../src/q07-never";
 
 describe("assertNever", () => {
   test("呼ばれたら Error を投げる", () => {
@@ -41,4 +50,50 @@ describe("statusLabel", () => {
     expectTypeOf(statusLabel).parameters.toEqualTypeOf<[TaskStatus]>();
     expectTypeOf(statusLabel).returns.toEqualTypeOf<string>();
   });
+});
+
+test("reviewArea の確認", () => {
+  expect(
+    reviewArea(
+      [
+        { shape: { kind: "circle", radius: 1 }, status: "review" },
+        { shape: { kind: "square", size: 5 }, status: "done" },
+      ],
+      3,
+    ),
+  ).toStrictEqual(["確認待ち: 3.1"]);
+  expect(
+    reviewArea([{ shape: { kind: "triangle", base: 2, height: 5 }, status: "doing" }], 5),
+  ).toStrictEqual(["作業中: 5.0"]);
+  expect(() => reviewArea([], "1")).toThrow(Error);
+  expect(() => reviewArea([], -1)).toThrow(Error);
+  expectTypeOf(reviewArea).toEqualTypeOf<
+    (items: readonly { shape: Shape; status: TaskStatus }[], minimum: unknown) => string[]
+  >();
+});
+
+test("default で処理し忘れを検査する", () => {
+  for (const name of ["area", "statusLabel"]) {
+    const fn = declaration(source, name);
+    const choices = nodes(fn.body, "SwitchStatement");
+    const exhaustive = choices.some((s) => {
+      const targets = nodes(s.discriminant, "Identifier").map((i) => i.name);
+      return nodes(s.cases, "SwitchCase").some(
+        (c) =>
+          c.test === null &&
+          nodes(c.consequent, "CallExpression").some((call) => {
+            const args: readonly unknown[] = Array.isArray(call.arguments) ? call.arguments : [];
+            const arg = args[0];
+            return (
+              nodes(call.callee, "Identifier").some(
+                (callee) => callee === call.callee && callee.name === "assertNever",
+              ) &&
+              args.length === 1 &&
+              nodes(arg, "Identifier").some((id) => id === arg && targets.includes(id.name))
+            );
+          }),
+      );
+    });
+    expect(exhaustive, name).toBe(true);
+  }
 });

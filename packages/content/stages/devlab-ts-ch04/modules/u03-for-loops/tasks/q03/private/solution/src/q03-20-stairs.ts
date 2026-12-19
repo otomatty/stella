@@ -9,3 +9,28 @@ export function stairs(n: number): string[] {
   }
   return result;
 }
+
+export function progressBars(
+  groups: readonly (readonly ("high" | "middle" | "low")[])[],
+): string[] {
+  const levels = stairs(10);
+  const out: string[] = [];
+  for (const group of groups) {
+    let sum = 0;
+    for (const priority of group) {
+      switch (priority) {
+        case "high":
+          sum += 3;
+          break;
+        case "middle":
+          sum += 2;
+          break;
+        case "low":
+          sum++;
+          break;
+      }
+    }
+    out.push(levels[Math.min(10, sum) - 1] ?? "");
+  }
+  return out;
+}

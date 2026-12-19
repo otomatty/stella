@@ -34,3 +34,15 @@ export function formatName(last: string, first?: string, middle?: string): strin
 export function createTag(name: string, color?: string): { name: string; color: string } {
   return { name, color: color ?? "gray" };
 }
+
+export function visitorLine(
+  last: string,
+  first?: string,
+  middle?: string,
+  title?: string,
+  color?: string,
+): string {
+  const name = formatName(last, first, middle);
+  const tag = createTag(name, color);
+  return `${greet(name, title)} [${tag.color}]`;
+}

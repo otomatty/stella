@@ -4,3 +4,8 @@
 export function order2(a: number, b: number): [number, number] {
   return a <= b ? [a, b] : [b, a];
 }
+
+export function interval(a: number, b: number): [number, number, number] {
+  const [low, high] = order2(a, b);
+  return [low, high, high - low];
+}

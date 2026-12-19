@@ -13,6 +13,15 @@
 //    [最小値, 最大値] のタプルを返す。引数は readonly number[]。空の配列なら Error を投げる
 //    例: minMax([3, 1, 2]) → [1, 3]
 //    戻り値の型注釈を書かないと、どんな型に推論されるかも確かめておくこと
+//
+// 追加する関数も同じファイルから export します。
+// route(points: readonly Point[]): { center: Point; length: number }
+// 点を囲む最小の座標軸に平行な長方形の中心と、順に線で結んだ移動距離の合計を返します。
+// x と y の範囲を minMax で別々に求め、その対角の両端を midpoint に渡します。
+// 連続する点の距離には distance を使い、最後から先頭へは戻りません。空なら Error です。
+// 例　route([[0,0],[3,4],[3,0]]) → {center:[1.5,2],length:9}
+//
+// 復習　問7、問16、問19、02章Q01問11、02章Q04問12、02章Q05問3
 
 export type Point = unknown;
 

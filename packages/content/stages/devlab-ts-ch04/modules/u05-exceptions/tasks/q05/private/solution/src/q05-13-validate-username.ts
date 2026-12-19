@@ -9,7 +9,23 @@ export function validateUsername(name: string): void {
   if (name.length > 20) {
     throw new Error("20文字以内にしてください");
   }
-  if (name.includes(" ")) {
+  if (/\s/.test(name)) {
     throw new Error("空白は使えません");
   }
+}
+
+export function nameIssues(names: readonly string[]): string[] {
+  const lines: string[] = [];
+  let n = 0;
+  for (const name of names) {
+    n++;
+    try {
+      validateUsername(name);
+    } catch (error) {
+      if (error instanceof Error) {
+        lines.push(`${n} ${error.message}`);
+      }
+    }
+  }
+  return lines;
 }

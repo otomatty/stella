@@ -10,3 +10,16 @@ test("問7 namesOf", () => {
   expectTypeOf(namesOf).parameters.toEqualTypeOf<[Map<string, number>]>();
   expectTypeOf(namesOf).returns.toEqualTypeOf<string[]>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(
+    namesOf(
+      new Map([
+        ["10", 2],
+        ["2", 1],
+        ["10", 3],
+      ]),
+    ),
+  ).toStrictEqual(["10", "2"]);
+  expect(namesOf(new Map<string, number>())).toStrictEqual([]);
+});

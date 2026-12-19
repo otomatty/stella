@@ -5,13 +5,21 @@
 
 export function zip<A, B>(a: readonly A[], b: readonly B[]): [A, B][] {
   const result: [A, B][] = [];
-  const length = Math.min(a.length, b.length);
-  for (let i = 0; i < length; i++) {
-    const x = a[i];
-    const y = b[i];
-    if (x !== undefined && y !== undefined) {
-      result.push([x, y]);
+  const right = b.values();
+  for (const left of a) {
+    const next = right.next();
+    if (next.done === true) {
+      break;
     }
+    result.push([left, next.value]);
   }
   return result;
+}
+
+export function zipRemainder<A, B>(
+  a: readonly A[],
+  b: readonly B[],
+): { pairs: [A, B][]; left: A[]; right: B[] } {
+  const pairs = zip(a, b);
+  return { pairs, left: a.slice(pairs.length), right: b.slice(pairs.length) };
 }

@@ -8,3 +8,18 @@ export type Lang = "ja" | "en";
 export function hello(lang: Lang): "こんにちは" | "Hello" {
   return lang === "ja" ? "こんにちは" : "Hello";
 }
+
+export function welcomeUsers(
+  users: readonly { name: string; lang?: Lang }[],
+  fallback: Lang,
+): string[] {
+  const result: string[] = [];
+  for (const user of users) {
+    const name = user.name.trim();
+    if (name !== "") {
+      const lang = user.lang ?? fallback;
+      result.push(lang === "ja" ? `${hello(lang)}、${name}さん` : `${hello(lang)}, ${name}`);
+    }
+  }
+  return result;
+}

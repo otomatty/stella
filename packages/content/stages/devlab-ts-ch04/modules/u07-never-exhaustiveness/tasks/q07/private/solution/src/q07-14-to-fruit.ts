@@ -9,3 +9,15 @@ export function toFruit(text: string): Fruit {
   }
   throw new Error(`果物ではありません: ${text}`);
 }
+
+export function fruitList(values: readonly string[]): Fruit[] {
+  const result: Fruit[] = [];
+  for (const text of values) {
+    try {
+      result.push(toFruit(text.trim().toLowerCase()));
+    } catch {
+      continue;
+    }
+  }
+  return result;
+}

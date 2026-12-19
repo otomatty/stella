@@ -9,3 +9,15 @@ export type Media =
 export function mediaInfo(media: Media): string {
   return media.type === "image" ? `画像 ${media.width}×${media.height}` : `動画 ${media.seconds}秒`;
 }
+
+export function largeMedia(
+  list: readonly Media[],
+  minimumArea: number,
+  minimumSeconds: number,
+): string[] {
+  return list
+    .filter((m) =>
+      m.type === "image" ? m.width * m.height >= minimumArea : m.seconds >= minimumSeconds,
+    )
+    .map((m) => mediaInfo(m));
+}

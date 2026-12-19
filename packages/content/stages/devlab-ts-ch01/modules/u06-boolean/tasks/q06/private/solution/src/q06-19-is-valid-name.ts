@@ -5,3 +5,8 @@
 export function isValidName(name: string, max: number): boolean {
   return name.length > 0 && name.length <= max;
 }
+
+export function canRegister(name: string, reserved: string, max: number): boolean {
+  const s = name.trim();
+  return isValidName(s, max) && !/^\d/.test(s) && s.toLowerCase() !== reserved.trim().toLowerCase();
+}

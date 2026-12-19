@@ -5,4 +5,13 @@
 //   removeVowels("typescript") → "typscrpt"
 //   removeVowels("aeiou") → ""
 // 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (string)、戻り値の型は string になる。
+//
+// 追加する関数も同じファイルから export します。
+// shortCode(word: string): string
+// 英字の単語から前後の空白を除いて小文字にし、removeVowels で母音を除きます。
+// 残った英字の先頭3文字までを大文字で返します。残らなければ「---」です。
+// 例　shortCode(" Orange ") → "RNG"
+//
+// 復習　問2、問3、問9、01章Q01問16、01章Q02問10
+
 export function removeVowels() {}

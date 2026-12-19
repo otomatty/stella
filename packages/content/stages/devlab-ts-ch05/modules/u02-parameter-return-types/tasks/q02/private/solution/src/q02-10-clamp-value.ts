@@ -5,3 +5,9 @@
 export function clampValue(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
+
+export function clampInPlace(values: number[], min: number, max: number): void {
+  for (const [i, n] of values.entries()) {
+    values[i] = clampValue(n, min, max);
+  }
+}

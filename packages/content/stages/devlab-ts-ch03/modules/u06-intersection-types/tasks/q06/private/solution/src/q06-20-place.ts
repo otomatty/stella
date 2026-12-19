@@ -10,3 +10,24 @@ export type Place = Named & { lat: number; lng: number };
 export function place(name: string, lat: number, lng: number): Place {
   return { name, lat, lng };
 }
+
+export function registerPlace(
+  id: string | number,
+  name: string,
+  lat: number | null,
+  lng: number | null,
+):
+  { ok: true; value: Place & { id: string } } | { ok: false; error: "空欄" | "未測定" | "範囲外" } {
+  const key = String(id).trim();
+  const label = name.trim();
+  if (key === "" || label === "") {
+    return { ok: false, error: "空欄" };
+  }
+  if (lat === null || lng === null) {
+    return { ok: false, error: "未測定" };
+  }
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+    return { ok: false, error: "範囲外" };
+  }
+  return { ok: true, value: { ...place(label, lat, lng), id: key } };
+}

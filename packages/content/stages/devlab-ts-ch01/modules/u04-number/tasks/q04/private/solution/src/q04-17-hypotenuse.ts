@@ -4,3 +4,8 @@
 export function hypotenuse(a: number, b: number): number {
   return Math.hypot(a, b);
 }
+
+export function walkingDistance(x1: number, y1: number, x2: number, y2: number): number {
+  const d = hypotenuse(Math.abs(x2 - x1), Math.abs(y2 - y1));
+  return Math.ceil(d / 0.8);
+}

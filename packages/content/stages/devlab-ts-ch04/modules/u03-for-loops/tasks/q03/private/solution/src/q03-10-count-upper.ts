@@ -11,3 +11,13 @@ export function countUpper(text: string): number {
   }
   return count;
 }
+
+export function loudWords(words: readonly string[]): string[] {
+  const selected: string[] = [];
+  for (const word of words) {
+    if (countUpper(word) >= 2) {
+      selected.push(word.trim());
+    }
+  }
+  return selected;
+}

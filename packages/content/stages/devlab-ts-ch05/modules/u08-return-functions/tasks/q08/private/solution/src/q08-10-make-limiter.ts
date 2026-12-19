@@ -10,3 +10,15 @@ export function makeLimiter(max: number): () => boolean {
     return used <= max;
   };
 }
+
+export function limitedId(prefix: string, max: number): () => string | undefined {
+  const allow = makeLimiter(max);
+  let id = 0;
+  return () => {
+    if (!allow()) {
+      return undefined;
+    }
+    id++;
+    return `${prefix}-${id}`;
+  };
+}

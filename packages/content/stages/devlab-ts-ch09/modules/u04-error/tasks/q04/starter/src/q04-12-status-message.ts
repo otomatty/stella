@@ -1,9 +1,12 @@
-// 問12 NotFoundError なら "見つかりません"、それ以外の HttpError なら `通信エラー（${status}）`、それ以外の Error なら message、Error でなければ "不明なエラー" を返す
+// 問12 NotFoundError なら "見つかりません"、それ以外の HttpError なら `通信エラー（${status}）`、
+// それ以外の Error なら message、Error でなければ "不明なエラー" を返す
 //     例: statusMessage(new HttpError(503, "x")) → "通信エラー（503）"
 // 引数と戻り値に型注釈を付けます。
 // エラーの種類は instanceof で見分けます。
 // NotFoundError は HttpError より先に確かめます。
 // 定義済みのエラークラスを使います。
+//
+// 復習　問2、問9、問10、06章Q04問11、08章Q03問7
 
 export class HttpError extends Error {
   readonly status: number;

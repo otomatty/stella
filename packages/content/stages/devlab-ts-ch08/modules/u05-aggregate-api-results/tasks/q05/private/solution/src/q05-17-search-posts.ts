@@ -27,3 +27,15 @@ export async function searchPosts(ids: readonly number[], keyword: string): Prom
     .map((p) => p.title)
     .filter((title) => title.includes(keyword));
 }
+
+export async function matchingTitles(
+  ids: readonly number[],
+  words: readonly string[],
+): Promise<string[]> {
+  const queries = words
+    .map((word) => word.trim())
+    .filter((w, i, a) => w !== "" && a.indexOf(w) === i);
+  const groups = await Promise.all(queries.map((w) => searchPosts(ids, w)));
+  const titles = groups.flat();
+  return titles.filter((s, i) => titles.indexOf(s) === i);
+}

@@ -31,3 +31,21 @@ export async function postCountsById(ids: readonly number[]): Promise<Record<num
   });
   return counts;
 }
+
+export async function postTotals(
+  ids: readonly number[],
+): Promise<{ total: number; failed: number[] }> {
+  const unique = ids.filter((id, i) => ids.indexOf(id) === i);
+  const counts = await postCountsById(unique);
+  const failed: number[] = [];
+  let total = 0;
+  for (const id of unique) {
+    const value = counts[id];
+    if (value === undefined) {
+      failed.push(id);
+    } else {
+      total += value;
+    }
+  }
+  return { total, failed };
+}

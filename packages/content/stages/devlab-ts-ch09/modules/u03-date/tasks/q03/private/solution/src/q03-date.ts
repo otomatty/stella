@@ -50,3 +50,28 @@ export function isWeekend(date: Date): boolean {
 export function endOfMonth(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth() + 1, 0);
 }
+
+export function monthVisits(
+  month: Date,
+  events: readonly { at: Date; user: string }[],
+): { day: string; visitors: number }[] {
+  const groups = new Map<string, Set<string>>();
+  for (const e of events) {
+    const key = formatDate(e.at);
+    const users = groups.get(key) ?? new Set<string>();
+    users.add(e.user);
+    groups.set(key, users);
+  }
+  const start = new Date(month.getFullYear(), month.getMonth(), 1);
+  const end = endOfMonth(month);
+  const count = daysBetween(start, end);
+  const rows: { day: string; visitors: number }[] = [];
+  for (let i = 0; i <= count; i++) {
+    const d = addDays(start, i);
+    if (!isWeekend(d)) {
+      const day = formatDate(d);
+      rows.push({ day, visitors: groups.get(day)?.size ?? 0 });
+    }
+  }
+  return rows;
+}

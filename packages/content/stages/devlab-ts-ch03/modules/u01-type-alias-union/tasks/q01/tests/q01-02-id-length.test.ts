@@ -7,3 +7,8 @@ test("問2 idLength", () => {
   expectTypeOf(idLength).parameters.toEqualTypeOf<[string | number]>();
   expectTypeOf(idLength).returns.toEqualTypeOf<number>();
 });
+
+test("空文字と符号も数える", () => {
+  expect(idLength("")).toBe(0);
+  expect(idLength(-12)).toBe(3);
+});

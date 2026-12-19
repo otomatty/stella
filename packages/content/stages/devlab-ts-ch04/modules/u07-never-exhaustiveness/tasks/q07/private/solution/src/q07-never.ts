@@ -56,3 +56,20 @@ export function statusLabel(status: TaskStatus): string {
       return assertNever(status);
   }
 }
+
+export function reviewArea(
+  items: readonly { shape: Shape; status: TaskStatus }[],
+  minimum: unknown,
+): string[] {
+  if (typeof minimum !== "number" || !Number.isFinite(minimum) || minimum < 0) {
+    throw new Error("下限が不正です");
+  }
+  const result: string[] = [];
+  for (const item of items) {
+    const size = area(item.shape);
+    if (item.status !== "done" && size >= minimum) {
+      result.push(`${statusLabel(item.status)}: ${size.toFixed(1)}`);
+    }
+  }
+  return result;
+}

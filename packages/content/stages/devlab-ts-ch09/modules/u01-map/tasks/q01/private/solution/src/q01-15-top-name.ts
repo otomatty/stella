@@ -12,3 +12,18 @@ export function topName(scores: Map<string, number>): string | undefined {
   }
   return best?.[0];
 }
+
+export function bestTeam(rounds: readonly ReadonlyMap<string, number>[]): string[] {
+  const totals = new Map<string, number>();
+  for (const scores of rounds) {
+    for (const [name, n] of scores) {
+      totals.set(name, (totals.get(name) ?? 0) + n);
+    }
+  }
+  const top = topName(totals);
+  if (top === undefined) {
+    return [];
+  }
+  const best = totals.get(top);
+  return [...totals].filter(([, n]) => n === best).map(([name]) => name);
+}

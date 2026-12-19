@@ -8,3 +8,11 @@ export type Port = number | string;
 export function portNumber(port: Port): number {
   return typeof port === "number" ? port : Number.parseInt(port, 10);
 }
+
+export function usablePort(port: Port): number | "無効" {
+  if (typeof port === "string" && !/^\d+$/.test(port.trim())) {
+    return "無効";
+  }
+  const n = portNumber(port);
+  return Number.isInteger(n) && n >= 1 && n <= 65535 ? n : "無効";
+}

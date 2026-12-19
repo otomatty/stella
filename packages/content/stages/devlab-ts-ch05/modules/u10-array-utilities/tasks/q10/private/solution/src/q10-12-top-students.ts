@@ -10,3 +10,8 @@ export type Student = { name: string; grade: number; score: number };
 export function topStudents(students: readonly Student[], n: number): Student[] {
   return [...students].sort((a, b) => b.score - a.score).slice(0, n);
 }
+
+export function topGrade(students: readonly Student[], count: number, grade?: number): string[] {
+  const rows = grade === undefined ? students : students.filter((s) => s.grade === grade);
+  return topStudents(rows, count).map((s) => s.name);
+}

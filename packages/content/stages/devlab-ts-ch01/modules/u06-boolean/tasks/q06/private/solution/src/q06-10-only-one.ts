@@ -5,3 +5,7 @@
 export function onlyOne(a: boolean, b: boolean): boolean {
   return a !== b;
 }
+
+export function hasSingleContact(mail: string, phone: string): boolean {
+  return onlyOne(mail.trim().length > 0, phone.trim().length > 0);
+}

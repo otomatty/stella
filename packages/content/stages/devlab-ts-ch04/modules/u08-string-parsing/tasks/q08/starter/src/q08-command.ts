@@ -11,7 +11,8 @@
 //    例: parseCommand("add 3 5") → { op: "add", a: 3, b: 5 }
 //
 // 2. execute(command)
-//    計算して結果を返す。switch で op ごとに分ける。div で b が 0 なら "0で割ることはできません" の Error を投げる
+//    計算して結果を返す。switch で op ごとに分ける。
+// div で b が 0 なら "0で割ることはできません" の Error を投げる
 //
 // 3. run(text)
 //    parseCommand と execute を順に呼ぶ。成功なら { ok: true, value }、
@@ -31,6 +32,8 @@
 // - assertNever(value): 引数も戻り値も never。呼ばれたら Error を投げる（メッセージは自由）。
 //   execute の switch の default で使い、case の書き忘れを型エラーで確かめる。
 // toNumber では Number で変換し、Number.isFinite で有限の数値か確かめます。
+//
+// 復習　問16、問17、問19、04章Q02問3、04章Q05問2、04章Q06問20、04章Q07問18
 
 function errorMessage() {}
 

@@ -8,3 +8,11 @@ test("問11 parsePort", () => {
   expectTypeOf(parsePort).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(parsePort).returns.toEqualTypeOf<number | undefined>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(parsePort(" 1 ")).toBe(1);
+  expect(parsePort("65535")).toBe(65535);
+  expect(parsePort("65536")).toBeUndefined();
+  expect(parsePort("1.5")).toBeUndefined();
+  expect(parsePort("")).toBeUndefined();
+});

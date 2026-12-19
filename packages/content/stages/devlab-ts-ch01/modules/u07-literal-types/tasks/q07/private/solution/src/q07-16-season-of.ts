@@ -13,3 +13,11 @@ export function seasonOf(month: number): "春" | "夏" | "秋" | "冬" {
   }
   return "冬";
 }
+
+export function ticketType(month: number, day: number): "通常" | "繁忙期" | "無効" {
+  if (month < 1 || month > 12 || day < 0 || day > 6) {
+    return "無効";
+  }
+  const s = seasonOf(month);
+  return (s === "夏" || s === "冬") && (day === 0 || day === 6) ? "繁忙期" : "通常";
+}

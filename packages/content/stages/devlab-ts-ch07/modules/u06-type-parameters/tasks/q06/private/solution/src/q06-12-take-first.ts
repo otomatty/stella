@@ -6,3 +6,7 @@
 export function takeFirst<T>(items: readonly T[], n: number): T[] {
   return items.slice(0, n);
 }
+
+export function splitAt<T>(items: readonly T[], n: number): [T[], T[]] {
+  return [takeFirst(items, n), items.slice(n)];
+}

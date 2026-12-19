@@ -6,10 +6,28 @@ export const API = "https://api.example.com";
 
 export async function getFirstOk(urls: readonly string[]): Promise<string> {
   for (const url of urls) {
-    const res = await fetch(url);
-    if (res.ok) {
-      return await res.text();
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        return await res.text();
+      }
+    } catch {
+      continue;
     }
   }
   throw new Error("取得できませんでした");
+}
+
+export async function mirrorTexts(
+  groups: readonly (readonly string[])[],
+): Promise<(string | undefined)[]> {
+  return await Promise.all(
+    groups.map(async (urls) => {
+      try {
+        return await getFirstOk(urls);
+      } catch {
+        return undefined;
+      }
+    }),
+  );
 }

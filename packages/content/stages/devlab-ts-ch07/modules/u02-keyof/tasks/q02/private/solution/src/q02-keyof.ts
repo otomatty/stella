@@ -41,3 +41,20 @@ const USER_KEYS: readonly UserKey[] = ["id", "name", "email", "age"];
 export function isUserKey(text: string): text is UserKey {
   return USER_KEYS.some((key) => key === text);
 }
+
+export function userTable(
+  users: readonly User[],
+  sort: string,
+  columns: readonly string[],
+): string[] {
+  if (!isUserKey(sort)) {
+    throw new Error("並べ替えキーが不正です");
+  }
+  const keys: UserKey[] = [];
+  for (const c of columns) {
+    if (isUserKey(c) && !keys.includes(c)) {
+      keys.push(c);
+    }
+  }
+  return sortUsers(users, sort).map((user) => fieldsText(user, keys));
+}

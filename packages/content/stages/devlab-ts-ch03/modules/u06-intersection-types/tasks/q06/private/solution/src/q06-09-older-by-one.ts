@@ -10,3 +10,8 @@ export type Aged = { age: number };
 export function olderByOne(person: Named & Aged): Named & Aged {
   return { ...person, age: person.age + 1 };
 }
+
+export function nextYear(person: Named & Aged): Named & Aged & { adult: boolean } {
+  const updated = olderByOne(person);
+  return { ...updated, adult: updated.age >= 18 };
+}

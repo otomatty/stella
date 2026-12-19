@@ -6,3 +6,8 @@ test("問5 addPoints", () => {
   expectTypeOf(addPoints).parameters.toEqualTypeOf<[[number, number], [number, number]]>();
   expectTypeOf(addPoints).returns.toEqualTypeOf<[number, number]>();
 });
+
+test("x と y で符号が異なる場合", () => {
+  expect(addPoints([1, -2], [-1, 3])).toStrictEqual([0, 1]);
+  expect(addPoints([-1, -3], [0, -2])).toStrictEqual([-1, -5]);
+});

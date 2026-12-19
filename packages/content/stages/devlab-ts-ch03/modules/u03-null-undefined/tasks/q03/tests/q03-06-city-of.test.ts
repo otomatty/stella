@@ -7,3 +7,8 @@ test("問6 cityOf", () => {
   expectTypeOf(cityOf).parameters.toEqualTypeOf<[{ address?: { city: string } }]>();
   expectTypeOf(cityOf).returns.toEqualTypeOf<string | undefined>();
 });
+
+test("空文字の都市名は未登録にしない", () => {
+  expect(cityOf({ address: { city: "" } })).toBe("");
+  expect(cityOf(Object.freeze({}))).toBeUndefined();
+});

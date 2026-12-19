@@ -7,3 +7,9 @@ test("問7 safeSqrt", () => {
   expectTypeOf(safeSqrt).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(safeSqrt).returns.toEqualTypeOf<Result>();
 });
+
+test("平方根を求められる境界", () => {
+  expect(safeSqrt(0)).toStrictEqual({ ok: true, value: 0 });
+  expect(safeSqrt(0.25)).toStrictEqual({ ok: true, value: 0.5 });
+  expect(safeSqrt(-0.5)).toStrictEqual({ ok: false, error: "負の数です" });
+});

@@ -2,5 +2,6 @@
 //     例: greetWithTitle("山田") → "山田さん"
 // 引数と戻り値には型注釈を付けてください。
 // 省略できる引数は ? で宣言し、関数の中で ?? や === undefined で省略を扱ってください。
+// 関数は function で宣言し、上で指定された引数の書き方を守ります。
 
 export function greetWithTitle() {}

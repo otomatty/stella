@@ -9,3 +9,8 @@ test("問4 arrowOf", () => {
   expectTypeOf(arrowOf).parameters.toEqualTypeOf<[Direction]>();
   expectTypeOf(arrowOf).returns.toEqualTypeOf<"↑" | "↓" | "←" | "→">();
 });
+
+test("4方向の記号はすべて異なる", () => {
+  const arrows = new Set([arrowOf("up"), arrowOf("down"), arrowOf("left"), arrowOf("right")]);
+  expect(arrows.size).toBe(4);
+});

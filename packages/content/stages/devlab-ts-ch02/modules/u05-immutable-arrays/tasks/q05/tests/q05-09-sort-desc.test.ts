@@ -8,3 +8,10 @@ test("問9 sortDesc", () => {
   expectTypeOf(sortDesc).parameters.toEqualTypeOf<[readonly number[]]>();
   expectTypeOf(sortDesc).returns.toEqualTypeOf<number[]>();
 });
+
+test("重複や順番を保ち、別の配列を返す", () => {
+  const original = Object.freeze([2, -1, 10, 2]);
+  const answer = sortDesc(original);
+  expect(answer).not.toBe(original);
+  expect(answer).toStrictEqual([10, 2, 2, -1]);
+});

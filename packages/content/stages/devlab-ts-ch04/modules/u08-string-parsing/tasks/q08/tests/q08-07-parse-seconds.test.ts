@@ -10,3 +10,13 @@ test("問7 parseSeconds", () => {
   expectTypeOf(parseSeconds).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(parseSeconds).returns.toEqualTypeOf<number>();
 });
+
+test("小数の時間と不正な表記", () => {
+  expect(parseSeconds("0.5h")).toBe(1800);
+  expect(parseSeconds("0s")).toBe(0);
+  expect(() => parseSeconds(" s")).toThrow(new Error("時間ではありません:  s"));
+  expect(() => parseSeconds("0x2h")).toThrow(Error);
+  expect(() => parseSeconds("1em")).toThrow(Error);
+  expect(() => parseSeconds("-1s")).toThrow(Error);
+  expect(() => parseSeconds("1e2s")).toThrow(Error);
+});

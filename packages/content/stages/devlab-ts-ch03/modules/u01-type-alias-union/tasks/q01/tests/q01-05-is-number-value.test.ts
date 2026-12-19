@@ -7,3 +7,7 @@ test("問5 isNumberValue", () => {
   expectTypeOf(isNumberValue).parameters.toEqualTypeOf<[string | number]>();
   expectTypeOf(isNumberValue).returns.toEqualTypeOf<boolean>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(isNumberValue(NaN)).toBe(true);
+});

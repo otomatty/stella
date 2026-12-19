@@ -2,3 +2,8 @@
 // 定数の宣言に as const を付ける。
 
 export const ENTRY = ["key", 1] as const;
+
+export function recordOf(count: number | undefined): { key: number } {
+  const [key, value] = ENTRY;
+  return { [key]: count ?? value };
+}

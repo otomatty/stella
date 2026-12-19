@@ -32,3 +32,15 @@ export type FetchedUser = Awaited<ReturnType<typeof fetchUser>>;
 export function isActive(status: Status): status is ActiveStatus {
   return status === "draft" || status === "published";
 }
+
+export function activeClicks(
+  events: readonly { status: Status; event: AppEvent; user: FetchedUser }[],
+): { session: Session; click: ClickEvent }[] {
+  const out: { session: Session; click: ClickEvent }[] = [];
+  for (const { status, event, user } of events) {
+    if (isActive(status) && event.type === "click") {
+      out.push({ session: createSession(user.id), click: event });
+    }
+  }
+  return out;
+}

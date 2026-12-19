@@ -3,7 +3,7 @@
 // 引数と戻り値に型注釈を付けます。
 
 export function checkRange(n: number, min: number, max: number): number {
-  if (n < min || n > max) {
+  if (Number.isNaN(n) || n < min || n > max) {
     throw new RangeError(`${n} は ${min}〜${max} の範囲外です`);
   }
   return n;

@@ -31,7 +31,7 @@
     },
     {
       "id": "q01-04-point-text",
-      "title": "座標 { x, y } を「」の文字列にする",
+      "title": "座標を「(x, y)」の形で表示する",
       "after": "1-1-4"
     },
     {
@@ -42,12 +42,18 @@
     {
       "id": "q01-06-is-adult-user",
       "title": "利用者 { name, age } が18歳以上なら true",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:2-1-3"
+      ]
     },
     {
       "id": "q01-07-book-label",
       "title": "本 { title, price } を「タイトル」にする",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:2-1-6"
+      ]
     },
     {
       "id": "q01-08-make-book",
@@ -57,67 +63,120 @@
     {
       "id": "q01-09-subtotal",
       "title": "注文 { price, quantity } の小計を返す",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:1-1-7",
+        "devlab-ts-ch01:2-1-6"
+      ]
     },
     {
       "id": "q01-10-rect-area",
       "title": "長方形 { width, height } の面積を返す",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:2-1-4",
+        "devlab-ts-ch01:4-1-1"
+      ]
     },
     {
       "id": "q01-11-make-rect",
       "title": "width と height から、長方形のオブジェクト { width, height } を作る",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:4-1-1"
+      ]
     },
     {
       "id": "q01-12-full-name-of",
       "title": "人 { firstName, lastName } を「姓 名」の順に半角スペースでつなぐ",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:2-1-4",
+        "devlab-ts-ch01:5-1-5"
+      ]
     },
     {
       "id": "q01-13-make-person",
       "title": "firstName と lastName から、人のオブジェクト { firstName, lastName } を作る",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:5-1-5",
+        "devlab-ts-ch01:6-1-1"
+      ]
     },
     {
       "id": "q01-14-measure-text",
       "title": "測定値 { value, unit } を、値と単位をつないだ文字列にする",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:4-1-1",
+        "devlab-ts-ch01:4-1-7"
+      ]
     },
     {
       "id": "q01-15-is-same-name",
       "title": "2つのオブジェクト { name } の name が同じなら true",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:5-1-5",
+        "devlab-ts-ch01:6-1-1"
+      ]
     },
     {
       "id": "q01-16-score-total",
       "title": "成績 { math, english, science } の合計点を返す",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:4-1-1",
+        "devlab-ts-ch01:7-1-2"
+      ]
     },
     {
       "id": "q01-17-make-score",
       "title": "3教科の点数から、成績のオブジェクト { math, english, science } を作る",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:4-1-5",
+        "devlab-ts-ch01:8-1-1"
+      ]
     },
     {
       "id": "q01-18-color-text",
       "title": "色 { r, g, b } を「rgb」の文字列にする",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:6-1-2",
+        "devlab-ts-ch01:8-1-2"
+      ]
     },
     {
       "id": "q01-19-make-color",
       "title": "r、g、b から、色のオブジェクト { r, g, b } を作る",
-      "after": "1-1-4"
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:4-1-7"
+      ]
     },
     {
       "id": "q01-20-middle-of",
-      "title": "区間 { start, end } の真ん中の値を返す",
-      "after": "1-1-4"
+      "title": "中央の値を求め、成績の平均と評価をオブジェクトにまとめる",
+      "after": "1-1-4",
+      "refs": [
+        "devlab-ts-ch01:4-1-1",
+        "devlab-ts-ch01:5-1-5",
+        "devlab-ts-ch01:6-1-2",
+        "devlab-ts-ch01:7-1-2"
+      ]
     },
     {
       "id": "q01-object-type",
       "title": "オブジェクトの型（応用問題）",
-      "after": "1-1-5"
+      "after": "1-1-5",
+      "refs": [
+        "devlab-ts-ch01:2-1-5",
+        "devlab-ts-ch01:5-1-5",
+        "devlab-ts-ch01:6-1-1"
+      ]
     }
   ],
   "submit": {
@@ -127,7 +186,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-values-types-variables-object-type-annotation-of-objects",
     "SRC-typescriptbook-values-types-variables-object-shorthand-property-names"

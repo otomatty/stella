@@ -6,3 +6,23 @@
 export function composeTwo(f: (n: number) => number, g: (n: number) => number, x: number): number {
   return g(f(x));
 }
+
+export function transformBatches(
+  {
+    first,
+    second,
+    min = 0,
+  }: { first: (n: number) => number; second: (n: number) => number; min?: number },
+  ...batches: (readonly number[])[]
+): number[] {
+  const result: number[] = [];
+  for (const row of batches) {
+    for (const n of row) {
+      const value = composeTwo(first, second, n);
+      if (value >= min) {
+        result.push(value);
+      }
+    }
+  }
+  return result;
+}

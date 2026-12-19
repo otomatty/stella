@@ -5,3 +5,14 @@
 export function sortByNumber<T>(items: readonly T[], fn: (item: T) => number): T[] {
   return [...items].sort((a, b) => fn(a) - fn(b));
 }
+
+export function ranked<T, K extends keyof T>(
+  items: readonly T[],
+  score: (row: T) => number,
+  field: K,
+  limit: number,
+): T[K][] {
+  return sortByNumber(items, score)
+    .slice(0, limit)
+    .map((x) => x[field]);
+}

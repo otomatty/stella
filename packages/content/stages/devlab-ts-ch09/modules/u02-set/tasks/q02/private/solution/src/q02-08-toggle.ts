@@ -11,3 +11,11 @@ export function toggle(set: Set<string>, value: string): Set<string> {
   }
   return result;
 }
+
+export function toggleMany(start: Set<string>, values: readonly string[]): Set<string> {
+  let selected = new Set(start);
+  for (const s of values) {
+    selected = toggle(selected, s);
+  }
+  return selected;
+}

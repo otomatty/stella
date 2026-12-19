@@ -6,3 +6,12 @@ export function rgbText(color: [number, number, number]): string {
   const [r, g, b] = color;
   return `rgb(${r}, ${g}, ${b})`;
 }
+
+export function boundedRgb(color: [number, number, number]): string {
+  const [r, g, b] = color;
+  return rgbText([
+    Math.max(0, Math.min(r, 255)),
+    Math.max(0, Math.min(g, 255)),
+    Math.max(0, Math.min(b, 255)),
+  ]);
+}

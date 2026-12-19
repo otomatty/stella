@@ -18,3 +18,15 @@ export function login(
   }
   return { id: user.id, name: user.name, email: user.email, age: user.age };
 }
+
+export function accountView(
+  users: readonly User[],
+  credentials: Credentials,
+  change: Partial<Pick<User, "name" | "age">>,
+): Readonly<Omit<User, "password">> | undefined {
+  const user = login(users, credentials);
+  if (user === undefined) {
+    return undefined;
+  }
+  return Object.freeze({ ...user, name: change.name ?? user.name, age: change.age ?? user.age });
+}

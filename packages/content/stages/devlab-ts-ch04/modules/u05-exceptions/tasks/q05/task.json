@@ -24,102 +24,180 @@
     {
       "id": "q05-02-divide",
       "title": "a ÷ b を返す",
-      "after": "5-1-1"
+      "after": "5-1-1",
+      "refs": [
+        "1-1-1"
+      ]
     },
     {
       "id": "q05-03-parse-int-strict",
       "title": "整数だけを表す文字列を数値にする",
-      "after": "5-1-2"
+      "after": "5-1-2",
+      "refs": [
+        "devlab-ts-ch03:1-1-6"
+      ]
     },
     {
       "id": "q05-04-item-at",
       "title": "index 番目の要素を返す",
-      "after": "5-1-2"
+      "after": "5-1-2",
+      "refs": [
+        "devlab-ts-ch02:4-1-3"
+      ]
     },
     {
       "id": "q05-05-is-valid-json",
       "title": "JSON として読めれば true",
-      "after": "5-1-4"
+      "after": "5-1-4",
+      "refs": [
+        "devlab-ts-ch03:5-1-3"
+      ]
     },
     {
       "id": "q05-06-is-valid-url",
-      "title": "URL として読めれば true",
-      "after": "5-2-1"
+      "title": "URLを検査して使える候補を選ぶ",
+      "after": "5-2-1",
+      "refs": [
+        "devlab-ts-ch03:5-1-3"
+      ]
     },
     {
       "id": "q05-07-host-of",
       "title": "URL のホスト名を返す",
-      "after": "5-2-2"
+      "after": "5-2-2",
+      "refs": [
+        "devlab-ts-ch01:5-1-5",
+        "3-2-4"
+      ]
     },
     {
       "id": "q05-08-safe-repeat",
-      "title": "text.repeat を返す",
-      "after": "5-2-2"
+      "title": "繰り返しの例外を処理し、複数行の結果を作る",
+      "after": "5-2-2",
+      "refs": [
+        "devlab-ts-ch01:2-1-4"
+      ]
     },
     {
       "id": "q05-09-decode-or",
       "title": "decodeURIComponent を返す",
-      "after": "5-2-3"
+      "after": "5-2-3",
+      "refs": [
+        "devlab-ts-ch01:5-1-5",
+        "3-1-4"
+      ]
     },
     {
       "id": "q05-10-message-of",
       "title": "catch で受け取った値から、メッセージを返す",
-      "after": "5-2-5"
+      "after": "5-2-5",
+      "refs": [
+        "devlab-ts-ch03:4-1-5",
+        "devlab-ts-ch03:5-1-4"
+      ]
     },
     {
       "id": "q05-11-error-name",
       "title": "Error なら name、それ以外は \"Unknown\" を返す",
-      "after": "5-2-6"
+      "after": "5-2-6",
+      "refs": [
+        "devlab-ts-ch03:4-1-6",
+        "1-1-1"
+      ]
     },
     {
       "id": "q05-12-to-big-int-or-null",
       "title": "BigInt を返す",
-      "after": "5-3-1"
+      "after": "5-3-1",
+      "refs": [
+        "devlab-ts-ch03:3-2-3",
+        "3-1-1"
+      ]
     },
     {
       "id": "q05-13-validate-username",
-      "title": "ユーザー名を確かめ、問題があれば Error を投げる",
-      "after": "5-3-2"
+      "title": "入力名を順に検査してエラー行を記録する",
+      "after": "5-3-2",
+      "refs": [
+        "devlab-ts-ch01:6-1-2",
+        "3-1-1"
+      ]
     },
     {
       "id": "q05-14-check-age",
       "title": "0〜150 でなければ RangeErrorを投げる",
-      "after": "5-3-3"
+      "after": "5-3-3",
+      "refs": [
+        "devlab-ts-ch03:5-1-3",
+        "1-1-1"
+      ]
     },
     {
       "id": "q05-15-is-range-error",
-      "title": "RangeError なら true",
-      "after": "5-3-3"
+      "title": "例外を分類して、最初に種類が分かる位置を返す",
+      "after": "5-3-3",
+      "refs": [
+        "devlab-ts-ch03:4-1-4",
+        "1-1-1"
+      ]
     },
     {
       "id": "q05-16-read-port",
       "title": "JSON の文字列から portを取り出す",
-      "after": "5-3-6"
+      "after": "5-3-6",
+      "refs": [
+        "devlab-ts-ch03:1-1-6",
+        "1-1-1"
+      ]
     },
     {
       "id": "q05-17-count-invalid-json",
       "title": "JSON として読めない文字列の数を返す",
-      "after": "5-4-1"
+      "after": "5-4-1",
+      "refs": [
+        "3-1-5",
+        "4-2-1"
+      ]
     },
     {
       "id": "q05-18-load-settings",
       "title": "JSON.parse の結果を返す",
-      "after": "5-4-2"
+      "after": "5-4-2",
+      "refs": [
+        "3-1-5",
+        "4-2-2"
+      ]
     },
     {
       "id": "q05-19-check-with-log",
-      "title": "JSON として読めれば true、読めなければ false を返す",
-      "after": "5-4-3"
+      "title": "空行を飛ばし、最初に壊れたJSONまで検査を記録する",
+      "after": "5-4-3",
+      "refs": [
+        "3-2-1",
+        "4-2-2"
+      ]
     },
     {
       "id": "q05-20-require-text",
-      "title": "前後の空白を取り除いた文字列を返す",
-      "after": "5-4-3"
+      "title": "複数行の設定を検査し、例外の種類と処理した行を記録する",
+      "after": "5-4-3",
+      "refs": [
+        "1-1-1",
+        "2-1-2",
+        "3-1-5",
+        "4-2-1"
+      ]
     },
     {
       "id": "q05-exception",
       "title": "例外処理（応用問題）",
-      "after": "5-4-3"
+      "after": "5-4-3",
+      "refs": [
+        "1-1-1",
+        "2-1-2",
+        "3-2-1",
+        "4-2-4"
+      ]
     }
   ],
   "submit": {
@@ -129,7 +207,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-statements-exception"
   ],

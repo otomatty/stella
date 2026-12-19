@@ -11,3 +11,12 @@ export function oldest<T extends { age: number }>(items: readonly T[]): T | unde
   }
   return best;
 }
+
+export function oldestField<T extends { age: number }, K extends keyof T>(
+  items: readonly T[],
+  key: K,
+  min: number,
+): T[K] | undefined {
+  const selected = oldest(items.filter((x) => x.age >= min));
+  return selected?.[key];
+}

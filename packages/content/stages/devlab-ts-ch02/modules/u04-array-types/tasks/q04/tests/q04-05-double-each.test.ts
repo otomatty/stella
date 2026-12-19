@@ -6,3 +6,8 @@ test("問5 doubleEach", () => {
   expectTypeOf(doubleEach).parameters.toEqualTypeOf<[readonly number[]]>();
   expectTypeOf(doubleEach).returns.toEqualTypeOf<number[]>();
 });
+
+test("元の配列を変更せず順に2倍する", () => {
+  expect(doubleEach(Object.freeze([-1, 0, 0.5]))).toStrictEqual([-2, 0, 1]);
+  expect(doubleEach([])).toStrictEqual([]);
+});

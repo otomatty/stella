@@ -5,3 +5,14 @@
 export function fullNameOf(person: { firstName: string; lastName: string }): string {
   return `${person.lastName} ${person.firstName}`;
 }
+
+export function nameTag(
+  person: { firstName: string; lastName: string },
+  number: number,
+): { label: string; number: number } {
+  const label = fullNameOf({
+    firstName: person.firstName.trim(),
+    lastName: person.lastName.trim(),
+  });
+  return { label, number };
+}

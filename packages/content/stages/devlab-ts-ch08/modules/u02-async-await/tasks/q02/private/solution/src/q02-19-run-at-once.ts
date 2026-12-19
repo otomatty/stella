@@ -6,3 +6,22 @@
 export async function runAtOnce(tasks: readonly (() => Promise<string>)[]): Promise<string[]> {
   return await Promise.all(tasks.map((task) => task()));
 }
+
+export async function parallelResults(
+  tasks: readonly (() => Promise<string>)[],
+): Promise<{ values: string[]; failed: number[] }> {
+  const failed: number[] = [];
+  const jobs = tasks.map((fn, i) => async (): Promise<string> => {
+    try {
+      return await fn();
+    } catch {
+      failed.push(i);
+      return "";
+    }
+  });
+  const values = await runAtOnce(jobs);
+  return {
+    values: values.filter((_, i) => !failed.includes(i)),
+    failed: failed.sort((a, b) => a - b),
+  };
+}

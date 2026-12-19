@@ -23,6 +23,9 @@ export function isTodo(value: unknown): value is Todo {
 
 export async function countDone(): Promise<number> {
   const res = await fetch(`${API}/todos`);
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
   const data: unknown = await res.json();
   if (!Array.isArray(data)) {
     throw new Error("TODO の形が違います");
@@ -32,4 +35,9 @@ export async function countDone(): Promise<number> {
     throw new Error("TODO の形が違います");
   }
   return items.filter((todo) => todo.done).length;
+}
+
+export async function checkGoal(goal: number): Promise<{ done: number; reached: boolean }> {
+  const done = await countDone();
+  return { done, reached: done >= goal };
 }

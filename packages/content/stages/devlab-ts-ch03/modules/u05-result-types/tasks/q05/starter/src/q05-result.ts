@@ -17,6 +17,14 @@
 //
 // 4. sumValid(results)
 //    成功したものの value だけを合計する。引数は readonly ParseResult[]
+//
+// 追加する関数も同じファイルから export します。
+// importNumbers(lines: readonly string[], mode: "strict" | "skip"): ParseResult
+// parseNumber を使い、strict なら最初の失敗を返します。skip は読み取れない入力を無視し、
+// 成功が1つもないときだけ「数値なし」で失敗とします。ほかは sumValid の合計で成功。空の strict は合計0です。
+// 例　importNumbers([" 2 ","?","3","x"],"skip") → {ok:true,value:5}
+//
+// 復習　問8、問13、問20、03章Q01問15、03章Q03問8、03章Q04問16
 
 export type ParseResult = unknown;
 

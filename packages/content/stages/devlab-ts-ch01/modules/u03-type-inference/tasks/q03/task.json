@@ -40,82 +40,136 @@
     {
       "id": "q03-06-to-text",
       "title": "数値を文字列にする",
-      "after": "3-1-2"
+      "after": "3-1-2",
+      "refs": [
+        "2-1-6"
+      ]
     },
     {
       "id": "q03-07-is-zero",
       "title": "0 なら true を返す",
-      "after": "3-1-2"
+      "after": "3-1-2",
+      "refs": [
+        "2-1-3"
+      ]
     },
     {
       "id": "q03-08-sign",
       "title": "正なら \"plus\"、負なら \"minus\"、0 なら \"zero\" を返す",
-      "after": "3-1-3"
+      "after": "3-1-3",
+      "refs": [
+        "2-1-3"
+      ]
     },
     {
       "id": "q03-09-judge",
       "title": "60点以上なら \"合格\"、それ未満なら \"不合格\" を返す",
-      "after": "3-1-4"
+      "after": "3-1-4",
+      "refs": [
+        "2-1-3"
+      ]
     },
     {
-      "id": "q03-10-square",
-      "title": "2乗した数を返す",
-      "after": "3-1-4"
+      "id": "q03-10-double-score",
+      "title": "範囲内の点数だけを2倍にする",
+      "after": "3-1-4",
+      "refs": [
+        "2-1-7"
+      ]
     },
     {
-      "id": "q03-11-join-words",
-      "title": "2つの単語を半角スペースでつなぐ",
-      "after": "3-1-4"
+      "id": "q03-11-result-line",
+      "title": "名前の後に合否を表示する",
+      "after": "3-1-4",
+      "refs": [
+        "1-1-13",
+        "2-1-4"
+      ]
     },
     {
       "id": "q03-12-half-if-even",
       "title": "偶数なら半分にした数を、奇数なら undefined を返す",
-      "after": "3-1-5"
+      "after": "3-1-5",
+      "refs": [
+        "2-1-4"
+      ]
     },
     {
-      "id": "q03-13-ampm",
-      "title": "0〜11時なら \"午前\"、12〜23時なら \"午後\" を返す",
-      "after": "3-1-5"
+      "id": "q03-13-time-of-day",
+      "title": "時刻に応じて午前・午後・範囲外を返す",
+      "after": "3-1-5",
+      "refs": [
+        "2-1-4"
+      ]
     },
     {
-      "id": "q03-14-bigger",
-      "title": "2つの数のうち大きい方を返す",
-      "after": "3-1-5"
+      "id": "q03-14-best-score",
+      "title": "有効な2回分のうち高い点を返す",
+      "after": "3-1-5",
+      "refs": [
+        "1-3-7",
+        "2-1-7"
+      ]
     },
     {
       "id": "q03-15-char-count",
       "title": "文字数を返す",
-      "after": "3-1-5"
+      "after": "3-1-5",
+      "refs": [
+        "2-1-7"
+      ]
     },
     {
-      "id": "q03-16-is-empty-text",
-      "title": "空の文字列なら true を返す",
-      "after": "3-1-5"
+      "id": "q03-16-name-issue",
+      "title": "空と長すぎる文字列を区別する",
+      "after": "3-1-5",
+      "refs": [
+        "2-1-7"
+      ]
     },
     {
-      "id": "q03-17-yes-no",
-      "title": "true なら \"はい\"、false なら \"いいえ\" を返す",
-      "after": "3-1-5"
+      "id": "q03-17-verdict",
+      "title": "採点前・合格・不合格を区別する",
+      "after": "3-1-5",
+      "refs": [
+        "2-1-8"
+      ]
     },
     {
-      "id": "q03-18-next-year",
-      "title": "次の年を返す",
-      "after": "3-1-5"
+      "id": "q03-18-taxed-offer",
+      "title": "値引きと税を順に計算する",
+      "after": "3-1-5",
+      "refs": [
+        "1-1-7",
+        "2-1-5"
+      ]
     },
     {
-      "id": "q03-19-wrap-paren",
-      "title": "文字列を丸かっこ「」で囲む",
-      "after": "3-1-5"
+      "id": "q03-19-exam-label",
+      "title": "2回分の平均と判定を表示する",
+      "after": "3-1-5",
+      "refs": [
+        "1-1-14",
+        "2-1-6"
+      ]
     },
     {
       "id": "q03-20-first-char",
-      "title": "text[0] で最初の文字を取り出して返す",
-      "after": "3-1-6"
+      "title": "頭文字を取り出して合否と点数を表示する",
+      "after": "3-1-6",
+      "refs": [
+        "1-1-13",
+        "2-1-5"
+      ]
     },
     {
       "id": "q03-type-inference",
       "title": "型推論（応用問題）",
-      "after": "3-1-8"
+      "after": "3-1-8",
+      "refs": [
+        "1-1-14",
+        "2-1-7"
+      ]
     }
   ],
   "submit": {
@@ -125,7 +179,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-values-types-variables-type-inference"
   ],

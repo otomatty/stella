@@ -20,3 +20,12 @@ export function fileKind(extension: string): "画像" | "動画" | "文書" | "�
       return "その他";
   }
 }
+
+export function classify(file: string): "画像" | "動画" | "文書" | "その他" {
+  const name = file.trim();
+  const i = name.lastIndexOf(".");
+  if (i <= 0) {
+    return "その他";
+  }
+  return fileKind(name.slice(i + 1).toLowerCase());
+}

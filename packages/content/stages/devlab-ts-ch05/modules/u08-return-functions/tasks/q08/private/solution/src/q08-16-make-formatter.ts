@@ -5,3 +5,12 @@
 export function makeFormatter(unit: string): (n: number) => string {
   return (n) => `${n}${unit}`;
 }
+
+export function runningLabel(unit: string, start?: number): (delta: number) => string {
+  const show = makeFormatter(unit);
+  let total = start ?? 0;
+  return (delta) => {
+    total += delta;
+    return show(total);
+  };
+}

@@ -9,3 +9,48 @@ export function requireText(text: string): string {
   }
   return trimmed;
 }
+
+export function portBatch(
+  lines: readonly string[],
+  log: string[],
+): { ports: number[]; errors: string[] } {
+  const ports: number[] = [];
+  const errors: string[] = [];
+  for (const [i, line] of lines.entries()) {
+    try {
+      const data: unknown = JSON.parse(requireText(line));
+      if (
+        typeof data !== "object" ||
+        data === null ||
+        !("port" in data) ||
+        typeof data.port !== "number"
+      ) {
+        throw new Error("portなし");
+      }
+      const port = data.port;
+      if (!Number.isInteger(port) || port < 1 || port > 65535) {
+        throw new RangeError("1〜65535の整数が必要です");
+      }
+      ports.push(port);
+    } catch (error) {
+      if (!(error instanceof Error)) {
+        throw error;
+      }
+      let reason: string;
+      switch (error.name) {
+        case "SyntaxError":
+          reason = "JSON不正";
+          break;
+        case "RangeError":
+          reason = "範囲外";
+          break;
+        default:
+          reason = error.message;
+      }
+      errors.push(`${i + 1}行目: ${reason}`);
+    } finally {
+      log.push(String(i + 1));
+    }
+  }
+  return { ports, errors };
+}

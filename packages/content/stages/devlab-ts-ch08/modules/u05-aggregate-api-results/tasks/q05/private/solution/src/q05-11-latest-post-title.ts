@@ -29,3 +29,8 @@ export async function latestPostTitle(userId: number): Promise<string | undefine
   }
   return latest?.title;
 }
+
+export async function latestFor(ids: readonly number[]): Promise<(string | null | undefined)[]> {
+  const results = await Promise.allSettled(ids.map((id) => latestPostTitle(id)));
+  return results.map((r) => (r.status === "fulfilled" ? r.value : null));
+}

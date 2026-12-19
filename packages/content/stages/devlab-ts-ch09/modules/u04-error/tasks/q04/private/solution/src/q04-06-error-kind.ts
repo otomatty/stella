@@ -17,3 +17,12 @@ export function errorKind(error: unknown): string {
   }
   return "unknown";
 }
+
+export function kinds(errors: readonly unknown[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const error of errors) {
+    const kind = errorKind(error);
+    counts.set(kind, (counts.get(kind) ?? 0) + 1);
+  }
+  return counts;
+}

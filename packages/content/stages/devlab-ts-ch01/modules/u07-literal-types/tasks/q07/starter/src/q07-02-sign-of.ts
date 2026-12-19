@@ -6,4 +6,5 @@
 //   signOf(0) → 0
 //   signOf(8) → 1
 // 条件: 引数は number。戻り値は、リテラル型を | でつないだ型注釈（-1 | 0 | 1）にする。number とは書かない。
+
 export function signOf() {}

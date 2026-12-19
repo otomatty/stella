@@ -5,3 +5,12 @@
 export function combine(a: { x: number }, b: { y: number }): { x: number; y: number } {
   return { ...a, ...b };
 }
+
+export function translate(
+  point: { readonly x: number; readonly y: number },
+  delta: { x?: number; y?: number },
+): { x: number; y: number; distance: number } {
+  const { x = 0, y = 0 } = delta;
+  const next = combine({ x: point.x + x }, { y: point.y + y });
+  return { ...next, distance: Math.abs(next.x) + Math.abs(next.y) };
+}

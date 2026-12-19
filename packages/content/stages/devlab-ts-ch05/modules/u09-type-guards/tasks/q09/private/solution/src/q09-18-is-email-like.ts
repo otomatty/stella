@@ -1,6 +1,18 @@
-// 問18 【型ガード】「@」を含む文字列か。戻り値の型は value is string
-//     例: isEmailLike("a@example.com") → true
-
-export function isEmailLike(value: unknown): value is string {
-  return typeof value === "string" && value.includes("@");
+export function isText(value: unknown): value is string {
+  return typeof value === "string";
+}
+export function isEmailLike(value: unknown): boolean {
+  return isText(value) && value.includes("@");
+}
+export function addresses(values: readonly unknown[]): string[] {
+  const result: string[] = [];
+  for (const value of values) {
+    if (isText(value) && isEmailLike(value)) {
+      const s = value.trim();
+      if (!result.includes(s)) {
+        result.push(s);
+      }
+    }
+  }
+  return result;
 }

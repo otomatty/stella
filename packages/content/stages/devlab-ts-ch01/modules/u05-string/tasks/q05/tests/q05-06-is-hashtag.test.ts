@@ -7,3 +7,9 @@ test("問6 isHashtag", () => {
   expectTypeOf(isHashtag).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(isHashtag).returns.toEqualTypeOf<boolean>();
 });
+
+test("先頭にある場合だけ認める", () => {
+  expect(isHashtag(" #a")).toBe(false);
+  expect(isHashtag("#")).toBe(true);
+  expect(isHashtag("")).toBe(false);
+});

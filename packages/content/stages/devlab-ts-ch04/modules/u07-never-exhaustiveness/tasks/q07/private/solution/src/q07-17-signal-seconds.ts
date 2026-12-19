@@ -20,3 +20,17 @@ export function signalSeconds(signal: Signal): number {
       return assertNever(signal);
   }
 }
+
+export function signalLimit(signals: readonly Signal[], seconds: number): number {
+  let total = 0;
+  let count = 0;
+  for (const signal of signals) {
+    const next = total + signalSeconds(signal);
+    if (next > seconds) {
+      break;
+    }
+    total = next;
+    count++;
+  }
+  return count;
+}

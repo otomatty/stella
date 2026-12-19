@@ -12,10 +12,15 @@ export function wait(ms: number): Promise<void> {
 }
 
 export async function withTimeout(task: Task, ms: number): Promise<number> {
+  let id: number | undefined;
   const timer = new Promise<never>((_, reject) => {
-    setTimeout(() => {
+    id = setTimeout(() => {
       reject(new Error("タイムアウトしました"));
     }, ms);
   });
-  return await Promise.race([task(), timer]);
+  try {
+    return await Promise.race([task(), timer]);
+  } finally {
+    clearTimeout(id);
+  }
 }

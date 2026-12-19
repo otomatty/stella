@@ -22,3 +22,9 @@ export function levelPrefix(level: LogLevel): string {
       return assertNever(level);
   }
 }
+
+export function logText(level: LogLevel, message: string): string {
+  const text = message.trim();
+  const label = levelPrefix(level);
+  return text === "" ? label : `${label} ${text}`;
+}

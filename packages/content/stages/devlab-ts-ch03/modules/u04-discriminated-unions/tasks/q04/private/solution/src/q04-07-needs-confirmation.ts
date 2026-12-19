@@ -11,3 +11,13 @@ export type Payment =
 export function needsConfirmation(payment: Payment): boolean {
   return payment.method !== "cash";
 }
+
+export function confirmationText(payment: Payment): string {
+  if (!needsConfirmation(payment)) {
+    return "不要";
+  }
+  if (payment.method === "card") {
+    return `確認：${payment.cardNumber.slice(-4)}`;
+  }
+  return payment.method === "bank" ? `確認：${payment.bankName}` : "不要";
+}

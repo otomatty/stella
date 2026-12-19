@@ -9,3 +9,13 @@ export function decodeOr(text: string, fallback: string): string {
     return fallback;
   }
 }
+
+export function decodePath(parts: readonly string[]): string {
+  const decoded: string[] = [];
+  for (const part of parts) {
+    if (part !== "") {
+      decoded.push(decodeOr(part, "?"));
+    }
+  }
+  return decoded.join("/");
+}

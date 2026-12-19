@@ -8,3 +8,9 @@ test("問8 squareRoot", () => {
   expectTypeOf(squareRoot).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(squareRoot).returns.toEqualTypeOf<number>();
 });
+
+test("小数と負の数を区別する", () => {
+  expect(squareRoot(0.25)).toBe(0.5);
+  expect(squareRoot(0)).toBe(0);
+  expect(() => squareRoot(-0.01)).toThrow(Error);
+});

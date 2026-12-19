@@ -8,3 +8,15 @@ export function parkingFee(minutes: number): number {
   }
   return Math.ceil(minutes / 30) * 200;
 }
+
+export function parkingTotal(
+  minutes: number,
+  options: { freeMinutes?: number; cap?: number },
+): number {
+  const left = minutes - (options.freeMinutes ?? 0);
+  const fee = parkingFee(left < 0 ? 0 : left);
+  if (options.cap !== undefined && fee > options.cap) {
+    return options.cap;
+  }
+  return fee;
+}

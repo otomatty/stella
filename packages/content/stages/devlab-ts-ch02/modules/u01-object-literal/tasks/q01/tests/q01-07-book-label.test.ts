@@ -6,3 +6,8 @@ test("問7 bookLabel", () => {
   expectTypeOf(bookLabel).parameters.toEqualTypeOf<[{ title: string; price: number }]>();
   expectTypeOf(bookLabel).returns.toEqualTypeOf<string>();
 });
+
+test("0円と桁区切り", () => {
+  expect(bookLabel({ title: "入門", price: 0 })).toBe("入門（0円）");
+  expect(bookLabel({ title: "後編", price: 10000 })).toBe("後編（10,000円）");
+});

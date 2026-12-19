@@ -6,3 +6,13 @@
 export function isBefore(a: Date, b: Date): boolean {
   return a.getTime() < b.getTime();
 }
+
+export function firstAfter(dates: readonly Date[], threshold: Date): Date | undefined {
+  let next: Date | undefined;
+  for (const d of dates) {
+    if (isBefore(threshold, d) && (next === undefined || isBefore(d, next))) {
+      next = d;
+    }
+  }
+  return next === undefined ? undefined : new Date(next.getTime());
+}

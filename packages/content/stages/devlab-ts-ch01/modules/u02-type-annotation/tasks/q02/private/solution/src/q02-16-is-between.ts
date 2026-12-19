@@ -4,3 +4,7 @@
 export function isBetween(value: number, min: number, max: number): boolean {
   return value >= min && value <= max;
 }
+
+export function overlaps(start: number, end: number, hour: number): boolean {
+  return start <= end ? isBetween(hour, start, end) : hour >= start || hour <= end;
+}

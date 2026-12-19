@@ -18,3 +18,20 @@ export function countByStatus(statuses: readonly Status[]): {
   }
   return counts;
 }
+
+export function progress(
+  items: readonly ({ ok: true; value: Status } | { ok: false; error: string })[],
+): { completed: number; errors: string[] } {
+  const statuses: Status[] = [];
+  const errors: string[] = [];
+  for (const item of items) {
+    if (item.ok) {
+      statuses.push(item.value);
+    } else {
+      errors.push(item.error);
+    }
+  }
+  const { done } = countByStatus(statuses);
+  const completed = statuses.length === 0 ? 0 : Math.round((done / statuses.length) * 100);
+  return { completed, errors };
+}

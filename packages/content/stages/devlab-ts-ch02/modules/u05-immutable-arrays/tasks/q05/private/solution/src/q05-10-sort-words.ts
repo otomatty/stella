@@ -5,3 +5,8 @@
 export function sortWords(words: readonly string[]): string[] {
   return [...words].sort();
 }
+
+export function sortedNames(names: readonly string[]): string[] {
+  const clean = names.map((s) => s.trim().toLowerCase());
+  return sortWords(clean.filter((s) => s !== ""));
+}

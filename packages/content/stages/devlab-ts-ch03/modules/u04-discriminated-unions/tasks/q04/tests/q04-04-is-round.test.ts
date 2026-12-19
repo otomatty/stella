@@ -7,3 +7,8 @@ test("問4 isRound", () => {
   expectTypeOf(isRound).parameters.toEqualTypeOf<[Shape]>();
   expectTypeOf(isRound).returns.toEqualTypeOf<boolean>();
 });
+
+test("大きさではなく種類から判定する", () => {
+  expect(isRound({ kind: "circle", radius: 0 })).toBe(true);
+  expect(isRound({ kind: "square", size: 0 })).toBe(false);
+});

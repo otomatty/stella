@@ -7,3 +7,8 @@ test("問4 absDiff", () => {
   expectTypeOf(absDiff).parameters.toEqualTypeOf<[number, number]>();
   expectTypeOf(absDiff).returns.toEqualTypeOf<number>();
 });
+
+test("負の数を含む場合", () => {
+  expect(absDiff(-1.5, 2.5)).toBe(4);
+  expect(absDiff(-2, -2)).toBe(0);
+});

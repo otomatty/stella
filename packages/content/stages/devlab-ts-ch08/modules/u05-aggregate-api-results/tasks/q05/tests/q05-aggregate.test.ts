@@ -1,3 +1,5 @@
+import source from "../src/q05-aggregate.ts?raw";
+import { declaration, nodes } from "./syntax";
 import { afterEach, describe, expect, expectTypeOf, test, vi } from "vitest";
 import {
   type Api,
@@ -8,6 +10,7 @@ import {
   loadDashboard,
   loadProfile,
   loadUsers,
+  dashboardPages,
 } from "../src/q05-aggregate";
 
 afterEach(() => {
@@ -147,4 +150,41 @@ describe("formatDashboard", () => {
     const rows = await loadDashboard(createApi([3]).api, [3, 1]);
     expect(formatDashboard(rows)).toBe("鈴木: 投稿数を取得できませんでした\n山田: 投稿 2件");
   });
+});
+
+test("dashboardPages の確認", async () => {
+  expectTypeOf(dashboardPages).toEqualTypeOf<
+    (api: Api, ids: readonly number[], size: number) => Promise<string[]>
+  >();
+  const calls: number[] = [];
+  const api: Api = {
+    getUser: (id) =>
+      id === 0 ? Promise.reject(new Error("該当なし")) : Promise.resolve({ id, name: String(id) }),
+    getPosts: (id) => {
+      calls.push(id);
+      return id === 2 ? Promise.reject(new Error("失敗")) : Promise.resolve([]);
+    },
+  };
+  await expect(dashboardPages(api, [1, 2, 1, 0], 2)).resolves.toStrictEqual([
+    "1: 投稿 0件\n2: 投稿数を取得できませんでした",
+    "表示できるユーザーがいません",
+  ]);
+  expect(calls).toStrictEqual([1, 2, 2, 0]);
+  await expect(dashboardPages(api, [], 2)).resolves.toStrictEqual([]);
+  await expect(dashboardPages(api, [1], 0)).rejects.toThrow(Error);
+  vi.useFakeTimers();
+  await expect(loadProfile(api, 1)).resolves.toStrictEqual({
+    user: { id: 1, name: "1" },
+    posts: [],
+  });
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+test("非同期関数の宣言と待機", () => {
+  for (const name of ["loadProfile", "loadUsers", "loadDashboard"]) {
+    const fn = declaration(source, name);
+    expect(fn.async, name).toBe(true);
+    expect(fn.returnType, name).toBeDefined();
+    expect(nodes(fn.body, "AwaitExpression").length, name).toBeGreaterThan(0);
+  }
 });

@@ -1,4 +1,6 @@
 // このファイルは書き換えないでください
+import source from "../src/q03-07-get-user-or-null.ts?raw";
+import { declaration, nodes } from "./syntax";
 import { afterEach, beforeEach, expect, expectTypeOf, test, vi } from "vitest";
 import { getUserOrNull, API, type User } from "../src/q03-07-get-user-or-null";
 // 本物の通信をしないように、fetch を差し替える
@@ -26,4 +28,22 @@ test("問7 getUserOrNull", async () => {
   await expect(getUserOrNull(2)).rejects.toThrow("HTTP 500");
   expectTypeOf(getUserOrNull).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(getUserOrNull).returns.toEqualTypeOf<Promise<User | null>>();
+});
+
+test("境界と組み合わせ", async () => {
+  respond(null, 404);
+  await expect(getUserOrNull(3)).resolves.toBeNull();
+  respond({ id: 1, name: "a" }, 401);
+  await expect(getUserOrNull(1)).rejects.toThrow("HTTP 401");
+  respond({ id: 1, name: 4 });
+  await expect(getUserOrNull(1)).rejects.toThrow("ユーザーの形が違います");
+});
+
+test("非同期関数の宣言と待機", () => {
+  for (const name of ["getUserOrNull"]) {
+    const fn = declaration(source, name);
+    expect(fn.async, name).toBe(true);
+    expect(fn.returnType, name).toBeDefined();
+    expect(nodes(fn.body, "AwaitExpression").length, name).toBeGreaterThan(0);
+  }
 });

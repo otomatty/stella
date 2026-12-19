@@ -5,3 +5,15 @@
 export function skip(numbers: readonly number[], n: number): number[] {
   return numbers.slice(n);
 }
+
+export function page(
+  numbers: readonly number[],
+  options: { page?: number; size?: number },
+): { items: number[]; more: boolean } {
+  const { page: index = 1, size = 3 } = options;
+  if (!Number.isInteger(index) || !Number.isInteger(size) || index <= 0 || size <= 0) {
+    throw new Error("ページが不正です");
+  }
+  const rest = skip(numbers, (index - 1) * size);
+  return { items: rest.slice(0, size), more: rest.length > size };
+}

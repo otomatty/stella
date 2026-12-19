@@ -8,3 +8,7 @@ test("問5 doorText", () => {
   expectTypeOf(doorText).parameters.toEqualTypeOf<[Door]>();
   expectTypeOf(doorText).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(doorText(Object.freeze({ state: "locked", key: "秘密" }))).toBe("鍵がかかっている");
+});

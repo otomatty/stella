@@ -57,3 +57,18 @@ export function parseLogLine(line: string): LogLine | null {
 export function camelToKebab(name: string): string {
   return name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 }
+
+export function dailyAlerts(lines: readonly string[]): Map<string, string[]> {
+  const alerts = new Map<string, string[]>();
+  for (const line of lines) {
+    const row = parseLogLine(line);
+    if (row === null || row.level === "INFO") {
+      continue;
+    }
+    const day = row.time.slice(0, 10);
+    const items = new Set(alerts.get(day));
+    items.add(maskPhone(row.message));
+    alerts.set(day, [...items]);
+  }
+  return alerts;
+}

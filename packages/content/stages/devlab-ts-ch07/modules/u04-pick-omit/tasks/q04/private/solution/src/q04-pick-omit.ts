@@ -44,3 +44,22 @@ export function createUser(input: NewUser, id: number, createdAt: Date): User {
 export function applyUpdate(user: User, update: UserUpdate): User {
   return { ...user, ...update };
 }
+
+export function onboard(
+  input: NewUser,
+  id: number,
+  createdAt: Date,
+  ...updates: UserUpdate[]
+): { summary: UserSummary; profile: PublicUser; changed: (keyof UserUpdate)[] } {
+  const first = createUser(input, id, createdAt);
+  let current = first;
+  for (const update of updates) {
+    current = applyUpdate(current, update);
+  }
+  const keys: (keyof UserUpdate)[] = ["name", "email"];
+  return {
+    summary: toSummary(current),
+    profile: toPublic(current),
+    changed: keys.filter((k) => first[k] !== current[k]),
+  };
+}

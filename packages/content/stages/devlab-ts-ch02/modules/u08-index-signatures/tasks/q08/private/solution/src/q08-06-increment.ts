@@ -7,5 +7,5 @@ export function increment(
   counts: { [key: string]: number },
   key: string,
 ): { [key: string]: number } {
-  return { ...counts, [key]: (counts[key] ?? 0) + 1 };
+  return { ...counts, [key]: (Object.hasOwn(counts, key) ? (counts[key] ?? 0) : 0) + 1 };
 }

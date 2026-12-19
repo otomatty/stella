@@ -6,5 +6,26 @@ export const API = "https://api.example.com";
 
 export async function getWithToken(url: string, token: string): Promise<string> {
   const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
   return await res.text();
+}
+
+export async function firstReadable(
+  urls: readonly string[],
+  token: string,
+): Promise<string | undefined> {
+  const value = token.trim();
+  if (value === "") {
+    return undefined;
+  }
+  for (const url of urls) {
+    try {
+      return await getWithToken(url, value);
+    } catch {
+      continue;
+    }
+  }
+  return undefined;
 }

@@ -5,7 +5,12 @@
 export function isPalindrome(text: string): boolean {
   let reversed = "";
   for (const c of text) {
-    reversed = c + reversed;
+    reversed = `${c}${reversed}`;
   }
   return text === reversed;
+}
+
+export function isPhrasePalindrome(text: string): boolean {
+  const phrase = text.trim().toLowerCase().replaceAll(" ", "");
+  return phrase !== "" && isPalindrome(phrase);
 }

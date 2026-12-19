@@ -10,7 +10,15 @@ export function groupItems<T>(
   const groups: Record<string, T[]> = {};
   for (const item of items) {
     const key = keyFn(item);
-    groups[key] = [...(groups[key] ?? []), item];
+    if (!Object.hasOwn(groups, key)) {
+      Object.defineProperty(groups, key, {
+        value: [],
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
+    }
+    groups[key]?.push(item);
   }
   return groups;
 }

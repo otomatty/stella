@@ -9,3 +9,14 @@ export function makeScore(
 ): { math: number; english: number; science: number } {
   return { math, english, science };
 }
+
+export function correctScore(
+  math: number,
+  english: number,
+  science: number,
+): { math: number; english: number; science: number } {
+  const m = Math.round(Math.max(0, Math.min(100, math)));
+  const e = Math.round(Math.max(0, Math.min(100, english)));
+  const s = Math.round(Math.max(0, Math.min(100, science)));
+  return makeScore(m, e, s);
+}

@@ -31,3 +31,16 @@ export function doubleAll(numbers: readonly number[]): number[] {
 export function positives(numbers: readonly number[]): number[] {
   return numbers.filter((n) => n > 0);
 }
+
+export function bonusStats(rows: readonly { score: number; bonus?: number }[]): {
+  count: number;
+  best: number;
+  mean: number;
+} {
+  const scores = doubleAll(positives(rows.map((r) => r.score + (r.bonus ?? 0))));
+  const count = scores.length;
+  if (count === 0) {
+    return { count: 0, best: 0, mean: 0 };
+  }
+  return { count, best: max(scores), mean: Math.round(sum(scores) / count) };
+}

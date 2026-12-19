@@ -20,3 +20,21 @@ export function opSymbol(op: Op): "+" | "-" | "×" {
       return assertNever(op);
   }
 }
+
+export function formula(a: number, op: Op, b: number): string {
+  let value: number;
+  switch (op) {
+    case "add":
+      value = a + b;
+      break;
+    case "sub":
+      value = a - b;
+      break;
+    case "mul":
+      value = a * b;
+      break;
+    default:
+      return assertNever(op);
+  }
+  return `${a} ${opSymbol(op)} ${b} = ${value}`;
+}

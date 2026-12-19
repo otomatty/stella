@@ -7,3 +7,7 @@ test("問8 emptyToNull", () => {
   expectTypeOf(emptyToNull).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(emptyToNull).returns.toEqualTypeOf<string | null>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(emptyToNull(" ")).toBe(" ");
+});

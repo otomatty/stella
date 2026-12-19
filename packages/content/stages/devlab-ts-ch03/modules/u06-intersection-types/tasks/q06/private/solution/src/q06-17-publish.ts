@@ -9,3 +9,13 @@ export type Published = Draft & { publishedAt: Date };
 export function publish(draft: Draft, at: Date): Published {
   return { ...draft, publishedAt: at };
 }
+
+export function publishReady(drafts: readonly (Draft | null)[], at: Date): Published[] {
+  const result: Published[] = [];
+  for (const d of drafts) {
+    if (d !== null && d.title.trim() !== "") {
+      result.push(publish({ ...d, title: d.title.trim() }, at));
+    }
+  }
+  return result;
+}

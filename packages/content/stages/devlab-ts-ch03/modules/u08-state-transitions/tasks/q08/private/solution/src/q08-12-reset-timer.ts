@@ -13,3 +13,9 @@ export type Timer =
 export function resetTimer(timer: Timer): Timer {
   return timer.state === "idle" ? timer : { state: "idle" };
 }
+
+export function stopAndRead(timer: Timer, now: number): [Timer, number] {
+  const elapsed =
+    timer.state === "idle" ? 0 : timer.state === "paused" ? timer.elapsed : now - timer.startedAt;
+  return [resetTimer(timer), elapsed];
+}

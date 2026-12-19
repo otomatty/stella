@@ -34,6 +34,7 @@ type SavedProblem = Pick<
   typeof taskProblemResults.$inferSelect,
   | "problemId"
   | "contentHash"
+  | "creditHash"
   | "source"
   | "path"
   | "firstPassedAt"
@@ -49,6 +50,7 @@ function problemVersionKey(row: SavedProblem): string {
   return [
     row.problemId,
     row.contentHash,
+    row.creditHash,
     row.source,
     row.path,
     row.styleStatus,
@@ -69,12 +71,13 @@ function sameProblemSnapshot(
 
 /** 今の版と一致する提出と、手で済みにした提出はコードを読まなくても数えられる。 */
 function submissionNeedsCode(
-  row: Pick<SavedProblem, "problemId" | "contentHash" | "source">,
+  row: Pick<SavedProblem, "problemId" | "contentHash" | "creditHash" | "source">,
   currentHash: string,
   taskPassed: boolean,
   revisions: ProblemRevisionHashes | undefined,
 ): boolean {
-  if (taskPassed || row.contentHash === currentHash || row.source === "manual") return false;
+  if (taskPassed || row.contentHash === currentHash || row.creditHash || row.source === "manual")
+    return false;
   const current = revisions?.get(currentHash);
   const previous = revisions?.get(row.contentHash);
   const hash = current?.hashes[row.problemId];
@@ -161,6 +164,7 @@ export async function loadStageStepLocks(
         taskId: taskProblemResults.taskId,
         problemId: taskProblemResults.problemId,
         contentHash: taskProblemResults.contentHash,
+        creditHash: taskProblemResults.creditHash,
         source: taskProblemResults.source,
         styleStatus: taskProblemResults.styleStatus,
         styleAttemptId: taskProblemResults.styleAttemptId,
@@ -224,6 +228,7 @@ export async function loadStageStepLocks(
         taskId: taskProblemResults.taskId,
         problemId: taskProblemResults.problemId,
         contentHash: taskProblemResults.contentHash,
+        creditHash: taskProblemResults.creditHash,
         source: taskProblemResults.source,
         styleStatus: taskProblemResults.styleStatus,
         styleAttemptId: taskProblemResults.styleAttemptId,

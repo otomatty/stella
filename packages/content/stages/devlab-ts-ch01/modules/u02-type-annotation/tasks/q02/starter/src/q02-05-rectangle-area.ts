@@ -5,4 +5,5 @@
 //   rectangleArea(3, 4) → 12
 //   rectangleArea(10, 0) → 0
 // 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (number, number)、戻り値の型は number になる。
+
 export function rectangleArea() {}

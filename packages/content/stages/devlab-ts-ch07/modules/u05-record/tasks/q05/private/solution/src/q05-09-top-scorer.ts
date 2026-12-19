@@ -6,7 +6,7 @@ export function topScorer(scores: Record<string, number>): string | undefined {
   let top: string | undefined;
   let best = -Infinity;
   for (const [name, score] of Object.entries(scores)) {
-    if (score > best) {
+    if (top === undefined || score > best) {
       top = name;
       best = score;
     }

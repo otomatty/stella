@@ -9,3 +9,9 @@ test("問14 isNumberList", () => {
   expectTypeOf(isNumberList).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(isNumberList).returns.toEqualTypeOf<boolean>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(isNumberList([1, 2, "3"])).toBe(false);
+  expect(isNumberList([1, null])).toBe(false);
+  expect(isNumberList([NaN, Infinity])).toBe(true);
+});

@@ -37,3 +37,14 @@ export async function createTodo(title: string): Promise<Todo> {
   }
   return data;
 }
+
+export async function createTodos(titles: readonly string[]): Promise<number[]> {
+  const ids: number[] = [];
+  for (const raw of titles) {
+    const title = raw.trim();
+    if (title !== "") {
+      ids.push((await createTodo(title)).id);
+    }
+  }
+  return ids;
+}

@@ -7,3 +7,8 @@ test("問5 hasWord", () => {
   expectTypeOf(hasWord).parameters.toEqualTypeOf<[string, string]>();
   expectTypeOf(hasWord).returns.toEqualTypeOf<boolean>();
 });
+
+test("大文字と小文字を区別する", () => {
+  expect(hasWord("Code", "code")).toBe(false);
+  expect(hasWord("Code", "od")).toBe(true);
+});

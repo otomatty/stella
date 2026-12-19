@@ -7,3 +7,8 @@ test("問8 padId", () => {
   expectTypeOf(padId).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(padId).returns.toEqualTypeOf<string>();
 });
+
+test("4桁以上は切り捨てない", () => {
+  expect(padId(0)).toBe("0000");
+  expect(padId(12345)).toBe("12345");
+});

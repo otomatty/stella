@@ -5,8 +5,23 @@
 export async function parseAge(task: () => Promise<string>): Promise<number> {
   const text = await task();
   const age = Number(text);
-  if (!Number.isInteger(age) || age < 0) {
+  if (text.trim() === "" || !Number.isInteger(age) || age < 0) {
     throw new Error(`年齢が正しくありません: ${text}`);
   }
   return age;
+}
+
+export async function collectAges(
+  tasks: readonly (() => Promise<string>)[],
+): Promise<{ ages: number[]; invalid: number[] }> {
+  const ages: number[] = [];
+  const invalid: number[] = [];
+  for (const [i, t] of tasks.entries()) {
+    try {
+      ages.push(await parseAge(t));
+    } catch {
+      invalid.push(i);
+    }
+  }
+  return { ages, invalid };
 }

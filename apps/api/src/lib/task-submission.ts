@@ -497,6 +497,7 @@ export async function reviewTaskSubmission(
           .select({
             problemId: taskProblemResults.problemId,
             contentHash: taskProblemResults.contentHash,
+            creditHash: taskProblemResults.creditHash,
             source: taskProblemResults.source,
             styleStatus: taskProblemResults.styleStatus,
             path: taskProblemResults.path,

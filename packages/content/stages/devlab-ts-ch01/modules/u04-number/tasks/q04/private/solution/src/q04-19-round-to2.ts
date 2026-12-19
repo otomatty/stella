@@ -5,3 +5,10 @@
 export function roundTo2(n: number): number {
   return Math.round(n * 100) / 100;
 }
+
+export function growthRate(before: number, after: number): number {
+  if (before <= 0 || !Number.isFinite(before) || !Number.isFinite(after)) {
+    throw new Error("計算できません");
+  }
+  return roundTo2(((after - before) / before) * 100);
+}

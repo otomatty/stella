@@ -3,9 +3,12 @@
 // 型変数を unknown で置き換えないでください。
 
 export function mapValues<T, U>(record: Record<string, T>, fn: (value: T) => U): Record<string, U> {
-  const result: Record<string, U> = {};
-  for (const [key, value] of Object.entries(record)) {
-    result[key] = fn(value);
-  }
-  return result;
+  return Object.fromEntries(Object.entries(record).map(([key, v]) => [key, fn(v)]));
+}
+
+export function eachGroup<T, U>(
+  record: Record<string, T[]>,
+  fn: (row: T) => U,
+): Record<string, ReturnType<typeof fn>[]> {
+  return mapValues(record, (rows) => rows.map((row) => fn(row)));
 }

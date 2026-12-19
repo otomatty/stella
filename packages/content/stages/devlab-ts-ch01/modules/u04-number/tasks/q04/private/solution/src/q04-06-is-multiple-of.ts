@@ -4,3 +4,8 @@
 export function isMultipleOf(n: number, base: number): boolean {
   return n % base === 0;
 }
+
+export function boxesNeeded(n: number, size: number): number {
+  const full = Math.floor(n / size);
+  return isMultipleOf(n, size) ? full : full + 1;
+}

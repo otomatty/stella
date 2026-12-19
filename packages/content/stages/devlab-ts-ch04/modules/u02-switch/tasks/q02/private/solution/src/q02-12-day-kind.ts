@@ -19,3 +19,12 @@ export function dayKind(day: string): "平日" | "週末" {
       throw new Error(`曜日ではありません: ${day}`);
   }
 }
+
+export function busPrice(day: string, age: number): number {
+  const weekend = dayKind(day) === "週末";
+  if (age < 6) {
+    return 0;
+  }
+  const price = age <= 12 ? 120 : 240;
+  return weekend ? price / 2 : price;
+}

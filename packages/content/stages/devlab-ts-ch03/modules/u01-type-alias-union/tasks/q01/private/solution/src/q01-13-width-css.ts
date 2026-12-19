@@ -8,3 +8,8 @@ export type Width = number | "auto";
 export function widthCss(width: Width): string {
   return width === "auto" ? width : `${width}px`;
 }
+
+export function layoutWidth(value: { width?: Width; max: number }): string {
+  const width = value.width ?? "auto";
+  return widthCss(width === "auto" ? width : Math.min(value.max, Math.max(0, width)));
+}

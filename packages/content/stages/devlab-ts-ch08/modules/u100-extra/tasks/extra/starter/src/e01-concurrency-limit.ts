@@ -14,5 +14,14 @@
 //
 // 説明すること（答えは、この下に // のコメントで書く）
 // - 「limit 個ずつ区切って Promise.all で待つ」書き方と比べて、どんなときに速くなるか
+// limit は1以上の整数に限ります。
+//
+// 追加する関数も同じファイルから export します。
+// async function mapRetried<T, R>(items: readonly T[], limit: number,
+// fn: (item: T) => Promise<R>): Promise<{ values: R[]; failed: number[] }>
+// mapWithLimit の実行枠の中で各処理を失敗時に1度だけ再試行します。最後まで失敗した位置を0始まりで、
+// 成功した値とともにそれぞれ入力順で返します。再試行も同時実行数に含めます。
+//
+// 復習　08章Q01問17、08章Q02問19、08章Q04問7、08章Q04問16、08章Q05問20
 
 export function mapWithLimit() {}

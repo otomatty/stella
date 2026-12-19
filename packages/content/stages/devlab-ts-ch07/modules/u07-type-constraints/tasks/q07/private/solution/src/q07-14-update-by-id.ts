@@ -10,3 +10,15 @@ export function updateById<T extends { id: number }>(
 ): T[] {
   return items.map((item) => (item.id === id ? { ...item, ...patch } : item));
 }
+
+export function revise<T extends { id: number }, K extends keyof T>(
+  rows: readonly T[],
+  key: K,
+  changes: readonly [number, T[K]][],
+): T[] {
+  let result = [...rows];
+  for (const [id, value] of changes) {
+    result = result.map((row) => (row.id === id ? { ...row, [key]: value } : row));
+  }
+  return result;
+}

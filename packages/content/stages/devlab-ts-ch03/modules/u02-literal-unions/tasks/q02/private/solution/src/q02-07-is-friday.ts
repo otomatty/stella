@@ -8,3 +8,7 @@ export type Weekday = "月" | "火" | "水" | "木" | "金";
 export function isFriday(day: Weekday): boolean {
   return day === "金";
 }
+
+export function fridayCount(days: readonly Weekday[]): number {
+  return days.filter((day) => isFriday(day)).length;
+}

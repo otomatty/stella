@@ -7,3 +7,10 @@ test("問7 turnOff", () => {
   expectTypeOf(turnOff).parameters.toEqualTypeOf<[Light]>();
   expectTypeOf(turnOff).returns.toEqualTypeOf<Light>();
 });
+
+test("状態を変更する場合と元のオブジェクトを返す場合", () => {
+  const before = Object.freeze({ state: "on", brightness: 0 });
+  const unchanged = Object.freeze({ state: "off" });
+  expect(turnOff(unchanged)).toBe(unchanged);
+  expect(turnOff(before)).toStrictEqual({ state: "off" });
+});

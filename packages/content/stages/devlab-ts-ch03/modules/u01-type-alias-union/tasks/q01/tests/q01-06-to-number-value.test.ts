@@ -7,3 +7,9 @@ test("問6 toNumberValue", () => {
   expectTypeOf(toNumberValue).parameters.toEqualTypeOf<[string | number]>();
   expectTypeOf(toNumberValue).returns.toEqualTypeOf<number>();
 });
+
+test("数値のままの場合と変換できない場合", () => {
+  expect(toNumberValue(-0.5)).toBe(-0.5);
+  expect(toNumberValue("01")).toBe(1);
+  expect(toNumberValue("bad")).toBe(NaN);
+});

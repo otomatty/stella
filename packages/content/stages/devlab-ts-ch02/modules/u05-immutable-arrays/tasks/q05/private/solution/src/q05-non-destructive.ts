@@ -35,3 +35,15 @@ export function removeAt(books: readonly Book[], index: number): Book[] {
 export function sortByPrice(books: readonly Book[]): Book[] {
   return [...books].sort((a, b) => a.price - b.price);
 }
+
+export function replaceBook(
+  books: readonly Book[],
+  index: number,
+  replacement: Book,
+  options: { maxPrice?: number },
+): Book[] {
+  const added = addItem(removeAt(books, index), replacement);
+  const cap = options.maxPrice;
+  const filtered = cap === undefined ? added : added.filter((b) => b.price <= cap);
+  return sortByPrice(filtered);
+}

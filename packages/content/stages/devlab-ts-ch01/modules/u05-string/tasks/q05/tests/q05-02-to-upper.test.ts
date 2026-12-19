@@ -7,3 +7,8 @@ test("問2 toUpper", () => {
   expectTypeOf(toUpper).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(toUpper).returns.toEqualTypeOf<string>();
 });
+
+test("英字以外はそのまま", () => {
+  expect(toUpper("a1-あZ")).toBe("A1-あZ");
+  expect(toUpper("")).toBe("");
+});

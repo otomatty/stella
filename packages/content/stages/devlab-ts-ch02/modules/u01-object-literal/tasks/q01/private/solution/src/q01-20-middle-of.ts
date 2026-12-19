@@ -5,3 +5,19 @@
 export function middleOf(range: { start: number; end: number }): number {
   return (range.start + range.end) / 2;
 }
+
+export function studentReport(
+  name: string,
+  math: number,
+  english: number,
+  science: number,
+): { name: string; average: number; label: string } {
+  const student = name.trim();
+  if (student === "") {
+    throw new Error("名前が必要です");
+  }
+  const scores = { math, english, science };
+  const average = Math.round((scores.math + scores.english + scores.science) / 3);
+  const grade = average >= 80 ? "A" : average >= 60 ? "B" : "C";
+  return { name: student, average, label: `${student}：${average}点（${grade}）` };
+}

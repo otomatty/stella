@@ -12,3 +12,10 @@ export function retry(times: number, fn: (attempt: number) => boolean): boolean 
   }
   return false;
 }
+
+export function retryLog(log: number[], fn: (attempt: number) => boolean, times = 3): boolean {
+  return retry(times, (i) => {
+    log.push(i);
+    return fn(i);
+  });
+}

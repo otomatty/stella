@@ -1,3 +1,5 @@
+import source from "../src/q05-record.ts?raw";
+import { typeOperators } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
 import {
   CATEGORY_LABELS,
@@ -6,6 +8,7 @@ import {
   countByCategory,
   indexByName,
   totalByCategory,
+  saleSummary,
 } from "../src/q05-record";
 
 const items = (): Item[] => [
@@ -55,4 +58,34 @@ describe("indexByName", () => {
     expectTypeOf(indexByName).parameters.toEqualTypeOf<[readonly Item[]]>();
     expectTypeOf(indexByName).returns.toEqualTypeOf<Record<string, Item>>();
   });
+});
+
+test("saleSummary の確認", () => {
+  expect(
+    saleSummary(
+      [
+        { name: "a", category: "food", price: 20 },
+        { name: "b", category: "food", price: 12 },
+        { name: "a", category: "drink", price: 0 },
+        { name: "c", category: "other", price: 1 },
+      ],
+      { other: 2 },
+    ),
+  ).toStrictEqual(["食べ物: 1件・12円", "飲み物: 1件・0円"]);
+  expect(saleSummary([], {})).toStrictEqual([]);
+  expect(
+    saleSummary([{ name: "__proto__", category: "drink", price: 5 }], { drink: 5 }),
+  ).toStrictEqual(["飲み物: 1件・5円"]);
+  expectTypeOf(saleSummary).toEqualTypeOf<
+    (items: readonly Item[], minimum: Partial<Record<Category, number>>) => string[]
+  >();
+});
+
+test("指定された型の作り方を確認する", () => {
+  const tagscountByCategory = typeOperators(source, "countByCategory");
+  expect(tagscountByCategory, "countByCategory").toContain("Record");
+  const tagstotalByCategory = typeOperators(source, "totalByCategory");
+  expect(tagstotalByCategory, "totalByCategory").toContain("Record");
+  const tagsindexByName = typeOperators(source, "indexByName");
+  expect(tagsindexByName, "indexByName").toContain("Record");
 });

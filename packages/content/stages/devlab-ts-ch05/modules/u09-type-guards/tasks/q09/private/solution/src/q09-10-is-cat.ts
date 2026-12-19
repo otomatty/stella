@@ -7,3 +7,7 @@ export type Pet = { kind: "dog"; bark: string } | { kind: "cat"; meow: string };
 export function isCat(pet: Pet): pet is { kind: "cat"; meow: string } {
   return pet.kind === "cat";
 }
+
+export function catVoices(pets: readonly Pet[]): string[] {
+  return pets.filter(isCat).map((cat) => cat.meow);
+}

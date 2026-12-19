@@ -7,3 +7,7 @@ test("問12 countPresent", () => {
   expectTypeOf(countPresent).parameters.toEqualTypeOf<[readonly (string | undefined)[]]>();
   expectTypeOf(countPresent).returns.toEqualTypeOf<number>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(countPresent(["", undefined, "  ", "A"])).toBe(3);
+});

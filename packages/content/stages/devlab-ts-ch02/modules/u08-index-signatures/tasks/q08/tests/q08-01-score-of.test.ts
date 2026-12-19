@@ -7,3 +7,8 @@ test("問1 scoreOf", () => {
   expectTypeOf(scoreOf).parameters.toEqualTypeOf<[{ [name: string]: number }, string]>();
   expectTypeOf(scoreOf).returns.toEqualTypeOf<number>();
 });
+
+test("継承される名前と登録された名前を区別する", () => {
+  expect(scoreOf({}, "toString")).toBe(0);
+  expect(scoreOf({ ["__proto__"]: 13 }, "__proto__")).toBe(13);
+});

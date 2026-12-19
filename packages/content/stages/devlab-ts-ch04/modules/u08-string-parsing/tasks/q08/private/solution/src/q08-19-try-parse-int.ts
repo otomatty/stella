@@ -10,3 +10,37 @@ export function tryParseInt(
   }
   return { ok: true, value: Number(text) };
 }
+
+export function integersUntilEnd(items: readonly string[]): { values: number[]; errors: string[] } {
+  const values: number[] = [];
+  const errors: string[] = [];
+  for (const raw of items) {
+    const text = raw.trim();
+    if (text === "END") {
+      break;
+    }
+    if (text === "") {
+      continue;
+    }
+    const result = tryParseInt(text);
+    if (result.ok) {
+      values.push(result.value);
+    } else {
+      errors.push(result.error);
+    }
+  }
+  return { values, errors };
+}
+
+export function totalUntilEnd(items: readonly string[], strict: boolean): number {
+  const { values, errors } = integersUntilEnd(items);
+  const first = errors[0];
+  if (strict && first !== undefined) {
+    throw new Error(first);
+  }
+  let total = 0;
+  for (const value of values) {
+    total += value;
+  }
+  return total;
+}

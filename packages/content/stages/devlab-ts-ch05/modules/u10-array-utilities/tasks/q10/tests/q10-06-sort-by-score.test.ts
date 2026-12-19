@@ -12,3 +12,15 @@ test("問6 sortByScore", () => {
   expectTypeOf(sortByScore).parameters.toEqualTypeOf<[readonly Student[]]>();
   expectTypeOf(sortByScore).returns.toEqualTypeOf<Student[]>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(
+    sortByScore(
+      Object.freeze([
+        { name: "空", grade: 1, score: 60 },
+        { name: "海", grade: 2, score: 90 },
+        { name: "山", grade: 1, score: 90 },
+      ]),
+    ).map((s) => s.name),
+  ).toStrictEqual(["海", "山", "空"]);
+});

@@ -6,6 +6,7 @@
 //   splitBill(9000, 3) → 3000（割り切れるのでそのまま）
 //   splitBill(1000, 4) → 300（250 を 100 円単位に切り上げ）
 // 条件: 1人あたりの金額を const の変数に入れてから切り上げる。
+
 export function splitBill(total: number, people: number): number {
   // ここに書く
 }

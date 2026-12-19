@@ -10,3 +10,16 @@ export type Discounted = Priced & { discount: number };
 export function finalPrice(x: Discounted): number {
   return Math.max(x.price - x.discount, 0);
 }
+
+export function discountTotal(
+  items: readonly (Discounted & { count: number })[],
+): { ok: true; value: number } | { ok: false; error: string } {
+  let total = 0;
+  for (const [i, item] of items.entries()) {
+    if (item.count <= 0 || !Number.isInteger(item.count)) {
+      return { ok: false, error: `${i + 1}行目` };
+    }
+    total += finalPrice(item) * item.count;
+  }
+  return { ok: true, value: total };
+}

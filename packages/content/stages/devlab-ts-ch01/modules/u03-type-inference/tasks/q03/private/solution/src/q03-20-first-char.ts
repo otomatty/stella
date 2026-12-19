@@ -4,3 +4,12 @@
 export function firstChar(text: string) {
   return text[0];
 }
+
+export function passBadge(name: string, score: number) {
+  const c = firstChar(name);
+  if (c === undefined || score < 0 || score > 100) {
+    return undefined;
+  }
+  const label = score >= 60 ? "合格" : "不合格";
+  return `${c.toUpperCase()}（${score}点・${label}）`;
+}

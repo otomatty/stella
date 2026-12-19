@@ -11,3 +11,28 @@ export type Ticket =
 export function countUnfinished(tickets: readonly Ticket[]): number {
   return tickets.filter((ticket) => ticket.status !== "closed").length;
 }
+
+export function finishMine(
+  rows: readonly Ticket[],
+  me: string,
+  resolution: string,
+): { ok: true; tickets: Ticket[]; left: number } | { ok: false; error: "空欄" | "担当なし" } {
+  const text = resolution.trim();
+  if (text === "") {
+    return { ok: false, error: "空欄" };
+  }
+  let changed = false;
+  const tickets: Ticket[] = [];
+  for (const t of rows) {
+    if (t.status === "assigned" && t.assignee === me) {
+      changed = true;
+      tickets.push({ status: "closed", title: t.title, resolution: text });
+    } else {
+      tickets.push(t);
+    }
+  }
+  if (!changed) {
+    return { ok: false, error: "担当なし" };
+  }
+  return { ok: true, tickets, left: countUnfinished(tickets) };
+}

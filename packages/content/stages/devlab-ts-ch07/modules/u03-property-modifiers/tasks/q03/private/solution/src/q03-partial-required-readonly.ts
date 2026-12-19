@@ -48,3 +48,17 @@ export function freezeProfile(profile: Profile): Readonly<Profile> {
 export function changedKeys(before: Profile, after: Profile): (keyof Profile)[] {
   return KEYS.filter((key) => before[key] !== after[key]);
 }
+
+export function publishProfile(
+  draft: Partial<Profile>,
+  patches: readonly Partial<Profile>[],
+): { profile: Readonly<Required<Profile>>; changes: (keyof Profile)[][] } {
+  let current = completeProfile(draft);
+  const changes: (keyof Profile)[][] = [];
+  for (const patch of patches) {
+    const next = updateProfile(current, patch);
+    changes.push(changedKeys(current, next));
+    current = next;
+  }
+  return { profile: freezeProfile(current), changes };
+}

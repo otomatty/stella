@@ -13,3 +13,14 @@ export function firstRepeatedChar(text: string): string | undefined {
   }
   return found;
 }
+
+export function repeatedLetter(text: string): string | undefined {
+  let letters = "";
+  for (const c of text.toLowerCase()) {
+    if (c < "a" || c > "z") {
+      continue;
+    }
+    letters += c;
+  }
+  return firstRepeatedChar(letters);
+}

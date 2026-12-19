@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch06/u02-access-modifiers@9",
-  "contentHash": "cb586e29a0958764301b5a916fdb545ecc749e6fda7b2705a72b0045e527c6b6",
+  "unitId": "devlab-ts-ch06/u02-access-modifiers@10",
+  "contentHash": "fea10f7ac2c612e80a193af210cf5aff82274f27285130773ad73edbd41b7487",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

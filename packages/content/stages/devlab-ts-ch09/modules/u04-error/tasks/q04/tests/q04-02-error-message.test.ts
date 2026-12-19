@@ -9,3 +9,8 @@ test("問2 errorMessage", () => {
   expectTypeOf(errorMessage).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(errorMessage).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(errorMessage(new RangeError(""))).toBe("");
+  expect(errorMessage({ message: "x" })).toBe("不明なエラー");
+});

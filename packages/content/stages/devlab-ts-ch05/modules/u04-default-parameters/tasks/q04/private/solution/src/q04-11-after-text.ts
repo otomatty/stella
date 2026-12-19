@@ -6,3 +6,11 @@
 export function afterText(seconds = 1): string {
   return `${seconds}秒後`;
 }
+
+export function schedule(delays: readonly number[], prefix = "開始"): string[] {
+  let sum = 0;
+  return delays.map((n) => {
+    sum += n;
+    return `${prefix}: ${afterText(sum)}`;
+  });
+}

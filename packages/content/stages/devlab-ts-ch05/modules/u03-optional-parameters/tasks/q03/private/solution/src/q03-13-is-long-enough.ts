@@ -6,3 +6,14 @@
 export function isLongEnough(text: string, min?: number): boolean {
   return text.length >= (min ?? 8);
 }
+
+export function allowedNames(names: readonly string[], min?: number): string[] {
+  const result: string[] = [];
+  for (const raw of names) {
+    const name = raw.trim();
+    if (isLongEnough(name, min) && !result.includes(name)) {
+      result.push(name);
+    }
+  }
+  return result;
+}

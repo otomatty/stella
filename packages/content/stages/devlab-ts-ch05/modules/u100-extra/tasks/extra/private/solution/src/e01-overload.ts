@@ -32,3 +32,16 @@ export function pick(items: readonly string[]): string[];
 export function pick(items: readonly string[], index?: number): string | undefined | string[] {
   return index === undefined ? [...items] : items[index];
 }
+
+export function pickNumber(items: readonly string[], index?: number): number | undefined {
+  const chosen = index === undefined ? pick(items) : [pick(items, index)];
+  for (const raw of chosen) {
+    if (raw !== undefined && raw.trim() !== "") {
+      const n = convert(raw);
+      if (Number.isFinite(n)) {
+        return n;
+      }
+    }
+  }
+  return undefined;
+}

@@ -6,3 +6,20 @@
 export function passOrFail(score: number, pass = 60): "合格" | "不合格" {
   return score >= pass ? "合格" : "不合格";
 }
+
+export function recordGrades(
+  log: string[],
+  scores: readonly number[],
+  pass = 60,
+  label?: string,
+): number {
+  let count = 0;
+  for (const score of scores) {
+    const result = passOrFail(score, pass);
+    log.push(`${label ?? "判定"}: ${result}`);
+    if (result === "合格") {
+      count++;
+    }
+  }
+  return count;
+}

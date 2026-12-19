@@ -10,3 +10,15 @@ test("問7 rankLabels", () => {
   expectTypeOf(rankLabels).parameters.toEqualTypeOf<[readonly Student[]]>();
   expectTypeOf(rankLabels).returns.toEqualTypeOf<string[]>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(
+    rankLabels(
+      Object.freeze([
+        { name: "空", grade: 1, score: 60 },
+        { name: "海", grade: 2, score: 90 },
+        { name: "山", grade: 1, score: 90 },
+      ]),
+    ),
+  ).toStrictEqual(["1位 海", "2位 山", "3位 空"]);
+});

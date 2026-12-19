@@ -22,102 +22,175 @@
     {
       "id": "q08-02-has-key",
       "title": "key があれば true",
-      "after": "8-1-2"
+      "after": "8-1-2",
+      "refs": [
+        "2-1-3"
+      ]
     },
     {
       "id": "q08-03-set-score",
       "title": "name の点数を score にした、新しいオブジェクトを返す",
-      "after": "8-1-3"
+      "after": "8-1-3",
+      "refs": [
+        "3-1-2"
+      ]
     },
     {
       "id": "q08-04-key-count",
       "title": "キーの数を返す",
-      "after": "8-2-1"
+      "after": "8-2-1",
+      "refs": [
+        "4-1-2"
+      ]
     },
     {
       "id": "q08-05-sum-values",
       "title": "値の合計を返す",
-      "after": "8-2-2"
+      "after": "8-2-2",
+      "refs": [
+        "4-1-2"
+      ]
     },
     {
       "id": "q08-06-increment",
       "title": "key の値を1増やした、新しいオブジェクトを返す",
-      "after": "8-2-2"
+      "after": "8-2-2",
+      "refs": [
+        "3-1-2"
+      ]
     },
     {
       "id": "q08-07-count-words",
       "title": "単語ごとに、出てきた回数を数える",
-      "after": "8-2-3"
+      "after": "8-2-3",
+      "refs": [
+        "4-1-2"
+      ]
     },
     {
       "id": "q08-08-count-chars",
       "title": "文字ごとに、出てきた回数を数える",
-      "after": "8-2-3"
+      "after": "8-2-3",
+      "refs": [
+        "devlab-ts-ch01:1-2-9"
+      ]
     },
     {
       "id": "q08-09-keys-of",
-      "title": "キーを並べた配列を返す",
-      "after": "8-2-3"
+      "title": "在庫表のキーから指定数以上の商品を選ぶ",
+      "after": "8-2-3",
+      "refs": [
+        "4-1-2"
+      ]
     },
     {
       "id": "q08-10-top-key",
       "title": "値がいちばん大きいキーを返す",
-      "after": "8-2-5"
+      "after": "8-2-5",
+      "refs": [
+        "7-1-3"
+      ]
     },
     {
       "id": "q08-11-invert",
       "title": "キーと値を入れ替えたオブジェクトを返す",
-      "after": "8-2-5"
+      "after": "8-2-5",
+      "refs": [
+        "6-1-2"
+      ]
     },
     {
       "id": "q08-12-pick-keys",
       "title": "keys に含まれるキーだけを取り出した、新しいオブジェクトを返す",
-      "after": "8-2-5"
+      "after": "8-2-5",
+      "refs": [
+        "4-2-4"
+      ]
     },
     {
       "id": "q08-13-remove-key",
       "title": "key を除いた、新しいオブジェクトを返す",
-      "after": "8-2-5"
+      "after": "8-2-5",
+      "refs": [
+        "5-2-3"
+      ]
     },
     {
       "id": "q08-14-merge-counts",
       "title": "2つの集計を合わせる",
-      "after": "8-2-5"
+      "after": "8-2-5",
+      "refs": [
+        "3-1-3"
+      ]
     },
     {
       "id": "q08-15-group-by-length",
       "title": "単語を文字数ごとにまとめる",
-      "after": "8-3-1"
+      "after": "8-3-1",
+      "refs": [
+        "devlab-ts-ch01:5-1-5",
+        "4-2-2"
+      ]
     },
     {
       "id": "q08-16-price-of",
       "title": "価格表から item の価格を返す",
-      "after": "8-3-1"
+      "after": "8-3-1",
+      "refs": [
+        "1-1-4",
+        "2-1-3"
+      ]
     },
     {
       "id": "q08-17-order-total",
       "title": "価格表 prices と注文 orderから合計金額を返す",
-      "after": "8-3-1"
+      "after": "8-3-1",
+      "refs": [
+        "3-1-3",
+        "4-1-2"
+      ]
     },
     {
       "id": "q08-18-filter-at-least",
       "title": "値が min 以上のキーだけを残した、新しいオブジェクトを返す",
-      "after": "8-3-1"
+      "after": "8-3-1",
+      "refs": [
+        "4-2-3",
+        "5-2-2",
+        "6-2-2"
+      ]
     },
     {
       "id": "q08-19-entries-text",
       "title": "「キー=値」を「, 」でつないだ文字列にする",
-      "after": "8-3-2"
+      "after": "8-3-2",
+      "refs": [
+        "devlab-ts-ch01:5-1-7",
+        "5-2-3"
+      ]
     },
     {
       "id": "q08-20-lookup-or",
-      "title": "key の値を返す",
-      "after": "8-3-2"
+      "title": "注文と価格表を照合して明細と合計を作る",
+      "after": "8-3-2",
+      "refs": [
+        "1-1-4",
+        "2-1-3",
+        "4-1-2",
+        "6-2-2",
+        "7-1-3"
+      ]
     },
     {
       "id": "q08-inventory",
       "title": "在庫の集計（総合問題）",
-      "after": "8-3-3"
+      "after": "8-3-3",
+      "refs": [
+        "3-1-3",
+        "4-1-2",
+        "6-2-2",
+        "7-1-3"
+      ]
     }
   ],
   "submit": {
@@ -127,7 +200,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-values-types-variables-object-index-signature",
     "SRC-typescriptbook-values-types-variables-object-how-to-loop-an-object"

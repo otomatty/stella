@@ -6,3 +6,13 @@
 export function includesValue<T>(items: readonly T[], value: T): boolean {
   return items.includes(value);
 }
+
+export function missing<T>(available: readonly T[], wanted: readonly T[]): T[] {
+  const out: T[] = [];
+  for (const x of wanted) {
+    if (!includesValue(available, x) && !includesValue(out, x)) {
+      out.push(x);
+    }
+  }
+  return out;
+}

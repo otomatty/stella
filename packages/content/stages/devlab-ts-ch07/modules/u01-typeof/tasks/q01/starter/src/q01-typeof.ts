@@ -15,6 +15,16 @@
 // 説明すること（答えは、この下に // のコメントで書く）
 // - 型 Config を手で書いた場合と比べて、typeof で作ると何がうれしいか
 // 定義済みの定数は書き換えず、関数の引数と戻り値に型注釈を付けます。
+//
+// 追加する関数も同じファイルから export します。
+// buildConfig(input: { theme: string; host?: string; port?: number; debug?: boolean }): { theme: Theme;
+//   settings: Config } | undefined
+// isTheme でテーマを確かめ、ポートが指定されたら1〜65535の整数かを確かめます。
+// どちらか不正なら undefined。正しければ、テーマを除いた設定に mergeConfig を使い、
+// features もコピーした設定とテーマを返します。
+// 例　buildConfig({theme:"blue"}) → undefined
+//
+// 復習　問16、問17、問20、06章Q02問12、06章Q05問13
 
 export const DEFAULT_CONFIG = {
   host: "localhost",

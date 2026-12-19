@@ -12,6 +12,13 @@
 // どの関数も、テストは「数値の配列なら number、文字列の配列なら string」のように、
 // 渡した型に合わせて戻り値の型が変わるかを確かめます
 // first と last の配列の引数は readonly T[] にします。
+//
+// 追加する関数も同じファイルから export します。
+// edgeBoxes<A, B>(items: readonly A[], labels: readonly B[], copies: number): Box<[A, B]>[]
+// 先頭の要素と最後のラベルで pair を作り、repeat を使って指定回数分の別々の箱に入れます。
+// どちらかが空なら []、値が undefined でも要素があれば箱を作ります。copies は0以上の整数です。
+//
+// 復習　問2、問3、問6、問8、02章Q06問1、02章Q04問4
 
 export function first() {}
 

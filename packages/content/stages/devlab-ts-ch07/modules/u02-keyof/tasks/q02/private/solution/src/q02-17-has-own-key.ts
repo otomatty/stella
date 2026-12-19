@@ -3,5 +3,19 @@
 // 引数と戻り値に型注釈を付けます。
 
 export function hasOwnKey(obj: object, key: string): boolean {
-  return key in obj;
+  return Object.hasOwn(obj, key);
+}
+
+export const SETTINGS = { theme: "light", fontSize: 14, beta: false };
+export function presentSettings(
+  obj: object,
+  keys: readonly (keyof typeof SETTINGS)[],
+): (keyof typeof SETTINGS)[] {
+  const out: (keyof typeof SETTINGS)[] = [];
+  for (const k of keys) {
+    if (hasOwnKey(obj, k) && !out.includes(k)) {
+      out.push(k);
+    }
+  }
+  return out;
 }

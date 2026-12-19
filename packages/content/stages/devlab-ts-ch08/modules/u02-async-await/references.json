@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch08/u02-async-await@9",
-  "contentHash": "63032b9c062f79a89457f299f58953d839c121d8c4a89c089ce4387d64e3849d",
+  "unitId": "devlab-ts-ch08/u02-async-await@10",
+  "contentHash": "aa9438397be313f446ce5e950ddac87c32cd81828dc3b1ceb0f826fd7bf3b6d5",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

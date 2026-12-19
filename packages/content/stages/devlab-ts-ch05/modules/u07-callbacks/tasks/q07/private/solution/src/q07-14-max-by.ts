@@ -9,7 +9,7 @@ export function maxBy(words: readonly string[], fn: (w: string) => number): stri
   let bestValue = -Infinity;
   for (const word of words) {
     const value = fn(word);
-    if (value > bestValue) {
+    if (best === undefined || value > bestValue) {
       best = word;
       bestValue = value;
     }

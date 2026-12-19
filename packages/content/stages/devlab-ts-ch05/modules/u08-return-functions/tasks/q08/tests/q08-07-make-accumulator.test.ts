@@ -8,3 +8,9 @@ test("問7 makeAccumulator", () => {
   expectTypeOf(makeAccumulator).parameters.toEqualTypeOf<[]>();
   expectTypeOf(makeAccumulator).returns.toEqualTypeOf<(n: number) => number>();
 });
+
+test("境界と組み合わせ", () => {
+  const a = makeAccumulator();
+  const b = makeAccumulator();
+  expect([a(-1), a(0), b(8), a(9)]).toStrictEqual([-1, -1, 8, 8]);
+});

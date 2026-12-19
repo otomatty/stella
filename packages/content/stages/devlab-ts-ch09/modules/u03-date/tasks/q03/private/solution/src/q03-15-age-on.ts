@@ -12,3 +12,20 @@ export function ageOn(birthday: Date, today: Date): number {
     (today.getMonth() === birthday.getMonth() && today.getDate() >= birthday.getDate());
   return hadBirthday ? age : age - 1;
 }
+
+export function ageGroups(
+  people: readonly { id: number; birthday: Date }[],
+  today: Date,
+): Map<number, number> {
+  const seen = new Set<number>();
+  const result = new Map<number, number>();
+  for (const p of people) {
+    if (seen.has(p.id)) {
+      continue;
+    }
+    seen.add(p.id);
+    const age = ageOn(p.birthday, today);
+    result.set(age, (result.get(age) ?? 0) + 1);
+  }
+  return result;
+}

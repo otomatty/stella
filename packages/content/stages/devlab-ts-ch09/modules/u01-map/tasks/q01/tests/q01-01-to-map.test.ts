@@ -11,3 +11,17 @@ test("問1 toMap", () => {
   expectTypeOf(toMap).parameters.toEqualTypeOf<[[string, number][]]>();
   expectTypeOf(toMap).returns.toEqualTypeOf<Map<string, number>>();
 });
+
+test("境界と組み合わせ", () => {
+  expect([
+    ...toMap([
+      ["b", 1],
+      ["a", 2],
+      ["b", 0],
+    ]),
+  ]).toStrictEqual([
+    ["b", 0],
+    ["a", 2],
+  ]);
+  expect(toMap([]).size).toBe(0);
+});

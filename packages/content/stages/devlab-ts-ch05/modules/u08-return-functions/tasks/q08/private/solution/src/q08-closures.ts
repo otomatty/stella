@@ -55,3 +55,23 @@ export function makeIdGenerator(prefix: string): () => string {
     return `${prefix}-${count}`;
   };
 }
+
+export function createBatch(
+  prefix: string,
+  factor: number,
+  setup: () => number,
+): (values: readonly number[]) => { id: string; total: number; processed: number } {
+  const next = makeIdGenerator(prefix);
+  const scale = makeMultiplier(factor);
+  const base = once(setup);
+  const counter = createCounter();
+  return (values) => {
+    const id = next();
+    let total = base();
+    for (const n of values) {
+      total += scale(n);
+      counter.increment();
+    }
+    return { id, total, processed: counter.current() };
+  };
+}

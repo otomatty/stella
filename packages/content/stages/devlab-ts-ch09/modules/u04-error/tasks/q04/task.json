@@ -29,32 +29,47 @@
     {
       "id": "q04-02-error-message",
       "title": "error が Error ならその message、そうでなければ \"不明なエラー\" を返す",
-      "after": "4-2-3"
+      "after": "4-1-2",
+      "refs": [
+        "devlab-ts-ch08:1-3-2"
+      ]
     },
     {
       "id": "q04-03-check-range",
       "title": "n が min 以上 max 以下ならそのまま返す",
-      "after": "4-1-1"
+      "after": "4-1-2",
+      "refs": [
+        "devlab-ts-ch04:5-2-1"
+      ]
     },
     {
       "id": "q04-04-require-string",
       "title": "value が文字列ならそのまま返す",
-      "after": "4-1-1"
+      "after": "4-1-2",
+      "refs": [
+        "devlab-ts-ch05:9-1-3"
+      ]
     },
     {
       "id": "q04-05-parse-json-or-null",
       "title": "text を JSON.parse で読んで返す",
-      "after": "4-1-2"
+      "after": "4-1-2",
+      "refs": [
+        "devlab-ts-ch08:3-4-2"
+      ]
     },
     {
       "id": "q04-06-error-kind",
       "title": "TypeError なら \"TypeError\"、RangeError なら \"RangeError\"、SyntaxError なら \"SyntaxError\"、それ以外の Error なら \"Error\"、Error でなければ \"unknown\" を返す",
-      "after": "4-1-2"
+      "after": "4-1-2",
+      "refs": [
+        "devlab-ts-ch06:4-2-2",
+        "1-2-3"
+      ]
     },
     {
       "id": "q04-07-validation-error",
       "title": "Error を継承したクラス ValidationError を書く",
-      "after": "4-2-1",
       "style": [
         {
           "kind": "use",
@@ -66,12 +81,16 @@
           "target": "any",
           "description": "any は使わず、型を具体的に書きます"
         }
+      ],
+      "after": "4-2-1",
+      "refs": [
+        "devlab-ts-ch06:2-1-1",
+        "devlab-ts-ch06:4-1-2"
       ]
     },
     {
       "id": "q04-08-timeout-error",
       "title": "Error を継承したクラス TimeoutError を書く",
-      "after": "4-2-1",
       "style": [
         {
           "kind": "use",
@@ -83,72 +102,136 @@
           "target": "any",
           "description": "any は使わず、型を具体的に書きます"
         }
+      ],
+      "after": "4-2-1",
+      "refs": [
+        "devlab-ts-ch06:4-1-2",
+        "devlab-ts-ch08:4-3-3"
       ]
     },
     {
       "id": "q04-09-http-status-of",
       "title": "error が HttpError ならその status、そうでなければ undefined を返す",
-      "after": "4-2-2"
+      "after": "4-2-1",
+      "refs": [
+        "devlab-ts-ch06:4-2-2",
+        "devlab-ts-ch08:3-2-1",
+        "2-1-1"
+      ]
     },
     {
       "id": "q04-10-is-not-found",
       "title": "error が NotFoundError、または status が 404 の HttpError なら true",
-      "after": "4-2-2"
+      "after": "4-2-2",
+      "refs": [
+        "devlab-ts-ch06:4-2-2",
+        "devlab-ts-ch08:3-2-2"
+      ]
     },
     {
       "id": "q04-11-to-http-error",
       "title": "status が 404 なら NotFoundError、それ以外なら HttpError を作って返す",
-      "after": "4-2-2"
+      "after": "4-2-3",
+      "refs": [
+        "devlab-ts-ch08:3-2-1",
+        "1-2-3",
+        "2-1-1"
+      ]
     },
     {
       "id": "q04-12-status-message",
       "title": "NotFoundError なら \"見つかりません\"、それ以外の HttpError なら `通信エラー`、それ以外の Error なら message、Error でなければ \"不明なエラー\" を返す",
-      "after": "4-2-2"
+      "after": "4-2-3",
+      "refs": [
+        "devlab-ts-ch06:4-2-2",
+        "devlab-ts-ch08:3-2-2"
+      ]
     },
     {
       "id": "q04-13-wrap-error",
       "title": "message を持つ新しい Error を作って返す",
-      "after": "4-3-1"
+      "after": "4-3-1",
+      "refs": [
+        "devlab-ts-ch04:5-2-5",
+        "devlab-ts-ch08:4-1-3"
+      ]
     },
     {
       "id": "q04-14-root-cause",
       "title": "error の cause をたどり、いちばん元の原因を返す",
-      "after": "4-3-1"
+      "after": "4-3-1",
+      "refs": [
+        "2-3-2"
+      ]
     },
     {
       "id": "q04-15-try-or",
       "title": "fn を呼んでその値を返す",
-      "after": "4-3-2"
+      "after": "4-3-2",
+      "refs": [
+        "devlab-ts-ch08:4-1-1",
+        "1-2-1"
+      ]
     },
     {
       "id": "q04-16-attempt",
       "title": "fn が値を返したら { ok: true, value }、例外を投げたら { ok: false, error } を返す",
-      "after": "4-3-2"
+      "after": "4-3-2",
+      "refs": [
+        "devlab-ts-ch08:4-1-2",
+        "1-2-1",
+        "2-1-2"
+      ]
     },
     {
       "id": "q04-17-collect-errors",
       "title": "fns を順番にすべて呼び、投げられたエラーの message を集めた配列を返す",
-      "after": "4-4-2"
+      "after": "4-4-2",
+      "refs": [
+        "devlab-ts-ch08:1-5-1",
+        "1-2-3",
+        "2-1-1"
+      ]
     },
     {
       "id": "q04-18-with-finally",
       "title": "fn の値を返す",
-      "after": "4-4-1"
+      "after": "4-4-2",
+      "refs": [
+        "devlab-ts-ch08:4-3-3",
+        "1-2-1",
+        "2-1-3"
+      ]
     },
     {
       "id": "q04-19-validate-all",
       "title": "values に負の数があれば AggregateError を投げる",
-      "after": "4-4-2"
+      "after": "4-4-2",
+      "refs": [
+        "1-2-3",
+        "2-3-2",
+        "3-3-1"
+      ]
     },
     {
       "id": "q04-20-error-to-json",
-      "title": "error が Error なら { name, message }、そうでなければ { name: \"Unknown\", message: String } を返す",
-      "after": "4-2-3"
+      "title": "例外の中身を取り出し、日ごとに重複を除く",
+      "after": "4-4-2",
+      "refs": [
+        "1-2-3",
+        "2-3-2",
+        "3-3-3"
+      ]
     },
     {
       "id": "q04-error",
       "title": "Error（応用問題）",
-      "after": "4-4-2"
+      "after": "4-4-2",
+      "refs": [
+        "1-2-3",
+        "2-3-2",
+        "3-3-3"
+      ]
     }
   ],
   "submit": {
@@ -158,7 +241,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-builtin-api-error",
     "SRC-typescriptbook-statements-exception"

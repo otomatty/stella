@@ -11,3 +11,16 @@ export function dedupe(items: readonly string[]): string[] {
   }
   return result;
 }
+
+export function uniqueTags(rows: readonly (readonly string[])[]): string[] {
+  const tags: string[] = [];
+  for (const row of rows) {
+    for (const word of row) {
+      const tag = word.trim().toLowerCase();
+      if (tag !== "") {
+        tags.push(tag);
+      }
+    }
+  }
+  return dedupe(tags);
+}

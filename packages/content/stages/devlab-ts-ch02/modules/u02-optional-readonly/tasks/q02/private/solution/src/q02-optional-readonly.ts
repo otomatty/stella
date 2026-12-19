@@ -25,3 +25,15 @@ export function displayName(user: User): string {
 export function hasNickname(user: User): boolean {
   return user.nickname !== undefined;
 }
+
+export function updateProfile(user: User, changes: { name?: string; nickname?: string }): User {
+  const name = changes.name === undefined ? user.name : changes.name.trim();
+  if (name === "") {
+    throw new Error("名前が必要です");
+  }
+  const nick = changes.nickname === undefined ? user.nickname : changes.nickname.trim();
+  if (nick === undefined || (changes.nickname !== undefined && nick === "")) {
+    return { id: user.id, name };
+  }
+  return { id: user.id, name, nickname: nick };
+}
