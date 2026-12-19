@@ -14,6 +14,7 @@ import {
   MAX_PROGRESS_SYNC_ROWS,
   assertProgressSyncSize,
   executeLessonProgressWrites,
+  loadServerDecidedLessonIds,
   planLessonProgressWrites,
 } from "./lesson-progress-write.js";
 import { getDb, type Db } from "../db/client.js";
@@ -175,5 +176,62 @@ describe("assertProgressSyncSize", () => {
     }
     // ステージ解決 7 文、修了の自動判定 275 文、その他 20 文。
     expect(statements.length + 7 + 275 + 20).toBeLessThanOrEqual(D1_MAX_QUERIES_PER_INVOCATION);
+  });
+});
+
+describe("loadServerDecidedLessonIds", () => {
+  function setup() {
+    const { sqlite, binding } = sqliteD1();
+    sqlite.exec(`
+      insert into tenants (id, name, created_at, updated_at) values ('ses', 'SES', 1, 1);
+      insert into profiles (id, tenant_id, role, display_name, created_at) values
+        ('learner', 'ses', 'student', '受講者', 1),
+        ('other', 'ses', 'student', '別の受講者', 1);
+      insert into stages (id, tenant_id, slug, title, created_at, updated_at) values
+        ('enrolled', 'ses', 'enrolled', '受講登録したステージ', 1, 1),
+        ('submitted', 'ses', 'submitted', '提出だけあるステージ', 1, 1),
+        ('viewed', 'ses', 'viewed', '進捗だけあるステージ', 1, 1),
+        ('untouched', 'ses', 'untouched', '関わりのないステージ', 1, 1);
+      insert into sections (id, stage_id, title, created_at) values
+        ('u-enrolled', 'enrolled', '単元', 1),
+        ('u-submitted', 'submitted', '単元', 1),
+        ('u-viewed', 'viewed', '単元', 1),
+        ('u-untouched', 'untouched', '単元', 1);
+      insert into tasks (id, section_id, title, kind, pattern, skills, estimated_minutes, "order", content_hash, definition, bundle) values
+        ('t-enrolled', 'u-enrolled', '課題', 'basic', 'p', '{}', 10, 0, 'h', '{}', '{}'),
+        ('t-submitted', 'u-submitted', '課題', 'basic', 'p', '{}', 10, 0, 'h', '{}', '{}'),
+        ('t-viewed', 'u-viewed', '課題', 'basic', 'p', '{}', 10, 0, 'h', '{}', '{}'),
+        ('t-untouched', 'u-untouched', '課題', 'basic', 'p', '{}', 10, 0, 'h', '{}', '{}');
+      insert into lessons (id, section_id, title, type, problem_task_id, problem_id, created_at, updated_at) values
+        ('enrolled-step', 'u-enrolled', '問1', 'text', 't-enrolled', 'q01', 1, 1),
+        ('enrolled-video', 'u-enrolled', '動画', 'slides', null, null, 1, 1),
+        ('submitted-step', 'u-submitted', '問1', 'text', 't-submitted', 'q01', 1, 1),
+        ('viewed-step', 'u-viewed', '問1', 'text', 't-viewed', 'q01', 1, 1),
+        ('viewed-video', 'u-viewed', '動画', 'slides', null, null, 1, 1),
+        ('untouched-step', 'u-untouched', '問1', 'text', 't-untouched', 'q01', 1, 1);
+      insert into enrollments (id, tenant_id, user_id, stage_id, status, enrolled_at) values
+        ('e1', 'ses', 'learner', 'enrolled', 'active', 1),
+        ('e2', 'ses', 'other', 'untouched', 'active', 1);
+      insert into task_progress (user_id, task_id, status, content_hash, updated_at)
+        values ('learner', 't-submitted', 'submitted', 'h', 1);
+      insert into lesson_progress (id, tenant_id, user_id, lesson_id, completed, updated_at)
+        values ('p1', 'ses', 'learner', 'viewed-video', 0, 1);
+    `);
+    return { sqlite, db: getDb({ DB: binding } as Env) };
+  }
+
+  it("本人が関わるステージの問題のレッスンを、提出や進捗の記録が無くても返す", async () => {
+    const { sqlite, db } = setup();
+    try {
+      // 手動の完了の取り消しなどで、受講登録したステージの問題に記録が残っていない場合も含む。
+      expect((await loadServerDecidedLessonIds(db, "learner")).sort()).toEqual([
+        "enrolled-step",
+        "submitted-step",
+        "viewed-step",
+      ]);
+      expect(await loadServerDecidedLessonIds(db, "other")).toEqual(["untouched-step"]);
+    } finally {
+      sqlite.close();
+    }
   });
 });

@@ -5,7 +5,9 @@
  * - メモリ上にキャッシュを保持し、 書き込みは 1秒デバウンス
  * - `pagehide` 時に未フラッシュ分を即時保存 (タブクローズで失われないように)
  * - 完了判定: slides は閲覧ページ集合 / 動画は視聴秒数 が 90% 以上で auto complete
- * - 一度 `completed: true` になったレッスンは自動では取り消されない
+ * - 一度 `completed: true` になったレッスンは自動では取り消されない。ただし完了をサーバーが
+ *   決めるレッスン (問題・課題一覧) は、取り込み時にサーバーの完了で置き換える
+ *   (`withServerCompletion`)
  * - マージは単調 (完了は OR / 閲覧ページは和集合 / 視聴秒数は max)。 `updatedAt` の
  *   新旧だけで丸ごと入れ替えると、 サーバ取り込み前のローカル更新が既存の進捗を
  *   巻き戻して push してしまうため (`mergeEntries` のコメント参照)。
@@ -285,13 +287,36 @@ async function flushRemote(): Promise<void> {
   }
 }
 
+/**
+ * 完了をサーバーが決めるレッスン (問題のレッスン・課題一覧のレッスン) の完了を、
+ * サーバーの応答で置き換える (#288)。
+ *
+ * これらの完了は提出や合格から決まり、課題の版が変わるなどして取り消されることがある。
+ * `mergeEntries` は完了を OR で合わせるので、手元に残った完了がサーバーの取り消しを
+ * 隠してしまう。応答に行が無いレッスンは未完了とする (取り消したあとはサーバーが行を
+ * 返さないことがある)。閲覧ページなど完了以外の項目は通常のマージのまま残す。
+ */
+export function withServerCompletion(
+  merged: LessonProgressMap,
+  remote: LessonProgressMap,
+  serverDecided: ReadonlySet<string>,
+): LessonProgressMap {
+  for (const lessonId of serverDecided) {
+    const entry = merged[lessonId];
+    if (!entry) continue;
+    const completed = remote[lessonId]?.completed === true;
+    if (entry.completed !== completed) merged[lessonId] = { ...entry, completed };
+  }
+  return merged;
+}
+
 async function hydrateFromRemote(target: SyncIdentity): Promise<void> {
   try {
     const { fetchProgressForUser } = await import("@/lib/lesson-progress-api");
-    const remote = await fetchProgressForUser(target.userId);
+    const { entries: remote, serverDecided } = await fetchProgressForUser(target.userId);
     // 取得中に identity が切り替わっていたら破棄
     if (identity !== target) return;
-    const merged = mergeMaps(remote, cache);
+    const merged = withServerCompletion(mergeMaps(remote, cache), remote, serverDecided);
     // マージ結果がサーバの行と食い違う uuid 進捗 (= ローカルにしか無い分がある) を
     // push する。 マージは updatedAt を進めないことがあるので、 サーバ側 LWW
     // (excluded.updated_at > 既存) に弾かれないよう push 分だけ今の時刻を打ち直す。
