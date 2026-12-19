@@ -36,7 +36,7 @@ import { useSkillMap } from "@/hooks/useSkillMap";
 import { useIsHandheld } from "@/hooks/useIsHandheld";
 import { useSrsToday } from "@/hooks/useSrsToday";
 import { useStageWrapup } from "@/hooks/useStageWrapup";
-import { CoursePanel } from "@/components/learner/CoursePanel";
+import { CoursePanel } from "@/components/learner/home/CoursePanel";
 import { HomeHud } from "@/components/learner/home/HomeHud";
 import { HomeViewToggle, type HomeView } from "@/components/learner/home/HomeViewToggle";
 import {
