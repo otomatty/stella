@@ -1634,3 +1634,118 @@
   background: #a78bfa;
   color: #171126;
 }
+
+/* ============================================================
+   仲間の進捗 — 直近24時間の件数の段階
+   ============================================================ */
+
+.peer-recent-badge {
+  display: inline-flex;
+  align-items: baseline;
+  border-radius: 9999px;
+  padding: 1px 10px;
+  line-height: 1.4;
+}
+
+.peer-recent-badge-outline {
+  border: 1px solid var(--recent);
+  background: color-mix(in srgb, var(--recent) 12%, transparent);
+  color: var(--recent);
+}
+
+.peer-recent-badge-fill {
+  background: var(--recent);
+  color: #fff;
+}
+
+.dark .peer-recent-badge-fill {
+  color: var(--bg);
+}
+
+.peer-recent-badge-gold {
+  position: relative;
+  overflow: hidden;
+  /* ライトの指定色 #d97706 は白文字だと 4.5:1 を割るので、読める濃さに寄せる。 */
+  background: linear-gradient(135deg, #c2410c, #b45309);
+  color: #fff;
+}
+
+.dark .peer-recent-badge-gold {
+  background: linear-gradient(135deg, #ffe08a, #ffb020);
+  color: var(--bg);
+}
+
+.peer-recent-badge-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 0%, rgb(255 255 255 / 0.7) 50%, transparent 100%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.peer-recent-badge-gold:hover::after {
+  animation: peer-recent-shine 0.6s ease-out forwards;
+}
+
+@keyframes peer-recent-shine {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(120%);
+  }
+}
+
+.peer-recent-card-glow {
+  border-color: transparent;
+  box-shadow: 0 0 24px rgb(255 200 69 / 0.25);
+}
+
+.peer-recent-card-glow-ring {
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.peer-recent-card-glow-ring::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200%;
+  aspect-ratio: 1;
+  /* margin の % は包含ブロックの幅が基準なので、正方形の一辺の半分だけ戻せる */
+  margin: -100% 0 0 -100%;
+  background: conic-gradient(#ffc845, var(--brand), #ffc845, var(--brand), #ffc845);
+  animation: peer-recent-border-spin 4s linear infinite;
+}
+
+@keyframes peer-recent-border-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peer-recent-badge-gold::after,
+  .peer-recent-badge-gold:hover::after {
+    animation: none;
+    opacity: 0;
+  }
+  .peer-recent-card-glow-ring::before {
+    animation: none;
+  }
+}
