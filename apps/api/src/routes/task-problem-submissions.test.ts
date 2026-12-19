@@ -881,6 +881,108 @@ describe("問題の提出", () => {
     return built;
   }
 
+  it("旧ドリルから分けた問題はコードを重複して表示せず、初めての提出をその日の合格にする", async () => {
+    const built = await setupProblemSteps();
+    await db.batch([
+      db
+        .update(lessonProgress)
+        .set({ completed: true })
+        .where(eq(lessonProgress.lessonId, "video")),
+      db.insert(taskProblemResults).values({
+        userId: "learner",
+        taskId: TASK_ID,
+        problemId: "q02-sub",
+        contentHash: "b".repeat(64),
+        creditHash: CURRENT,
+        creditFromId: "q02-old-drill",
+        path: "",
+        code: "",
+        sha256: "",
+        attempts: 0,
+        firstPassedAt: new Date(1000),
+        updatedAt: new Date(2000),
+      }),
+    ]);
+    const query = `/api/tasks/problem-results?taskId=${TASK_ID}&problemId=q02-sub`;
+    expect(await (await request(app(), env, query, { token })).json()).toMatchObject({
+      files: null,
+      previousFiles: [],
+      creditFromId: "q02-old-drill",
+      passedProblems: 1,
+    });
+    const fresh = await post(await problemInput(CURRENT, PROBLEMS, "q02-sub", undefined, built));
+    expect(fresh.status, await fresh.clone().text()).toBe(201);
+    const [saved] = await db
+      .select()
+      .from(taskProblemResults)
+      .where(eq(taskProblemResults.problemId, "q02-sub"));
+    expect(saved).toMatchObject({
+      creditHash: null,
+      creditFromId: null,
+      contentHash: CURRENT,
+      attempts: 1,
+    });
+    expect(saved.firstPassedAt.getTime()).toBeGreaterThan(2000);
+    expect(saved.firstPassedAt).toEqual(saved.updatedAt);
+  });
+
+  it("教材の改訂で引き継いだ合格は次を開き、旧コードは履歴にだけ表示して、新しい提出で置き換える", async () => {
+    const built = await setupProblemSteps();
+    const oldCode = "export const value = 21;\n";
+    await db.batch([
+      db
+        .update(lessonProgress)
+        .set({ completed: true })
+        .where(eq(lessonProgress.lessonId, "video")),
+      db.insert(taskProblemResults).values({
+        userId: "learner",
+        taskId: TASK_ID,
+        problemId: "q02-sub",
+        contentHash: "b".repeat(64),
+        creditHash: CURRENT,
+        creditFromId: "q02-earlier",
+        path: "src/q02-earlier.ts",
+        code: oldCode,
+        sha256: "old",
+        firstPassedAt: new Date(1000),
+        updatedAt: new Date(2000),
+      }),
+    ]);
+    const query = `/api/tasks/problem-results?taskId=${TASK_ID}&problemId=q02-sub`;
+    expect(await (await request(app(), env, query, { token })).json()).toMatchObject({
+      files: null,
+      previousFiles: [{ path: "src/q02-earlier.ts", text: oldCode }],
+      problems: [
+        { id: "q02-sub", status: "passed", state: "submitted" },
+        { id: "q01-add", status: "not-submitted", state: "open" },
+      ],
+      passedProblems: 1,
+      taskPassed: false,
+    });
+    const completion = await post(
+      await problemInput(CURRENT, PROBLEMS, "q01-add", undefined, built),
+    );
+    expect(completion.status, await completion.clone().text()).toBe(201);
+    expect(await completion.json()).toMatchObject({ passedProblems: 2, taskPassed: true });
+    const newCode = "export const value = 42;\n";
+    const fresh = await post(await problemInput(CURRENT, PROBLEMS, "q02-sub", newCode, built));
+    expect(fresh.status, await fresh.clone().text()).toBe(201);
+    const result = await (await request(app(), env, query, { token })).json();
+    expect(result).toMatchObject({ files: [{ path: "src/q02-sub.ts", text: newCode }] });
+    expect(result).not.toHaveProperty("previousFiles");
+    const [saved] = await db
+      .select()
+      .from(taskProblemResults)
+      .where(eq(taskProblemResults.problemId, "q02-sub"));
+    expect(saved).toMatchObject({
+      creditHash: null,
+      creditFromId: null,
+      contentHash: CURRENT,
+      attempts: 2,
+      firstPassedAt: new Date(1000),
+    });
+  });
+
   describe("飛び級テスト", () => {
     const stagePath = "/api/placement/jump";
     const correct = Array.from({ length: 5 }, (_, order) => ({

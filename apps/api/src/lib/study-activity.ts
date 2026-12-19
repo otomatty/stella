@@ -130,7 +130,7 @@ export async function loadStudyActivityHours(db: Db, userId: string, weeks: numb
       union all
       select updated_at from task_problem_results
       where user_id = ${userId} and updated_at >= ${startMs} and updated_at < ${endMs}
-        and source <> 'manual'
+        and source <> 'manual' and (credit_hash is null or attempts > 0)
     ), activity as (
       select date, hour, watched_sec, completed_lessons, 0 as events
       from study_activity_hours

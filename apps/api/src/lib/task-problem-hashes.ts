@@ -32,6 +32,7 @@ export type ProblemHashCache = Map<string, Map<string, ProblemRevision | undefin
 export interface SavedProblemResult {
   problemId: string;
   contentHash: string;
+  creditHash?: string | null;
   source: "manual" | "tests";
   styleStatus?: import("@stella/shared/tasks/problems").StyleReviewStatus | null;
   path?: string | null;
@@ -241,6 +242,13 @@ export function countableProblemResults<T extends SavedProblemResult>(
 
   return passed.filter((row) => {
     if (row.contentHash === currentHash) return true;
+    // 教材改訂のときに限り、移行先の問題を合格済みとする。以後は同じ問題の間だけ有効。
+    if (row.creditHash) {
+      return (
+        row.creditHash === currentHash ||
+        sameProblemHash(row.problemId, current, revisions?.get(row.creditHash))
+      );
+    }
     const original = revisions?.get(row.contentHash);
     if (!sameProblemHash(row.problemId, current, original)) return false;
     if (row.source === "manual") return true;
@@ -292,10 +300,16 @@ export function countableProblemResults<T extends SavedProblemResult>(
           !submitted ||
           !sameProblemHash(dependency, current, original) ||
           !sameProblemHash(dependency, current, submittedRevision) ||
-          !sameProblemHash(dependency, current, revisions?.get(submitted.contentHash))
+          !sameProblemHash(
+            dependency,
+            current,
+            revisions?.get(submitted.creditHash ?? submitted.contentHash),
+          )
         )
           return false;
-        if (visited.has(dependency)) continue;
+        // 改訂前に書いたコードの import は、移行先で新たに書いた解答の依存先ではない。
+        // 上で移行先の指紋を照合したので、過去のコードはたどらない。
+        if (submitted.creditHash || visited.has(dependency)) continue;
         visited.add(dependency);
         pending.push(submitted);
       }
@@ -307,7 +321,7 @@ export function countableProblemResults<T extends SavedProblemResult>(
 interface RevisionScope {
   taskId: string;
   currentHash: string;
-  rows: readonly { contentHash: string }[];
+  rows: readonly { contentHash: string; creditHash?: string | null }[];
   taskPassed?: boolean;
 }
 
@@ -363,11 +377,11 @@ export async function loadProblemRevisionHashes(
   const requested = new Map<string, Set<string>>();
   for (const { taskId, currentHash, rows, taskPassed } of scopes) {
     if (taskPassed) continue;
-    for (const { contentHash } of rows) {
-      if (contentHash === currentHash) continue;
+    for (const { contentHash, creditHash } of rows) {
+      if (contentHash === currentHash || creditHash === currentHash) continue;
       const hashes = requested.get(taskId) ?? new Set([currentHash]);
       hashes.add(currentHash);
-      hashes.add(contentHash);
+      hashes.add(creditHash ?? contentHash);
       requested.set(taskId, hashes);
     }
   }
