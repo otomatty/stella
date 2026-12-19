@@ -23,6 +23,9 @@ export function isTodo(value: unknown): value is Todo {
 
 export async function getTodoTitles(): Promise<string[]> {
   const res = await fetch(`${API}/todos`);
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
   const data: unknown = await res.json();
   if (!Array.isArray(data)) {
     throw new Error("TODO の形が違います");

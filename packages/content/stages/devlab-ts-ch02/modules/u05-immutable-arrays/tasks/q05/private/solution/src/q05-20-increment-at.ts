@@ -5,3 +5,19 @@
 export function incrementAt(numbers: readonly number[], index: number): number[] {
   return numbers.map((n, i) => (i === index ? n + 1 : n));
 }
+
+export function voteCounts(
+  counts: readonly number[],
+  votes: readonly number[],
+  settings: { limit?: number },
+): { counts: number[]; top: number[] } {
+  let updated = [...counts];
+  for (const index of votes) {
+    if (index >= 0 && index < counts.length) {
+      updated = incrementAt(updated, index);
+    }
+  }
+  const distinct = updated.filter((n, i) => updated.indexOf(n) === i);
+  const top = distinct.sort((a, b) => b - a).slice(0, settings.limit ?? 3);
+  return { counts: updated, top };
+}

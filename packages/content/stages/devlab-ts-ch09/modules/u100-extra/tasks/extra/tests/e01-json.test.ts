@@ -1,5 +1,13 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type AppEvent, type User, eventToJson, parseEvent, parseUser, toJson } from "../src/e01-json";
+import {
+  type AppEvent,
+  type User,
+  eventToJson,
+  parseEvent,
+  parseUser,
+  toJson,
+  eventCalendar,
+} from "../src/e01-json";
 
 describe("parseUser", () => {
   test("形が合えば User", () => {
@@ -67,4 +75,16 @@ describe("eventToJson", () => {
     expect(eventToJson(event)).toBe('{"title":"勉強会","at":"2026-04-01T10:00:00.000Z"}');
     expect(parseEvent(eventToJson(event))).toEqual(event);
   });
+});
+
+test("eventCalendar の確認", () => {
+  expectTypeOf(eventCalendar).toEqualTypeOf<
+    (lines: readonly string[]) => { days: Map<string, string[]>; invalid: number[] }
+  >();
+  const a = eventToJson({ title: "A", at: new Date("2026-04-02T00:00:00Z") });
+  const b = JSON.stringify({ title: "B", at: "2026-04-03T03:00:00+09:00" });
+  const result = eventCalendar([a, "{", b, a, JSON.stringify({ at: "x", title: "C" })]);
+  expect([...result.days]).toStrictEqual([["2026-04-02", ["A", "B"]]]);
+  expect(result.invalid).toStrictEqual([1, 4]);
+  expect(eventCalendar([]).days.size).toBe(0);
 });

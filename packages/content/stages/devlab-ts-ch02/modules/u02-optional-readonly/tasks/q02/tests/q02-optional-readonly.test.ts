@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type User, displayName, hasNickname } from "../src/q02-optional-readonly";
+import { type User, displayName, hasNickname, updateProfile } from "../src/q02-optional-readonly";
 
 describe("User", () => {
   test("User の型", () => {
@@ -8,8 +8,10 @@ describe("User", () => {
 
   test("id は書き換えられない", () => {
     const user: User = { id: 1, name: "山田太郎" };
-    // @ts-expect-error id は readonly なので代入できない
-    user.id = 2;
+    void (() => {
+      // @ts-expect-error id は readonly なので代入できない
+      user.id = 2;
+    });
     user.name = "山田次郎";
     expect(user.name).toBe("山田次郎");
   });
@@ -40,4 +42,33 @@ describe("hasNickname", () => {
     expectTypeOf(hasNickname).parameters.toEqualTypeOf<[User]>();
     expectTypeOf(hasNickname).returns.toEqualTypeOf<boolean>();
   });
+});
+
+test("updateProfile の確認", () => {
+  expect(updateProfile({ id: 0, name: "A", nickname: "B" }, { name: " C " })).toStrictEqual({
+    id: 0,
+    name: "C",
+    nickname: "B",
+  });
+  expect(updateProfile({ id: 2, name: "山", nickname: "川" }, { nickname: " " })).toStrictEqual({
+    id: 2,
+    name: "山",
+  });
+  expect(() => updateProfile({ id: 1, name: "空" }, { name: " " })).toThrow(Error);
+  expect(updateProfile({ id: 3, name: "月" }, { nickname: " 星 " })).toStrictEqual({
+    id: 3,
+    name: "月",
+    nickname: "星",
+  });
+  expectTypeOf(updateProfile).toEqualTypeOf<
+    (user: User, changes: { name?: string; nickname?: string }) => User
+  >();
+  const u = Object.freeze({ id: 1, name: "空", nickname: "そら" });
+  const same = updateProfile(u, {});
+  expect(same).not.toBe(u);
+  expect(same).toStrictEqual(u);
+  const removed = updateProfile(u, { nickname: "" });
+  expect(hasNickname(removed)).toBe(false);
+  expect(displayName(removed)).toBe("空");
+  expect(displayName({ id: 1, name: "空", nickname: "" })).toBe("");
 });

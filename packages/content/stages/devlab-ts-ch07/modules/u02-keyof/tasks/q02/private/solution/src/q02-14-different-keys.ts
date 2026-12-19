@@ -9,3 +9,7 @@ export function differentKeys(a: User, b: User): (keyof User)[] {
   const keys: (keyof User)[] = ["id", "name", "email", "age"];
   return keys.filter((key) => a[key] !== b[key]);
 }
+
+export function changes(before: User, after: User): string[] {
+  return differentKeys(before, after).map((k) => `${k}: ${before[k]} → ${after[k]}`);
+}

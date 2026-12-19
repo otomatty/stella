@@ -13,3 +13,15 @@ export function sumArea(items: readonly { width: number; height: number }[]): nu
   }
   return total;
 }
+
+export function areaGroups(shapes: readonly { width: number; height: number }[]): {
+  wide: number;
+  tall: number;
+  square: number;
+} {
+  return {
+    wide: sumArea(shapes.filter((x) => x.width > x.height)),
+    tall: sumArea(shapes.filter((x) => x.width < x.height)),
+    square: sumArea(shapes.filter((x) => x.width === x.height)),
+  };
+}

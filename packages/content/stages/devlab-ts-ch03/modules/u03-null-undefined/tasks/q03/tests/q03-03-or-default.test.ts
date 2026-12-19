@@ -8,3 +8,8 @@ test("問3 orDefault", () => {
   expectTypeOf(orDefault).parameters.toEqualTypeOf<[number | undefined, number]>();
   expectTypeOf(orDefault).returns.toEqualTypeOf<number>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(orDefault(0, 5)).toBe(0);
+  expect(orDefault(undefined, 0)).toBe(0);
+});

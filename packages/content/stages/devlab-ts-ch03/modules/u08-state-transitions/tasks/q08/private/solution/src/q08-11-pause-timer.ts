@@ -15,3 +15,16 @@ export function pauseTimer(timer: Timer, now: number): Timer {
   }
   return timer;
 }
+
+export function safePause(
+  timer: Timer,
+  now: number,
+): { ok: true; timer: Timer } | { ok: false; error: string } {
+  if (timer.state !== "running") {
+    return { ok: false, error: "停止中" };
+  }
+  if (now < timer.startedAt) {
+    return { ok: false, error: "時刻エラー" };
+  }
+  return { ok: true, timer: pauseTimer(timer, now) };
+}

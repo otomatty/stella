@@ -39,10 +39,11 @@ export function getPosts(userId: number): Promise<Post[]> {
 
 export async function dashboard(
   ids: readonly number[],
+  api: { getUser: typeof getUser; getPosts: typeof getPosts } = { getUser, getPosts },
 ): Promise<{ name: string; postCount: number | null }[]> {
   const [userResults, postResults] = await Promise.all([
-    Promise.allSettled(ids.map((id) => getUser(id))),
-    Promise.allSettled(ids.map((id) => getPosts(id))),
+    Promise.allSettled(ids.map((id) => api.getUser(id))),
+    Promise.allSettled(ids.map((id) => api.getPosts(id))),
   ]);
   return userResults.flatMap((userResult, i) => {
     if (userResult.status === "rejected") {

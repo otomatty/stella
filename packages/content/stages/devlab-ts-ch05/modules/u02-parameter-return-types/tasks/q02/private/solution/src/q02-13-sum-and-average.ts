@@ -9,3 +9,10 @@ export function sumAndAverage(numbers: readonly number[]): { sum: number; averag
   }
   return { sum, average: numbers.length === 0 ? 0 : sum / numbers.length };
 }
+
+export function recordAverage(lines: string[], values: readonly number[]): void {
+  const result = sumAndAverage(values);
+  lines.push(
+    values.length === 0 ? "対象なし" : `合計${result.sum}、平均${result.average.toFixed(1)}`,
+  );
+}

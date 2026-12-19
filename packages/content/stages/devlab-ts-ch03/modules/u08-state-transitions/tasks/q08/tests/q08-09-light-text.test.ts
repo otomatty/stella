@@ -7,3 +7,8 @@ test("問9 lightText", () => {
   expectTypeOf(lightText).parameters.toEqualTypeOf<[Light]>();
   expectTypeOf(lightText).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(lightText({ state: "on", brightness: 0 })).toBe("点灯（0%）");
+  expect(lightText({ state: "on", brightness: 100 })).toBe("点灯（100%）");
+});

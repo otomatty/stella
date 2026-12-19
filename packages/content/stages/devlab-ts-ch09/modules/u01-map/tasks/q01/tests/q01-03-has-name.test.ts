@@ -8,3 +8,26 @@ test("問3 hasName", () => {
   expectTypeOf(hasName).parameters.toEqualTypeOf<[Map<string, number>, string]>();
   expectTypeOf(hasName).returns.toEqualTypeOf<boolean>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(
+    hasName(
+      new Map<string, number>([
+        ["b", 0],
+        ["a", 2],
+        ["c", 2],
+      ]),
+      "b",
+    ),
+  ).toBe(true);
+  expect(
+    hasName(
+      new Map<string, number>([
+        ["b", 0],
+        ["a", 2],
+        ["c", 2],
+      ]),
+      "x",
+    ),
+  ).toBe(false);
+});

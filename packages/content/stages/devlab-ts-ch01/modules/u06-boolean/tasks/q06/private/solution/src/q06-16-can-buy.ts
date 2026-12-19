@@ -5,3 +5,18 @@
 export function canBuy(money: number, price: number, inStock: boolean): boolean {
   return money >= price && inStock;
 }
+
+export function canOrder(
+  item: string,
+  count: number,
+  price: number,
+  money: number,
+  available: number,
+): boolean {
+  return (
+    item.trim().length > 0 &&
+    count > 0 &&
+    price >= 0 &&
+    canBuy(money, price * count, available >= count)
+  );
+}

@@ -15,3 +15,19 @@ export function elementOf(sign: "牡羊" | "獅子" | "射手" | "牡牛" | "乙
       return "地";
   }
 }
+
+export function elementVote(
+  signs: readonly ("牡羊" | "獅子" | "射手" | "牡牛" | "乙女" | "山羊")[],
+): "火" | "地" | "同数" {
+  let fire = 0;
+  for (const sign of signs) {
+    if (elementOf(sign) === "火") {
+      fire++;
+    }
+  }
+  const earth = signs.length - fire;
+  if (earth === fire) {
+    return "同数";
+  }
+  return fire > earth ? "火" : "地";
+}

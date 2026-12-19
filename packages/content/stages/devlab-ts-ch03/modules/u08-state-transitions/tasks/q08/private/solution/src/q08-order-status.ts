@@ -109,3 +109,21 @@ export function statusText(order: Order): string {
       return `${head}: キャンセル（${order.reason}）`;
   }
 }
+
+export function fulfill(order: Order, paidAt: Date, shippedAt: Date, tracking: string): Transition {
+  if (order.status === "shipped" || order.status === "cancelled") {
+    return ship(order, shippedAt, tracking);
+  }
+  const payment: Transition = order.status === "pending" ? pay(order, paidAt) : { ok: true, order };
+  if (!payment.ok || payment.order.status !== "paid") {
+    return payment;
+  }
+  if (shippedAt.getTime() < payment.order.paidAt.getTime()) {
+    return { ok: false, error: "日時エラー" };
+  }
+  const number = tracking.trim();
+  if (number === "") {
+    return { ok: false, error: "番号なし" };
+  }
+  return ship(payment.order, shippedAt, number);
+}

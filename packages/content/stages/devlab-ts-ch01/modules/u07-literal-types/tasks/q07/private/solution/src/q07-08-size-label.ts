@@ -10,3 +10,7 @@ export function sizeLabel(size: "S" | "M" | "L"): "小" | "中" | "大" {
   }
   return "大";
 }
+
+export function orderSize(size: "S" | "M" | "L", count: number): string {
+  return count === 0 ? "注文なし" : `${sizeLabel(size)} ${count}個`;
+}

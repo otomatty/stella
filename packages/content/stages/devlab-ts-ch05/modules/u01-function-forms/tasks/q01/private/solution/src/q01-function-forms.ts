@@ -45,5 +45,5 @@ export const convert = (value: number, from: "C" | "F" | "K", to: "C" | "F" | "K
   if (to === "K") {
     return round2(celsius + 273.15);
   }
-  return celsius;
+  return round2(celsius);
 };

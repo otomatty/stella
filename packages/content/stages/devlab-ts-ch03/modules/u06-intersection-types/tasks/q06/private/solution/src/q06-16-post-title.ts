@@ -12,3 +12,13 @@ export type Post = Identified & Timestamped & { title: string };
 export function postTitle(post: Post): string {
   return `#${post.id} ${post.title}`;
 }
+
+export function latestTitle(posts: readonly Post[]): string | null {
+  let best: Post | undefined;
+  for (const post of posts) {
+    if (best === undefined || post.createdAt.getTime() > best.createdAt.getTime()) {
+      best = post;
+    }
+  }
+  return best === undefined ? null : postTitle(best);
+}

@@ -43,6 +43,42 @@ describe("parseHashes", () => {
   });
 });
 
+it("改訂後に別の問題から参照しても合格を数え、参照先が変われば数えない", () => {
+  const credit = {
+    problemId: "price",
+    source: "tests" as const,
+    contentHash: "before",
+    creditHash: OLD,
+    path: "src/previous.js",
+    code: "",
+  };
+  const consumer = {
+    problemId: "order",
+    source: "tests" as const,
+    contentHash: OLD,
+    path: "src/order.js",
+    code: 'import {price} from "./price.js";',
+  };
+  const current = {
+    hashes: { order: KEPT, price: KEPT },
+    files: new Set(["src/price.js", "src/order.js"]),
+    owners: new Map([
+      ["src/price.js", "price"],
+      ["src/order.js", "order"],
+    ]),
+  };
+  const revisions = new Map([
+    [OLD, current],
+    [CURRENT, current],
+  ]);
+  expect(countableProblemResults([credit, consumer], CURRENT, false, revisions)).toEqual([
+    credit,
+    consumer,
+  ]);
+  revisions.set(CURRENT, { ...current, hashes: { ...current.hashes, price: CURRENT } });
+  expect(countableProblemResults([credit, consumer], CURRENT, false, revisions)).toEqual([]);
+});
+
 describe("loadProblemRevisionHashes", () => {
   let database: ReturnType<typeof sqliteD1>;
 
@@ -176,6 +212,31 @@ describe("loadProblemRevisionHashes", () => {
       expect(await stored(db)).toBe(before);
     },
   );
+
+  it("合格を引き継いだ後は移行先と比較し、問題の中身が変われば再度の合格が必要になる", async () => {
+    const { db } = await seed(null);
+    const credit = {
+      problemId: "q1",
+      source: "tests" as const,
+      contentHash: "before",
+      creditHash: OLD,
+      path: "src/old.js",
+      code: "",
+    };
+    const cache = await loadProblemRevisionHashes(db, [
+      { taskId: TASK, currentHash: CURRENT, rows: [credit] },
+    ]);
+    const revisions = cache.get(TASK);
+    expect(revisions?.has("before")).toBe(false);
+    expect(revisions?.has(OLD)).toBe(true);
+    expect(countableProblemResults([credit], CURRENT, false, revisions)).toEqual([credit]);
+    const changed = new Map(revisions);
+    changed.set(CURRENT, { hashes: { q1: KEPT }, files: new Set(), owners: new Map() });
+    expect(countableProblemResults([credit], CURRENT, false, changed)).toEqual([]);
+    expect(
+      countableProblemResults([{ ...credit, styleStatus: "fix" as const }], OLD, false),
+    ).toEqual([]);
+  });
 
   it("不正な項目だけの版 3 は配布一式から計算し直して書き戻す", async () => {
     const { db, manifest, files } = await seed(

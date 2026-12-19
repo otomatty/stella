@@ -7,3 +7,8 @@ test("問2 upperOrEmpty", () => {
   expectTypeOf(upperOrEmpty).parameters.toEqualTypeOf<[string | null]>();
   expectTypeOf(upperOrEmpty).returns.toEqualTypeOf<string>();
 });
+
+test("前後にある空白を残す", () => {
+  expect(upperOrEmpty(" x ")).toBe(" X ");
+  expect(upperOrEmpty("")).toBe("");
+});

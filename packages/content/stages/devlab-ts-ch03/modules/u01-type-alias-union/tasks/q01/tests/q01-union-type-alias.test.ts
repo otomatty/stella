@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type Id, joinIds, normalizeId } from "../src/q01-union-type-alias";
+import { type Id, joinIds, normalizeId, idReport } from "../src/q01-union-type-alias";
 
 test("Id の型", () => {
   expectTypeOf<Id>().toEqualTypeOf<string | number>();
@@ -34,4 +34,19 @@ describe("joinIds", () => {
     expectTypeOf(joinIds).parameters.toEqualTypeOf<[readonly Id[]]>();
     expectTypeOf(joinIds).returns.toEqualTypeOf<string>();
   });
+});
+
+test("idReport の確認", () => {
+  expect(idReport([7, " 000007 ", " AA ", "aa", " ", "7"])).toStrictEqual({
+    text: "000007, AA, 7",
+    rejected: [1, 3, 4],
+  });
+  expect(idReport([" x ", 0, "X", "000000"])).toStrictEqual({
+    text: "X, 000000",
+    rejected: [2, 3],
+  });
+  expect(idReport([])).toStrictEqual({ text: "", rejected: [] });
+  expectTypeOf(idReport).toEqualTypeOf<
+    (ids: readonly Id[]) => { text: string; rejected: number[] }
+  >();
 });

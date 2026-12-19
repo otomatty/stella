@@ -6,3 +6,10 @@
 export function isMissing(value: string | null | undefined): boolean {
   return value === null || value === undefined;
 }
+
+export function fieldStatus(value: string | null | undefined): "未入力" | "空欄" | "記入済み" {
+  if (isMissing(value)) {
+    return "未入力";
+  }
+  return (value ?? "").trim() === "" ? "空欄" : "記入済み";
+}

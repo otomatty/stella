@@ -19,11 +19,22 @@
   "problems": [
     {
       "id": "e01-overload",
-      "title": "オーバーロード関数（発展問題）"
+      "title": "オーバーロード関数（発展問題）",
+      "refs": [
+        "3-2-2",
+        "5-2-3",
+        "9-2-1"
+      ]
     },
     {
       "id": "e02-function-types",
-      "title": "関数の型と、関数の組み合わせ（発展問題）"
+      "title": "関数の型と、関数の組み合わせ（発展問題）",
+      "refs": [
+        "5-2-3",
+        "7-3-4",
+        "8-3-4",
+        "10-2-1"
+      ]
     }
   ],
   "submit": {
@@ -33,7 +44,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-functions-overload-functions",
     "SRC-typescriptbook-functions-function-type-declaration"

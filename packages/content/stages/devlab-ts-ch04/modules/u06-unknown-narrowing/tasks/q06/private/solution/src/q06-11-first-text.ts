@@ -10,3 +10,11 @@ export function firstText(values: readonly unknown[]): string | undefined {
   }
   return undefined;
 }
+
+export function textOrDefault(values: readonly unknown[], fallback: string): string {
+  const text = firstText(values)?.trim();
+  if (text === undefined || text === "") {
+    return fallback;
+  }
+  return text;
+}

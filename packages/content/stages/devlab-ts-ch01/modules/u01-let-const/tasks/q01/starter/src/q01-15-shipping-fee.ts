@@ -6,6 +6,9 @@
 //   shippingFee(3000, false) → 0（ちょうど 3000 円でも無料）
 //   shippingFee(100, true) → 0
 // 条件: 送料は let の変数に入れ、条件に当てはまったときに入れ直す。
+//
+// 復習　問9、問14
+
 export function shippingFee(subtotal: number, isMember: boolean): number {
   // ここに書く
 }

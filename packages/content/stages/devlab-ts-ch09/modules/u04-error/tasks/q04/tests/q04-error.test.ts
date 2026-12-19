@@ -6,6 +6,8 @@ import {
   validateAge,
   validateEmail,
   validateUser,
+  validateAttendance,
+  type User,
 } from "../src/q04-error";
 
 describe("ValidationError", () => {
@@ -20,8 +22,10 @@ describe("ValidationError", () => {
 
   test("field は readonly", () => {
     const error = new ValidationError("email", "形が違います");
-    // @ts-expect-error field は readonly なので書き換えられない
-    error.field = "age";
+    void (() => {
+      // @ts-expect-error field は readonly なので書き換えられない
+      error.field = "age";
+    });
     expectTypeOf(ValidationError).constructorParameters.toEqualTypeOf<[string, string]>();
   });
 });
@@ -97,4 +101,32 @@ describe("describeError", () => {
       expect(describeError(error)).toBe("email: メールアドレスの形が違います");
     }
   });
+});
+
+test("validateAttendance の確認", () => {
+  expectTypeOf(validateAttendance).toEqualTypeOf<
+    (rows: readonly { email: string; age: unknown; at: Date }[]) => {
+      users: Map<number, User[]>;
+      problems: { index: number; messages: string[] }[];
+    }
+  >();
+  const at = new Date(2024, 1, 29);
+  const next = new Date(2024, 2, 1);
+  const result = validateAttendance([
+    { at, email: "@", age: -1 },
+    { at, email: "a@b", age: 0 },
+    { at: new Date(2024, 1, 29, 14), email: "a@b", age: 1 },
+    { at: next, email: "a@b", age: 150 },
+  ]);
+  expect([...result.users]).toStrictEqual([
+    [at.getTime(), [{ email: "a@b", age: 0 }]],
+    [next.getTime(), [{ email: "a@b", age: 150 }]],
+  ]);
+  expect(result.problems).toStrictEqual([
+    {
+      index: 0,
+      messages: ["email: メールアドレスの形が違います", "age: 年齢は0〜150の整数にしてください"],
+    },
+  ]);
+  expect(validateAttendance([]).users.size).toBe(0);
 });

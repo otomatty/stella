@@ -3,7 +3,7 @@
 // 引数と戻り値に型注釈を付けます。
 // instanceof Date で Date かどうかを確かめます。
 export function dateText(value: unknown): string {
-  if (value instanceof Date) {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
     return value.toISOString().slice(0, 10);
   }
   return "日付ではありません";

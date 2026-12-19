@@ -7,3 +7,8 @@ test("問9 indexOrNull", () => {
   expectTypeOf(indexOrNull).parameters.toEqualTypeOf<[readonly string[], string]>();
   expectTypeOf(indexOrNull).returns.toEqualTypeOf<number | null>();
 });
+
+test("位置0と見つからない場合を区別する", () => {
+  expect(indexOrNull(Object.freeze(["", "a", ""]), "")).toBe(0);
+  expect(indexOrNull([], "x")).toBe(null);
+});

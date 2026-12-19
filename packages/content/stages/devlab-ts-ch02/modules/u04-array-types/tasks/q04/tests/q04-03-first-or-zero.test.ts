@@ -7,3 +7,7 @@ test("問3 firstOrZero", () => {
   expectTypeOf(firstOrZero).parameters.toEqualTypeOf<[readonly number[]]>();
   expectTypeOf(firstOrZero).returns.toEqualTypeOf<number>();
 });
+
+test("先頭の負の数を返す", () => {
+  expect(firstOrZero(Object.freeze([-1, 5]))).toBe(-1);
+});

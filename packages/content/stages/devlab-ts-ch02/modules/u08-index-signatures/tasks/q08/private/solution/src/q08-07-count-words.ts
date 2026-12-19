@@ -4,7 +4,7 @@
 // キーが自由なオブジェクトの型は { [key: string]: number } の形で書きます。
 // キーがない場合の値は ?? で補えます。
 export function countWords(words: readonly string[]): { [word: string]: number } {
-  const counts: { [word: string]: number } = {};
+  const counts: { [word: string]: number } = Object.fromEntries(words.map((word) => [word, 0]));
   for (const word of words) {
     counts[word] = (counts[word] ?? 0) + 1;
   }

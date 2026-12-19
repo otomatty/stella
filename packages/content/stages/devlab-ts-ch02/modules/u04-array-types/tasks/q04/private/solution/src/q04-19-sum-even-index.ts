@@ -11,3 +11,16 @@ export function sumEvenIndex(numbers: readonly number[]): number {
   });
   return total;
 }
+
+export function alternatingTotal(lines: readonly { price: number; count?: number }[]): {
+  even: number;
+  odd: number;
+} {
+  const amounts = lines.map((x) => x.price * (x.count ?? 1));
+  const even = sumEvenIndex(amounts);
+  let total = 0;
+  for (const n of amounts) {
+    total += n;
+  }
+  return { even, odd: total - even };
+}

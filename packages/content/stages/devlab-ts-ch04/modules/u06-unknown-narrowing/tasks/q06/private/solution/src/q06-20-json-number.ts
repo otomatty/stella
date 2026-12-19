@@ -10,3 +10,34 @@ export function jsonNumber(text: string): number | null {
     return null;
   }
 }
+
+export function readMetrics(texts: readonly string[]): { sum: number; invalid: number[] } {
+  let sum = 0;
+  const invalid: number[] = [];
+  for (const [i, text] of texts.entries()) {
+    const value = jsonNumber(text);
+    if (value !== null && Number.isFinite(value)) {
+      sum += value;
+      continue;
+    }
+    try {
+      const data: unknown = JSON.parse(text);
+      if (
+        typeof data === "object" &&
+        data !== null &&
+        !Array.isArray(data) &&
+        "value" in data &&
+        typeof data.value === "number" &&
+        Number.isFinite(data.value)
+      ) {
+        sum += data.value;
+        continue;
+      }
+    } catch {
+      invalid.push(i);
+      continue;
+    }
+    invalid.push(i);
+  }
+  return { sum, invalid };
+}

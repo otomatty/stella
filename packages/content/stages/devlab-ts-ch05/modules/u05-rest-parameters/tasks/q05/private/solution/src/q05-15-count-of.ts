@@ -6,3 +6,12 @@
 export function countOf(target: string, ...items: string[]): number {
   return items.filter((item) => item === target).length;
 }
+
+export function tally(target: string, log: string[], ...items: string[]): number {
+  const name = target.trim();
+  const count = countOf(name, ...items.map((item) => item.trim()));
+  if (count > 0) {
+    log.push(`${name}（${count}件）`);
+  }
+  return count;
+}

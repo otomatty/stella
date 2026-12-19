@@ -2,8 +2,13 @@
 //     例: countFound([1, 9, 3, 8]) → 2 で解決する
 // async と await を使ってください。
 // 戻り値の型は Promise<…> と明記してください。
-// ユーザーの取得には定義済みの fetchUser を使ってください。
+// 最後の引数に load: typeof fetchUser = fetchUser を追加し、取得には load を使います。
+// 省略時は定義済みの fetchUser が使われます。
 // 失敗は try・catch で受け止めてください。
+// 取得は指定した順に1人1回始めます。同じ ID が複数回あればその回数だけ取得します。
+// countFound は async function で宣言してください。
+//
+// 復習　問9、問13、問14、08章Q01問17
 
 export type User = { id: number; name: string; age: number };
 

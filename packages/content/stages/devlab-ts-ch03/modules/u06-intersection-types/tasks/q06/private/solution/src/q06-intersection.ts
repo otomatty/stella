@@ -32,3 +32,22 @@ export function savePost(post: Post, id: number, createdAt: Date): SavedPost {
 export function editPost(saved: SavedPost, body: string, updatedAt: Date): EditedPost {
   return { ...saved, body, updatedAt };
 }
+
+export function saveAndEdit(
+  post: Post,
+  meta: Meta,
+  change: { body: string; at: Date } | null,
+): { ok: true; value: SavedPost | EditedPost } | { ok: false; error: string } {
+  const saved = savePost(post, meta.id, meta.createdAt);
+  if (change === null) {
+    return { ok: true, value: saved };
+  }
+  if (change.at.getTime() < meta.createdAt.getTime()) {
+    return { ok: false, error: "日時" };
+  }
+  const text = change.body.trim();
+  if (text === "") {
+    return { ok: false, error: "本文" };
+  }
+  return { ok: true, value: editPost(saved, text, change.at) };
+}

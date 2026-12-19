@@ -6,3 +6,11 @@
 export function withPrefix(prefix: string, ...items: string[]): string[] {
   return items.map((item) => `${prefix}${item}`);
 }
+
+export function writeLabels(prefix: string, max: number, ...words: string[]): string {
+  const clean = words
+    .map((s) => s.trim())
+    .filter((s) => s !== "")
+    .slice(0, max);
+  return withPrefix(prefix, ...clean).join("\n");
+}

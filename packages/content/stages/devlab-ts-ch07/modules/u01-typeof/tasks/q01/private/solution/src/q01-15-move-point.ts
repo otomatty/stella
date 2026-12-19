@@ -8,3 +8,13 @@ export const ORIGIN = { x: 0, y: 0 };
 export function movePoint(point: typeof ORIGIN, dx: number, dy: number): typeof ORIGIN {
   return { x: point.x + dx, y: point.y + dy };
 }
+
+export function positions(start: typeof ORIGIN, ...moves: [number, number][]): (typeof ORIGIN)[] {
+  const out: (typeof ORIGIN)[] = [];
+  let current = start;
+  for (const [dx, dy] of moves) {
+    current = movePoint(current, dx, dy);
+    out.push(current);
+  }
+  return out;
+}

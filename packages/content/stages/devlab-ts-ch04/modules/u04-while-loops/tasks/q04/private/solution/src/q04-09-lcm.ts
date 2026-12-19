@@ -9,3 +9,12 @@ export function lcm(a: number, b: number): number {
   }
   return value;
 }
+
+export function nextMeeting(a: number, b: number, after: number): number {
+  const period = lcm(a, b);
+  let time = period;
+  while (time <= after) {
+    time += period;
+  }
+  return time;
+}

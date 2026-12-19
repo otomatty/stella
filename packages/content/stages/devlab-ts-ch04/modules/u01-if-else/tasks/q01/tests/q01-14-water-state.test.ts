@@ -8,3 +8,7 @@ test("問14 waterState", () => {
   expectTypeOf(waterState).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(waterState).returns.toEqualTypeOf<"氷" | "水" | "水蒸気">();
 });
+
+test("境界と組み合わせ", () => {
+  expect(waterState(0.1)).toBe("水");
+});

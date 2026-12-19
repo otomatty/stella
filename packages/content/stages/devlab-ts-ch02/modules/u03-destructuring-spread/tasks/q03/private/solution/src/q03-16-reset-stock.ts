@@ -9,3 +9,8 @@ export type Item = { id: number; name: string; price: number; stock: number };
 export function resetStock(item: Item): Item {
   return { ...item, stock: 0 };
 }
+
+export function clearance(item: Item): { item: Item; removedValue: number } {
+  const { price, stock } = item;
+  return { item: resetStock(item), removedValue: price * stock };
+}

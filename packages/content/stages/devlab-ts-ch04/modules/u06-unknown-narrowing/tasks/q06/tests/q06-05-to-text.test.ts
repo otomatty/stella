@@ -6,8 +6,15 @@ test("問5 toText", () => {
   expect(toText(1.5)).toBe("1.5");
   expect(toText(true)).toBe("true");
   expect(toText(null)).toBe("null");
-  expect(toText(undefined)).toBe("undefined");
+
   expect(toText({ a: 1 })).toBe("[object]");
   expectTypeOf(toText).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(toText).returns.toEqualTypeOf<string>();
+});
+
+test("真偽値・空文字・オブジェクトの違い", () => {
+  expect(toText(false)).toBe("false");
+  expect(toText("")).toBe("");
+  expect(toText([])).toBe("[object]");
+  expect(toText(undefined)).toBe("undefined");
 });

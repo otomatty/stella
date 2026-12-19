@@ -6,3 +6,7 @@ export function handleClick(x: number, y: number): string {
 }
 
 export type ClickHandler = typeof handleClick;
+
+export function labels(points: readonly [number, number][], handle: ClickHandler): string[] {
+  return points.map(([x, y]) => handle(x, y));
+}

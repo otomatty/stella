@@ -2,6 +2,7 @@
 //     例: getAge(1) → 34 で解決する
 // async と await を使ってください。
 // 戻り値の型は Promise<…> と明記してください。
+// getAge は async function で宣言してください。
 
 export type User = { id: number; name: string; age: number };
 

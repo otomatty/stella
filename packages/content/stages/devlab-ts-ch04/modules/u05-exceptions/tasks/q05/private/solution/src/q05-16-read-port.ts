@@ -20,3 +20,11 @@ export function readPort(json: string): number {
   }
   throw new Error("port がありません");
 }
+
+export function checkedPort(json: string): number {
+  const port = readPort(json);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new RangeError("port が範囲外です");
+  }
+  return port;
+}

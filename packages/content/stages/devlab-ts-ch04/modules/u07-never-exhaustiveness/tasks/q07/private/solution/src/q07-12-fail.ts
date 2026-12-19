@@ -3,3 +3,14 @@
 export function fail(message: string): never {
   throw new Error(message);
 }
+
+export function requiredString(value: unknown): string {
+  if (typeof value !== "string") {
+    return fail("型");
+  }
+  const text = value.trim();
+  if (text === "") {
+    return fail("空");
+  }
+  return text;
+}

@@ -23,12 +23,15 @@ export function average(scores: number[]): number {
   }
   let sum = 0;
   for (const score of scores) {
+    if (!Number.isFinite(score) || score < 0 || score > 100) {
+      throw new Error("点数が不正です");
+    }
     sum += score;
   }
   return sum / scores.length;
 }
 
-export function toGrade(score: number): string {
+export function toGrade(score: number): "A" | "B" | "C" {
   if (score >= 80) {
     return "A";
   }
@@ -39,6 +42,10 @@ export function toGrade(score: number): string {
 }
 
 export function report(name: string, scores: number[]): string {
+  const student = name.trim();
+  if (student === "") {
+    throw new Error("名前が空です");
+  }
   const avg = average(scores);
-  return `${name}さんの平均点は${avg.toFixed(1)}点（${toGrade(avg)}）`;
+  return `${student}さんの平均点は${avg.toFixed(1)}点（${toGrade(avg)}）`;
 }

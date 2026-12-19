@@ -15,3 +15,16 @@ export function tokenText(token: Token): string {
       return "-";
   }
 }
+
+export function expression(tokens: readonly Token[]): string | null {
+  const words: string[] = [];
+  let needNumber = true;
+  for (const token of tokens) {
+    if (needNumber !== (token.type === "number")) {
+      return null;
+    }
+    words.push(tokenText(token));
+    needNumber = !needNumber;
+  }
+  return needNumber ? null : words.join(" ");
+}

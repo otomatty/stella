@@ -6,3 +6,7 @@ test("問2 yearOf", () => {
   expectTypeOf(yearOf).parameters.toEqualTypeOf<[Date]>();
   expectTypeOf(yearOf).returns.toEqualTypeOf<number>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(yearOf(new Date(2025, 11, 31, 23, 59))).toBe(2025);
+});

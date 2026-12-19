@@ -9,3 +9,25 @@ export function toCelsius(reading: Reading): number {
   const celsius = reading.unit === "C" ? reading.value : ((reading.value - 32) * 5) / 9;
   return Math.round(celsius * 10) / 10;
 }
+
+export function temperatureAlerts(
+  history: readonly (Reading | null)[],
+  threshold: number,
+): { count: number; max: number | null; alerts: number[] } {
+  let count = 0;
+  let max: number | null = null;
+  const alerts: number[] = [];
+  for (const [i, r] of history.entries()) {
+    if (r !== null) {
+      const t = toCelsius(r);
+      count++;
+      if (max === null || t > max) {
+        max = t;
+      }
+      if (t >= threshold) {
+        alerts.push(i);
+      }
+    }
+  }
+  return { count, max, alerts };
+}

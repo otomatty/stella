@@ -1,5 +1,12 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { addDays, daysBetween, endOfMonth, formatDate, isWeekend } from "../src/q03-date";
+import {
+  addDays,
+  daysBetween,
+  endOfMonth,
+  formatDate,
+  isWeekend,
+  monthVisits,
+} from "../src/q03-date";
 
 describe("addDays", () => {
   test("n 日後", () => {
@@ -70,4 +77,28 @@ describe("endOfMonth", () => {
   test("型", () => {
     expectTypeOf(endOfMonth).returns.toEqualTypeOf<Date>();
   });
+});
+
+test("monthVisits の確認", () => {
+  expectTypeOf(monthVisits).toEqualTypeOf<
+    (
+      month: Date,
+      events: readonly { at: Date; user: string }[],
+    ) => { day: string; visitors: number }[]
+  >();
+  const month = new Date(2024, 1, 20, 12);
+  const rows = monthVisits(month, [
+    { at: new Date(2024, 1, 1), user: "A" },
+    { at: new Date(2024, 1, 1, 23), user: "A" },
+    { at: new Date(2024, 1, 1, 8), user: "B" },
+    { at: new Date(2024, 1, 3), user: "X" },
+    { at: new Date(2024, 1, 29), user: "A" },
+    { at: new Date(2024, 2, 1), user: "C" },
+  ]);
+  expect(rows).toHaveLength(21);
+  expect(rows[0]).toStrictEqual({ day: "2024-02-01", visitors: 2 });
+  expect(rows[2]).toStrictEqual({ day: "2024-02-05", visitors: 0 });
+  expect(rows.at(-1)).toStrictEqual({ day: "2024-02-29", visitors: 1 });
+  expect(month.getDate()).toBe(20);
+  expect(monthVisits(new Date(2026, 1, 1), [])).toHaveLength(20);
 });

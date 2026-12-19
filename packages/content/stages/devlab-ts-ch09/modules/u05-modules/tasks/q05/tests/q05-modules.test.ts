@@ -1,31 +1,45 @@
-import { describe, expect, expectTypeOf, test } from "vitest";
-import { type CartItem, addItem, cartSummary, cartTotal } from "../src/q05-modules-cart";
-import formatYen from "../src/q05-modules-format";
+// このファイルは書き換えないでください
+import source from "../src/q05-modules.ts?raw";
+import { bindings } from "./syntax";
+import { expect, expectTypeOf, test } from "vitest";
 import * as shop from "../src/q05-modules";
-import { TAX_RATE, priceWithTax } from "../src/q05-modules-price";
+import * as cart from "../src/q05-modules-cart";
+import * as price from "../src/q05-modules-price";
+import * as format from "../src/q05-modules-format";
+test("3つのファイルの公開項目を同じ参照のまままとめる", () => {
+  expect(shop.priceWithTax).toBe(price.priceWithTax);
+  expect(shop.TAX_RATE).toBe(price.TAX_RATE);
+  expect(shop.formatYen).toBe(format.default);
+  expect(shop.ValidationError).toBe(cart.ValidationError);
+  expect(shop.addItem).toBe(cart.addItem);
+  expect(shop.cartTotal).toBe(cart.cartTotal);
+  expect(shop.cartSummary).toBe(cart.cartSummary);
+  expectTypeOf<shop.CartItem>().toEqualTypeOf<cart.CartItem>();
+  const { default: formatYen, ...named } = format;
+  const expected = { ...cart, ...price, ...named, formatYen };
+  expect(Object.keys(shop).sort()).toStrictEqual(Object.keys(expected).sort());
+  for (const [key, val] of Object.entries(expected)) {
+    expect(Reflect.get(shop, key), key).toBe(val);
+  }
+});
+test("公開口から商品を追加し、税込合計と数量の検査を利用する", () => {
+  const item: shop.CartItem = { name: "茶", price: 5, quantity: 2 };
+  const items = shop.addItem([], item);
+  const updated = shop.addItem(items, { ...item, quantity: 1 });
+  expect(shop.cartSummary(updated)).toBe("1種類 合計18円");
+  expect(shop.cartTotal(items)).toBe(12);
+  expect(shop.formatYen(shop.priceWithTax(1000))).toBe("1,100円");
+  expect(() => shop.addItem(items, { ...item, quantity: 0 })).toThrow(shop.ValidationError);
+});
 
-describe("q05-modules.ts", () => {
-  test("re-export したものは、元のファイルのものと同じ", () => {
-    expect(shop.addItem).toBe(addItem);
-    expect(shop.cartTotal).toBe(cartTotal);
-    expect(shop.cartSummary).toBe(cartSummary);
-    expect(shop.priceWithTax).toBe(priceWithTax);
-    expect(shop.TAX_RATE).toBe(TAX_RATE);
-    expect(shop.formatYen).toBe(formatYen);
-  });
-
-  test("re-export だけを書いている（定義やデフォルト export が残っていない）", () => {
-    expect(Object.keys(shop).sort()).toEqual([
-      "TAX_RATE",
-      "addItem",
-      "cartSummary",
-      "cartTotal",
-      "formatYen",
-      "priceWithTax",
-    ]);
-  });
-
-  test("型も re-export されている", () => {
-    expectTypeOf<shop.CartItem>().toEqualTypeOf<CartItem>();
-  });
+test("指定した方法とファイルで読み込み・公開する", () => {
+  const actual = bindings(source);
+  for (const key of [
+    "only reexports",
+    "all from ./q05-modules-cart",
+    "all from ./q05-modules-format",
+    "all from ./q05-modules-price",
+  ]) {
+    expect(actual, key).toContain(key);
+  }
 });

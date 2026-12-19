@@ -10,3 +10,13 @@ export function fizzBuzz(n: number): string {
   }
   return label === "" ? String(n) : label;
 }
+
+export function fizzCount(n: number): number {
+  let count = 0;
+  for (let i = 1; i <= n; i++) {
+    if (fizzBuzz(i) === "Fizz") {
+      count++;
+    }
+  }
+  return count;
+}

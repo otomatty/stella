@@ -7,3 +7,16 @@
 export function isSubset(a: Set<number>, b: Set<number>): boolean {
   return [...a].every((n) => b.has(n));
 }
+
+export function allowedGroups(
+  groups: ReadonlyMap<string, Set<number>>,
+  ids: Set<number>,
+): string[] {
+  const names: string[] = [];
+  for (const [name, needed] of groups) {
+    if (isSubset(needed, ids)) {
+      names.push(name);
+    }
+  }
+  return names;
+}

@@ -1,5 +1,13 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { chunk, countBy, groupBy, partition, sortBy, uniqueBy } from "../src/q08-generic-utils";
+import {
+  chunk,
+  countBy,
+  groupBy,
+  partition,
+  sortBy,
+  uniqueBy,
+  preparePages,
+} from "../src/q08-generic-utils";
 
 type Member = { name: string; team: string; age: number };
 
@@ -91,4 +99,119 @@ describe("chunk", () => {
   test("戻り値の型", () => {
     expectTypeOf(chunk(words, 2)).toEqualTypeOf<string[][]>();
   });
+});
+
+test("preparePages の確認", () => {
+  const a = { id: 1, n: 0 };
+  const b = { id: 2, n: 3 };
+  const c = { id: 3, n: 1 };
+  const d = { id: 4, n: 3 };
+  const xs = Object.freeze([a, b, { id: 1, n: 9 }, c, d]);
+  expect(
+    preparePages(
+      xs,
+      (r) => r.id,
+      (r) => r.n > 0,
+      () => "__proto__",
+      (r) => r.n,
+      2,
+    ),
+  ).toStrictEqual({
+    pages: [[c, b], [d]],
+    rejected: [a],
+    groups: { ["__proto__"]: [c, b, d] },
+    counts: { ["__proto__"]: 3 },
+  });
+  expect(
+    preparePages(
+      ["ab", "b", "b"],
+      (s) => s,
+      () => true,
+      (s) => s,
+      (s) => s.length,
+      1,
+    ),
+  ).toStrictEqual({
+    pages: [["b"], ["ab"]],
+    rejected: [],
+    groups: { b: ["b"], ab: ["ab"] },
+    counts: { b: 1, ab: 1 },
+  });
+  expect(() =>
+    preparePages(
+      [1],
+      (x) => x,
+      () => true,
+      () => "a",
+      (x) => x,
+      0,
+    ),
+  ).toThrow(Error);
+  expect(() => chunk([1], 1.5)).toThrow(Error);
+});
+
+test("異なる型でも引数と戻り値の対応を保つ", () => {
+  expectTypeOf(groupBy).toEqualTypeOf<
+    <T>(items: readonly T[], keyFn: (item: T) => string) => Record<string, T[]>
+  >();
+  expectTypeOf(groupBy<number>).returns.toEqualTypeOf<Record<string, number[]>>();
+  expectTypeOf(groupBy<{ id: number; active: boolean }>).returns.toEqualTypeOf<
+    Record<string, { id: number; active: boolean }[]>
+  >();
+  expectTypeOf(countBy).toEqualTypeOf<
+    <T>(items: readonly T[], keyFn: (item: T) => string) => Record<string, number>
+  >();
+  expectTypeOf(countBy<number>).returns.toEqualTypeOf<Record<string, number>>();
+  expectTypeOf(countBy<{ id: number; active: boolean }>).returns.toEqualTypeOf<
+    Record<string, number>
+  >();
+  expectTypeOf(partition).toEqualTypeOf<
+    <T>(items: readonly T[], predicate: (item: T) => boolean) => [T[], T[]]
+  >();
+  expectTypeOf(partition<number>).returns.toEqualTypeOf<[number[], number[]]>();
+  expectTypeOf(partition<string>).returns.toEqualTypeOf<[string[], string[]]>();
+  expectTypeOf(uniqueBy).toEqualTypeOf<
+    <T>(items: readonly T[], keyFn: (item: T) => string | number) => T[]
+  >();
+  expectTypeOf(uniqueBy<number>).returns.toEqualTypeOf<number[]>();
+  expectTypeOf(uniqueBy<{ id: number; active: boolean }>).returns.toEqualTypeOf<
+    { id: number; active: boolean }[]
+  >();
+  expectTypeOf(sortBy).toEqualTypeOf<<T>(items: readonly T[], keyFn: (item: T) => number) => T[]>();
+  expectTypeOf(sortBy<number>).returns.toEqualTypeOf<number[]>();
+  expectTypeOf(sortBy<{ id: number; active: boolean }>).returns.toEqualTypeOf<
+    { id: number; active: boolean }[]
+  >();
+  expectTypeOf(chunk).toEqualTypeOf<<T>(items: readonly T[], size: number) => T[][]>();
+  expectTypeOf(chunk<number>).returns.toEqualTypeOf<number[][]>();
+  expectTypeOf(chunk<{ id: number; active: boolean }>).returns.toEqualTypeOf<
+    { id: number; active: boolean }[][]
+  >();
+  expectTypeOf(preparePages).toEqualTypeOf<
+    <T>(
+      items: readonly T[],
+      key: (x: T) => string | number,
+      valid: (x: T) => boolean,
+      group: (x: T) => string,
+      rank: (x: T) => number,
+      size: number,
+    ) => {
+      pages: T[][];
+      rejected: T[];
+      groups: Record<string, T[]>;
+      counts: Record<string, number>;
+    }
+  >();
+  expectTypeOf(preparePages<number>).returns.toEqualTypeOf<{
+    pages: number[][];
+    rejected: number[];
+    groups: Record<string, number[]>;
+    counts: Record<string, number>;
+  }>();
+  expectTypeOf(preparePages<{ id: number; active: boolean }>).returns.toEqualTypeOf<{
+    pages: { id: number; active: boolean }[][];
+    rejected: { id: number; active: boolean }[];
+    groups: Record<string, { id: number; active: boolean }[]>;
+    counts: Record<string, number>;
+  }>();
 });

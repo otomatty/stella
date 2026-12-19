@@ -9,3 +9,24 @@ export function toIdMap<T extends { id: number }>(items: readonly T[]): Record<n
   }
   return result;
 }
+
+export function updateIndex<T extends { id: number }, K extends keyof T>(
+  items: readonly T[],
+  edits: readonly { id: number; patch: Partial<Omit<T, "id">> }[],
+  field: K,
+): { entries: Record<number, T>; values: T[K][]; missing: number[] } {
+  const entries = toIdMap(items);
+  const values: T[K][] = [];
+  const missing: number[] = [];
+  for (const { id, patch } of edits) {
+    const row = entries[id];
+    if (row === undefined) {
+      missing.push(id);
+      continue;
+    }
+    const next = { ...row, ...patch, id: row.id };
+    entries[id] = next;
+    values.push(next[field]);
+  }
+  return { entries, values, missing };
+}

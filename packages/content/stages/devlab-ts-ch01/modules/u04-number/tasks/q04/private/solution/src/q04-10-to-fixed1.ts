@@ -4,3 +4,8 @@
 export function toFixed1(n: number): string {
   return n.toFixed(1);
 }
+
+export function reading(n: number, offset: number): string {
+  const value = Math.max(0, Math.min(100, n + offset));
+  return `${toFixed1(value)}度`;
+}

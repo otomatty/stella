@@ -9,3 +9,10 @@ test("問15 moveToFront", () => {
   expectTypeOf(moveToFront).parameters.toEqualTypeOf<[readonly string[], number]>();
   expectTypeOf(moveToFront).returns.toEqualTypeOf<string[]>();
 });
+
+test("境界と組み合わせ", () => {
+  const xs = Object.freeze(["a", "b", "a"]);
+  expect(moveToFront(xs, 2)).toStrictEqual(["a", "a", "b"]);
+  expect(moveToFront(xs, 5)).not.toBe(xs);
+  expect(moveToFront(xs, 0)).toStrictEqual(xs);
+});

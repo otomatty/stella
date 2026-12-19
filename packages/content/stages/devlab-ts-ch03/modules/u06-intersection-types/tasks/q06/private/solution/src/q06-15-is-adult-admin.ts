@@ -12,3 +12,13 @@ export type Member = Named & Aged & { role: "admin" | "member" };
 export function isAdultAdmin(member: Member): boolean {
   return member.role === "admin" && member.age >= 18;
 }
+
+export function adminNames(rows: readonly (Member | null)[]): string[] {
+  const names: string[] = [];
+  for (const p of rows) {
+    if (p !== null && isAdultAdmin(p)) {
+      names.push(p.name);
+    }
+  }
+  return names;
+}

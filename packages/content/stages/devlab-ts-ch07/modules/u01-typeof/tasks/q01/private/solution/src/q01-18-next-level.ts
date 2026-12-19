@@ -8,3 +8,20 @@ export const LEVELS = [1, 2, 3] as const;
 export function nextLevel(level: (typeof LEVELS)[number]): (typeof LEVELS)[number] {
   return LEVELS[LEVELS.indexOf(level) + 1] ?? level;
 }
+
+export function levelHistory(
+  start: (typeof LEVELS)[number],
+  ...steps: ("up" | "reset" | "stay")[]
+): (typeof LEVELS)[number][] {
+  const out: (typeof LEVELS)[number][] = [];
+  let current = start;
+  for (const step of steps) {
+    if (step === "up") {
+      current = nextLevel(current);
+    } else if (step === "reset") {
+      current = start;
+    }
+    out.push(current);
+  }
+  return out;
+}

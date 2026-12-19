@@ -10,3 +10,12 @@ export function countVowels(text: string): number {
   }
   return count;
 }
+
+export function moreVowels(a: string, b: string): string {
+  const first = countVowels(a);
+  const second = countVowels(b);
+  if (first === second) {
+    return "同数";
+  }
+  return first > second ? a : b;
+}

@@ -1,5 +1,15 @@
+import source from "../src/q02-keyof.ts?raw";
+import { typeOperators } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type User, type UserKey, fieldsText, getField, isUserKey, sortUsers } from "../src/q02-keyof";
+import {
+  type User,
+  type UserKey,
+  fieldsText,
+  getField,
+  isUserKey,
+  sortUsers,
+  userTable,
+} from "../src/q02-keyof";
 
 const users = (): User[] => [
   { id: 2, name: "佐藤", email: "sato@example.com", age: 41 },
@@ -77,4 +87,38 @@ describe("isUserKey", () => {
     expectTypeOf(isUserKey).parameters.toEqualTypeOf<[string]>();
     expectTypeOf(isUserKey).guards.toEqualTypeOf<UserKey>();
   });
+});
+
+test("userTable の確認", () => {
+  expect(
+    userTable(
+      Object.freeze([
+        { id: 5, name: "水", age: 3, email: "b" },
+        { id: 7, name: "空", age: 0, email: "a" },
+        { id: 6, name: "海", age: 3, email: "b" },
+      ]),
+      "age",
+      ["id", "unknown", "age", "id"],
+    ),
+  ).toStrictEqual(["id=7, age=0", "id=5, age=3", "id=6, age=3"]);
+  expect(
+    userTable(
+      [
+        { id: 5, name: "水", age: 3, email: "b" },
+        { id: 7, name: "空", age: 0, email: "a" },
+      ],
+      "email",
+      ["name"],
+    ),
+  ).toStrictEqual(["name=空", "name=水"]);
+  expect(() => userTable([], "admin", [])).toThrow(Error);
+  expect(userTable([], "id", [])).toStrictEqual([]);
+  expectTypeOf(userTable).toEqualTypeOf<
+    (users: readonly User[], sort: string, columns: readonly string[]) => string[]
+  >();
+});
+
+test("指定された型の作り方を確認する", () => {
+  const tagsUserKey = typeOperators(source, "UserKey");
+  expect(tagsUserKey, "UserKey").toContain("keyof");
 });

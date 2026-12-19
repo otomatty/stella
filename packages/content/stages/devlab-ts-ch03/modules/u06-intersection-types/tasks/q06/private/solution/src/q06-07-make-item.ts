@@ -10,3 +10,7 @@ export type Priced = { price: number };
 export function makeItem(name: string, price: number): Named & Priced {
   return { name, price };
 }
+
+export function saleItem(item: Named & Priced, off: number): Named & Priced {
+  return makeItem(item.name, Math.max(0, item.price - off));
+}

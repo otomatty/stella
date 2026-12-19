@@ -19,3 +19,9 @@ export function romanDigit(n: number): string {
       return "";
   }
 }
+
+export function sectionHeading(n: number, title: string): string {
+  const mark = romanDigit(n);
+  const name = title.trim();
+  return mark === "" || name === "" ? "未設定" : `${mark}. ${name}`;
+}

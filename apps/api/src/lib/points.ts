@@ -91,6 +91,8 @@ async function loadPointEvents(
         and(
           eq(taskProblemResults.userId, userId),
           ne(taskProblemResults.source, "manual"),
+          // 一括ドリルを分けて引き継いだだけの行は、新しい提出に数えない。
+          sql`(${taskProblemResults.creditHash} is null or ${taskProblemResults.attempts} > 0)`,
           sql`coalesce(${taskProblemResults.styleStatus}, '') not in ('pending', 'fix')`,
           gte(taskProblemResults.firstPassedAt, start),
           lt(taskProblemResults.firstPassedAt, end),

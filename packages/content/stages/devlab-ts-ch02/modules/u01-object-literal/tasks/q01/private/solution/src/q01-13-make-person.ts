@@ -8,3 +8,15 @@ export function makePerson(
 ): { firstName: string; lastName: string } {
   return { firstName, lastName };
 }
+
+export function registerPerson(
+  first: string,
+  last: string,
+): { firstName: string; lastName: string } {
+  const f = first.trim();
+  const l = last.trim();
+  if (f === "" || l === "") {
+    throw new Error("名前が必要です");
+  }
+  return makePerson(f, l);
+}

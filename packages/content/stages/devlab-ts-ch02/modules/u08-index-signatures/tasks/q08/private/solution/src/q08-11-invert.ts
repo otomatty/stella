@@ -5,9 +5,9 @@
 // キーと値を順に見るには Object.entries を使います。
 // 元のオブジェクトは変えず、新しいオブジェクトにまとめます。
 export function invert(record: { [key: string]: string }): { [value: string]: string } {
-  const result: { [value: string]: string } = {};
+  const entries: [string, string][] = [];
   for (const [key, value] of Object.entries(record)) {
-    result[value] = key;
+    entries.push([value, key]);
   }
-  return result;
+  return Object.fromEntries(entries);
 }

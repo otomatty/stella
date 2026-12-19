@@ -12,3 +12,7 @@ export function union<T>(a: readonly T[], b: readonly T[]): T[] {
   }
   return result;
 }
+
+export function uniqueChanges<T>(a: readonly T[], b: readonly T[]): T[] {
+  return union(a, b).filter((item) => !a.includes(item) || !b.includes(item));
+}

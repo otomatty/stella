@@ -5,3 +5,8 @@ export function splitName(fullName: string): [string, string] {
   const [last = "", first = ""] = fullName.split(" ");
   return [last, first];
 }
+
+export function nameParts(fullName: string): [string, string, boolean] {
+  const [last, first] = splitName(fullName.trim());
+  return [first, last, last !== "" && first !== ""];
+}

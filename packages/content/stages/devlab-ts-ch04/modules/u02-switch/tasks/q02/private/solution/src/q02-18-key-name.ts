@@ -15,3 +15,17 @@ export function keyName(code: number): string {
       return "Other";
   }
 }
+
+export function readKeys(codes: readonly number[]): string[] {
+  const keys: string[] = [];
+  for (const code of codes) {
+    const key = keyName(code);
+    if (key === "Escape") {
+      break;
+    }
+    if (key !== "Other") {
+      keys.push(key);
+    }
+  }
+  return keys;
+}

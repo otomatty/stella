@@ -1,5 +1,6 @@
 // 問題
-// { [K in keyof T]: … } と書くと、T のすべてのプロパティについて、値の型を作り変えた型を作れます（Mapped Types）。
+// { [K in keyof T]: … } と書くと、T のすべてのプロパティについて、
+// 値の型を作り変えた型を作れます（Mapped Types）。
 // Partial や Readonly も、この書き方で作られています。次の型と関数を書いて export してください。
 //
 // 1. 型 Nullable<T>: T のすべてのプロパティの値を「元の型 | null」にした型
@@ -14,6 +15,12 @@
 //           結果のオブジェクトを Partial<Flags<T>> で作り、最後に必要な型にする方法などがある
 //
 // 5. toNullable(obj): obj と同じ中身の Nullable<T> を返す（コピーを返す）
+//
+// 追加する関数も同じファイルから export します。
+// readMasked<T extends object, K extends keyof T>(obj: T, flags: Flags<T>, key: K): T[K] | null
+// flags の指定された項目が true なら toNullable で得た値を、false なら null を返します。0や空文字も保持します。
+//
+// 復習　07章Q02問7、07章Q03問11、07章Q04問14、07章Q05問12、07章Q07問1
 
 export type Nullable = unknown;
 export type Flags = unknown;

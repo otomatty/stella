@@ -42,3 +42,17 @@ export function box<T>(value: T): Box<T> {
 export function unbox<T>(box: Box<T>): T {
   return box.value;
 }
+
+export function edgeBoxes<A, B>(
+  items: readonly A[],
+  labels: readonly B[],
+  copies: number,
+): Box<[A, B]>[] {
+  const left = items.values().next();
+  const right = [...labels].reverse().values().next();
+  if (left.done === true || right.done === true) {
+    return [];
+  }
+  const entry = pair(left.value, right.value);
+  return repeat(entry, copies).map((x) => box(x));
+}

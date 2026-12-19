@@ -42,3 +42,17 @@ export function sumValid(results: readonly ParseResult[]): number {
   }
   return total;
 }
+
+export function importNumbers(lines: readonly string[], mode: "strict" | "skip"): ParseResult {
+  const results = lines.map(parseNumber);
+  if (mode === "strict") {
+    for (const r of results) {
+      if (!r.ok) {
+        return r;
+      }
+    }
+  } else if (!results.some((r) => r.ok)) {
+    return { ok: false, error: "数値なし" };
+  }
+  return { ok: true, value: sumValid(results) };
+}

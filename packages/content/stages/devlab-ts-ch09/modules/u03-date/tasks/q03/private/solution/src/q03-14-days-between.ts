@@ -9,3 +9,14 @@ export function daysBetween(a: Date, b: Date): number {
   const end = new Date(b.getFullYear(), b.getMonth(), b.getDate());
   return Math.round((end.getTime() - start.getTime()) / (24 * 60 * 60 * 1000));
 }
+
+export function dailyCounts(start: Date, dates: readonly Date[]): Map<number, number> {
+  const counts = new Map<number, number>();
+  for (const d of dates) {
+    const n = daysBetween(start, d);
+    if (n >= 0) {
+      counts.set(n, (counts.get(n) ?? 0) + 1);
+    }
+  }
+  return counts;
+}

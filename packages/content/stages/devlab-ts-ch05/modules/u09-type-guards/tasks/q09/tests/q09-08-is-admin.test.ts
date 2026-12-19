@@ -7,3 +7,8 @@ test("問8 isAdmin", () => {
   expectTypeOf(isAdmin).parameters.toEqualTypeOf<[User | Admin]>();
   expectTypeOf(isAdmin).guards.toEqualTypeOf<Admin>();
 });
+
+test("項目の名前だけで管理者にしない", () => {
+  const viewer = { name: "山", age: 30, role: "viewer" };
+  expect(isAdmin(viewer)).toBe(false);
+});

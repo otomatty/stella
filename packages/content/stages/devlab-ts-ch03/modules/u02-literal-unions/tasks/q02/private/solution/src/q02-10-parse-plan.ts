@@ -12,3 +12,11 @@ export function parsePlan(text: string): Plan | undefined {
   }
   return undefined;
 }
+
+export function nextPlan(text: string): Plan | "不明" {
+  const current = parsePlan(text.trim());
+  if (current === undefined) {
+    return "不明";
+  }
+  return current === "free" ? "pro" : "enterprise";
+}

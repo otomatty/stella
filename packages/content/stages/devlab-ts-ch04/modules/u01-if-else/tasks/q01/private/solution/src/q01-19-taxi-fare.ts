@@ -8,3 +8,14 @@ export function taxiFare(fare: number, hour: number): number {
   }
   return fare;
 }
+
+export function splitTaxi(fare: number, hour: number, people: number, coupon: number): number {
+  if (!Number.isInteger(people) || people <= 0) {
+    throw new Error("人数が不正です");
+  }
+  const due = taxiFare(fare, hour) - coupon;
+  if (due <= 0) {
+    return 0;
+  }
+  return Math.ceil(due / people);
+}

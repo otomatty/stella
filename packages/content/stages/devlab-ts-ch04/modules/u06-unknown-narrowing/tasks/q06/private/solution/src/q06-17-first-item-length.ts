@@ -11,3 +11,16 @@ export function firstItemLength(value: unknown): number {
   }
   return 0;
 }
+
+export function longestHead(rows: readonly unknown[]): number | null {
+  let best = 0;
+  let index: number | null = null;
+  for (const [i, row] of rows.entries()) {
+    const n = firstItemLength(row);
+    if (n > best) {
+      best = n;
+      index = i;
+    }
+  }
+  return index;
+}

@@ -9,3 +9,19 @@ export function withFinally(fn: () => number, log: string[]): number {
     log.push("終了");
   }
 }
+
+export function runLogged(
+  keys: readonly string[],
+  fn: (key: string) => number,
+  log: string[],
+): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const key of new Set(keys)) {
+    log.push(`開始 ${key}`);
+    out.set(
+      key,
+      withFinally(() => fn(key), log),
+    );
+  }
+  return out;
+}

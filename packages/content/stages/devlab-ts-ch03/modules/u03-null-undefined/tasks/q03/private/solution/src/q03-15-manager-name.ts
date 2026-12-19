@@ -6,3 +6,10 @@
 export function managerName(team: { manager: { name: string } | null }): string {
   return team.manager?.name ?? "未定";
 }
+
+export function managerList(teams: readonly { manager: { name: string } | null }[]): string {
+  return teams
+    .filter((t) => t.manager !== null)
+    .map((t) => managerName(t))
+    .join("、");
+}

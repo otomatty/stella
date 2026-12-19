@@ -4,10 +4,10 @@
 
 export function maxBy<T>(items: readonly T[], fn: (item: T) => number): T | undefined {
   let best: T | undefined;
-  let bestValue = -Infinity;
+  let bestValue: number | undefined;
   for (const item of items) {
     const value = fn(item);
-    if (value > bestValue) {
+    if (bestValue === undefined || value > bestValue) {
       best = item;
       bestValue = value;
     }

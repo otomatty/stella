@@ -1,5 +1,11 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type ParseResult, parseNumber, sumValid, unwrapOr } from "../src/q05-result";
+import {
+  type ParseResult,
+  parseNumber,
+  sumValid,
+  unwrapOr,
+  importNumbers,
+} from "../src/q05-result";
 
 test("ParseResult の型", () => {
   expectTypeOf<ParseResult>().toEqualTypeOf<
@@ -52,4 +58,18 @@ describe("sumValid", () => {
     expectTypeOf(sumValid).parameters.toEqualTypeOf<[readonly ParseResult[]]>();
     expectTypeOf(sumValid).returns.toEqualTypeOf<number>();
   });
+});
+
+test("importNumbers の確認", () => {
+  expect(importNumbers([" 2 ", "?", "3", "x"], "skip")).toStrictEqual({ ok: true, value: 5 });
+  expect(importNumbers(["2", "?", "x"], "strict")).toStrictEqual({
+    ok: false,
+    error: "数値ではありません: ?",
+  });
+  expect(importNumbers(["0", ""], "skip")).toStrictEqual({ ok: true, value: 0 });
+  expect(importNumbers(["  ", "x"], "skip")).toStrictEqual({ ok: false, error: "数値なし" });
+  expect(importNumbers([], "strict")).toStrictEqual({ ok: true, value: 0 });
+  expectTypeOf(importNumbers).toEqualTypeOf<
+    (lines: readonly string[], mode: "strict" | "skip") => ParseResult
+  >();
 });

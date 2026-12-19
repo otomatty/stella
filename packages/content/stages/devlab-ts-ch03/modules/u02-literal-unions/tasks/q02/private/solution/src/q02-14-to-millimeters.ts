@@ -14,3 +14,11 @@ export function toMillimeters(value: number, unit: Unit): number {
   }
   return value;
 }
+
+export function totalMm(lengths: readonly { value: number; unit: Unit }[]): number {
+  let total = 0;
+  for (const { value, unit } of lengths) {
+    total += toMillimeters(value, unit);
+  }
+  return Math.round(total);
+}

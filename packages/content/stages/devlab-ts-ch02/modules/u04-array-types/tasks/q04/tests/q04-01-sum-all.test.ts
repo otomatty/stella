@@ -7,3 +7,7 @@ test("問1 sumAll", () => {
   expectTypeOf(sumAll).parameters.toEqualTypeOf<[readonly number[]]>();
   expectTypeOf(sumAll).returns.toEqualTypeOf<number>();
 });
+
+test("正負が混ざる読み取り専用配列", () => {
+  expect(sumAll(Object.freeze([-1, 2, 0, -3]))).toBe(-2);
+});

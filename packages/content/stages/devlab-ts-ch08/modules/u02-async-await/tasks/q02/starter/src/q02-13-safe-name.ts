@@ -3,6 +3,14 @@
 // async と await を使ってください。
 // 戻り値の型は Promise<…> と明記してください。
 // ユーザーの取得には定義済みの fetchUser を使ってください。
+//
+// 追加する関数も同じファイルから export します。
+// async function safeNames(ids: readonly number[]): Promise<string[]>
+// safeName で全員の取得を同時に始め、取得できない位置だけ「不明」にします。
+// 例　safeNames([9,1,4,9]) → ["不明","山田","田中","不明"] で解決
+// safeName は async function で宣言してください。
+//
+// 復習　問4、問10、問11、08章Q01問15
 
 export type User = { id: number; name: string; age: number };
 

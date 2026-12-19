@@ -8,3 +8,9 @@ test("問5 parseDateParts", () => {
   expectTypeOf(parseDateParts).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(parseDateParts).returns.toEqualTypeOf<[number, number, number]>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(() => parseDateParts("2025--01")).toThrow(Error);
+  expect(() => parseDateParts("2025-12-")).toThrow(Error);
+  expect(parseDateParts("2025-1-2")).toStrictEqual([2025, 1, 2]);
+});

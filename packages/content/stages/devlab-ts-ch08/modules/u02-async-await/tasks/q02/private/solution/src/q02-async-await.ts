@@ -49,3 +49,20 @@ export async function getNamesText(fetchUser: FetchUser, ids: readonly number[])
   const users = await getUsersAtOnce(fetchUser, ids);
   return users.map((u) => u.name).join("、");
 }
+
+export async function nameGroups(
+  fetchUser: FetchUser,
+  groups: readonly (readonly number[])[],
+  mode: "sequence" | "parallel",
+): Promise<string[]> {
+  const out: string[] = [];
+  for (const group of groups) {
+    const ids = group.filter((id, i) => group.indexOf(id) === i);
+    const users =
+      mode === "sequence"
+        ? await getUsersInOrder(fetchUser, ids)
+        : await getUsersAtOnce(fetchUser, ids);
+    out.push(users.map((user) => user.name).join("、"));
+  }
+  return out;
+}

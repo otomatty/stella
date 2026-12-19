@@ -5,3 +5,10 @@
 export function swapXY([x, y]: [number, number]): [number, number] {
   return [y, x];
 }
+
+export function mirrorRoute(points: readonly [number, number][]): [number, number][] {
+  return [...points]
+    .reverse()
+    .filter(([x, y]) => x !== 0 || y !== 0)
+    .map((p) => swapXY(p));
+}

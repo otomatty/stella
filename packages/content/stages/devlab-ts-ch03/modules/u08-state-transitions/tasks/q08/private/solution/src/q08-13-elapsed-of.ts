@@ -18,3 +18,13 @@ export function elapsedOf(timer: Timer, now: number): number {
       return timer.elapsed;
   }
 }
+
+export function elapsedTotal(timers: readonly (Timer | null)[], now: number): number {
+  let total = 0;
+  for (const t of timers) {
+    if (t !== null) {
+      total += elapsedOf(t, now);
+    }
+  }
+  return total;
+}

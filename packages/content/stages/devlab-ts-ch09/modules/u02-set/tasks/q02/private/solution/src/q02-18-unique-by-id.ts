@@ -17,3 +17,18 @@ export function uniqueById(users: User[]): User[] {
     return true;
   });
 }
+
+export function aliases(users: User[]): Map<number, string[]> {
+  const groups = new Map<number, Set<string>>();
+  for (const user of uniqueById(users)) {
+    groups.set(user.id, new Set());
+  }
+  for (const user of users) {
+    groups.get(user.id)?.add(user.name);
+  }
+  const out = new Map<number, string[]>();
+  for (const [id, names] of groups) {
+    out.set(id, [...names]);
+  }
+  return out;
+}

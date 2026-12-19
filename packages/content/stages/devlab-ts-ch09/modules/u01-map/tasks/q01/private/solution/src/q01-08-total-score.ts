@@ -10,3 +10,7 @@ export function totalScore(scores: Map<string, number>): number {
   }
   return total;
 }
+
+export function meanScore(scores: Map<string, number>): number | undefined {
+  return scores.size === 0 ? undefined : totalScore(scores) / scores.size;
+}

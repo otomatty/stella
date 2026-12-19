@@ -9,8 +9,8 @@ export function parseClock(text: string): number {
   const minute = Number(m);
   if (
     rest.length > 0 ||
-    h === "" ||
-    m === "" ||
+    !/^\d+$/.test(h) ||
+    !/^\d+$/.test(m) ||
     !Number.isInteger(hour) ||
     !Number.isInteger(minute) ||
     hour < 0 ||

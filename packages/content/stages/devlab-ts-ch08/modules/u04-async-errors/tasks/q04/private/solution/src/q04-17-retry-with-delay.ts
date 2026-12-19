@@ -13,7 +13,10 @@ export function wait(ms: number): Promise<void> {
 }
 
 export async function retryWithDelay(task: Task, attempts: number, ms: number): Promise<number> {
-  let lastError: unknown = new Error("attempts は1以上にしてください");
+  if (!Number.isInteger(attempts) || attempts < 1) {
+    throw new Error("attempts は1以上にしてください");
+  }
+  let lastError: unknown;
   for (let i = 0; i < attempts; i++) {
     if (i > 0) {
       await wait(ms);
@@ -25,4 +28,15 @@ export async function retryWithDelay(task: Task, attempts: number, ms: number): 
     }
   }
   throw lastError;
+}
+
+export async function retrySchedule(task: Task, delays: readonly number[]): Promise<number> {
+  for (const delay of delays) {
+    try {
+      return await task();
+    } catch {
+      await wait(delay);
+    }
+  }
+  return await task();
 }

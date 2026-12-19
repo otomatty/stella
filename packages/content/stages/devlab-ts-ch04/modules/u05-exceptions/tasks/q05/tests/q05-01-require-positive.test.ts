@@ -7,3 +7,9 @@ test("問1 requirePositive", () => {
   expectTypeOf(requirePositive).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(requirePositive).returns.toEqualTypeOf<number>();
 });
+
+test("正の小数と0の境界", () => {
+  expect(requirePositive(0.01)).toBe(0.01);
+  expect(() => requirePositive(0)).toThrow(new Error("正の数が必要です"));
+  expect(() => requirePositive(NaN)).toThrow(new Error("正の数が必要です"));
+});

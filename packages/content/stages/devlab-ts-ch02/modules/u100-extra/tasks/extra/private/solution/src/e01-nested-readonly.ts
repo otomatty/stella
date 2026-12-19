@@ -34,3 +34,18 @@ export function addOrigin(config: Config, origin: string): Config {
 export function setMaxUsers(config: Config, maxUsers: number): Config {
   return { ...config, limits: { ...config.limits, maxUsers } };
 }
+
+export function changeConfig(
+  config: Config,
+  origins: readonly string[],
+  options: { maxUsers?: number },
+): Config {
+  let next = config;
+  for (const origin of origins) {
+    next = addOrigin(next, origin);
+  }
+  if (options.maxUsers !== undefined && options.maxUsers !== next.limits.maxUsers) {
+    return setMaxUsers(next, options.maxUsers);
+  }
+  return next;
+}

@@ -8,3 +8,8 @@ test("問4 weekdayName", () => {
   expectTypeOf(weekdayName).parameters.toEqualTypeOf<[Date]>();
   expectTypeOf(weekdayName).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(weekdayName(new Date(2026, 0, 3))).toBe("土");
+  expect(weekdayName(new Date(2026, 0, 4))).toBe("日");
+});

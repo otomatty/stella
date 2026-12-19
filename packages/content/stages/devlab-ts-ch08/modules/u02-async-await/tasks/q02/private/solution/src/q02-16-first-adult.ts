@@ -22,10 +22,13 @@ export function fetchUser(id: number): Promise<User> {
     : Promise.resolve(user);
 }
 
-export async function firstAdult(ids: readonly number[]): Promise<string | undefined> {
+export async function firstAdult(
+  ids: readonly number[],
+  load: typeof fetchUser = fetchUser,
+): Promise<string | undefined> {
   for (const id of ids) {
     try {
-      const user = await fetchUser(id);
+      const user = await load(id);
       if (user.age >= 20) {
         return user.name;
       }
@@ -34,4 +37,11 @@ export async function firstAdult(ids: readonly number[]): Promise<string | undef
     }
   }
   return undefined;
+}
+
+export async function firstPerGroup(
+  groups: readonly (readonly number[])[],
+  load: typeof fetchUser,
+): Promise<(string | undefined)[]> {
+  return await Promise.all(groups.map((ids) => firstAdult(ids, load)));
 }

@@ -7,3 +7,8 @@ test("問2 divide", () => {
   expectTypeOf(divide).parameters.toEqualTypeOf<[number, number]>();
   expectTypeOf(divide).returns.toEqualTypeOf<number>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(divide(5, 2)).toBe(2.5);
+  expect(divide(1, -1)).toBe(-1);
+});

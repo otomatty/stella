@@ -4,3 +4,8 @@
 export function divmod(a: number, b: number): [number, number] {
   return [Math.floor(a / b), a % b];
 }
+
+export function timePair(seconds: number): [string, number] {
+  const [minutes, rest] = divmod(seconds, 60);
+  return [String(rest).padStart(2, "0"), minutes];
+}

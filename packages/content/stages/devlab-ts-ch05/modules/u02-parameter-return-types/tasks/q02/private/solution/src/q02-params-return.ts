@@ -39,3 +39,13 @@ export function formatDuration(seconds: number): string {
   }
   return text;
 }
+
+export function recordDurations(lines: string[], values: readonly number[], max: number): number {
+  let total = 0;
+  for (const value of values) {
+    const seconds = clamp(value, 0, max);
+    logLine(lines, seconds === value ? "info" : "warn", formatDuration(seconds));
+    total += seconds;
+  }
+  return total;
+}

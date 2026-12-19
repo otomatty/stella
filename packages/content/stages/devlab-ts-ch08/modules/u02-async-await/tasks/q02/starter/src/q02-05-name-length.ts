@@ -1,6 +1,9 @@
-// 問5 async のアロー関数で書く。export const nameLength = async (id: number): Promise<number> => … の形で、名前の文字数を返す
+// 問5 async のアロー関数で書く。
+// export const nameLength = async (id: number): Promise<number> => … の形で、名前の文字数を返す
 //     例: nameLength(1) → 2 で解決する
 // fetchUser の結果は await で受け取ってください。
+//
+// 復習　問2、問4、05章Q01問7、08章Q01問6
 
 export type User = { id: number; name: string; age: number };
 

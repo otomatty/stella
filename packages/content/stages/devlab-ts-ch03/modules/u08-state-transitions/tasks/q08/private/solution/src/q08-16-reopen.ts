@@ -12,3 +12,8 @@ export type Ticket =
 export function reopen(ticket: Ticket): Ticket {
   return ticket.status === "closed" ? { status: "open", title: ticket.title } : ticket;
 }
+
+export function reassign(ticket: Ticket, assignee: string | null): Ticket {
+  const current = reopen(ticket);
+  return assignee === null ? current : { status: "assigned", title: current.title, assignee };
+}

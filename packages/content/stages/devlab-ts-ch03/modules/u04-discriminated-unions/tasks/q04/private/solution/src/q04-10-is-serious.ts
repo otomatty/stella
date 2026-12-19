@@ -18,3 +18,7 @@ export function isSerious(notice: Notice): boolean {
       return true;
   }
 }
+
+export function attention(notices: readonly Notice[]): string[] {
+  return notices.filter((n) => isSerious(n)).map((n) => n.message.trim());
+}

@@ -2,4 +2,5 @@
 //     例: sumAll([1, 2, 3]) → 6
 // 引数と戻り値には型注釈を付けます。
 // 合計は for-of で求められます。
+
 export function sumAll() {}

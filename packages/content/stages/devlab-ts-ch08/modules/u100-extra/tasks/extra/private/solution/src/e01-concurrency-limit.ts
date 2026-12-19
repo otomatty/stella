@@ -20,7 +20,7 @@ export async function mapWithLimit<T, R>(
   limit: number,
   fn: (item: T) => Promise<R>,
 ): Promise<R[]> {
-  if (limit < 1) {
+  if (!Number.isInteger(limit) || limit < 1) {
     throw new Error("limit は1以上にしてください");
   }
   const results: R[] = [];
@@ -34,4 +34,36 @@ export async function mapWithLimit<T, R>(
   const workerCount = Math.min(limit, items.length);
   await Promise.all(Array.from({ length: workerCount }, () => worker()));
   return results;
+}
+
+export async function mapRetried<T, R>(
+  items: readonly T[],
+  limit: number,
+  fn: (item: T) => Promise<R>,
+): Promise<{ values: R[]; failed: number[] }> {
+  const rows = await mapWithLimit(
+    items,
+    limit,
+    async (item): Promise<{ ok: true; value: R } | { ok: false }> => {
+      try {
+        return { ok: true, value: await fn(item) };
+      } catch {
+        try {
+          return { ok: true, value: await fn(item) };
+        } catch {
+          return { ok: false };
+        }
+      }
+    },
+  );
+  const values: R[] = [];
+  const failed: number[] = [];
+  for (const [i, row] of rows.entries()) {
+    if (row.ok) {
+      values.push(row.value);
+    } else {
+      failed.push(i);
+    }
+  }
+  return { values, failed };
 }

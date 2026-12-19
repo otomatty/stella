@@ -26,3 +26,20 @@ export function toHex(color: Color): string {
 export function isColor(text: string): boolean {
   return text === "red" || text === "green" || text === "blue";
 }
+
+export function palette(
+  texts: readonly string[],
+): { ok: true; colors: string[] } | { ok: false; index: number } {
+  const colors: string[] = [];
+  for (const [index, raw] of texts.entries()) {
+    const text = raw.trim().toLowerCase();
+    if (!isColor(text) || (text !== "red" && text !== "green" && text !== "blue")) {
+      return { ok: false, index };
+    }
+    const hex = toHex(text);
+    if (!colors.includes(hex)) {
+      colors.push(hex);
+    }
+  }
+  return { ok: true, colors };
+}

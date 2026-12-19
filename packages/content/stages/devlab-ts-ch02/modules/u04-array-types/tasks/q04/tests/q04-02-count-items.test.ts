@@ -7,3 +7,7 @@ test("問2 countItems", () => {
   expectTypeOf(countItems).parameters.toEqualTypeOf<[readonly string[]]>();
   expectTypeOf(countItems).returns.toEqualTypeOf<number>();
 });
+
+test("空文字も要素に数える", () => {
+  expect(countItems(Object.freeze(["", "", "x"]))).toBe(3);
+});

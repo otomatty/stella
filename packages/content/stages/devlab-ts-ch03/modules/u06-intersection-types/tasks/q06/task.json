@@ -23,102 +23,176 @@
     {
       "id": "q06-02-make-person",
       "title": "name と age から Named & Aged を作る",
-      "after": "6-1-2"
+      "after": "6-1-2",
+      "refs": [
+        "devlab-ts-ch02:1-1-4"
+      ]
     },
     {
       "id": "q06-03-with-id",
       "title": "Named に id を足した Named & Identified を返す",
-      "after": "6-1-3"
+      "after": "6-1-3",
+      "refs": [
+        "devlab-ts-ch02:3-1-2"
+      ]
     },
     {
       "id": "q06-04-stamp",
       "title": "Named に createdAt を足した Named & Timestamped を返す",
-      "after": "6-1-3"
+      "after": "6-1-3",
+      "refs": [
+        "devlab-ts-ch02:3-1-3"
+      ]
     },
     {
       "id": "q06-05-price-tag",
       "title": "「りんご 150円」を返す",
-      "after": "6-1-3"
+      "after": "6-1-3",
+      "refs": [
+        "devlab-ts-ch02:1-1-4"
+      ]
     },
     {
       "id": "q06-06-is-cheap",
       "title": "price が limit 以下なら true",
-      "after": "6-1-3"
+      "after": "6-1-3",
+      "refs": [
+        "1-1-6"
+      ]
     },
     {
       "id": "q06-07-make-item",
-      "title": "name と price から Named & Priced を作る",
-      "after": "6-1-3"
+      "title": "名前と価格を持つ商品を作り、値引きに下限を設ける",
+      "after": "6-1-3",
+      "refs": [
+        "devlab-ts-ch02:1-1-4"
+      ]
     },
     {
       "id": "q06-08-id-label",
       "title": "「#3 山田」を返す",
-      "after": "6-1-3"
+      "after": "6-1-3",
+      "refs": [
+        "devlab-ts-ch02:1-1-4"
+      ]
     },
     {
       "id": "q06-09-older-by-one",
       "title": "age を1増やした、新しい Named & Aged を返す",
-      "after": "6-1-3"
+      "after": "6-1-3",
+      "refs": [
+        "devlab-ts-ch02:3-1-2",
+        "2-1-3"
+      ]
     },
     {
       "id": "q06-10-created-date",
       "title": "createdAt を「2026-12-01」の形にする",
-      "after": "6-1-3"
+      "after": "6-1-3",
+      "refs": [
+        "3-2-4"
+      ]
     },
     {
       "id": "q06-11-make-member",
       "title": "name、age、id から Named & Aged & Identified を作る",
-      "after": "6-1-4"
+      "after": "6-1-4",
+      "refs": [
+        "devlab-ts-ch02:1-1-4",
+        "3-1-4"
+      ]
     },
     {
       "id": "q06-12-total-of",
       "title": "price の合計を返す",
-      "after": "6-1-5"
+      "after": "6-1-5",
+      "refs": [
+        "1-1-6",
+        "4-1-5"
+      ]
     },
     {
       "id": "q06-13-oldest-name",
       "title": "いちばん年上の人の name を返す",
-      "after": "6-1-5"
+      "after": "6-1-5",
+      "refs": [
+        "devlab-ts-ch02:7-1-3"
+      ]
     },
     {
       "id": "q06-14-product-text",
       "title": "型 Product を Named & Priced & Identified として定義して export し、productText を書く",
-      "after": "6-1-6"
+      "after": "6-1-6",
+      "refs": [
+        "devlab-ts-ch02:2-1-5",
+        "1-1-5"
+      ]
     },
     {
       "id": "q06-15-is-adult-admin",
       "title": "型 Member を Named & Aged & { role: \"admin\" | \"member\" } として定義して export し、isAdultAdmin を書く",
-      "after": "6-1-6"
+      "after": "6-1-6",
+      "refs": [
+        "2-1-3",
+        "3-2-2"
+      ]
     },
     {
       "id": "q06-16-post-title",
       "title": "型 Post を Identified & Timestamped & { title: string } として定義して export し、postTitle を書く",
-      "after": "6-1-6"
+      "after": "6-1-6",
+      "refs": [
+        "devlab-ts-ch02:5-2-2",
+        "3-2-4"
+      ]
     },
     {
       "id": "q06-17-publish",
       "title": "型 Draftと、型 Publishedを定義して export し、publish を書く",
-      "after": "6-1-6"
+      "after": "6-1-6",
+      "refs": [
+        "3-2-3",
+        "4-1-6"
+      ]
     },
     {
       "id": "q06-18-add-tag",
       "title": "型 Tagged を Named & { tags: string[] } として定義して export し、addTag を書く",
-      "after": "6-1-6"
+      "after": "6-1-6",
+      "refs": [
+        "devlab-ts-ch02:5-2-3",
+        "1-1-6"
+      ]
     },
     {
       "id": "q06-19-final-price",
       "title": "型 Discounted を Priced & { discount: number } として定義して export し、finalPrice を書く",
-      "after": "6-1-6"
+      "after": "6-1-6",
+      "refs": [
+        "4-1-6",
+        "5-1-4"
+      ]
     },
     {
       "id": "q06-20-place",
-      "title": "型 Place を Named & { lat: number; lng: number } として定義して export し、place を書く",
-      "after": "6-1-6"
+      "title": "位置の検査結果を返し、正しければ地点にIDを加える",
+      "after": "6-1-6",
+      "refs": [
+        "1-1-3",
+        "2-1-3",
+        "3-2-2",
+        "5-1-3"
+      ]
     },
     {
       "id": "q06-intersection",
       "title": "インターセクション型（応用問題）",
-      "after": "6-1-6"
+      "after": "6-1-6",
+      "refs": [
+        "3-2-2",
+        "4-1-6",
+        "5-1-4"
+      ]
     }
   ],
   "submit": {
@@ -128,7 +202,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-values-types-variables-intersection"
   ],

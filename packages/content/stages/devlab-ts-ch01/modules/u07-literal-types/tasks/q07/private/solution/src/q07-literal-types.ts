@@ -20,3 +20,19 @@ export function move(position: number, direction: "up" | "down"): number {
 
 // let だと再代入できるので number に広がる（widening）。const は再代入できないので 0 のまま
 export const START_POSITION = 0;
+
+export function elevator(
+  floor: number,
+  input: string,
+  locked: boolean,
+): "上昇" | "下降" | "停止" | "入力エラー" {
+  const direction = input.trim().toLowerCase();
+  if ((direction !== "up" && direction !== "down") || floor < START_POSITION || floor > 5) {
+    return "入力エラー";
+  }
+  const next = move(floor, direction);
+  if (locked || next < START_POSITION || next > 5) {
+    return "停止";
+  }
+  return next > floor ? "上昇" : "下降";
+}

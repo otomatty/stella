@@ -6,3 +6,9 @@
 export function pairOf(a: Promise<string>, b: Promise<number>): Promise<[string, number]> {
   return Promise.all([a, b]);
 }
+
+export function labelsFor(rows: readonly [Promise<string>, Promise<number>][]): Promise<string[]> {
+  return Promise.all(
+    rows.map(([name, n]) => pairOf(name, n).then(([text, value]) => `${text}: ${value}`)),
+  );
+}

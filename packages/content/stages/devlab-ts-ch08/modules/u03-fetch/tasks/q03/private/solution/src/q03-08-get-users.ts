@@ -21,6 +21,9 @@ export function isUser(value: unknown): value is User {
 
 export async function getUsers(): Promise<User[]> {
   const res = await fetch(`${API}/users`);
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
   const data: unknown = await res.json();
   if (!Array.isArray(data)) {
     throw new Error("ユーザーの形が違います");

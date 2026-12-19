@@ -14,5 +14,13 @@
 //
 // 説明すること（答えは、この下に // のコメントで書く）
 // - 失敗した結果も覚えてしまうと、どんな困りごとが起きるか
+//
+// 追加する関数も同じファイルから export します。
+// async function loadShared<K extends string | number, V>(keys: readonly K[],
+// fn: (key: K) => Promise<V>): Promise<{ values: V[]; failed: K[] }>
+// dedupe で同じキーの取得をまとめ、全キーを同時に取得します。結果は重複を含めて各位置ごとに判定し、
+// 成功値と失敗したキーをそれぞれ指定順で返します。呼び出しをまたいで結果を共有しません。
+//
+// 復習　08章Q01問18、08章Q02問10、08章Q04問16、08章Q05問14、08章Q05問19
 
 export function dedupe() {}

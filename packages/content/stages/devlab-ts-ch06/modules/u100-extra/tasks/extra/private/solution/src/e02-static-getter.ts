@@ -63,3 +63,16 @@ export class QueryBuilder {
     return parts.join(" ");
   }
 }
+
+export function temperatureQuery(min: Temperature, max: Temperature, limit?: number): string {
+  if (min.celsius > max.celsius) {
+    throw new Error("範囲が逆です");
+  }
+  const q = new QueryBuilder()
+    .where(`celsius >= ${min.celsius}`)
+    .where(`celsius <= ${max.celsius}`);
+  if (limit !== undefined) {
+    q.limit(limit);
+  }
+  return q.build();
+}

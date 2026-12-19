@@ -82,3 +82,23 @@ export function parseEvent(json: string): AppEvent {
 export function eventToJson(event: AppEvent): string {
   return JSON.stringify(event);
 }
+
+export function eventCalendar(lines: readonly string[]): {
+  days: Map<string, string[]>;
+  invalid: number[];
+} {
+  const days = new Map<string, string[]>();
+  const invalid: number[] = [];
+  for (const [i, line] of lines.entries()) {
+    try {
+      const event = parseEvent(line);
+      const day = event.at.toISOString().slice(0, 10);
+      const names = new Set(days.get(day));
+      names.add(event.title);
+      days.set(day, [...names]);
+    } catch {
+      invalid.push(i);
+    }
+  }
+  return { days, invalid };
+}

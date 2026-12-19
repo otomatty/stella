@@ -8,3 +8,8 @@ test("問2 shapeName", () => {
   expectTypeOf(shapeName).parameters.toEqualTypeOf<[Shape]>();
   expectTypeOf(shapeName).returns.toEqualTypeOf<"円" | "正方形" | "長方形">();
 });
+
+test("縦横が同じでも kind で判定する", () => {
+  expect(shapeName({ kind: "rect", width: 3, height: 3 })).toBe("長方形");
+  expect(shapeName({ kind: "square", size: 3 })).toBe("正方形");
+});

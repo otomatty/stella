@@ -5,13 +5,13 @@
 
 export function zipWith<A, B, C>(a: readonly A[], b: readonly B[], fn: (a: A, b: B) => C): C[] {
   const result: C[] = [];
-  const length = Math.min(a.length, b.length);
-  for (let i = 0; i < length; i++) {
-    const x = a[i];
-    const y = b[i];
-    if (x !== undefined && y !== undefined) {
-      result.push(fn(x, y));
+  const right = b.values();
+  for (const left of a) {
+    const next = right.next();
+    if (next.done === true) {
+      break;
     }
+    result.push(fn(left, next.value));
   }
   return result;
 }

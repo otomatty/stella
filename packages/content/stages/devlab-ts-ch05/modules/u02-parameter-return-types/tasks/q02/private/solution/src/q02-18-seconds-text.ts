@@ -5,3 +5,13 @@
 export function secondsText(ms: number): string {
   return `${(ms / 1000).toFixed(1)}秒`;
 }
+
+export function timeLog(lines: string[], values: readonly number[]): number {
+  const valid = values.filter((t) => Number.isFinite(t) && t >= 0);
+  let total = 0;
+  for (const n of valid) {
+    total += n;
+  }
+  lines.push(valid.length > 0 ? secondsText(total) : "記録なし");
+  return valid.length;
+}

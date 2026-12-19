@@ -2,4 +2,7 @@
 //     例: dropFirst(["a", "b", "c"]) → ["b", "c"]
 // 引数と戻り値には型注釈を付けます。
 // 配列の一部を取り出すには slice が使えます。
+//
+// 復習　問1、02章Q04問3
+
 export function dropFirst() {}

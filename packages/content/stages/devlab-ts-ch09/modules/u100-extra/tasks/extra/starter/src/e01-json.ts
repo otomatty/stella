@@ -20,6 +20,14 @@
 //
 // 説明すること（答えは、この下に // のコメントで書く）
 // - JSON.stringify で、値が undefined のプロパティや、関数のプロパティはどうなるか。試した結果を書く
+//
+// 追加する関数も同じファイルから export します。
+// eventCalendar(lines: readonly string[]): { days: Map<string, string[]>; invalid: number[] }
+// 各行を parseEvent で読み、UTC の日付（toISOString の先頭10文字）
+// ごとに同じタイトルの初回だけを残します。無効な行は0始まりの位置を記録して続けます。
+// 日付とタイトルは初出順です。
+//
+// 復習　09章Q01問12、09章Q02問18、09章Q03問8、09章Q04問16、09章Q05問19
 
 export type User = { id: number; name: string; tags: string[] };
 export type AppEvent = { title: string; at: Date };

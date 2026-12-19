@@ -9,3 +9,8 @@ test("問12 hasName", () => {
   expectTypeOf(hasName).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(hasName).returns.toEqualTypeOf<boolean>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(hasName({ name: "" })).toBe(true);
+  expect(hasName({ name: 0 })).toBe(false);
+});

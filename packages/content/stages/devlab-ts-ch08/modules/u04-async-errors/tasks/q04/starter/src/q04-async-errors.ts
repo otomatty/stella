@@ -1,6 +1,7 @@
 // 問題
 // 失敗するかもしれない非同期の処理（引数の fn や tasks）を扱う関数を書いてください。
-// async と await、try・catch を使うこと。catch で受け取る値の型は unknown なので、Error かどうかを確かめてから使う。
+// async と await、try・catch を使うこと。catch で受け取る値の型は unknown なので、
+// Error かどうかを確かめてから使う。
 // fn や tasks の要素は、呼ぶたびに新しく処理を始める関数です（呼んだ回数だけ処理が走る）。
 //
 // 1. tryAsync(fn)
@@ -26,6 +27,17 @@
 //
 // 説明すること（答えは、この下に // のコメントで書く）
 // - withRetry で、try の中を return fn(); と書くと何が起きるか。試した結果を書く
+//
+// 追加する関数も同じファイルから export します。
+// async function fallbackGroups<T>(groups: readonly (readonly (() => Promise<T>)[])[],
+// attempts: number): Promise<{ values: T[]; errors: string[] }>
+// グループを順に runAll で処理します。
+// 各組では候補を前から試し、1候補あたり withRetry で最大 attempts 回まで試して、
+// firstSuccessful で最初の成功を採用します。
+// 全候補が失敗した組だけ「すべて失敗しました」を残して次に進みます。attempts は1以上の整数です。
+// tryAsync、withRetry、firstSuccessful、runAll は async function で宣言します。
+//
+// 復習　問15、問18、問20、07章Q06問18、08章Q01問19、08章Q02問20、08章Q03問19
 
 export type Result<T> = { ok: true; value: T } | { ok: false; error: Error };
 

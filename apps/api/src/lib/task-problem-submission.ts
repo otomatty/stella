@@ -628,6 +628,7 @@ export async function submitTaskProblem(
           problemId: taskProblemResults.problemId,
           source: taskProblemResults.source,
           contentHash: taskProblemResults.contentHash,
+          creditHash: taskProblemResults.creditHash,
           path: taskProblemResults.path,
           code: taskProblemResults.code,
           files: taskProblemResults.files,
@@ -764,6 +765,9 @@ export async function submitTaskProblem(
       const totalProblems = currentProblems.length;
       const complete = totalProblems > 0 && passedProblems === totalProblems;
       let completionId: string | null = null;
+      // 旧ドリルからの引き継ぎだけの問題は、本人が初めて提出した日から活動に数える。
+      const firstSubmission = sql`(${taskProblemResults.source} = 'manual' or
+        (${taskProblemResults.creditHash} is not null and ${taskProblemResults.attempts} = 0))`;
       const writes: BatchItem<"sqlite">[] = [
         db
           .insert(taskProblemResults)
@@ -787,6 +791,8 @@ export async function submitTaskProblem(
             ],
             set: {
               contentHash: input.contentHash,
+              creditHash: null,
+              creditFromId: null,
               ...snapshot,
               problemDependencies,
               updatedAt: now,
@@ -798,8 +804,8 @@ export async function submitTaskProblem(
               styleAttemptId,
               styleReviewId: null,
               firstPassedAt: styleStatus
-                ? sql`case when ${taskProblemResults.source} = 'manual' then 0 else ${taskProblemResults.firstPassedAt} end`
-                : sql`case when ${taskProblemResults.source} = 'manual' or ${taskProblemResults.firstPassedAt} = 0 then ${now.getTime()} else ${taskProblemResults.firstPassedAt} end`,
+                ? sql`case when ${firstSubmission} then 0 else ${taskProblemResults.firstPassedAt} end`
+                : sql`case when ${firstSubmission} or ${taskProblemResults.firstPassedAt} = 0 then ${now.getTime()} else ${taskProblemResults.firstPassedAt} end`,
               attempts: sql`${taskProblemResults.attempts} + 1`,
             },
           }),

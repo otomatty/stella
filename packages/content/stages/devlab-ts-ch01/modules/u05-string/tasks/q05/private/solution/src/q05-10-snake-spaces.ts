@@ -5,3 +5,7 @@
 export function snakeSpaces(text: string): string {
   return text.replaceAll(" ", "_");
 }
+
+export function keyFromName(name: string): string {
+  return snakeSpaces(name.trim().toLowerCase());
+}

@@ -11,6 +11,14 @@
 // 3. joinIds(ids) を書いてください
 //    ids の要素をそれぞれ normalizeId で整え、", " でつないだ文字列を返す。引数は readonly Id[]
 //    例: joinIds([7, "x-9"]) → "000007, X-9"
+//
+// 追加する関数も同じファイルから export します。
+// idReport(ids: readonly Id[]): { text: string; rejected: number[] }
+// normalizeId の結果が空か、同じ結果が先に出たIDは除き、除いた位置（0始まり）をまとめます。
+// 採用した元のIDだけを joinIds に渡します。
+// 例　idReport([7," 000007 "," AA ","aa"," ","7"]) → {text:"000007, AA, 7",rejected:[1,3,4]}
+//
+// 復習　問9、問17、問18、01章Q05問9、02章Q05問14、02章Q06問20
 
 export type Id = unknown;
 

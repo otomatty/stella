@@ -5,7 +5,7 @@
 export function groupByInitial(words: readonly string[]): Map<string, string[]> {
   const groups = new Map<string, string[]>();
   for (const word of words) {
-    const initial = word.slice(0, 1);
+    const initial = Array.from(word)[0] ?? "";
     const group = groups.get(initial);
     if (group === undefined) {
       groups.set(initial, [word]);

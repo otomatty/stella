@@ -4,3 +4,7 @@
 export function cube(n: number): number {
   return n ** 3;
 }
+
+export function cubeBatches(side: number, unit: number): number {
+  return Math.ceil(cube(side) / unit);
+}

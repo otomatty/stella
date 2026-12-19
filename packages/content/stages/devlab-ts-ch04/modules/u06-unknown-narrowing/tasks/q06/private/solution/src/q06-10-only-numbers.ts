@@ -11,3 +11,13 @@ export function onlyNumbers(values: readonly unknown[]): number[] {
   }
   return result;
 }
+
+export function finiteTotal(values: readonly unknown[]): number {
+  let total = 0;
+  for (const n of onlyNumbers(values)) {
+    if (Number.isFinite(n)) {
+      total += n;
+    }
+  }
+  return total;
+}

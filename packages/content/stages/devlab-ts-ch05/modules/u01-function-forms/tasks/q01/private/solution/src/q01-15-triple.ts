@@ -5,3 +5,13 @@
 // 中身が1つの式なら、(n: number): number => n * 2 のように { } と return を省略できます。
 
 export const triple = (n: number): number => n * 3;
+
+export const tripleAll = (values: readonly (number | null)[]): number[] => {
+  const result: number[] = [];
+  for (const value of values) {
+    if (value !== null) {
+      result.push(triple(value));
+    }
+  }
+  return result;
+};

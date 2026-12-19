@@ -9,3 +9,10 @@ export function sumRecord(record: Record<string, number>): number {
   }
   return total;
 }
+
+export function averages(data: readonly Record<string, number>[]): (number | undefined)[] {
+  return data.map((table) => {
+    const n = Object.keys(table).length;
+    return n === 0 ? undefined : sumRecord(table) / n;
+  });
+}

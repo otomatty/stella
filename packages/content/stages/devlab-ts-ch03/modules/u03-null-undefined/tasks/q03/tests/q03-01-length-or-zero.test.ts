@@ -7,3 +7,8 @@ test("問1 lengthOrZero", () => {
   expectTypeOf(lengthOrZero).parameters.toEqualTypeOf<[string | undefined]>();
   expectTypeOf(lengthOrZero).returns.toEqualTypeOf<number>();
 });
+
+test("空文字と空白の違い", () => {
+  expect(lengthOrZero("")).toBe(0);
+  expect(lengthOrZero(" ")).toBe(1);
+});

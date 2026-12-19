@@ -8,3 +8,9 @@ test("問2 lengthOf", () => {
   expectTypeOf(lengthOf).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(lengthOf).returns.toEqualTypeOf<number>();
 });
+
+test("length を持つだけのオブジェクトは除く", () => {
+  expect(lengthOf({ length: 4 })).toBe(0);
+  expect(lengthOf(Object.freeze([null, 0, ""]))).toBe(3);
+  expect(lengthOf(null)).toBe(0);
+});

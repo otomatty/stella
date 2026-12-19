@@ -23,11 +23,25 @@
   "problems": [
     {
       "id": "e01-json",
-      "title": "JSON の読み書き（発展問題）"
+      "title": "JSON の読み書き（発展問題）",
+      "refs": [
+        "1-2-3",
+        "2-3-2",
+        "3-2-2",
+        "4-3-2",
+        "5-4-1"
+      ]
     },
     {
       "id": "e02-regexp",
-      "title": "正規表現（RegExp）（発展問題）"
+      "title": "正規表現（RegExp）（発展問題）",
+      "refs": [
+        "1-2-3",
+        "2-3-2",
+        "3-2-2",
+        "4-4-2",
+        "5-4-1"
+      ]
     }
   ],
   "submit": {
@@ -37,7 +51,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-builtin-api-regexp"
   ],

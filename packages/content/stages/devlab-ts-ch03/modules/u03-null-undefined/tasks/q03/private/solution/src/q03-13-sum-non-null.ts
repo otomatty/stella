@@ -12,3 +12,8 @@ export function sumNonNull(values: readonly (number | null)[]): number {
   }
   return total;
 }
+
+export function meanPresent(values: readonly (number | null)[]): number | null {
+  const count = values.filter((n) => n !== null).length;
+  return count === 0 ? null : sumNonNull(values) / count;
+}

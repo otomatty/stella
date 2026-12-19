@@ -7,3 +7,9 @@ test("問14 uniqueNumbers", () => {
   expectTypeOf(uniqueNumbers).parameters.toEqualTypeOf<[readonly number[]]>();
   expectTypeOf(uniqueNumbers).returns.toEqualTypeOf<number[]>();
 });
+
+test("境界と組み合わせ", () => {
+  const xs = Object.freeze([3, 1, 3, 1, 0, 2]);
+  expect(uniqueNumbers(xs)).toStrictEqual([3, 1, 0, 2]);
+  expect(uniqueNumbers(xs)).not.toBe(xs);
+});

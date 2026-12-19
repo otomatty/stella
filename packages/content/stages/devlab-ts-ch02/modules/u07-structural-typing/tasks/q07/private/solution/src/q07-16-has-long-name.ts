@@ -9,3 +9,14 @@ export type Product = { name: string; price: number; stock: number };
 export function hasLongName(x: { name: string }, max: number): boolean {
   return x.name.length > max;
 }
+
+export function longNames(rows: readonly { name: string }[], max: number): [number, string][] {
+  const result: [number, string][] = [];
+  rows.forEach((row, i) => {
+    const name = row.name.trim();
+    if (hasLongName({ name }, max)) {
+      result.push([i, name]);
+    }
+  });
+  return result;
+}

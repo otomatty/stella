@@ -6,3 +6,11 @@
 export function withoutValue<T>(items: readonly T[], value: T): T[] {
   return items.filter((item) => item !== value);
 }
+
+export function removeEach<T>(items: readonly T[], ...targets: T[]): T[] {
+  let out = [...items];
+  for (const t of targets) {
+    out = withoutValue(out, t);
+  }
+  return out;
+}

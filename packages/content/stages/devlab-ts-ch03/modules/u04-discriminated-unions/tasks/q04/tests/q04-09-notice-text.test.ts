@@ -10,3 +10,8 @@ test("問9 noticeText", () => {
   expectTypeOf(noticeText).parameters.toEqualTypeOf<[Notice]>();
   expectTypeOf(noticeText).returns.toEqualTypeOf<string>();
 });
+
+test("警告レベルとエラー番号を区別する", () => {
+  expect(noticeText({ type: "warning", level: 3, message: "確認" })).toBe("[注意Lv3] 確認");
+  expect(noticeText({ type: "error", code: 404, message: "なし" })).toBe("[エラー404] なし");
+});

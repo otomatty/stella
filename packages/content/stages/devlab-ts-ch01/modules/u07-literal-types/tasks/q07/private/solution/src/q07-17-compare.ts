@@ -10,3 +10,14 @@ export function compare(a: number, b: number): -1 | 0 | 1 {
   }
   return 0;
 }
+
+export function trend(before: number, after: number): "上昇" | "同じ" | "下降" | "計測不可" {
+  if (!Number.isFinite(before) || !Number.isFinite(after)) {
+    return "計測不可";
+  }
+  const diff = compare(Math.round(before * 10), Math.round(after * 10));
+  if (diff === 0) {
+    return "同じ";
+  }
+  return diff < 0 ? "上昇" : "下降";
+}

@@ -5,3 +5,14 @@
 // 中身が1つの式なら、(n: number): number => n * 2 のように { } と return を省略できます。
 
 export const firstWord = (text: string): string => text.split(" ")[0] ?? "";
+
+export const heads = (lines: readonly string[]): string[] => {
+  const result: string[] = [];
+  for (const line of lines) {
+    const word = firstWord(line.trim()).toLowerCase();
+    if (word !== "" && !result.includes(word)) {
+      result.push(word);
+    }
+  }
+  return result;
+};

@@ -14,7 +14,15 @@ export function groupBy<T>(items: readonly T[], keyFn: (item: T) => string): Rec
   const groups: Record<string, T[]> = {};
   for (const item of items) {
     const key = keyFn(item);
-    groups[key] = [...(groups[key] ?? []), item];
+    if (!Object.hasOwn(groups, key)) {
+      Object.defineProperty(groups, key, {
+        value: [],
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
+    }
+    groups[key]?.push(item);
   }
   return groups;
 }
@@ -26,7 +34,13 @@ export function countBy<T>(
   const counts: Record<string, number> = {};
   for (const item of items) {
     const key = keyFn(item);
-    counts[key] = (counts[key] ?? 0) + 1;
+    const value = Object.hasOwn(counts, key) ? (counts[key] ?? 0) : 0;
+    Object.defineProperty(counts, key, {
+      value: value + 1,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   }
   return counts;
 }
@@ -62,7 +76,7 @@ export function sortBy<T>(items: readonly T[], keyFn: (item: T) => number): T[] 
 }
 
 export function chunk<T>(items: readonly T[], size: number): T[][] {
-  if (size < 1) {
+  if (!Number.isInteger(size) || size < 1) {
     throw new Error("size は1以上にしてください");
   }
   const result: T[][] = [];
@@ -70,4 +84,22 @@ export function chunk<T>(items: readonly T[], size: number): T[][] {
     result.push(items.slice(i, i + size));
   }
   return result;
+}
+
+export function preparePages<T>(
+  items: readonly T[],
+  key: (x: T) => string | number,
+  valid: (x: T) => boolean,
+  group: (x: T) => string,
+  rank: (x: T) => number,
+  size: number,
+): { pages: T[][]; rejected: T[]; groups: Record<string, T[]>; counts: Record<string, number> } {
+  const [yes, rejected] = partition(uniqueBy(items, key), valid);
+  const ordered = sortBy(yes, rank);
+  return {
+    pages: chunk(ordered, size),
+    rejected,
+    groups: groupBy(ordered, group),
+    counts: countBy(ordered, group),
+  };
 }

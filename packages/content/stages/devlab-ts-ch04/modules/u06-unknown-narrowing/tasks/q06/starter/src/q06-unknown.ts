@@ -20,6 +20,15 @@
 //
 // 3. sumNumbers(values)
 //    配列の中の、有限の数値だけを合計する。引数は readonly unknown[]
+//
+// 追加する関数も同じファイルから export します。
+// numberReport(values: readonly unknown[]): { total: number; skipped: string[] }
+// toNumber で変換し、読めた値だけを sumNumbers で合計します。
+// 読めない値は describeValue で表示して入力順に残します。日時は有効なものだけとします。
+// 例　numberReport([" 2 ",0,"",true,null,[5]]) → {total:2,skipped:["文字列(0文字)","真偽値(true)",
+//   "null","配列(要素1個)"]}
+//
+// 復習　問16、問19、問20、04章Q01問5、04章Q03問11、04章Q04問10、04章Q05問20
 
 export function describeValue() {}
 

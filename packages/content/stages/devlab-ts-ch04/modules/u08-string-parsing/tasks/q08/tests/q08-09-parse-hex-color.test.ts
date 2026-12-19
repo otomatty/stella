@@ -8,3 +8,10 @@ test("問9 parseHexColor", () => {
   expectTypeOf(parseHexColor).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(parseHexColor).returns.toEqualTypeOf<[number, number, number]>();
 });
+
+test("英字の大小と桁数", () => {
+  expect(parseHexColor("#00FEaB")).toStrictEqual([0, 254, 171]);
+  expect(() => parseHexColor("#ABC")).toThrow(new Error("色ではありません: #ABC"));
+  expect(() => parseHexColor("#12gg00")).toThrow(Error);
+  expect(() => parseHexColor("123456")).toThrow(Error);
+});

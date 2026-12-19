@@ -4,3 +4,9 @@
 export function labelWithCount(label: string, count: number): string {
   return `${label}（${count}件）`;
 }
+
+export function remainingLabel(label: string, total: number, done: number): string {
+  const left = total - done;
+  const text = labelWithCount(label, left > 0 ? left : 0);
+  return left > 0 ? text : `${text}・完了`;
+}

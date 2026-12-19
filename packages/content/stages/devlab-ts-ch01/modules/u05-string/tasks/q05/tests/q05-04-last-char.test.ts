@@ -7,3 +7,8 @@ test("問4 lastChar", () => {
   expectTypeOf(lastChar).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(lastChar).returns.toEqualTypeOf<string>();
 });
+
+test("1文字と末尾の空白", () => {
+  expect(lastChar("雨")).toBe("雨");
+  expect(lastChar("A ")).toBe(" ");
+});

@@ -8,3 +8,16 @@
 export function allTags(posts: { tags: string[] }[]): string[] {
   return [...new Set(posts.flatMap((post) => post.tags))];
 }
+
+export function tagRanking(posts: { tags: string[] }[], min: number): [string, number][] {
+  const counts = new Map<string, number>();
+  for (const tag of allTags(posts)) {
+    counts.set(tag, 0);
+  }
+  for (const post of posts) {
+    for (const tag of new Set(post.tags)) {
+      counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    }
+  }
+  return [...counts].filter(([, n]) => n >= min).sort((a, b) => b[1] - a[1]);
+}

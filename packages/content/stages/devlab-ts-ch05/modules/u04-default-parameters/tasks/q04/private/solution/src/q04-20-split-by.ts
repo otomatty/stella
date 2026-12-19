@@ -6,3 +6,14 @@
 export function splitBy(text: string, separator = ","): string[] {
   return text.split(separator);
 }
+
+export function cleanList(text: string, input = ",", output = " / ", max = 5): string {
+  const items: string[] = [];
+  for (const part of splitBy(text, input)) {
+    const word = part.trim();
+    if (word !== "" && !items.includes(word)) {
+      items.push(word);
+    }
+  }
+  return items.slice(0, max).join(output);
+}

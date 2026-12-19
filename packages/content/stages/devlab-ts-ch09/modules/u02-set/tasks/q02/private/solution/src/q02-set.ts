@@ -37,3 +37,18 @@ export function isSubset<T>(a: readonly T[], b: readonly T[]): boolean {
   const inB = new Set(b);
   return a.every((item) => inB.has(item));
 }
+
+export function memberships<T>(
+  groups: ReadonlyMap<string, readonly T[]>,
+  requested: readonly T[],
+): Map<string, { all: boolean; present: T[]; missing: T[] }> {
+  const result = new Map<string, { all: boolean; present: T[]; missing: T[] }>();
+  for (const [g, items] of groups) {
+    result.set(g, {
+      all: isSubset(requested, items),
+      present: intersection(requested, items),
+      missing: difference(requested, items),
+    });
+  }
+  return result;
+}

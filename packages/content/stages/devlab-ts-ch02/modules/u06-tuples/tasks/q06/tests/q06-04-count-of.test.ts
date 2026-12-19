@@ -6,3 +6,8 @@ test("問4 countOf", () => {
   expectTypeOf(countOf).parameters.toEqualTypeOf<[[string, number]]>();
   expectTypeOf(countOf).returns.toEqualTypeOf<number>();
 });
+
+test("末尾の0をそのまま返す", () => {
+  expect(countOf(["a", 0])).toBe(0);
+  expect(countOf(["b", 8])).toBe(8);
+});

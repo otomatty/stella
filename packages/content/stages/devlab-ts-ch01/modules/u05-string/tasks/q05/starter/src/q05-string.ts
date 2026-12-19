@@ -19,6 +19,14 @@
 //    例: maskEmail("taro@example.com") → "t***@example.com"
 //    「@」がないとき、「@」より前が空のときは Error を投げる
 //    ヒント: indexOf、slice
+//
+// 追加する関数も同じファイルから export します。
+// publicContact(title: string, email: string, max: number): string
+// slugify で作った見出しを truncate で max 文字に収め、maskEmail の結果を「 / 」の後ろに置きます。
+// 見出しが空になる場合は Error を投げます。
+// 例　publicContact(" Hello   TS ", "a@x",5) → "hell… / a***@x"
+//
+// 復習　問9、問10、問11、問16、01章Q02問13、01章Q04問8
 
 export function slugify() {}
 

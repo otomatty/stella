@@ -6,3 +6,7 @@
 export function trimmed(promise: Promise<string>): Promise<string> {
   return promise.then((text) => text.trim());
 }
+
+export function sizeAfterTrim(promise: Promise<string>): Promise<number> {
+  return trimmed(promise).then((s) => s.length);
+}

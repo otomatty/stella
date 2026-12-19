@@ -1,5 +1,7 @@
+import source from "../src/q03-for-of.ts?raw";
+import { declaration, nodes } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { chunk, findFirstDuplicate, multiplicationTable } from "../src/q03-for-of";
+import { chunk, findFirstDuplicate, multiplicationTable, pageReport } from "../src/q03-for-of";
 
 describe("chunk", () => {
   test("size 個ずつに区切る", () => {
@@ -47,4 +49,33 @@ describe("multiplicationTable", () => {
     expectTypeOf(multiplicationTable).parameters.toEqualTypeOf<[number]>();
     expectTypeOf(multiplicationTable).returns.toEqualTypeOf<string[]>();
   });
+});
+
+test("pageReport の確認", () => {
+  expect(pageReport(Object.freeze([2, 1, 4, -1, 4]), 2)).toStrictEqual({
+    totals: [3, 3, 4],
+    duplicate: "3",
+  });
+  expect(pageReport([1, 2, 2, 1], 1)).toStrictEqual({ totals: [1, 2, 2, 1], duplicate: "2" });
+  expect(pageReport([], 2)).toStrictEqual({ totals: [], duplicate: undefined });
+  expect(pageReport([0, 0, 3], 2)).toStrictEqual({ totals: [0, 3], duplicate: undefined });
+  expectTypeOf(pageReport).toEqualTypeOf<
+    (items: readonly number[], size: number) => { totals: number[]; duplicate: string | undefined }
+  >();
+});
+
+test("指定した繰り返しで処理する", () => {
+  for (const name of ["chunk", "findFirstDuplicate", "multiplicationTable"]) {
+    const body = declaration(source, name).body;
+    expect(
+      ["ForStatement", "ForOfStatement"].some((kind) => nodes(body, kind).length > 0),
+      name,
+    ).toBe(true);
+    const shortcuts = nodes(body, "MemberExpression").some((x) =>
+      nodes(x.property, "Identifier").some((p) =>
+        ["map", "filter", "reduce", "forEach"].includes(String(p.name)),
+      ),
+    );
+    expect(shortcuts, name).toBe(false);
+  }
 });

@@ -47,3 +47,15 @@ export function joinPath(...parts: string[]): string {
 export function tagged(tag: string, ...items: string[]): string {
   return items.length === 0 ? `[${tag}]` : `[${tag}] ${items.join(", ")}`;
 }
+
+export function fileStats(root: string, ...files: { name: string; bytes: number }[]): string {
+  const valid = files.filter((f) => f.bytes >= 0);
+  const [first, ...rest] = valid;
+  if (first === undefined) {
+    return tagged("空");
+  }
+  const total = sumAll(...valid.map((f) => f.bytes));
+  const max = maxOf(first.bytes, ...rest.map((f) => f.bytes));
+  const winner = valid.find((f) => f.bytes === max) ?? first;
+  return tagged("集計", `${total} B`, joinPath(root, winner.name));
+}

@@ -11,3 +11,14 @@ export function windLevel(speed: number): "弱い" | "やや強い" | "強い" {
   }
   return "強い";
 }
+
+export function sail(speed: number | null, raining: boolean): "欠測" | "中止" | "注意" | "出航" {
+  if (speed === null || speed < 0) {
+    return "欠測";
+  }
+  const wind = windLevel(speed);
+  if (wind === "強い" || raining) {
+    return "中止";
+  }
+  return wind === "やや強い" ? "注意" : "出航";
+}

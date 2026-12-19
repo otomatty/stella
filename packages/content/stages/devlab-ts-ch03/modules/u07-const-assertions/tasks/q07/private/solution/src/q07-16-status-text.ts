@@ -11,3 +11,13 @@ export const STATUS_TEXT = { todo: "未着手", doing: "作業中", done: "完�
 export function statusText(status: Status) {
   return STATUS_TEXT[status];
 }
+
+export function taskLabels(rows: readonly { title: string; status: Status | null }[]): string[] {
+  const result: string[] = [];
+  for (const { title, status } of rows) {
+    if (status !== null && title.trim() !== "") {
+      result.push(`【${statusText(status)}】${title.trim()}`);
+    }
+  }
+  return result;
+}

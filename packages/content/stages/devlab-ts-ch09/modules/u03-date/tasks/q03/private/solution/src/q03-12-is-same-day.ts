@@ -11,3 +11,13 @@ export function isSameDay(a: Date, b: Date): boolean {
     a.getDate() === b.getDate()
   );
 }
+
+export function hoursOn(dates: readonly Date[], day: Date): number[] {
+  const hours = new Set<number>();
+  for (const d of dates) {
+    if (isSameDay(d, day)) {
+      hours.add(d.getHours());
+    }
+  }
+  return [...hours].sort((a, b) => a - b);
+}

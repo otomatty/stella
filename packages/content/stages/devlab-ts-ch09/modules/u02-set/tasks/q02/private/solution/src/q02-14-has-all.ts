@@ -8,3 +8,19 @@
 export function hasAll(set: Set<string>, values: string[]): boolean {
   return values.every((value) => set.has(value));
 }
+
+export function unmet(
+  groups: ReadonlyMap<string, string[]>,
+  selected: Set<string>,
+): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const [group, values] of groups) {
+    if (!hasAll(selected, values)) {
+      out.set(
+        group,
+        [...new Set(values)].filter((x) => !selected.has(x)),
+      );
+    }
+  }
+  return out;
+}

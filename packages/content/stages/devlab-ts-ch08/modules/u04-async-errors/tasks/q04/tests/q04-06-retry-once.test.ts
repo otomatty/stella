@@ -1,4 +1,6 @@
 // このファイルは書き換えないでください
+import source from "../src/q04-06-retry-once.ts?raw";
+import { declaration, nodes } from "./syntax";
 import { afterEach, expect, expectTypeOf, test, vi } from "vitest";
 import { retryOnce, type Task } from "../src/q04-06-retry-once";
 // 呼ばれた回数を数え、最初の failTimes 回は "失敗 1" のような Error で失敗する task を作る
@@ -26,4 +28,23 @@ test("問6 retryOnce", async () => {
   await expect(retryOnce(twice.task)).rejects.toThrow("失敗 2");
   expectTypeOf(retryOnce).parameters.toEqualTypeOf<[Task]>();
   expectTypeOf(retryOnce).returns.toEqualTypeOf<Promise<number>>();
+});
+
+test("境界と組み合わせ", async () => {
+  const a = flaky(0, 0);
+  await expect(retryOnce(a.task)).resolves.toBe(0);
+  expect(a.counter.calls).toBe(1);
+  const b = flaky(3, 1);
+  await expect(retryOnce(b.task)).rejects.toThrow("失敗 2");
+  expect(b.counter.calls).toBe(2);
+});
+
+test("非同期の実行と例外処理", () => {
+  expect(declaration(source, "retryOnce").async).toBe(true);
+  expect(
+    nodes(declaration(source, "retryOnce").body, "TryStatement").some(
+      (t) =>
+        nodes(t.handler, "CatchClause").length > 0 && nodes(t.block, "AwaitExpression").length > 0,
+    ),
+  ).toBe(true);
 });

@@ -9,3 +9,10 @@ test("問8 TimeoutError", () => {
   expect(error.name).toBe("TimeoutError");
   expectTypeOf(TimeoutError).constructorParameters.toEqualTypeOf<[number]>();
 });
+
+test("境界と組み合わせ", () => {
+  const error = new TimeoutError(0);
+  expect(error).toBeInstanceOf(Error);
+  expect(error.ms).toBe(0);
+  expect(error.message).toBe("0ミリ秒でタイムアウトしました");
+});

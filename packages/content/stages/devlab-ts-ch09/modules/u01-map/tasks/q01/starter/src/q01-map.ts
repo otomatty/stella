@@ -19,6 +19,14 @@
 // 説明すること（答えは、この下に // のコメントで書く）
 // - wordCount の結果を、Map ではなくオブジェクト（Record<string, number>）で返すとしたら、
 //   どんな単語で困ることがありそうか（ヒント: "constructor" や "__proto__"）
+//
+// 追加する関数も同じファイルから export します。
+// wordReport(lines: readonly string[], min: number, n: number): Map<number, string[]>
+// 各行を wordCount で数えて mergeCounts で合算します。
+// min 回以上の語から topWords で上位 n 件を選んでから、順番を保って groupByLength で長さ別にまとめます。
+// n は0以上の整数です。
+//
+// 復習　問15、問16、問20、07章Q05問20、07章Q08問19
 
 export function wordCount() {}
 

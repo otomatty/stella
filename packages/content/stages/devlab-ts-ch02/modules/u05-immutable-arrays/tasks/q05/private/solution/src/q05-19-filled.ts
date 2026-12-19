@@ -4,3 +4,12 @@
 export function filled(length: number, value: number): number[] {
   return Array.from({ length }, () => value);
 }
+
+export function fixedWidth(
+  numbers: readonly number[],
+  size: number,
+  options: { pad?: number },
+): number[] {
+  const head = numbers.slice(0, size);
+  return [...head, ...filled(size - head.length, options.pad ?? -1)];
+}

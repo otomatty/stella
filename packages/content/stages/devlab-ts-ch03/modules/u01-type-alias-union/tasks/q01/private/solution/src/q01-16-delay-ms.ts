@@ -8,3 +8,14 @@ export type Delay = number | "now";
 export function delayMs(delay: Delay): number {
   return delay === "now" ? 0 : delay * 1000;
 }
+
+export function waitBudget(
+  delays: readonly Delay[],
+  options: { maximum?: number },
+): number | "超過" {
+  let total = 0;
+  for (const delay of delays) {
+    total += delayMs(delay);
+  }
+  return options.maximum !== undefined && total > options.maximum ? "超過" : total;
+}

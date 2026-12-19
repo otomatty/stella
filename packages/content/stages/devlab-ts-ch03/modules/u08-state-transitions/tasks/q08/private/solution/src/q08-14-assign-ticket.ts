@@ -15,3 +15,11 @@ export function assignTicket(ticket: Ticket, assignee: string): Ticket {
   }
   return { status: "assigned", title: ticket.title, assignee };
 }
+
+export function assignOpen(tickets: readonly Ticket[], name: string): Ticket[] {
+  const assignee = name.trim();
+  if (!assignee) {
+    throw new Error("名前が必要です");
+  }
+  return tickets.map((t) => (t.status === "open" ? assignTicket(t, assignee) : t));
+}

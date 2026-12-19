@@ -10,3 +10,9 @@ test("問12 quadrant", () => {
   expectTypeOf(quadrant).parameters.toEqualTypeOf<[number, number]>();
   expectTypeOf(quadrant).returns.toEqualTypeOf<0 | 1 | 2 | 3 | 4>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(quadrant(0, -1)).toBe(0);
+  expect(quadrant(-3, 0)).toBe(0);
+  expect(quadrant(-2, -1)).toBe(3);
+});

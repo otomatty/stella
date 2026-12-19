@@ -11,3 +11,10 @@ export function mergePatches(...patches: Partial<Options>[]): Partial<Options> {
   }
   return result;
 }
+
+export function preview(
+  base: Readonly<Options>,
+  ...patches: Partial<Options>[]
+): Readonly<Options> {
+  return Object.freeze({ ...base, ...mergePatches(...patches) });
+}

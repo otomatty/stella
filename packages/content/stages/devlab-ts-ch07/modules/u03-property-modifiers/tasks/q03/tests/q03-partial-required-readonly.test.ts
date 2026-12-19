@@ -1,3 +1,5 @@
+import source from "../src/q03-partial-required-readonly.ts?raw";
+import { typeOperators } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
 import {
   type Profile,
@@ -5,6 +7,7 @@ import {
   completeProfile,
   freezeProfile,
   updateProfile,
+  publishProfile,
 } from "../src/q03-partial-required-readonly";
 
 const base = (): Profile => ({ name: "山田", email: "y@example.com", bio: "よろしく", age: 30 });
@@ -72,4 +75,30 @@ describe("changedKeys", () => {
     expectTypeOf(changedKeys).parameters.toEqualTypeOf<[Profile, Profile]>();
     expectTypeOf(changedKeys).returns.toEqualTypeOf<(keyof Profile)[]>();
   });
+});
+
+test("publishProfile の確認", () => {
+  expectTypeOf(publishProfile).toEqualTypeOf<
+    (
+      draft: Partial<Profile>,
+      patches: readonly Partial<Profile>[],
+    ) => { profile: Readonly<Required<Profile>>; changes: (keyof Profile)[][] }
+  >();
+  const draft = Object.freeze(base());
+  const out = publishProfile(draft, [{ age: 0, bio: "" }, { age: 0 }, { name: "海" }]);
+  expect(out.changes).toStrictEqual([["bio", "age"], [], ["name"]]);
+  expect(out.profile).toStrictEqual({ ...draft, age: 0, bio: "", name: "海" });
+  expect(Object.isFrozen(out.profile)).toBe(true);
+  expect(publishProfile(draft, []).changes).toStrictEqual([]);
+  expect(() => publishProfile({ name: "Z" }, [draft])).toThrow("email がありません");
+});
+
+test("指定された型の作り方を確認する", () => {
+  const tagsupdateProfile = typeOperators(source, "updateProfile");
+  expect(tagsupdateProfile, "updateProfile").toContain("Partial");
+  const tagscompleteProfile = typeOperators(source, "completeProfile");
+  expect(tagscompleteProfile, "completeProfile").toContain("Partial");
+  expect(tagscompleteProfile, "completeProfile").toContain("Required");
+  const tagsfreezeProfile = typeOperators(source, "freezeProfile");
+  expect(tagsfreezeProfile, "freezeProfile").toContain("Readonly");
 });

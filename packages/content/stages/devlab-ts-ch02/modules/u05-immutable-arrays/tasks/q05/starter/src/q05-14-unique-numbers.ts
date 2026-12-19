@@ -2,4 +2,7 @@
 //     例: uniqueNumbers([3, 1, 3, 2, 1]) → [3, 1, 2]
 // 引数と戻り値には型注釈を付けます。
 // 残す要素を選ぶには filter が使えます。
+//
+// 復習　問6、問13、02章Q04問10
+
 export function uniqueNumbers() {}

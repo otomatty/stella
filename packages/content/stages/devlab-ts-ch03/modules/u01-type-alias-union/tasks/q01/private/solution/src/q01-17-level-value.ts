@@ -8,3 +8,16 @@ export type Level = 1 | 2 | 3 | "max";
 export function levelValue(level: Level): number {
   return level === "max" ? 10 : level;
 }
+
+export function hardest(levels: readonly Level[]): [number, Level] | "なし" {
+  let best = 0;
+  let result: [number, Level] | "なし" = "なし";
+  for (const [i, level] of levels.entries()) {
+    const value = levelValue(level);
+    if (value > best) {
+      result = [i, level];
+      best = value;
+    }
+  }
+  return result;
+}

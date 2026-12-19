@@ -11,3 +11,14 @@ export type Notice =
 export function errorCode(notice: Notice): number | undefined {
   return notice.type === "error" ? notice.code : undefined;
 }
+
+export function uniqueCodes(notices: readonly Notice[]): number[] {
+  const result: number[] = [];
+  for (const n of notices) {
+    const code = errorCode(n);
+    if (code !== undefined && !result.includes(code)) {
+      result.push(code);
+    }
+  }
+  return result;
+}

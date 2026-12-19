@@ -5,3 +5,8 @@ export function parseIntOrZero(text: string): number {
   const n = Number.parseInt(text, 10);
   return Number.isNaN(n) ? 0 : n;
 }
+
+export function evenStock(text: string): number {
+  const count = Math.min(100, Math.max(0, parseIntOrZero(text)));
+  return count - (count % 2);
+}

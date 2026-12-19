@@ -22,11 +22,14 @@ export function fetchUser(id: number): Promise<User> {
     : Promise.resolve(user);
 }
 
-export async function countFound(ids: readonly number[]): Promise<number> {
+export async function countFound(
+  ids: readonly number[],
+  load: typeof fetchUser = fetchUser,
+): Promise<number> {
   let count = 0;
   for (const id of ids) {
     try {
-      await fetchUser(id);
+      await load(id);
       count += 1;
     } catch {
       // いない id は数えない

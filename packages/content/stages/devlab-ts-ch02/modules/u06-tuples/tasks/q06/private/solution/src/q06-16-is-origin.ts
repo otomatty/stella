@@ -6,3 +6,17 @@ export function isOrigin(point: [number, number]): boolean {
   const [x, y] = point;
   return x === 0 && y === 0;
 }
+
+export function returnCount(steps: readonly [number, number][]): number {
+  let x = 0;
+  let y = 0;
+  let count = 0;
+  for (const [dx, dy] of steps) {
+    x += dx;
+    y += dy;
+    if (isOrigin([x, y])) {
+      count++;
+    }
+  }
+  return count;
+}

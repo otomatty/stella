@@ -4,3 +4,10 @@
 export function answerOf(flag: boolean): "yes" | "no" {
   return flag ? "yes" : "no";
 }
+
+export function approve(yes: boolean, no: boolean): "yes" | "no" | "invalid" {
+  if (yes === no) {
+    return "invalid";
+  }
+  return answerOf(yes);
+}

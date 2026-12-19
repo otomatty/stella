@@ -8,3 +8,7 @@ test("問14 phoneText", () => {
   expectTypeOf(phoneText).parameters.toEqualTypeOf<[{ phone?: string | null }]>();
   expectTypeOf(phoneText).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(phoneText({ phone: "" })).toBe("");
+});

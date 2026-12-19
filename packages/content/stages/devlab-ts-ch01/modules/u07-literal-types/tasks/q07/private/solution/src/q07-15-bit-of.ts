@@ -4,3 +4,11 @@
 export function bitOf(flag: boolean): 0 | 1 {
   return flag ? 1 : 0;
 }
+
+export function flags(read: boolean, write: boolean): 0 | 1 | 2 | 3 {
+  const bit = bitOf(read);
+  if (write) {
+    return bit === 1 ? 3 : 2;
+  }
+  return bit;
+}

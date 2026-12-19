@@ -8,3 +8,11 @@ test("問2 addAll", () => {
   expectTypeOf(addAll).parameters.toEqualTypeOf<[number[], readonly number[]]>();
   expectTypeOf(addAll).returns.toBeVoid();
 });
+
+test("境界と組み合わせ", () => {
+  const target = [0];
+  const source = Object.freeze([2, 3]);
+  addAll(target, source);
+  addAll(target, []);
+  expect(target).toStrictEqual([0, 2, 3]);
+});

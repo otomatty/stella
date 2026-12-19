@@ -14,6 +14,16 @@
 //
 // 4. tagged(tag, ...items)
 //    "[tag] a, b, c" の形にする。items がなければ "[tag]"
+//
+// 追加する関数も同じファイルから export します。
+// fileStats(root: string, ...files: { name: string; bytes: number }[]): string
+// 0バイト以上のファイルだけを使い、sumAll と maxOf にサイズを展開して合計と最大を求めます。
+// 最大の先頭のファイルを joinPath で root につなぎ、tagged で合計、パスの順に表示します。
+// 有効なファイルがなければ "[空]" です。
+// 例　fileStats("/a/",{name:"x",bytes:2},{name:"/y",bytes:4},{name:"z",bytes:4}) → "[集計] 10 B, a/y"
+// 関数は function で宣言し、上で指定された引数の書き方を守ります。
+//
+// 復習　問1、問10、問18、05章Q01問10、05章Q02問13、05章Q03問14、05章Q04問8
 
 export function sumAll() {}
 

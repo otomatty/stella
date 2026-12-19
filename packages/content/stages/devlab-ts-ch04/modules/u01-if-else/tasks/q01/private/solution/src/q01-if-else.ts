@@ -61,3 +61,22 @@ export function ticketPrice(age: number, isWeekday: boolean): number {
   }
   return price;
 }
+
+export function eventCost(
+  ages: readonly number[],
+  weekday: boolean,
+  score: number,
+  shipping: { weight: number; region: "本州" | "北海道" | "沖縄" } | null,
+): number {
+  let total = 0;
+  for (const age of ages) {
+    total += ticketPrice(age, weekday);
+  }
+  if (grade(score) === "秀") {
+    total = Math.max(0, total - 500);
+  }
+  if (shipping !== null) {
+    total += shippingCost(shipping.weight, shipping.region);
+  }
+  return total;
+}

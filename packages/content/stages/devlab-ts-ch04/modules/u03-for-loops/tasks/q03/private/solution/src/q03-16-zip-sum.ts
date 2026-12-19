@@ -10,3 +10,17 @@ export function zipSum(a: readonly number[], b: readonly number[]): number[] {
   }
   return result;
 }
+
+export function dailyBalance(sales: readonly number[], fees: readonly number[]): number[] {
+  const expenses: number[] = [];
+  for (const fee of fees) {
+    expenses.push(-fee);
+  }
+  let balance = 0;
+  const result: number[] = [];
+  for (const value of zipSum(sales, expenses)) {
+    balance += value;
+    result.push(balance);
+  }
+  return result;
+}

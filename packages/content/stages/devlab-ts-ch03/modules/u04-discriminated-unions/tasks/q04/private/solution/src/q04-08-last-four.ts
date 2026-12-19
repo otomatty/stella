@@ -14,3 +14,11 @@ export function lastFour(payment: Payment): string | undefined {
   }
   return undefined;
 }
+
+export function cardLabel(payment: Payment): string {
+  const digits = lastFour(payment);
+  if (digits !== undefined) {
+    return `****${digits}`;
+  }
+  return payment.method === "bank" ? payment.bankName : "現金";
+}

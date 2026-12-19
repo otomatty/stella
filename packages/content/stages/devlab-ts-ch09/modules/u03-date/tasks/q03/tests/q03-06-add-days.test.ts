@@ -9,3 +9,10 @@ test("問6 addDays", () => {
   expectTypeOf(addDays).parameters.toEqualTypeOf<[Date, number]>();
   expectTypeOf(addDays).returns.toEqualTypeOf<Date>();
 });
+
+test("境界と組み合わせ", () => {
+  const d = new Date(2024, 2, 1, 15, 16);
+  expect(addDays(d, -1)).toEqual(new Date(2024, 1, 29, 15, 16));
+  expect(addDays(d, 0)).not.toBe(d);
+  expect(d.getDate()).toBe(1);
+});

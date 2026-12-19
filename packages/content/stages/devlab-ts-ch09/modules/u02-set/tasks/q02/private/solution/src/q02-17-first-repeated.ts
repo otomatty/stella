@@ -14,3 +14,23 @@ export function firstRepeated(items: string[]): string | undefined {
   }
   return undefined;
 }
+
+export function repeatInfo(
+  items: string[],
+): { value: string; first: number; second: number; count: number } | undefined {
+  const value = firstRepeated(items);
+  if (value === undefined) {
+    return undefined;
+  }
+  const indexes = new Map<string, number[]>();
+  for (const [i, x] of items.entries()) {
+    const list = indexes.get(x);
+    if (list === undefined) {
+      indexes.set(x, [i]);
+    } else {
+      list.push(i);
+    }
+  }
+  const hits = indexes.get(value) ?? [];
+  return { value, first: hits[0] ?? -1, second: hits[1] ?? -1, count: hits.length };
+}

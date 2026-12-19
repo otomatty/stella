@@ -8,3 +8,19 @@ export const COLORS = ["red", "green", "blue"] as const;
 export function isColor(text: string): text is (typeof COLORS)[number] {
   return COLORS.some((color) => color === text);
 }
+
+export function palette(
+  raw: readonly string[],
+  reject: (s: string) => void,
+): (typeof COLORS)[number][] {
+  const out: (typeof COLORS)[number][] = [];
+  for (const v of raw) {
+    const color = v.trim().toLowerCase();
+    if (!isColor(color)) {
+      reject(v);
+    } else if (!out.includes(color)) {
+      out.push(color);
+    }
+  }
+  return out;
+}

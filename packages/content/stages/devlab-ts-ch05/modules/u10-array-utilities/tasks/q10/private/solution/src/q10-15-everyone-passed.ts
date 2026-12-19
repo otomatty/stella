@@ -9,3 +9,18 @@ export type Student = { name: string; grade: number; score: number };
 export function everyonePassed(students: readonly Student[], border: number): boolean {
   return students.every((s) => s.score >= border);
 }
+
+export function passedGrades(students: readonly Student[], border: number): number[] {
+  const seen: number[] = [];
+  for (const { grade } of students) {
+    if (!seen.includes(grade)) {
+      seen.push(grade);
+    }
+  }
+  return seen.filter((g) =>
+    everyonePassed(
+      students.filter((s) => s.grade === g),
+      border,
+    ),
+  );
+}

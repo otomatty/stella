@@ -14,3 +14,11 @@ export function firstError(results: readonly Result[]): string | undefined {
   }
   return undefined;
 }
+
+export function firstIssue(results: readonly Result[]): string {
+  const error = firstError(results);
+  if (error === undefined) {
+    return "問題なし";
+  }
+  return error === "" ? "原因不明" : `要確認 ${error}`;
+}

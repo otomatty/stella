@@ -5,3 +5,13 @@
 // 中身が1つの式なら、(n: number): number => n * 2 のように { } と return を省略できます。
 
 export const isPositiveNumber = (n: number): boolean => n > 0;
+
+export const sumPositive = (values: readonly number[]): number => {
+  let total = 0;
+  for (const n of values) {
+    if (Number.isFinite(n) && isPositiveNumber(n)) {
+      total += n;
+    }
+  }
+  return total;
+};

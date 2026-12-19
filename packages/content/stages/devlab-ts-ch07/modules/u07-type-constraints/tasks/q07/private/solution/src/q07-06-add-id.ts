@@ -6,3 +6,10 @@
 export function addId<T extends object>(value: T, id: number): T & { id: number } {
   return { ...value, id };
 }
+
+export function addIds<T extends object>(
+  rows: readonly T[],
+  start: number,
+): (T & { id: number })[] {
+  return rows.map((row, i) => addId(row, start + i));
+}

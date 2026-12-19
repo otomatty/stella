@@ -8,3 +8,8 @@ test("問6 feeling", () => {
   expectTypeOf(feeling).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(feeling).returns.toEqualTypeOf<"寒い" | "ちょうどよい" | "暑い">();
 });
+
+test("境界と組み合わせ", () => {
+  expect(feeling(15)).toBe("ちょうどよい");
+  expect(feeling(27.9)).toBe("ちょうどよい");
+});

@@ -6,6 +6,7 @@ import {
   isUser,
   isUserArray,
   parseUsers,
+  importGroups,
 } from "../src/q09-type-guards";
 
 describe("isString", () => {
@@ -87,4 +88,35 @@ describe("parseUsers", () => {
     expectTypeOf(parseUsers).parameters.toEqualTypeOf<[string]>();
     expectTypeOf(parseUsers).returns.toEqualTypeOf<User[]>();
   });
+});
+
+test("importGroups の確認", () => {
+  expect(
+    importGroups([], (u) => u.age >= 18, `[{"name":"A","age":18},{"name":"B","age":17}]`),
+  ).toStrictEqual([{ name: "A", age: 18 }]);
+  expect(importGroups([], () => true)).toStrictEqual([]);
+  expectTypeOf(importGroups).toEqualTypeOf<
+    (rejected: number[], accept: (user: User) => boolean, ...jsons: string[]) => User[]
+  >();
+  const rejected = [-1];
+  expect(
+    importGroups(
+      rejected,
+      () => true,
+      "{",
+      `[{"name":"A","age":1},null]`,
+      `[{"name":"C","age":0}]`,
+    ),
+  ).toStrictEqual([{ name: "C", age: 0 }]);
+  expect(rejected).toStrictEqual([-1, 0, 1]);
+  expect(() =>
+    importGroups(
+      rejected,
+      () => {
+        throw new Error("条件");
+      },
+      `[{"name":"B","age":20}]`,
+    ),
+  ).toThrow("条件");
+  expect(rejected).toStrictEqual([-1, 0, 1]);
 });

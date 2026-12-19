@@ -11,3 +11,11 @@ export async function withCleanup(task: Task, cleanup: () => void): Promise<numb
     cleanup();
   }
 }
+
+export async function finishAfter(task: Task, cleanup: () => Promise<void>): Promise<number> {
+  try {
+    return await task();
+  } finally {
+    await cleanup();
+  }
+}

@@ -1,5 +1,14 @@
+import source from "../src/q07-as-const.ts?raw";
+import { constLiteral } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { STATUSES, STATUS_LABELS, type Status, labelOf, nextStatus } from "../src/q07-as-const";
+import {
+  STATUSES,
+  STATUS_LABELS,
+  type Status,
+  labelOf,
+  nextStatus,
+  advance,
+} from "../src/q07-as-const";
 
 describe("STATUSES", () => {
   test("as const で、中身が型に残る", () => {
@@ -42,4 +51,30 @@ describe("labelOf", () => {
     expectTypeOf(labelOf).parameters.toEqualTypeOf<[Status]>();
     expectTypeOf(labelOf).returns.toEqualTypeOf<"未着手" | "作業中" | "完了">();
   });
+});
+
+test("advance の確認", () => {
+  expect(
+    advance([
+      { id: 1, status: "todo" },
+      { id: 2, status: "doing" },
+      { id: 3, status: "done" },
+    ]),
+  ).toStrictEqual({ labels: ["#1 作業中", "#2 完了", "#3 完了"], newlyDone: [2] });
+  expect(advance([{ id: 0, status: "doing", locked: true }])).toStrictEqual({
+    labels: ["#0 作業中"],
+    newlyDone: [],
+  });
+  expect(advance([])).toStrictEqual({ labels: [], newlyDone: [] });
+  expectTypeOf(advance).toEqualTypeOf<
+    (rows: readonly ({ id: number } & { status: Status; locked?: boolean })[]) => {
+      labels: string[];
+      newlyDone: number[];
+    }
+  >();
+});
+
+test("指定の定数を as const で宣言する", () => {
+  expect(constLiteral(source, "STATUSES")).toBe(true);
+  expect(constLiteral(source, "STATUS_LABELS")).toBe(true);
 });

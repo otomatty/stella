@@ -21,11 +21,25 @@
   "problems": [
     {
       "id": "e01-mapped-types",
-      "title": "Mapped Types（発展問題）"
+      "title": "Mapped Types（発展問題）",
+      "refs": [
+        "2-1-2",
+        "3-2-2",
+        "4-2-1",
+        "5-2-1",
+        "7-1-2"
+      ]
     },
     {
       "id": "e02-utility-types",
-      "title": "Exclude・Extract・NonNullable・ReturnType・Awaited（発展問題）"
+      "title": "Exclude・Extract・NonNullable・ReturnType・Awaited（発展問題）",
+      "refs": [
+        "1-2-2",
+        "3-2-2",
+        "4-2-1",
+        "6-2-2",
+        "8-1-2"
+      ]
     }
   ],
   "submit": {
@@ -35,7 +49,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-type-reuse-mapped-types",
     "SRC-typescriptbook-type-reuse-utility-types-exclude",

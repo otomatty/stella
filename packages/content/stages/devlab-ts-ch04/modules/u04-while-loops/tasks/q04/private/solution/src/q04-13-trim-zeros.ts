@@ -9,3 +9,9 @@ export function trimZeros(text: string): string {
   }
   return text.slice(start);
 }
+
+export function matchesCode(a: string, b: string): boolean {
+  const x = a.trim();
+  const y = b.trim();
+  return /^\d+$/.test(x) && /^\d+$/.test(y) && trimZeros(x) === trimZeros(y);
+}

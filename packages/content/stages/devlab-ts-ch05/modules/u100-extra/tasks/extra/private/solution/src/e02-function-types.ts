@@ -38,3 +38,12 @@ export function repeatFn(fn: NumberFn, times: number): NumberFn {
     return value;
   };
 }
+
+export function makePipeline(
+  first: NumberFn,
+  second: NumberFn,
+  times: number,
+  ...after: NumberFn[]
+): NumberFn {
+  return pipe(repeatFn(compose(first, second), times), ...after);
+}

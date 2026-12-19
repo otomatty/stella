@@ -5,3 +5,7 @@
 export function payAmount(order: { price: number; coupon?: number }): number {
   return order.price - (order.coupon ?? 0);
 }
+
+export function totalDue(order: { price: number; coupon?: number; shipping?: number }): number {
+  return Math.max(0, payAmount(order)) + (order.shipping ?? 500);
+}

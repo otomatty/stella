@@ -10,3 +10,8 @@ export function maxOf3(a: number, b: number, c: number): number {
   }
   return max;
 }
+
+export function bestGap(a: number, b: number, c: number): number {
+  const mean = (a + b + c) / 3;
+  return maxOf3(a, b, c) - mean;
+}

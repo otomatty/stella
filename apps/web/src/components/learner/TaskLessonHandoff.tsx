@@ -105,6 +105,7 @@ export function OwnProblemFiles({
   const inline = variant === "inline";
   const [open, setOpen] = useState(false);
   const [files, setFiles] = useState<SubmittedProblemFile[] | null>(null);
+  const [carried, setCarried] = useState(false);
   const [failed, setFailed] = useState(false);
   const pending = useRef<AbortController | null>(null);
   const shouldLoad = inline || open;
@@ -114,12 +115,13 @@ export function OwnProblemFiles({
     pending.current = controller;
     const query = new URLSearchParams({ taskId, problemId });
     try {
-      const result = await apiFetch<{ files: SubmittedProblemFile[] | null }>(
-        `/api/tasks/problem-results?${query}`,
-        { signal: controller.signal },
-      );
+      const result = await apiFetch<{
+        files: SubmittedProblemFile[] | null;
+        previousFiles?: SubmittedProblemFile[];
+      }>(`/api/tasks/problem-results?${query}`, { signal: controller.signal });
       if (controller.signal.aborted) return;
-      setFiles(result.files ?? []);
+      setFiles(result.files ?? result.previousFiles ?? []);
+      setCarried(result.previousFiles !== undefined);
       setFailed(false);
     } catch {
       if (!controller.signal.aborted) setFailed(true);
@@ -139,6 +141,12 @@ export function OwnProblemFiles({
         <p className="mt-2 text-sm text-ink-2">提出ファイルを読み込めませんでした。</p>
       ) : files === null ? (
         <p className="mt-2 text-sm text-ink-2">読み込み中…</p>
+      ) : carried ? (
+        <p className="mt-2 text-sm text-ink-2">
+          {files.length === 0
+            ? "改訂前の一括演習の合格を引き継ぎました。"
+            : "改訂前の合格を引き継ぎました。以下は当時の問題に提出したコードです。"}
+        </p>
       ) : files.length === 0 ? (
         <p className="mt-2 text-sm text-ink-2">提出ファイルはありません。</p>
       ) : null}

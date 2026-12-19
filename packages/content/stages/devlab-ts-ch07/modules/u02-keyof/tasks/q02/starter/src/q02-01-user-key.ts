@@ -7,6 +7,8 @@
 //   const k: UserKey = "password"  // 代入できない
 // 条件:
 //   - プロパティ名を手で書き並べず、User の型から作る
+// 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
+// UserKey（keyof）。
 
 export type User = { id: number; name: string; email: string; age: number };
 

@@ -56,3 +56,18 @@ export function parseAges(inputs: readonly string[]): { ages: number[]; errors: 
   }
   return { ages, errors };
 }
+
+export function fareReport(
+  inputs: readonly string[],
+  weekend: boolean,
+): { total: number; errors: string[] } {
+  const { ages, errors } = parseAges(inputs);
+  let total = 0;
+  for (const age of ages) {
+    if (age < 6) {
+      continue;
+    }
+    total += age <= 12 ? 120 : 240;
+  }
+  return { total: weekend ? total / 2 : total, errors };
+}

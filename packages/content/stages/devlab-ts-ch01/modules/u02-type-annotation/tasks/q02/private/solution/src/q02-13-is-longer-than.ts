@@ -4,3 +4,7 @@
 export function isLongerThan(text: string, length: number): boolean {
   return text.length > length;
 }
+
+export function fitsLabel(text: string, min: number, max: number): boolean {
+  return text.length >= min && !isLongerThan(text, max);
+}

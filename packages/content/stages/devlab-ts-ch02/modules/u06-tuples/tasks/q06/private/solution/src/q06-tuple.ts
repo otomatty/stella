@@ -33,3 +33,18 @@ export function minMax(numbers: readonly number[]): [number, number] {
   }
   return [Math.min(...numbers), Math.max(...numbers)];
 }
+
+export function route(points: readonly Point[]): { center: Point; length: number } {
+  const [left, right] = minMax(points.map(([x]) => x));
+  const [bottom, top] = minMax(points.map(([, y]) => y));
+  const center = midpoint([left, bottom], [right, top]);
+  let length = 0;
+  let prev: Point | undefined;
+  for (const p of points) {
+    if (prev !== undefined) {
+      length += distance(prev, p);
+    }
+    prev = p;
+  }
+  return { center, length };
+}

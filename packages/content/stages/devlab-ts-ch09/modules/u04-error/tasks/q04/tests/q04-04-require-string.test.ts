@@ -8,3 +8,9 @@ test("問4 requireString", () => {
   expectTypeOf(requireString).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(requireString).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(requireString("")).toBe("");
+  expect(() => requireString(false)).toThrow(TypeError);
+  expect(() => requireString(null)).toThrow(TypeError);
+});

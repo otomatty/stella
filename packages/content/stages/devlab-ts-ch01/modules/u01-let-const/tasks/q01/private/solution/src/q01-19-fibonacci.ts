@@ -10,3 +10,14 @@ export function fibonacci(n: number): number {
   }
   return prev;
 }
+
+export function evenFibSum(n: number): number {
+  let total = 0;
+  for (let i = 0; i <= n; i++) {
+    const term = fibonacci(i);
+    if (term % 2 === 0) {
+      total += term;
+    }
+  }
+  return total;
+}

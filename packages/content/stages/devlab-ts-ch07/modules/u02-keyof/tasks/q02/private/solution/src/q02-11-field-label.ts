@@ -17,3 +17,11 @@ export function fieldLabel(key: keyof User): string {
       return "年齢";
   }
 }
+
+export function profileLines(user: User, keys: readonly (keyof User)[]): string[] {
+  const lines: string[] = [];
+  for (const key of keys) {
+    lines.push(`${fieldLabel(key)}：${user[key]}`);
+  }
+  return lines;
+}

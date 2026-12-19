@@ -8,3 +8,8 @@ test("問1 parseKeyValue", () => {
   expectTypeOf(parseKeyValue).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(parseKeyValue).returns.toEqualTypeOf<[string, string]>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(parseKeyValue("a=b=c")).toStrictEqual(["a", "b=c"]);
+  expect(parseKeyValue("a=")).toStrictEqual(["a", ""]);
+});

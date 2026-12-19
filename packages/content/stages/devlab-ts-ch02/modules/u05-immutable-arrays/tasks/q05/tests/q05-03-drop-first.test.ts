@@ -9,3 +9,10 @@ test("問3 dropFirst", () => {
   expectTypeOf(dropFirst).parameters.toEqualTypeOf<[readonly string[]]>();
   expectTypeOf(dropFirst).returns.toEqualTypeOf<string[]>();
 });
+
+test("重複や順番を保ち、別の配列を返す", () => {
+  const original = Object.freeze(["b", "a", "a"]);
+  const answer = dropFirst(original);
+  expect(answer).not.toBe(original);
+  expect(answer).toStrictEqual(["a", "a"]);
+});

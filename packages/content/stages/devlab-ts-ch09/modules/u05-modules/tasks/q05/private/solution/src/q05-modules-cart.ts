@@ -1,17 +1,6 @@
-// 問題
-// q05-modules.ts から、型 CartItem と、addItem・cartTotal・cartSummary をこのファイルに移し、名前付き export にする。
-// q05-modules-price.ts と q05-modules-format.ts から、使うものを import する。
-// 関数の中身は変えないこと。
-//
-// このファイルに書くクラス
-// ValidationError は Error を継承する。constructor(field, message) で、どの項目のエラーかを表す
-// field（文字列）を readonly で持つ。name は "ValidationError" にする。
-// テストがこのファイルから読み込めるように、名前付き export にする。
-// addItem は、item.quantity が1以上の整数でなければ、
-// new ValidationError("quantity", "数量は1以上の整数にしてください") を投げる（元のコードにはない確かめなので足す）。
-
-import formatYen from "./q05-modules-format";
-import { priceWithTax } from "./q05-modules-price";
+// モジュールに分ける: カートの計算（応用問題）
+import formatYen, { formatDays } from "./q05-modules-format";
+import { priceWithTax, linePrice } from "./q05-modules-price";
 
 export class ValidationError extends Error {
   readonly field: string;
@@ -46,4 +35,24 @@ export function cartTotal(items: readonly CartItem[]): number {
 // "2種類 合計880円" の形の文字列
 export function cartSummary(items: readonly CartItem[]): string {
   return `${items.length}種類 合計${formatYen(cartTotal(items))}`;
+}
+
+export type Order = { id: string; at: Date; item: CartItem };
+export function orderReport(orders: readonly Order[]): string[] {
+  const totals = new Map<string, number>();
+  const seen = new Map<string, Set<string>>();
+  for (const { id, at, item } of orders) {
+    const day = `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, "0")}-${String(at.getDate()).padStart(2, "0")}`;
+    const ids = seen.get(day) ?? new Set<string>();
+    if (ids.has(id)) {
+      continue;
+    }
+    ids.add(id);
+    seen.set(day, ids);
+    if (!Number.isInteger(item.quantity) || item.quantity < 1) {
+      throw new ValidationError("quantity", "数量は1以上の整数にしてください");
+    }
+    totals.set(day, (totals.get(day) ?? 0) + linePrice(item.price, item.quantity));
+  }
+  return formatDays(totals);
 }

@@ -7,3 +7,7 @@ export type Box<T> = { value: T };
 export function boxOf<T>(value: T): Box<T> {
   return { value };
 }
+
+export function boxAll<T>(items: readonly T[]): Box<T>[] {
+  return items.map((x) => boxOf(x));
+}

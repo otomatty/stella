@@ -11,3 +11,12 @@ export function groupByLength(words: readonly string[]): { [length: string]: str
   }
   return groups;
 }
+
+export function lengthTotals(words: readonly string[]): { [length: string]: number } {
+  const groups = groupByLength(words.map((w) => w.trim()).filter((w) => w !== ""));
+  const result: { [k: string]: number } = {};
+  for (const [key, values] of Object.entries(groups)) {
+    result[key] = values.length;
+  }
+  return result;
+}

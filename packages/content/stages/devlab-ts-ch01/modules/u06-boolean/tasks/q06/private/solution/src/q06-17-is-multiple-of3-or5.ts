@@ -5,3 +5,7 @@
 export function isMultipleOf3Or5(n: number): boolean {
   return n % 3 === 0 || n % 5 === 0;
 }
+
+export function earnsBonus(day: number, points: number): boolean {
+  return (day === 0 || day === 6) && points > 0 && isMultipleOf3Or5(points) && points % 15 !== 0;
+}

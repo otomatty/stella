@@ -7,3 +7,7 @@ test("問8 countChars", () => {
   expectTypeOf(countChars).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(countChars).returns.toEqualTypeOf<{ [char: string]: number }>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(countChars("A🍎A🍎")).toStrictEqual({ A: 2, "🍎": 2 });
+});

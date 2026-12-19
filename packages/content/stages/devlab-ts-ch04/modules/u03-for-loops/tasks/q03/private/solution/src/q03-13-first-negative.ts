@@ -10,3 +10,18 @@ export function firstNegative(numbers: readonly number[]): number | undefined {
   }
   return undefined;
 }
+
+export function negativeRows(
+  rows: readonly (readonly number[])[],
+): { row: number; value: number }[] {
+  const result: { row: number; value: number }[] = [];
+  let row = 0;
+  for (const values of rows) {
+    row++;
+    const value = firstNegative(values);
+    if (value !== undefined) {
+      result.push({ row, value });
+    }
+  }
+  return result;
+}

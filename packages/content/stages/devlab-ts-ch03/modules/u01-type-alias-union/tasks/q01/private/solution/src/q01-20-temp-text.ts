@@ -8,3 +8,27 @@ export type Temperature = number | "不明";
 export function tempText(temp: Temperature): string {
   return temp === "不明" ? temp : `${temp}℃`;
 }
+
+export function temperatureRange(values: readonly Temperature[]): {
+  count: number;
+  mean: string;
+  range: [number, number] | "不明";
+} {
+  const valid: number[] = [];
+  let total = 0;
+  for (const value of values) {
+    if (value !== "不明") {
+      valid.push(value);
+      total += value;
+    }
+  }
+  const count = valid.length;
+  if (count === 0) {
+    return { count, mean: "不明", range: "不明" };
+  }
+  return {
+    count,
+    mean: tempText(Math.round((total / count) * 10) / 10),
+    range: [Math.min(...valid), Math.max(...valid)],
+  };
+}

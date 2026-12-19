@@ -11,3 +11,21 @@ export function makeLapTimer(): (t: number) => number {
     return lap;
   };
 }
+
+export function lapLog({
+  unit = "ms",
+  min = 0,
+}: {
+  unit?: string;
+  min?: number;
+}): (t: number) => string[] {
+  const lap = makeLapTimer();
+  const records: string[] = [];
+  return (t) => {
+    const diff = lap(t);
+    if (diff >= min) {
+      records.push(`${diff}${unit}`);
+    }
+    return [...records];
+  };
+}

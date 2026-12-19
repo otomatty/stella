@@ -6,3 +6,7 @@
 export function allTrue(...flags: boolean[]): boolean {
   return flags.every((flag) => flag);
 }
+
+export function allApproved(min: number, ...flags: boolean[]): boolean {
+  return flags.length >= min && allTrue(...flags);
+}

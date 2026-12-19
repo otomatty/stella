@@ -7,3 +7,8 @@ test("問4 nameOrGuest", () => {
   expectTypeOf(nameOrGuest).parameters.toEqualTypeOf<[string | null]>();
   expectTypeOf(nameOrGuest).returns.toEqualTypeOf<string>();
 });
+
+test("名前なしと空文字を区別する", () => {
+  expect(nameOrGuest("")).toBe("");
+  expect(nameOrGuest(" ")).toBe(" ");
+});

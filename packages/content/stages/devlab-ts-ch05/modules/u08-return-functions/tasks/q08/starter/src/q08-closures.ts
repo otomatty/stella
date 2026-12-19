@@ -17,6 +17,15 @@
 //
 // 4. makeIdGenerator(prefix)
 //    呼ぶたびに "user-1"、"user-2"… と番号を増やした文字列を返す関数を返す（prefix が "user" のとき）
+//
+// 追加する関数も同じファイルから export します。
+// createBatch(prefix: string, factor: number, setup: () => number): (values: readonly number[]) => {
+//   id: string; total: number; processed: number }
+// makeIdGenerator によるIDを毎回発行します。初回だけ once で設定値を読み、
+// 各回の合計は設定値に makeMultiplier で変換した全値を足します。
+// createCounter で処理した要素数だけを累計し、別の createBatch とは共有しません。
+//
+// 復習　問7、問13、問20、05章Q02問1、05章Q05問18、05章Q07問12
 
 export function createCounter() {}
 

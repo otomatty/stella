@@ -16,3 +16,11 @@ export function assertUser(value: unknown): asserts value is User {
     throw new Error("User ではありません");
   }
 }
+
+export function adultLabel(value: unknown, min?: number): string | null {
+  assertUser(value);
+  if (value.age < (min ?? 18)) {
+    return null;
+  }
+  return `${value.name.trim()}（${value.age}歳）`;
+}

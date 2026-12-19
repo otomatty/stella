@@ -6,6 +6,7 @@ import {
   type SavedPost,
   editPost,
   savePost,
+  saveAndEdit,
 } from "../src/q06-intersection";
 
 const created = new Date("2026-12-01T09:00:00Z");
@@ -54,4 +55,41 @@ describe("editPost", () => {
     expectTypeOf(editPost).parameters.toEqualTypeOf<[SavedPost, string, Date]>();
     expectTypeOf(editPost).returns.toEqualTypeOf<EditedPost>();
   });
+});
+
+test("saveAndEdit の確認", () => {
+  expect(
+    saveAndEdit({ title: "空", body: "一" }, { id: 1, createdAt: new Date(0) }, null),
+  ).toStrictEqual({ ok: true, value: { id: 1, title: "空", body: "一", createdAt: new Date(0) } });
+  expect(
+    saveAndEdit(
+      Object.freeze({ title: "空", body: "一" }),
+      { id: 1, createdAt: new Date(2) },
+      { body: " 二 ", at: new Date(2) },
+    ),
+  ).toStrictEqual({
+    ok: true,
+    value: { id: 1, title: "空", body: "二", createdAt: new Date(2), updatedAt: new Date(2) },
+  });
+  expect(
+    saveAndEdit(
+      { title: "a", body: "b" },
+      { id: 1, createdAt: new Date(2) },
+      { body: "", at: new Date(1) },
+    ),
+  ).toStrictEqual({ ok: false, error: "日時" });
+  expect(
+    saveAndEdit(
+      { title: "a", body: "b" },
+      { id: 1, createdAt: new Date(0) },
+      { body: " ", at: new Date(1) },
+    ),
+  ).toStrictEqual({ ok: false, error: "本文" });
+  expectTypeOf(saveAndEdit).toEqualTypeOf<
+    (
+      post: Post,
+      meta: Meta,
+      change: { body: string; at: Date } | null,
+    ) => { ok: true; value: SavedPost | EditedPost } | { ok: false; error: string }
+  >();
 });

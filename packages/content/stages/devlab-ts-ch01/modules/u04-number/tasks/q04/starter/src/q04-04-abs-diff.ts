@@ -2,4 +2,5 @@
 //     例: absDiff(3, 10) → 7
 // 戻り値には型注釈を付けてください。
 // Math.abs が使えます。
+
 export function absDiff() {}

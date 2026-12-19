@@ -12,9 +12,21 @@
 // 3. 型 NewUser: User から id と createdAt を除いた型
 //    createUser(input, id, createdAt): NewUser に id と createdAt を足した User を返す
 //
-// 4. 型 UserUpdate: User の name と email だけを、どちらも省略できるようにした型（Partial と Pick を組み合わせる）
+// 4. 型 UserUpdate: User の name と email だけを、どちらも省略できるようにした型（Partial と Pick
+// を組み合わせる）
 //    applyUpdate(user, update): 上書きした新しい User を返す
 // 引数と戻り値に型注釈を付けます。
+//
+// 追加する関数も同じファイルから export します。
+// onboard(input: NewUser, id: number, createdAt: Date,
+//   ...updates: UserUpdate[]): { summary: UserSummary; profile: PublicUser; changed: (keyof UserUpdate)[] }
+// createUser で登録し、applyUpdate で順に更新します。最終値の toSummary と toPublic に加え、
+// 初期値と最後で値が変わったキーだけを name、email の順で返します。
+// 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
+// PublicUser（Omit）、UserSummary（Pick）、NewUser（Omit）、UserUpdate（Partial・Pick）。
+// 関数は function で宣言します。
+//
+// 復習　問10、問13、問14、07章Q01問16、07章Q02問14、07章Q03問11
 
 export type User = {
   id: number;

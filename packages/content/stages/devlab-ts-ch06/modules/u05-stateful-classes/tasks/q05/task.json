@@ -19,14 +19,195 @@
   "environment": "ts-test-02",
   "problems": [
     {
-      "id": "q05-todo-list-drill",
-      "title": "状態を持つクラス（ドリル）",
-      "after": "5-1-4"
+      "id": "q05-01-note-book",
+      "title": "番号を付けてメモを保存する",
+      "after": "5-1-1"
+    },
+    {
+      "id": "q05-02-playlist",
+      "title": "曲名を順に取り出して先頭に戻る",
+      "after": "5-1-1",
+      "refs": [
+        "1-2-3",
+        "2-1-2"
+      ]
+    },
+    {
+      "id": "q05-03-event-calendar",
+      "title": "日ごとの予定を登録して取り出す",
+      "after": "5-1-1",
+      "refs": [
+        "2-1-5"
+      ]
+    },
+    {
+      "id": "q05-04-parking-lot",
+      "title": "空きがある場合だけ車を停める",
+      "after": "5-1-1",
+      "refs": [
+        "2-1-5"
+      ]
+    },
+    {
+      "id": "q05-05-shopping-cart",
+      "title": "同じ商品の数量をまとめる",
+      "after": "5-1-1",
+      "refs": [
+        "1-2-3",
+        "2-1-5"
+      ]
+    },
+    {
+      "id": "q05-06-scoreboard",
+      "title": "各自の最高点で順位を決める",
+      "after": "5-1-1",
+      "refs": [
+        "2-1-5",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q05-07-library",
+      "title": "貸し出しの状態を管理する",
+      "after": "5-1-1",
+      "refs": [
+        "2-1-5"
+      ]
+    },
+    {
+      "id": "q05-08-priority-queue",
+      "title": "優先順位に従って取り出す",
+      "after": "5-1-2",
+      "refs": [
+        "1-2-3",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q05-09-inbox",
+      "title": "読み出したメッセージに印を付ける",
+      "after": "5-1-3",
+      "refs": [
+        "2-1-5"
+      ]
+    },
+    {
+      "id": "q05-10-gradebook",
+      "title": "得点を集計して合格者を取り出す",
+      "after": "5-1-3",
+      "refs": [
+        "devlab-ts-ch05:10-1-5",
+        "2-1-5",
+        "3-1-4"
+      ]
+    },
+    {
+      "id": "q05-11-elevator",
+      "title": "無効な行き先を記録して移動を続ける",
+      "after": "5-1-3",
+      "refs": [
+        "2-1-5",
+        "4-2-3"
+      ]
+    },
+    {
+      "id": "q05-12-voting-box",
+      "title": "票を集計して同数なら選択肢の順を使う",
+      "after": "5-1-3",
+      "refs": [
+        "2-1-5",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q05-13-history-wallet",
+      "title": "入出金をまとめて処理し失敗時に戻す",
+      "after": "5-1-3",
+      "refs": [
+        "1-1-4",
+        "2-1-5",
+        "4-1-2"
+      ]
+    },
+    {
+      "id": "q05-14-chat-room",
+      "title": "参加者を確かめて投稿を検索する",
+      "after": "5-1-3",
+      "refs": [
+        "2-1-5",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q05-15-seat-reservation",
+      "title": "予約済みの席を別の席へ移す",
+      "after": "5-1-3",
+      "refs": [
+        "2-1-5",
+        "4-2-3"
+      ]
+    },
+    {
+      "id": "q05-16-todo-store",
+      "title": "未完了の項目を選んでまとめて完了する",
+      "after": "5-1-3",
+      "refs": [
+        "1-2-3",
+        "2-1-5",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q05-17-lap-timer",
+      "title": "時計を差し替えて区間ごとの時間を計る",
+      "after": "5-2-1",
+      "refs": [
+        "1-1-4",
+        "2-1-5",
+        "3-2-2"
+      ]
+    },
+    {
+      "id": "q05-18-rate-limiter",
+      "title": "一定時間に受け付けられる件数を制限する",
+      "after": "5-2-1",
+      "refs": [
+        "2-1-5",
+        "3-2-2",
+        "4-2-3"
+      ]
+    },
+    {
+      "id": "q05-19-undo-counter",
+      "title": "取り消した操作をやり直す",
+      "after": "5-2-1",
+      "refs": [
+        "1-2-5",
+        "2-1-2",
+        "4-2-1"
+      ]
+    },
+    {
+      "id": "q05-20-tag-index",
+      "title": "複数タグを条件に項目を検索する",
+      "after": "5-2-1",
+      "refs": [
+        "1-2-3",
+        "2-1-5",
+        "3-2-2",
+        "4-2-3"
+      ]
     },
     {
       "id": "q05-todo-list",
       "title": "ToDoリスト（総合問題）",
-      "after": "5-2-3"
+      "after": "5-2-3",
+      "refs": [
+        "1-1-4",
+        "2-1-5",
+        "3-2-2",
+        "4-2-1"
+      ]
     }
   ],
   "submit": {
@@ -36,7 +217,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-object-oriented-class-constructor",
     "SRC-typescriptbook-object-oriented-class-fields",

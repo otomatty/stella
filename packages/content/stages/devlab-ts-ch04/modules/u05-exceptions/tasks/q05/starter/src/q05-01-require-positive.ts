@@ -2,4 +2,6 @@
 //     例: requirePositive(3) → 3
 // 引数と戻り値に型注釈を付けます。
 // 例外は throw new Error("メッセージ") で投げます。
+// NaN も正の数ではないため、同じ Error を投げます。
+
 export function requirePositive() {}

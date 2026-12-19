@@ -6,7 +6,10 @@
 export type Task = () => Promise<number>;
 
 export async function retry(task: Task, attempts: number): Promise<number> {
-  let lastError: unknown = new Error("attempts は1以上にしてください");
+  if (!Number.isInteger(attempts) || attempts < 1) {
+    throw new Error("attempts は1以上にしてください");
+  }
+  let lastError: unknown;
   for (let i = 0; i < attempts; i++) {
     try {
       return await task();

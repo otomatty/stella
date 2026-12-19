@@ -21,6 +21,9 @@ export function isUser(value: unknown): value is User {
 
 export async function searchUsers(keyword: string): Promise<User[]> {
   const res = await fetch(`${API}/users?q=${encodeURIComponent(keyword)}`);
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
   const data: unknown = await res.json();
   if (!Array.isArray(data)) {
     throw new Error("ユーザーの形が違います");
@@ -30,4 +33,18 @@ export async function searchUsers(keyword: string): Promise<User[]> {
     throw new Error("ユーザーの形が違います");
   }
   return [...items];
+}
+
+export async function searchNames(keyword: string): Promise<string[]> {
+  const text = keyword.trim();
+  if (text === "") {
+    return [];
+  }
+  const names: string[] = [];
+  for (const user of await searchUsers(text)) {
+    if (!names.includes(user.name)) {
+      names.push(user.name);
+    }
+  }
+  return names;
 }

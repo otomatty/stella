@@ -1073,7 +1073,11 @@ function assertGrantedAudienceGraph(stages: ContentStage[]): void {
   }
 }
 
-export function buildContentManifest(stagesRoot: string = defaultStagesRoot()): {
+/** 執筆中のコースだけを検査する場合も、前提ステージを含めた同じ検証を行う。 */
+export function buildContentManifest(
+  stagesRoot: string = defaultStagesRoot(),
+  includeStage?: (slug: string) => boolean,
+): {
   stages: ContentStage[];
   quizzes: QuizSeed[];
   tasks: TaskSeed[];
@@ -1087,6 +1091,7 @@ export function buildContentManifest(stagesRoot: string = defaultStagesRoot()): 
   const refLessonsByStage = new Map<string, TaskRefLessons>();
 
   for (const slug of dirsIn(stagesRoot)) {
+    if (includeStage && !includeStage(slug)) continue;
     const stageDir = join(stagesRoot, slug);
     const modulesRoot = join(stageDir, "modules");
     if (!existsSync(modulesRoot) || !statSync(modulesRoot).isDirectory()) continue;

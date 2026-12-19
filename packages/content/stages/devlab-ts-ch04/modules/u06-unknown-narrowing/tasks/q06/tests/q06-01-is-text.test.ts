@@ -7,3 +7,9 @@ test("問1 isText", () => {
   expectTypeOf(isText).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(isText).returns.toEqualTypeOf<boolean>();
 });
+
+test("空の文字列と数字を区別する", () => {
+  expect(isText("")).toBe(true);
+  expect(isText(0)).toBe(false);
+  expect(isText([])).toBe(false);
+});

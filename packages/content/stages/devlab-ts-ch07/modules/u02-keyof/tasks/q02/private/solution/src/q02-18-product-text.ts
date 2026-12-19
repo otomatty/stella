@@ -8,3 +8,14 @@ export type Product = { code: string; price: number; stock: number };
 export function productText(product: Product, keys: readonly (keyof Product)[]): string {
   return keys.map((key) => `${key}=${product[key]}`).join(", ");
 }
+
+export function catalog(
+  products: readonly Product[],
+  keys: readonly (keyof Product)[],
+  minStock: number,
+): string[] {
+  return products
+    .filter((p) => p.stock >= minStock)
+    .sort((a, b) => a.price - b.price)
+    .map((p) => productText(p, keys));
+}

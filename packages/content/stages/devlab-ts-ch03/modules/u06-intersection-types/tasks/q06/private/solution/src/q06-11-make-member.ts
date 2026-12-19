@@ -12,3 +12,8 @@ export type Identified = { id: number };
 export function makeMember(name: string, age: number, id: number): Named & Aged & Identified {
   return { name, age, id };
 }
+
+export function memberFrom(x: Named & Aged, id: number): (Named & Aged & Identified) | undefined {
+  const name = x.name.trim();
+  return name === "" || x.age < 18 ? undefined : makeMember(name, x.age, id);
+}

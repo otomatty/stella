@@ -16,6 +16,8 @@
 //    例: percent(1, 3) → 33.3
 //        percent(5, 5) → 100
 //    total が 0 のときは Error を投げる
+//
+// 復習　問13、問19、問20、01章Q02問16
 
 export function roundTo() {}
 

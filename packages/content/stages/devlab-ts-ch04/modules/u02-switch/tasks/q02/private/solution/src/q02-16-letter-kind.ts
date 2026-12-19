@@ -16,3 +16,18 @@ export function letterKind(char: string): "母音" | "子音" {
       return "子音";
   }
 }
+
+export function letters(text: string): { vowels: number; consonants: number } {
+  let vowels = 0;
+  let consonants = 0;
+  for (const c of text.toLowerCase()) {
+    if (c >= "a" && c <= "z") {
+      if (letterKind(c) === "母音") {
+        vowels++;
+      } else {
+        consonants++;
+      }
+    }
+  }
+  return { vowels, consonants };
+}

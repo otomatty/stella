@@ -1,8 +1,12 @@
 // 問8 a と b のユーザーの取得を一度に始め、Promise.all と await で待って、年齢の合計を返す
 //     例: sumAgesAtOnce(3, 4) → 72 で解決する
-// async 関数として書いてください。
 // 戻り値の型は Promise<…> と明記してください。
-// ユーザーの取得には定義済みの fetchUser を使ってください。
+// 最後の引数に load: typeof fetchUser = fetchUser を追加し、取得には load を使います。
+// 省略時は定義済みの fetchUser が使われます。
+// 取得は指定した順に1人1回始めます。同じ ID が複数回あればその回数だけ取得します。
+// sumAgesAtOnce は async function で宣言してください。
+//
+// 復習　問6、問7、08章Q01問15
 
 export type User = { id: number; name: string; age: number };
 

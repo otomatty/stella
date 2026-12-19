@@ -9,3 +9,11 @@ export function times(n: number, fn: (i: number) => void): void {
     fn(i);
   }
 }
+
+export function buildSequence(n: number, fn: (i: number) => number): number[] {
+  const values: number[] = [];
+  times(n, (i) => {
+    values.push(fn(i));
+  });
+  return values;
+}

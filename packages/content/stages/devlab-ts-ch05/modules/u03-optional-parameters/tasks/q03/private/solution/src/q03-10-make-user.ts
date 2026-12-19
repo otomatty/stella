@@ -6,3 +6,16 @@
 export function makeUser(name: string, age?: number): { name: string; age?: number } {
   return age === undefined ? { name } : { name, age };
 }
+
+export function addUser(
+  users: { name: string; age?: number }[],
+  name: string,
+  age?: number,
+): boolean {
+  const text = name.trim();
+  if (text === "") {
+    return false;
+  }
+  users.push(makeUser(text, age));
+  return true;
+}

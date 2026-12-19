@@ -10,3 +10,7 @@ export function formatDate(date: Date): string {
   const day = String(date.getDate()).padStart(2, "0");
   return `${date.getFullYear()}-${month}-${day}`;
 }
+
+export function datesInOrder(dates: readonly Date[]): string[] {
+  return [...new Set(dates.map((d) => formatDate(d)))];
+}

@@ -17,3 +17,11 @@ export function fontPx(size: FontSize): number {
   }
   return size;
 }
+
+export function fontLabels(sizes: readonly FontSize[], options: { zoom?: number }): string[] {
+  const zoom = options.zoom ?? 1;
+  return sizes.map((size) => {
+    const px = Math.round(fontPx(size) * zoom);
+    return `${Math.min(40, Math.max(8, px))}px`;
+  });
+}

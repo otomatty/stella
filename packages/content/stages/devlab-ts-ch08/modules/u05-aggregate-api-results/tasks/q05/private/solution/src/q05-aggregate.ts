@@ -35,12 +35,15 @@
 //   loadDashboard の投稿の取得で使う。try の中で Promise を返すときは return await と書く。
 
 function timeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let id: number | undefined;
   const timer = new Promise<never>((_, reject) => {
-    setTimeout(() => {
+    id = setTimeout(() => {
       reject(new Error("タイムアウトしました"));
     }, ms);
   });
-  return Promise.race([promise, timer]);
+  return Promise.race([promise, timer]).finally(() => {
+    clearTimeout(id);
+  });
 }
 
 type Result<T> = { ok: true; value: T } | { ok: false; error: Error };
@@ -134,4 +137,20 @@ export function formatDashboard(rows: readonly DashboardRow[]): string {
         : `${row.name}: 投稿 ${row.postCount}件`,
     )
     .join("\n");
+}
+
+export async function dashboardPages(
+  api: Api,
+  ids: readonly number[],
+  size: number,
+): Promise<string[]> {
+  if (!Number.isInteger(size) || size < 1) {
+    throw new Error("件数が不正です");
+  }
+  const unique = ids.filter((id, i) => ids.indexOf(id) === i);
+  const pages: string[] = [];
+  for (let i = 0; i < unique.length; i += size) {
+    pages.push(formatDashboard(await loadDashboard(api, unique.slice(i, i + size))));
+  }
+  return pages;
 }

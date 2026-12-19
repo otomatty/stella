@@ -9,3 +9,13 @@ const USER_KEYS: readonly (keyof User)[] = ["id", "name", "email", "age"];
 export function isUserKey(text: string): text is keyof User {
   return USER_KEYS.some((key) => key === text);
 }
+
+export function userKeys(texts: readonly string[]): (keyof User)[] {
+  const keys: (keyof User)[] = [];
+  for (const s of texts) {
+    if (isUserKey(s) && !keys.includes(s)) {
+      keys.push(s);
+    }
+  }
+  return keys;
+}

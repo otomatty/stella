@@ -5,3 +5,7 @@
 export function unboxed<T>(box: { value: T }): T {
   return box.value;
 }
+
+export function values<T>(boxes: readonly { value: T }[]): T[] {
+  return boxes.map((x) => unboxed(x));
+}

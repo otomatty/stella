@@ -8,3 +8,10 @@ test("問3 parseYesNo", () => {
   expectTypeOf(parseYesNo).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(parseYesNo).returns.toEqualTypeOf<boolean>();
 });
+
+test("大文字と小文字の混在と余分な空白", () => {
+  expect(parseYesNo("YeS")).toBe(true);
+  expect(parseYesNo("fAlsE")).toBe(false);
+  expect(() => parseYesNo(" 1")).toThrow(new Error("真偽値ではありません:  1"));
+  expect(() => parseYesNo("")).toThrow(Error);
+});

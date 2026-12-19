@@ -5,4 +5,5 @@
 //   toggle("on") → "off"
 //   toggle("off") → "on"
 // 条件: 引数も戻り値も、リテラル型を | でつないだ型注釈（"on" | "off"）にする。string とは書かない。
+
 export function toggle() {}

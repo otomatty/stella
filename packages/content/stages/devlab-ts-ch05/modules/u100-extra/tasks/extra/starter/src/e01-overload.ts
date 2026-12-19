@@ -19,6 +19,14 @@
 //
 // 説明すること（答えは、この下に // のコメントで書く）
 // - オーバーロードを使わずに、戻り値の型を number | string にした場合と比べて、呼び出し側で何がうれしいか
+//
+// 追加する関数も同じファイルから export します。
+// pickNumber(items: readonly string[], index?: number): number | undefined
+// index の指定時は pick で取り出した1件を、未指定ならコピーした配列を先頭から調べます。
+// 空欄を除き、convert で有限の数になった最初の値を返します。なければ undefined。
+// 例　pickNumber([" ","x","0","7"]) → 0
+//
+// 復習　05章Q03問19、05章Q05問18、05章Q09問12
 
 export function convert() {}
 

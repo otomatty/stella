@@ -7,6 +7,7 @@
 // 条件:
 //   - 名前付き export にする（関数の定義の前に export を付ける）
 //   - 関数の中身は変えない
+
 function double(n: number): number {
   return n * 2;
 }

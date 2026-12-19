@@ -5,3 +5,9 @@
 export function countPositive(numbers: readonly number[]): number {
   return numbers.filter((n) => n > 0).length;
 }
+
+export function paidLines(
+  lines: readonly { price: number; count: number; coupon?: number }[],
+): number {
+  return countPositive(lines.map((line) => line.price * line.count - (line.coupon ?? 0)));
+}

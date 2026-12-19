@@ -5,3 +5,7 @@
 export function both(a: boolean, b: boolean): boolean {
   return a && b;
 }
+
+export function canAttend(age: number, consent: boolean): boolean {
+  return both(age >= 13 && age <= 19, consent);
+}

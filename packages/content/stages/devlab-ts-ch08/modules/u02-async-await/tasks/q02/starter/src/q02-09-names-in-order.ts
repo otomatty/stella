@@ -1,8 +1,12 @@
 // 問9 ids のユーザーを for...of と await で1人ずつ順番に取得し、名前の配列を返す
 //     例: namesInOrder([3, 1]) → ["鈴木", "山田"] で解決する
-// async 関数として書いてください。
 // 戻り値の型は Promise<…> と明記してください。
-// ユーザーの取得には定義済みの fetchUser を使ってください。
+// 最後の引数に load: typeof fetchUser = fetchUser を追加し、取得には load を使います。
+// 省略時は定義済みの fetchUser が使われます。
+// 取得は指定した順に1人1回始めます。同じ ID が複数回あればその回数だけ取得します。
+// namesInOrder は async function で宣言してください。
+//
+// 復習　問4、問7、08章Q01問8
 
 export type User = { id: number; name: string; age: number };
 

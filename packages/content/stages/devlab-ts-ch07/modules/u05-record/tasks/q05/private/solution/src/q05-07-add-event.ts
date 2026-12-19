@@ -11,3 +11,17 @@ export function addEvent(
 ): Record<Weekday, string[]> {
   return { ...schedule, [day]: [...schedule[day], event] };
 }
+
+export function planWeek(
+  start: Record<Weekday, string[]>,
+  changes: readonly [Weekday, string][],
+): Record<Weekday, string[]> {
+  let result = start;
+  for (const [day, raw] of changes) {
+    const event = raw.trim();
+    if (event !== "") {
+      result = addEvent(result, day, event);
+    }
+  }
+  return result;
+}

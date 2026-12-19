@@ -21,8 +21,11 @@ export function fetchUser(id: number): Promise<User> {
     : Promise.resolve(user);
 }
 
-export async function oldestName(ids: readonly number[]): Promise<string | undefined> {
-  const users = await Promise.all(ids.map((id) => fetchUser(id)));
+export async function oldestName(
+  ids: readonly number[],
+  load: typeof fetchUser = fetchUser,
+): Promise<string | undefined> {
+  const users = await Promise.all(ids.map((id) => load(id)));
   let oldest: User | undefined;
   for (const user of users) {
     if (oldest === undefined || user.age > oldest.age) {

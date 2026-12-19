@@ -5,3 +5,7 @@
 export function isBlank(text: string): boolean {
   return text.trim().length === 0;
 }
+
+export function canRename(oldName: string, newName: string): boolean {
+  return !isBlank(newName) && oldName.trim().toLowerCase() !== newName.trim().toLowerCase();
+}

@@ -13,3 +13,14 @@ test("問9 onlyOnce", () => {
   expectTypeOf(onlyOnce).parameters.toEqualTypeOf<[() => number]>();
   expectTypeOf(onlyOnce).returns.toEqualTypeOf<() => number>();
 });
+
+test("最初の結果が0のときも1回だけ呼ぶ", () => {
+  let called = 0;
+  const x = onlyOnce(() => {
+    called++;
+    return 0;
+  });
+  expect(called).toBe(0);
+  expect([x(), x(), x()]).toStrictEqual([0, 0, 0]);
+  expect(called).toBe(1);
+});

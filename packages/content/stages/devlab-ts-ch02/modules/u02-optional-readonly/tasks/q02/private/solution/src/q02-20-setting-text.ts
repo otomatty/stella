@@ -5,3 +5,12 @@
 export function settingText(setting: { readonly darkMode: boolean; fontSize?: number }): string {
   return `${setting.darkMode ? "ダーク" : "ライト"} / ${setting.fontSize ?? 16}px`;
 }
+
+export function applySetting(
+  base: { readonly darkMode: boolean; fontSize?: number },
+  update: { darkMode?: boolean; fontSize?: number },
+): { readonly darkMode: boolean; fontSize: number; label: string } {
+  const darkMode = update.darkMode ?? base.darkMode;
+  const fontSize = Math.max(8, Math.min(32, update.fontSize ?? base.fontSize ?? 16));
+  return { darkMode, fontSize, label: settingText({ darkMode, fontSize }) };
+}

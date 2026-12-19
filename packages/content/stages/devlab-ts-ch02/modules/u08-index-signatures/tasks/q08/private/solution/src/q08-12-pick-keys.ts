@@ -7,12 +7,12 @@ export function pickKeys(
   record: { [key: string]: number },
   keys: readonly string[],
 ): { [key: string]: number } {
-  const result: { [key: string]: number } = {};
+  const selected: [string, number][] = [];
   for (const key of keys) {
     const value = record[key];
-    if (value !== undefined) {
-      result[key] = value;
+    if (Object.hasOwn(record, key) && value !== undefined) {
+      selected.push([key, value]);
     }
   }
-  return result;
+  return Object.fromEntries(selected);
 }

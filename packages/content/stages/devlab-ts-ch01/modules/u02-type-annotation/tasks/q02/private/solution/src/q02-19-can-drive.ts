@@ -4,3 +4,12 @@
 export function canDrive(age: number, hasLicense: boolean): boolean {
   return age >= 18 && hasLicense;
 }
+
+export function canRent(
+  age: number,
+  hasLicense: boolean,
+  years: number,
+  accompanied: boolean,
+): boolean {
+  return canDrive(age, hasLicense) && (years >= 2 || accompanied);
+}

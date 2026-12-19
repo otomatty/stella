@@ -7,3 +7,7 @@ test("問6 lengths", () => {
   expectTypeOf(lengths).parameters.toEqualTypeOf<[readonly string[]]>();
   expectTypeOf(lengths).returns.toEqualTypeOf<number[]>();
 });
+
+test("0文字と日本語も順番を守る", () => {
+  expect(lengths(Object.freeze(["", "春夏", "x"]))).toStrictEqual([0, 2, 1]);
+});

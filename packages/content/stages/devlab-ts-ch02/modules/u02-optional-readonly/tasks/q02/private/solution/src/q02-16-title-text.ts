@@ -5,3 +5,10 @@
 export function titleText(book: { title: string; subtitle?: string }): string {
   return book.subtitle === undefined ? book.title : `${book.title}: ${book.subtitle}`;
 }
+
+export function bookCard(book: { readonly id: number; title: string; subtitle?: string }): string {
+  const title = book.title.trim();
+  const subtitle = (book.subtitle ?? "").trim();
+  const text = subtitle === "" ? titleText({ title }) : titleText({ title, subtitle });
+  return `#${book.id} ${text}`;
+}

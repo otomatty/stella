@@ -6,3 +6,11 @@
 export const quote = function (text: string): string {
   return `"${text}"`;
 };
+
+export const quotedWords = function (words: readonly string[]): string {
+  return words
+    .map((w) => w.trim())
+    .filter((w) => w !== "")
+    .map(quote)
+    .join(",");
+};

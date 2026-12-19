@@ -5,3 +5,7 @@
 export function without(items: readonly string[], value: string): string[] {
   return items.filter((item) => item !== value);
 }
+
+export function updateRecent(items: readonly string[], current: string): string[] {
+  return [...without(items, current), current].slice(-3);
+}

@@ -6,3 +6,9 @@
 export function anyTrue(...flags: boolean[]): boolean {
   return flags.some((flag) => flag);
 }
+
+export function warnIfAny(lines: string[], text: string, ...flags: boolean[]): void {
+  if (anyTrue(...flags)) {
+    lines.push(text);
+  }
+}

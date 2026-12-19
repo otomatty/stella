@@ -18,3 +18,11 @@ export function shapeArea(shape: Shape): number {
       return assertNever(shape);
   }
 }
+
+export function shapeTotal(shapes: readonly Shape[]): number {
+  let total = 0;
+  for (const s of shapes) {
+    total += shapeArea(s);
+  }
+  return total;
+}

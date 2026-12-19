@@ -5,6 +5,6 @@
 export type Task = () => Promise<number>;
 
 export async function countFailures(tasks: readonly Task[]): Promise<number> {
-  const results = await Promise.allSettled(tasks.map((task) => task()));
+  const results = await Promise.allSettled(tasks.map(async (task) => await task()));
   return results.filter((r) => r.status === "rejected").length;
 }

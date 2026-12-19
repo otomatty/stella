@@ -8,3 +8,14 @@ export type ApiResponse = { ok: true; data: string } | { ok: false; status: numb
 export function responseText(response: ApiResponse): string {
   return response.ok ? response.data : `エラー ${response.status}`;
 }
+
+export function readResponse(log: readonly ApiResponse[]): string | null {
+  let last: string | null = null;
+  for (const response of log) {
+    if (response.ok) {
+      return responseText(response);
+    }
+    last = responseText(response);
+  }
+  return last;
+}

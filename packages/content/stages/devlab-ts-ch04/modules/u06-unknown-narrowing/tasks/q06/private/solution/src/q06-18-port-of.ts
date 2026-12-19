@@ -13,3 +13,13 @@ export function portOf(config: unknown): number {
   }
   return 3000;
 }
+
+export function jsonPort(text: string): number | null {
+  try {
+    const data: unknown = JSON.parse(text);
+    const port = portOf(data);
+    return Number.isInteger(port) && port > 0 && port <= 65535 ? port : null;
+  } catch {
+    return null;
+  }
+}

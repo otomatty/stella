@@ -6,3 +6,8 @@ test("問1 success", () => {
   expectTypeOf(success).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(success).returns.toEqualTypeOf<Result>();
 });
+
+test("0も成功の値", () => {
+  expect(success(0)).toStrictEqual({ ok: true, value: 0 });
+  expect(success(-1.5)).toStrictEqual({ ok: true, value: -1.5 });
+});

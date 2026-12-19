@@ -2,4 +2,5 @@
 //     例: floorTo10(123) → 120
 // 戻り値には型注釈を付けてください。
 // Math.floor が使えます。
+
 export function floorTo10() {}

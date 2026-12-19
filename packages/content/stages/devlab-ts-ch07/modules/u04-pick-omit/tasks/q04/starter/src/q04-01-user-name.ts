@@ -7,6 +7,8 @@
 //   const u: UserName = { name: "taro", id: 1 }  // 代入できない（余分なプロパティ）
 // 条件:
 //   - プロパティを手で書き並べず、Pick を使って作る
+// 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
+// UserName（Pick）。
 
 export type User = { id: number; name: string; email: string; password: string; age: number };
 

@@ -6,3 +6,8 @@ test("問1 getName", () => {
   expectTypeOf(getName).parameters.toEqualTypeOf<[{ name: string; age: number }]>();
   expectTypeOf(getName).returns.toEqualTypeOf<string>();
 });
+
+test("名前だけを取り出す", () => {
+  expect(getName(Object.freeze({ name: "高木", age: 0 }))).toBe("高木");
+  expect(getName({ name: "", age: 72 })).toBe("");
+});

@@ -7,3 +7,8 @@ test("問4 keyCount", () => {
   expectTypeOf(keyCount).parameters.toEqualTypeOf<[{ [key: string]: number }]>();
   expectTypeOf(keyCount).returns.toEqualTypeOf<number>();
 });
+
+test("空のキーと0も数える", () => {
+  expect(keyCount({ "": 0, a: 0 })).toBe(2);
+  expect(keyCount({})).toBe(0);
+});

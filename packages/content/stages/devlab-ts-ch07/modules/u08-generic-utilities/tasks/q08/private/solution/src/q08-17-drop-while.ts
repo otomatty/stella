@@ -5,12 +5,16 @@
 
 export function dropWhile<T>(items: readonly T[], predicate: (item: T) => boolean): T[] {
   let index = 0;
-  while (index < items.length) {
-    const item = items[index];
-    if (item === undefined || !predicate(item)) {
+  for (const item of items) {
+    if (!predicate(item)) {
       break;
     }
     index++;
   }
   return items.slice(index);
+}
+
+export function trimEdges<T>(items: readonly T[], skip: (item: T) => boolean): T[] {
+  const rest = dropWhile(items, skip);
+  return dropWhile(rest.reverse(), skip).reverse();
 }

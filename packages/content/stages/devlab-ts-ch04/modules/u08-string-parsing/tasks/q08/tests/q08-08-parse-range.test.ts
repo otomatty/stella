@@ -8,3 +8,9 @@ test("問8 parseRange", () => {
   expectTypeOf(parseRange).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(parseRange).returns.toEqualTypeOf<[number, number]>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(() => parseRange("1-")).toThrow(Error);
+  expect(() => parseRange("-3")).toThrow(Error);
+  expect(parseRange("3-3")).toStrictEqual([3, 3]);
+});

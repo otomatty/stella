@@ -57,3 +57,15 @@ export class Temperature {
     return `${this.celsius}℃`;
   }
 }
+
+export function frostReport(values: readonly number[], count: Counter): string[] {
+  count.reset();
+  const labels: string[] = [];
+  for (const value of values) {
+    const t = new Temperature(value);
+    if (t.isFreezing()) {
+      labels.push(`${count.increment()}: ${t.label()}`);
+    }
+  }
+  return labels;
+}

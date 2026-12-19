@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { Counter, Temperature } from "../src/q01-class-basics";
+import { Counter, Temperature, frostReport } from "../src/q01-class-basics";
 
 describe("Counter", () => {
   test("増やす、減らす、戻す", () => {
@@ -44,4 +44,17 @@ describe("Temperature", () => {
     expectTypeOf<Temperature["isFreezing"]>().toEqualTypeOf<() => boolean>();
     expectTypeOf<Temperature["label"]>().toEqualTypeOf<() => string>();
   });
+});
+
+test("frostReport の確認", () => {
+  expectTypeOf(frostReport).toEqualTypeOf<
+    (values: readonly number[], count: Counter) => string[]
+  >();
+  const c = new Counter(3);
+  c.increment();
+  expect(frostReport([0, 1, -5], c)).toStrictEqual(["4: 0℃", "5: -5℃"]);
+  expect(c.count).toBe(5);
+  expect(frostReport([], c)).toStrictEqual([]);
+  expect(c.count).toBe(3);
+  expect(frostReport([1], new Counter())).toStrictEqual([]);
 });

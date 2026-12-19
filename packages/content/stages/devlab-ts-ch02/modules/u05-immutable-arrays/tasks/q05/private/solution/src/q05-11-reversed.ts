@@ -5,3 +5,7 @@
 export function reversed(items: readonly string[]): string[] {
   return [...items].reverse();
 }
+
+export function recent(items: readonly string[], limit: number): string[] {
+  return reversed(items).slice(0, limit);
+}

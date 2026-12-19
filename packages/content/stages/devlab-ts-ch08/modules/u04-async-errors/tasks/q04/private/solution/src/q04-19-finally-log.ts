@@ -18,3 +18,19 @@ export async function finallyLog(task: Task, log: string[]): Promise<number> {
     log.push("終了");
   }
 }
+
+export async function audit(
+  tasks: readonly Task[],
+  log: string[],
+  cleanup: () => Promise<void>,
+): Promise<number[]> {
+  const values: number[] = [];
+  try {
+    for (const task of tasks) {
+      values.push(await finallyLog(task, log));
+    }
+    return values;
+  } finally {
+    await cleanup();
+  }
+}

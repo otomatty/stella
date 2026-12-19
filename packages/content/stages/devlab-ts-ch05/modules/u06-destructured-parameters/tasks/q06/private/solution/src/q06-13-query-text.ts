@@ -7,3 +7,16 @@
 export function queryText({ q, limit = 10 }: { q: string; limit?: number }): string {
   return `q=${q}&limit=${limit}`;
 }
+
+export function queryPage({
+  q,
+  page = 1,
+  limit = 10,
+}: {
+  q: string;
+  page?: number;
+  limit?: number;
+}): string {
+  const head = queryText({ q: encodeURIComponent(q.trim()), limit });
+  return `${head}&offset=${(page - 1) * limit}`;
+}

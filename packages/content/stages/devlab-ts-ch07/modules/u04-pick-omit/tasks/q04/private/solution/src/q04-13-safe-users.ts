@@ -8,3 +8,10 @@ export type User = { id: number; name: string; email: string; password: string; 
 export function safeUsers(users: readonly User[]): Omit<User, "password">[] {
   return users.map((u) => ({ id: u.id, name: u.name, email: u.email, age: u.age }));
 }
+
+export function directory(
+  users: readonly User[],
+  minAge: number,
+): Readonly<Omit<User, "password">>[] {
+  return safeUsers(users.filter((x) => x.age >= minAge)).map((u) => Object.freeze(u));
+}

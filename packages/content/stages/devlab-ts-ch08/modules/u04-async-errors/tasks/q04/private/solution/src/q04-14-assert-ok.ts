@@ -11,3 +11,20 @@ export async function assertOk(task: () => Promise<ApiResult>): Promise<number> 
   }
   return result.status;
 }
+
+export async function firstOk(
+  tasks: readonly (() => Promise<ApiResult>)[],
+): Promise<number | undefined> {
+  for (const task of tasks) {
+    try {
+      return await assertOk(task);
+    } catch {
+      continue;
+    }
+  }
+  return undefined;
+}
+
+export async function firstStatus(urls: readonly string[]): Promise<number | undefined> {
+  return await firstOk(urls.map((url) => () => fetch(url)));
+}

@@ -53,3 +53,26 @@ export function parseUsers(json: string): User[] {
   }
   return data;
 }
+
+export function importGroups(
+  rejected: number[],
+  accept: (user: User) => boolean,
+  ...jsons: string[]
+): User[] {
+  const result: User[] = [];
+  for (const [i, text] of jsons.entries()) {
+    let users: User[];
+    try {
+      users = parseUsers(text);
+    } catch {
+      rejected.push(i);
+      continue;
+    }
+    for (const user of users) {
+      if (accept(user)) {
+        result.push(user);
+      }
+    }
+  }
+  return result;
+}

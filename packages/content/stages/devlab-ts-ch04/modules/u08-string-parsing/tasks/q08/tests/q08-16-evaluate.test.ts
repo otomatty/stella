@@ -10,3 +10,10 @@ test("問16 evaluate", () => {
   expectTypeOf(evaluate).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(evaluate).returns.toEqualTypeOf<number>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(evaluate("3 - -2")).toBe(5);
+  expect(evaluate("1.5 * 4")).toBe(6);
+  expect(() => evaluate("1 + 2 3")).toThrow(Error);
+  expect(() => evaluate("Infinity + 0")).toThrow(Error);
+});

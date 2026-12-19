@@ -5,4 +5,7 @@
 //   dayType(0) → "休日"
 //   dayType(3) → "平日"
 // 条件: 引数は number。戻り値は、リテラル型を | でつないだ型注釈（"平日" | "休日"）にする。string とは書かない。
+//
+// 復習　問3、01章Q06問5
+
 export function dayType() {}

@@ -7,3 +7,8 @@ import { formatYen as yen } from "./shared/q05-modules.lib";
 export function priceLabel(price: number): string {
   return yen(price);
 }
+
+import { priceWithTax } from "./shared/q05-modules.lib";
+export function taxedLabel(price: number): string {
+  return priceLabel(priceWithTax(price));
+}

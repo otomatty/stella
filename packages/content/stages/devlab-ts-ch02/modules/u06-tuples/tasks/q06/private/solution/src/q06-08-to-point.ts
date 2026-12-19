@@ -4,3 +4,11 @@
 export function toPoint(x: number, y: number): [number, number] {
   return [x, y];
 }
+
+export function relativePoint(
+  origin: { readonly x: number; readonly y: number },
+  target: { readonly x: number; readonly y: number },
+): [number, number] {
+  const { x, y } = target;
+  return toPoint(x - origin.x, y - origin.y);
+}

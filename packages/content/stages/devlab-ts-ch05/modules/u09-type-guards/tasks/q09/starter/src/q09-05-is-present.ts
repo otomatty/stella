@@ -9,5 +9,7 @@
 //   - 戻り値の型は型述語（value is …）にする
 //   - 引数に型注釈を付ける
 //   - any は使わない
+//
+// 復習　問1、問3、03章Q03問11
 
 export function isPresent() {}

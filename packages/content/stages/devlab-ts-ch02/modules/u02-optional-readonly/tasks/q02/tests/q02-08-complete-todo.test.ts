@@ -14,3 +14,9 @@ test("問8 completeTodo", () => {
     done: boolean;
   }>();
 });
+
+test("境界と組み合わせ", () => {
+  const done = Object.freeze({ id: 2, title: "済", done: true });
+  expect(completeTodo(done)).toStrictEqual(done);
+  expect(completeTodo(done)).not.toBe(done);
+});

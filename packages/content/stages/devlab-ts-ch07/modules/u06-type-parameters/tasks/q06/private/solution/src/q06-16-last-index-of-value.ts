@@ -6,3 +6,11 @@
 export function lastIndexOfValue<T>(items: readonly T[], value: T): number {
   return items.lastIndexOf(value);
 }
+
+export function afterLast<T>(
+  items: readonly T[],
+  target: T,
+): { index: number; tail: T[] } | undefined {
+  const index = lastIndexOfValue(items, target);
+  return index < 0 ? undefined : { index, tail: items.slice(index + 1) };
+}

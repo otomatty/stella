@@ -6,3 +6,8 @@
 export function pathOf(...parts: string[]): string {
   return parts.filter((part) => part !== "").join("/");
 }
+
+export function assetPath(root: string, ...parts: string[]): string {
+  const clean = [root, ...parts].map((s) => s.trim());
+  return `/${pathOf(...clean)}`;
+}

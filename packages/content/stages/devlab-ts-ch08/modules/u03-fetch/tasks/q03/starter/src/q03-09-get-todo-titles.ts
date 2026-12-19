@@ -3,6 +3,11 @@
 // fetch と async・await を使ってください。
 // res.json() の結果を unknown 型の変数に入れ、形を確かめてから使ってください。
 // TODO の形は定義済みの isTodo で確かめてください。
+// 問5と同様に res.ok が false なら本文を読む前に Error を投げます。
+// メッセージは「HTTP 503」のように実際のステータスを使います。
+// getTodoTitles は async function で宣言してください。
+//
+// 復習　問6、問8、08章Q02問10
 
 export const API = "https://api.example.com";
 

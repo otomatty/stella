@@ -7,3 +7,12 @@ export function withDefaults(options: { size?: number; color?: string }): {
 } {
   return { size: 10, color: "black", ...options };
 }
+
+export function theme(
+  base: { size?: number; color?: string },
+  patch: { size?: number; color?: string },
+): { size: number; color: string } {
+  const { size, color } = withDefaults({ ...base, ...patch });
+  const clean = color.trim().toLowerCase();
+  return { size: Math.max(8, Math.min(32, size)), color: clean === "" ? "black" : clean };
+}

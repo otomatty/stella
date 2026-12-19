@@ -9,3 +9,12 @@ export function safeRepeat(text: string, times: number): string {
     return "";
   }
 }
+
+export function repeatLines(text: string, counts: readonly number[]): string[] {
+  const rows: string[] = [];
+  for (const count of counts) {
+    const line = safeRepeat(text, count);
+    rows.push(line === "" ? "空" : line);
+  }
+  return rows;
+}

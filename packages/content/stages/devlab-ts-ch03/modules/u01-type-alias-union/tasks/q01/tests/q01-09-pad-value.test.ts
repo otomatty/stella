@@ -7,3 +7,8 @@ test("問9 padValue", () => {
   expectTypeOf(padValue).parameters.toEqualTypeOf<[string | number, number]>();
   expectTypeOf(padValue).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(padValue("007", 2)).toBe("007");
+  expect(padValue(0, 3)).toBe("000");
+});

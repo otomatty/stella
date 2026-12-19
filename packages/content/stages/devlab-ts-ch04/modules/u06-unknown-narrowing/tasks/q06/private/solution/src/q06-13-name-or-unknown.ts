@@ -13,3 +13,14 @@ export function nameOrUnknown(value: unknown): string {
   }
   return "不明";
 }
+
+export function names(values: readonly unknown[]): string[] {
+  const result: string[] = [];
+  for (const value of values) {
+    const name = nameOrUnknown(value).trim();
+    if (name !== "" && name !== "不明" && !result.includes(name)) {
+      result.push(name);
+    }
+  }
+  return result;
+}

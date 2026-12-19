@@ -5,3 +5,9 @@
 export function concatBoth(a: readonly number[], b: readonly number[]): number[] {
   return [...a, ...b];
 }
+
+export function mergePositive(a: readonly number[], b: readonly number[]): number[] {
+  return concatBoth(a, b)
+    .filter((x) => x > 0)
+    .sort((x, y) => y - x);
+}

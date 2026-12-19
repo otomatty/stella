@@ -14,3 +14,10 @@ test("問10 startTimer", () => {
   expectTypeOf(startTimer).parameters.toEqualTypeOf<[Timer, number]>();
   expectTypeOf(startTimer).returns.toEqualTypeOf<Timer>();
 });
+
+test("状態を変更する場合と元のオブジェクトを返す場合", () => {
+  const before = Object.freeze({ state: "paused", elapsed: 0 });
+  const unchanged = Object.freeze({ state: "running", startedAt: 1 });
+  expect(startTimer(unchanged, 7)).toBe(unchanged);
+  expect(startTimer(before, 7)).toStrictEqual({ state: "running", startedAt: 7 });
+});

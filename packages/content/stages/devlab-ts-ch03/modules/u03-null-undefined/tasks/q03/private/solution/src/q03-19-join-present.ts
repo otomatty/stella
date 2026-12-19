@@ -12,3 +12,16 @@ export function joinPresent(a: string | null, b: string | null): string {
   }
   return `${a} ${b}`;
 }
+
+export function uniqueNames(
+  rows: readonly { first: string | null; last: string | null }[],
+): string[] {
+  const names: string[] = [];
+  for (const row of rows) {
+    const name = joinPresent(row.last, row.first).trim();
+    if (name !== "" && !names.includes(name)) {
+      names.push(name);
+    }
+  }
+  return names;
+}

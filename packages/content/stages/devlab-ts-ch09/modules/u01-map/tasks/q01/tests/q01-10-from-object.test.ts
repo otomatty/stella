@@ -8,3 +8,11 @@ test("問10 fromObject", () => {
   expectTypeOf(fromObject).parameters.toEqualTypeOf<[Record<string, number>]>();
   expectTypeOf(fromObject).returns.toEqualTypeOf<Map<string, number>>();
 });
+
+test("境界と組み合わせ", () => {
+  expect([...fromObject(Object.freeze({ a: 0, ["__proto__"]: 4 }))]).toStrictEqual([
+    ["a", 0],
+    ["__proto__", 4],
+  ]);
+  expect(fromObject({}).size).toBe(0);
+});

@@ -11,3 +11,14 @@ test("問15 sortByNumberKey", () => {
   expectTypeOf(sortByNumberKey).parameters.toEqualTypeOf<[readonly User[], "id" | "age"]>();
   expectTypeOf(sortByNumberKey).returns.toEqualTypeOf<User[]>();
 });
+
+test("境界と組み合わせ", () => {
+  const xs = Object.freeze([
+    { id: 6, name: "海", age: 3, email: "b" },
+    { id: 7, name: "空", age: 0, email: "a" },
+    { id: 5, name: "水", age: 3, email: "b" },
+  ]);
+  expect(sortByNumberKey(xs, "age").map((x) => x.id)).toStrictEqual([7, 6, 5]);
+  expect(sortByNumberKey(xs, "id").map((x) => x.age)).toStrictEqual([3, 3, 0]);
+  expect(sortByNumberKey(xs, "age")).not.toBe(xs);
+});

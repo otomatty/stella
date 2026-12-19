@@ -26,3 +26,31 @@ export function errorToJson(error: unknown): { name: string; message: string } {
   }
   return { name: "Unknown", message: String(error) };
 }
+
+export function dailyErrors(
+  events: readonly { at: Date; error: unknown }[],
+): Map<string, { name: string; message: string }[]> {
+  const out = new Map<string, { name: string; message: string }[]>();
+  const known = new Map<string, Set<string>>();
+  for (const { at, error } of events) {
+    if (Number.isNaN(at.getTime())) {
+      continue;
+    }
+    const day = `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, "0")}-${String(at.getDate()).padStart(2, "0")}`;
+    const entries: unknown[] = error instanceof AggregateError ? error.errors : [error];
+    for (const e of entries) {
+      const row = errorToJson(e);
+      const id = JSON.stringify([row.name, row.message]);
+      const seen = known.get(day) ?? new Set<string>();
+      if (seen.has(id)) {
+        continue;
+      }
+      seen.add(id);
+      known.set(day, seen);
+      const rows = out.get(day) ?? [];
+      rows.push(row);
+      out.set(day, rows);
+    }
+  }
+  return out;
+}

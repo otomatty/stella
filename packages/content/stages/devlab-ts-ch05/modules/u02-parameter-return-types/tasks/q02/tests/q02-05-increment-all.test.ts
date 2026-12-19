@@ -8,3 +8,13 @@ test("問5 incrementAll", () => {
   expectTypeOf(incrementAll).parameters.toEqualTypeOf<[number[]]>();
   expectTypeOf(incrementAll).returns.toBeVoid();
 });
+
+test("負の数を含む配列の連続更新と空配列", () => {
+  const values = [-1, 0, 3];
+  incrementAll(values);
+  incrementAll(values);
+  expect(values).toStrictEqual([1, 2, 5]);
+  const empty: number[] = [];
+  incrementAll(empty);
+  expect(empty).toHaveLength(0);
+});

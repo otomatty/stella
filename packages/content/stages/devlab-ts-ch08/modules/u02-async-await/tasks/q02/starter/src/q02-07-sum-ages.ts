@@ -1,8 +1,12 @@
 // 問7 a と b のユーザーを、順番に await して取得し、年齢の合計を返す
 //     例: sumAges(1, 2) → 53 で解決する
-// async 関数として書いてください。
 // 戻り値の型は Promise<…> と明記してください。
-// ユーザーの取得には定義済みの fetchUser を使ってください。
+// 最後の引数に load: typeof fetchUser = fetchUser を追加し、取得には load を使います。
+// 省略時は定義済みの fetchUser が使われます。
+// 取得は指定した順に1人1回始めます。同じ ID が複数回あればその回数だけ取得します。
+// sumAges は async function で宣言してください。
+//
+// 復習　問3、問6、05章Q04問16、08章Q01問8
 
 export type User = { id: number; name: string; age: number };
 

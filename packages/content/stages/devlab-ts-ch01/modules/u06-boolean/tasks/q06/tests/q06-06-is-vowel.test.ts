@@ -9,3 +9,9 @@ test("問6 isVowel", () => {
   expectTypeOf(isVowel).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(isVowel).returns.toEqualTypeOf<boolean>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(isVowel("")).toBe(false);
+
+  expect(isVowel("U")).toBe(true);
+});

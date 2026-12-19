@@ -10,3 +10,7 @@ export type Status = (typeof STATUSES)[number];
 export function allStatuses(): Status[] {
   return [...STATUSES];
 }
+
+export function unusedStatuses(used: readonly Status[]): Status[] {
+  return allStatuses().filter((s) => !used.includes(s));
+}

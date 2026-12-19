@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { doubleAll, max, positives, sum } from "../src/q04-array-type";
+import { doubleAll, max, positives, sum, bonusStats } from "../src/q04-array-type";
 
 describe("sum", () => {
   test("合計を返す", () => {
@@ -56,4 +56,24 @@ describe("positives", () => {
     expectTypeOf(positives).parameters.toEqualTypeOf<[readonly number[]]>();
     expectTypeOf(positives).returns.toEqualTypeOf<number[]>();
   });
+});
+
+test("bonusStats の確認", () => {
+  expect(
+    bonusStats([{ score: -1, bonus: 3 }, { score: 4 }, { score: 3, bonus: -3 }, { score: 4 }]),
+  ).toStrictEqual({ count: 3, best: 8, mean: 7 });
+  expect(bonusStats([])).toStrictEqual({ count: 0, best: 0, mean: 0 });
+  expect(bonusStats([{ score: -1 }, { score: 0 }])).toStrictEqual({ count: 0, best: 0, mean: 0 });
+  expect(bonusStats(Object.freeze([Object.freeze({ score: 0, bonus: 2 })]))).toStrictEqual({
+    count: 1,
+    best: 4,
+    mean: 4,
+  });
+  expectTypeOf(bonusStats).toEqualTypeOf<
+    (rows: readonly { score: number; bonus?: number }[]) => {
+      count: number;
+      best: number;
+      mean: number;
+    }
+  >();
 });

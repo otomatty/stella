@@ -7,3 +7,10 @@
 export function symmetricDifference(a: Set<number>, b: Set<number>): Set<number> {
   return new Set([...[...a].filter((n) => !b.has(n)), ...[...b].filter((n) => !a.has(n))]);
 }
+
+export function changeList(
+  before: Set<number>,
+  after: Set<number>,
+): { id: number; added: boolean }[] {
+  return [...symmetricDifference(before, after)].map((id) => ({ id, added: after.has(id) }));
+}

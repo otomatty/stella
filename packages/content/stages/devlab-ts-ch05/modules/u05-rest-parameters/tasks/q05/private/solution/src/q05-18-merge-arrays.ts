@@ -10,3 +10,15 @@ export function mergeArrays(...arrays: (readonly number[])[]): number[] {
   }
   return result;
 }
+
+export function mergedMean(lower: number, ...groups: (readonly number[])[]): number | undefined {
+  const eligible = mergeArrays(...groups).filter((n) => n >= lower);
+  if (eligible.length === 0) {
+    return undefined;
+  }
+  let total = 0;
+  for (const n of eligible) {
+    total += n;
+  }
+  return total / eligible.length;
+}

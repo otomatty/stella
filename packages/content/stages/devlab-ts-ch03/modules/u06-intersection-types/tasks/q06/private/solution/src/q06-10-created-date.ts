@@ -10,3 +10,7 @@ export type Identified = { id: number };
 export function createdDate(x: Identified & Timestamped): string {
   return x.createdAt.toISOString().slice(0, 10);
 }
+
+export function createdOn(items: readonly (Identified & Timestamped)[], day: string): number[] {
+  return items.filter((item) => createdDate(item) === day).map((item) => item.id);
+}

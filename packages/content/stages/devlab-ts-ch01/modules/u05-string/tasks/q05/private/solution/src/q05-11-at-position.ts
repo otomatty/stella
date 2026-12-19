@@ -5,3 +5,12 @@
 export function atPosition(email: string): number {
   return email.indexOf("@");
 }
+
+export function mailUser(email: string): string {
+  const text = email.trim();
+  const at = atPosition(text);
+  if (at < 1 || at === text.length - 1 || at !== text.lastIndexOf("@")) {
+    return "";
+  }
+  return text.slice(0, at).toLowerCase();
+}

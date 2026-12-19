@@ -2,5 +2,11 @@
 //     例: percentText(0.5) → "50%"
 // 引数と戻り値には型注釈を付けてください。
 // 用意された関数式の形のまま、引数・型・中身を書き足してください。
+// さらに、関数式で次の関数を定義し、export します。引数と戻り値に型注釈を付けてください。
+// progress(done: number, total: number): string
+// 総数が0以下なら「未設定」。それ以外は割合を0〜1に収めて percentText で表示します。
+// 例　progress(2,3) → "67%"
+//
+// 復習　問8、問10、問11、01章Q04問13、03章Q05問6
 
 export const percentText = function () {};

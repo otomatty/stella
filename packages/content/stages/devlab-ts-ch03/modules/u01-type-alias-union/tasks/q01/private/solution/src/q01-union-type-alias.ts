@@ -24,3 +24,19 @@ export function normalizeId(id: Id): string {
 export function joinIds(ids: readonly Id[]): string {
   return ids.map(normalizeId).join(", ");
 }
+
+export function idReport(ids: readonly Id[]): { text: string; rejected: number[] } {
+  const seen: string[] = [];
+  const accepted: Id[] = [];
+  const rejected: number[] = [];
+  for (const [i, id] of ids.entries()) {
+    const key = normalizeId(id);
+    if (key === "" || seen.includes(key)) {
+      rejected.push(i);
+    } else {
+      accepted.push(id);
+      seen.push(key);
+    }
+  }
+  return { text: joinIds(accepted), rejected };
+}

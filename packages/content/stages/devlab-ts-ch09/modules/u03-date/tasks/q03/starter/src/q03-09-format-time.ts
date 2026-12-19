@@ -3,4 +3,7 @@
 // 引数と戻り値に型注釈を付けます。
 // ローカル時刻の時と分は getHours()、getMinutes() で取り出します。
 // 引数の Date は変更しません。
+//
+// 復習　問7、問8、06章Q01問7
+
 export function formatTime() {}
