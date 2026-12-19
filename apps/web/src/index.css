@@ -1670,9 +1670,9 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  /* ライトの指定色 #d97706 は白文字だと 4.5:1 を割るので、読める濃さに寄せる。 */
-  background: linear-gradient(135deg, #c2410c, #b45309);
-  color: #fff;
+  /* 明るい金の背景に濃い文字。ホバーの白い光が通るほど背景が明るくなり、文字は読みやすいまま。 */
+  background: linear-gradient(135deg, #fcd34d, #f59e0b);
+  color: #431407;
 }
 
 .dark .peer-recent-badge-gold {
@@ -1692,19 +1692,6 @@
 
 .peer-recent-badge-gold:hover::after {
   animation: peer-recent-shine 0.6s ease-out forwards;
-}
-
-.peer-recent-badge-gold:hover {
-  /* ぼかさない 1px の縁取り。光が最も明るい位置でも縁取りと背景で約 6:1 を保つ。 */
-  text-shadow:
-    1px 0 0 #7c2d12,
-    -1px 0 0 #7c2d12,
-    0 1px 0 #7c2d12,
-    0 -1px 0 #7c2d12;
-}
-
-.dark .peer-recent-badge-gold:hover {
-  text-shadow: none;
 }
 
 @keyframes peer-recent-shine {
