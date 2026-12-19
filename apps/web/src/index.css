@@ -1695,9 +1695,12 @@
 }
 
 .peer-recent-badge-gold:hover {
+  /* ぼかさない 1px の縁取り。光が最も明るい位置でも縁取りと背景で約 6:1 を保つ。 */
   text-shadow:
-    0 0 1px #7c2d12,
-    0 0 4px rgb(124 45 18 / 0.6);
+    1px 0 0 #7c2d12,
+    -1px 0 0 #7c2d12,
+    0 1px 0 #7c2d12,
+    0 -1px 0 #7c2d12;
 }
 
 .dark .peer-recent-badge-gold:hover {
