@@ -7,3 +7,8 @@ test("問1 toId", () => {
   expectTypeOf(toId).parameters.toEqualTypeOf<[string | number]>();
   expectTypeOf(toId).returns.toEqualTypeOf<string>();
 });
+
+test("0と文字列の先頭の0を区別する", () => {
+  expect(toId(0)).toBe("0");
+  expect(toId("007")).toBe("007");
+});

@@ -16,3 +16,12 @@ test("問12 makeStack", () => {
     size: () => number;
   }>();
 });
+
+test("境界と組み合わせ", () => {
+  const x = makeStack();
+  const y = makeStack();
+  x.push(0);
+  expect(y.pop()).toBeUndefined();
+  expect(x.pop()).toBe(0);
+  expect(x.size()).toBe(0);
+});

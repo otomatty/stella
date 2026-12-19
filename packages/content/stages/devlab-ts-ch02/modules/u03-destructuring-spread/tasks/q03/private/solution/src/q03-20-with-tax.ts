@@ -9,3 +9,15 @@ export type Item = { id: number; name: string; price: number; stock: number };
 export function withTax(item: Item): Item {
   return { ...item, price: Math.floor((item.price * 110) / 100) };
 }
+
+export function prepareOrder(
+  item: Item,
+  order: { quantity: number; price?: number },
+): { remaining: Item; total: number } {
+  const { quantity, price = item.price } = order;
+  if (!Number.isInteger(quantity) || quantity <= 0 || quantity > item.stock) {
+    throw new Error("注文数が不正です");
+  }
+  const taxable = withTax({ ...item, price });
+  return { remaining: { ...item, stock: item.stock - quantity }, total: taxable.price * quantity };
+}

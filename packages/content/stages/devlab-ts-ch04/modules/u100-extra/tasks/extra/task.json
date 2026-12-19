@@ -18,11 +18,24 @@
   "problems": [
     {
       "id": "e01-labeled-break",
-      "title": "ラベル付き break（発展問題）"
+      "title": "ラベル付き break（発展問題）",
+      "refs": [
+        "3-2-2",
+        "3-2-3",
+        "4-2-2",
+        "4-2-4"
+      ]
     },
     {
       "id": "e02-finally",
-      "title": "finally（発展問題）"
+      "title": "finally（発展問題）",
+      "refs": [
+        "3-2-1",
+        "4-2-2",
+        "5-4-3",
+        "6-2-1",
+        "8-3-4"
+      ]
     }
   ],
   "submit": {
@@ -32,7 +45,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-statements-exception"
   ],

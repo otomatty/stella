@@ -25,102 +25,182 @@
     {
       "id": "q05-02-largest",
       "title": "1つ以上の数の最大値",
-      "after": "5-1-4"
+      "after": "5-1-4",
+      "refs": [
+        "1-1-3"
+      ]
     },
     {
       "id": "q05-03-smallest",
       "title": "1つ以上の数の最小値",
-      "after": "5-1-4"
+      "after": "5-1-4",
+      "refs": [
+        "devlab-ts-ch04:1-1-1"
+      ]
     },
     {
       "id": "q05-04-concat-all",
       "title": "すべての文字列をつなぐ",
-      "after": "5-1-4"
+      "after": "5-1-4",
+      "refs": [
+        "1-1-2"
+      ]
     },
     {
       "id": "q05-05-count-args",
       "title": "渡された引数の数を返す",
-      "after": "5-1-4"
+      "after": "5-1-4",
+      "refs": [
+        "devlab-ts-ch04:6-1-2"
+      ]
     },
     {
       "id": "q05-06-join-words",
       "title": "1つ目の引数 separator で、残りの単語をつなぐ",
-      "after": "5-1-4"
+      "after": "5-1-4",
+      "refs": [
+        "4-1-4"
+      ]
     },
     {
       "id": "q05-07-average-all",
       "title": "すべての数の平均",
-      "after": "5-2-1"
+      "after": "5-2-1",
+      "refs": [
+        "2-2-2"
+      ]
     },
     {
       "id": "q05-08-all-true",
       "title": "すべて true なら true",
-      "after": "5-2-1"
+      "after": "5-2-1",
+      "refs": [
+        "devlab-ts-ch01:6-1-1",
+        "2-2-1"
+      ]
     },
     {
       "id": "q05-09-any-true",
       "title": "1つでも true なら true",
-      "after": "5-2-1"
+      "after": "5-2-1",
+      "refs": [
+        "devlab-ts-ch01:6-1-1",
+        "2-1-1"
+      ]
     },
     {
       "id": "q05-10-path-of",
       "title": "空でない部品だけを「/」でつなぐ",
-      "after": "5-2-1"
+      "after": "5-2-1",
+      "refs": [
+        "1-1-3",
+        "3-2-2",
+        "4-1-4"
+      ]
     },
     {
       "id": "q05-11-multiply-all",
       "title": "すべての数を掛ける",
-      "after": "5-2-1"
+      "after": "5-2-1",
+      "refs": [
+        "devlab-ts-ch01:4-1-5",
+        "2-1-4"
+      ]
     },
     {
       "id": "q05-12-first-defined",
       "title": "undefined でない最初の値を返す",
-      "after": "5-2-1"
+      "after": "5-2-1",
+      "refs": [
+        "3-1-2",
+        "4-1-2"
+      ]
     },
     {
       "id": "q05-13-labeled",
       "title": "1つ目の引数 label に続けて、残りを「, 」でつなぐ",
-      "after": "5-2-1"
+      "after": "5-2-1",
+      "refs": [
+        "2-1-1",
+        "3-2-1"
+      ]
     },
     {
       "id": "q05-14-longest-of",
       "title": "いちばん長い文字列を返す",
-      "after": "5-2-1"
+      "after": "5-2-1",
+      "refs": [
+        "1-1-3",
+        "4-1-4"
+      ]
     },
     {
       "id": "q05-15-count-of",
       "title": "1つ目の引数 target が、残りの中にいくつあるかを返す",
-      "after": "5-2-1"
+      "after": "5-2-1",
+      "refs": [
+        "devlab-ts-ch01:2-1-7",
+        "2-2-2"
+      ]
     },
     {
       "id": "q05-16-push-all",
       "title": "target の末尾に残りの数をすべて足し、足した後の長さを返す",
-      "after": "5-2-2"
+      "after": "5-2-2",
+      "refs": [
+        "2-2-3",
+        "3-2-2"
+      ]
     },
     {
       "id": "q05-17-max-of-array",
       "title": "配列をスプレッド構文で Math.max に渡して、最大値を返す",
-      "after": "5-2-2"
+      "after": "5-2-2",
+      "refs": [
+        "1-1-3",
+        "2-2-2"
+      ]
     },
     {
       "id": "q05-18-merge-arrays",
       "title": "いくつかの配列を受け取り、1つにつないだ配列を返す",
-      "after": "5-2-3"
+      "after": "5-2-3",
+      "refs": [
+        "2-2-2",
+        "4-1-4"
+      ]
     },
     {
       "id": "q05-19-with-prefix",
       "title": "1つ目の引数 prefix を、残りのそれぞれの前に付けた配列を返す",
-      "after": "5-2-3"
+      "after": "5-2-3",
+      "refs": [
+        "1-1-3",
+        "3-1-3",
+        "4-1-4"
+      ]
     },
     {
       "id": "q05-20-unique-of",
-      "title": "重複を除いた配列を返す",
-      "after": "5-2-3"
+      "title": "複数の配列から新しいタグだけを登録して表示する",
+      "after": "5-2-3",
+      "refs": [
+        "1-1-3",
+        "2-2-2",
+        "3-2-1",
+        "4-1-4"
+      ]
     },
     {
       "id": "q05-rest-params",
       "title": "残余引数（応用問題）",
-      "after": "5-2-4"
+      "after": "5-2-4",
+      "refs": [
+        "1-1-2",
+        "2-2-2",
+        "3-2-1",
+        "4-1-4"
+      ]
     }
   ],
   "submit": {
@@ -130,7 +210,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-functions-rest-parameters"
   ],

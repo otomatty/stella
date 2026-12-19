@@ -40,3 +40,17 @@ export function upsize(size: Size): Size {
   }
   return "L";
 }
+
+export function drinkTotal(
+  orders: readonly { size: string; count: number; upgrade?: boolean }[],
+): number | "注文エラー" {
+  let total = 0;
+  for (const { size, count, upgrade } of orders) {
+    const parsed = parseSize(size);
+    if (parsed === undefined || count <= 0 || !Number.isInteger(count)) {
+      return "注文エラー";
+    }
+    total += priceOf(upgrade === true ? upsize(parsed) : parsed) * count;
+  }
+  return total;
+}

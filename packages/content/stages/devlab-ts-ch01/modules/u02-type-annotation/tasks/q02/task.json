@@ -40,82 +40,130 @@
     {
       "id": "q02-06-full-name",
       "title": "姓と名を半角スペースでつなぐ",
-      "after": "2-1-4"
+      "after": "2-1-4",
+      "refs": [
+        "1-1-13"
+      ]
     },
     {
       "id": "q02-07-celsius-to-fahrenheit",
       "title": "摂氏を華氏に変える",
-      "after": "2-1-4"
+      "after": "2-1-4",
+      "refs": [
+        "1-1-14"
+      ]
     },
     {
       "id": "q02-08-is-even",
       "title": "偶数なら true を返す",
-      "after": "2-1-4"
+      "after": "2-1-4",
+      "refs": [
+        "1-3-5"
+      ]
     },
     {
       "id": "q02-09-greet",
       "title": "12時より前なら「おはよう、◯◯さん」、12時以降なら「こんにちは、◯◯さん」を返す",
-      "after": "2-1-4"
+      "after": "2-1-4",
+      "refs": [
+        "1-2-9"
+      ]
     },
     {
       "id": "q02-10-initial",
       "title": "名前の最初の1文字を返す",
-      "after": "2-1-5"
+      "after": "2-1-5",
+      "refs": [
+        "1-1-13"
+      ]
     },
     {
       "id": "q02-11-discount-price",
       "title": "percentOff パーセント引きの価格を返す",
-      "after": "2-1-5"
+      "after": "2-1-5",
+      "refs": [
+        "1-1-7"
+      ]
     },
     {
       "id": "q02-12-format-yen",
       "title": "金額を3桁ごとのカンマ区切りにし、「円」を付ける",
-      "after": "2-1-6"
+      "after": "2-1-6",
+      "refs": [
+        "1-1-7"
+      ]
     },
     {
       "id": "q02-13-is-longer-than",
       "title": "text の文字数が length より多ければ true を返す",
-      "after": "2-1-7"
+      "after": "2-1-7",
+      "refs": [
+        "1-3-7"
+      ]
     },
     {
-      "id": "q02-14-half",
-      "title": "半分の数を返す",
-      "after": "2-1-7"
+      "id": "q02-14-split-discount",
+      "title": "割引後の1人分を円単位で切り上げる",
+      "after": "2-1-7",
+      "refs": [
+        "1-1-10"
+      ]
     },
     {
       "id": "q02-15-label-with-count",
-      "title": "ラベルの後ろに件数を「」の形で付ける",
-      "after": "2-1-7"
+      "title": "残り件数に応じてラベルと完了表示を変える",
+      "after": "2-1-7",
+      "refs": [
+        "1-3-9"
+      ]
     },
     {
       "id": "q02-16-is-between",
       "title": "value が min 以上 max 以下なら true を返す",
-      "after": "2-1-7"
+      "after": "2-1-7",
+      "refs": [
+        "1-3-7"
+      ]
     },
     {
-      "id": "q02-17-seconds-to-minutes",
-      "title": "秒を分に変える",
-      "after": "2-1-7"
+      "id": "q02-17-remaining-time",
+      "title": "残り時間を分と秒で表示する",
+      "after": "2-1-7",
+      "refs": [
+        "1-1-13"
+      ]
     },
     {
-      "id": "q02-18-shout",
-      "title": "英字を大文字にして、最後に「!」を付ける",
-      "after": "2-1-8"
+      "id": "q02-18-name-badge",
+      "title": "名札に頭文字を表示する",
+      "after": "2-1-8",
+      "refs": [
+        "1-2-6"
+      ]
     },
     {
       "id": "q02-19-can-drive",
       "title": "18歳以上で、免許を持っていれば true を返す",
-      "after": "2-1-8"
+      "after": "2-1-8",
+      "refs": [
+        "1-3-9"
+      ]
     },
     {
-      "id": "q02-20-line",
-      "title": "char を width 個並べた文字列を返す",
-      "after": "2-1-8"
+      "id": "q02-20-reception",
+      "title": "運転体験会の受付と料金を表示する",
+      "after": "2-1-8",
+      "refs": [
+        "1-3-9"
+      ]
     },
     {
       "id": "q02-type-annotation",
       "title": "型注釈（応用問題）",
-      "after": "2-1-8"
+      "after": "2-1-8",
+      "refs": [
+        "1-3-9"
+      ]
     }
   ],
   "submit": {
@@ -125,7 +173,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-values-types-variables-type-annotation"
   ],

@@ -12,3 +12,8 @@ export function averageOf(numbers: readonly number[]): number {
   }
   return total / numbers.length;
 }
+
+export function validMean(scores: readonly number[]): number {
+  const valid = scores.filter((n) => n >= 0 && n <= 100);
+  return Math.round(averageOf(valid) * 10) / 10;
+}

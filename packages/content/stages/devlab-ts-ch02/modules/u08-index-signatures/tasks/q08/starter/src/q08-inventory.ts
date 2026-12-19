@@ -23,6 +23,20 @@
 // このファイルに書く関数（export は不要）
 // - sum(numbers): readonly number[] の合計を返す。空の配列なら 0。
 //   5. の在庫金額は、この sum で合計する。
+//
+// 追加する関数も同じファイルから export します。
+// saleReport(items: readonly Item[], category: string, discount: number): { top: string | undefined;
+//   totals: CategoryTotals; text: string }
+// applySale の結果で totalByCategory と inventoryReport を作り、在庫金額が最も高い分類を top に入れます。
+// 同額なら Object.entries の先頭、空なら undefined。入力は変更しません。
+// 例　saleReport([{name:"紅茶",category:"飲料",price:101,stock:2},{name:"米",category:"食品",price:160,
+//   stock:1},{name:"水",category:"飲料",price:50,stock:0}],"飲料",25) → {top:"食品",totals:{飲料:150,
+//   食品:160},text:"商品数 3、在庫切れ 1、在庫金額 310円"}
+// 表自身の項目だけを使います。toString や constructor、__proto__ も通常のキーと同じ扱いです。
+// キーと値のペアから表を作るには Object.fromEntries が使えます。
+// 先にすべてのキーの初期値を0にした表を作っておくと、継承した値を読み取らずに集計できます。
+//
+// 復習　問10、問14、問17、02章Q03問12、02章Q04問1、02章Q06問17、02章Q07問18
 
 function sum() {}
 

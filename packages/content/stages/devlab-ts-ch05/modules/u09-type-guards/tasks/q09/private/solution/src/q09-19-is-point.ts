@@ -11,3 +11,21 @@ export function isPoint(value: unknown): value is { x: number; y: number } {
     typeof value.y === "number"
   );
 }
+
+export function validPoints(
+  values: readonly unknown[],
+  accept: (x: number, y: number) => boolean,
+): [number, number][] {
+  const result: [number, number][] = [];
+  for (const value of values) {
+    if (
+      isPoint(value) &&
+      Number.isFinite(value.x) &&
+      Number.isFinite(value.y) &&
+      accept(value.x, value.y)
+    ) {
+      result.push([value.x, value.y]);
+    }
+  }
+  return result;
+}

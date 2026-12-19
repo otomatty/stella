@@ -10,3 +10,15 @@ export function statusColor(status: "online" | "busy" | "offline"): "green" | "r
   }
   return "gray";
 }
+
+export function notify(
+  status: "online" | "busy" | "offline",
+  message: string,
+  urgent: boolean,
+): "送信" | "保留" | "破棄" {
+  if (message.trim() === "") {
+    return "破棄";
+  }
+  const color = statusColor(status);
+  return color === "green" || (color === "red" && urgent) ? "送信" : "保留";
+}

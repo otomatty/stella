@@ -9,3 +9,21 @@ export function sumValues(values: { [key: string]: number }): number {
   }
   return total;
 }
+
+export function updateTotals(
+  totals: { [key: string]: number },
+  entries: readonly [string, number][],
+  log: string[],
+): number {
+  for (const [key, n] of entries) {
+    if (!Number.isFinite(n) || n <= 0) {
+      log.push(`除外: ${key}`);
+      continue;
+    }
+    const current = Object.hasOwn(totals, key) ? (totals[key] ?? 0) : 0;
+    totals[key] = current + n;
+  }
+  const total = sumValues(totals);
+  log.push(`合計: ${total}`);
+  return total;
+}

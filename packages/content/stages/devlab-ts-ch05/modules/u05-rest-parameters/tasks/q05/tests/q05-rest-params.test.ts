@@ -1,5 +1,7 @@
+import source from "../src/q05-rest-params.ts?raw";
+import { declaration } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { joinPath, maxOf, sumAll, tagged } from "../src/q05-rest-params";
+import { joinPath, maxOf, sumAll, tagged, fileStats } from "../src/q05-rest-params";
 
 describe("sumAll", () => {
   test("すべて足す", () => {
@@ -56,4 +58,22 @@ describe("tagged", () => {
     expectTypeOf(tagged).parameters.toEqualTypeOf<[string, ...string[]]>();
     expectTypeOf(tagged).returns.toEqualTypeOf<string>();
   });
+});
+
+test("fileStats の確認", () => {
+  expect(
+    fileStats("/a/", { name: "x", bytes: 2 }, { name: "/y", bytes: 4 }, { name: "z", bytes: 4 }),
+  ).toBe("[集計] 10 B, a/y");
+  expect(fileStats("b", { name: "q", bytes: -2 }, { name: "p", bytes: 0 })).toBe("[集計] 0 B, b/p");
+  expect(fileStats("a")).toBe("[空]");
+  expectTypeOf(fileStats).toEqualTypeOf<
+    (root: string, ...files: { name: string; bytes: number }[]) => string
+  >();
+});
+
+test("引数の書き方を確かめる", () => {
+  expect(declaration(source, "sumAll").params.some((p) => p.type === "RestElement")).toBe(true);
+  expect(declaration(source, "maxOf").params.some((p) => p.type === "RestElement")).toBe(true);
+  expect(declaration(source, "joinPath").params.some((p) => p.type === "RestElement")).toBe(true);
+  expect(declaration(source, "tagged").params.some((p) => p.type === "RestElement")).toBe(true);
 });

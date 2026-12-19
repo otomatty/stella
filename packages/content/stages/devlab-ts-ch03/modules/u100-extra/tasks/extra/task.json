@@ -17,11 +17,23 @@
   "problems": [
     {
       "id": "e01-satisfies",
-      "title": "satisfies 演算子（発展問題）"
+      "title": "satisfies 演算子（発展問題）",
+      "refs": [
+        "2-1-3",
+        "4-1-6",
+        "5-1-4",
+        "7-2-5"
+      ]
     },
     {
       "id": "e02-enum-to-union",
-      "title": "enum をユニオン型に置き換える（発展問題）"
+      "title": "enum をユニオン型に置き換える（発展問題）",
+      "refs": [
+        "2-1-3",
+        "5-1-4",
+        "7-2-5",
+        "8-1-5"
+      ]
     }
   ],
   "submit": {
@@ -31,7 +43,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-values-types-variables-satisfies",
     "SRC-typescriptbook-values-types-variables-enum"

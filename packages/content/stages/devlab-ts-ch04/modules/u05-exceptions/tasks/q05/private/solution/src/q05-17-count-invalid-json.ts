@@ -13,3 +13,18 @@ export function countInvalidJson(texts: readonly string[]): number {
   }
   return count;
 }
+
+export function invalidRows(texts: readonly string[]): number[] {
+  const rows: number[] = [];
+  for (const [i, text] of texts.entries()) {
+    if (text.trim() === "") {
+      continue;
+    }
+    try {
+      JSON.parse(text);
+    } catch {
+      rows.push(i + 1);
+    }
+  }
+  return rows;
+}

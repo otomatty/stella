@@ -5,3 +5,14 @@
 export function positionOf(items: readonly string[], target: string): number {
   return items.indexOf(target);
 }
+
+export function findName(items: readonly string[], target: string): number {
+  const key = target.trim().toLowerCase();
+  if (key === "") {
+    return -1;
+  }
+  return positionOf(
+    items.map((item) => item.trim().toLowerCase()),
+    key,
+  );
+}

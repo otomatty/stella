@@ -1,5 +1,13 @@
+import source from "../src/q06-destructuring-params.ts?raw";
+import { declaration } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type User, createUser, formatAddress, searchQuery } from "../src/q06-destructuring-params";
+import {
+  type User,
+  createUser,
+  formatAddress,
+  searchQuery,
+  memberSearch,
+} from "../src/q06-destructuring-params";
 
 describe("createUser", () => {
   test("省略したプロパティにデフォルト値を入れる", () => {
@@ -51,4 +59,35 @@ describe("searchQuery", () => {
     >();
     expectTypeOf(searchQuery).returns.toEqualTypeOf<string>();
   });
+});
+
+test("memberSearch の確認", () => {
+  expect(memberSearch({ name: " A B " })).toStrictEqual({
+    user: { name: "A B", age: 20, role: "member" },
+    query: "q=A%20B&limit=10&sort=new",
+  });
+  expect(memberSearch({ name: "R", age: 0, role: "admin", limit: 0 })).toStrictEqual({
+    user: { name: "R", age: 0, role: "admin" },
+    query: "q=R&limit=0&sort=popular",
+  });
+  expect(() => memberSearch({ name: " " })).toThrow(Error);
+
+  expectTypeOf(memberSearch).toEqualTypeOf<
+    (input: { name: string; age?: number; role?: "admin" | "member"; limit?: number }) => {
+      user: User;
+      query: string;
+    }
+  >();
+});
+
+test("引数の書き方を確かめる", () => {
+  expect(
+    declaration(source, "createUser").params.filter((p) => p.type === "ObjectPattern").length,
+  ).toBeGreaterThanOrEqual(1);
+  expect(
+    declaration(source, "formatAddress").params.filter((p) => p.type === "ObjectPattern").length,
+  ).toBeGreaterThanOrEqual(1);
+  expect(
+    declaration(source, "searchQuery").params.filter((p) => p.type === "ObjectPattern").length,
+  ).toBeGreaterThanOrEqual(1);
 });

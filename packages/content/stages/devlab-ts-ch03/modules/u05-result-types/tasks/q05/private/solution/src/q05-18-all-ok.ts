@@ -9,3 +9,13 @@ export type Result = { ok: true; value: number } | { ok: false; error: string };
 export function allOk(results: readonly Result[]): boolean {
   return results.every((result) => result.ok);
 }
+
+export function batchStatus(results: readonly Result[]): "空" | "完了" | "一部失敗" | "全件失敗" {
+  if (results.length === 0) {
+    return "空";
+  }
+  if (allOk(results)) {
+    return "完了";
+  }
+  return results.some((r) => r.ok) ? "一部失敗" : "全件失敗";
+}

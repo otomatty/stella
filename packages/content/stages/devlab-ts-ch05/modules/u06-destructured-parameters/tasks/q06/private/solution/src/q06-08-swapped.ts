@@ -6,3 +6,10 @@
 export function swapped([a, b]: [number, number]): [number, number] {
   return [b, a];
 }
+
+export function translatedYX(
+  [x, y]: [number, number],
+  [dx, dy]: [number, number],
+): [number, number] {
+  return swapped([x + dx, y + dy]);
+}

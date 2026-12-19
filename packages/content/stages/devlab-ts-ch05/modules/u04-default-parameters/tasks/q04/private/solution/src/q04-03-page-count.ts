@@ -4,5 +4,8 @@
 // 必須の引数と戻り値には型注釈を付けてください。
 
 export function pageCount(total: number, perPage = 10): number {
+  if (!Number.isInteger(perPage) || perPage <= 0) {
+    throw new Error("件数が不正です");
+  }
   return Math.ceil(total / perPage);
 }

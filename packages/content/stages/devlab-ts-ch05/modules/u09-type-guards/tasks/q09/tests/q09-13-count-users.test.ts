@@ -6,3 +6,7 @@ test("問13 countUsers", () => {
   expectTypeOf(countUsers).parameters.toEqualTypeOf<[readonly unknown[]]>();
   expectTypeOf(countUsers).returns.toEqualTypeOf<number>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(countUsers([{ name: "", age: 0 }, { name: "x", age: "10" }, { age: 20 }, null])).toBe(1);
+});

@@ -5,3 +5,7 @@
 export function either(a: boolean, b: boolean): boolean {
   return a || b;
 }
+
+export function isClosed(day: number, holiday: boolean, special: boolean): boolean {
+  return !special && either(day === 0 || day === 6, holiday);
+}

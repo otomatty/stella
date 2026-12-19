@@ -10,3 +10,7 @@ export function timesTable(n: number, upTo = 9): number[] {
   }
   return result;
 }
+
+export function multiples(rows: readonly number[], upTo = 9, min = 1): number[][] {
+  return rows.map((n) => timesTable(n, upTo).filter((v) => v >= min));
+}

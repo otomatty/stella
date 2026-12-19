@@ -98,3 +98,23 @@ export function averageBy(
   }
   return result;
 }
+
+export function gradeReport(
+  students: readonly Student[],
+  selected: (student: Student) => boolean,
+  n: number,
+): {
+  count: { [key: string]: number };
+  mean: { [key: string]: number };
+  top: string[];
+  skipped: number;
+} {
+  const [yes, no] = partition(students, selected);
+  const key = (s: Student): string => String(s.grade);
+  return {
+    count: countBy(yes, key),
+    mean: averageBy(yes, key),
+    top: topN(yes, n).map((x) => x.name),
+    skipped: no.length,
+  };
+}

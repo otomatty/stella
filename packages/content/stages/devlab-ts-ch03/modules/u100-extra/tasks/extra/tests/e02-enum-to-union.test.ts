@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { COLOR_HEX, type Color, isColor, toHex } from "../src/e02-enum-to-union";
+import { COLOR_HEX, type Color, isColor, toHex, palette } from "../src/e02-enum-to-union";
 
 describe("Color", () => {
   test("ユニオン型になっている", () => {
@@ -38,4 +38,16 @@ describe("isColor", () => {
     expectTypeOf(isColor).parameters.toEqualTypeOf<[string]>();
     expectTypeOf(isColor).returns.toEqualTypeOf<boolean>();
   });
+});
+
+test("palette の確認", () => {
+  expect(palette([" Red ", "GREEN", "red"])).toStrictEqual({
+    ok: true,
+    colors: ["#ff0000", "#00ff00"],
+  });
+  expect(palette(["blue", "X", "Y"])).toStrictEqual({ ok: false, index: 1 });
+  expect(palette([])).toStrictEqual({ ok: true, colors: [] });
+  expectTypeOf(palette).toEqualTypeOf<
+    (texts: readonly string[]) => { ok: true; colors: string[] } | { ok: false; index: number }
+  >();
 });

@@ -8,3 +8,7 @@ test("問14 monthName", () => {
   expectTypeOf(monthName).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(monthName).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(() => monthName(0)).toThrow(Error);
+});

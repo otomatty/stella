@@ -8,3 +8,9 @@ test("問4 unlockDoor", () => {
   expectTypeOf(unlockDoor).parameters.toEqualTypeOf<[Door, string]>();
   expectTypeOf(unlockDoor).returns.toEqualTypeOf<Door>();
 });
+
+test("境界と組み合わせ", () => {
+  const d = Object.freeze({ state: "locked", key: "a" } as const);
+  expect(unlockDoor(d, "A")).toStrictEqual(d);
+  expect(unlockDoor(d, "a")).toStrictEqual({ state: "closed" });
+});

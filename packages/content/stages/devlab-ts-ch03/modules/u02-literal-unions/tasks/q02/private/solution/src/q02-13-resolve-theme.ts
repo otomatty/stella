@@ -11,3 +11,11 @@ export function resolveTheme(theme: Theme, osDark: boolean): "light" | "dark" {
   }
   return theme;
 }
+
+export function themeText(text: string, osDark: boolean): "ライト" | "ダーク" | "設定エラー" {
+  const value = text.trim().toLowerCase();
+  if (value !== "light" && value !== "dark" && value !== "system") {
+    return "設定エラー";
+  }
+  return resolveTheme(value, osDark) === "dark" ? "ダーク" : "ライト";
+}

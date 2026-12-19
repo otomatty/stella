@@ -5,3 +5,7 @@
 export function firstOf([first]: readonly string[]): string | undefined {
   return first;
 }
+
+export function firstName([first = "匿名"]: readonly string[]): string {
+  return first.trim();
+}

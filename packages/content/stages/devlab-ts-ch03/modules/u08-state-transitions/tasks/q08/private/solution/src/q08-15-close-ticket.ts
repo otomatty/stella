@@ -15,3 +15,17 @@ export function closeTicket(ticket: Ticket, resolution: string): Ticket {
   }
   return { status: "closed", title: ticket.title, resolution };
 }
+
+export function tryClose(
+  ticket: Ticket,
+  resolution: string,
+): { ok: true; ticket: Ticket } | { ok: false; error: string } {
+  if (ticket.status === "closed") {
+    return { ok: false, error: "完了済み" };
+  }
+  const text = resolution.trim();
+  if (text === "") {
+    return { ok: false, error: "内容なし" };
+  }
+  return { ok: true, ticket: closeTicket(ticket, text) };
+}

@@ -27,3 +27,17 @@ export function nextMonthName(month: number): string {
   }
   return name;
 }
+
+export function nextPeriods(
+  periods: readonly ({ year: number } & { month: number })[],
+): { ok: true; value: string[] } | { ok: false; error: number } {
+  const value: string[] = [];
+  for (const [i, { year, month }] of periods.entries()) {
+    if (month < 1 || month > 12 || !Number.isInteger(month)) {
+      return { ok: false, error: i };
+    }
+    const next = month === 12 ? year + 1 : year;
+    value.push(`${next}年${nextMonthName(month)}`);
+  }
+  return { ok: true, value };
+}

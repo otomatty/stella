@@ -5,3 +5,9 @@
 export function subtotal(line: { price: number; quantity: number }): number {
   return line.price * line.quantity;
 }
+
+export function totalText(line: { price: number; quantity: number }): string {
+  const price = subtotal(line);
+  const total = price + Math.floor(price / 10);
+  return `${total.toLocaleString("ja-JP")}円`;
+}

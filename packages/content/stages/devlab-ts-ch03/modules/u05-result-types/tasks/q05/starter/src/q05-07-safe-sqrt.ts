@@ -2,6 +2,8 @@
 //     例: safeSqrt(9) → { ok: true, value: 3 }
 // 引数と戻り値に型注釈を付ける。
 // 定義済みの Result 型を使う。
+//
+// 復習　問2、問6、01章Q04問8
 
 export type Result = { ok: true; value: number } | { ok: false; error: string };
 

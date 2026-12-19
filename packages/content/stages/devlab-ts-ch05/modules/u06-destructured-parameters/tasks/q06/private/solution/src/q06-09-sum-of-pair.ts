@@ -6,3 +6,7 @@
 export function sumOfPair({ a, b }: { a: number; b: number }): number {
   return a + b;
 }
+
+export function weighted({ a, b }: { a: number; b: number }, scale = 1): number {
+  return sumOfPair({ a, b }) * scale;
+}

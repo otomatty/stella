@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type RouteName, ROUTES, pathOf, protectedPaths } from "../src/e01-satisfies";
+import { type RouteName, ROUTES, pathOf, protectedPaths, routeResult } from "../src/e01-satisfies";
 
 describe("ROUTES", () => {
   test("キー名が型に残る", () => {
@@ -33,4 +33,22 @@ describe("protectedPaths", () => {
   test("戻り値の型", () => {
     expectTypeOf(protectedPaths).returns.toEqualTypeOf<string[]>();
   });
+});
+
+test("routeResult の確認", () => {
+  expect(routeResult(["home", "settings", "admin"], false)).toStrictEqual({
+    ok: false,
+    blocked: "settings",
+  });
+  expect(routeResult(["admin", "home", "admin"], true)).toStrictEqual({
+    ok: true,
+    paths: ["/admin", "/"],
+  });
+  expect(routeResult([], false)).toStrictEqual({ ok: true, paths: [] });
+  expectTypeOf(routeResult).toEqualTypeOf<
+    (
+      names: readonly RouteName[],
+      loggedIn: boolean,
+    ) => { ok: true; paths: string[] } | { ok: false; blocked: RouteName }
+  >();
 });

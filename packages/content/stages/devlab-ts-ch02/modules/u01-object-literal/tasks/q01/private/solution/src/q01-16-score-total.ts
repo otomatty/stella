@@ -5,3 +5,15 @@
 export function scoreTotal(score: { math: number; english: number; science: number }): number {
   return score.math + score.english + score.science;
 }
+
+export function scoreGrade(score: {
+  math: number;
+  english: number;
+  science: number;
+}): "A" | "B" | "C" {
+  const mean = Math.round(scoreTotal(score) / 3);
+  if (mean >= 80) {
+    return "A";
+  }
+  return mean >= 60 ? "B" : "C";
+}

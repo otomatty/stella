@@ -13,3 +13,13 @@ export function totalScore(students: readonly Student[]): number {
   }
   return total;
 }
+
+export function meanOf(
+  students: readonly Student[],
+  accept: (student: Student) => boolean,
+): number | undefined {
+  const selected = students.filter((s) => accept(s));
+  return selected.length === 0
+    ? undefined
+    : Math.round((totalScore(selected) / selected.length) * 10) / 10;
+}

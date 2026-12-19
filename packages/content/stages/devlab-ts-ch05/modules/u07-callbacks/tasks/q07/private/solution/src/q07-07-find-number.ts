@@ -15,3 +15,11 @@ export function findNumber(
   }
   return undefined;
 }
+
+export function firstOr(
+  numbers: readonly number[],
+  predicate: (n: number) => boolean,
+  fallback: number,
+): number {
+  return findNumber(numbers, predicate) ?? fallback;
+}

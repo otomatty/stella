@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { addPrices, multiplyPrice } from "../src/e02-decimal";
+import { addPrices, multiplyPrice, invoice } from "../src/e02-decimal";
 
 describe("addPrices", () => {
   test("誤差なく足す", () => {
@@ -25,4 +25,15 @@ describe("multiplyPrice", () => {
     expectTypeOf(multiplyPrice).parameters.toEqualTypeOf<[number, number]>();
     expectTypeOf(multiplyPrice).returns.toEqualTypeOf<number>();
   });
+});
+
+test("invoice の確認", () => {
+  expect(invoice(" 茶 ", 0.1, 3, 0.2)).toBe("茶 $0.50");
+  expect(invoice("本", 19.99, 3, 0.03)).toBe("本 $60.00");
+  expect(() => invoice(" ", 1, 1, 0)).toThrow(Error);
+  expect(() => invoice("a", 1, 0, 0)).toThrow(Error);
+  expect(() => invoice("a", 1, 1.5, 0)).toThrow(Error);
+  expectTypeOf(invoice).toEqualTypeOf<
+    (item: string, price: number, quantity: number, shipping: number) => string
+  >();
 });

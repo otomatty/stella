@@ -9,3 +9,7 @@ export type Dog = { name: string; age: number; breed: string };
 export function introduce(x: { name: string; age: number }): string {
   return `${x.name}（${x.age}歳）`;
 }
+
+export function adultLabel(x: { name: string; age: number }): string {
+  return `${introduce(x)}・${x.age >= 18 ? "成人" : "未成年"}`;
+}

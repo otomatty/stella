@@ -8,3 +8,9 @@ test("問7 isPng", () => {
   expectTypeOf(isPng).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(isPng).returns.toEqualTypeOf<boolean>();
 });
+
+test("大文字と小文字が混在する拡張子", () => {
+  expect(isPng("A.PnG")).toBe(true);
+  expect(isPng("A.png.bak")).toBe(false);
+  expect(isPng("xpng")).toBe(false);
+});

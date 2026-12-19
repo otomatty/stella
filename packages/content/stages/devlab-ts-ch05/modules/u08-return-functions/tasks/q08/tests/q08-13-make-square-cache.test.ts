@@ -13,3 +13,13 @@ test("問13 makeSquareCache", () => {
     computed: () => number;
   }>();
 });
+
+test("境界と組み合わせ", () => {
+  const a = makeSquareCache();
+  const b = makeSquareCache();
+  expect(a.square(0)).toBe(0);
+  expect(a.square(0)).toBe(0);
+  expect(a.square(-3)).toBe(9);
+  expect(a.computed()).toBe(2);
+  expect(b.computed()).toBe(0);
+});

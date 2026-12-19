@@ -13,3 +13,8 @@ export function totalPrice(items: readonly { price: number }[]): number {
   }
   return total;
 }
+
+export function paidSummary(items: readonly { price: number }[]): [number, number] {
+  const paid = items.filter((i) => i.price > 0);
+  return [paid.length, totalPrice(paid)];
+}

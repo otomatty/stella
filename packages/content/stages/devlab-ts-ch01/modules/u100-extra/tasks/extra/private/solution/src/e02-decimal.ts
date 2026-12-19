@@ -23,3 +23,12 @@ export function addPrices(a: number, b: number): number {
 export function multiplyPrice(price: number, quantity: number): number {
   return (Math.round(price * 100) * quantity) / 100;
 }
+
+export function invoice(item: string, price: number, quantity: number, shipping: number): string {
+  const name = item.trim();
+  if (name === "" || quantity <= 0 || !Number.isInteger(quantity)) {
+    throw new Error("品名か個数が不正です");
+  }
+  const total = addPrices(multiplyPrice(price, quantity), shipping);
+  return `${name} $${total.toFixed(2)}`;
+}

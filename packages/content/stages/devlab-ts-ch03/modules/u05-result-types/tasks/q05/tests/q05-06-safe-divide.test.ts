@@ -7,3 +7,9 @@ test("問6 safeDivide", () => {
   expectTypeOf(safeDivide).parameters.toEqualTypeOf<[number, number]>();
   expectTypeOf(safeDivide).returns.toEqualTypeOf<Result>();
 });
+
+test("分子が0のときも分母を調べる", () => {
+  expect(safeDivide(0, 0)).toStrictEqual({ ok: false, error: "0で割ることはできません" });
+  expect(safeDivide(0, 2)).toStrictEqual({ ok: true, value: 0 });
+  expect(safeDivide(-1, 2)).toStrictEqual({ ok: true, value: -0.5 });
+});

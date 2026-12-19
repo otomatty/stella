@@ -9,3 +9,10 @@ test("問8 isFree", () => {
   expectTypeOf(isFree).parameters.toEqualTypeOf<[{ price: number }]>();
   expectTypeOf(isFree).returns.toEqualTypeOf<boolean>();
 });
+
+test("必要な項目だけでも、ほかの項目があっても受け付ける", () => {
+  const minimal = { price: 0 };
+  const extended = Object.freeze({ ...minimal, note: "追加の情報" });
+  expect(isFree(minimal)).toBe(true);
+  expect(isFree(extended)).toBe(true);
+});

@@ -21,3 +21,8 @@ export function describeMember(name: string, age: number, isLeader: boolean): st
   }
   return `${name}（${age}歳）`;
 }
+
+export function memberReceipt(name: string, age: number, isLeader: boolean, price: number): string {
+  const due = isLeader ? price - 500 : price;
+  return `${describeMember(name, age, isLeader)} / ${formatPrice(due < 0 ? 0 : due, "円")}`;
+}

@@ -9,3 +9,10 @@ test("問5 faceArea", () => {
   expectTypeOf(faceArea).parameters.toEqualTypeOf<[{ width: number; height: number }]>();
   expectTypeOf(faceArea).returns.toEqualTypeOf<number>();
 });
+
+test("必要な項目だけでも、ほかの項目があっても受け付ける", () => {
+  const minimal = { width: 4, height: 2.5 };
+  const extended = Object.freeze({ ...minimal, note: "追加の情報" });
+  expect(faceArea(minimal)).toBe(10);
+  expect(faceArea(extended)).toBe(10);
+});

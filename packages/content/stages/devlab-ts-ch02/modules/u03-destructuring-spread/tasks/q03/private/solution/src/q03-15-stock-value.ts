@@ -8,3 +8,8 @@ export type Item = { id: number; name: string; price: number; stock: number };
 export function stockValue({ price, stock }: Item): number {
   return price * stock;
 }
+
+export function projectedValue(item: Item, change: { price?: number; arrival?: number }): number {
+  const { price = item.price, arrival = 0 } = change;
+  return stockValue({ ...item, price, stock: item.stock + arrival });
+}

@@ -6,4 +6,5 @@
 //   nextLight("yellow") → "red"
 //   nextLight("red") → "green"
 // 条件: 引数も戻り値も、3 つの色のリテラル型を | でつないだ型注釈にする。string とは書かない。
+
 export function nextLight() {}

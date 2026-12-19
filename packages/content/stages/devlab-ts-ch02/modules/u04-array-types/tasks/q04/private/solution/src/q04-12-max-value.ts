@@ -7,3 +7,14 @@ export function maxValue(numbers: readonly number[]): number {
   }
   return Math.max(...numbers);
 }
+
+export function peak(values: readonly number[]): { max: number; count: number } {
+  const max = maxValue(values);
+  let count = 0;
+  for (const value of values) {
+    if (value === max) {
+      count++;
+    }
+  }
+  return { max, count };
+}

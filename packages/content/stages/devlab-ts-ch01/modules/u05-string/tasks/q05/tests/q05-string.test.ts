@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { maskEmail, slugify, truncate } from "../src/q05-string";
+import { maskEmail, slugify, truncate, publicContact } from "../src/q05-string";
 
 describe("slugify", () => {
   test("前後の空白を取り除き、小文字にし、間の空白をハイフンにする", () => {
@@ -50,4 +50,14 @@ describe("maskEmail", () => {
     expectTypeOf(maskEmail).parameters.toEqualTypeOf<[string]>();
     expectTypeOf(maskEmail).returns.toEqualTypeOf<string>();
   });
+});
+
+test("publicContact の確認", () => {
+  expect(publicContact(" Hello   TS ", "a@x", 5)).toBe("hell… / a***@x");
+  expect(publicContact(" A  B ", "xy@lab", 4)).toBe("a-b / x***@lab");
+  expect(() => publicContact(" ", "a@x", 4)).toThrow(Error);
+  expect(() => publicContact("OK", "bad", 2)).toThrow(Error);
+  expectTypeOf(publicContact).toEqualTypeOf<
+    (title: string, email: string, max: number) => string
+  >();
 });

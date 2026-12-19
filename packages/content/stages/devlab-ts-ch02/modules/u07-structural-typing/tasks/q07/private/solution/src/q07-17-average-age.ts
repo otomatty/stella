@@ -16,3 +16,10 @@ export function averageAge(items: readonly { age: number }[]): number {
   }
   return total / items.length;
 }
+
+export function atLeastAverage(
+  items: readonly { name: string; age: number }[],
+): [string, number][] {
+  const mean = averageAge(items);
+  return items.filter((x) => x.age >= mean).map((x) => [x.name, x.age]);
+}

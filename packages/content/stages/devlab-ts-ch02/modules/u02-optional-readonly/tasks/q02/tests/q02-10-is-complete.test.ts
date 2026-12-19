@@ -8,3 +8,9 @@ test("問10 isComplete", () => {
   expectTypeOf(isComplete).parameters.toEqualTypeOf<[{ name?: string; email?: string }]>();
   expectTypeOf(isComplete).returns.toEqualTypeOf<boolean>();
 });
+
+test("空文字と省略を区別する", () => {
+  expect(isComplete({ name: "", email: "" })).toBe(true);
+  expect(isComplete({ email: "a" })).toBe(false);
+  expect(isComplete({ name: "a" })).toBe(false);
+});

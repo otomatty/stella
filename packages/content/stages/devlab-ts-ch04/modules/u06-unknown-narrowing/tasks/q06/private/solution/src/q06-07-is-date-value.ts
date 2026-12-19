@@ -4,3 +4,10 @@
 export function isDateValue(value: unknown): boolean {
   return value instanceof Date;
 }
+
+export function dateKind(value: unknown): "日付" | "無効" | "日付以外" {
+  if (!(value instanceof Date)) {
+    return "日付以外";
+  }
+  return Number.isNaN(value.getTime()) ? "無効" : "日付";
+}

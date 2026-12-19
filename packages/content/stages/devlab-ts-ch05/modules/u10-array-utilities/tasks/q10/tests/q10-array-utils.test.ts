@@ -1,5 +1,13 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type Student, averageBy, countBy, groupBy, partition, topN } from "../src/q10-array-utils";
+import {
+  type Student,
+  averageBy,
+  countBy,
+  groupBy,
+  partition,
+  topN,
+  gradeReport,
+} from "../src/q10-array-utils";
 
 const students = (): Student[] => [
   { name: "山田", grade: 1, score: 80 },
@@ -93,4 +101,57 @@ describe("averageBy", () => {
     expectTypeOf(averageBy).parameters.toEqualTypeOf<[readonly Student[], KeyFn]>();
     expectTypeOf(averageBy).returns.toEqualTypeOf<{ [key: string]: number }>();
   });
+});
+
+test("gradeReport の確認", () => {
+  expect(
+    gradeReport(
+      Object.freeze([
+        { name: "空", grade: 1, score: 60 },
+        { name: "海", grade: 2, score: 90 },
+        { name: "山", grade: 1, score: 90 },
+      ]),
+      (s) => s.score >= 70,
+      1,
+    ),
+  ).toStrictEqual({
+    count: { "1": 1, "2": 1 },
+    mean: { "1": 90, "2": 90 },
+    top: ["海"],
+    skipped: 1,
+  });
+  expect(
+    gradeReport(
+      [
+        { name: "空", grade: 1, score: 60 },
+        { name: "海", grade: 2, score: 90 },
+        { name: "山", grade: 1, score: 90 },
+      ],
+      (s) => s.grade === 1,
+      3,
+    ),
+  ).toStrictEqual({ count: { "1": 2 }, mean: { "1": 75 }, top: ["山", "空"], skipped: 1 });
+  expect(
+    gradeReport(
+      [
+        { name: "空", grade: 1, score: 60 },
+        { name: "海", grade: 2, score: 90 },
+        { name: "山", grade: 1, score: 90 },
+      ],
+      () => false,
+      5,
+    ),
+  ).toStrictEqual({ count: {}, mean: {}, top: [], skipped: 3 });
+  expectTypeOf(gradeReport).toEqualTypeOf<
+    (
+      students: readonly Student[],
+      selected: (student: Student) => boolean,
+      n: number,
+    ) => {
+      count: { [key: string]: number };
+      mean: { [key: string]: number };
+      top: string[];
+      skipped: number;
+    }
+  >();
 });

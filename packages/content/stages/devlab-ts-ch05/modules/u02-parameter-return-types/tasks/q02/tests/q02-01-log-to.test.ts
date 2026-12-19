@@ -9,3 +9,10 @@ test("問1 logTo", () => {
   expectTypeOf(logTo).parameters.toEqualTypeOf<[string[], string]>();
   expectTypeOf(logTo).returns.toBeVoid();
 });
+
+test("既存の行を残して末尾に加える", () => {
+  const lines = ["前"];
+  logTo(lines, "");
+  logTo(lines, "後");
+  expect(lines).toStrictEqual(["前", "", "後"]);
+});

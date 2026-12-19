@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type Size, parseSize, priceOf, upsize } from "../src/q02-literal-union";
+import { type Size, parseSize, priceOf, upsize, drinkTotal } from "../src/q02-literal-union";
 
 test("Size の型", () => {
   expectTypeOf<Size>().toEqualTypeOf<"S" | "M" | "L">();
@@ -49,4 +49,26 @@ describe("upsize", () => {
     expectTypeOf(upsize).parameters.toEqualTypeOf<[Size]>();
     expectTypeOf(upsize).returns.toEqualTypeOf<Size>();
   });
+});
+
+test("drinkTotal の確認", () => {
+  expect(
+    drinkTotal([
+      { size: " s ", count: 2, upgrade: true },
+      { size: "L", count: 1, upgrade: true },
+    ]),
+  ).toBe(1300);
+  expect(
+    drinkTotal([
+      { size: "M", count: 2 },
+      { size: "x", count: 1 },
+    ]),
+  ).toBe("注文エラー");
+  expect(drinkTotal([{ size: "L", count: 0 }])).toBe("注文エラー");
+  expect(drinkTotal([{ size: "S", count: 0.5 }])).toBe("注文エラー");
+  expect(drinkTotal([{ size: "s", count: 1 }])).toBe(300);
+  expect(drinkTotal([])).toBe(0);
+  expectTypeOf(drinkTotal).toEqualTypeOf<
+    (orders: readonly { size: string; count: number; upgrade?: boolean }[]) => number | "注文エラー"
+  >();
 });

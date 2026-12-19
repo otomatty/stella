@@ -6,3 +6,10 @@
 export function padLeft(text: string, width = 5, fill = " "): string {
   return text.padStart(width, fill);
 }
+
+export function align(words: readonly string[], width = 4, fill = "."): string[] {
+  return words
+    .map((w) => w.trim())
+    .filter((w) => w !== "")
+    .map((w) => padLeft(w, width, fill));
+}

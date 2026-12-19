@@ -9,7 +9,8 @@ export function mergeCounts(
   a: { [key: string]: number },
   b: { [key: string]: number },
 ): { [key: string]: number } {
-  const result = { ...a };
+  const zeroes = Object.fromEntries(Object.keys(b).map((key) => [key, 0]));
+  const result: { [key: string]: number } = { ...zeroes, ...a };
   for (const [key, value] of Object.entries(b)) {
     result[key] = (result[key] ?? 0) + value;
   }

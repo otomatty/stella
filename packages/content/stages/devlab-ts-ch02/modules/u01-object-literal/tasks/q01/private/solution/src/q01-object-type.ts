@@ -26,3 +26,20 @@ export function describeBook(book: Book): string {
 export function createBook(title: string, author: string, price: number): Book {
   return { title, author, price };
 }
+
+export function bookOffer(
+  title: string,
+  author: string,
+  price: number,
+  quantity: number,
+  coupon: number,
+): string {
+  const t = title.trim();
+  const a = author.trim();
+  if (t === "" || a === "" || !Number.isInteger(quantity) || quantity <= 0) {
+    throw new Error("入力が不正です");
+  }
+  const book = createBook(t, a, price);
+  const total = Math.max(0, book.price * quantity - coupon);
+  return `${describeBook(book)} × ${quantity}冊 合計${total.toLocaleString("ja-JP")}円`;
+}

@@ -10,3 +10,11 @@ export type Status = (typeof STATUSES)[number];
 export function prevStatus(status: Status): Status {
   return STATUSES[STATUSES.indexOf(status) - 1] ?? status;
 }
+
+export function rewind(status: Status, steps: number): Status {
+  let next = status;
+  for (let i = 0; i < steps; i++) {
+    next = prevStatus(next);
+  }
+  return next;
+}

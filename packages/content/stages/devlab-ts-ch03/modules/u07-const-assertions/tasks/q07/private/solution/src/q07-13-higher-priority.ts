@@ -10,3 +10,13 @@ export type Priority = keyof typeof PRIORITY_POINTS;
 export function higherPriority(a: Priority, b: Priority): Priority {
   return PRIORITY_POINTS[b] > PRIORITY_POINTS[a] ? b : a;
 }
+
+export function highest(items: readonly (Priority | null)[]): Priority | null {
+  let top: Priority | null = null;
+  for (const p of items) {
+    if (p !== null) {
+      top = top === null ? p : higherPriority(top, p);
+    }
+  }
+  return top;
+}

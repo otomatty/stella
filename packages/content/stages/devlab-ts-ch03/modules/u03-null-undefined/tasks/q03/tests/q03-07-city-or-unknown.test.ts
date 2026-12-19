@@ -7,3 +7,7 @@ test("問7 cityOrUnknown", () => {
   expectTypeOf(cityOrUnknown).parameters.toEqualTypeOf<[{ address?: { city: string } }]>();
   expectTypeOf(cityOrUnknown).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(cityOrUnknown({ address: { city: "" } })).toBe("");
+});

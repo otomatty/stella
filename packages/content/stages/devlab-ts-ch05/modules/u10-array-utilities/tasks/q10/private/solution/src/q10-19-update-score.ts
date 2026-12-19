@@ -8,3 +8,16 @@ export type Student = { name: string; grade: number; score: number };
 export function updateScore(students: readonly Student[], name: string, score: number): Student[] {
   return students.map((s) => (s.name === name ? { ...s, score } : s));
 }
+
+export function corrected(
+  students: readonly Student[],
+  { name, score }: { name: string; score: number },
+  log: string[],
+): Student[] {
+  if (score < 0 || score > 100 || !Number.isInteger(score)) {
+    throw new Error("範囲外");
+  }
+  const count = students.filter((s) => s.name === name).length;
+  log.push(count === 0 ? "未登録" : `${name}: ${count}件`);
+  return updateScore(students, name, score);
+}

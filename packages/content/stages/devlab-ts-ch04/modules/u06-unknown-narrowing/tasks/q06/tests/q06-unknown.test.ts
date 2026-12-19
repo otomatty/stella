@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { describeValue, sumNumbers, toNumber } from "../src/q06-unknown";
+import { describeValue, sumNumbers, toNumber, numberReport } from "../src/q06-unknown";
 
 describe("describeValue", () => {
   test("値の種類ごとの説明", () => {
@@ -52,4 +52,19 @@ describe("sumNumbers", () => {
     expectTypeOf(sumNumbers).parameters.toEqualTypeOf<[readonly unknown[]]>();
     expectTypeOf(sumNumbers).returns.toEqualTypeOf<number>();
   });
+});
+
+test("numberReport の確認", () => {
+  expect(numberReport([" 2 ", 0, "", true, null, [5]])).toStrictEqual({
+    total: 2,
+    skipped: ["文字列(0文字)", "真偽値(true)", "null", "配列(要素1個)"],
+  });
+  expect(numberReport([Infinity, NaN, "1.5", -2])).toStrictEqual({
+    total: -0.5,
+    skipped: ["数値(Infinity)", "数値(NaN)"],
+  });
+  expect(numberReport([])).toStrictEqual({ total: 0, skipped: [] });
+  expectTypeOf(numberReport).toEqualTypeOf<
+    (values: readonly unknown[]) => { total: number; skipped: string[] }
+  >();
 });

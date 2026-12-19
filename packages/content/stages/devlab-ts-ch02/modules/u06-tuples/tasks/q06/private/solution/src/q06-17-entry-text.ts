@@ -5,3 +5,14 @@
 export function entryText([name, count]: [string, number]): string {
   return `${name} × ${count}`;
 }
+
+export function orderList(entries: readonly [string, number][]): string {
+  const labels: string[] = [];
+  for (const [name, n] of entries) {
+    const item = name.trim();
+    if (item !== "" && n > 0) {
+      labels.push(entryText([item, n]));
+    }
+  }
+  return labels.join("、");
+}

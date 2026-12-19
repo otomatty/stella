@@ -9,3 +9,9 @@ test("問4 isTeen", () => {
   expectTypeOf(isTeen).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(isTeen).returns.toEqualTypeOf<boolean>();
 });
+
+test("区間の途中と境界から離れた年齢", () => {
+  expect(isTeen(15)).toBe(true);
+  expect(isTeen(0)).toBe(false);
+  expect(isTeen(30)).toBe(false);
+});

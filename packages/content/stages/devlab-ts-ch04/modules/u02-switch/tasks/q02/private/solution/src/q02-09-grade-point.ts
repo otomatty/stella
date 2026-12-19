@@ -16,3 +16,19 @@ export function gradePoint(grade: "A" | "B" | "C" | "D" | "F"): number {
       return 0;
   }
 }
+
+export function gradeFor(score: number): number {
+  if (!Number.isInteger(score) || score < 0 || score > 100) {
+    throw new Error("無効な点数");
+  }
+  if (score >= 90) {
+    return gradePoint("A");
+  }
+  if (score >= 80) {
+    return gradePoint("B");
+  }
+  if (score >= 70) {
+    return gradePoint("C");
+  }
+  return gradePoint(score >= 60 ? "D" : "F");
+}

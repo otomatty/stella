@@ -8,3 +8,9 @@ test("問7 isUser", () => {
   expectTypeOf(isUser).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(isUser).guards.toEqualTypeOf<User>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(isUser({ name: "", age: 0 })).toBe(true);
+  expect(isUser({ name: "a", age: "1" })).toBe(false);
+  expect(isUser({ name: 4, age: 10 })).toBe(false);
+});

@@ -6,3 +6,7 @@
 export function undefinedToNull(value: string | undefined): string | null {
   return value ?? null;
 }
+
+export function phoneValues(list: readonly { phone?: string | null }[]): (string | null)[] {
+  return list.map((row) => undefinedToNull(row.phone?.trim()));
+}

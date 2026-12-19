@@ -8,3 +8,7 @@ export type Limit = number | "無制限";
 export function isWithinLimit(value: number, limit: Limit): boolean {
   return limit === "無制限" || value <= limit;
 }
+
+export function withinCount(values: readonly number[], limit: Limit): number {
+  return values.filter((n) => n >= 0 && isWithinLimit(n, limit)).length;
+}

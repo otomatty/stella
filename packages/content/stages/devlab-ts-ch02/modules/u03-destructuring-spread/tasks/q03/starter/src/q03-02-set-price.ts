@@ -3,6 +3,7 @@
 // 引数と戻り値には型注釈を付けます。
 // 定義済みの Item 型を使います。
 // 元のオブジェクトを変えず、スプレッド構文で新しいオブジェクトを作ります。
+// setPrice は function で宣言し、スプレッド構文を使います。
 
 export type Item = { id: number; name: string; price: number; stock: number };
 

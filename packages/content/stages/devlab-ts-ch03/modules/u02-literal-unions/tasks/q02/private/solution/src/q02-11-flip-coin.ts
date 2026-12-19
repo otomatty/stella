@@ -8,3 +8,13 @@ export type Coin = "表" | "裏";
 export function flipCoin(coin: Coin): Coin {
   return coin === "表" ? "裏" : "表";
 }
+
+export function playCoin(coin: Coin, turns: readonly boolean[]): Coin {
+  let current = coin;
+  for (const turn of turns) {
+    if (turn) {
+      current = flipCoin(current);
+    }
+  }
+  return current;
+}

@@ -49,3 +49,13 @@ export function companyLabel(profile: Profile): string {
 export function findEmail(emails: { [name: string]: string }, name: string): string | null {
   return emails[name] ?? null;
 }
+
+export function profileRows(
+  profiles: readonly Profile[],
+  emails: { [name: string]: string },
+): { label: string; complete: boolean }[] {
+  return profiles.map((p) => ({
+    label: `${p.name} / ${companyLabel(p)} / ${departmentOf(p)}`,
+    complete: bioLength(p) > 0 && findEmail(emails, p.name) !== null,
+  }));
+}

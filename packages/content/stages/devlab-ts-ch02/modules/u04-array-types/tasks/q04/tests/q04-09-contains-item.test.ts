@@ -7,3 +7,8 @@ test("問9 containsItem", () => {
   expectTypeOf(containsItem).parameters.toEqualTypeOf<[readonly string[], string]>();
   expectTypeOf(containsItem).returns.toEqualTypeOf<boolean>();
 });
+
+test("部分一致と完全一致を区別する", () => {
+  expect(containsItem(Object.freeze(["A", "AB"]), "B")).toBe(false);
+  expect(containsItem(["", "AB"], "")).toBe(true);
+});

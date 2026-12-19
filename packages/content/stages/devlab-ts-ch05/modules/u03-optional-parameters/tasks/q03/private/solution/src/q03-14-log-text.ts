@@ -6,3 +6,13 @@
 export function logText(message: string, level?: "info" | "warn"): string {
   return `[${(level ?? "info").toUpperCase()}] ${message}`;
 }
+
+export function writeLog(lines: string[], message: string, level?: "info" | "warn"): void {
+  const text = message.trim();
+  if (text !== "") {
+    const line = logText(text, level);
+    if (lines.at(-1) !== line) {
+      lines.push(line);
+    }
+  }
+}

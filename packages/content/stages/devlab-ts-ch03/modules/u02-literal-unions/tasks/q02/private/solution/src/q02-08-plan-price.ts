@@ -14,3 +14,8 @@ export function planPrice(plan: Plan): number {
   }
   return 5000;
 }
+
+export function planTotal(plan: Plan, months: number): number {
+  const total = planPrice(plan) * months;
+  return months >= 12 ? Math.floor((total * 9) / 10) : total;
+}

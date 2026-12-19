@@ -5,3 +5,11 @@
 export function addressText(address: { city: string; building?: string }): string {
   return address.building === undefined ? address.city : `${address.city} ${address.building}`;
 }
+
+export function deliveryLabel(
+  address: { city: string; building?: string },
+  contact?: string,
+): string {
+  const name = (contact ?? "").trim();
+  return `${name === "" ? "ご担当者" : name}宛 ${addressText(address)}`;
+}

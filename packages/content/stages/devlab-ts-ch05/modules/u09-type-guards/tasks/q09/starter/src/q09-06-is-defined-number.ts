@@ -9,5 +9,7 @@
 //   - 戻り値の型は型述語（value is …）にする
 //   - 引数に型注釈を付ける
 //   - any は使わない
+//
+// 復習　問2、問5、03章Q03問16
 
 export function isDefinedNumber() {}

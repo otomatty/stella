@@ -8,3 +8,8 @@ test("問3 shapePerimeter", () => {
   expectTypeOf(shapePerimeter).parameters.toEqualTypeOf<[Shape]>();
   expectTypeOf(shapePerimeter).returns.toEqualTypeOf<number>();
 });
+
+test("小数の長さも丸めない", () => {
+  expect(shapePerimeter({ kind: "rect", width: 1.5, height: 4 })).toBe(11);
+  expect(shapePerimeter({ kind: "circle", radius: 0.5 })).toBeCloseTo(3.141592653589793);
+});

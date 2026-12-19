@@ -6,3 +6,9 @@ export function extension(fileName: string): string {
   const dot = fileName.lastIndexOf(".");
   return dot === -1 ? "" : fileName.slice(dot + 1);
 }
+
+export function isPreview(fileName: string): boolean {
+  const file = fileName.trim();
+  const ext = extension(file).toLowerCase();
+  return file.lastIndexOf(".") > 0 && (ext === "png" || ext === "jpg");
+}

@@ -6,6 +6,14 @@
 //   secondsToClock(59) → "00:00:59"
 //   secondsToClock(36000) → "10:00:00"
 // 条件: 時・分・秒はそれぞれ const の変数に入れ、書き換えずに使う。
+// 経過時間も確かめます。同じファイルの末尾に、次の関数も書いてください。
+// export function elapsedClock(start: number, end: number): string { }
+// start と end は午前0時からの秒数です（0〜86399）。同じ時刻なら経過時間は0秒、
+// end の方が小さければ翌日です。経過秒数を求め、先ほど書いた secondsToClock で表示します。
+// 例　elapsedClock(86370, 45) → "00:01:15"
+//
+// 復習　問3、問11、問15
+
 export function secondsToClock(seconds: number): string {
   // ここに書く
 }

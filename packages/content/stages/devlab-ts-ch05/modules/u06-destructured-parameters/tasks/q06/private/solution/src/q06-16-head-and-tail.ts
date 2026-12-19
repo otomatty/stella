@@ -8,3 +8,16 @@ export function headAndTail([head, ...tail]: readonly number[]): {
 } {
   return { head, tail };
 }
+
+export function sumTails(...rows: (readonly number[])[]): number[] {
+  const sums: number[] = [];
+  for (const row of rows) {
+    const { tail } = headAndTail(row);
+    let sum = 0;
+    for (const n of tail) {
+      sum += n;
+    }
+    sums.push(sum);
+  }
+  return sums;
+}

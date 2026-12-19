@@ -52,3 +52,25 @@ export function searchQuery({
 }): string {
   return `q=${encodeURIComponent(keyword)}&limit=${limit}&sort=${sort}`;
 }
+
+export function memberSearch({
+  name,
+  age = 20,
+  role = "member",
+  limit = 10,
+}: {
+  name: string;
+  age?: number;
+  role?: "admin" | "member";
+  limit?: number;
+}): { user: User; query: string } {
+  const key = name.trim();
+  if (key === "") {
+    throw new Error("名前が必要です");
+  }
+  const user = createUser({ name: key, age, role });
+  return {
+    user,
+    query: searchQuery({ keyword: user.name, limit, sort: role === "admin" ? "popular" : "new" }),
+  };
+}

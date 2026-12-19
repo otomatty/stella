@@ -14,3 +14,16 @@ export function metersPer(unit: "mm" | "cm" | "m" | "km"): number {
       return 1000;
   }
 }
+
+export function routeMeters(
+  parts: readonly { amount: number; unit: "mm" | "cm" | "m" | "km" }[],
+): number {
+  let total = 0;
+  for (const p of parts) {
+    if (p.amount < 0) {
+      throw new Error("負の距離");
+    }
+    total += p.amount * metersPer(p.unit);
+  }
+  return total;
+}

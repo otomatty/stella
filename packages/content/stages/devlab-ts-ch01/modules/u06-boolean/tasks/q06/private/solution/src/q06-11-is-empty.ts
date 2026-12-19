@@ -5,3 +5,7 @@
 export function isEmpty(text: string): boolean {
   return text.length === 0;
 }
+
+export function hasBothNames(first: string, last: string): boolean {
+  return !isEmpty(first.trim()) && !isEmpty(last.trim());
+}

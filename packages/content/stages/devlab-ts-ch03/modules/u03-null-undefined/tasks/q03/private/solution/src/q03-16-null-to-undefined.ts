@@ -6,3 +6,11 @@
 export function nullToUndefined(value: string | null): string | undefined {
   return value ?? undefined;
 }
+
+export function preferredEmail(record: {
+  primary: string | null;
+  backup?: string;
+}): string | undefined {
+  const value = nullToUndefined(record.primary) ?? record.backup;
+  return value?.trim();
+}

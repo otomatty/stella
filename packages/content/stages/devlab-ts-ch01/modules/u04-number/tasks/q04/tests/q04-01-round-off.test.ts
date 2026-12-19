@@ -7,3 +7,9 @@ test("問1 roundOff", () => {
   expectTypeOf(roundOff).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(roundOff).returns.toEqualTypeOf<number>();
 });
+
+test("小数が0.5をまたぐとき", () => {
+  expect(roundOff(0.49)).toBe(0);
+  expect(roundOff(0.5)).toBe(1);
+  expect(roundOff(-1.2)).toBe(-1);
+});

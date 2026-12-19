@@ -11,5 +11,7 @@
 //   - 引数に型注釈を付ける
 //   - 配列かどうかの判定には Array.isArray を使う
 //   - any は使わない
+//
+// 復習　問1、問2、04章Q06問14
 
 export function isStringArray() {}

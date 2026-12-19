@@ -75,3 +75,11 @@ export function calculate(a: number, operator: "+" | "-" | "*" | "/", b: number)
       return a / b;
   }
 }
+
+export function dailyBudget(year: number, month: number, firstDay: number, total: number): string {
+  const days = daysInMonth(year, month);
+  weekdayName(firstDay);
+  const day = weekdayName((firstDay + days - 1) % 7);
+  const cost = Math.floor(calculate(total, "/", days));
+  return `${days}日（${day}）まで・1日${cost}円`;
+}

@@ -5,4 +5,5 @@
 //   subtract(5, 3) → 2
 //   subtract(0, 7) → -7
 // 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (number, number)、戻り値の型は number になる。
+
 export function subtract() {}

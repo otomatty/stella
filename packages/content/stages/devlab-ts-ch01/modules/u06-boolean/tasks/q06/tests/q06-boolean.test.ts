@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { canEnter, hasText, isLeapYear } from "../src/q06-boolean";
+import { canEnter, hasText, isLeapYear, canVisitFebruary } from "../src/q06-boolean";
 
 describe("isLeapYear", () => {
   test("4で割り切れる年はうるう年", () => {
@@ -58,4 +58,25 @@ describe("canEnter", () => {
     expectTypeOf(canEnter).parameters.toEqualTypeOf<[number, boolean, boolean]>();
     expectTypeOf(canEnter).returns.toEqualTypeOf<boolean>();
   });
+});
+
+test("canVisitFebruary の確認", () => {
+  expect(canVisitFebruary("A", 2000, 29, 12, true, false)).toBe(true);
+  expect(canVisitFebruary("A", 1900, 29, 12, true, false)).toBe(false);
+  expect(canVisitFebruary("B", 2023, 28, 10, false, true)).toBe(true);
+  expect(canVisitFebruary(" ", 2024, 29, 20, true, true)).toBe(false);
+  expect(canVisitFebruary("B", 2024, 30, 10, false, true)).toBe(false);
+  expect(canVisitFebruary("C", 2023, 28, 11, true, false)).toBe(false);
+  expect(canVisitFebruary("C", 2024, 0, 12, true, false)).toBe(false);
+  expect(canVisitFebruary("C", 0, 28, 12, true, false)).toBe(false);
+  expectTypeOf(canVisitFebruary).toEqualTypeOf<
+    (
+      name: string,
+      year: number,
+      day: number,
+      age: number,
+      ticket: boolean,
+      staff: boolean,
+    ) => boolean
+  >();
 });

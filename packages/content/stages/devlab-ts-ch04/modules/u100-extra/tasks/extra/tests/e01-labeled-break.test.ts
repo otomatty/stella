@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { findInGrid, findPair } from "../src/e01-labeled-break";
+import { findInGrid, findPair, firstPairRow } from "../src/e01-labeled-break";
 
 describe("findPair", () => {
   test("足すと target になる最初の組を返す", () => {
@@ -40,4 +40,13 @@ describe("findInGrid", () => {
     expectTypeOf(findInGrid).parameters.toEqualTypeOf<[readonly (readonly number[])[], number]>();
     expectTypeOf(findInGrid).returns.toEqualTypeOf<[number, number] | undefined>();
   });
+});
+
+test("firstPairRow の確認", () => {
+  expect(firstPairRow([[1], [2, 2, 2], [1, 3]], 4)).toStrictEqual([1, 0, 1]);
+  expect(firstPairRow([[1], [3]], 4)).toBeUndefined();
+  expect(firstPairRow([], 0)).toBeUndefined();
+  expectTypeOf(firstPairRow).toEqualTypeOf<
+    (grid: readonly (readonly number[])[], target: number) => [number, number, number] | undefined
+  >();
 });

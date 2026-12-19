@@ -12,3 +12,8 @@ export function colorHex(color: "red" | "green" | "blue"): string {
       return "#0000ff";
   }
 }
+
+export function colorBadge(color: "red" | "green" | "blue", selected: boolean): string {
+  const hex = colorHex(color).toUpperCase();
+  return selected ? `✓${hex}` : hex;
+}

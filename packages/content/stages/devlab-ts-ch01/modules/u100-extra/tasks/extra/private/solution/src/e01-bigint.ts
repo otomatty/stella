@@ -20,3 +20,10 @@ export function factorial(n: bigint): bigint {
   }
   return result;
 }
+
+export function permutations(n: bigint, r: bigint): bigint {
+  if (r < 0n || r > n) {
+    throw new Error("個数が不正です");
+  }
+  return factorial(n) / factorial(n - r);
+}

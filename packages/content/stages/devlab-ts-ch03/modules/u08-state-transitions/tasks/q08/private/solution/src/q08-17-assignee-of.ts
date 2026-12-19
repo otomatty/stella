@@ -11,3 +11,21 @@ export type Ticket =
 export function assigneeOf(ticket: Ticket): string | undefined {
   return ticket.status === "assigned" ? ticket.assignee : undefined;
 }
+
+export function workload(tickets: readonly Ticket[]): {
+  waiting: number;
+  byPerson: { [name: string]: number };
+} {
+  let waiting = 0;
+  const byPerson: { [key: string]: number } = {};
+  for (const t of tickets) {
+    if (t.status === "open") {
+      waiting++;
+    }
+    const who = assigneeOf(t);
+    if (who !== undefined) {
+      byPerson[who] = (byPerson[who] ?? 0) + 1;
+    }
+  }
+  return { waiting, byPerson };
+}

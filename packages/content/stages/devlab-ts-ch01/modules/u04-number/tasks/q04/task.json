@@ -39,83 +39,137 @@
     },
     {
       "id": "q04-06-is-multiple-of",
-      "title": "n が base の倍数なら true を返す",
-      "after": "4-1-1"
+      "title": "倍数を判定し、余りに応じて箱の数を求める",
+      "after": "4-1-1",
+      "refs": [
+        "2-1-4"
+      ]
     },
     {
       "id": "q04-07-cube",
-      "title": "3乗した数を返す",
-      "after": "4-1-2"
+      "title": "立方体の体積から水を注ぐ回数を求める",
+      "after": "4-1-2",
+      "refs": [
+        "1-2-7"
+      ]
     },
     {
       "id": "q04-08-square-root",
       "title": "平方根を返す",
-      "after": "4-1-4"
+      "after": "4-1-4",
+      "refs": [
+        "3-1-3"
+      ]
     },
     {
       "id": "q04-09-clamp",
       "title": "value を min 以上 max 以下に収める",
-      "after": "4-1-5"
+      "after": "4-1-5",
+      "refs": [
+        "2-1-7"
+      ]
     },
     {
       "id": "q04-10-to-fixed1",
       "title": "小数第1位までの文字列にする",
-      "after": "4-1-5"
+      "after": "4-1-5",
+      "refs": [
+        "2-1-4"
+      ]
     },
     {
       "id": "q04-11-parse-int-or-zero",
       "title": "文字列の先頭の整数を取り出す",
-      "after": "4-1-6"
+      "after": "4-1-6",
+      "refs": [
+        "2-1-4"
+      ]
     },
     {
       "id": "q04-12-is-finite-number",
       "title": "NaN でも Infinity でもない数なら true を返す",
-      "after": "4-1-7"
+      "after": "4-1-7",
+      "refs": [
+        "3-1-5"
+      ]
     },
     {
       "id": "q04-13-percent-of",
       "title": "part が total の何パーセントかを、整数に四捨五入して返す",
-      "after": "4-1-7"
+      "after": "4-1-7",
+      "refs": [
+        "3-1-5"
+      ]
     },
     {
       "id": "q04-14-average2",
       "title": "2つの数の平均を返す",
-      "after": "4-1-7"
+      "after": "4-1-7",
+      "refs": [
+        "1-1-14",
+        "2-1-7"
+      ]
     },
     {
-      "id": "q04-15-minutes-to-seconds",
-      "title": "分を秒に変える",
-      "after": "4-1-7"
+      "id": "q04-15-parse-duration",
+      "title": "分と秒を読み取り合計秒数に直す",
+      "after": "4-1-7",
+      "refs": [
+        "1-1-13",
+        "2-1-7"
+      ]
     },
     {
-      "id": "q04-16-km-to-meters",
-      "title": "km を m に変える",
-      "after": "4-1-7"
+      "id": "q04-16-speed-kmh",
+      "title": "距離と走行時間から時速を求める",
+      "after": "4-1-7",
+      "refs": [
+        "3-1-5"
+      ]
     },
     {
       "id": "q04-17-hypotenuse",
-      "title": "直角三角形の2辺から、斜辺の長さを返す",
-      "after": "4-1-8"
+      "title": "2点の距離を求めて歩数に換算する",
+      "after": "4-1-8",
+      "refs": [
+        "1-1-10",
+        "2-1-2"
+      ]
     },
     {
-      "id": "q04-18-digit-count",
-      "title": "0以上の整数の桁数を返す",
-      "after": "4-1-8"
+      "id": "q04-18-lap-time",
+      "title": "秒数を分と秒に分け、桁をそろえる",
+      "after": "4-1-8",
+      "refs": [
+        "1-3-2",
+        "2-1-7"
+      ]
     },
     {
       "id": "q04-19-round-to2",
       "title": "小数第2位までに四捨五入する",
-      "after": "4-1-8"
+      "after": "4-1-8",
+      "refs": [
+        "1-1-14",
+        "2-1-4"
+      ]
     },
     {
       "id": "q04-20-fahrenheit-to-celsius",
-      "title": "華氏を摂氏に変え、小数第1位までに四捨五入する",
-      "after": "4-1-8"
+      "title": "華氏を摂氏に変換し、基準値と比較して表示する",
+      "after": "4-1-8",
+      "refs": [
+        "2-1-4",
+        "3-1-4"
+      ]
     },
     {
       "id": "q04-number",
       "title": "number型（応用問題）",
-      "after": "4-1-9"
+      "after": "4-1-9",
+      "refs": [
+        "2-1-7"
+      ]
     }
   ],
   "submit": {
@@ -125,7 +179,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-values-types-variables-number"
   ],

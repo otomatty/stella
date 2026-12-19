@@ -36,3 +36,15 @@ export function totalArea(sizes: readonly Size[]): number {
 export function isLandscape(size: Size): boolean {
   return size.width > size.height;
 }
+
+export function landscapeReport(
+  sizes: readonly Size[],
+  options: { max?: number },
+): { area: number; indices: number[] } {
+  const candidates = sizes
+    .map((size, index) => ({ size, index }))
+    .filter((x) => isLandscape(x.size));
+  const sorted = candidates.sort((a, b) => area(b.size) - area(a.size));
+  const picked = sorted.slice(0, options.max ?? sorted.length);
+  return { area: totalArea(picked.map((x) => x.size)), indices: picked.map((x) => x.index) };
+}

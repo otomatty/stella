@@ -15,3 +15,10 @@ export function sumOk(results: readonly Result[]): number {
   }
   return total;
 }
+
+export function averageOk(results: readonly Result[]): Result {
+  const count = results.filter((r) => r.ok).length;
+  return count === 0
+    ? { ok: false, error: "成功なし" }
+    : { ok: true, value: sumOk(results) / count };
+}

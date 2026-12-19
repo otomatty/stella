@@ -5,3 +5,7 @@
 export function moveX(x: number, direction: "left" | "right"): number {
   return direction === "left" ? x - 1 : x + 1;
 }
+
+export function moveOnLine(x: number, direction: "left" | "right", max: number): number {
+  return Math.max(0, Math.min(max, moveX(x, direction)));
+}

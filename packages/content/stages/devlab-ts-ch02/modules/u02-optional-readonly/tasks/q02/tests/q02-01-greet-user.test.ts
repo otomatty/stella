@@ -7,3 +7,8 @@ test("問1 greetUser", () => {
   expectTypeOf(greetUser).parameters.toEqualTypeOf<[{ name: string; nickname?: string }]>();
   expectTypeOf(greetUser).returns.toEqualTypeOf<string>();
 });
+
+test("空文字の愛称は省略と区別する", () => {
+  expect(greetUser({ name: "春", nickname: "" })).toBe("こんにちは、さん");
+  expect(greetUser(Object.freeze({ name: "春" }))).toBe("こんにちは、春さん");
+});

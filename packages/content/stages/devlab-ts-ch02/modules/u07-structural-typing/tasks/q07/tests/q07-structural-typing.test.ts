@@ -7,6 +7,7 @@ import {
   area,
   isLandscape,
   totalArea,
+  landscapeReport,
 } from "../src/q07-structural-typing";
 
 const rect: Rect = { width: 3, height: 4 };
@@ -53,4 +54,31 @@ describe("isLandscape", () => {
     expectTypeOf(isLandscape).parameters.toEqualTypeOf<[Size]>();
     expectTypeOf(isLandscape).returns.toEqualTypeOf<boolean>();
   });
+});
+
+test("landscapeReport の確認", () => {
+  expect(
+    landscapeReport(
+      [
+        { width: 4, height: 2 },
+        { width: 3, height: 3 },
+        { width: 8, height: 1 },
+        { width: 6, height: 2 },
+      ],
+      { max: 2 },
+    ),
+  ).toStrictEqual({ area: 20, indices: [3, 0] });
+  expect(landscapeReport([], {})).toStrictEqual({ area: 0, indices: [] });
+  expect(landscapeReport([{ width: 4, height: 1 }], { max: 0 })).toStrictEqual({
+    area: 0,
+    indices: [],
+  });
+  expectTypeOf(landscapeReport).toEqualTypeOf<
+    (sizes: readonly Size[], options: { max?: number }) => { area: number; indices: number[] }
+  >();
+  const rows = Object.freeze([
+    { url: "a", width: 3, height: 1 },
+    { text: "b", width: 4, height: 2 },
+  ]);
+  expect(landscapeReport(rows, {})).toStrictEqual({ area: 11, indices: [1, 0] });
 });

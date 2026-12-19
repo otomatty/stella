@@ -9,3 +9,10 @@ test("問1 nameOf", () => {
   expectTypeOf(nameOf).parameters.toEqualTypeOf<[{ name: string }]>();
   expectTypeOf(nameOf).returns.toEqualTypeOf<string>();
 });
+
+test("必要な項目だけでも、ほかの項目があっても受け付ける", () => {
+  const minimal = { name: "木" };
+  const extended = Object.freeze({ ...minimal, note: "追加の情報" });
+  expect(nameOf(minimal)).toBe("木");
+  expect(nameOf(extended)).toBe("木");
+});

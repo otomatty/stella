@@ -11,3 +11,7 @@ export function answerText(reply: Reply): string {
   }
   return reply ? "はい" : "いいえ";
 }
+
+export function yesCount(replies: readonly Reply[]): number {
+  return replies.filter((reply) => answerText(reply) === "はい").length;
+}

@@ -9,3 +9,14 @@ export function pushUnique(items: string[], item: string): boolean {
   items.push(item);
   return true;
 }
+
+export function appendNames(target: string[], names: readonly string[]): number {
+  let added = 0;
+  for (const name of names) {
+    const label = name.trim();
+    if (label !== "" && pushUnique(target, label)) {
+      added++;
+    }
+  }
+  return added;
+}

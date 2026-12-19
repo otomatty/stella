@@ -7,3 +7,7 @@ test("問4 lastItem", () => {
   expectTypeOf(lastItem).parameters.toEqualTypeOf<[readonly string[]]>();
   expectTypeOf(lastItem).returns.toEqualTypeOf<string | undefined>();
 });
+
+test("末尾が空文字でも残す", () => {
+  expect(lastItem(Object.freeze(["a", ""]))).toBe("");
+});

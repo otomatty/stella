@@ -5,3 +5,18 @@
 export function sameIgnoringCase(a: string, b: string): boolean {
   return a.toLowerCase() === b.toLowerCase();
 }
+
+export function emailForDomain(address: string, domain: string): string | undefined {
+  const s = address.trim();
+  const at = s.indexOf("@");
+  const host = s.slice(at + 1);
+  if (
+    at <= 0 ||
+    at !== s.lastIndexOf("@") ||
+    host === "" ||
+    !sameIgnoringCase(host, domain.trim())
+  ) {
+    return undefined;
+  }
+  return `${s.slice(0, 1)}***@${host.toLowerCase()}`;
+}

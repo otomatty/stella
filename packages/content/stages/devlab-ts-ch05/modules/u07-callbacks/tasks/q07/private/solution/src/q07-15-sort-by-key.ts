@@ -7,3 +7,12 @@
 export function sortByKey(words: readonly string[], key: (w: string) => number): string[] {
   return [...words].sort((a, b) => key(a) - key(b));
 }
+
+export function ranked(
+  words: readonly string[],
+  key: (word: string) => number,
+  limit?: number,
+): string[] {
+  const ordered = sortByKey(words, (w) => -key(w));
+  return ordered.slice(0, limit ?? ordered.length);
+}

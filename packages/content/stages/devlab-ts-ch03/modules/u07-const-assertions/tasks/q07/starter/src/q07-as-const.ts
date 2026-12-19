@@ -14,6 +14,17 @@
 //
 // 4. labelOf(status) を書いてください。STATUS_LABELS からステータスの表示名を返す
 //    戻り値には型注釈を書かない（as const のおかげで、どんな型に推論されるかを確かめること）
+//
+// 追加する関数も同じファイルから export します。
+// advance(rows: readonly ({ id: number } & { status: Status; locked?: boolean })[]): { labels: string[];
+//   newlyDone: number[] }
+// ロックされた行だけはそのまま、それ以外は nextStatus で1段階進めます。
+// labelOf を使って全行を「#番号 表示名」に変換し、今回初めて完了した id だけを別に並べます。
+// 元の配列は変えません。
+// 例　advance([{id:1,status:"todo"},{id:2,status:"doing"},{id:3,status:"done"}]) →
+//   {labels:["#1 作業中","#2 完了","#3 完了"],newlyDone:[2]}
+//
+// 復習　問11、問16、問20、03章Q02問17、03章Q04問16、03章Q05問12、03章Q06問15
 
 export const STATUSES = ["todo", "doing", "done"];
 export type Status = (typeof STATUSES)[number];

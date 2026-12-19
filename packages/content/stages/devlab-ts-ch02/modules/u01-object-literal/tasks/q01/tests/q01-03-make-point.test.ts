@@ -6,3 +6,8 @@ test("問3 makePoint", () => {
   expectTypeOf(makePoint).parameters.toEqualTypeOf<[number, number]>();
   expectTypeOf(makePoint).returns.toEqualTypeOf<{ x: number; y: number }>();
 });
+
+test("xとyの順を保つ", () => {
+  expect(makePoint(-1, 0)).toStrictEqual({ x: -1, y: 0 });
+  expect(makePoint(2.5, -5)).toStrictEqual({ x: 2.5, y: -5 });
+});

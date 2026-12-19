@@ -5,3 +5,14 @@
 export function labelOf(item: { id: number; label?: string }): string {
   return item.label ?? `#${item.id}`;
 }
+
+export function renameItem(
+  item: { readonly id: number; label?: string },
+  change: { label?: string },
+): { readonly id: number; label?: string } {
+  if (change.label === undefined) {
+    return item.label === undefined ? { id: item.id } : { id: item.id, label: item.label };
+  }
+  const label = change.label.trim();
+  return label === "" ? { id: item.id } : { id: item.id, label };
+}

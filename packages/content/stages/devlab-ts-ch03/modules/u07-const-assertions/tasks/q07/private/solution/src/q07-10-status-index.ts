@@ -10,3 +10,7 @@ export type Status = (typeof STATUSES)[number];
 export function statusIndex(status: Status): number {
   return STATUSES.indexOf(status);
 }
+
+export function byStatus(items: readonly Status[]): [number, Status][] {
+  return items.map((s): [number, Status] => [statusIndex(s), s]).sort((a, b) => a[0] - b[0]);
+}

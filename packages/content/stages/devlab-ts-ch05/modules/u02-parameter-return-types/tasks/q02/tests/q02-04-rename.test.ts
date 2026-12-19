@@ -8,3 +8,11 @@ test("問4 rename", () => {
   expectTypeOf(rename).parameters.toEqualTypeOf<[{ name: string }, string]>();
   expectTypeOf(rename).returns.toBeVoid();
 });
+
+test("同じ人を続けて変更しても他の項目は残す", () => {
+  const user = { name: "A", id: 7 };
+  rename(user, "");
+  expect(user).toStrictEqual({ name: "", id: 7 });
+  rename(user, "B");
+  expect(user.name).toBe("B");
+});

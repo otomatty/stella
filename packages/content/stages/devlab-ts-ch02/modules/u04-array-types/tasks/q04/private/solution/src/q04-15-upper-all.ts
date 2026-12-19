@@ -5,3 +5,8 @@
 export function upperAll(words: readonly string[]): string[] {
   return words.map((w) => w.toUpperCase());
 }
+
+export function teamLabels(users: readonly { name: string; alias?: string }[]): string[] {
+  const names = users.map((u) => (u.alias ?? u.name).trim());
+  return upperAll(names.filter((name) => name !== ""));
+}

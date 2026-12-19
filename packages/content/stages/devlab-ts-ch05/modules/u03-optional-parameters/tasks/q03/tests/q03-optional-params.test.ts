@@ -1,5 +1,7 @@
+import source from "../src/q03-optional-params.ts?raw";
+import { declaration, nodes } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { createTag, formatName, greet } from "../src/q03-optional-params";
+import { createTag, formatName, greet, visitorLine } from "../src/q03-optional-params";
 
 describe("greet", () => {
   test("title の有無で呼び方を変える", () => {
@@ -36,4 +38,31 @@ describe("createTag", () => {
     expectTypeOf(createTag).parameters.toEqualTypeOf<[string, string?]>();
     expectTypeOf(createTag).returns.toEqualTypeOf<{ name: string; color: string }>();
   });
+});
+
+test("visitorLine の確認", () => {
+  expect(visitorLine("山田")).toBe("山田さん、こんにちは [gray]");
+  expect(visitorLine("合田", "空", undefined, "様", "blue")).toBe("合田 空様、こんにちは [blue]");
+  expect(visitorLine("A", undefined, "B", "", "")).toBe("A B、こんにちは []");
+  expectTypeOf(visitorLine).toEqualTypeOf<
+    (last: string, first?: string, middle?: string, title?: string, color?: string) => string
+  >();
+});
+
+test("引数の書き方を確かめる", () => {
+  expect(
+    declaration(source, "greet").params.filter((p) =>
+      nodes(p, "Identifier").some((id) => Object.is(id, p) && id.optional === true),
+    ).length,
+  ).toBe(1);
+  expect(
+    declaration(source, "formatName").params.filter((p) =>
+      nodes(p, "Identifier").some((id) => Object.is(id, p) && id.optional === true),
+    ).length,
+  ).toBe(2);
+  expect(
+    declaration(source, "createTag").params.filter((p) =>
+      nodes(p, "Identifier").some((id) => Object.is(id, p) && id.optional === true),
+    ).length,
+  ).toBe(1);
 });

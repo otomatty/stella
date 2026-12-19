@@ -8,3 +8,10 @@ test("問4 dropLast", () => {
   expectTypeOf(dropLast).parameters.toEqualTypeOf<[readonly string[]]>();
   expectTypeOf(dropLast).returns.toEqualTypeOf<string[]>();
 });
+
+test("重複や順番を保ち、別の配列を返す", () => {
+  const original = Object.freeze(["b", "a", "a"]);
+  const answer = dropLast(original);
+  expect(answer).not.toBe(original);
+  expect(answer).toStrictEqual(["b", "a"]);
+});

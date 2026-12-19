@@ -1,3 +1,5 @@
+import source from "../src/q03-type-inference.ts?raw";
+import { declaration, nodes } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
 import { bmiReport, calcBmi } from "../src/q03-type-inference";
 
@@ -33,4 +35,18 @@ describe("bmiReport", () => {
     expectTypeOf(bmiReport).parameters.toEqualTypeOf<[number, number]>();
     expectTypeOf(bmiReport).returns.toEqualTypeOf<string>();
   });
+});
+
+test("小数第1位まで丸めた値で境界を判定する", () => {
+  expect(bmiReport(200, 99.96)).toBe("BMI 25.0（肥満）");
+});
+
+test("関数の戻り値と中間の変数は推論に任せる", () => {
+  for (const name of ["calcBmi", "bmiReport"]) {
+    const fn = declaration(source, name);
+    expect(fn.returnType, name).toBeFalsy();
+    for (const variable of nodes(fn.body, "VariableDeclarator")) {
+      expect(nodes(variable.id, "TSTypeAnnotation"), name).toHaveLength(0);
+    }
+  }
 });

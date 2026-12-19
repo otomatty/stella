@@ -41,3 +41,11 @@ export function maskEmail(email: string): string {
   }
   return `${email.slice(0, 1)}***${email.slice(at)}`;
 }
+
+export function publicContact(title: string, email: string, max: number): string {
+  const slug = slugify(title);
+  if (slug === "") {
+    throw new Error("見出しが空です");
+  }
+  return `${truncate(slug, max)} / ${maskEmail(email)}`;
+}

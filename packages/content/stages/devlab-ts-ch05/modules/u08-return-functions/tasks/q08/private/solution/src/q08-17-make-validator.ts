@@ -5,3 +5,20 @@
 export function makeValidator(min: number, max: number): (n: number) => boolean {
   return (n) => n >= min && n <= max;
 }
+
+export function rangeStats(
+  min: number,
+  max: number,
+): (n: number) => { inside: number; outside: number } {
+  const valid = makeValidator(min, max);
+  let inside = 0;
+  let outside = 0;
+  return (n) => {
+    if (valid(n)) {
+      inside++;
+    } else {
+      outside++;
+    }
+    return { inside, outside };
+  };
+}

@@ -1,3 +1,5 @@
+import source from "../src/q08-remove-any.ts?raw";
+import { declaration, nodes } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
 import { average, report, toGrade } from "../src/q08-remove-any";
 
@@ -44,4 +46,31 @@ describe("report", () => {
     // @ts-expect-error 名前に数値は渡せない
     expectTypeOf(report).toBeCallableWith(1, [80]);
   });
+});
+
+test("得点と名前を検査し、丸める前の平均で評価する", () => {
+  expectTypeOf(toGrade).returns.toEqualTypeOf<"A" | "B" | "C">();
+  expect(report(" 上野 ", [79, 80])).toBe("上野さんの平均点は79.5点（B）");
+  expect(report("田中", [80, 80, 79])).toBe("田中さんの平均点は79.7点（B）");
+  expect(report("上野", [0, 100])).toBe("上野さんの平均点は50.0点（C）");
+  expect(() => average([101, 0])).toThrow(Error);
+  expect(() => average([100, -1])).toThrow(Error);
+  expect(() => average([NaN])).toThrow(Error);
+  expect(() => report("  ", [70])).toThrow(Error);
+  expect(() => report("上野", [])).toThrow(Error);
+});
+
+test("引数と戻り値を明示する", () => {
+  for (const name of ["average", "toGrade", "report"]) {
+    const fn = declaration(source, name);
+    expect(fn.returnType, name).toBeTruthy();
+    expect(
+      fn.params.every(
+        (p) =>
+          p.type === "Identifier" && p.typeAnnotation !== null && p.typeAnnotation !== undefined,
+      ),
+      name,
+    ).toBe(true);
+  }
+  expect(nodes(declaration(source, "average").body, "TSAnyKeyword")).toHaveLength(0);
 });

@@ -9,3 +9,9 @@ test("問5 insertAt", () => {
   expectTypeOf(insertAt).parameters.toEqualTypeOf<[readonly string[], number, string]>();
   expectTypeOf(insertAt).returns.toEqualTypeOf<string[]>();
 });
+
+test("境界と組み合わせ", () => {
+  const xs = Object.freeze(["a"]);
+  expect(insertAt(xs, 0, "b")).toStrictEqual(["b", "a"]);
+  expect(insertAt(xs, 1, "b")).toStrictEqual(["a", "b"]);
+});

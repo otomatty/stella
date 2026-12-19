@@ -20,3 +20,16 @@ export function fruitEmoji(fruit: Fruit): "🍎" | "🍌" | "🍒" {
       return assertNever(fruit);
   }
 }
+
+export function fruitLabels(items: readonly unknown[]): string[] {
+  return items.map((x) => {
+    if (typeof x !== "string") {
+      return "?";
+    }
+    const value = x.trim().toLowerCase();
+    if (value === "apple" || value === "banana" || value === "cherry") {
+      return fruitEmoji(value);
+    }
+    return "?";
+  });
+}

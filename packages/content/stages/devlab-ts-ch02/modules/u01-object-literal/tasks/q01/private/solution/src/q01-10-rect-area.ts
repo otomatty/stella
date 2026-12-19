@@ -5,3 +5,7 @@
 export function rectArea(rect: { width: number; height: number }): number {
   return rect.width * rect.height;
 }
+
+export function tileCount(rect: { width: number; height: number }, area: number): number {
+  return Math.ceil(rectArea(rect) / area);
+}

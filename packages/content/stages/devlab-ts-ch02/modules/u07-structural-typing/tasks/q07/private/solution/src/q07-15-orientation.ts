@@ -15,3 +15,13 @@ export function orientation(x: { width: number; height: number }): "横長" | "�
   }
   return "正方形";
 }
+
+export function wideArea(items: readonly { width: number; height: number }[]): number {
+  let sum = 0;
+  for (const item of items) {
+    if (orientation(item) === "横長") {
+      sum += item.width * item.height;
+    }
+  }
+  return sum;
+}

@@ -5,4 +5,5 @@
 //   honorific("山田") → "山田さん"
 //   honorific("Taro") → "Taroさん"
 // 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (string)、戻り値の型は string になる。
+
 export function honorific() {}

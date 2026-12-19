@@ -29,97 +29,167 @@
     {
       "id": "q06-03-number-or-zero",
       "title": "数値ならそのまま、それ以外は 0",
-      "after": "6-1-1"
+      "after": "6-1-1",
+      "refs": [
+        "devlab-ts-ch03:1-1-2"
+      ]
     },
     {
       "id": "q06-04-kind-of",
       "title": "typeof の結果を返す",
-      "after": "6-1-2"
+      "after": "6-1-2",
+      "refs": [
+        "devlab-ts-ch03:3-2-2"
+      ]
     },
     {
       "id": "q06-05-to-text",
       "title": "文字列はそのまま、数値と真偽値は String で文字列に、null は \"null\"、undefined は \"undefined\"、それ以外は \"[object]\"",
-      "after": "6-1-2"
+      "after": "6-1-2",
+      "refs": [
+        "devlab-ts-ch03:1-1-3"
+      ]
     },
     {
       "id": "q06-06-add-if-numbers",
       "title": "2つとも数値なら足した数、そうでなければ null",
-      "after": "6-1-2"
+      "after": "6-1-2",
+      "refs": [
+        "devlab-ts-ch03:3-2-3"
+      ]
     },
     {
       "id": "q06-07-is-date-value",
-      "title": "Date なら true",
-      "after": "6-1-2"
+      "title": "日付以外と無効な日付を区別する",
+      "after": "6-1-2",
+      "refs": [
+        "5-2-6"
+      ]
     },
     {
       "id": "q06-08-date-text",
       "title": "Date なら「2026-12-01」、それ以外は \"日付ではありません\"",
-      "after": "6-1-2"
+      "after": "6-1-2",
+      "refs": [
+        "devlab-ts-ch03:3-2-4"
+      ]
     },
     {
       "id": "q06-09-count-strings",
       "title": "文字列の要素の数を返す",
-      "after": "6-1-3"
+      "after": "6-1-3",
+      "refs": [
+        "3-1-1"
+      ]
     },
     {
       "id": "q06-10-only-numbers",
       "title": "数値の要素だけを集めた配列を返す",
-      "after": "6-1-3"
+      "after": "6-1-3",
+      "refs": [
+        "1-1-1",
+        "3-1-1"
+      ]
     },
     {
       "id": "q06-11-first-text",
-      "title": "最初の文字列の要素を返す",
-      "after": "6-1-3"
+      "title": "最初の文字列の型と中身を確かめ、代替表示を選ぶ",
+      "after": "6-1-3",
+      "refs": [
+        "3-1-5"
+      ]
     },
     {
       "id": "q06-12-has-name",
       "title": "null でないオブジェクトで、name プロパティが文字列なら true",
-      "after": "6-1-3"
+      "after": "6-1-3",
+      "refs": [
+        "5-3-6"
+      ]
     },
     {
       "id": "q06-13-name-or-unknown",
       "title": "name プロパティが文字列ならそれを、そうでなければ \"不明\" を返す",
-      "after": "6-1-3"
+      "after": "6-1-3",
+      "refs": [
+        "devlab-ts-ch02:5-2-3",
+        "3-2-4"
+      ]
     },
     {
       "id": "q06-14-is-number-list",
       "title": "配列で、すべての要素が数値なら true",
-      "after": "6-1-4"
+      "after": "6-1-4",
+      "refs": [
+        "3-1-5"
+      ]
     },
     {
       "id": "q06-15-to-bool",
       "title": "真偽値ならそのまま、文字列 \"true\" なら true、それ以外は false",
-      "after": "6-1-4"
+      "after": "6-1-4",
+      "refs": [
+        "devlab-ts-ch03:3-2-2",
+        "1-1-1"
+      ]
     },
     {
       "id": "q06-16-problem-text",
-      "title": "Error なら message、文字列ならそのまま、それ以外は \"エラー\"",
-      "after": "6-1-4"
+      "title": "例外・文字列・HTTP ステータスから行ごとのメッセージを作る",
+      "after": "6-1-4",
+      "refs": [
+        "2-1-2",
+        "5-2-5"
+      ]
     },
     {
       "id": "q06-17-first-item-length",
       "title": "配列で、最初の要素が文字列なら、その文字数を返す",
-      "after": "6-1-4"
+      "after": "6-1-4",
+      "refs": [
+        "3-1-1",
+        "4-2-1"
+      ]
     },
     {
       "id": "q06-18-port-of",
       "title": "オブジェクトで port プロパティが数値ならそれを、そうでなければ 3000 を返す",
-      "after": "6-1-4"
+      "after": "6-1-4",
+      "refs": [
+        "1-1-1",
+        "5-3-6"
+      ]
     },
     {
       "id": "q06-19-is-plain-object",
       "title": "null でも配列でもないオブジェクトなら true",
-      "after": "6-2-1"
+      "after": "6-2-1",
+      "refs": [
+        "3-1-1",
+        "5-3-6"
+      ]
     },
     {
       "id": "q06-20-json-number",
-      "title": "JSON.parse の結果が数値ならそれを、そうでなければ null を返す",
-      "after": "6-2-1"
+      "title": "JSONの数値とオブジェクトを見分け、不正な行を集計する",
+      "after": "6-2-1",
+      "refs": [
+        "1-1-1",
+        "3-1-5",
+        "4-2-1",
+        "5-4-3"
+      ]
     },
     {
       "id": "q06-unknown",
       "title": "unknown型と型の絞り込み（応用問題）",
-      "after": "6-2-2"
+      "after": "6-2-2",
+      "refs": [
+        "1-1-1",
+        "3-1-5",
+        "4-2-1",
+        "5-4-3"
+      ]
     }
   ],
   "submit": {
@@ -129,7 +199,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-statements-unknown",
     "SRC-typescriptbook-statements-control-flow-analysis-and-type-guard"

@@ -11,3 +11,14 @@ export function greetingFor(hour: number): "おはよう" | "こんにちは" | 
   }
   return "こんばんは";
 }
+
+export function welcomeAt(hour: number, name: string): string {
+  if (!Number.isInteger(hour) || hour < 0 || hour > 23) {
+    throw new Error("時刻が不正です");
+  }
+  const text = name.trim();
+  if (text === "") {
+    return greetingFor(hour);
+  }
+  return `${greetingFor(hour)}、${text}さん`;
+}

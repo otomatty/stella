@@ -7,11 +7,16 @@ export function filterAtLeast(
   record: { [key: string]: number },
   min: number,
 ): { [key: string]: number } {
-  const result: { [key: string]: number } = {};
+  const selected: [string, number][] = [];
   for (const [key, value] of Object.entries(record)) {
     if (value >= min) {
-      result[key] = value;
+      selected.push([key, value]);
     }
   }
-  return result;
+  return Object.fromEntries(selected);
+}
+
+export function honors(scores: { [name: string]: number }, min: number): [string, number][] {
+  const selected = filterAtLeast(scores, min);
+  return Object.entries(selected).sort((a, b) => b[1] - a[1]);
 }

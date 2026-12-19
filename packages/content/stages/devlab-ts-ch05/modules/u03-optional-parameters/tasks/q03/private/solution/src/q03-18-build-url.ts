@@ -6,3 +6,15 @@
 export function buildUrl(path: string, query?: string): string {
   return query === undefined ? path : `${path}?${query}`;
 }
+
+export function searchPath(path: string, word?: string, page?: number): string {
+  const parts: string[] = [];
+  const value = word?.trim() ?? "";
+  if (value !== "") {
+    parts.push(`q=${encodeURIComponent(value)}`);
+  }
+  if (page !== undefined) {
+    parts.push(`page=${page}`);
+  }
+  return buildUrl(path, parts.length === 0 ? undefined : parts.join("&"));
+}

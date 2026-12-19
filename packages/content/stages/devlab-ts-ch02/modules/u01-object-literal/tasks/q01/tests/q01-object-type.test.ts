@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type Book, createBook, describeBook } from "../src/q01-object-type";
+import { type Book, createBook, describeBook, bookOffer } from "../src/q01-object-type";
 
 test("Book の型", () => {
   expectTypeOf<Book>().toEqualTypeOf<{ title: string; author: string; price: number }>();
@@ -34,4 +34,16 @@ describe("createBook", () => {
     expectTypeOf(createBook).parameters.toEqualTypeOf<[string, string, number]>();
     expectTypeOf(createBook).returns.toEqualTypeOf<Book>();
   });
+});
+
+test("bookOffer の確認", () => {
+  expect(bookOffer(" 空 ", " 星 ", 1200, 2, 100)).toBe("『空』星（1,200円） × 2冊 合計2,300円");
+  expect(bookOffer("月", "星", 500, 1, 700)).toBe("『月』星（500円） × 1冊 合計0円");
+  expect(() => bookOffer(" ", "星", 100, 1, 0)).toThrow(Error);
+  expect(() => bookOffer("月", "", 100, 1, 0)).toThrow(Error);
+  expect(() => bookOffer("月", "星", 100, 0, 0)).toThrow(Error);
+  expect(() => bookOffer("月", "星", 100, 1.5, 0)).toThrow(Error);
+  expectTypeOf(bookOffer).toEqualTypeOf<
+    (title: string, author: string, price: number, quantity: number, coupon: number) => string
+  >();
 });

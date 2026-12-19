@@ -8,3 +8,11 @@ test("問1 makeAdder", () => {
   expectTypeOf(makeAdder).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(makeAdder).returns.toEqualTypeOf<(x: number) => number>();
 });
+
+test("別々の関数がそれぞれの加算量を覚える", () => {
+  const add2 = makeAdder(2);
+  const minus3 = makeAdder(-3);
+  expect(add2(-1)).toBe(1);
+  expect(minus3(2)).toBe(-1);
+  expect(add2(0)).toBe(2);
+});

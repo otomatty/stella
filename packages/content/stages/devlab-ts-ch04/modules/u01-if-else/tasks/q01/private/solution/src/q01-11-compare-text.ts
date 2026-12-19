@@ -11,3 +11,10 @@ export function compareText(a: number, b: number): string {
   }
   return "同じ";
 }
+
+export function compareReading(a: number, b: number): string {
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    return "判定不可";
+  }
+  return compareText(Math.round(a * 10) / 10, Math.round(b * 10) / 10);
+}

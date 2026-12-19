@@ -11,3 +11,14 @@ test("問10 averageByGrade", () => {
   expectTypeOf(averageByGrade).parameters.toEqualTypeOf<[readonly Student[]]>();
   expectTypeOf(averageByGrade).returns.toEqualTypeOf<{ [grade: string]: number }>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(
+    averageByGrade([
+      { name: "a", grade: 1, score: 1 },
+      { name: "b", grade: 1, score: 1 },
+      { name: "c", grade: 1, score: 0 },
+      { name: "星", grade: 2, score: 0 },
+    ]),
+  ).toStrictEqual({ "1": 0.7, "2": 0 });
+});

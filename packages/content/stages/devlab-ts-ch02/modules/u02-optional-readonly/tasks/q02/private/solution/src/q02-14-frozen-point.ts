@@ -4,3 +4,10 @@
 export function frozenPoint(x: number, y: number): { readonly x: number; readonly y: number } {
   return { x, y };
 }
+
+export function offsetPoint(
+  point: { readonly x: number; readonly y: number },
+  change: { dx?: number; dy?: number },
+): { readonly x: number; readonly y: number } {
+  return frozenPoint(point.x + (change.dx ?? 0), point.y + (change.dy ?? 0));
+}

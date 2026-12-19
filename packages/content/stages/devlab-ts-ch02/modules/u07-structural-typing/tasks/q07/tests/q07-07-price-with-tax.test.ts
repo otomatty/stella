@@ -9,3 +9,10 @@ test("問7 priceWithTax", () => {
   expectTypeOf(priceWithTax).parameters.toEqualTypeOf<[{ price: number }]>();
   expectTypeOf(priceWithTax).returns.toEqualTypeOf<number>();
 });
+
+test("必要な項目だけでも、ほかの項目があっても受け付ける", () => {
+  const minimal = { price: 19 };
+  const extended = Object.freeze({ ...minimal, note: "追加の情報" });
+  expect(priceWithTax(minimal)).toBe(20);
+  expect(priceWithTax(extended)).toBe(20);
+});

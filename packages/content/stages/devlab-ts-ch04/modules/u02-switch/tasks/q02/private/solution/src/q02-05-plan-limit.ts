@@ -12,3 +12,10 @@ export function planLimit(plan: "free" | "pro" | "team"): number {
       return 100;
   }
 }
+
+export function canInvite(plan: "free" | "pro" | "team", current: number, add: number): boolean {
+  if (add < 1) {
+    return false;
+  }
+  return current + add <= planLimit(plan);
+}

@@ -11,3 +11,11 @@ export function bitLength(n: number): number {
   } while (rest > 0);
   return count;
 }
+
+export function bitClass(value: number, limit: number): "余裕" | "上限" | "超過" {
+  const length = bitLength(value);
+  if (length > limit) {
+    return "超過";
+  }
+  return length === limit ? "上限" : "余裕";
+}

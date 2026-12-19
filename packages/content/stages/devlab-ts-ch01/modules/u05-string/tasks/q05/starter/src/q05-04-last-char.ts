@@ -2,4 +2,5 @@
 //     例: lastChar("hello") → "o"
 // 戻り値には型注釈を付けてください。
 // slice が使えます。
+
 export function lastChar() {}

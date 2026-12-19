@@ -8,3 +8,10 @@ test("問2 prepend", () => {
   expectTypeOf(prepend).parameters.toEqualTypeOf<[readonly string[], string]>();
   expectTypeOf(prepend).returns.toEqualTypeOf<string[]>();
 });
+
+test("重複や順番を保ち、別の配列を返す", () => {
+  const original = Object.freeze(["b", "a", "a"]);
+  const answer = prepend(original, "a");
+  expect(answer).not.toBe(original);
+  expect(answer).toStrictEqual(["a", "b", "a", "a"]);
+});

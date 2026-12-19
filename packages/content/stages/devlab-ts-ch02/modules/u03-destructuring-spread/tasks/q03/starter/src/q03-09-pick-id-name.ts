@@ -2,6 +2,9 @@
 //     例: pickIdName(山田) → { id: 1, name: "山田" }
 // 引数と戻り値には型注釈を付けます。
 // 定義済みの User 型を使います。
+// pickIdName は function で宣言し、分割代入を使います。
+//
+// 復習　問1、問6、02章Q01問5
 
 export type User = { id: number; name: string; age: number; email: string };
 

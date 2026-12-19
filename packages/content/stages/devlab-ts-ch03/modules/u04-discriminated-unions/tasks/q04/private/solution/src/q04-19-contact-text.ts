@@ -8,3 +8,23 @@ export type Contact = { by: "email"; address: string } | { by: "phone"; number: 
 export function contactText(contact: Contact): string {
   return contact.by === "email" ? `メール: ${contact.address}` : `電話: ${contact.number}`;
 }
+
+export function primaryContact(
+  contacts: readonly Contact[],
+  prefer: "email" | "phone",
+): string | null {
+  let first: string | null = null;
+  for (const c of contacts) {
+    const value = (c.by === "email" ? c.address : c.number).trim();
+    if (value !== "") {
+      const text = contactText(
+        c.by === "email" ? { by: "email", address: value } : { by: "phone", number: value },
+      );
+      if (c.by === prefer) {
+        return text;
+      }
+      first ??= text;
+    }
+  }
+  return first;
+}

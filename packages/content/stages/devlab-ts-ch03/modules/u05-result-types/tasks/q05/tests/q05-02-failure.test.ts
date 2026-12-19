@@ -6,3 +6,8 @@ test("問2 failure", () => {
   expectTypeOf(failure).parameters.toEqualTypeOf<[string]>();
   expectTypeOf(failure).returns.toEqualTypeOf<Result>();
 });
+
+test("空のエラーメッセージでも失敗", () => {
+  expect(failure("")).toStrictEqual({ ok: false, error: "" });
+  expect(failure("再試行")).toStrictEqual({ ok: false, error: "再試行" });
+});

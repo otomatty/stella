@@ -10,3 +10,13 @@ export type Priority = keyof typeof PRIORITY_POINTS;
 export function priorityPoint(priority: Priority): number {
   return PRIORITY_POINTS[priority];
 }
+
+export function priorityTotal(tasks: readonly { priority: Priority; done: boolean }[]): number {
+  let total = 0;
+  for (const task of tasks) {
+    if (!task.done) {
+      total += priorityPoint(task.priority);
+    }
+  }
+  return total;
+}

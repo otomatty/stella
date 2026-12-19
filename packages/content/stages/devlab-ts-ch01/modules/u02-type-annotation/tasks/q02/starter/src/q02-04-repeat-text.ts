@@ -5,4 +5,5 @@
 //   repeatText("ab", 3) → "ababab"
 //   repeatText("x", 0) → ""
 // 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (string, number)、戻り値の型は string になる。
+
 export function repeatText() {}

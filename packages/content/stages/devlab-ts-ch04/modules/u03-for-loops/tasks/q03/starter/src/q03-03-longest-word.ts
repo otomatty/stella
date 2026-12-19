@@ -2,4 +2,8 @@
 //     例: longestWord(["a", "abc", "ab"]) → "abc"
 // 引数と戻り値に型注釈を付けます。
 // for 文か for-of 文で回します。map や filter などでループを置き換えないでください。
+// longestWord は function で宣言し、for 文か for-of 文を使います。map、filter、reduce、forEach は使いません。
+//
+// 復習　問1、問2、04章Q01問17
+
 export function longestWord() {}

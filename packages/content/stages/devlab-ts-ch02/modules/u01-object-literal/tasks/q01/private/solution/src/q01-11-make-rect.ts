@@ -5,3 +5,10 @@
 export function makeRect(width: number, height: number): { width: number; height: number } {
   return { width, height };
 }
+
+export function fromCorners(
+  a: { x: number; y: number },
+  b: { x: number; y: number },
+): { width: number; height: number } {
+  return makeRect(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+}

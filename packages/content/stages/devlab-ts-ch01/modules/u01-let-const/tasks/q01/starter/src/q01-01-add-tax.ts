@@ -6,6 +6,7 @@
 //   addTax(980) → 1078（税額は 98）
 //   addTax(5) → 5（税額は 0.5 の切り捨てで 0）
 // 条件: 税額を計算した結果は、名前を付けた const の変数に入れてから使う。
+
 export function addTax(price: number): number {
   // ここに書く
 }

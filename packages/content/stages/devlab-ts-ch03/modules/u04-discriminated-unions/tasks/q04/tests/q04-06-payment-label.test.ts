@@ -10,3 +10,8 @@ test("問6 paymentLabel", () => {
   expectTypeOf(paymentLabel).parameters.toEqualTypeOf<[Payment]>();
   expectTypeOf(paymentLabel).returns.toEqualTypeOf<string>();
 });
+
+test("カード末尾の0を保つ", () => {
+  expect(paymentLabel({ method: "card", cardNumber: "99990007" })).toBe("カード（末尾0007）");
+  expect(paymentLabel({ method: "bank", bankName: "東銀行" })).toBe("振込（東銀行）");
+});

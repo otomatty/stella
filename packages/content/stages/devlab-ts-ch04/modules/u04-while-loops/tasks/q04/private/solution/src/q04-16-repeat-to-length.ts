@@ -12,3 +12,12 @@ export function repeatToLength(text: string, length: number): string {
   }
   return result.slice(0, length);
 }
+
+export function paddedLabels(labels: readonly string[], width: number, fill: string): string[] {
+  const result: string[] = [];
+  for (const label of labels) {
+    const text = label.slice(0, width);
+    result.push(`${text}${repeatToLength(fill, width - text.length)}`);
+  }
+  return result;
+}

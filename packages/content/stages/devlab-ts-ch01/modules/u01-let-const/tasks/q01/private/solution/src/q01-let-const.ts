@@ -22,3 +22,8 @@ export function checkout(price: number, quantity: number, coupon: number): numbe
   }
   return total;
 }
+
+export function share(price: number, quantity: number, coupon: number, people: number): number {
+  const total = checkout(price, quantity, coupon);
+  return Math.ceil(total / people / 100) * 100;
+}

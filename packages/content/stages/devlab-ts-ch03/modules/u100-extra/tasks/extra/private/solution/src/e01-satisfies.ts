@@ -35,3 +35,21 @@ export function protectedPaths(): string[] {
     .filter((route) => route.auth)
     .map((route) => route.path);
 }
+
+export function routeResult(
+  names: readonly RouteName[],
+  loggedIn: boolean,
+): { ok: true; paths: string[] } | { ok: false; blocked: RouteName } {
+  const blocked = protectedPaths();
+  const paths: string[] = [];
+  for (const name of names) {
+    const path = pathOf(name);
+    if (!loggedIn && blocked.includes(path)) {
+      return { ok: false, blocked: name };
+    }
+    if (!paths.includes(path)) {
+      paths.push(path);
+    }
+  }
+  return { ok: true, paths };
+}

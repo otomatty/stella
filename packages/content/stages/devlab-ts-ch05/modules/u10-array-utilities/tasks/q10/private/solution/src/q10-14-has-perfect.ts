@@ -9,3 +9,15 @@ export type Student = { name: string; grade: number; score: number };
 export function hasPerfect(students: readonly Student[]): boolean {
   return students.some((s) => s.score === 100);
 }
+
+export function perfectGrades(students: readonly Student[]): number[] {
+  const grades: number[] = [];
+  for (const s of students) {
+    if (!grades.includes(s.grade)) {
+      grades.push(s.grade);
+    }
+  }
+  return grades
+    .filter((grade) => hasPerfect(students.filter((s) => s.grade === grade)))
+    .sort((a, b) => a - b);
+}

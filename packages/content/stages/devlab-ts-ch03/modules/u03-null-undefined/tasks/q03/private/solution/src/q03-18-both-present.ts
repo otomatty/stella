@@ -6,3 +6,14 @@
 export function bothPresent(a: string | null, b: string | null): boolean {
   return a !== null && b !== null;
 }
+
+export function contactStatus(
+  rows: readonly [string | null, string | null][],
+): ("両方" | "片方" | "なし")[] {
+  return rows.map(([a, b]) => {
+    if (bothPresent(a, b)) {
+      return "両方";
+    }
+    return a === null && b === null ? "なし" : "片方";
+  });
+}

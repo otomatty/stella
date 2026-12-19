@@ -13,3 +13,11 @@ export function scoreTable(students: readonly Student[]): { [name: string]: numb
   }
   return table;
 }
+
+export function mergeTables(...groups: (readonly Student[])[]): { [name: string]: number } {
+  const all: Student[] = [];
+  for (const group of groups) {
+    all.push(...group);
+  }
+  return scoreTable(all);
+}

@@ -24,52 +24,86 @@
     {
       "id": "q07-02-fruit-price",
       "title": "apple は 150、banana は 100、cherry は 500 を返す",
-      "after": "7-1-3"
+      "after": "7-1-3",
+      "refs": [
+        "2-1-2"
+      ]
     },
     {
       "id": "q07-03-next-signal",
       "title": "green → yellow → red → green の順に、次の色を返す",
-      "after": "7-1-3"
+      "after": "7-1-3",
+      "refs": [
+        "2-1-2"
+      ]
     },
     {
       "id": "q07-04-can-cross",
       "title": "green なら true、それ以外は false",
-      "after": "7-1-3"
+      "after": "7-1-3",
+      "refs": [
+        "1-1-1"
+      ]
     },
     {
       "id": "q07-05-apply-op",
       "title": "add は a + b、sub は a - b、mul は a × b を返す",
-      "after": "7-1-3"
+      "after": "7-1-3",
+      "refs": [
+        "2-1-2"
+      ]
     },
     {
       "id": "q07-06-op-symbol",
       "title": "add は \"+\"、sub は \"-\"、mul は \"×\" を返す",
-      "after": "7-1-3"
+      "after": "7-1-3",
+      "refs": [
+        "2-1-2",
+        "3-1-4"
+      ]
     },
     {
       "id": "q07-07-shape-area",
       "title": "面積を返す",
-      "after": "7-1-4"
+      "after": "7-1-4",
+      "refs": [
+        "devlab-ts-ch03:4-1-4",
+        "3-1-1"
+      ]
     },
     {
       "id": "q07-08-shape-label",
       "title": "「円」「正方形」を返す",
-      "after": "7-1-4"
+      "after": "7-1-4",
+      "refs": [
+        "devlab-ts-ch03:4-1-4"
+      ]
     },
     {
       "id": "q07-09-level-value",
       "title": "debug は 0、info は 1、warn は 2、error は 3 を返す",
-      "after": "7-1-4"
+      "after": "7-1-4",
+      "refs": [
+        "2-1-2"
+      ]
     },
     {
       "id": "q07-10-level-prefix",
       "title": "\"[DEBUG]\"、\"[INFO]\"、\"[WARN]\"、\"[ERROR]\" を返す",
-      "after": "7-1-4"
+      "after": "7-1-4",
+      "refs": [
+        "devlab-ts-ch01:5-1-5",
+        "2-1-2"
+      ]
     },
     {
       "id": "q07-11-should-notify",
       "title": "warn と error なら true、debug と info なら false",
-      "after": "7-1-4"
+      "after": "7-1-4",
+      "refs": [
+        "1-1-1",
+        "3-1-5"
+      ]
     },
     {
       "id": "q07-12-fail",
@@ -86,7 +120,11 @@
           "description": "any は使わず、型を具体的に書きます"
         }
       ],
-      "after": "7-1-4"
+      "after": "7-1-4",
+      "refs": [
+        "5-1-1",
+        "6-1-1"
+      ]
     },
     {
       "id": "q07-13-unreachable",
@@ -103,47 +141,91 @@
           "description": "any は使わず、型を具体的に書きます"
         }
       ],
-      "after": "7-1-4"
+      "after": "7-1-4",
+      "refs": [
+        "5-1-1",
+        "6-1-2"
+      ]
     },
     {
       "id": "q07-14-to-fruit",
       "title": "文字列が Fruit のどれかなら、それを返す",
-      "after": "7-1-4"
+      "after": "7-1-4",
+      "refs": [
+        "3-1-1",
+        "5-4-1"
+      ]
     },
     {
       "id": "q07-15-count-by-level",
       "title": "ログの重要度ごとの数を { debug, info, warn, error } で返す",
-      "after": "7-1-5"
+      "after": "7-1-5",
+      "refs": [
+        "2-1-2",
+        "3-1-1"
+      ]
     },
     {
       "id": "q07-16-fruit-emoji",
       "title": "apple は \"🍎\"、banana は \"🍌\"、cherry は \"🍒\" を返す",
-      "after": "7-1-5"
+      "after": "7-1-5",
+      "refs": [
+        "2-1-2",
+        "5-3-3",
+        "6-1-1"
+      ]
     },
     {
       "id": "q07-17-signal-seconds",
       "title": "信号の長さを返す",
-      "after": "7-1-5"
+      "after": "7-1-5",
+      "refs": [
+        "1-1-3",
+        "3-2-1",
+        "4-2-2"
+      ]
     },
     {
       "id": "q07-18-op-name",
       "title": "add は \"足し算\"、sub は \"引き算\"、mul は \"掛け算\" を返す",
-      "after": "7-1-5"
+      "after": "7-1-5",
+      "refs": [
+        "2-1-2",
+        "5-1-2",
+        "6-1-1"
+      ]
     },
     {
       "id": "q07-19-scale-shape",
       "title": "大きさを k 倍した、新しい図形を返す",
-      "after": "7-1-5"
+      "after": "7-1-5",
+      "refs": [
+        "3-2-3",
+        "5-1-1",
+        "6-1-1"
+      ]
     },
     {
       "id": "q07-20-more-severe",
-      "title": "重要度の高い方を返す",
-      "after": "7-1-5"
+      "title": "重要度を網羅して比較し、最も重いログの位置を返す",
+      "after": "7-1-5",
+      "refs": [
+        "2-1-2",
+        "3-1-1",
+        "5-1-2",
+        "6-1-1"
+      ]
     },
     {
       "id": "q07-never",
       "title": "never型と網羅性のチェック（応用問題）",
-      "after": "7-1-5"
+      "after": "7-1-5",
+      "refs": [
+        "2-1-2",
+        "3-2-1",
+        "5-1-1",
+        "6-1-1"
+      ]
     }
   ],
   "submit": {
@@ -153,7 +235,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-statements-never"
   ],

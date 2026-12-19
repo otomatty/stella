@@ -5,9 +5,17 @@
 // 必須の引数と戻り値には型注釈を付けてください。
 
 export function rangeOf(end: number, start = 0, step = 1): number[] {
+  if (!Number.isInteger(step) || step <= 0) {
+    throw new Error("step が不正です");
+  }
   const result: number[] = [];
   for (let i = start; i < end; i += step) {
     result.push(i);
   }
   return result;
+}
+
+export function pages(total: number, perPage = 10, start = 1): number[] {
+  const max = Math.ceil(total / perPage);
+  return rangeOf(max + 1, start);
 }

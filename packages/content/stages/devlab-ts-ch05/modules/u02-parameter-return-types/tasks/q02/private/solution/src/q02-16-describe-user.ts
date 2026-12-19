@@ -5,3 +5,12 @@
 export function describeUser(user: { name: string; age: number }): string {
   return `${user.name}（${user.age}歳）`;
 }
+
+export function receiveUser(log: string[], user: { name: string; age: number }): boolean {
+  const name = user.name.trim();
+  if (name === "" || user.age < 18) {
+    return false;
+  }
+  log.push(describeUser({ ...user, name }));
+  return true;
+}

@@ -16,3 +16,15 @@ export function rejectNumbers(
   }
   return result;
 }
+
+export function rejectAndMap(
+  values: readonly number[],
+  reject: (n: number) => boolean,
+  transform: (n: number) => number,
+): number[] {
+  const out: number[] = [];
+  for (const value of rejectNumbers(values, reject)) {
+    out.push(transform(value));
+  }
+  return out;
+}

@@ -35,3 +35,15 @@ export function hasText(text: string): boolean {
 export function canEnter(age: number, hasTicket: boolean, isStaff: boolean): boolean {
   return isStaff || (hasTicket && age >= 12);
 }
+
+export function canVisitFebruary(
+  name: string,
+  year: number,
+  day: number,
+  age: number,
+  ticket: boolean,
+  staff: boolean,
+): boolean {
+  const last = isLeapYear(year) ? 29 : 28;
+  return year > 0 && day >= 1 && day <= last && hasText(name) && canEnter(age, ticket, staff);
+}

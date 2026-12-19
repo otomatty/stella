@@ -7,3 +7,8 @@ test("問4 valueOr", () => {
   expectTypeOf(valueOr).parameters.toEqualTypeOf<[Result, number]>();
   expectTypeOf(valueOr).returns.toEqualTypeOf<number>();
 });
+
+test("成功した0を既定値に変えない", () => {
+  expect(valueOr({ ok: true, value: 0 }, 99)).toBe(0);
+  expect(valueOr({ ok: false, error: "" }, 0)).toBe(0);
+});

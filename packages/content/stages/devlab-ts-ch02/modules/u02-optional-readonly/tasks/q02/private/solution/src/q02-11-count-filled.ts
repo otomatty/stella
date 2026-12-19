@@ -15,3 +15,7 @@ export function countFilled(form: { a?: string; b?: string; c?: string }): numbe
   }
   return count;
 }
+
+export function canSubmit(form: { a?: string; b?: string; c?: string }, allowed: boolean): boolean {
+  return allowed && form.a !== undefined && countFilled(form) >= 2;
+}

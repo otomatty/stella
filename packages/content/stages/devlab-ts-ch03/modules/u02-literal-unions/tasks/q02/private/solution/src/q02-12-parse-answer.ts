@@ -12,3 +12,17 @@ export function parseAnswer(text: string): Answer | undefined {
   }
   return undefined;
 }
+
+export function responseCounts(texts: readonly string[]): { yes: number; invalid: number } {
+  let yes = 0;
+  let invalid = 0;
+  for (const text of texts) {
+    const answer = parseAnswer(text.trim());
+    if (answer === "yes") {
+      yes++;
+    } else if (answer === undefined) {
+      invalid++;
+    }
+  }
+  return { yes, invalid };
+}

@@ -4,5 +4,7 @@
 // 例:
 //   remainder(10, 3) → 1
 //   remainder(9, 3) → 0
-// 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (number, number)、戻り値の型は number になる。余りは % 演算子で求める。
+// 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (number, number)、戻り値の型は number になる。
+// 余りは % 演算子で求める。
+
 export function remainder() {}

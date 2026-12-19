@@ -4,3 +4,8 @@
 export function removeVowels(text: string): string {
   return text.replace(/[aeiou]/g, "");
 }
+
+export function shortCode(word: string): string {
+  const rest = removeVowels(word.trim().toLowerCase());
+  return rest === "" ? "---" : rest.slice(0, 3).toUpperCase();
+}

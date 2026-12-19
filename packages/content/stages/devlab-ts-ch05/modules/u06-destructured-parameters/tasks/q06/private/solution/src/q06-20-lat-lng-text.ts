@@ -6,3 +6,17 @@
 export function latLngText([lat, lng]: [number, number]): string {
   return `${lat}, ${lng}`;
 }
+
+export function locationLines(
+  { prefix = "", separator = ": " }: { prefix?: string; separator?: string },
+  ...points: [string, number, number][]
+): string[] {
+  const lines: string[] = [];
+  for (const [name, lat, lng] of points) {
+    const label = name.trim();
+    if (label !== "" && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+      lines.push(`${prefix}${label}${separator}${latLngText([lat, lng])}`);
+    }
+  }
+  return lines;
+}

@@ -14,3 +14,16 @@ export function rankPoint(rank: Rank): number {
   }
   return 1;
 }
+
+export function rankTotal(
+  results: readonly (Rank | "欠場")[],
+  options: { double?: boolean },
+): number {
+  let total = 0;
+  for (const result of results) {
+    if (result !== "欠場") {
+      total += rankPoint(result);
+    }
+  }
+  return options.double === true ? total * 2 : total;
+}

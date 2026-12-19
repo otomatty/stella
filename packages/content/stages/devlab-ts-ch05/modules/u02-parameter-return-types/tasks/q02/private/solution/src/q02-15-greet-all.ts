@@ -5,3 +5,10 @@
 export function greetAll(names: readonly string[]): string[] {
   return names.map((name) => `${name}さん、こんにちは`);
 }
+
+export function appendGreetings(names: readonly string[], lines: string[]): void {
+  const cleaned = names.map((name) => name.trim()).filter((name) => name !== "");
+  for (const message of greetAll(cleaned)) {
+    lines.push(message);
+  }
+}

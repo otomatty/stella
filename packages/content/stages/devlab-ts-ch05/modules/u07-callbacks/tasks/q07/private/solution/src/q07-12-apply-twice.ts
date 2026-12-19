@@ -6,3 +6,11 @@
 export function applyTwice(fn: (n: number) => number, x: number): number {
   return fn(fn(x));
 }
+
+export function twiceEach(items: readonly number[], fn: (n: number) => number): number[] {
+  const out: number[] = [];
+  for (const n of items) {
+    out.push(applyTwice(fn, n));
+  }
+  return out;
+}

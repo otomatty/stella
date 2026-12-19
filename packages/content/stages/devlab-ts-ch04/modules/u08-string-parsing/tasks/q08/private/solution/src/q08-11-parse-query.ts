@@ -3,17 +3,29 @@
 // 引数と戻り値に型注釈を付けます。
 // 文字列を split で区切ります。
 export function parseQuery(text: string): { [key: string]: string } {
-  const result: { [key: string]: string } = {};
+  const entries: [string, string][] = [];
   if (text === "") {
-    return result;
+    return Object.fromEntries(entries);
   }
   for (const pair of text.split("&")) {
     const index = pair.indexOf("=");
     if (index === -1) {
-      result[pair] = "";
+      entries.push([pair, ""]);
     } else {
-      result[pair.slice(0, index)] = pair.slice(index + 1);
+      entries.push([pair.slice(0, index), pair.slice(index + 1)]);
     }
   }
-  return result;
+  return Object.fromEntries(entries);
+}
+
+export function pageOf(text: string): number {
+  const page = parseQuery(text).page;
+  if (page === undefined) {
+    return 1;
+  }
+  const value = Number(page);
+  if (!/^\d+$/.test(page) || value < 1 || value > 100) {
+    throw new RangeError("ページの範囲外です");
+  }
+  return value;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { convert, pick } from "../src/e01-overload";
+import { convert, pick, pickNumber } from "../src/e01-overload";
 
 describe("convert", () => {
   test("文字列は数値に、数値は文字列にする", () => {
@@ -27,4 +27,14 @@ describe("pick", () => {
     expectTypeOf(pick(["a"], 0)).toEqualTypeOf<string | undefined>();
     expectTypeOf(pick(["a"])).toEqualTypeOf<string[]>();
   });
+});
+
+test("pickNumber の確認", () => {
+  expect(pickNumber([" ", "x", "0", "7"])).toBe(0);
+  expect(pickNumber(["x", "2"], 0)).toBeUndefined();
+  expect(pickNumber(["1", "3"], 1)).toBe(3);
+  expect(pickNumber([], 4)).toBeUndefined();
+  expectTypeOf(pickNumber).toEqualTypeOf<
+    (items: readonly string[], index?: number) => number | undefined
+  >();
 });

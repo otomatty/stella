@@ -4,3 +4,11 @@
 export function charAtOrEmpty(text: string, index: number): string {
   return text.charAt(index);
 }
+
+export function maskedId(text: string): string {
+  const id = text.trim();
+  if (id.length < 3) {
+    return "短すぎます";
+  }
+  return `${charAtOrEmpty(id, 0)}${"*".repeat(id.length - 2)}${charAtOrEmpty(id, id.length - 1)}`;
+}

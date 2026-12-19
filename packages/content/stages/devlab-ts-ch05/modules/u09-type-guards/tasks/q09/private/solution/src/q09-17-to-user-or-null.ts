@@ -14,3 +14,14 @@ export function toUserOrNull(value: unknown): User | null {
     typeof v.age === "number";
   return looksLikeUser(value) ? value : null;
 }
+
+export function validUserNames(values: readonly unknown[], min = 18): string[] {
+  const names: string[] = [];
+  for (const v of values) {
+    const u = toUserOrNull(v);
+    if (u !== null && u.age >= min) {
+      names.push(u.name);
+    }
+  }
+  return names;
+}

@@ -8,3 +8,7 @@ export type Animal = { kind: "dog"; name: string } | { kind: "cat"; name: string
 export function cry(animal: Animal): string {
   return `${animal.name}: ${animal.kind === "dog" ? "ワン" : "ニャー"}`;
 }
+
+export function rollCall(animals: readonly Animal[], kind: "dog" | "cat"): string[] {
+  return animals.filter((a) => a.kind === kind).map((a) => cry(a));
+}

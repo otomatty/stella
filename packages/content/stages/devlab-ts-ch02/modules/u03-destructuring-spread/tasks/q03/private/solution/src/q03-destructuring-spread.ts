@@ -30,3 +30,16 @@ export function summary(product: Product): string {
   const { name, price, stock } = product;
   return `${name}: ${price}円（在庫 ${stock}）`;
 }
+
+export function stockReport(
+  product: Product,
+  update: { price?: number; arrival?: number; sold?: number },
+): string {
+  const { price = product.price, arrival = 0, sold = 0 } = update;
+  const added = restock(updatePrice(product, price), arrival);
+  if (sold > added.stock) {
+    throw new Error("在庫不足");
+  }
+  const next = { ...added, stock: added.stock - sold };
+  return `${summary(next)} / 売上${sold * price}円`;
+}

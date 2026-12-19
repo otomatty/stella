@@ -11,3 +11,16 @@ export function digitTotal(text: string): number {
   }
   return total;
 }
+
+export function digitLeader(items: readonly string[]): number | undefined {
+  let best = -1;
+  let index: number | undefined;
+  for (const [i, item] of items.entries()) {
+    const total = digitTotal(item);
+    if (total > best) {
+      best = total;
+      index = i;
+    }
+  }
+  return index;
+}

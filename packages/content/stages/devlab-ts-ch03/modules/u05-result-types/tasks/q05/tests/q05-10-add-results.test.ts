@@ -17,3 +17,14 @@ test("問10 addResults", () => {
   expectTypeOf(addResults).parameters.toEqualTypeOf<[Result, Result]>();
   expectTypeOf(addResults).returns.toEqualTypeOf<Result>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(addResults({ ok: false, error: "a" }, { ok: false, error: "b" })).toStrictEqual({
+    ok: false,
+    error: "a",
+  });
+  expect(addResults({ ok: true, value: 0 }, { ok: false, error: "b" })).toStrictEqual({
+    ok: false,
+    error: "b",
+  });
+});

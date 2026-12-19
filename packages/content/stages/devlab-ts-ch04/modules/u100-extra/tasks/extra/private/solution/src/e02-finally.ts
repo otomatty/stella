@@ -41,3 +41,21 @@ export function processAll(inputs: readonly string[]): {
   }
   return { total, errors, log };
 }
+
+export function runUntilEnd(lines: readonly string[]): {
+  total: number;
+  errors: string[];
+  log: string[];
+} {
+  const inputs: string[] = [];
+  for (const line of lines) {
+    const text = line.trim();
+    if (text === "END") {
+      break;
+    }
+    if (text !== "") {
+      inputs.push(text);
+    }
+  }
+  return processAll(inputs);
+}

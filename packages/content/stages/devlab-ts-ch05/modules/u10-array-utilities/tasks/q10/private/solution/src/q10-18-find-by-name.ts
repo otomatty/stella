@@ -9,3 +9,12 @@ export type Student = { name: string; grade: number; score: number };
 export function findByName(students: readonly Student[], name: string): Student | undefined {
   return students.find((s) => s.name === name);
 }
+
+export function scoreLabel(students: readonly Student[], name: string, border?: number): string {
+  const s = findByName(students, name.trim());
+  if (s === undefined) {
+    return "未登録";
+  }
+  const suffix = border === undefined ? "" : s.score >= border ? "（合格）" : "（不合格）";
+  return `${s.name}：${s.score}点${suffix}`;
+}

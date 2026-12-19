@@ -9,3 +9,14 @@ export function hostOf(text: string): string {
     return "";
   }
 }
+
+export function hostList(inputs: readonly string[]): string[] {
+  const result: string[] = [];
+  for (const input of inputs) {
+    const host = hostOf(input);
+    if (host !== "" && !result.includes(host)) {
+      result.push(host);
+    }
+  }
+  return result;
+}

@@ -5,3 +5,7 @@
 export function rollAgain(face: 1 | 2 | 3 | 4 | 5 | 6): boolean {
   return face === 6;
 }
+
+export function turn(face: 1 | 2 | 3 | 4 | 5 | 6, rolls: number): "続行" | "交代" {
+  return rollAgain(face) && rolls < 3 ? "続行" : "交代";
+}

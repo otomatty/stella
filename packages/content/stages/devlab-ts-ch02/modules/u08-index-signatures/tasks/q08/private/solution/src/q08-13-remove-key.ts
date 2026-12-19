@@ -7,11 +7,11 @@ export function removeKey(
   record: { [key: string]: number },
   key: string,
 ): { [key: string]: number } {
-  const result: { [key: string]: number } = {};
+  const selected: [string, number][] = [];
   for (const [k, value] of Object.entries(record)) {
     if (k !== key) {
-      result[k] = value;
+      selected.push([k, value]);
     }
   }
-  return result;
+  return Object.fromEntries(selected);
 }

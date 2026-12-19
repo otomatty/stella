@@ -11,3 +11,12 @@ test("問18 cheapestName", () => {
   >();
   expectTypeOf(cheapestName).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  const rows = Object.freeze([
+    { name: "a", price: 7, stock: 10 },
+    { name: "b", price: 7, hours: 1 },
+  ]);
+  expect(cheapestName(rows)).toBe("a");
+  expect(cheapestName([{ name: "無料", price: 0 }])).toBe("無料");
+});

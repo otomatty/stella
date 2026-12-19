@@ -8,3 +8,7 @@ test("問8 busFare", () => {
   expectTypeOf(busFare).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(busFare).returns.toEqualTypeOf<number>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(busFare(6)).toBe(120);
+});

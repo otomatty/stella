@@ -18,3 +18,13 @@ export function compareVersions(a: string, b: string): -1 | 0 | 1 {
   }
   return 0;
 }
+
+export function latestVersion(versions: readonly string[]): string | undefined {
+  let latest: string | undefined;
+  for (const version of versions) {
+    if (latest === undefined || compareVersions(version, latest) > 0) {
+      latest = version;
+    }
+  }
+  return latest;
+}

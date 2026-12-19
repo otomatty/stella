@@ -8,3 +8,10 @@ test("問4 isOlderThan", () => {
   expectTypeOf(isOlderThan).parameters.toEqualTypeOf<[{ age: number }, number]>();
   expectTypeOf(isOlderThan).returns.toEqualTypeOf<boolean>();
 });
+
+test("必要な項目だけでも、ほかの項目があっても受け付ける", () => {
+  const minimal = { age: 7 };
+  const extended = Object.freeze({ ...minimal, note: "追加の情報" });
+  expect(isOlderThan(minimal, 7)).toBe(false);
+  expect(isOlderThan(extended, 7)).toBe(false);
+});

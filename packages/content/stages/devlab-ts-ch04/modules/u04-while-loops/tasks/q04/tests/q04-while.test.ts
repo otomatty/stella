@@ -1,5 +1,7 @@
+import source from "../src/q04-while.ts?raw";
+import { declaration, nodes } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { firstPowerOver, sumUntilNegative, toBinary } from "../src/q04-while";
+import { firstPowerOver, sumUntilNegative, toBinary, binarySummary } from "../src/q04-while";
 
 describe("toBinary", () => {
   test("2進数の文字列にする", () => {
@@ -49,4 +51,32 @@ describe("sumUntilNegative", () => {
     expectTypeOf(sumUntilNegative).parameters.toEqualTypeOf<[readonly number[]]>();
     expectTypeOf(sumUntilNegative).returns.toEqualTypeOf<{ sum: number; count: number }>();
   });
+});
+
+test("binarySummary の確認", () => {
+  expect(binarySummary([3, 0, 5, -1, 3])).toStrictEqual({ binary: "1000", count: 2, next: 16 });
+  expect(binarySummary([0, -1, 9])).toStrictEqual({ binary: "0", count: 0, next: 2 });
+  expect(binarySummary([1, 2, 3])).toStrictEqual({ binary: "110", count: 3, next: 8 });
+  expectTypeOf(binarySummary).toEqualTypeOf<
+    (items: readonly number[]) => { binary: string; count: number; next: number }
+  >();
+});
+
+test("指定した繰り返しと中断方法を使う", () => {
+  expect(
+    nodes(declaration(source, "toBinary").body, "WhileStatement").length,
+    "toBinary",
+  ).toBeGreaterThan(0);
+  expect(
+    nodes(declaration(source, "firstPowerOver").body, "WhileStatement").length,
+    "firstPowerOver",
+  ).toBeGreaterThan(0);
+  expect(
+    nodes(declaration(source, "sumUntilNegative").body, "BreakStatement").length,
+    "sumUntilNegative",
+  ).toBeGreaterThan(0);
+  expect(
+    nodes(declaration(source, "sumUntilNegative").body, "ContinueStatement").length,
+    "sumUntilNegative",
+  ).toBeGreaterThan(0);
 });

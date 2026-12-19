@@ -12,3 +12,16 @@ export function signalAction(light: "red" | "yellow" | "green"): "止まれ" | "
       return "進め";
   }
 }
+
+export function firstStop(
+  lights: readonly ("red" | "yellow" | "green")[],
+  careful: boolean,
+): number | null {
+  for (const [i, light] of lights.entries()) {
+    const action = signalAction(light);
+    if (action === "止まれ" || (action === "注意" && careful)) {
+      return i;
+    }
+  }
+  return null;
+}

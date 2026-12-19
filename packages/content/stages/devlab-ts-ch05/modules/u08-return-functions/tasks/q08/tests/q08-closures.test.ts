@@ -1,5 +1,11 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { createCounter, makeIdGenerator, makeMultiplier, once } from "../src/q08-closures";
+import {
+  createCounter,
+  makeIdGenerator,
+  makeMultiplier,
+  once,
+  createBatch,
+} from "../src/q08-closures";
 
 describe("createCounter", () => {
   test("増やす、今の値、元に戻す", () => {
@@ -75,4 +81,26 @@ describe("makeIdGenerator", () => {
     expectTypeOf(makeIdGenerator).parameters.toEqualTypeOf<[string]>();
     expectTypeOf(makeIdGenerator).returns.toEqualTypeOf<() => string>();
   });
+});
+
+test("createBatch の確認", () => {
+  expectTypeOf(createBatch).toEqualTypeOf<
+    (
+      prefix: string,
+      factor: number,
+      setup: () => number,
+    ) => (values: readonly number[]) => { id: string; total: number; processed: number }
+  >();
+  let calls = 0;
+  const a = createBatch("A", 2, () => {
+    calls++;
+    return 0;
+  });
+  const b = createBatch("B", -1, () => 3);
+  expect(calls).toBe(0);
+  expect(a([1, 3])).toStrictEqual({ id: "A-1", total: 8, processed: 2 });
+  expect(b([1])).toStrictEqual({ id: "B-1", total: 2, processed: 1 });
+  expect(a([])).toStrictEqual({ id: "A-2", total: 0, processed: 2 });
+  expect(a([4])).toStrictEqual({ id: "A-3", total: 8, processed: 3 });
+  expect(calls).toBe(1);
 });

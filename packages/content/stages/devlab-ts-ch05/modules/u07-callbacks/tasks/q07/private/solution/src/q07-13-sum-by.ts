@@ -11,3 +11,16 @@ export function sumBy(words: readonly string[], fn: (w: string) => number): numb
   }
   return total;
 }
+
+export function groupScores(
+  groups: readonly (readonly string[])[],
+  fn: (word: string) => number,
+): number[] {
+  const scores: number[] = [];
+  for (const group of groups) {
+    if (group.length > 0) {
+      scores.push(sumBy(group, fn));
+    }
+  }
+  return scores;
+}

@@ -46,7 +46,7 @@ export function outOfStock(items: readonly Item[]): string[] {
 }
 
 export function totalByCategory(items: readonly Item[]): CategoryTotals {
-  const totals: CategoryTotals = {};
+  const totals: CategoryTotals = Object.fromEntries(items.map((item) => [item.category, 0]));
   for (const item of items) {
     totals[item.category] = (totals[item.category] ?? 0) + item.price * item.stock;
   }
@@ -65,4 +65,22 @@ export function applySale(items: readonly Item[], category: string, percentOff: 
 export function inventoryReport(items: readonly Item[]): string {
   const value = sum(items.map((item) => item.price * item.stock));
   return `商品数 ${items.length}、在庫切れ ${outOfStock(items).length}、在庫金額 ${value.toLocaleString("ja-JP")}円`;
+}
+
+export function saleReport(
+  items: readonly Item[],
+  category: string,
+  discount: number,
+): { top: string | undefined; totals: CategoryTotals; text: string } {
+  const updated = applySale(items, category, discount);
+  const totals = totalByCategory(updated);
+  let top: string | undefined;
+  let best = -Infinity;
+  for (const [key, value] of Object.entries(totals)) {
+    if (value > best) {
+      top = key;
+      best = value;
+    }
+  }
+  return { top, totals, text: inventoryReport(updated) };
 }

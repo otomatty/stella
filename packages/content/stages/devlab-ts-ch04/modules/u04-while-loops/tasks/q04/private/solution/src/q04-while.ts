@@ -57,3 +57,12 @@ export function sumUntilNegative(numbers: readonly number[]): { sum: number; cou
   }
   return { sum, count };
 }
+
+export function binarySummary(items: readonly number[]): {
+  binary: string;
+  count: number;
+  next: number;
+} {
+  const { sum, count } = sumUntilNegative(items);
+  return { binary: toBinary(sum), count, next: firstPowerOver(2, sum) };
+}

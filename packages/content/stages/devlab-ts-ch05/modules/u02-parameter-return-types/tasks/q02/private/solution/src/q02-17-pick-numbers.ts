@@ -11,3 +11,13 @@ export function pickNumbers(values: readonly (string | number)[]): number[] {
   }
   return result;
 }
+
+export function appendFinite(target: number[], values: readonly (number | string)[]): number {
+  const before = target.length;
+  for (const n of pickNumbers(values)) {
+    if (Number.isFinite(n) && !target.includes(n)) {
+      target.push(n);
+    }
+  }
+  return target.length - before;
+}

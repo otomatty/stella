@@ -14,3 +14,10 @@ export function addressText({
 }): string {
   return `${pref}${city}${line}`;
 }
+
+export function mailLabel(
+  { name, address }: { name: string; address: { pref: string; city: string; line?: string } },
+  honorific?: string,
+): string {
+  return `${addressText(address)}\n${name.trim()}${honorific ?? "様"}`;
+}

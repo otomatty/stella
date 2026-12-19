@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type NumberFn, compose, pipe, repeatFn } from "../src/e02-function-types";
+import { type NumberFn, compose, pipe, repeatFn, makePipeline } from "../src/e02-function-types";
 
 test("NumberFn の型", () => {
   expectTypeOf<NumberFn>().toEqualTypeOf<(x: number) => number>();
@@ -47,4 +47,34 @@ describe("repeatFn", () => {
     expectTypeOf(repeatFn).parameters.toEqualTypeOf<[NumberFn, number]>();
     expectTypeOf(repeatFn).returns.toEqualTypeOf<NumberFn>();
   });
+});
+
+test("makePipeline の確認", () => {
+  expectTypeOf(makePipeline).toEqualTypeOf<
+    (first: NumberFn, second: NumberFn, times: number, ...after: NumberFn[]) => NumberFn
+  >();
+  const fn = makePipeline(
+    (x) => x + 1,
+    (x) => x * 2,
+    2,
+    (x) => x - 3,
+    (x) => x * x,
+  );
+  expect(fn(1)).toBe(49);
+  expect(fn(0)).toBe(9);
+  expect(
+    makePipeline(
+      (x) => x * 5,
+      (x) => x + 1,
+      0,
+      (x) => x - 2,
+    )(7),
+  ).toBe(5);
+  expect(
+    makePipeline(
+      (x) => x * 3,
+      (x) => x - 1,
+      1,
+    )(5),
+  ).toBe(14);
 });

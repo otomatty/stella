@@ -6,6 +6,7 @@ import {
   inventoryReport,
   outOfStock,
   totalByCategory,
+  saleReport,
 } from "../src/q08-inventory";
 
 const stock = (): Item[] => [
@@ -74,4 +75,49 @@ describe("inventoryReport", () => {
     expectTypeOf(inventoryReport).parameters.toEqualTypeOf<[readonly Item[]]>();
     expectTypeOf(inventoryReport).returns.toEqualTypeOf<string>();
   });
+});
+
+test("saleReport の確認", () => {
+  expect(
+    saleReport(
+      [
+        { name: "紅茶", category: "飲料", price: 101, stock: 2 },
+        { name: "米", category: "食品", price: 160, stock: 1 },
+        { name: "水", category: "飲料", price: 50, stock: 0 },
+      ],
+      "飲料",
+      25,
+    ),
+  ).toStrictEqual({
+    top: "食品",
+    totals: { 飲料: 150, 食品: 160 },
+    text: "商品数 3、在庫切れ 1、在庫金額 310円",
+  });
+  expect(saleReport([], "飲料", 25)).toStrictEqual({
+    top: undefined,
+    totals: {},
+    text: "商品数 0、在庫切れ 0、在庫金額 0円",
+  });
+  expectTypeOf(saleReport).toEqualTypeOf<
+    (
+      items: readonly Item[],
+      category: string,
+      discount: number,
+    ) => { top: string | undefined; totals: CategoryTotals; text: string }
+  >();
+  const rows = Object.freeze([
+    Object.freeze({ name: "茶", category: "a", price: 100, stock: 1 }),
+    { name: "餅", category: "b", price: 50, stock: 1 },
+  ]);
+  expect(saleReport(rows, "a", 50).top).toBe("a");
+  expect(rows[0]?.price).toBe(100);
+});
+
+test("境界と組み合わせ", () => {
+  expect(
+    totalByCategory([
+      { name: "A", category: "__proto__", price: 10, stock: 1 },
+      { name: "B", category: "__proto__", price: 4, stock: 2 },
+    ]),
+  ).toStrictEqual({ ["__proto__"]: 18 });
 });

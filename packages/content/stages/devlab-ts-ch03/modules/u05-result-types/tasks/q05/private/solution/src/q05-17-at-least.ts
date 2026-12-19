@@ -12,3 +12,13 @@ export function atLeast(result: Result, min: number): Result {
   }
   return result;
 }
+
+export function firstBelow(items: readonly Result[], min: number): string | undefined {
+  for (const item of items) {
+    const checked = atLeast(item, min);
+    if (!checked.ok) {
+      return checked.error;
+    }
+  }
+  return undefined;
+}

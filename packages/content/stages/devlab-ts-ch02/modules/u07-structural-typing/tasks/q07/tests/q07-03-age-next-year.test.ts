@@ -9,3 +9,10 @@ test("問3 ageNextYear", () => {
   expectTypeOf(ageNextYear).parameters.toEqualTypeOf<[{ age: number }]>();
   expectTypeOf(ageNextYear).returns.toEqualTypeOf<number>();
 });
+
+test("必要な項目だけでも、ほかの項目があっても受け付ける", () => {
+  const minimal = { age: 0 };
+  const extended = Object.freeze({ ...minimal, note: "追加の情報" });
+  expect(ageNextYear(minimal)).toBe(1);
+  expect(ageNextYear(extended)).toBe(1);
+});

@@ -5,3 +5,14 @@
 export function pickLonger(a: string, b: string): string {
   return b.length > a.length ? b : a;
 }
+
+export function preferredLabel(a: string | null, b: string | null, width: number): string {
+  const name = pickLonger(a?.trim() ?? "", b?.trim() ?? "");
+  if (name === "") {
+    return "なし";
+  }
+  if (name.length > width) {
+    return `${name.slice(0, width)}…`;
+  }
+  return name;
+}

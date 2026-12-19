@@ -7,3 +7,8 @@ test("問2 isNegative", () => {
   expectTypeOf(isNegative).parameters.toEqualTypeOf<[number]>();
   expectTypeOf(isNegative).returns.toEqualTypeOf<boolean>();
 });
+
+test("0に近い小数", () => {
+  expect(isNegative(-0.01)).toBe(true);
+  expect(isNegative(0.01)).toBe(false);
+});

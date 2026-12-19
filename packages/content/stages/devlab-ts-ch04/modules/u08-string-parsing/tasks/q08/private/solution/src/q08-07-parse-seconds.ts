@@ -6,7 +6,7 @@
 export function parseSeconds(text: string): number {
   const unit = text.slice(-1);
   const value = Number(text.slice(0, -1));
-  if (text.length < 2 || !Number.isFinite(value)) {
+  if (!/^\d+(?:\.\d+)?$/.test(text.slice(0, -1)) || !Number.isFinite(value)) {
     throw new Error(`時間ではありません: ${text}`);
   }
   switch (unit) {

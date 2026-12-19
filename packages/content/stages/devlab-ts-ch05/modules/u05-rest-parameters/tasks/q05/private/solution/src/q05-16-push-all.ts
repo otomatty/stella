@@ -6,3 +6,15 @@
 export function pushAll(target: number[], ...values: number[]): number {
   return target.push(...values);
 }
+
+export function appendRange(
+  target: number[],
+  bounds: [number, number],
+  ...values: number[]
+): number {
+  const [min, max] = bounds;
+  if (min > max) {
+    throw new Error("範囲外です");
+  }
+  return pushAll(target, ...values.filter((v) => min <= v && v <= max));
+}

@@ -6,3 +6,12 @@ export function assertDefined(value: string | undefined): asserts value is strin
     throw new Error("値がありません");
   }
 }
+
+export function requireNames(names: readonly (string | undefined)[], separator?: string): string {
+  const items: string[] = [];
+  for (const name of names) {
+    assertDefined(name);
+    items.push(name);
+  }
+  return items.join(separator ?? ",");
+}

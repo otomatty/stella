@@ -9,3 +9,12 @@ export const describeTemp = (celsius: number): "夏日" | "普通" => {
   }
   return "普通";
 };
+
+export function fromFahrenheit(f: number): number {
+  return Math.round((((f - 32) * 5) / 9) * 10) / 10;
+}
+
+export const weather = function (reading: { unit: "C" | "F"; value: number }): string {
+  const temp = reading.unit === "F" ? fromFahrenheit(reading.value) : reading.value;
+  return `${temp.toFixed(1)}℃（${describeTemp(temp)}）`;
+};

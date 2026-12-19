@@ -11,3 +11,11 @@ export function firstDefined(...values: (string | undefined)[]): string | undefi
   }
   return undefined;
 }
+
+export function nameFrom(fallback: string, ...names: (string | undefined)[]): string {
+  const clean = names.map((name) => {
+    const text = name?.trim();
+    return text === "" ? undefined : text;
+  });
+  return firstDefined(...clean) ?? fallback;
+}

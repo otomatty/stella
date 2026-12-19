@@ -9,3 +9,11 @@ test("問16 swapItems", () => {
   expectTypeOf(swapItems).parameters.toEqualTypeOf<[readonly string[], number, number]>();
   expectTypeOf(swapItems).returns.toEqualTypeOf<string[]>();
 });
+
+test("境界と組み合わせ", () => {
+  const xs = Object.freeze(["a", "b", "a"]);
+  expect(swapItems(xs, 0, 1)).toStrictEqual(["b", "a", "a"]);
+  expect(swapItems(xs, 1, 1)).not.toBe(xs);
+  expect(() => swapItems(xs, -1, 1)).toThrow(Error);
+  expect(() => swapItems(xs, 0, 3)).toThrow(Error);
+});

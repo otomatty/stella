@@ -6,3 +6,8 @@ test("問1 makePair", () => {
   expectTypeOf(makePair).parameters.toEqualTypeOf<[string, number]>();
   expectTypeOf(makePair).returns.toEqualTypeOf<[string, number]>();
 });
+
+test("順番と数値0", () => {
+  expect(makePair("猫", 0)).toStrictEqual(["猫", 0]);
+  expect(makePair("", 4)).toStrictEqual(["", 4]);
+});

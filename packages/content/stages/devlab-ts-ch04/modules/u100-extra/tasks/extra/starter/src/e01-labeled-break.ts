@@ -15,6 +15,14 @@
 //
 // 説明すること（答えは、この下に // のコメントで書く）
 // - ラベル付き break を使わずに書くなら、どう書くか
+//
+// 追加する関数も同じファイルから export します。
+// firstPairRow(grid: readonly (readonly number[])[], target: number): [number, number, number] | undefined
+// 上から各行で findPair を使い、最初に見つかった [行, 左の列, 右の列] を0始まりで返します。
+// 異なる行の値を組みにしません。
+// 例　firstPairRow([[1],[2,2,2],[1,3]],4) → [1,0,1]
+//
+// 復習　04章Q03問16、04章Q03問17、04章Q04問11、04章Q04問19
 
 export function findPair() {}
 

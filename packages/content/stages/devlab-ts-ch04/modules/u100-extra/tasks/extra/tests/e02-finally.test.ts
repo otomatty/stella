@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { processAll } from "../src/e02-finally";
+import { processAll, runUntilEnd } from "../src/e02-finally";
 
 describe("processAll", () => {
   test("合計、エラー、ログを返す", () => {
@@ -22,4 +22,17 @@ describe("processAll", () => {
       log: string[];
     }>();
   });
+});
+
+test("runUntilEnd の確認", () => {
+  expect(runUntilEnd([" 2 ", " ", "x", "null", "-1", " END ", "7"])).toStrictEqual({
+    total: 1,
+    errors: ["読めません: x", "数値ではありません: null"],
+    log: ["done: 2", "done: x", "done: null", "done: -1"],
+  });
+  expect(runUntilEnd(["END"])).toStrictEqual({ total: 0, errors: [], log: [] });
+  expect(runUntilEnd(["0"])).toStrictEqual({ total: 0, errors: [], log: ["done: 0"] });
+  expectTypeOf(runUntilEnd).toEqualTypeOf<
+    (lines: readonly string[]) => { total: number; errors: string[]; log: string[] }
+  >();
 });

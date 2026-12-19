@@ -5,3 +5,8 @@
 export function hasDigit(text: string): boolean {
   return /\d/.test(text);
 }
+
+export function canUseCode(text: string): boolean {
+  const code = text.trim().toLowerCase();
+  return code.startsWith("g") && hasDigit(code) && !code.includes(" ");
+}

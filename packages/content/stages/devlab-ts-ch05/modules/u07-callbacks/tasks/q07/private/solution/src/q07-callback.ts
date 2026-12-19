@@ -50,3 +50,31 @@ export function repeatCall(times: number, fn: (i: number) => void): void {
     fn(i);
   }
 }
+
+export function checkout(
+  { rule, minimum = 0, log }: { rule: (n: number) => number; minimum?: number; log: string[] },
+  ...baskets: (readonly number[])[]
+): { total: number; count: number; first: number | undefined } {
+  const raw: number[] = [];
+  for (const basket of baskets) {
+    raw.push(...basket);
+  }
+  const values = applyRule(raw, rule);
+  const labels: string[] = [];
+  let total = 0;
+  repeatCall(values.length, (i) => {
+    const value = values[i] ?? 0;
+    const keep = value >= minimum;
+    if (keep) {
+      total += value;
+    }
+    const label = keep ? "採用" : "除外";
+    labels.push(label);
+    log.push(`${value}: ${label}`);
+  });
+  return {
+    total,
+    count: countIf(labels, (s) => s === "採用"),
+    first: findFirst(values, (n) => n >= minimum),
+  };
+}

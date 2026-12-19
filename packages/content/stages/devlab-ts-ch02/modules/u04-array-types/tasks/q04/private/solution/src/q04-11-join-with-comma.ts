@@ -5,3 +5,11 @@
 export function joinWithComma(items: readonly string[]): string {
   return items.join(", ");
 }
+
+export function guestList(users: readonly { name: string; invited: boolean }[]): string {
+  const names = users
+    .filter((user) => user.invited)
+    .map((user) => user.name.trim())
+    .filter((name) => name !== "");
+  return joinWithComma(names);
+}

@@ -8,3 +8,9 @@ test("問4 isStringArray", () => {
   expectTypeOf(isStringArray).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(isStringArray).guards.toEqualTypeOf<string[]>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(isStringArray([])).toBe(true);
+  expect(isStringArray(["a", null])).toBe(false);
+  expect(isStringArray(null)).toBe(false);
+});

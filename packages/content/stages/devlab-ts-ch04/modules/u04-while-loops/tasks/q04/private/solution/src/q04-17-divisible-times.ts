@@ -11,3 +11,16 @@ export function divisibleTimes(n: number, d: number): number {
   }
   return count;
 }
+
+export function mostDivisible(values: readonly number[], divisor: number): number | null {
+  let best = -1;
+  let result: number | null = null;
+  for (const n of values) {
+    const times = divisibleTimes(n, divisor);
+    if (times > best) {
+      best = times;
+      result = n;
+    }
+  }
+  return result;
+}

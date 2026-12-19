@@ -11,3 +11,12 @@ export function runningTotal(numbers: readonly number[]): number[] {
   }
   return result;
 }
+
+export function firstOver(costs: readonly number[], limit: number): number | null {
+  for (const [i, total] of runningTotal(costs).entries()) {
+    if (total > limit) {
+      return i;
+    }
+  }
+  return null;
+}

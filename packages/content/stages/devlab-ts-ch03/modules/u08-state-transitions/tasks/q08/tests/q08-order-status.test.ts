@@ -10,6 +10,7 @@ import {
   pay,
   ship,
   statusText,
+  fulfill,
 } from "../src/q08-order-status";
 
 const paidAt = new Date("2026-12-01T10:00:00Z");
@@ -130,4 +131,42 @@ describe("statusText", () => {
     expectTypeOf(statusText).parameters.toEqualTypeOf<[Order]>();
     expectTypeOf(statusText).returns.toEqualTypeOf<string>();
   });
+});
+
+test("fulfill の確認", () => {
+  expect(
+    fulfill({ status: "pending", id: 2, amount: 80 }, new Date(1), new Date(2), " X "),
+  ).toStrictEqual({
+    ok: true,
+    order: {
+      status: "shipped",
+      id: 2,
+      amount: 80,
+      paidAt: new Date(1),
+      shippedAt: new Date(2),
+      trackingNumber: "X",
+    },
+  });
+  expect(
+    fulfill(
+      { status: "paid", id: 2, amount: 80, paidAt: new Date(5) },
+      new Date(0),
+      new Date(3),
+      " ",
+    ),
+  ).toStrictEqual({ ok: false, error: "日時エラー" });
+  expect(
+    fulfill({ status: "pending", id: 0, amount: 20 }, new Date(2), new Date(2), " "),
+  ).toStrictEqual({ ok: false, error: "番号なし" });
+  expect(
+    fulfill(
+      { status: "cancelled", id: 1, amount: 3, reason: "不要" },
+      new Date(1),
+      new Date(0),
+      "",
+    ),
+  ).toStrictEqual({ ok: false, error: "注文1はキャンセル済みなので発送できません" });
+  expectTypeOf(fulfill).toEqualTypeOf<
+    (order: Order, paidAt: Date, shippedAt: Date, tracking: string) => Transition
+  >();
 });

@@ -6,3 +6,11 @@ export function assertText(value: unknown): asserts value is string {
     throw new Error("文字列ではありません");
   }
 }
+
+export function appendText(target: string[], value: unknown): void {
+  assertText(value);
+  const text = value.trim();
+  if (text !== "") {
+    target.push(text);
+  }
+}

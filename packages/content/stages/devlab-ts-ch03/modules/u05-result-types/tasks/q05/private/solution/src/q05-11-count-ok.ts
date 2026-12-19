@@ -9,3 +9,10 @@ export type Result = { ok: true; value: number } | { ok: false; error: string };
 export function countOk(results: readonly Result[]): number {
   return results.filter((result) => result.ok).length;
 }
+
+export function successRate(results: readonly Result[]): number | null {
+  if (results.length === 0) {
+    return null;
+  }
+  return Math.round((countOk(results) / results.length) * 100);
+}

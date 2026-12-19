@@ -5,3 +5,15 @@
 export function isOutOfRange(value: number, min: number, max: number): boolean {
   return value < min || value > max;
 }
+
+export function healthyReading(a: number, b: number, min: number, max: number): boolean {
+  return (
+    Number.isFinite(a) &&
+    Number.isFinite(b) &&
+    Number.isFinite(min) &&
+    Number.isFinite(max) &&
+    min <= max &&
+    !isOutOfRange((a + b) / 2, min, max) &&
+    Math.abs(a - b) <= 5
+  );
+}

@@ -18,3 +18,10 @@ export function scaleShape(shape: Shape, k: number): Shape {
       return assertNever(shape);
   }
 }
+
+export function scaleAll(shapes: readonly Shape[], factor: unknown): Shape[] {
+  if (typeof factor !== "number" || !Number.isFinite(factor) || factor <= 0) {
+    throw new Error("倍率が不正です");
+  }
+  return shapes.map((s) => scaleShape(s, factor));
+}

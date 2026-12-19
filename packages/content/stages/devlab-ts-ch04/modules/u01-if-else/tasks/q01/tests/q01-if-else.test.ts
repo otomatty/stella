@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { grade, shippingCost, ticketPrice } from "../src/q01-if-else";
+import { grade, shippingCost, ticketPrice, eventCost } from "../src/q01-if-else";
 
 describe("grade", () => {
   test("点数ごとの評価を返す", () => {
@@ -65,4 +65,20 @@ describe("ticketPrice", () => {
     expectTypeOf(ticketPrice).parameters.toEqualTypeOf<[number, boolean]>();
     expectTypeOf(ticketPrice).returns.toEqualTypeOf<number>();
   });
+});
+
+test("eventCost の確認", () => {
+  expect(eventCost([5, 12, 40, 65], true, 90, { weight: 2, region: "沖縄" })).toBe(3300);
+  expect(eventCost([5], false, 95, { weight: 1, region: "本州" })).toBe(800);
+  expect(eventCost([12, 13], false, 89, null)).toBe(2000);
+  expect(() => eventCost([], false, -1, null)).toThrow(Error);
+  expect(() => eventCost([20], true, 70, { weight: 0, region: "本州" })).toThrow(Error);
+  expectTypeOf(eventCost).toEqualTypeOf<
+    (
+      ages: readonly number[],
+      weekday: boolean,
+      score: number,
+      shipping: { weight: number; region: "本州" | "北海道" | "沖縄" } | null,
+    ) => number
+  >();
 });

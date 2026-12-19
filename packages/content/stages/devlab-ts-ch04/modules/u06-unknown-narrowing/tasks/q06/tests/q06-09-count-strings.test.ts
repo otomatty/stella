@@ -7,3 +7,7 @@ test("問9 countStrings", () => {
   expectTypeOf(countStrings).parameters.toEqualTypeOf<[readonly unknown[]]>();
   expectTypeOf(countStrings).returns.toEqualTypeOf<number>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(countStrings(["", 0, false, ["a"], "b", null])).toBe(2);
+});

@@ -10,3 +10,8 @@ export function priorityLabel(level: 1 | 2 | 3): "高" | "中" | "低" {
   }
   return "低";
 }
+
+export function priorityTitle(level: 1 | 2 | 3, title: string): string {
+  const text = title.trim();
+  return `【${priorityLabel(level)}】${text === "" ? "無題" : text}`;
+}

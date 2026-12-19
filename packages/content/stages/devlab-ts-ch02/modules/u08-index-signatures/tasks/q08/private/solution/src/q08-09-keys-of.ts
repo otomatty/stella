@@ -6,3 +6,13 @@
 export function keysOf(record: { [key: string]: number }): string[] {
   return Object.keys(record);
 }
+
+export function availableKeys(stock: { [key: string]: number }, minimum: number): string[] {
+  const result: string[] = [];
+  for (const key of keysOf(stock)) {
+    if ((stock[key] ?? 0) >= minimum) {
+      result.push(key);
+    }
+  }
+  return result;
+}

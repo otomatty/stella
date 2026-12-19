@@ -8,3 +8,7 @@ export type Account = { plan: "free" } | { plan: "paid"; until: string };
 export function accountText(account: Account): string {
   return account.plan === "free" ? "無料" : `有料（${account.until}まで）`;
 }
+
+export function activeLabels(accounts: readonly Account[], today: string): string[] {
+  return accounts.filter((a) => a.plan === "free" || a.until >= today).map((a) => accountText(a));
+}

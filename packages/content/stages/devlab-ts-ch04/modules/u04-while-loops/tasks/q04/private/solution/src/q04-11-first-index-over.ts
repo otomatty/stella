@@ -14,3 +14,15 @@ export function firstIndexOver(numbers: readonly number[], limit: number): numbe
   }
   return found;
 }
+
+export function exceeded(items: readonly number[], limit: number): number {
+  let i = 0;
+  let total = 0;
+  const sums: number[] = [];
+  while (i < items.length) {
+    total += items[i] ?? 0;
+    sums.push(total);
+    i++;
+  }
+  return firstIndexOver(sums, limit);
+}

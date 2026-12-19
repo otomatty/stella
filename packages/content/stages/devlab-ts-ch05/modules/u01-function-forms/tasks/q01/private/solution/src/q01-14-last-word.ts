@@ -6,3 +6,8 @@
 export const lastWord = function (text: string): string {
   return text.slice(text.lastIndexOf(" ") + 1);
 };
+
+export const lastInitial = function (text: string | null): string {
+  const name = text?.trim() ?? "";
+  return name === "" ? "?" : lastWord(name).charAt(0).toUpperCase();
+};

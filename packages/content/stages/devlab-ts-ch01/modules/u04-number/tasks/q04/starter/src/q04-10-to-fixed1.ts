@@ -4,5 +4,14 @@
 // 例:
 //   toFixed1(3.14159) → "3.1"
 //   toFixed1(2) → "2.0"
-// 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (number)、戻り値の型は string になる（number ではなく文字列で返す）。
+// 条件: 引数にも戻り値にも型注釈を付ける。
+// 引数の型は (number)、戻り値の型は string になる（number ではなく文字列で返す）。
+//
+// 追加する関数も同じファイルから export します。
+// reading(n: number, offset: number): string
+// 補正値 offset を足してから0〜100に収めます。toFixed1 で小数第1位まで表示して「度」を付けます。
+// 例　reading(28.54,0.2) → "28.7度"
+//
+// 復習　問4、問9、01章Q02問7
+
 export function toFixed1() {}

@@ -5,4 +5,8 @@
 //   halfIfEven(8) → 4
 //   halfIfEven(7) → undefined
 // 条件: 戻り値の型は書かず、推論に任せる（推論された型が number | undefined になる）。
+// 関数内に変数を置くときも型注釈を省き、推論に任せます。
+//
+// 復習　問5、問7、01章Q02問8
+
 export function halfIfEven() {}

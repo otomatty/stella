@@ -5,3 +5,11 @@
 export function perPageOf(options: { perPage?: number }): number {
   return options.perPage ?? 20;
 }
+
+export function pageCount(total: number, settings: { perPage?: number }): number {
+  const size = perPageOf(settings);
+  if (size === 0) {
+    return 0;
+  }
+  return Math.ceil(total / size);
+}

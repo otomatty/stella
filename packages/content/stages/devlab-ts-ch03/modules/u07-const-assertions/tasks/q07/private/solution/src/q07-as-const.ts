@@ -33,3 +33,19 @@ export const STATUS_LABELS = {
 export function labelOf(status: Status) {
   return STATUS_LABELS[status];
 }
+
+export function advance(rows: readonly ({ id: number } & { status: Status; locked?: boolean })[]): {
+  labels: string[];
+  newlyDone: number[];
+} {
+  const labels: string[] = [];
+  const newlyDone: number[] = [];
+  for (const { id, status, locked } of rows) {
+    const next = locked === true ? status : nextStatus(status);
+    labels.push(`#${id} ${labelOf(next)}`);
+    if (status !== "done" && next === "done") {
+      newlyDone.push(id);
+    }
+  }
+  return { labels, newlyDone };
+}

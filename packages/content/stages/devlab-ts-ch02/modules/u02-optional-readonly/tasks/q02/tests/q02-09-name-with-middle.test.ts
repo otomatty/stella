@@ -9,3 +9,8 @@ test("問9 nameWithMiddle", () => {
   >();
   expectTypeOf(nameWithMiddle).returns.toEqualTypeOf<string>();
 });
+
+test("空文字のミドルネームと省略を区別する", () => {
+  expect(nameWithMiddle({ first: "A", middle: "", last: "B" })).toBe("A  B");
+  expect(nameWithMiddle({ first: "A", last: "B" })).toBe("A B");
+});

@@ -7,3 +7,8 @@ test("問5 errorOr", () => {
   expectTypeOf(errorOr).parameters.toEqualTypeOf<[Result, string]>();
   expectTypeOf(errorOr).returns.toEqualTypeOf<string>();
 });
+
+test("空のメッセージを残す", () => {
+  expect(errorOr({ ok: false, error: "" }, "予備")).toBe("");
+  expect(errorOr({ ok: true, value: 0 }, "予備")).toBe("予備");
+});

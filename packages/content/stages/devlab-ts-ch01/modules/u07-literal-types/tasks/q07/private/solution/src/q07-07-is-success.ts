@@ -5,3 +5,10 @@
 export function isSuccess(code: 200 | 404 | 500): boolean {
   return code === 200;
 }
+
+export function requestLabel(code: 200 | 404 | 500, retry: boolean): "表示" | "再試行" | "終了" {
+  if (isSuccess(code)) {
+    return "表示";
+  }
+  return code === 500 && retry ? "再試行" : "終了";
+}

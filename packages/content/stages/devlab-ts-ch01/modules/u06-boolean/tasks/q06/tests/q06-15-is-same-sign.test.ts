@@ -9,3 +9,9 @@ test("問15 isSameSign", () => {
   expectTypeOf(isSameSign).parameters.toEqualTypeOf<[number, number]>();
   expectTypeOf(isSameSign).returns.toEqualTypeOf<boolean>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(isSameSign(0, 0)).toBe(false);
+
+  expect(isSameSign(1, 0)).toBe(false);
+});

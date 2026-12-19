@@ -2,6 +2,9 @@
 //     例: stamp({ name: "メモ" }, 日時) → { name: "メモ", createdAt: 日時 }
 // 引数と戻り値に型注釈を付ける。
 // 戻り値の型には Named & Timestamped と書く。
+// stamp は function で宣言し、指定された引数または戻り値に & を使ってください。
+//
+// 復習　問2、問3、02章Q03問11
 
 export type Named = { name: string };
 

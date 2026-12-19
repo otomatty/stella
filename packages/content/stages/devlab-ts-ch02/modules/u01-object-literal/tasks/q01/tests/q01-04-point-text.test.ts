@@ -7,3 +7,7 @@ test("問4 pointText", () => {
   expectTypeOf(pointText).parameters.toEqualTypeOf<[{ x: number; y: number }]>();
   expectTypeOf(pointText).returns.toEqualTypeOf<string>();
 });
+
+test("負の数や小数を含む座標", () => {
+  expect(pointText(Object.freeze({ x: 0, y: -3.5 }))).toBe("(0, -3.5)");
+});

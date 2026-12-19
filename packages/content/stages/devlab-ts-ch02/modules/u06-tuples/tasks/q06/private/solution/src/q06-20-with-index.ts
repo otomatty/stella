@@ -4,3 +4,17 @@
 export function withIndex(items: readonly string[]): [number, string][] {
   return items.map((item, i): [number, string] => [i, item]);
 }
+
+export function directory(items: readonly string[]): [number, string][] {
+  const seen: string[] = [];
+  const result: [number, string][] = [];
+  for (const [i, text] of withIndex(items)) {
+    const name = text.trim();
+    const key = name.toLowerCase();
+    if (name !== "" && !seen.includes(key)) {
+      seen.push(key);
+      result.push([i + 1, name]);
+    }
+  }
+  return result;
+}

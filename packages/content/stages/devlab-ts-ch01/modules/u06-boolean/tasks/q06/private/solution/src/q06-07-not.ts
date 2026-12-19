@@ -5,3 +5,7 @@
 export function not(value: boolean): boolean {
   return !value;
 }
+
+export function needsGuardian(age: number, accompanied: boolean): boolean {
+  return age < 18 && not(accompanied);
+}

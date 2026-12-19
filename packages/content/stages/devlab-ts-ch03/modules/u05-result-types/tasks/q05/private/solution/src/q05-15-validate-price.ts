@@ -14,3 +14,14 @@ export function validatePrice(price: number): Result {
   }
   return { ok: true, value: price };
 }
+
+export function lineTotal(price: number, quantity: number): Result {
+  const valid = validatePrice(price);
+  if (!valid.ok) {
+    return valid;
+  }
+  if (!Number.isInteger(quantity) || quantity <= 0) {
+    return { ok: false, error: "個数エラー" };
+  }
+  return { ok: true, value: valid.value * quantity };
+}

@@ -9,3 +9,16 @@ export function distanceBetween(
 ): number {
   return Math.hypot(x2 - x1, y2 - y1);
 }
+
+export function pathDistance(
+  { x, y }: { x: number; y: number },
+  ...points: { x: number; y: number }[]
+): number {
+  let prev = { x, y };
+  let total = 0;
+  for (const next of points) {
+    total += distanceBetween(prev, next);
+    prev = next;
+  }
+  return total;
+}

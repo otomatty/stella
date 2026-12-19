@@ -7,3 +7,7 @@ test("問5 isPresent", () => {
   expectTypeOf(isPresent).parameters.toEqualTypeOf<[string | null]>();
   expectTypeOf(isPresent).guards.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(isPresent("")).toBe(true);
+});

@@ -6,3 +6,7 @@ test("問8 longWords", () => {
   expectTypeOf(longWords).parameters.toEqualTypeOf<[readonly string[], number]>();
   expectTypeOf(longWords).returns.toEqualTypeOf<string[]>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(longWords(["", "ab", "abcd", "a"], 2)).toStrictEqual(["ab", "abcd"]);
+});

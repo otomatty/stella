@@ -2,4 +2,5 @@
 //     例: hasWord("I like TypeScript", "Type") → true
 // 戻り値には型注釈を付けてください。
 // includes が使えます。
+
 export function hasWord() {}

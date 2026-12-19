@@ -5,3 +5,15 @@
 export function timeoutMs(options: { timeoutSeconds?: number }): number {
   return (options.timeoutSeconds ?? 30) * 1000;
 }
+
+export function retryBudget(options: {
+  readonly retries?: number;
+  timeoutSeconds?: number;
+}): number {
+  const count = options.retries ?? 2;
+  const ms = timeoutMs(options);
+  if (count < 0 || !Number.isInteger(count) || ms < 0 || !Number.isFinite(ms)) {
+    throw new Error("設定が不正です");
+  }
+  return ms * (count + 1);
+}

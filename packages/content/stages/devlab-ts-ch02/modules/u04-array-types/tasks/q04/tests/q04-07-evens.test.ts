@@ -6,3 +6,7 @@ test("問7 evens", () => {
   expectTypeOf(evens).parameters.toEqualTypeOf<[readonly number[]]>();
   expectTypeOf(evens).returns.toEqualTypeOf<number[]>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(evens([-3, -2, 0, 2, 2])).toStrictEqual([-2, 0, 2, 2]);
+});

@@ -17,3 +17,15 @@ export function gradeFrom(score: number): Grade {
   }
   return "D";
 }
+
+export function termGrade(scores: readonly (number | "欠席")[]): Grade | "未評価" {
+  let count = 0;
+  let sum = 0;
+  for (const score of scores) {
+    if (score !== "欠席") {
+      sum += score;
+      count++;
+    }
+  }
+  return count === 0 ? "未評価" : gradeFrom(sum / count);
+}

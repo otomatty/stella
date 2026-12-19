@@ -8,3 +8,10 @@ test("問3 clearAll", () => {
   expectTypeOf(clearAll).parameters.toEqualTypeOf<[string[]]>();
   expectTypeOf(clearAll).returns.toBeVoid();
 });
+
+test("空にした配列をもう一度空にする", () => {
+  const values = ["", "a", "a"];
+  clearAll(values);
+  clearAll(values);
+  expect(values).toHaveLength(0);
+});
