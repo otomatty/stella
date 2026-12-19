@@ -69,6 +69,30 @@ export function isProblemTaskOverviewLesson(lessonId: SQL) {
   return sql<number>`(${lessonId} in (select lesson_id from (${problemTaskOverviewTasks})))`;
 }
 
+/**
+ * 本人について、完了をサーバーが決めるレッスン (問題のレッスンと課題一覧のレッスン) のうち、
+ * 提出や課題の進捗の記録があり、これまでに完了と返したことがありうるもの。
+ *
+ * これらの完了は取り消されることがある (課題の版が変わって提出が数えられなくなる、合格が
+ * 取り消されるなど)。取り消したあとは `GET /api/lesson-progress` が行を返さないことが
+ * あるので、Web が手元の完了を OR で残さないよう、対象の ID をこれで別に返す (#288)。
+ */
+export async function loadServerDecidedLessonIds(db: Db, userId: string): Promise<string[]> {
+  const rows = await db.all<{ lessonId: string }>(sql`
+    with touched as (
+      select task_id from task_problem_results where user_id = ${userId}
+      union
+      select task_id from task_progress where user_id = ${userId}
+    )
+    select p.id lessonId from lessons p
+    where p.problem_id is not null and p.problem_task_id in (select task_id from touched)
+    union
+    select t.lesson_id from (${problemTaskOverviewTasks}) t
+    where t.id in (select task_id from touched)
+  `);
+  return rows.map((row) => row.lessonId);
+}
+
 /** 一覧レッスンの完了は課題の現在の合格状態から決める。本人の活動を集計するときは、手動と旧形式から引き継いだ合格を除く。 */
 export async function loadPassedOverviewLessons(
   db: Db,
