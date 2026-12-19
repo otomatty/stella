@@ -21,14 +21,44 @@ export function getUser(id: number): Promise<User> {
     : Promise.resolve(user);
 }
 
-export async function loadInBatches(ids: readonly number[], size: number): Promise<string[]> {
-  if (size < 1) {
+export async function loadInBatches(
+  ids: readonly number[],
+  size: number,
+  load: typeof getUser = getUser,
+): Promise<string[]> {
+  if (!Number.isInteger(size) || size < 1) {
     throw new Error("size は1以上にしてください");
   }
   const names: string[] = [];
   for (let i = 0; i < ids.length; i += size) {
-    const users = await Promise.all(ids.slice(i, i + size).map((id) => getUser(id)));
+    const users = await Promise.all(ids.slice(i, i + size).map((id) => load(id)));
     names.push(...users.map((u) => u.name));
   }
   return names;
+}
+
+export async function loadRetried(
+  ids: readonly number[],
+  size: number,
+  load: typeof getUser,
+  retryable: (error: unknown) => boolean,
+): Promise<string[]> {
+  return await loadInBatches(ids, size, async (id) => {
+    try {
+      return await load(id);
+    } catch (error) {
+      if (!retryable(error)) {
+        throw error;
+      }
+      return await load(id);
+    }
+  });
+}
+
+export async function getHttpUser(id: number): Promise<User> {
+  const response = await fetch(`https://api.example.com/users/${id}/name`);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+  return { id, name: await response.text() };
 }

@@ -13,3 +13,26 @@ export function latest(dates: Date[]): Date | undefined {
   }
   return result;
 }
+
+export function lastVisit(
+  events: readonly { user: string; at: Date }[],
+  blocked: ReadonlySet<string>,
+): Map<string, Date> {
+  const groups = new Map<string, Date[]>();
+  for (const e of events) {
+    if (blocked.has(e.user) || Number.isNaN(e.at.getTime())) {
+      continue;
+    }
+    const group = groups.get(e.user) ?? [];
+    group.push(e.at);
+    groups.set(e.user, group);
+  }
+  const result = new Map<string, Date>();
+  for (const [name, dates] of groups) {
+    const d = latest(dates);
+    if (d !== undefined) {
+      result.set(name, new Date(d.getTime()));
+    }
+  }
+  return result;
+}

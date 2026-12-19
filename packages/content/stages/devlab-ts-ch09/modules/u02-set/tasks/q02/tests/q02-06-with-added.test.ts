@@ -9,3 +9,10 @@ test("問6 withAdded", () => {
   expectTypeOf(withAdded).parameters.toEqualTypeOf<[Set<string>, string]>();
   expectTypeOf(withAdded).returns.toEqualTypeOf<Set<string>>();
 });
+
+test("境界と組み合わせ", () => {
+  const s = new Set(["a", "b"]);
+  expect(withAdded(s, "a")).not.toBe(s);
+  expect([...withAdded(s, "a")]).toStrictEqual(["a", "b"]);
+  expect([...s]).toStrictEqual(["a", "b"]);
+});

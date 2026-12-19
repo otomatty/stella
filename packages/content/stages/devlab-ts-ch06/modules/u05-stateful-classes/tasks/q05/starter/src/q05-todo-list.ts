@@ -20,6 +20,17 @@
 // フィールド、コンストラクタの引数、メソッドの引数と戻り値には型注釈を付ける。
 // TodoList は Counter を private なフィールドに持ち、increment() の戻り値を id にする。
 // q01 で書いた Counter をこのファイルでもう一度書いてください。
+// add の戻り値もコピーにしてください。
+// interface TodoReader { list(filter?: Filter): Todo[] } を export し、
+// TodoList は implements TodoReader とします。さらに TodoList を継承する LoggedList を export します。
+// complete を上書きして親の処理を呼び、新しく完了したときだけ id を記録します。
+// history(): number[] は完了順のコピーです。重ねて完了したときと例外時は記録せず、削除しても履歴は残します。
+//
+// 追加する関数も同じファイルから export します。
+// pendingTitles(reader: TodoReader, accept: (s: string) => boolean): string[]
+// 利用するクラスに依存せず、list("active") の結果から条件に合うタイトルを登録順に並べます。
+//
+// 復習　問15、問16、問19、06章Q01問4、06章Q02問15、06章Q03問18、06章Q04問7
 
 class Counter {}
 

@@ -7,3 +7,10 @@ export type Profile = { name: string; email?: string; age?: number };
 export function updateEmail(profile: Readonly<Profile>, email: string): Readonly<Profile> {
   return { ...profile, email };
 }
+
+export function addressList(
+  people: readonly Readonly<Profile>[],
+  fallback: string,
+): Readonly<Profile>[] {
+  return people.map((p) => (p.email === undefined ? updateEmail(p, fallback) : { ...p }));
+}

@@ -9,7 +9,7 @@ export type Task = () => Promise<number>;
 export async function settleAll(
   tasks: readonly Task[],
 ): Promise<{ values: number[]; errors: string[] }> {
-  const results = await Promise.allSettled(tasks.map((task) => task()));
+  const results = await Promise.allSettled(tasks.map(async (task) => await task()));
   const values: number[] = [];
   const errors: string[] = [];
   for (const result of results) {
@@ -21,4 +21,32 @@ export async function settleAll(
     }
   }
   return { values, errors };
+}
+
+export async function settleWithRetry(
+  tasks: readonly Task[],
+  attempts: number,
+  retryable: (reason: unknown) => boolean,
+  finished: (index: number) => void,
+): Promise<{ values: number[]; errors: string[] }> {
+  if (!Number.isInteger(attempts) || attempts < 1) {
+    throw new Error("試行回数を確認してください");
+  }
+  const jobs = tasks.map((task, i) => async (): Promise<number> => {
+    try {
+      for (let j = 1; j < attempts; j++) {
+        try {
+          return await task();
+        } catch (error) {
+          if (!retryable(error)) {
+            throw error;
+          }
+        }
+      }
+      return await task();
+    } finally {
+      finished(i);
+    }
+  });
+  return await settleAll(jobs);
 }

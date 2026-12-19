@@ -5,3 +5,7 @@
 export const MAX_SIZE = 100;
 
 export type MaxSize = typeof MAX_SIZE;
+
+export function sizeLimit(n: number): MaxSize | undefined {
+  return Number.isInteger(n) && n >= 0 && n <= MAX_SIZE ? MAX_SIZE : undefined;
+}

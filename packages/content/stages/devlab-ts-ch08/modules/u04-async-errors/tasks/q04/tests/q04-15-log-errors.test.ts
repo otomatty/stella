@@ -1,4 +1,6 @@
 // このファイルは書き換えないでください
+import source from "../src/q04-15-log-errors.ts?raw";
+import { declaration, nodes } from "./syntax";
 import { afterEach, expect, expectTypeOf, test, vi } from "vitest";
 import { logErrors } from "../src/q04-15-log-errors";
 // 呼ばれた回数を数え、最初の failTimes 回は "失敗 1" のような Error で失敗する task を作る
@@ -38,4 +40,23 @@ test("問15 logErrors", async () => {
   ).resolves.toEqual([1, 3]);
   expect(log).toEqual(["x", "不明なエラー"]);
   expectTypeOf(logErrors).returns.toEqualTypeOf<Promise<number[]>>();
+});
+
+test("境界と組み合わせ", async () => {
+  const log = ["前"];
+  await expect(logErrors([failing("a"), flaky(0, 0).task, throwsText], log)).resolves.toStrictEqual(
+    [0],
+  );
+  expect(log).toStrictEqual(["前", "a", "不明なエラー"]);
+  await expect(logErrors([], log)).resolves.toStrictEqual([]);
+});
+
+test("非同期の実行と例外処理", () => {
+  expect(declaration(source, "logErrors").async).toBe(true);
+  expect(
+    nodes(declaration(source, "logErrors").body, "TryStatement").some(
+      (t) =>
+        nodes(t.handler, "CatchClause").length > 0 && nodes(t.block, "AwaitExpression").length > 0,
+    ),
+  ).toBe(true);
 });

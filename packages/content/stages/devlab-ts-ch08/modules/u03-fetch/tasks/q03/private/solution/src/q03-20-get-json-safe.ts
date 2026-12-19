@@ -17,3 +17,21 @@ export async function getJsonSafe(url: string): Promise<unknown> {
     return undefined;
   }
 }
+
+export async function loadValid<T>(
+  urls: readonly string[],
+  guard: (value: unknown) => value is T,
+): Promise<{ rows: { url: string; value: T }[]; failed: number[] }> {
+  const data = await Promise.all(urls.map((url) => getJsonSafe(url)));
+  const rows: { url: string; value: T }[] = [];
+  const failed: number[] = [];
+  for (const [index, url] of urls.entries()) {
+    const value = data[index];
+    if (value !== undefined && guard(value)) {
+      rows.push({ url, value });
+    } else {
+      failed.push(index);
+    }
+  }
+  return { rows, failed };
+}

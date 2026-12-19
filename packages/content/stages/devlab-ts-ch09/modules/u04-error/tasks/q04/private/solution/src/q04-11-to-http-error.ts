@@ -23,3 +23,13 @@ export class NotFoundError extends HttpError {
 export function toHttpError(status: number): HttpError {
   return status === 404 ? new NotFoundError("ページ") : new HttpError(status, `HTTP ${status}`);
 }
+
+export function httpErrors(codes: readonly number[]): Map<number, HttpError> {
+  const table = new Map<number, HttpError>();
+  for (const code of codes) {
+    if (Number.isInteger(code) && code >= 400 && code <= 599 && !table.has(code)) {
+      table.set(code, toHttpError(code));
+    }
+  }
+  return table;
+}

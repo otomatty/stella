@@ -24,3 +24,14 @@ export class NotFoundError extends HttpError {
 export function httpStatusOf(error: unknown): number | undefined {
   return error instanceof HttpError ? error.status : undefined;
 }
+
+export function httpCodes(errors: readonly unknown[]): number[] {
+  const codes = new Set<number>();
+  for (const error of errors) {
+    const status = httpStatusOf(error);
+    if (status !== undefined) {
+      codes.add(status);
+    }
+  }
+  return [...codes];
+}

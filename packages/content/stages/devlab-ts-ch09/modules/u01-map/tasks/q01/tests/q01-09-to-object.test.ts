@@ -10,3 +10,15 @@ test("問9 toObject", () => {
   expectTypeOf(toObject).parameters.toEqualTypeOf<[Map<string, number>]>();
   expectTypeOf(toObject).returns.toEqualTypeOf<Record<string, number>>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(
+    toObject(
+      new Map([
+        ["__proto__", 2],
+        ["a", 0],
+      ]),
+    ),
+  ).toStrictEqual({ ["__proto__"]: 2, a: 0 });
+  expect(toObject(new Map<string, number>())).toStrictEqual({});
+});

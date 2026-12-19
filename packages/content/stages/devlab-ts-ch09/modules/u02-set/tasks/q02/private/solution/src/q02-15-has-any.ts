@@ -8,3 +8,17 @@
 export function hasAny(set: Set<string>, values: string[]): boolean {
   return values.some((value) => set.has(value));
 }
+
+export function matchingGroups(
+  groups: ReadonlyMap<string, string[]>,
+  selected: Set<string>,
+  denied: Set<string>,
+): string[] {
+  const out: string[] = [];
+  for (const [name, values] of groups) {
+    if (hasAny(selected, values) && !hasAny(denied, values)) {
+      out.push(name);
+    }
+  }
+  return out;
+}

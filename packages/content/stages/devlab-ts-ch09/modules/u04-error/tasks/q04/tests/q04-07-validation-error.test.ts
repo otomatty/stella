@@ -13,3 +13,10 @@ test("問7 ValidationError", () => {
   expectTypeOf(ValidationError).constructorParameters.toEqualTypeOf<[string, string]>();
   expectTypeOf(error).toHaveProperty("field").toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  const error = new ValidationError("age", "入力");
+  expect(error).toBeInstanceOf(Error);
+  expect(error.field).toBe("age");
+  expect(error.message).toBe("入力");
+});

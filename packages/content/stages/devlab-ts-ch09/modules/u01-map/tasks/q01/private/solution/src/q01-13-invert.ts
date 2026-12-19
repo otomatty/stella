@@ -10,3 +10,16 @@ export function invert(map: Map<string, string>): Map<string, string> {
   }
   return result;
 }
+
+export function reverseGroups(data: ReadonlyMap<string, string>): Map<string, string[]> {
+  const result = new Map<string, string[]>();
+  for (const [key, value] of data) {
+    const group = result.get(value);
+    if (group === undefined) {
+      result.set(value, [key]);
+    } else {
+      group.push(key);
+    }
+  }
+  return result;
+}

@@ -15,3 +15,17 @@ export function orderTotal(
   }
   return total;
 }
+
+export function combined(
+  prices: Record<Category, number>,
+  ...orders: Partial<Record<Category, number>>[]
+): { counts: Record<Category, number>; total: number } {
+  const counts: Record<Category, number> = { food: 0, drink: 0, other: 0 };
+  const categories: Category[] = ["food", "drink", "other"];
+  for (const order of orders) {
+    for (const key of categories) {
+      counts[key] += order[key] ?? 0;
+    }
+  }
+  return { counts, total: orderTotal(prices, counts) };
+}

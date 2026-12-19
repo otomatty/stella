@@ -14,3 +14,20 @@ export function rejectedMessages(promises: Promise<unknown>[]): Promise<string[]
     }),
   );
 }
+
+export function errorSummary(
+  promises: Promise<unknown>[],
+): Promise<{ message: string; count: number }[]> {
+  return rejectedMessages(promises).then((messages) => {
+    const out: { message: string; count: number }[] = [];
+    for (const message of messages) {
+      const found = out.find((x) => x.message === message);
+      if (found === undefined) {
+        out.push({ message, count: 1 });
+      } else {
+        found.count++;
+      }
+    }
+    return out;
+  });
+}

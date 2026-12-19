@@ -8,3 +8,14 @@ export function settledCount(promises: Promise<number>[]): Promise<number> {
     (results) => results.filter((r) => r.status === "fulfilled").length,
   );
 }
+
+export function enough(
+  promises: Promise<number>[],
+  min: number,
+  report: (n: number) => void,
+): Promise<boolean> {
+  return settledCount(promises).then((n) => {
+    report(n);
+    return n >= min;
+  });
+}

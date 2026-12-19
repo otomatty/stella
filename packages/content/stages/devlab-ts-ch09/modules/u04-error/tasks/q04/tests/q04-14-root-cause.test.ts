@@ -12,3 +12,12 @@ test("問14 rootCause", () => {
   expectTypeOf(rootCause).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(rootCause).returns.toEqualTypeOf<unknown>();
 });
+
+test("境界と組み合わせ", () => {
+  const a = new Error("A");
+  const b = new Error("B", { cause: a });
+  a.cause = b;
+  expect(rootCause(b)).toBe(b);
+  expect(rootCause(new Error("", { cause: 0 }))).toBe(0);
+  expect(rootCause(new Error("", { cause: null }))).toBeNull();
+});

@@ -15,3 +15,23 @@ export async function untilFailure(tasks: readonly (() => Promise<string>)[]): P
   }
   return results;
 }
+
+export async function batchUntilFailure(
+  groups: readonly (readonly (() => Promise<string>)[])[],
+  done: (index: number) => void,
+): Promise<{ values: string[]; stoppedAt: number | undefined }> {
+  const values: string[] = [];
+  for (const [index, group] of groups.entries()) {
+    const results = await Promise.allSettled(group.map(async (task) => await task()));
+    done(index);
+    if (results.some((r) => r.status === "rejected")) {
+      return { values, stoppedAt: index };
+    }
+    for (const result of results) {
+      if (result.status === "fulfilled") {
+        values.push(result.value);
+      }
+    }
+  }
+  return { values, stoppedAt: undefined };
+}

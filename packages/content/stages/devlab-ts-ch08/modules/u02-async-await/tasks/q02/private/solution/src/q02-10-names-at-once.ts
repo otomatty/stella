@@ -21,7 +21,10 @@ export function fetchUser(id: number): Promise<User> {
     : Promise.resolve(user);
 }
 
-export async function namesAtOnce(ids: readonly number[]): Promise<string[]> {
-  const users = await Promise.all(ids.map((id) => fetchUser(id)));
+export async function namesAtOnce(
+  ids: readonly number[],
+  load: typeof fetchUser = fetchUser,
+): Promise<string[]> {
+  const users = await Promise.all(ids.map((id) => load(id)));
   return users.map((u) => u.name);
 }

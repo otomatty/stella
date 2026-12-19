@@ -20,7 +20,10 @@ export function getUser(id: number): Promise<User> {
     : Promise.resolve(user);
 }
 
-export async function loadedUsers(ids: readonly number[]): Promise<User[]> {
-  const results = await Promise.allSettled(ids.map((id) => getUser(id)));
+export async function loadedUsers(
+  ids: readonly number[],
+  load: typeof getUser = getUser,
+): Promise<User[]> {
+  const results = await Promise.allSettled(ids.map((id) => load(id)));
   return results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
 }

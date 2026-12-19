@@ -5,3 +5,5 @@
 export const ROLE_LABELS = { admin: "管理者", member: "一般" } as const;
 
 export type RoleLabels = typeof ROLE_LABELS;
+
+export type MemberLabel = RoleLabels["member"];

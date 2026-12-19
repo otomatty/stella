@@ -17,6 +17,13 @@
 //
 // 説明すること（答えは、この下に // のコメントで書く）
 // - インターフェースではなく抽象クラスを使うとよいのは、どんなときか
+//
+// 追加する関数も同じファイルから export します。
+// renderReports(reports: readonly Report[], include: (title: string) => boolean): string
+// 指定されたタイトルの条件に合うレポートだけを render し、順番を保って空行1行で区切ります。
+// 該当なしは空文字です。
+//
+// 復習　06章Q02問12、06章Q03問6、06章Q04問12、06章Q05問14
 
 export class Report {}
 

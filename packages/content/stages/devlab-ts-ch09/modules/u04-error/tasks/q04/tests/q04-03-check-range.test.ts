@@ -9,3 +9,9 @@ test("問3 checkRange", () => {
   expectTypeOf(checkRange).parameters.toEqualTypeOf<[number, number, number]>();
   expectTypeOf(checkRange).returns.toEqualTypeOf<number>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(checkRange(0, 0, 1)).toBe(0);
+  expect(checkRange(1, 0, 1)).toBe(1);
+  expect(() => checkRange(NaN, 0, 1)).toThrow(RangeError);
+});

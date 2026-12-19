@@ -5,7 +5,12 @@
 
 export function rootCause(error: unknown): unknown {
   let current = error;
+  const seen = new Set<Error>();
   while (current instanceof Error && current.cause !== undefined) {
+    if (seen.has(current)) {
+      return current;
+    }
+    seen.add(current);
     current = current.cause;
   }
   return current;

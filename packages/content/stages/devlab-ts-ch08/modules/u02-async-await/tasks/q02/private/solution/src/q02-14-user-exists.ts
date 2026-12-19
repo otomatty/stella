@@ -30,3 +30,13 @@ export async function userExists(id: number): Promise<boolean> {
     return false;
   }
 }
+
+export async function existing(ids: readonly number[]): Promise<number[]> {
+  const found: number[] = [];
+  for (const id of ids) {
+    if (!found.includes(id) && (await userExists(id))) {
+      found.push(id);
+    }
+  }
+  return found;
+}

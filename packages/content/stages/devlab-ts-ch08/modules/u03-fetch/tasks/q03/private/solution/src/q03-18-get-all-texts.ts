@@ -6,5 +6,25 @@ export const API = "https://api.example.com";
 
 export async function getAllTexts(urls: readonly string[]): Promise<string[]> {
   const responses = await Promise.all(urls.map((url) => fetch(url)));
+  for (const res of responses) {
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+  }
   return await Promise.all(responses.map((res) => res.text()));
+}
+
+export async function textRows(
+  urls: readonly string[],
+  accept: (s: string) => boolean,
+): Promise<{ url: string; text: string }[]> {
+  const texts = await getAllTexts(urls);
+  const rows: { url: string; text: string }[] = [];
+  for (const [i, url] of urls.entries()) {
+    const text = texts[i]?.trim() ?? "";
+    if (accept(text)) {
+      rows.push({ url, text });
+    }
+  }
+  return rows;
 }

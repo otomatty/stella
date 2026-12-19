@@ -5,3 +5,15 @@ export type User = { id: number; name: string; email: string; age: number };
 export type UserLabels = Record<keyof User, string>;
 
 export const USER_LABELS: UserLabels = { id: "ID", name: "名前", email: "メール", age: "年齢" };
+
+export function labeledDiff(a: User, b: User, keys: readonly (keyof UserLabels)[]): string[] {
+  const seen: (keyof UserLabels)[] = [];
+  const out: string[] = [];
+  for (const key of keys) {
+    if (a[key] !== b[key] && !seen.includes(key)) {
+      seen.push(key);
+      out.push(`${USER_LABELS[key]}: ${a[key]} → ${b[key]}`);
+    }
+  }
+  return out;
+}

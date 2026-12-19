@@ -10,3 +10,20 @@ export async function runInOrder(tasks: readonly (() => Promise<string>)[]): Pro
   }
   return results;
 }
+
+export async function recorded(
+  tasks: readonly (() => Promise<string>)[],
+  log: string[],
+): Promise<string[]> {
+  const jobs = tasks.map((task, i) => async (): Promise<string> => {
+    log.push(`開始 ${i}`);
+    try {
+      const value = await task();
+      log.push(`成功 ${i}`);
+      return value;
+    } finally {
+      log.push(`終了 ${i}`);
+    }
+  });
+  return await runInOrder(jobs);
+}

@@ -7,3 +7,13 @@ export type Options = { size: number; color: string; bold: boolean };
 export function toggleBold(options: Readonly<Options>): Options {
   return { ...options, bold: !options.bold };
 }
+
+export function switchBold(input: Readonly<Options>, n: number): Readonly<Options>[] {
+  const changes: Readonly<Options>[] = [];
+  let current = input;
+  for (let i = 0; i < n; i++) {
+    current = Object.freeze(toggleBold(current));
+    changes.push(current);
+  }
+  return changes;
+}

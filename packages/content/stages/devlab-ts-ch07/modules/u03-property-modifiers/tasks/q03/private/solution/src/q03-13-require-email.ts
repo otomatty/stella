@@ -10,3 +10,15 @@ export function requireEmail(profile: Profile): string {
   }
   return profile.email;
 }
+
+export function emailReport(people: readonly Profile[], missing: (name: string) => void): string[] {
+  const out: string[] = [];
+  for (const p of people) {
+    try {
+      out.push(requireEmail(p));
+    } catch {
+      missing(p.name);
+    }
+  }
+  return out;
+}

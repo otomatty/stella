@@ -86,3 +86,25 @@ export async function createPost(post: NewPost): Promise<number> {
   }
   return data.id;
 }
+
+export async function publishFor(
+  keyword: string,
+  title: string,
+): Promise<{ created: number[]; failedUsers: number[] }> {
+  const users = await searchUsers(keyword);
+  const seen: number[] = [];
+  const created: number[] = [];
+  const failedUsers: number[] = [];
+  for (const { id } of users) {
+    if (seen.includes(id)) {
+      continue;
+    }
+    seen.push(id);
+    try {
+      created.push(await createPost({ userId: id, title }));
+    } catch {
+      failedUsers.push(id);
+    }
+  }
+  return { created, failedUsers };
+}

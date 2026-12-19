@@ -6,3 +6,8 @@ test("問1 toSet", () => {
   expectTypeOf(toSet).parameters.toEqualTypeOf<[string[]]>();
   expectTypeOf(toSet).returns.toEqualTypeOf<Set<string>>();
 });
+
+test("境界と組み合わせ", () => {
+  expect([...toSet(["2", "1", "2", ""])]).toStrictEqual(["2", "1", ""]);
+  expect(toSet([]).size).toBe(0);
+});

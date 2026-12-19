@@ -12,3 +12,20 @@ export function attempt(
     return { ok: false, error: error instanceof Error ? error : new Error(String(error)) };
   }
 }
+
+export function runOnce(
+  keys: readonly string[],
+  run: (key: string) => number,
+): { values: Map<string, number>; errors: Map<string, string> } {
+  const values = new Map<string, number>();
+  const errors = new Map<string, string>();
+  for (const key of new Set(keys)) {
+    const result = attempt(() => run(key));
+    if (result.ok) {
+      values.set(key, result.value);
+    } else {
+      errors.set(key, result.error.message);
+    }
+  }
+  return { values, errors };
+}

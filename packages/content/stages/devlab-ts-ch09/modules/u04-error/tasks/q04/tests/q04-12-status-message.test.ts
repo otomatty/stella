@@ -9,3 +9,9 @@ test("問12 statusMessage", () => {
   expectTypeOf(statusMessage).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(statusMessage).returns.toEqualTypeOf<string>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(statusMessage(new HttpError(404, "x"))).toBe("通信エラー（404）");
+  expect(statusMessage(new NotFoundError("本"))).toBe("見つかりません");
+  expect(statusMessage({ message: "x" })).toBe("不明なエラー");
+});

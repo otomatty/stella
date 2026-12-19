@@ -10,7 +10,10 @@ export async function retryIf(
   attempts: number,
   shouldRetry: (error: unknown) => boolean,
 ): Promise<number> {
-  let lastError: unknown = new Error("attempts は1以上にしてください");
+  if (!Number.isInteger(attempts) || attempts < 1) {
+    throw new Error("attempts は1以上にしてください");
+  }
+  let lastError: unknown;
   for (let i = 0; i < attempts; i++) {
     try {
       return await task();
@@ -22,4 +25,24 @@ export async function retryIf(
     }
   }
   throw lastError;
+}
+
+export async function retryStatus(
+  task: Task,
+  attempts: number,
+  transient: (error: unknown) => boolean,
+  record: (message: string) => void,
+): Promise<number> {
+  return await retryIf(
+    async () => {
+      try {
+        return await task();
+      } catch (error) {
+        record(error instanceof Error ? error.message : "不明なエラー");
+        throw error;
+      }
+    },
+    attempts,
+    transient,
+  );
 }

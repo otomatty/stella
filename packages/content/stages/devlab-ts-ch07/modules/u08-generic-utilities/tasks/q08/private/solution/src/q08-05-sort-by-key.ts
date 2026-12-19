@@ -6,3 +6,20 @@
 export function sortByKey<T>(items: readonly T[], keyFn: (item: T) => number): T[] {
   return [...items].sort((a, b) => keyFn(a) - keyFn(b));
 }
+
+export function uniqueSorted<T>(
+  items: readonly T[],
+  key: (item: T) => string | number,
+  rank: (item: T) => number,
+): T[] {
+  const seen: (string | number)[] = [];
+  const out: T[] = [];
+  for (const x of items) {
+    const id = key(x);
+    if (!seen.includes(id)) {
+      seen.push(id);
+      out.push(x);
+    }
+  }
+  return sortByKey(out, rank);
+}

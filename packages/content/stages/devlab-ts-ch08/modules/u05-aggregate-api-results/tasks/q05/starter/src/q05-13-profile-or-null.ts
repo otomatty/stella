@@ -3,6 +3,9 @@
 // async と await を使ってください。
 // ユーザーと投稿の取得には定義済みの getUser と getPosts を使ってください。
 // 同時に始めた取得は Promise.all で待ってください。
+// profileOrNull は async function で宣言してください。
+//
+// 復習　問1、問4、問8、08章Q02問13、08章Q03問7
 
 export type User = { id: number; name: string };
 

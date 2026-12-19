@@ -6,3 +6,14 @@
 export function difference<T>(a: readonly T[], b: readonly T[]): T[] {
   return a.filter((item) => !b.includes(item));
 }
+
+export function differences<T>(
+  before: readonly T[],
+  after: readonly T[],
+): { removed: T[]; added: T[]; kept: T[] } {
+  return {
+    removed: difference(before, after),
+    added: difference(after, before),
+    kept: before.filter((v) => after.includes(v)),
+  };
+}

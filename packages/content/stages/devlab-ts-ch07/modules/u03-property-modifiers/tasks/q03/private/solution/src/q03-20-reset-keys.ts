@@ -19,3 +19,15 @@ export function resetKeys(options: Options, keys: readonly (keyof Options)[]): O
   }
   return result;
 }
+
+export type SettingKey = keyof typeof DEFAULT_OPTIONS;
+
+export function saveSettings(
+  base: Readonly<Options>,
+  patch: Partial<Options>,
+  reset: readonly SettingKey[],
+): { value: Readonly<Required<Options>>; changed: SettingKey[] } {
+  const value = Object.freeze(resetKeys({ ...base, ...patch }, reset));
+  const keys: SettingKey[] = ["size", "color", "bold"];
+  return { value, changed: keys.filter((k) => value[k] !== base[k]) };
+}

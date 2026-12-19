@@ -7,3 +7,8 @@ test("問3 monthOf", () => {
   expectTypeOf(monthOf).parameters.toEqualTypeOf<[Date]>();
   expectTypeOf(monthOf).returns.toEqualTypeOf<number>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(monthOf(new Date(2024, 11, 31))).toBe(12);
+  expect(monthOf(new Date(2025, 0, 1))).toBe(1);
+});

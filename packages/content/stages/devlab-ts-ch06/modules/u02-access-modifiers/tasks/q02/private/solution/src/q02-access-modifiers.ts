@@ -54,4 +54,12 @@ export class BankAccount {
   getHistory(): string[] {
     return [...this.history];
   }
+
+  transfer(to: BankAccount, amount: number): void {
+    if (to === this) {
+      throw new Error("同じ口座です");
+    }
+    this.withdraw(amount);
+    to.deposit(amount);
+  }
 }

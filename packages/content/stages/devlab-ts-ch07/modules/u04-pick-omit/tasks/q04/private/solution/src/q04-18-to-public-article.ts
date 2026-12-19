@@ -21,3 +21,10 @@ export function toPublicArticle(article: Article): PublicArticle {
     publishedAt: article.publishedAt,
   };
 }
+
+export function publicBy(articles: readonly Article[], author?: string): PublicArticle[] {
+  return articles
+    .filter((a) => author === undefined || a.author === author)
+    .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime())
+    .map((a) => toPublicArticle(a));
+}

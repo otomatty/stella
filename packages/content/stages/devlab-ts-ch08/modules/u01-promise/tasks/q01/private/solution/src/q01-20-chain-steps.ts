@@ -9,3 +9,27 @@ export function chainSteps(
 ): Promise<number> {
   return steps.reduce((acc, step) => acc.then(step), Promise.resolve(start));
 }
+
+export function runPlans(
+  starts: readonly number[],
+  steps: readonly ((n: number) => Promise<number>)[],
+  done: (index: number) => void,
+): Promise<{ values: number[]; failures: number[] }> {
+  const jobs = starts.map((start, i) =>
+    chainSteps(start, [...steps]).finally(() => {
+      done(i);
+    }),
+  );
+  return Promise.allSettled(jobs).then((items) => {
+    const values: number[] = [];
+    const failures: number[] = [];
+    for (const [i, r] of items.entries()) {
+      if (r.status === "fulfilled") {
+        values.push(r.value);
+      } else {
+        failures.push(i);
+      }
+    }
+    return { values, failures };
+  });
+}

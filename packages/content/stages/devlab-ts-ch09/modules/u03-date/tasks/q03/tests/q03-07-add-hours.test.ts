@@ -8,3 +8,10 @@ test("問7 addHours", () => {
   expectTypeOf(addHours).parameters.toEqualTypeOf<[Date, number]>();
   expectTypeOf(addHours).returns.toEqualTypeOf<Date>();
 });
+
+test("境界と組み合わせ", () => {
+  const d = new Date(2026, 2, 8, 1, 30);
+  expect(addHours(d, 2).getTime() - d.getTime()).toBe(7200000);
+  expect(addHours(d, -1.5)).toEqual(new Date(2026, 2, 8));
+  expect(addHours(d, 0)).not.toBe(d);
+});

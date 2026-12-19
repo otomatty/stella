@@ -8,3 +8,10 @@ test("問7 withRemoved", () => {
   expectTypeOf(withRemoved).parameters.toEqualTypeOf<[Set<string>, string]>();
   expectTypeOf(withRemoved).returns.toEqualTypeOf<Set<string>>();
 });
+
+test("境界と組み合わせ", () => {
+  const s = new Set(["a", "b"]);
+  expect(withRemoved(s, "Q")).not.toBe(s);
+  expect([...withRemoved(s, "a")]).toStrictEqual(["b"]);
+  expect([...s]).toStrictEqual(["a", "b"]);
+});

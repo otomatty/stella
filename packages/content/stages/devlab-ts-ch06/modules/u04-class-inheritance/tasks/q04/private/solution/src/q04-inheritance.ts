@@ -59,3 +59,17 @@ export function payroll(employees: readonly Employee[]): number {
 export function countManagers(employees: readonly Employee[]): number {
   return employees.filter((employee) => employee instanceof Manager).length;
 }
+
+export function department(
+  employees: readonly Employee[],
+  min: number,
+): { managers: number; annual: number; names: string[] } {
+  const staff = employees
+    .filter((e) => e.annualSalary() >= min)
+    .sort((a, b) => b.annualSalary() - a.annualSalary());
+  return {
+    managers: countManagers(staff),
+    annual: payroll(staff),
+    names: staff.map((e) => e.describe()),
+  };
+}

@@ -13,3 +13,12 @@ export function takeWhile<T>(items: readonly T[], predicate: (item: T) => boolea
   }
   return result;
 }
+
+export function takePrefix<T, U>(
+  items: readonly T[],
+  accept: (item: T) => boolean,
+  convert: (item: T) => U,
+): { converted: U[]; rest: T[] } {
+  const prefix = takeWhile(items, accept);
+  return { converted: prefix.map((item) => convert(item)), rest: items.slice(prefix.length) };
+}

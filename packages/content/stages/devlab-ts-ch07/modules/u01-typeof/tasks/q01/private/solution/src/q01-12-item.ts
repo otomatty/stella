@@ -6,3 +6,10 @@ export function makeItem(name: string, price: number) {
 }
 
 export type Item = ReturnType<typeof makeItem>;
+
+export function affordable(items: readonly Item[], limit: number): Item[] {
+  return items
+    .filter((item) => item.price <= limit)
+    .sort((a, b) => a.price - b.price)
+    .map((item) => ({ ...item }));
+}

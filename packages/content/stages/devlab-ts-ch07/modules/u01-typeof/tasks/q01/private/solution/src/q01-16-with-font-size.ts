@@ -12,3 +12,17 @@ export const SETTINGS = {
 export function withFontSize(settings: typeof SETTINGS, size: number): typeof SETTINGS {
   return { ...settings, fontSize: size };
 }
+
+export function changeSettings(
+  settings: typeof SETTINGS,
+  size: number,
+  patch: { email?: boolean; push?: boolean },
+): typeof SETTINGS {
+  if (!Number.isInteger(size) || size < 8 || size > 48) {
+    throw new Error("サイズが不正です");
+  }
+  return {
+    ...withFontSize(settings, size),
+    notifications: { ...settings.notifications, ...patch },
+  };
+}

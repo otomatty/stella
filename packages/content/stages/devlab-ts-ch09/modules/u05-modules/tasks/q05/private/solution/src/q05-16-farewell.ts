@@ -6,3 +6,15 @@ function farewell(name: string): string {
 }
 
 export default farewell;
+
+import greet from "./shared/q05-modules.lib";
+export function visitors(
+  names: readonly string[],
+  leaving: ReadonlySet<string>,
+): Map<string, string> {
+  const result = new Map<string, string>();
+  for (const name of new Set(names)) {
+    result.set(name, leaving.has(name) ? farewell(name) : greet(name));
+  }
+  return result;
+}

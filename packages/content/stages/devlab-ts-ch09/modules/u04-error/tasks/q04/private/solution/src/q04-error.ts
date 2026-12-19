@@ -84,3 +84,31 @@ export function describeError(error: unknown): string {
   }
   return "不明なエラー";
 }
+
+export function validateAttendance(rows: readonly { email: string; age: unknown; at: Date }[]): {
+  users: Map<number, User[]>;
+  problems: { index: number; messages: string[] }[];
+} {
+  const users = new Map<number, User[]>();
+  const problems: { index: number; messages: string[] }[] = [];
+  const known = new Map<number, Set<string>>();
+  for (const [index, row] of rows.entries()) {
+    const checked = validateUser(row);
+    if (!checked.ok) {
+      problems.push({ index, messages: checked.errors.map(describeError) });
+      continue;
+    }
+    const d = row.at;
+    const day = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const seen = known.get(day) ?? new Set<string>();
+    if (seen.has(checked.user.email)) {
+      continue;
+    }
+    seen.add(checked.user.email);
+    known.set(day, seen);
+    const group = users.get(day) ?? [];
+    group.push(checked.user);
+    users.set(day, group);
+  }
+  return { users, problems };
+}

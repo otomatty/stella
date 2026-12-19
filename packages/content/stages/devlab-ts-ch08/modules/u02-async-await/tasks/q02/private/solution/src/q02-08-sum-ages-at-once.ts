@@ -21,7 +21,11 @@ export function fetchUser(id: number): Promise<User> {
     : Promise.resolve(user);
 }
 
-export async function sumAgesAtOnce(a: number, b: number): Promise<number> {
-  const [first, second] = await Promise.all([fetchUser(a), fetchUser(b)]);
+export async function sumAgesAtOnce(
+  a: number,
+  b: number,
+  load: typeof fetchUser = fetchUser,
+): Promise<number> {
+  const [first, second] = await Promise.all([load(a), load(b)]);
   return first.age + second.age;
 }

@@ -14,3 +14,19 @@ test("問4 withScore", () => {
   expectTypeOf(withScore).parameters.toEqualTypeOf<[Map<string, number>, string, number]>();
   expectTypeOf(withScore).returns.toEqualTypeOf<Map<string, number>>();
 });
+
+test("境界と組み合わせ", () => {
+  const m = new Map<string, number>([
+    ["b", 0],
+    ["a", 2],
+    ["c", 2],
+  ]);
+  const out = withScore(m, "b", 5);
+  expect([...out]).toStrictEqual([
+    ["b", 5],
+    ["a", 2],
+    ["c", 2],
+  ]);
+  expect(m.get("b")).toBe(0);
+  expect(out).not.toBe(m);
+});

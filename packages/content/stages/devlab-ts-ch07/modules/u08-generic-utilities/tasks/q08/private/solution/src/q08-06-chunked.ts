@@ -4,7 +4,7 @@
 // 配列の引数は readonly T[] にし、元の配列は変更しません。
 
 export function chunked<T>(items: readonly T[], size: number): T[][] {
-  if (size < 1) {
+  if (!Number.isInteger(size) || size < 1) {
     throw new Error("size は1以上にしてください");
   }
   const result: T[][] = [];

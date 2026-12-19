@@ -6,3 +6,19 @@
 export function fastest(promises: Promise<string>[]): Promise<string> {
   return Promise.race(promises);
 }
+
+export function firstOr(
+  promises: Promise<string>[],
+  fallback: string,
+  log: string[],
+): Promise<string> {
+  const p =
+    promises.length === 0
+      ? Promise.resolve(fallback)
+      : fastest(promises)
+          .then((s) => s.trim())
+          .catch(() => fallback);
+  return p.finally(() => {
+    log.push("終了");
+  });
+}

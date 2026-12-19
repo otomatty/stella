@@ -3,9 +3,17 @@
 // 引数と戻り値に型注釈を付けます。
 
 export function fromPairs(pairs: readonly [string, number][]): Record<string, number> {
-  const result: Record<string, number> = {};
-  for (const [key, value] of pairs) {
-    result[key] = value;
+  return Object.fromEntries(pairs);
+}
+
+export function readColumns(
+  pairs: readonly [string, number][],
+  keys: readonly string[],
+): (number | null)[] {
+  const row = fromPairs(pairs);
+  const values: (number | null)[] = [];
+  for (const key of keys) {
+    values.push(Object.hasOwn(row, key) ? (row[key] ?? null) : null);
   }
-  return result;
+  return values;
 }

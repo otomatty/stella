@@ -34,3 +34,13 @@ export function pluck<T, K extends keyof T>(items: readonly T[], key: K): T[K][]
 export function withId<T extends object>(value: T, id: number): T & { id: number } {
   return { ...value, id };
 }
+
+export function labelRows<T extends object, K extends keyof T>(
+  rows: readonly T[],
+  key: K,
+  start: number,
+  select: (value: T[K]) => boolean,
+): { rows: (T & { id: number })[]; values: T[K][] } {
+  const picked = rows.filter((row) => select(getProperty(row, key)));
+  return { rows: picked.map((row, i) => withId(row, start + i)), values: pluck(picked, key) };
+}

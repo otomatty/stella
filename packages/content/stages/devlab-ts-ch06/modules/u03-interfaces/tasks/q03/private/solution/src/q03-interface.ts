@@ -71,3 +71,15 @@ export function largest(shapes: readonly Shape[]): Shape | undefined {
   }
   return best;
 }
+
+export function shapeReport(
+  shapes: readonly Shape[],
+  limit: number,
+): { count: number; area: number; largestName: string | undefined } {
+  const selected = shapes.filter((shape) => shape.perimeter() <= limit);
+  return {
+    count: selected.length,
+    area: totalArea(selected),
+    largestName: largest(selected)?.name,
+  };
+}

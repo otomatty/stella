@@ -7,3 +7,21 @@
 export function sortedByValue(scores: Map<string, number>): [string, number][] {
   return [...scores.entries()].sort((a, b) => b[1] - a[1]);
 }
+
+export function podium(
+  scores: Map<string, number>,
+  places: number,
+): { place: number; names: string[]; score: number }[] {
+  const out: { place: number; names: string[]; score: number }[] = [];
+  for (const [name, score] of sortedByValue(scores)) {
+    const last = out.at(-1);
+    if (last?.score === score) {
+      last.names.push(name);
+    } else if (out.length < places) {
+      out.push({ place: out.length + 1, names: [name], score });
+    } else {
+      break;
+    }
+  }
+  return out;
+}

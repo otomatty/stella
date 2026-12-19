@@ -10,3 +10,25 @@ export function sameMembers(a: string[], b: string[]): boolean {
   const setB = new Set(b);
   return setA.size === setB.size && [...setA].every((item) => setB.has(item));
 }
+
+export function teamChanges(
+  before: ReadonlyMap<string, string[]>,
+  after: ReadonlyMap<string, string[]>,
+): Map<string, { added: string[]; removed: string[] }> {
+  const out = new Map<string, { added: string[]; removed: string[] }>();
+  const teams = new Set([...before.keys(), ...after.keys()]);
+  for (const team of teams) {
+    const left = before.get(team) ?? [];
+    const right = after.get(team) ?? [];
+    if (sameMembers(left, right)) {
+      continue;
+    }
+    const a = new Set(left);
+    const b = new Set(right);
+    out.set(team, {
+      added: [...b].filter((x) => !a.has(x)),
+      removed: [...a].filter((x) => !b.has(x)),
+    });
+  }
+  return out;
+}

@@ -11,3 +11,13 @@ export function fillProfile(profile: Profile, defaults: Required<Profile>): Requ
     age: profile.age ?? defaults.age,
   };
 }
+
+export function profiles(
+  rows: readonly Profile[],
+  defaults: Required<Profile>,
+  key: "name" | "age",
+): Readonly<Required<Profile>>[] {
+  return rows
+    .map((p) => Object.freeze(fillProfile(p, defaults)))
+    .sort((a, b) => (key === "age" ? a.age - b.age : a.name.localeCompare(b.name)));
+}

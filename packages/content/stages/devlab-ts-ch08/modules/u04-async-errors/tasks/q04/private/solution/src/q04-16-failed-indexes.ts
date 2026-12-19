@@ -6,6 +6,13 @@
 export type Task = () => Promise<number>;
 
 export async function failedIndexes(tasks: readonly Task[]): Promise<number[]> {
-  const results = await Promise.allSettled(tasks.map((task) => task()));
+  const results = await Promise.allSettled(tasks.map(async (task) => await task()));
   return results.flatMap((r, i) => (r.status === "rejected" ? [i] : []));
+}
+
+export async function retryFailed(tasks: readonly Task[]): Promise<number[]> {
+  const failed = await failedIndexes(tasks);
+  const again = tasks.filter((_, i) => failed.includes(i));
+  const retry = await failedIndexes(again);
+  return failed.filter((_, i) => retry.includes(i));
 }

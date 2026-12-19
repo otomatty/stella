@@ -5,5 +5,23 @@
 export type Maybe<T> = T | null;
 
 export function orElse<T>(value: Maybe<T>, fallback: T): T {
-  return value ?? fallback;
+  if (value === null) {
+    return fallback;
+  }
+  return value;
+}
+
+export function restore<T>(
+  items: readonly Maybe<T>[],
+  fallback: T,
+): { values: T[]; replaced: number[] } {
+  const values: T[] = [];
+  const replaced: number[] = [];
+  for (const [i, value] of items.entries()) {
+    values.push(orElse<T>(value, fallback));
+    if (value === null) {
+      replaced.push(i);
+    }
+  }
+  return { values, replaced };
 }

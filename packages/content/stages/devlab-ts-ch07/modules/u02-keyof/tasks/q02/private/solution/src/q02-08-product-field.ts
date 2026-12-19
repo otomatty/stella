@@ -7,3 +7,7 @@ export type Product = { code: string; price: number; stock: number };
 export function productField(product: Product, key: keyof Product): string | number {
   return product[key];
 }
+
+export function sameField(a: Product, b: Product, key: keyof Product): boolean {
+  return productField(a, key) === productField(b, key);
+}

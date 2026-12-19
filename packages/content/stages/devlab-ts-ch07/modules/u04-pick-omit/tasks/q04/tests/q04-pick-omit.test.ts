@@ -1,3 +1,5 @@
+import source from "../src/q04-pick-omit.ts?raw";
+import { typeOperators } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
 import {
   type NewUser,
@@ -9,6 +11,7 @@ import {
   createUser,
   toPublic,
   toSummary,
+  onboard,
 } from "../src/q04-pick-omit";
 
 const createdAt = new Date("2026-12-01T09:00:00Z");
@@ -82,4 +85,36 @@ describe("applyUpdate", () => {
     expectTypeOf(applyUpdate).parameters.toEqualTypeOf<[User, UserUpdate]>();
     expectTypeOf(applyUpdate).returns.toEqualTypeOf<User>();
   });
+});
+
+test("onboard の確認", () => {
+  expectTypeOf(onboard).toEqualTypeOf<
+    (
+      input: NewUser,
+      id: number,
+      createdAt: Date,
+      ...updates: UserUpdate[]
+    ) => { summary: UserSummary; profile: PublicUser; changed: (keyof UserUpdate)[] }
+  >();
+  const input = Object.freeze({ name: "A", email: "a", password: "pw" });
+  const at = new Date(0);
+  expect(onboard(input, 0, at, { name: "B" }, { email: "b" }, { name: "A" })).toStrictEqual({
+    summary: { id: 0, name: "A" },
+    profile: { id: 0, name: "A", email: "b", createdAt: at },
+    changed: ["email"],
+  });
+  expect(onboard(input, 1, at).changed).toStrictEqual([]);
+  expect(onboard(input, 2, at, { email: "z", name: "" }).changed).toStrictEqual(["name", "email"]);
+});
+
+test("指定された型の作り方を確認する", () => {
+  const tagsPublicUser = typeOperators(source, "PublicUser");
+  expect(tagsPublicUser, "PublicUser").toContain("Omit");
+  const tagsUserSummary = typeOperators(source, "UserSummary");
+  expect(tagsUserSummary, "UserSummary").toContain("Pick");
+  const tagsNewUser = typeOperators(source, "NewUser");
+  expect(tagsNewUser, "NewUser").toContain("Omit");
+  const tagsUserUpdate = typeOperators(source, "UserUpdate");
+  expect(tagsUserUpdate, "UserUpdate").toContain("Partial");
+  expect(tagsUserUpdate, "UserUpdate").toContain("Pick");
 });

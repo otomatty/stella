@@ -21,3 +21,17 @@ export async function commentCount(postId: number): Promise<number> {
   const comments = await getComments(postId);
   return comments.length;
 }
+
+export async function popularPosts(
+  ids: readonly number[],
+  minimum: number,
+): Promise<{ id: number; count: number }[]> {
+  const rows: { id: number; count: number }[] = [];
+  for (const id of ids) {
+    const count = await commentCount(id);
+    if (count >= minimum) {
+      rows.push({ id, count });
+    }
+  }
+  return rows;
+}

@@ -6,3 +6,7 @@ import * as shop from "./shared/q05-modules.lib";
 export function siteTitle(page: string): string {
   return `${page} | ${shop.SITE_NAME}`;
 }
+
+export function storeHeading(page: string, price: number): string {
+  return `${siteTitle(page)}（${shop.formatYen(shop.priceWithTax(price))}）`;
+}

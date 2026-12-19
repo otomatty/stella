@@ -77,3 +77,14 @@ export async function runAll<T>(
   }
   return { values, errors };
 }
+
+export async function fallbackGroups<T>(
+  groups: readonly (readonly (() => Promise<T>)[])[],
+  attempts: number,
+): Promise<{ values: T[]; errors: string[] }> {
+  return await runAll(
+    groups.map(
+      (group) => () => firstSuccessful(group.map((task) => () => withRetry(task, attempts))),
+    ),
+  );
+}

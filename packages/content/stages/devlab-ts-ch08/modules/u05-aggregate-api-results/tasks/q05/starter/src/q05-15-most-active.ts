@@ -1,8 +1,12 @@
-// 問15 ids のユーザーと投稿を同時に取得し、投稿がいちばん多い人の名前を返す。ユーザーか投稿の取得に失敗した人は除く。だれもいなければ undefined
+// 問15 ids のユーザーと投稿を同時に取得し、投稿がいちばん多い人の名前を返す。
+// ユーザーか投稿の取得に失敗した人は除く。だれもいなければ undefined
 //     例: mostActive([2, 1, 4]) → "山田" で解決する
 // async と await を使ってください。
 // ユーザーと投稿の取得には定義済みの getUser と getPosts を使ってください。
 // ユーザーと投稿の取得の成否は Promise.all と Promise.allSettled を使って分けてください。
+// mostActive は async function で宣言してください。
+//
+// 復習　問8、問11、問13、08章Q02問11、08章Q04問16
 
 export type User = { id: number; name: string };
 

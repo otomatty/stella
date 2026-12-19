@@ -41,3 +41,8 @@ export async function userSummary(id: number): Promise<string> {
   const [user, posts] = await Promise.all([getUser(id), getPosts(id)]);
   return `${user.name}（投稿 ${posts.length}件）`;
 }
+
+export async function summaries(ids: readonly number[]): Promise<string[]> {
+  const records = await Promise.allSettled(ids.map((id) => userSummary(id)));
+  return records.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
+}

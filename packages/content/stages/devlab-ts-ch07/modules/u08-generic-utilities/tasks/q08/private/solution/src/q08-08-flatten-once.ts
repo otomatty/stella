@@ -10,3 +10,13 @@ export function flattenOnce<T>(nested: readonly (readonly T[])[]): T[] {
   }
   return result;
 }
+
+export function flattenUnique<T>(groups: readonly (readonly T[])[]): T[] {
+  const out: T[] = [];
+  for (const item of flattenOnce(groups)) {
+    if (!out.includes(item)) {
+      out.push(item);
+    }
+  }
+  return out;
+}

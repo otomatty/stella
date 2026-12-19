@@ -9,6 +9,14 @@
 // 5. 型 FetchedUser: fetchUser の戻り値（Promise）が解決した後の値の型（Awaited と ReturnType）
 //
 // 6. isActive(status) を書く。ActiveStatus なら true。戻り値の型は status is ActiveStatus
+//
+// 追加する関数も同じファイルから export します。
+// activeClicks(events: readonly { status: Status; event: AppEvent;
+//   user: FetchedUser }[]): { session: Session; click: ClickEvent }[]
+// isActive を満たす状態での click だけを選び、
+// 利用者 ID を createSession に渡して得たセッションとイベントを元の順で組にします。
+//
+// 復習　07章Q01問12、07章Q03問9、07章Q04問14、07章Q06問18、07章Q08問3
 
 export type Status = "draft" | "published" | "archived" | "deleted";
 export type AppEvent = { type: "click"; x: number; y: number } | { type: "key"; key: string };

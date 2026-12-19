@@ -6,3 +6,13 @@
 export function lastN<T>(items: readonly T[], n: number): T[] {
   return n <= 0 ? [] : items.slice(-n);
 }
+
+export function recent<T>(items: readonly T[], accept: (x: T) => boolean, n: number): T[] {
+  if (!Number.isInteger(n)) {
+    throw new RangeError("整数が必要です");
+  }
+  return lastN(
+    items.filter((x) => accept(x)),
+    n,
+  ).reverse();
+}

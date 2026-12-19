@@ -19,14 +19,188 @@
   "environment": "ts-test-02",
   "problems": [
     {
-      "id": "q02-access-modifiers-drill",
-      "title": "アクセス修飾子と readonly（ドリル）",
-      "after": "2-2-2"
+      "id": "q02-01-account",
+      "title": "口座番号を読み取り専用にする",
+      "after": "2-1-1"
+    },
+    {
+      "id": "q02-02-secret",
+      "title": "非公開の値を照合する",
+      "after": "2-1-2",
+      "refs": [
+        "1-1-4"
+      ]
+    },
+    {
+      "id": "q02-03-hidden-counter",
+      "title": "回数をメソッドで更新する",
+      "after": "2-1-2",
+      "refs": [
+        "1-1-4"
+      ]
+    },
+    {
+      "id": "q02-04-password",
+      "title": "入力の照合と伏せ字の表示を分ける",
+      "after": "2-1-2",
+      "refs": [
+        "1-1-4"
+      ]
+    },
+    {
+      "id": "q02-05-settings",
+      "title": "設定のコピーを保持する",
+      "after": "2-1-5",
+      "refs": [
+        "1-2-5"
+      ]
+    },
+    {
+      "id": "q02-06-serial-number",
+      "title": "接頭辞を付けて採番する",
+      "after": "2-1-5",
+      "refs": [
+        "1-1-4"
+      ]
+    },
+    {
+      "id": "q02-07-stock",
+      "title": "品目ごとの残りを調べて出庫する",
+      "after": "2-1-5",
+      "refs": [
+        "devlab-ts-ch04:1-1-1",
+        "1-1-4"
+      ]
+    },
+    {
+      "id": "q02-08-thermostat",
+      "title": "設定温度を範囲内に保つ",
+      "after": "2-1-5",
+      "refs": [
+        "devlab-ts-ch04:5-2-1",
+        "1-1-4"
+      ]
+    },
+    {
+      "id": "q02-09-member",
+      "title": "会員のログイン回数を管理する",
+      "after": "2-1-5",
+      "refs": [
+        "1-1-4"
+      ]
+    },
+    {
+      "id": "q02-10-fixed-point",
+      "title": "元の座標を変えずに移動する",
+      "after": "2-1-5",
+      "refs": [
+        "1-2-4"
+      ]
+    },
+    {
+      "id": "q02-11-prepaid",
+      "title": "残高不足の支払いを取り消す",
+      "after": "2-1-5",
+      "refs": [
+        "devlab-ts-ch04:5-2-1",
+        "devlab-ts-ch05:5-2-3",
+        "1-1-4"
+      ]
+    },
+    {
+      "id": "q02-12-frozen-list",
+      "title": "受け取った配列の一部を返す",
+      "after": "2-1-5",
+      "refs": [
+        "devlab-ts-ch05:3-2-2",
+        "1-2-3"
+      ]
+    },
+    {
+      "id": "q02-13-session",
+      "title": "ログイン状態で処理を切り替える",
+      "after": "2-1-5",
+      "refs": [
+        "devlab-ts-ch05:7-1-4",
+        "1-2-3"
+      ]
+    },
+    {
+      "id": "q02-14-number-cache",
+      "title": "計算結果を保存して再利用する",
+      "after": "2-1-5",
+      "refs": [
+        "devlab-ts-ch05:5-1-4",
+        "devlab-ts-ch05:7-1-4",
+        "1-2-3"
+      ]
+    },
+    {
+      "id": "q02-15-journal",
+      "title": "日誌を検索してコピーを返す",
+      "after": "2-1-5",
+      "refs": [
+        "devlab-ts-ch05:7-1-4",
+        "1-2-3"
+      ]
+    },
+    {
+      "id": "q02-16-ballot",
+      "title": "無効票を除いて中間結果を集める",
+      "after": "2-1-5",
+      "refs": [
+        "devlab-ts-ch04:2-1-2",
+        "devlab-ts-ch05:5-2-3",
+        "1-2-5"
+      ]
+    },
+    {
+      "id": "q02-17-review",
+      "title": "不正な評価を除いて平均を更新する",
+      "after": "2-1-5",
+      "refs": [
+        "devlab-ts-ch04:5-2-1",
+        "devlab-ts-ch05:2-1-1",
+        "1-2-3"
+      ]
+    },
+    {
+      "id": "q02-18-ticket",
+      "title": "使用済みの券を除いて入場を記録する",
+      "after": "2-1-5",
+      "refs": [
+        "devlab-ts-ch05:2-1-1",
+        "devlab-ts-ch05:5-2-3",
+        "1-2-5"
+      ]
+    },
+    {
+      "id": "q02-19-tank",
+      "title": "容量に応じてタンク間で水を移す",
+      "after": "2-1-5",
+      "refs": [
+        "devlab-ts-ch04:1-1-1",
+        "1-2-4"
+      ]
+    },
+    {
+      "id": "q02-20-pet-dog",
+      "title": "親クラスの名前で呼びかけに応答し履歴を守る",
+      "after": "2-2-2",
+      "refs": [
+        "devlab-ts-ch05:5-2-3",
+        "devlab-ts-ch05:7-1-4",
+        "1-2-5"
+      ]
     },
     {
       "id": "q02-access-modifiers",
       "title": "アクセス修飾子と readonly（応用問題）",
-      "after": "2-2-3"
+      "after": "2-2-3",
+      "refs": [
+        "devlab-ts-ch04:5-2-1",
+        "1-2-4"
+      ]
     }
   ],
   "submit": {
@@ -36,7 +210,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-object-oriented-class-access-modifiers",
     "SRC-typescriptbook-object-oriented-class-readonly-modifier-in-classes",

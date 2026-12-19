@@ -30,3 +30,11 @@ export function allFlags<T extends object>(obj: T, value: boolean): Flags<T> {
 export function toNullable<T extends object>(obj: T): Nullable<T> {
   return { ...obj };
 }
+
+export function readMasked<T extends object, K extends keyof T>(
+  obj: T,
+  flags: Flags<T>,
+  key: K,
+): T[K] | null {
+  return flags[key] ? toNullable(obj)[key] : null;
+}

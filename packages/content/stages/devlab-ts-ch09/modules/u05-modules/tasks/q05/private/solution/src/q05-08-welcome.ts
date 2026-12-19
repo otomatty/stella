@@ -6,3 +6,9 @@ import greet from "./shared/q05-modules.lib";
 export function welcome(name: string): string {
   return `${greet(name)}！`;
 }
+
+export function welcomeAll(names: readonly string[]): string[] {
+  const users = new Set(names.map((name) => name.trim()));
+  users.delete("");
+  return [...users].map((name) => welcome(name));
+}

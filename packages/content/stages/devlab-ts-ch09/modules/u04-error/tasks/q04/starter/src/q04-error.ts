@@ -20,11 +20,22 @@
 //    ValidationError 以外のエラーが投げられたときは、そのまま投げ直す
 //
 // 5. describeError(error)
-//    error の型は unknown。ValidationError なら "email: メールアドレスの形が違います" のように `${field}: ${message}`、
+//    error の型は unknown。ValidationError なら "email: メールアドレスの形が違います" のように
+// `${field}: ${message}`、
 //    それ以外の Error なら `エラー: ${message}`、Error でなければ "不明なエラー" を返す
 //
 // 説明すること（答えは、この下に // のコメントで書く）
 // - describeError で、ValidationError かどうかを Error かどうかより先に確かめる必要があるのはなぜか
+//
+// 追加する関数も同じファイルから export します。
+// validateAttendance(rows: readonly { email: string; age: unknown; at: Date }[]): { users: Map<number,
+//   User[]>; problems: { index: number; messages: string[] }[] }
+// 有効な日時の各行を validateUser で検査し、
+// 失敗は0始まりの位置と describeError による全メッセージを記録します。
+// 成功分はローカル日付の0時のミリ秒値でまとめ、
+// 同じ日の同じメールアドレスは最初に成功した1件だけ残します。順番はすべて入力順です。
+//
+// 復習　問16、問19、問20、09章Q01問12、09章Q02問18、09章Q03問16
 
 export type User = { email: string; age: number };
 export type ValidationResult = { ok: true; user: User } | { ok: false; errors: ValidationError[] };

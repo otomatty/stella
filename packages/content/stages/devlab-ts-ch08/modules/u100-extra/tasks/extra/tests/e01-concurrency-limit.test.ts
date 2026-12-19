@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, expectTypeOf, test, vi } from "vitest";
-import { mapWithLimit } from "../src/e01-concurrency-limit";
+import { mapWithLimit, mapRetried } from "../src/e01-concurrency-limit";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -77,4 +77,24 @@ describe("mapWithLimit", () => {
       Promise<string[]>
     >();
   });
+});
+
+test("mapRetried の確認", async () => {
+  const calls: number[] = [];
+  const fn = (id: number): Promise<string> => {
+    calls.push(id);
+    return (id === 1 && calls.length === 1) || id === 2
+      ? Promise.reject(new Error("失敗"))
+      : Promise.resolve(String(id));
+  };
+  await expect(mapRetried([1, 2, 3], 1, fn)).resolves.toStrictEqual({
+    values: ["1", "3"],
+    failed: [1],
+  });
+  expect(calls).toStrictEqual([1, 1, 2, 2, 3]);
+  await expect(mapRetried(["a"], 2, () => Promise.resolve(undefined))).resolves.toStrictEqual({
+    values: [undefined],
+    failed: [],
+  });
+  await expect(mapWithLimit([1], 1.5, fn)).rejects.toThrow(Error);
 });

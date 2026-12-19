@@ -1,5 +1,14 @@
+import source from "../src/q05-todo-list.ts?raw";
+import { contract, concrete } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type Filter, type Todo, TodoList } from "../src/q05-todo-list";
+import {
+  type Filter,
+  type Todo,
+  TodoList,
+  type TodoReader,
+  LoggedList,
+  pendingTitles,
+} from "../src/q05-todo-list";
 
 const sample = (): TodoList => {
   const list = new TodoList();
@@ -75,4 +84,41 @@ describe("TodoList", () => {
       () => { all: number; active: number; done: number }
     >();
   });
+});
+
+test("pendingTitles の確認", () => {
+  expectTypeOf(pendingTitles).toEqualTypeOf<
+    (reader: TodoReader, accept: (s: string) => boolean) => string[]
+  >();
+  const log = new LoggedList();
+  expect(log).toBeInstanceOf(TodoList);
+  const first = log.add(" A ");
+  first.title = "X";
+  log.add("B");
+  log.add("C");
+  log.complete(2);
+  log.complete(2);
+  expect(() => {
+    log.complete(99);
+  }).toThrow("ToDo がありません: 99");
+  expect(pendingTitles(log, (s) => s !== "C")).toStrictEqual(["A"]);
+  log.remove(2);
+  log.history().push(42);
+  log.complete(1);
+  expect(log.history()).toStrictEqual([2, 1]);
+  expect(log.add("D").id).toBe(4);
+  expect(
+    pendingTitles(
+      { list: (f) => (f === "active" ? [{ id: 7, title: "独自", done: false }] : []) },
+      () => true,
+    ),
+  ).toStrictEqual(["独自"]);
+  expect(new LoggedList().history()).toStrictEqual([]);
+});
+
+test("内部の記録とクラスの宣言", () => {
+  expect(concrete(source, "TodoList").privateFields).toBeGreaterThan(0);
+  expect(contract(source, "TodoReader")).toBe(true);
+  expect(concrete(source, "TodoList").interfaces).toContain("TodoReader");
+  expect(concrete(source, "LoggedList").parent).toBe("TodoList");
 });

@@ -1,3 +1,5 @@
+import source from "../src/q02-access-modifiers.ts?raw";
+import { concrete } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
 import { BankAccount } from "../src/q02-access-modifiers";
 
@@ -30,8 +32,10 @@ describe("BankAccount", () => {
 
   test("id は書き換えられない", () => {
     const account = new BankAccount("A-005");
-    // @ts-expect-error id は readonly
-    account.id = "X";
+    void (() => {
+      // @ts-expect-error id は readonly
+      account.id = "X";
+    });
   });
 
   test("残高と履歴は外から見えない", () => {
@@ -49,4 +53,29 @@ describe("BankAccount", () => {
     expectTypeOf<BankAccount["getBalance"]>().toEqualTypeOf<() => number>();
     expectTypeOf<BankAccount["getHistory"]>().toEqualTypeOf<() => string[]>();
   });
+});
+
+test("状態の変化と境界", () => {
+  const a = new BankAccount("a", 20);
+  const b = new BankAccount("b");
+  a.transfer(b, 10);
+  expect(a.getBalance()).toBe(10);
+  expect(b.getBalance()).toBe(10);
+  expect(() => {
+    a.transfer(a, 2);
+  }).toThrow(Error);
+  expect(() => {
+    a.transfer(b, 11);
+  }).toThrow(Error);
+  expect(() => {
+    a.transfer(b, 0);
+  }).toThrow(Error);
+  expect(a.getHistory()).toStrictEqual(["出金 10"]);
+  expect(b.getHistory()).toStrictEqual(["入金 10"]);
+  expect(b.getBalance()).toBe(10);
+  expect(a.getBalance()).toBe(10);
+});
+
+test("アクセス修飾子で内部の値を守る", () => {
+  expect(concrete(source, "BankAccount").privateFields).toBeGreaterThanOrEqual(2);
 });

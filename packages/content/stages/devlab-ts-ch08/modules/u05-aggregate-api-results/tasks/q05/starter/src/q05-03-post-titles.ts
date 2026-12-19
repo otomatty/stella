@@ -2,6 +2,9 @@
 //     例: postTitles(2) → ["非同期処理のまとめ"] で解決する
 // async と await を使ってください。
 // 投稿の取得には定義済みの getPosts を使ってください。
+// postTitles は async function で宣言してください。
+//
+// 復習　問1、問2、08章Q02問10
 
 export type Post = { id: number; userId: number; title: string };
 

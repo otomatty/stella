@@ -8,3 +8,15 @@
 export function endOfMonth(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth() + 1, 0);
 }
+
+export function lastWorkday(date: Date, closed: ReadonlySet<number>): Date | undefined {
+  const current = endOfMonth(date);
+  while (current.getMonth() === date.getMonth()) {
+    const day = current.getDay();
+    if (day !== 0 && day !== 6 && !closed.has(current.getDate())) {
+      return current;
+    }
+    current.setDate(current.getDate() - 1);
+  }
+  return undefined;
+}

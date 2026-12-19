@@ -10,3 +10,8 @@ test("問1 makeDate", () => {
   expectTypeOf(makeDate).parameters.toEqualTypeOf<[number, number, number]>();
   expectTypeOf(makeDate).returns.toEqualTypeOf<Date>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(makeDate(2024, 2, 29)).toStrictEqual(new Date(2024, 1, 29));
+  expect(makeDate(2025, 1, 1)).toStrictEqual(new Date(2025, 0, 1));
+});

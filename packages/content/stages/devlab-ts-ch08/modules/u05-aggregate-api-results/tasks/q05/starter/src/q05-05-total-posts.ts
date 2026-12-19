@@ -3,6 +3,9 @@
 // async と await を使ってください。
 // 投稿の取得には定義済みの getPosts を使ってください。
 // 同時に始めた取得は Promise.all で待ってください。
+// totalPosts は async function で宣言してください。
+//
+// 復習　問3、問4、08章Q01問14、08章Q02問10
 
 export type Post = { id: number; userId: number; title: string };
 

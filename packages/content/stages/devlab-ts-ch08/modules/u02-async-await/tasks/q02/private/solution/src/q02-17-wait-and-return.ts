@@ -14,3 +14,18 @@ export async function waitAndReturn(ms: number, value: string): Promise<string> 
   await wait(ms);
   return value;
 }
+
+export async function delayedLines(
+  rows: readonly [number, string][],
+  publish: (text: string) => void,
+): Promise<string[]> {
+  const out: string[] = [];
+  for (const [ms, raw] of rows) {
+    const text = (await waitAndReturn(ms, raw)).trim();
+    if (text !== "") {
+      out.push(text);
+      publish(text);
+    }
+  }
+  return out;
+}

@@ -12,3 +12,18 @@ test("問1 getProp", () => {
   };
   expect(typeof call).toBe("function");
 });
+
+test("境界と組み合わせ", () => {
+  expect(getProp({ active: false }, "active")).toBe(false);
+  expect(getProp({ id: 0, name: "x" }, "id")).toBe(0);
+});
+
+test("異なる型でも引数と戻り値の対応を保つ", () => {
+  expectTypeOf(getProp).toEqualTypeOf<<T, K extends keyof T>(obj: T, key: K) => T[K]>();
+  expectTypeOf(getProp<{ id: number; name: string }, "name">).returns.toEqualTypeOf<
+    { id: number; name: string }["name"]
+  >();
+  expectTypeOf(getProp<{ id: number; active: boolean }, "active">).returns.toEqualTypeOf<
+    { id: number; active: boolean }["active"]
+  >();
+});

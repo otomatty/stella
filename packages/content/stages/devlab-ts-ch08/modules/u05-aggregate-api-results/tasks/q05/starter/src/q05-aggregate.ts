@@ -33,6 +33,17 @@
 // - withRetry(fn, attempts): 成功するまで fn() を全部で attempts 回まで呼び、成功したらその値を返す。
 //   すべて失敗したら最後の失敗をそのまま投げる。attempts が 1 未満なら Error を投げる。
 //   loadDashboard の投稿の取得で使う。try の中で Promise を返すときは return await と書く。
+// timeout では入力が早く終わったら成功・失敗ともにタイマーを解除します。
+//
+// 追加する関数も同じファイルから export します。
+// async function dashboardPages(api: Api, ids: readonly number[], size: number): Promise<string[]>
+// 重複する ID を最初だけ残してから size 人ずつに区切ります。組ごとに loadDashboard を待ち、
+// formatDashboard で1件ずつページの文字列を作ります。
+// 次の組には前の組の投稿の再試行も終わってから進みます。
+// 空の入力なら []、size が1以上の整数でなければ Error です。
+// loadProfile、loadUsers、loadDashboard は async function で宣言してください。
+//
+// 復習　問12、問14、問20、08章Q01問12、08章Q02問19、08章Q03問19、08章Q04問7
 
 function timeout() {}
 

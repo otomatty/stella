@@ -7,11 +7,24 @@ export function findLastItem<T>(
   items: readonly T[],
   predicate: (item: T) => boolean,
 ): T | undefined {
-  for (let i = items.length - 1; i >= 0; i--) {
-    const item = items[i];
-    if (item !== undefined && predicate(item)) {
+  for (const item of [...items].reverse()) {
+    if (predicate(item)) {
       return item;
     }
   }
   return undefined;
+}
+
+export function lastFields<T, K extends keyof T>(
+  groups: readonly (readonly T[])[],
+  key: K,
+  accept: (value: T[K]) => boolean,
+): (T[K] | undefined)[] {
+  return groups.map((g) => {
+    const row = findLastItem(g, (x) => accept(x[key]));
+    if (row === undefined || row === null) {
+      return undefined;
+    }
+    return row[key];
+  });
 }

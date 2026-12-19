@@ -8,3 +8,16 @@ export const DEFAULT_USER = { name: "ゲスト", age: 0, admin: false };
 export function cloneUser(): typeof DEFAULT_USER {
   return { ...DEFAULT_USER };
 }
+
+export function guests(names: readonly string[]): (typeof DEFAULT_USER)[] {
+  const out: (typeof DEFAULT_USER)[] = [];
+  for (const s of names) {
+    const name = s.trim();
+    if (name !== "") {
+      const user = cloneUser();
+      user.name = name;
+      out.push(user);
+    }
+  }
+  return out;
+}

@@ -3,11 +3,15 @@
 // 引数と戻り値に型注釈を付けます。
 
 export function filterRecord(record: Record<string, number>, min: number): Record<string, number> {
-  const result: Record<string, number> = {};
-  for (const [key, value] of Object.entries(record)) {
-    if (value >= min) {
-      result[key] = value;
+  return Object.fromEntries(Object.entries(record).filter(([, v]) => v >= min));
+}
+
+export function sumAbove(tables: readonly Record<string, number>[], min: number): number {
+  let total = 0;
+  for (const table of tables) {
+    for (const n of Object.values(filterRecord(table, min))) {
+      total += n;
     }
   }
-  return result;
+  return total;
 }

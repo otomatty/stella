@@ -21,10 +21,13 @@ export function fetchUser(id: number): Promise<User> {
     : Promise.resolve(user);
 }
 
-export async function averageAge(ids: readonly number[]): Promise<number> {
+export async function averageAge(
+  ids: readonly number[],
+  load: typeof fetchUser = fetchUser,
+): Promise<number> {
   if (ids.length === 0) {
     return 0;
   }
-  const users = await Promise.all(ids.map((id) => fetchUser(id)));
+  const users = await Promise.all(ids.map((id) => load(id)));
   return users.reduce((sum, u) => sum + u.age, 0) / users.length;
 }

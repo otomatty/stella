@@ -1,5 +1,14 @@
+import source from "../src/q04-async-errors.ts?raw";
+import { declaration } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { type Result, firstSuccessful, runAll, tryAsync, withRetry } from "../src/q04-async-errors";
+import {
+  type Result,
+  firstSuccessful,
+  runAll,
+  tryAsync,
+  withRetry,
+  fallbackGroups,
+} from "../src/q04-async-errors";
 
 // 呼ばれた回数を数え、失敗する回数を決められる関数を作る
 const flaky = (failTimes: number, value: string) => {
@@ -113,4 +122,38 @@ describe("runAll", () => {
       Promise<{ values: string[]; errors: string[] }>
     >();
   });
+});
+
+test("fallbackGroups の確認", async () => {
+  const trace: number[] = [];
+  const bad = (): Promise<string> => {
+    trace.push(1);
+    return Promise.reject(new Error("NG"));
+  };
+  const good = (): Promise<string> => {
+    trace.push(2);
+    return Promise.resolve("OK");
+  };
+  await expect(fallbackGroups([[bad, good, bad], [], [good]], 2)).resolves.toStrictEqual({
+    values: ["OK", "OK"],
+    errors: ["すべて失敗しました"],
+  });
+  expect(trace).toStrictEqual([1, 1, 2, 2]);
+  await expect(fallbackGroups([[() => Promise.resolve(0)]], 1)).resolves.toStrictEqual({
+    values: [0],
+    errors: [],
+  });
+  expectTypeOf(fallbackGroups<number>).returns.toEqualTypeOf<
+    Promise<{ values: number[]; errors: string[] }>
+  >();
+  expectTypeOf(fallbackGroups<string>).returns.toEqualTypeOf<
+    Promise<{ values: string[]; errors: string[] }>
+  >();
+});
+
+test("非同期の実行と例外処理", () => {
+  expect(declaration(source, "tryAsync").async).toBe(true);
+  expect(declaration(source, "withRetry").async).toBe(true);
+  expect(declaration(source, "firstSuccessful").async).toBe(true);
+  expect(declaration(source, "runAll").async).toBe(true);
 });

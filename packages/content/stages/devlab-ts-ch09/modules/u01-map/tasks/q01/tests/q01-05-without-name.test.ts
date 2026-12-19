@@ -11,3 +11,17 @@ test("問5 withoutName", () => {
   expectTypeOf(withoutName).parameters.toEqualTypeOf<[Map<string, number>, string]>();
   expectTypeOf(withoutName).returns.toEqualTypeOf<Map<string, number>>();
 });
+
+test("境界と組み合わせ", () => {
+  const m = new Map<string, number>([
+    ["a", 3],
+    ["b", -2],
+    ["x", 0],
+  ]);
+  expect(withoutName(m, "n")).not.toBe(m);
+  expect([...withoutName(m, "x")]).toStrictEqual([
+    ["a", 3],
+    ["b", -2],
+  ]);
+  expect(m.has("x")).toBe(true);
+});

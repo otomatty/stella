@@ -14,3 +14,14 @@ export function collectErrors(fns: (() => void)[]): string[] {
   }
   return messages;
 }
+
+export function failureGroups(groups: ReadonlyMap<string, (() => void)[]>): Map<string, string[]> {
+  const result = new Map<string, string[]>();
+  for (const [key, tasks] of groups) {
+    const messages = new Set(collectErrors(tasks));
+    if (messages.size > 0) {
+      result.set(key, [...messages]);
+    }
+  }
+  return result;
+}

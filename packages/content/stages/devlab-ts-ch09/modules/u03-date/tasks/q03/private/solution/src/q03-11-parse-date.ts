@@ -8,5 +8,17 @@ export function parseDate(text: string): Date {
   if (match === null) {
     throw new Error(`日付の形が違います: ${text}`);
   }
-  return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  const year = Number(match[1]);
+  const month = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const date = new Date(year, month, day);
+  if (
+    year < 1000 ||
+    date.getFullYear() !== year ||
+    date.getMonth() !== month ||
+    date.getDate() !== day
+  ) {
+    throw new Error(`日付が正しくありません: ${text}`);
+  }
+  return date;
 }

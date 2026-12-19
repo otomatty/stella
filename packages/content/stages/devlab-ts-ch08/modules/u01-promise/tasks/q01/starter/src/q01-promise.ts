@@ -20,6 +20,16 @@
 // 5. sumAll(promises)
 //    数値の Promise の配列を受け取り、すべて解決したら合計で解決する Promise<number> を返す。
 //    1つでも失敗したら、その失敗をそのまま返す
+//
+// 追加する関数も同じファイルから export します。
+// sumBefore(promises: readonly Promise<number>[], ms: number,
+//   setLoading: (busy: boolean) => void): Promise<number>
+// 個々の値に timeout を設定し、失敗や時間切れのものだけ orDefault で0にします。
+// sumAll で合計し、全体を withLoading で1度だけ囲みます。
+// timeout は先に入力の Promise が決まったとき、成功・失敗どちらも clearTimeout で残りのタイマーを止めます。
+// 関数は function で宣言します。この問全体で async と await は使いません。
+//
+// 復習　問4、問14、問16、07章Q06問18、07章Q08問3
 
 export function delay() {}
 

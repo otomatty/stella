@@ -10,7 +10,13 @@ export function countItems<T>(
   const counts: Record<string, number> = {};
   for (const item of items) {
     const key = keyFn(item);
-    counts[key] = (counts[key] ?? 0) + 1;
+    const value = Object.hasOwn(counts, key) ? (counts[key] ?? 0) : 0;
+    Object.defineProperty(counts, key, {
+      value: value + 1,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   }
   return counts;
 }

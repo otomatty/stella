@@ -9,3 +9,9 @@ test("問10 isNotFound", () => {
   expectTypeOf(isNotFound).parameters.toEqualTypeOf<[unknown]>();
   expectTypeOf(isNotFound).returns.toEqualTypeOf<boolean>();
 });
+
+test("境界と組み合わせ", () => {
+  expect(isNotFound({ status: 404 })).toBe(false);
+  expect(isNotFound(new HttpError(404, ""))).toBe(true);
+  expect(isNotFound(new HttpError(500, "404"))).toBe(false);
+});

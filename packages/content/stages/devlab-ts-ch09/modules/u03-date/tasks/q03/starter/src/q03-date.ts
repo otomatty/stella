@@ -1,5 +1,6 @@
 // 問題
-// 日付を扱う関数を書いてください。日付は、その環境の時刻（ローカル時刻）で扱う（getFullYear、getMonth、getDate など）。
+// 日付を扱う関数を書いてください。日付は、その環境の時刻（ローカル時刻）で扱う（getFullYear、getMonth、
+// getDate など）。
 // 引数の Date は変えないこと（Date は setDate などで中身を書き換えられるので、新しい Date を作って返す）。
 // 月は Date の中では 0〜11 で数える（1月が 0）ことに注意する。
 //
@@ -20,6 +21,14 @@
 //
 // 説明すること（答えは、この下に // のコメントで書く）
 // - new Date(2026, 3, 31) は何月何日になるか。なぜそうなるか
+//
+// 追加する関数も同じファイルから export します。
+// monthVisits(month: Date, events: readonly { at: Date; user: string }[]): { day: string; visitors: number }[]
+// 指定した月の全平日を古い順に一覧にします。Map と Set を使って、同じ日の同一利用者は1回だけ数えます。
+// 訪問がない平日も0件で残し、別の月と週末を除きます。
+// 月初から endOfMonth までを daysBetween と addDays でたどり、isWeekend で選び、formatDate で日付を書きます。
+//
+// 復習　問16、問17、問20、09章Q01問12、09章Q02問18
 
 export function addDays() {}
 

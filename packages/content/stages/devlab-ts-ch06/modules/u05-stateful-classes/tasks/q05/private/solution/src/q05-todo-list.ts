@@ -48,7 +48,10 @@ class Counter {
 export type Todo = { readonly id: number; title: string; done: boolean };
 export type Filter = "all" | "active" | "done";
 
-export class TodoList {
+export interface TodoReader {
+  list(filter?: Filter): Todo[];
+}
+export class TodoList implements TodoReader {
   private todos: Todo[] = [];
   private readonly ids = new Counter();
 
@@ -89,4 +92,25 @@ export class TodoList {
     }
     return todo;
   }
+}
+
+export class LoggedList extends TodoList {
+  private readonly completed: number[] = [];
+  override complete(id: number): void {
+    const active = this.list("active").some((t) => t.id === id);
+    super.complete(id);
+    if (active) {
+      this.completed.push(id);
+    }
+  }
+  history(): number[] {
+    return [...this.completed];
+  }
+}
+
+export function pendingTitles(reader: TodoReader, accept: (s: string) => boolean): string[] {
+  return reader
+    .list("active")
+    .filter((t) => accept(t.title))
+    .map((t) => t.title);
 }

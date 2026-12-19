@@ -9,3 +9,18 @@ test("問3 lastOf", () => {
   expectTypeOf(lastOf(words)).toEqualTypeOf<string | undefined>();
   expectTypeOf(lastOf(empty)).toEqualTypeOf<number | undefined>();
 });
+
+test("オブジェクトと境界値", () => {
+  const a = { id: 1, active: false };
+  const b = { id: 1, active: false };
+  expect(lastOf(Object.freeze([a, b]))).toBe(b);
+  expect(lastOf<string>([])).toBeUndefined();
+});
+
+test("異なる型でも引数と戻り値の対応を保つ", () => {
+  expectTypeOf(lastOf).toEqualTypeOf<<T>(items: readonly T[]) => T | undefined>();
+  expectTypeOf(lastOf<number>).returns.toEqualTypeOf<number | undefined>();
+  expectTypeOf(lastOf<{ id: number; active: boolean }>).returns.toEqualTypeOf<
+    { id: number; active: boolean } | undefined
+  >();
+});

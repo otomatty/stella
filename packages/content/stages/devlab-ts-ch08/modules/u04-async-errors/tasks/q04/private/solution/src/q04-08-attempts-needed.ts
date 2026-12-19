@@ -6,7 +6,10 @@
 export type Task = () => Promise<number>;
 
 export async function attemptsNeeded(task: Task, max: number): Promise<number> {
-  let lastError: unknown = new Error("max は1以上にしてください");
+  if (!Number.isInteger(max) || max < 1) {
+    throw new Error("max は1以上にしてください");
+  }
+  let lastError: unknown;
   for (let i = 1; i <= max; i++) {
     try {
       await task();
@@ -16,4 +19,13 @@ export async function attemptsNeeded(task: Task, max: number): Promise<number> {
     }
   }
   throw lastError;
+}
+
+export async function attemptLog(task: Task, max: number, log: number[]): Promise<number> {
+  let n = 0;
+  return await attemptsNeeded(() => {
+    n++;
+    log.push(n);
+    return task();
+  }, max);
 }

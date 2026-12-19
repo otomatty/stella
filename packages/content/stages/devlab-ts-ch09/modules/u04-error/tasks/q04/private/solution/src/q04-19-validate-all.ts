@@ -8,3 +8,13 @@ export function validateAll(values: number[]): void {
     throw new AggregateError(errors, "負の数があります");
   }
 }
+
+export function validateDays(rows: readonly { date: Date; count: number }[]): Map<number, number> {
+  validateAll(rows.map((row) => row.count));
+  const totals = new Map<number, number>();
+  for (const { date, count } of rows) {
+    const key = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+    totals.set(key, (totals.get(key) ?? 0) + count);
+  }
+  return totals;
+}

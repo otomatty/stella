@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch06/u05-stateful-classes@10",
-  "contentHash": "12adb0412020da0636a697dcb2ac380db8c59d45acc9e739130a1bcc8268f9ad",
+  "unitId": "devlab-ts-ch06/u05-stateful-classes@11",
+  "contentHash": "b15d33b8282cefcf40927eb67b0cbef3df2770163d6b4ea1cfa350566d4f51bd",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

@@ -32,3 +32,22 @@ export function dedupe<K extends string | number, V>(
     return promise;
   };
 }
+
+export async function loadShared<K extends string | number, V>(
+  keys: readonly K[],
+  fn: (key: K) => Promise<V>,
+): Promise<{ values: V[]; failed: K[] }> {
+  const get = dedupe(fn);
+  const results = await Promise.allSettled(keys.map((key) => get(key)));
+  const values: V[] = [];
+  const failed: K[] = [];
+  for (const [i, key] of keys.entries()) {
+    const row = results[i];
+    if (row?.status === "fulfilled") {
+      values.push(row.value);
+    } else {
+      failed.push(key);
+    }
+  }
+  return { values, failed };
+}

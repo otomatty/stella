@@ -6,3 +6,10 @@
 export function allNumbers(promises: Promise<number>[]): Promise<number[]> {
   return Promise.all(promises);
 }
+
+export function firstDouble(promises: Promise<number>[]): Promise<number | undefined> {
+  return allNumbers(promises).then((values) => {
+    const first = values[0];
+    return first === undefined ? undefined : first * 2;
+  });
+}

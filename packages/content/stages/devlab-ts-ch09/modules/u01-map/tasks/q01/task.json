@@ -23,108 +23,177 @@
   "problems": [
     {
       "id": "q01-01-to-map",
-      "after": "1-1-1",
-      "title": "[名前, 点数] の配列から Map を作る"
+      "title": "[名前, 点数] の配列から Map を作る",
+      "after": "1-1-1"
     },
     {
       "id": "q01-02-score-of",
+      "title": "name の点数を返す",
       "after": "1-1-2",
-      "title": "name の点数を返す"
+      "refs": [
+        "devlab-ts-ch07:5-2-1"
+      ]
     },
     {
       "id": "q01-03-has-name",
+      "title": "name が Map のキーにあれば true",
       "after": "1-1-2",
-      "title": "name が Map のキーにあれば true"
+      "refs": [
+        "devlab-ts-ch07:2-2-3"
+      ]
     },
     {
       "id": "q01-04-with-score",
+      "title": "name に score を設定した新しい Map を返す",
       "after": "1-1-3",
-      "title": "name に score を設定した新しい Map を返す"
+      "refs": [
+        "devlab-ts-ch07:3-1-3"
+      ]
     },
     {
       "id": "q01-05-without-name",
+      "title": "name を取り除いた新しい Map を返す",
       "after": "1-1-3",
-      "title": "name を取り除いた新しい Map を返す"
+      "refs": [
+        "devlab-ts-ch07:3-1-3"
+      ]
     },
     {
       "id": "q01-06-size-of",
-      "after": "1-1-1",
-      "title": "Map に入っている数を返す"
+      "title": "Map に入っている数を返す",
+      "after": "1-1-3",
+      "refs": [
+        "devlab-ts-ch07:2-2-3",
+        "devlab-ts-ch07:3-1-3"
+      ]
     },
     {
       "id": "q01-07-names-of",
+      "title": "キーの配列を返す",
       "after": "1-2-1",
-      "title": "キーの配列を返す"
+      "refs": [
+        "devlab-ts-ch07:2-2-2"
+      ]
     },
     {
       "id": "q01-08-total-score",
+      "title": "値の合計を返す",
       "after": "1-2-1",
-      "title": "値の合計を返す"
+      "refs": [
+        "devlab-ts-ch07:5-2-1",
+        "devlab-ts-ch07:7-2-1"
+      ]
     },
     {
       "id": "q01-09-to-object",
+      "title": "Map をオブジェクトにする",
       "after": "1-2-2",
-      "title": "Map をオブジェクトにする"
+      "refs": [
+        "devlab-ts-ch07:5-2-1"
+      ]
     },
     {
       "id": "q01-10-from-object",
+      "title": "オブジェクトを Map にする",
       "after": "1-2-2",
-      "title": "オブジェクトを Map にする"
+      "refs": [
+        "devlab-ts-ch07:5-2-1"
+      ]
     },
     {
       "id": "q01-11-char-counts",
+      "title": "文字ごとの出てきた回数の Map を返す",
       "after": "1-2-3",
-      "title": "文字ごとの出てきた回数の Map を返す"
+      "refs": [
+        "devlab-ts-ch07:5-2-2"
+      ]
     },
     {
       "id": "q01-12-group-by-initial",
+      "title": "単語を、最初の1文字ごとにまとめた Map を返す",
       "after": "1-2-3",
-      "title": "単語を、最初の1文字ごとにまとめた Map を返す"
+      "refs": [
+        "devlab-ts-ch07:5-2-2"
+      ]
     },
     {
       "id": "q01-13-invert",
-      "after": "1-2-1",
-      "title": "キーと値を入れ替えた新しい Map を返す"
+      "title": "キーと値を入れ替えた新しい Map を返す",
+      "after": "1-2-3",
+      "refs": [
+        "devlab-ts-ch07:5-2-2"
+      ]
     },
     {
       "id": "q01-14-merge-add",
+      "title": "2つの Map をまとめた新しい Map を返す",
       "after": "1-2-3",
-      "title": "2つの Map をまとめた新しい Map を返す"
+      "refs": [
+        "devlab-ts-ch07:5-2-2"
+      ]
     },
     {
       "id": "q01-15-top-name",
+      "title": "値がいちばん大きいキーを返す",
       "after": "1-3-2",
-      "title": "値がいちばん大きいキーを返す"
+      "refs": [
+        "devlab-ts-ch07:5-2-1",
+        "devlab-ts-ch07:7-2-1"
+      ]
     },
     {
       "id": "q01-16-sorted-by-value",
+      "title": "[キー, 値] の配列を、値の大きい順に並べて返す",
       "after": "1-3-2",
-      "title": "[キー, 値] の配列を、値の大きい順に並べて返す"
+      "refs": [
+        "devlab-ts-ch07:5-2-1",
+        "devlab-ts-ch07:7-2-2"
+      ]
     },
     {
       "id": "q01-17-at-least",
-      "after": "1-3-1",
-      "title": "値が min 以上のものだけを残した新しい Map を返す"
+      "title": "値が min 以上のものだけを残した新しい Map を返す",
+      "after": "1-3-2",
+      "refs": [
+        "devlab-ts-ch07:5-2-1",
+        "devlab-ts-ch07:8-1-2"
+      ]
     },
     {
       "id": "q01-18-map-values",
-      "after": "1-3-1",
-      "title": "すべての値に fn を当てた新しい Map を返す"
+      "title": "すべての値に fn を当てた新しい Map を返す",
+      "after": "1-3-2",
+      "refs": [
+        "devlab-ts-ch07:5-2-1",
+        "devlab-ts-ch07:8-2-2"
+      ]
     },
     {
       "id": "q01-19-first-index",
+      "title": "単語ごとに、最初に出てきた位置の Map を返す",
       "after": "1-3-3",
-      "title": "単語ごとに、最初に出てきた位置の Map を返す"
+      "refs": [
+        "devlab-ts-ch07:5-2-2",
+        "devlab-ts-ch07:8-1-3"
+      ]
     },
     {
       "id": "q01-20-last-seen",
+      "title": "期間中の利用者を集計して最終時刻順に並べる",
       "after": "1-3-3",
-      "title": "{ user, time } の配列から、ユーザーごとのいちばん大きい time の Map を返す"
+      "refs": [
+        "devlab-ts-ch07:5-2-2",
+        "devlab-ts-ch07:8-2-2"
+      ]
     },
     {
       "id": "q01-map",
+      "title": "Map（応用問題）",
       "after": "1-3-3",
-      "title": "Map（応用問題）"
+      "refs": [
+        "devlab-ts-ch07:5-2-2",
+        "devlab-ts-ch07:8-2-2"
+      ]
     }
   ],
   "submit": {
@@ -134,7 +203,9 @@
     "explanation": false,
     "debuggingRecord": false
   },
-  "support": { "aiChat": false },
+  "support": {
+    "aiChat": false
+  },
   "sources": [
     "SRC-typescriptbook-builtin-api-map"
   ],

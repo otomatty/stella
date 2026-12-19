@@ -21,10 +21,13 @@ export function fetchUser(id: number): Promise<User> {
     : Promise.resolve(user);
 }
 
-export async function namesInOrder(ids: readonly number[]): Promise<string[]> {
+export async function namesInOrder(
+  ids: readonly number[],
+  load: typeof fetchUser = fetchUser,
+): Promise<string[]> {
   const names: string[] = [];
   for (const id of ids) {
-    const user = await fetchUser(id);
+    const user = await load(id);
     names.push(user.name);
   }
   return names;

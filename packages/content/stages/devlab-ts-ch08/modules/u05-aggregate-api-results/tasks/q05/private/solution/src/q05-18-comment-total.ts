@@ -40,3 +40,26 @@ export async function commentTotal(userId: number): Promise<number> {
   const lists = await Promise.all(posts.map((p) => getComments(p.id)));
   return lists.reduce((sum, comments) => sum + comments.length, 0);
 }
+
+export async function commentReport(
+  ids: readonly number[],
+): Promise<{ total: number; top: number | undefined; failed: number[] }> {
+  const results = await Promise.allSettled(ids.map((id) => commentTotal(id)));
+  let total = 0;
+  let top: number | undefined;
+  let max = -1;
+  const failed: number[] = [];
+  for (const [i, id] of ids.entries()) {
+    const result = results[i];
+    if (result?.status !== "fulfilled") {
+      failed.push(id);
+      continue;
+    }
+    total += result.value;
+    if (result.value > max) {
+      top = id;
+      max = result.value;
+    }
+  }
+  return { total, top, failed };
+}

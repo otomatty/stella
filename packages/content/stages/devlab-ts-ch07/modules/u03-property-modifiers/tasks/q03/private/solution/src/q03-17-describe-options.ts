@@ -8,3 +8,20 @@ export function describeOptions(options: Readonly<Options>): string {
   const base = `${options.size}px ${options.color}`;
   return options.bold ? `${base} 太字` : base;
 }
+
+export function descriptions(
+  start: Readonly<Options>,
+  changes: readonly Partial<Options>[],
+): string[] {
+  let current = start;
+  const rows: string[] = [];
+  for (const patch of changes) {
+    const next = { ...current, ...patch };
+    const text = describeOptions(next);
+    if (text !== describeOptions(current)) {
+      rows.push(text);
+    }
+    current = next;
+  }
+  return rows;
+}

@@ -12,3 +12,15 @@ export function intersection<T>(a: readonly T[], b: readonly T[]): T[] {
   }
   return result;
 }
+
+export function commonItems<T>(groups: readonly (readonly T[])[]): T[] {
+  const [first, ...rest] = groups;
+  if (first === undefined) {
+    return [];
+  }
+  let result = intersection(first, first);
+  for (const g of rest) {
+    result = intersection(result, g);
+  }
+  return result;
+}

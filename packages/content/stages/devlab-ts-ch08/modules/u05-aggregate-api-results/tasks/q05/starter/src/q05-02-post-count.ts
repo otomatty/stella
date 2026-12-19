@@ -2,6 +2,9 @@
 //     例: postCount(1) → 3 で解決する
 // async と await を使ってください。
 // 投稿の取得には定義済みの getPosts を使ってください。
+// postCount は async function で宣言してください。
+//
+// 復習　問1、08章Q01問6、08章Q02問1
 
 export type Post = { id: number; userId: number; title: string };
 

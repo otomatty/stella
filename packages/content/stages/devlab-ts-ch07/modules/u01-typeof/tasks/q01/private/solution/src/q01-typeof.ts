@@ -37,3 +37,21 @@ export type Theme = (typeof THEMES)[number];
 export function isTheme(text: string): text is Theme {
   return THEMES.some((theme) => theme === text);
 }
+
+export function buildConfig(input: {
+  theme: string;
+  host?: string;
+  port?: number;
+  debug?: boolean;
+}): { theme: Theme; settings: Config } | undefined {
+  const { theme, ...options } = input;
+  if (!isTheme(theme)) {
+    return undefined;
+  }
+  const p = options.port;
+  if (p !== undefined && (!Number.isInteger(p) || p < 1 || p > 65535)) {
+    return undefined;
+  }
+  const value = mergeConfig(options);
+  return { theme, settings: { ...value, features: { ...value.features } } };
+}

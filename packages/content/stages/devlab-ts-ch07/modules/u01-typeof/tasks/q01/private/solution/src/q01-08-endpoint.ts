@@ -4,3 +4,5 @@
 export const ENDPOINTS = { users: "/api/users", rooms: "/api/rooms" } as const;
 
 export type Endpoint = (typeof ENDPOINTS)[keyof typeof ENDPOINTS];
+
+export type EndpointName = keyof typeof ENDPOINTS;

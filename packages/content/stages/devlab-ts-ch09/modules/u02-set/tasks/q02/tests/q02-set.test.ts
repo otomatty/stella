@@ -1,5 +1,7 @@
+import source from "../src/q02-set.ts?raw";
+import { invoked } from "./syntax";
 import { describe, expect, expectTypeOf, test } from "vitest";
-import { difference, intersection, isSubset, union, unique } from "../src/q02-set";
+import { difference, intersection, isSubset, union, unique, memberships } from "../src/q02-set";
 
 describe("unique", () => {
   test("重複を除く", () => {
@@ -64,4 +66,24 @@ describe("isSubset", () => {
   test("型", () => {
     expectTypeOf(isSubset<number>).returns.toEqualTypeOf<boolean>();
   });
+});
+
+test("memberships の確認", () => {
+  const groups = new Map([
+    ["a", [1, 2, 3]],
+    ["b", [2]],
+  ]);
+  expect([...memberships(groups, [3, 2, 3])]).toStrictEqual([
+    ["a", { all: true, present: [3, 2], missing: [] }],
+    ["b", { all: false, present: [2], missing: [3] }],
+  ]);
+  expect(memberships(new Map([["a", ["x"]]]), []).get("a")?.all).toBe(true);
+  expect(isSubset<number>([], [])).toBe(true);
+  expect(isSubset<string>(["b", "b"], ["a"])).toBe(false);
+});
+
+test("Set を使った重複・所属の確認", () => {
+  expect(invoked(source, "intersection", "has")).toBe(true);
+  expect(invoked(source, "difference", "has")).toBe(true);
+  expect(invoked(source, "isSubset", "has")).toBe(true);
 });
