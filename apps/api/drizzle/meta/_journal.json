@@ -869,6 +869,13 @@
       "when": 1795046400042,
       "tag": "0126_devlab_problem_credits",
       "breakpoints": true
+    },
+    {
+      "idx": 125,
+      "version": "6",
+      "when": 1795046400043,
+      "tag": "0127_drop_task_problem_steps",
+      "breakpoints": true
     }
   ]
 }
