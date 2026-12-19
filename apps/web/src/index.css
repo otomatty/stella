@@ -1729,8 +1729,12 @@
   aspect-ratio: 1;
   /* margin の % は包含ブロックの幅が基準なので、正方形の一辺の半分だけ戻せる */
   margin: -100% 0 0 -100%;
-  background: conic-gradient(#ffc845, #fff, #ffc845, #fff, #ffc845);
+  background: conic-gradient(#ffc845, #f59e0b, #ffc845, #f59e0b, #ffc845);
   animation: peer-recent-border-spin 4s linear infinite;
+}
+
+.dark .peer-recent-card-glow-ring::before {
+  background: conic-gradient(#ffc845, #fff, #ffc845, #fff, #ffc845);
 }
 
 @keyframes peer-recent-border-spin {
