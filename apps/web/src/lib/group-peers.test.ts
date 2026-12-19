@@ -6,6 +6,7 @@ import {
   peerNow,
   peerStageBubble,
   peerStageShortLabels,
+  recentTier,
   stripSharedTitlePrefix,
 } from "./group-peers";
 
@@ -169,5 +170,36 @@ describe("吹き出し", () => {
   it("その先は題名を出さない", () => {
     expect(peerHiddenBubble(false)).toBe("まだ開いていないステージ");
     expect(peerHiddenBubble(true)).toBe("先に進んでいます");
+  });
+});
+
+describe("recentTier", () => {
+  const recent = (lessons: number, problems = 0, tasks = 0) => ({ lessons, problems, tasks });
+
+  it("null と undefined は段階 0", () => {
+    expect(recentTier(null)).toBe(0);
+    expect(recentTier(undefined)).toBe(0);
+  });
+
+  it.each([
+    [0, 0],
+    [49, 0],
+    [50, 1],
+    [99, 1],
+    [100, 2],
+    [149, 2],
+    [150, 3],
+    [500, 3],
+  ] as const)("合計 %i 件は段階 %i", (total, tier) => {
+    expect(recentTier(recent(total))).toBe(tier);
+  });
+
+  it("レッスン・問題・課題の合計で段階を決める", () => {
+    expect(recentTier(recent(20, 20, 9))).toBe(0);
+    expect(recentTier(recent(20, 20, 10))).toBe(1);
+    expect(recentTier(recent(40, 40, 19))).toBe(1);
+    expect(recentTier(recent(40, 40, 20))).toBe(2);
+    expect(recentTier(recent(50, 50, 49))).toBe(2);
+    expect(recentTier(recent(50, 50, 50))).toBe(3);
   });
 });
