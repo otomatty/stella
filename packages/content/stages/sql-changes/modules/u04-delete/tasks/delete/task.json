@@ -1,0 +1,157 @@
+{
+  "id": "sql-changes/u04-delete/delete",
+  "title": "取り消しと削除を使い分ける",
+  "kind": "connection",
+  "pattern": "sql-work-8-delete",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-analysis-monthly",
+      "sql-changes-update",
+      "sql-filter-range",
+      "sql-filter-match",
+      "sql-changes-trial",
+      "sql-audit-subquery"
+    ],
+    "assesses": [
+      "sql-changes-delete",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-update",
+    "SRC-pg18-returning",
+    "SRC-pg18-from",
+    "SRC-pg18-delete",
+    "SRC-pg18-constraints",
+    "SRC-pg18-trans",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-sub",
+    "SRC-pg18-comparison"
+  ],
+  "estimatedMinutes": 108,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　取引を残す対象を確認",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u01-precheck-precheck-q02",
+        "sql-select:6-1-3",
+        "sql-filter:3-1-1",
+        "sql-filter:1-1-1",
+        "3-1-2",
+        "sql-analysis:5-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "キャンセル後も行を保つ",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u03-update-update-q05",
+        "sql-select:6-1-3",
+        "3-1-2",
+        "sql-filter:3-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "承認された仮登録だけを削除",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u03-update-update-q04",
+        "sql-select:3-1-2",
+        "3-1-2",
+        "sql-filter:3-1-1",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "修正　削除の範囲を狭める",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-delete-delete-q03",
+        "sql-select:5-1-4",
+        "3-1-2",
+        "sql-filter:3-1-1",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "削除を取り消す",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-delete-delete-q04",
+        "sql-select:3-1-2",
+        "3-1-2",
+        "2-1-2",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　注記のある行を守る",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-delete-delete-q04",
+        "sql-audit:problem-u03-subquery-subquery-q05",
+        "sql-select:3-1-2",
+        "3-1-2",
+        "sql-audit:3-1-2",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　空の取込候補を破棄する",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-delete-delete-q05",
+        "sql-select:3-1-2",
+        "3-1-2",
+        "sql-filter:3-1-1",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

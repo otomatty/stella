@@ -55,6 +55,7 @@ export const SKILL_MAP_ISLANDS: readonly SkillMapIsland[] = [
   { category: "AWS資格", requires: ["dev-env-basics"] },
   { category: "Anthropic認定資格", requires: ["dev-env-basics"] },
   { category: "Python", requires: ["dev-env-basics"] },
+  { category: "SQL実践", requires: ["dev-env-basics"] },
   { category: "DevOps", requires: ["python-basics"] },
   { category: "Salesforce案件", requires: ["dev-env-basics"] },
   { category: "開発ラボG", requires: [], revealOneAtATime: true },
@@ -88,6 +89,7 @@ export const SKILL_MAP_ISLAND_MIN_TIERS: Readonly<Record<string, number>> = {
   Anthropic認定資格: 4,
   Python: 5,
   開発ラボG: 7,
+  SQL実践: 8,
 };
 
 /**

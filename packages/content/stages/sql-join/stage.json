@@ -1,0 +1,25 @@
+{
+  "format": 2,
+  "title": "05 複数の表を結び、数字を確かめる",
+  "category": "SQL実践",
+  "color": "green",
+  "description": "注文の顧客名や商品の明細をたどります。注文がない人を一覧に残し、顧客別の件数と金額を前の集計と突き合わせます。",
+  "header": "複数の表を結び、数字を確かめる",
+  "tenantId": "ses",
+  "audience": "granted",
+  "prerequisites": ["sql-aggregate"],
+  "parent": "sql-aggregate",
+  "plannedHours": 19.5,
+  "environment": "db-02",
+  "canDo": "顧客、注文、明細の関係を読み、対象がない人を残しながら二重計上を防げる",
+  "theme": "SQLで仕事のデータを扱う",
+  "modules": {
+    "u01-keys": "表の関係を読む",
+    "u02-inner": "一致する行を結ぶ",
+    "u03-left": "対応がない人も残す",
+    "u04-placement": "条件を置く場所を選ぶ",
+    "u05-lines": "明細をたどる",
+    "u06-double": "二重計上を見つける",
+    "u07-customers": "顧客別の帳票を作る"
+  }
+}

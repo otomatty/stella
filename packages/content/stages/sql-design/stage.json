@@ -1,0 +1,25 @@
+{
+  "format": 2,
+  "title": "09 表を設計し、既存のデータを守る",
+  "category": "SQL実践",
+  "color": "green",
+  "description": "誤った登録を防ぐ仕組みを表に持たせます。今の価格を変えても、注文当時の売上を再現できるようにします。",
+  "header": "表を設計し、既存のデータを守る",
+  "tenantId": "ses",
+  "audience": "granted",
+  "prerequisites": ["sql-changes"],
+  "parent": "sql-changes",
+  "plannedHours": 23.5,
+  "environment": "db-02",
+  "canDo": "制約のある表、ビュー、索引を作り、過去の明細を失わずに変更できる",
+  "theme": "SQLで仕事のデータを扱う",
+  "modules": {
+    "u01-model": "関係を図で読む",
+    "u02-create": "表と列を作る",
+    "u03-constraints": "不正な入力を防ぐ",
+    "u04-migration": "データを保って変える",
+    "u05-view": "利用者に必要な列を渡す",
+    "u06-index": "検索の仕方を読む",
+    "u07-history": "過去の売上を守る"
+  }
+}

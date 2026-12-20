@@ -11138,6 +11138,580 @@
       "review": {
         "status": "draft"
       }
+    },
+    {
+      "id": "SRC-pg18-table",
+      "title": "PostgreSQL 18 — 2.2. Concepts",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/tutorial-concepts.html",
+      "section": "Tables, rows and columns",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-query",
+      "title": "PostgreSQL 18 — 2.5. Querying a Table",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/tutorial-select.html",
+      "section": "SELECT, FROM and the select list",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-from",
+      "title": "PostgreSQL 18 — 7.2. Table Expressions",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/queries-table-expressions.html",
+      "section": "7.2.1. The FROM Clause",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-columns",
+      "title": "PostgreSQL 18 — 7.3. Select Lists",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/queries-select-lists.html",
+      "section": "7.3.1. Select-List Items / 7.3.3. DISTINCT",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-types",
+      "title": "PostgreSQL 18 — Chapter 8. Data Types",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/datatype.html",
+      "section": "Table 8.1. Data Types",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-syntax",
+      "title": "PostgreSQL 18 — 4.1. Lexical Structure",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/sql-syntax-lexical.html",
+      "section": "4.1.1. Identifiers and Key Words / 4.1.4. Special Characters",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-errors",
+      "title": "PostgreSQL 18 — Appendix A. PostgreSQL Error Codes",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/errcodes-appendix.html",
+      "section": "Class 42 — Syntax Error or Access Rule Violation",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-comparison",
+      "title": "PostgreSQL 18 — 9.2. Comparison Functions and Operators",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/functions-comparison.html",
+      "section": "範囲の比較、等号と不等号、IS NULL",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-logical",
+      "title": "PostgreSQL 18 — 9.1. Logical Operators",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/functions-logical.html",
+      "section": "AND、OR、NOTと未知の真理値",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-matching",
+      "title": "PostgreSQL 18 — 9.7. Pattern Matching",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/functions-matching.html",
+      "section": "9.7.1 LIKE とワイルドカード",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-membership",
+      "title": "PostgreSQL 18 — 9.25. Row and Array Comparisons",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/functions-comparisons.html",
+      "section": "9.25.1 IN、9.25.2 NOT IN",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-order",
+      "title": "PostgreSQL 18 — 7.5. Sorting Rows (ORDER BY)",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/queries-order.html",
+      "section": "複数の整列キー、ASC と DESC",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-limit",
+      "title": "PostgreSQL 18 — 7.6. LIMIT and OFFSET",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/queries-limit.html",
+      "section": "LIMIT と決定的な行順",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-numeric",
+      "title": "PostgreSQL 18 — 9.3. Mathematical Functions and Operators",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/functions-math.html",
+      "section": "整数除算、算術演算と round",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-cond",
+      "title": "PostgreSQL 18 — 9.18. Conditional Expressions",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/functions-conditional.html",
+      "section": "CASE、COALESCE、NULLIF",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-time",
+      "title": "PostgreSQL 18 — 9.9. Date/Time Functions and Operators",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/functions-datetime.html",
+      "section": "date_trunc と AT TIME ZONE",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-dates",
+      "title": "PostgreSQL 18 — 8.5. Date/Time Types",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/datatype-datetime.html",
+      "section": "date、timestamp、timestamptz の入力と出力",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-aggs",
+      "title": "PostgreSQL 18 — 9.21. Aggregate Functions",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/functions-aggregate.html",
+      "section": "count、sum、avg、min、max と空集合",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-group",
+      "title": "PostgreSQL 18 — 2.7. Aggregate Functions",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/tutorial-agg.html",
+      "section": "行の絞り込み、グループ化と HAVING",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-sub",
+      "title": "PostgreSQL 18 — 9.24. Subquery Expressions",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/functions-subquery.html",
+      "section": "EXISTS、NOT EXISTS、IN",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-cte",
+      "title": "PostgreSQL 18 — 7.8. WITH Queries (Common Table Expressions)",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/queries-with.html",
+      "section": "7.8.1 WITH による問い合わせの分解",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-sets",
+      "title": "PostgreSQL 18 — 7.4. Combining Queries (UNION, INTERSECT, EXCEPT)",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/queries-union.html",
+      "section": "UNION、EXCEPT と ALL",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-window",
+      "title": "PostgreSQL 18 — 3.5. Window Functions",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/tutorial-window.html",
+      "section": "OVER、PARTITION BY とフレーム",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-ranks",
+      "title": "PostgreSQL 18 — 9.22. Window Functions",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/functions-window.html",
+      "section": "順位関数と lag",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-trans",
+      "title": "PostgreSQL 18 — 3.4. Transactions",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/tutorial-transactions.html",
+      "section": "BEGIN、COMMIT、ROLLBACK と原子性",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-insert",
+      "title": "PostgreSQL 18 — INSERT",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/sql-insert.html",
+      "section": "INSERT の VALUES と問い合わせによる登録",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-update",
+      "title": "PostgreSQL 18 — 6.2. Updating Data",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/dml-update.html",
+      "section": "SET と WHERE による行の変更",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-delete",
+      "title": "PostgreSQL 18 — 6.3. Deleting Data",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/dml-delete.html",
+      "section": "DELETE と対象行の限定",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-returning",
+      "title": "PostgreSQL 18 — 6.4. Returning Data from Modified Rows",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/dml-returning.html",
+      "section": "変更した行からの RETURNING",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-constraints",
+      "title": "PostgreSQL 18 — 5.5. Constraints",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/ddl-constraints.html",
+      "section": "検査・一意性・主キー・外部キーの制約",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-alter",
+      "title": "PostgreSQL 18 — 5.7. Modifying Tables",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/ddl-alter.html",
+      "section": "列の追加、制約と既定値の変更",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-view",
+      "title": "PostgreSQL 18 — CREATE VIEW",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/sql-createview.html",
+      "section": "列の公開とビューの定義",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-index",
+      "title": "PostgreSQL 18 — 11.1. Introduction",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/indexes-intro.html",
+      "section": "索引による検索と維持コスト",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-plan",
+      "title": "PostgreSQL 18 — 14.1. Using EXPLAIN",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "section": "14.1.1 EXPLAIN の基礎と走査方法",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-create",
+      "title": "PostgreSQL 18 — 5.1. Table Basics",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/ddl-basics.html",
+      "section": "列とデータ型を指定する表定義",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-isolation",
+      "title": "PostgreSQL 18 — 13.2. Transaction Isolation",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
+      "section": "13.2.1 Read Committed と更新の再評価",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-cast",
+      "title": "PostgreSQL 18 — 4.2. Value Expressions",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/sql-expressions.html",
+      "section": "4.2.7 集約式、4.2.9 型変換、4.2.11 スカラー副問い合わせ",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-selectcmd",
+      "title": "PostgreSQL 18 — SELECT",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/sql-select.html",
+      "section": "SELECT の評価、DISTINCT、ORDER BY",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-multicol",
+      "title": "PostgreSQL 18 — 11.3. Multicolumn Indexes",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/indexes-multicolumn.html",
+      "section": "11.3 複数列索引と先頭列",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-createindex",
+      "title": "PostgreSQL 18 — CREATE INDEX",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/sql-createindex.html",
+      "section": "索引の作成、列順と一意性",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
+    },
+    {
+      "id": "SRC-pg18-ddl",
+      "title": "PostgreSQL 18 — CREATE TABLE",
+      "publisher": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/18/sql-createtable.html",
+      "section": "型、列の制約と表の制約の記法",
+      "kind": "reference",
+      "language": "en",
+      "documentVersion": {
+        "kind": "fixed",
+        "revision": "18"
+      },
+      "checkedAt": "2026-12-19"
     }
   ]
 }

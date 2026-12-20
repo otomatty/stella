@@ -1,0 +1,123 @@
+{
+  "id": "sql-select/u02-from/choose-table",
+  "title": "同じ名前の列を持つ表から、依頼に合う表を選ぶ",
+  "kind": "connection",
+  "pattern": "sql-pick-source",
+  "skills": {
+    "uses": [
+      "sql-table",
+      "sql-run"
+    ],
+    "assesses": [
+      "sql-from",
+      "sql-compare"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-from",
+    "SRC-pg18-query",
+    "SRC-pg18-table",
+    "SRC-pg18-columns"
+  ],
+  "estimatedMinutes": 35,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "午前の受付番号を読む",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "problem-u01-first-query-read-table-q01",
+        "1-1-3"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "午後の担当者を確かめる",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "problem-u02-from-choose-table-q01",
+        "1-1-2"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "返品された注文の番号を調べる",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-from-choose-table-q01",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "注文を受けたときの金額を読む",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-from-choose-table-q03",
+        "1-1-2"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "納品ごとの注文番号を照合する",
+      "folder": true,
+      "after": "2-1-3",
+      "refs": [
+        "problem-u02-from-choose-table-q04",
+        "2-1-2"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　来訪者名を届ける",
+      "folder": true,
+      "after": "2-1-3",
+      "refs": [
+        "problem-u02-from-choose-table-q02",
+        "2-1-2"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　販売ごとの店舗番号を調べる",
+      "folder": true,
+      "after": "2-1-3",
+      "refs": [
+        "problem-u02-from-choose-table-q05",
+        "problem-u01-first-query-read-table-q01",
+        "2-1-2"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "sql-aggregate/u07-report/report",
+  "title": "月次の数字を報告する",
+  "kind": "integration",
+  "pattern": "sql-work-4-report",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-lists-delivery",
+      "sql-aggregate-count",
+      "sql-aggregate-people",
+      "sql-aggregate-amounts",
+      "sql-aggregate-groups",
+      "sql-aggregate-having",
+      "sql-aggregate-rates",
+      "sql-lists-period",
+      "sql-lists-sort"
+    ],
+    "assesses": [
+      "sql-aggregate-report",
+      "sql-columns",
+      "sql-verify",
+      "sql-identity",
+      "sql-lists-period",
+      "sql-aggregate-people",
+      "sql-aggregate-amounts",
+      "sql-aggregate-having"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-aggs",
+    "SRC-pg18-group",
+    "SRC-pg18-dates",
+    "SRC-pg18-from",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-order",
+    "SRC-pg18-comparison",
+    "SRC-pg18-cond"
+  ],
+  "estimatedMinutes": 108,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　一覧で見積もる",
+      "folder": true,
+      "after": "7-1-1",
+      "refs": [
+        "problem-u01-count-count-q01",
+        "sql-select:4-1-3",
+        "sql-lists:6-1-2",
+        "sql-lists:1-1-2",
+        "6-1-2",
+        "sql-lists:7-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "注文と購入者を分ける",
+      "folder": true,
+      "after": "7-1-1",
+      "refs": [
+        "problem-u02-people-people-q04",
+        "sql-select:4-1-3",
+        "2-1-2",
+        "1-1-2"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "送料を除いた金額",
+      "folder": true,
+      "after": "7-1-1",
+      "refs": [
+        "problem-u03-amounts-amounts-q05",
+        "sql-select:6-1-3",
+        "3-1-1",
+        "sql-lists:6-1-2"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "修正　日付の取り違えを調べる",
+      "folder": true,
+      "after": "7-1-2",
+      "refs": [
+        "sql-lists:problem-u07-delivery-delivery-q02",
+        "sql-select:5-1-4",
+        "1-1-2",
+        "sql-lists:6-1-2",
+        "7-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "4月の売上を報告する",
+      "folder": true,
+      "after": "7-1-2",
+      "refs": [
+        "problem-u07-report-report-q02",
+        "problem-u07-report-report-q03",
+        "sql-select:4-1-3",
+        "2-1-2",
+        "1-1-2",
+        "7-1-1",
+        "sql-lists:7-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　合計の条件に変更する",
+      "folder": true,
+      "after": "7-1-2",
+      "refs": [
+        "problem-u07-report-report-q04",
+        "problem-u05-having-having-q04",
+        "sql-select:6-1-3",
+        "5-1-2",
+        "4-1-1",
+        "7-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　寄付受付の月報",
+      "folder": true,
+      "after": "7-1-2",
+      "refs": [
+        "problem-u07-report-report-q05",
+        "problem-u02-people-people-q04",
+        "sql-select:4-1-3",
+        "2-1-2",
+        "1-1-2",
+        "7-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

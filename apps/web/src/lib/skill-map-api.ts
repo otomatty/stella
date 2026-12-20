@@ -200,12 +200,13 @@ export async function staffEnrollStage(
  * `5` = さらに Python を島として描ける (未知のままだと、本土の親から橋を引いてしまう)。
  * `6` = 退役した C# の島に割り当てた版。
  * `7` = さらに開発ラボG を島として描ける (未知のままだと、STELLAの使い方から橋を引いてしまう)。
+ * `8` = SQL実践も独立したコースとして描ける。
  *
  * **ヘッダではなくクエリ引数**にしてある。独自ヘッダはサーバの CORS 許可リストに
  * 無いとプリフライトで弾かれ、API をロールバックした瞬間に全ての API 呼び出しが
  * 落ちる。クエリ引数なら CORS の対象外で、知らないサーバは黙って無視する。
  */
-const SKILL_MAP_TIERS = "7";
+const SKILL_MAP_TIERS = "8";
 
 export async function getSkillMap(): Promise<SkillMapMine> {
   const { skill_map, cleared_stages } = await apiFetch<{

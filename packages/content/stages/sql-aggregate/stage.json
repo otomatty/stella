@@ -1,0 +1,25 @@
+{
+  "format": 2,
+  "title": "04 件数、金額、割合を検算する",
+  "category": "SQL実践",
+  "color": "green",
+  "description": "注文数と購入者数の違いから始めます。件数、合計、割合を計算し、対象が0件でも説明できる集計を作ります。",
+  "header": "件数、金額、割合を検算する",
+  "tenantId": "ses",
+  "audience": "granted",
+  "prerequisites": ["sql-lists"],
+  "parent": "sql-lists",
+  "plannedHours": 17.5,
+  "environment": "db-02",
+  "canDo": "何を1件と数えるかを決め、顧客別の金額や割合を求めて元の一覧と照合できる",
+  "theme": "SQLで仕事のデータを扱う",
+  "modules": {
+    "u01-count": "数える対象を決める",
+    "u02-people": "人と取引を区別する",
+    "u03-amounts": "金額をまとめる",
+    "u04-groups": "何ごとに集計するかを決める",
+    "u05-having": "集計の前後で絞る",
+    "u06-rates": "割合を出す",
+    "u07-report": "月次の数字を報告する"
+  }
+}

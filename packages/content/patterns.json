@@ -522,5 +522,257 @@
   {
     "id": "dom-form-errors",
     "title": "送信で検証し、エラーを入力欄と結んで表示する"
+  },
+  {
+    "id": "sql-read-table",
+    "title": "受注票を見て、はじめてのSQLを動かす"
+  },
+  {
+    "id": "sql-pick-source",
+    "title": "同じ名前の列を持つ表から、依頼に合う表を選ぶ"
+  },
+  {
+    "id": "sql-pick-columns",
+    "title": "受け取る人に必要な列だけを返す"
+  },
+  {
+    "id": "sql-keep-values",
+    "title": "コードの先頭の0や日付をそのまま渡す"
+  },
+  {
+    "id": "sql-repair-query",
+    "title": "止まったSQLと、結果の違うSQLを直す"
+  },
+  {
+    "id": "sql-deliver-list",
+    "title": "依頼文から受注票を作り、元の表と照合する"
+  },
+  {
+    "id": "sql-work-2-match",
+    "title": "値が一致する行を選ぶ"
+  },
+  {
+    "id": "sql-work-2-boundary",
+    "title": "境界を決める"
+  },
+  {
+    "id": "sql-work-2-range",
+    "title": "条件を重ねる"
+  },
+  {
+    "id": "sql-work-2-choices",
+    "title": "どちらかを満たす行を選ぶ"
+  },
+  {
+    "id": "sql-work-2-patterns",
+    "title": "候補や文字で探す"
+  },
+  {
+    "id": "sql-work-2-nulls",
+    "title": "未登録を区別する"
+  },
+  {
+    "id": "sql-work-2-target",
+    "title": "対象の注文を選ぶ"
+  },
+  {
+    "id": "sql-work-3-sort",
+    "title": "順番を指定する"
+  },
+  {
+    "id": "sql-work-3-limit",
+    "title": "件数を限定する"
+  },
+  {
+    "id": "sql-work-3-distinct",
+    "title": "重複の意味を考える"
+  },
+  {
+    "id": "sql-work-3-calculate",
+    "title": "計算結果を添える"
+  },
+  {
+    "id": "sql-work-3-display",
+    "title": "表示条件を決める"
+  },
+  {
+    "id": "sql-work-3-period",
+    "title": "期間を決める"
+  },
+  {
+    "id": "sql-work-3-delivery",
+    "title": "月次一覧を納品する"
+  },
+  {
+    "id": "sql-work-4-count",
+    "title": "数える対象を決める"
+  },
+  {
+    "id": "sql-work-4-people",
+    "title": "人と取引を区別する"
+  },
+  {
+    "id": "sql-work-4-amounts",
+    "title": "金額をまとめる"
+  },
+  {
+    "id": "sql-work-4-groups",
+    "title": "何ごとに集計するかを決める"
+  },
+  {
+    "id": "sql-work-4-having",
+    "title": "集計の前後で絞る"
+  },
+  {
+    "id": "sql-work-4-rates",
+    "title": "割合を出す"
+  },
+  {
+    "id": "sql-work-4-report",
+    "title": "月次の数字を報告する"
+  },
+  {
+    "id": "sql-work-5-keys",
+    "title": "表の関係を読む"
+  },
+  {
+    "id": "sql-work-5-inner",
+    "title": "一致する行を結ぶ"
+  },
+  {
+    "id": "sql-work-5-left",
+    "title": "対応がない人も残す"
+  },
+  {
+    "id": "sql-work-5-placement",
+    "title": "条件を置く場所を選ぶ"
+  },
+  {
+    "id": "sql-work-5-lines",
+    "title": "明細をたどる"
+  },
+  {
+    "id": "sql-work-5-double",
+    "title": "二重計上を見つける"
+  },
+  {
+    "id": "sql-work-5-customers",
+    "title": "顧客別の帳票を作る"
+  },
+  {
+    "id": "sql-work-6-scope",
+    "title": "あいまいな依頼を確認する"
+  },
+  {
+    "id": "sql-work-6-trace",
+    "title": "既存のSQLを調べる"
+  },
+  {
+    "id": "sql-work-6-subquery",
+    "title": "別の結果を条件にする"
+  },
+  {
+    "id": "sql-work-6-cte",
+    "title": "途中結果を分ける"
+  },
+  {
+    "id": "sql-work-6-compare",
+    "title": "二つの一覧を突き合わせる"
+  },
+  {
+    "id": "sql-work-6-difference",
+    "title": "売上の差を説明する"
+  },
+  {
+    "id": "sql-work-7-months",
+    "title": "月ごとに集計する"
+  },
+  {
+    "id": "sql-work-7-empty",
+    "title": "売上のない月を残す"
+  },
+  {
+    "id": "sql-work-7-rank",
+    "title": "順位の意味を決める"
+  },
+  {
+    "id": "sql-work-7-previous",
+    "title": "前月と比べる"
+  },
+  {
+    "id": "sql-work-7-monthly",
+    "title": "月報を仕上げる"
+  },
+  {
+    "id": "sql-work-8-precheck",
+    "title": "変更前に止まれるようにする"
+  },
+  {
+    "id": "sql-work-8-trial",
+    "title": "試して取り消す"
+  },
+  {
+    "id": "sql-work-8-update",
+    "title": "狙った行だけを直す"
+  },
+  {
+    "id": "sql-work-8-delete",
+    "title": "取り消しと削除を使い分ける"
+  },
+  {
+    "id": "sql-work-8-atomic",
+    "title": "複数の変更をまとめる"
+  },
+  {
+    "id": "sql-work-8-impact",
+    "title": "訂正後の影響を報告する"
+  },
+  {
+    "id": "sql-work-9-model",
+    "title": "関係を図で読む"
+  },
+  {
+    "id": "sql-work-9-create",
+    "title": "表と列を作る"
+  },
+  {
+    "id": "sql-work-9-constraints",
+    "title": "不正な入力を防ぐ"
+  },
+  {
+    "id": "sql-work-9-migration",
+    "title": "データを保って変える"
+  },
+  {
+    "id": "sql-work-9-view",
+    "title": "利用者に必要な列を渡す"
+  },
+  {
+    "id": "sql-work-9-index",
+    "title": "検索の仕方を読む"
+  },
+  {
+    "id": "sql-work-9-history",
+    "title": "過去の売上を守る"
+  },
+  {
+    "id": "sql-work-10-roster",
+    "title": "受付名簿を作る"
+  },
+  {
+    "id": "sql-work-10-seats",
+    "title": "空席と参加率を報告する"
+  },
+  {
+    "id": "sql-work-10-attendance",
+    "title": "参加者の増減を調べる"
+  },
+  {
+    "id": "sql-work-10-rebook",
+    "title": "予約台帳を変更する"
+  },
+  {
+    "id": "sql-work-10-handover",
+    "title": "変更依頼に応える"
   }
 ]

@@ -1,0 +1,4 @@
+BEGIN;
+ALTER TABLE orders
+ADD COLUMN source text DEFAULT '不明';
+COMMIT;

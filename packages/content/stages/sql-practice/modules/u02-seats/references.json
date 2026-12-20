@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-practice/u02-seats@2",
+  "contentHash": "dd79cbd1faf34d13f2aef7a6eaf72ab9a71072dfce655a5c21c8d28486b7b149",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-seats/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-aggs", "SRC-pg18-group"],
+      "usedFor": "「予約を数えて空席を出す」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-seats/t1-start/assets/seat-count.svg",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-aggs", "SRC-pg18-group"],
+      "usedFor": "スライドと演習に共通する図を制作。定員3人の回に有効な予約が2件あれば、予約できるのは1席です。当日の欠席は予約の取消と区別します。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-seats/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-window", "SRC-pg18-ranks", "SRC-pg18-cte"],
+      "usedFor": "「出欠が変わったときの1行を選ぶ」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-seats/t3-check/slides.md",
+      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-cond", "SRC-pg18-numeric"],
+      "usedFor": "「会場の割合を計算する」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-seats/knowledge.md",
+      "sourceRefs": [
+        "SRC-pg18-from",
+        "SRC-pg18-aggs",
+        "SRC-pg18-group",
+        "SRC-pg18-window",
+        "SRC-pg18-ranks",
+        "SRC-pg18-cte",
+        "SRC-pg18-cond",
+        "SRC-pg18-numeric"
+      ],
+      "usedFor": "「空席と参加率を報告する」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/seats/README.md",
+      "sourceRefs": [
+        "SRC-pg18-from",
+        "SRC-pg18-aggs",
+        "SRC-pg18-group",
+        "SRC-pg18-window",
+        "SRC-pg18-ranks",
+        "SRC-pg18-cte",
+        "SRC-pg18-cond",
+        "SRC-pg18-numeric",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-order",
+        "SRC-pg18-comparison",
+        "SRC-pg18-dates"
+      ],
+      "usedFor": "「空席と参加率を報告する」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

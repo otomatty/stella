@@ -1,0 +1,17 @@
+{
+  "scores": {
+    "example": "CREATE TABLE scores (athlete_id integer NOT NULL, group_id integer NOT NULL, points integer NOT NULL);\nINSERT INTO scores VALUES\n  (13, 1, 80),\n  (12, 1, 100),\n  (11, 1, 100),\n  (14, 1, 50),\n  (15, 2, 60),\n  (18, 2, 80),\n  (17, 2, 60),\n  (16, 2, 70);",
+    "other": "CREATE TABLE scores (athlete_id integer NOT NULL, group_id integer NOT NULL, points integer NOT NULL);\nINSERT INTO scores VALUES\n  (26, 4, 90),\n  (25, 4, 90),\n  (24, 4, 90),\n  (21, 4, 90),\n  (23, 4, 80),\n  (37, 2, 0),\n  (31, 2, 50),\n  (32, 2, 20),\n  (33, 2, 0),\n  (38, 2, 0);",
+    "empty": "CREATE TABLE scores (athlete_id integer NOT NULL, group_id integer NOT NULL, points integer NOT NULL);"
+  },
+  "ranking": {
+    "example": "CREATE TABLE ranking (code text NOT NULL, category text NOT NULL, units integer NOT NULL);\nINSERT INTO ranking VALUES\n  ('C', '本', 20),\n  ('A', '本', 20),\n  ('B', '本', 15),\n  ('D', '本', 9),\n  ('G', '文具', 5),\n  ('F', '文具', 5),\n  ('E', '文具', 10),\n  ('H', '文具', 5);",
+    "other": "CREATE TABLE ranking (code text NOT NULL, category text NOT NULL, units integer NOT NULL);\nINSERT INTO ranking VALUES\n  ('D', '本', 0),\n  ('C', '本', 10),\n  ('B', '本', 10),\n  ('A', '本', 10),\n  ('Y', '食品', 8),\n  ('Z', '食品', 6),\n  ('W', '食品', 6),\n  ('U', '食品', 6),\n  ('X', '食品', 2);",
+    "empty": "CREATE TABLE ranking (code text NOT NULL, category text NOT NULL, units integer NOT NULL);"
+  },
+  "runs": {
+    "example": "CREATE TABLE runs (runner_id integer NOT NULL, division integer NOT NULL, seconds integer NOT NULL);\nINSERT INTO runs VALUES\n  (15, 1, 15),\n  (14, 1, 15),\n  (10, 1, 20),\n  (9, 1, 40),\n  (11, 2, 20),\n  (20, 2, 30),\n  (18, 2, 30);",
+    "other": "CREATE TABLE runs (runner_id integer NOT NULL, division integer NOT NULL, seconds integer NOT NULL);\nINSERT INTO runs VALUES\n  (37, 3, 10),\n  (33, 3, 10),\n  (32, 3, 10),\n  (39, 3, 20),\n  (31, 3, 18),\n  (23, 1, 15),\n  (22, 1, 10),\n  (21, 1, 15);",
+    "empty": "CREATE TABLE runs (runner_id integer NOT NULL, division integer NOT NULL, seconds integer NOT NULL);"
+  }
+}

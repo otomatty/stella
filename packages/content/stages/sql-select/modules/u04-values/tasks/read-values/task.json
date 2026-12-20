@@ -1,0 +1,140 @@
+{
+  "id": "sql-select/u04-values/read-values",
+  "title": "コードの先頭の0や日付をそのまま渡す",
+  "kind": "connection",
+  "pattern": "sql-keep-values",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-columns",
+      "sql-select-list"
+    ],
+    "assesses": [
+      "sql-values",
+      "sql-identity"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-types",
+    "SRC-pg18-table",
+    "SRC-pg18-columns",
+    "SRC-pg18-query"
+  ],
+  "estimatedMinutes": 55,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "番号と在庫数を分ける",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u03-columns-choose-columns-q05",
+        "3-1-2"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "予約日と受取日を区別する",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u03-columns-choose-columns-q04",
+        "3-1-2"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "棚コードを印刷する",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-values-read-values-q01",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "値札の先頭の0を守る",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-values-read-values-q03",
+        "4-1-1",
+        "3-1-3"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "同じ氏名の人を見分ける",
+      "folder": true,
+      "after": "4-1-3",
+      "refs": [
+        "problem-u03-columns-choose-columns-q05",
+        "2-1-2",
+        "3-1-2"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "発送した荷物を見分ける",
+      "folder": true,
+      "after": "4-1-3",
+      "refs": [
+        "problem-u04-values-read-values-q02",
+        "4-1-2",
+        "3-1-3"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認A　貸出ごとの返却期限を知らせる",
+      "folder": true,
+      "after": "4-1-3",
+      "refs": [
+        "problem-u04-values-read-values-q02",
+        "2-1-2",
+        "4-1-2"
+      ],
+      "statementFile": "statements/q07.md"
+    },
+    {
+      "id": "q08",
+      "title": "確認B　開講日が同じ講座を見分ける",
+      "folder": true,
+      "after": "4-1-3",
+      "refs": [
+        "problem-u04-values-read-values-q05",
+        "problem-u03-columns-choose-columns-q04",
+        "4-1-1",
+        "3-1-2"
+      ],
+      "statementFile": "statements/q08.md"
+    }
+  ]
+}

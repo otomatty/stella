@@ -1,0 +1,160 @@
+{
+  "id": "sql-practice/u03-attendance/attendance",
+  "title": "参加者の増減を調べる",
+  "kind": "independent",
+  "pattern": "sql-work-10-attendance",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-design-history",
+      "sql-practice-seats",
+      "sql-lists-sort",
+      "sql-filter-match",
+      "sql-analysis-rank",
+      "sql-audit-cte",
+      "sql-analysis-previous"
+    ],
+    "assesses": [
+      "sql-practice-attendance",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-aggs",
+    "SRC-pg18-cast",
+    "SRC-pg18-group",
+    "SRC-pg18-ranks",
+    "SRC-pg18-window",
+    "SRC-pg18-cte",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-order",
+    "SRC-pg18-from",
+    "SRC-pg18-comparison",
+    "SRC-pg18-dates",
+    "SRC-pg18-cond"
+  ],
+  "estimatedMinutes": 144,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　履歴の順を読む",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u02-seats-seats-q04",
+        "sql-select:2-1-1",
+        "sql-lists:1-1-2",
+        "sql-filter:1-1-1",
+        "2-1-3",
+        "sql-design:7-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "最終的な出席者",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u02-seats-seats-q05",
+        "sql-select:3-1-2",
+        "sql-analysis:3-1-1",
+        "sql-audit:4-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "延べ人数と実人数",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u03-attendance-attendance-q02",
+        "sql-select:4-1-3",
+        "sql-analysis:3-1-1",
+        "sql-audit:4-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "修正　重複した報告を直す",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u03-attendance-attendance-q03",
+        "sql-select:5-1-4",
+        "sql-analysis:3-1-1",
+        "sql-audit:4-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "4月と5月の実人数を比べる",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-attendance-attendance-q04",
+        "sql-select:4-1-3",
+        "sql-analysis:4-1-1",
+        "sql-analysis:3-1-1",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　出席のない月も比較",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-attendance-attendance-q05",
+        "sql-analysis:problem-u05-monthly-monthly-q05",
+        "sql-select:4-1-3",
+        "sql-analysis:4-1-1",
+        "sql-analysis:3-1-1",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　応募作品の審査結果",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-attendance-attendance-q03",
+        "sql-analysis:problem-u03-rank-rank-q03",
+        "sql-select:4-1-3",
+        "sql-analysis:3-1-1",
+        "sql-audit:4-1-1",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

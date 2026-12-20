@@ -1,0 +1,4 @@
+UPDATE drafts
+SET state = '確定'
+WHERE draft_id = 7
+  AND state = '仮';

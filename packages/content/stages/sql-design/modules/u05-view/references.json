@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-design/u05-view@2",
+  "contentHash": "992febf9453115431890555231b9337d3ad2898f1db895e288875be968f85016",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-view/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-view", "SRC-pg18-columns"],
+      "usedFor": "「検索に名前を付ける」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-view/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-view", "SRC-pg18-order", "SRC-pg18-update"],
+      "usedFor": "「基の表を変えて読み直す」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-view/knowledge.md",
+      "sourceRefs": ["SRC-pg18-view", "SRC-pg18-columns", "SRC-pg18-order", "SRC-pg18-update"],
+      "usedFor": "「利用者に必要な列を渡す」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/view/README.md",
+      "sourceRefs": [
+        "SRC-pg18-view",
+        "SRC-pg18-columns",
+        "SRC-pg18-order",
+        "SRC-pg18-update",
+        "SRC-pg18-query",
+        "SRC-pg18-aggs",
+        "SRC-pg18-group",
+        "SRC-pg18-from",
+        "SRC-pg18-comparison"
+      ],
+      "usedFor": "「利用者に必要な列を渡す」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

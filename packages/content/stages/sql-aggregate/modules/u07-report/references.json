@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-aggregate/u07-report@2",
+  "contentHash": "c155552d177b46763eaab187f172cd504056d82243058488173a45325cb61902",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-report/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-group"],
+      "usedFor": "「そのまま数えるものを決める」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-report/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-dates", "SRC-pg18-from", "SRC-pg18-aggs"],
+      "usedFor": "「期間を変えずに数字を比較する」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-report/knowledge.md",
+      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-group", "SRC-pg18-dates", "SRC-pg18-from"],
+      "usedFor": "「月次の数字を報告する」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/report/README.md",
+      "sourceRefs": [
+        "SRC-pg18-aggs",
+        "SRC-pg18-group",
+        "SRC-pg18-dates",
+        "SRC-pg18-from",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-order",
+        "SRC-pg18-comparison",
+        "SRC-pg18-cond"
+      ],
+      "usedFor": "「月次の数字を報告する」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

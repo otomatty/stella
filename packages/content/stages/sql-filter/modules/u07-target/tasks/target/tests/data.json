@@ -1,0 +1,17 @@
+{
+  "base": {
+    "example": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders VALUES\n  (101, 1, 3000, '支払済み'),\n  (102, 1, 3000, '支払済み'),\n  (103, 2, 4500, '支払済み'),\n  (104, 3, 8000, 'キャンセル'),\n  (105, 2, 2800, '支払済み');",
+    "other": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders VALUES\n  (219, 8, 2999, '支払済み'),\n  (267, 9, 3000, 'キャンセル'),\n  (215, 8, 3001, '支払済み'),\n  (205, 5, 3000, '支払済み'),\n  (218, 5, 3000, '支払済み'),\n  (208, 9, 5000, '支払済み'),\n  (207, 9, 4999, '支払済み'),\n  (230, 8, 7000, '未払い'),\n  (250, 5, 0, '支払済み');",
+    "empty": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);"
+  },
+  "refunds": {
+    "example": "CREATE TABLE refunds (refund_id integer NOT NULL, order_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO refunds VALUES\n  (501, 104, 8000, '返金済み'),\n  (502, 108, 500, '保留');",
+    "other": "CREATE TABLE refunds (refund_id integer NOT NULL, order_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO refunds VALUES\n  (611, 267, 3000, '返金済み'),\n  (620, 204, 100, '保留');",
+    "empty": "CREATE TABLE refunds (refund_id integer NOT NULL, order_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);"
+  },
+  "claims": {
+    "example": "CREATE TABLE claims (claim_no text NOT NULL, state text NOT NULL, yen integer NOT NULL, account text NOT NULL);\nINSERT INTO claims VALUES\n  ('018', '承認', 5000, '旅費'),\n  ('020', '保留', 12000, '備品'),\n  ('003', '承認', 4999, '旅費'),\n  ('017', '承認', 5000, '備品');",
+    "other": "CREATE TABLE claims (claim_no text NOT NULL, state text NOT NULL, yen integer NOT NULL, account text NOT NULL);\nINSERT INTO claims VALUES\n  ('002', '取消', 5001, '備品'),\n  ('041', '承認', 5001, '旅費'),\n  ('005', '承認', 0, '食費'),\n  ('077', '承認', 5000, '備品'),\n  ('031', '保留', 5000, '旅費');",
+    "empty": "CREATE TABLE claims (claim_no text NOT NULL, state text NOT NULL, yen integer NOT NULL, account text NOT NULL);"
+  }
+}

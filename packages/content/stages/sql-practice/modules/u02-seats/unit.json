@@ -1,0 +1,20 @@
+{
+  "plannedHours": 4,
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-design-history",
+      "sql-practice-roster",
+      "sql-join-inner",
+      "sql-lists-period",
+      "sql-join-left",
+      "sql-aggregate-groups",
+      "sql-analysis-rank",
+      "sql-audit-cte"
+    ],
+    "assesses": ["sql-practice-seats", "sql-columns"]
+  },
+  "reuses": []
+}

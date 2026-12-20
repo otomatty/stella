@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-changes/u04-delete@2",
+  "contentHash": "96814adf9d96e09e8d528f2c65d29d651e671bc451911f77108717e6a945d0fe",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-delete/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-update", "SRC-pg18-returning", "SRC-pg18-from"],
+      "usedFor": "「履歴を残して対象から外す」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-delete/t2-apply/slides.md",
+      "sourceRefs": [
+        "SRC-pg18-delete",
+        "SRC-pg18-constraints",
+        "SRC-pg18-returning",
+        "SRC-pg18-trans"
+      ],
+      "usedFor": "「廃棄できる仮データだけを消す」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-delete/knowledge.md",
+      "sourceRefs": [
+        "SRC-pg18-update",
+        "SRC-pg18-returning",
+        "SRC-pg18-from",
+        "SRC-pg18-delete",
+        "SRC-pg18-constraints",
+        "SRC-pg18-trans"
+      ],
+      "usedFor": "「取り消しと削除を使い分ける」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/delete/README.md",
+      "sourceRefs": [
+        "SRC-pg18-update",
+        "SRC-pg18-returning",
+        "SRC-pg18-from",
+        "SRC-pg18-delete",
+        "SRC-pg18-constraints",
+        "SRC-pg18-trans",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-sub",
+        "SRC-pg18-comparison"
+      ],
+      "usedFor": "「取り消しと削除を使い分ける」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

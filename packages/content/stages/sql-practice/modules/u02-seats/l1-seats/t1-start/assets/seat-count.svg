@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1200 412" width="1200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="seat-count-title seat-count-desc"><defs><style>/*<![CDATA[*/@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Figtree:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap');/*]]>*/</style></defs>
+  <title id="seat-count-title">定員3人の回で、あと何席を受け付けられますか？</title>
+  <desc id="seat-count-desc">定員3人のうち、有効な予約は2件です。当日に欠席した人にも予約があり、取消済みの予約は席を使いません。空席は1席です。</desc>
+
+  <rect x="144" y="36" width="224" height="136" fill="#F7F7F9" stroke="#5C5C66" stroke-width="2" rx="12"/>
+  <path d="M168 184v60m176 -60v60M132 128v56h248v-56" fill="none" stroke="#5C5C66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="112" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="28" font-weight="600" fill="#0E0E10">有効予約</text>
+  <text x="256" y="292" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="20" font-weight="500" fill="#5C5C66">当日 出席</text>
+  <rect x="488" y="36" width="224" height="136" fill="#F7F7F9" stroke="#5C5C66" stroke-width="2" rx="12"/>
+  <path d="M512 184v60m176 -60v60M476 128v56h248v-56" fill="none" stroke="#5C5C66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="112" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="28" font-weight="600" fill="#0E0E10">有効予約</text>
+  <text x="600" y="292" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="20" font-weight="500" fill="#5C5C66">当日 欠席</text>
+  <rect x="832" y="36" width="224" height="136" fill="#FFFFFF" stroke="#B7B7BE" stroke-width="2" rx="12"/>
+  <path d="M856 184v60m176 -60v60M820 128v56h248v-56" fill="none" stroke="#5C5C66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="944" y="112" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="28" font-weight="600" fill="#0E0E10">空席</text>
+  <text x="944" y="292" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="20" font-weight="500" fill="#5C5C66">受付できる</text>
+  <rect x="836" y="40" width="216" height="128" fill="rgba(230,47,154,0.08)" stroke="#E62F9A" stroke-width="2.5" rx="8"/>
+  <text x="600" y="356" text-anchor="middle" font-family="'Noto Sans JP', sans-serif" font-size="24" font-weight="600" fill="#0E0E10">定員 3 人　−　有効な予約 2 件　＝　空席 1 席</text>
+</svg>

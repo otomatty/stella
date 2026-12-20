@@ -1,0 +1,35 @@
+{
+  "plannedHours": 4,
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-changes-impact",
+      "sql-design-model",
+      "sql-design-create",
+      "sql-design-constraints",
+      "sql-design-migration",
+      "sql-design-view",
+      "sql-design-index",
+      "sql-join-inner",
+      "sql-lists-sort",
+      "sql-changes-update",
+      "sql-changes-trial",
+      "sql-aggregate-amounts",
+      "sql-analysis-previous",
+      "sql-analysis-months"
+    ],
+    "assesses": [
+      "sql-design-history",
+      "sql-columns",
+      "sql-verify",
+      "sql-identity",
+      "sql-design-constraints",
+      "sql-design-migration",
+      "sql-join-lines",
+      "sql-analysis-monthly"
+    ]
+  },
+  "reuses": []
+}

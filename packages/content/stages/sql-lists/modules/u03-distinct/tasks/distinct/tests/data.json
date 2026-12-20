@@ -1,0 +1,27 @@
+{
+  "base": {
+    "example": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders VALUES\n  (101, 1, 3000, '支払済み'),\n  (102, 1, 3000, '支払済み'),\n  (103, 2, 4500, '支払済み'),\n  (104, 3, 8000, 'キャンセル'),\n  (105, 2, 2800, '支払済み');",
+    "other": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders VALUES\n  (219, 8, 2999, '支払済み'),\n  (267, 9, 3000, 'キャンセル'),\n  (215, 8, 3001, '支払済み'),\n  (205, 5, 3000, '支払済み'),\n  (218, 5, 3000, '支払済み'),\n  (208, 9, 5000, '支払済み'),\n  (207, 9, 4999, '支払済み'),\n  (230, 8, 7000, '未払い'),\n  (250, 5, 0, '支払済み');",
+    "empty": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);"
+  },
+  "parcels": {
+    "example": "CREATE TABLE parcels (slip_no text NOT NULL, area text NOT NULL, service text NOT NULL, weight integer NOT NULL, fee integer NOT NULL, sent_on date);\nINSERT INTO parcels VALUES\n  ('007', '東', '速達', 500, 800, '2026-04-30'),\n  ('011', '西', '普通', 499, 500, '2026-03-31'),\n  ('012', '東', '普通', 1000, 900, NULL),\n  ('018', '南', '速達', 800, 800, '2026-04-01'),\n  ('022', '西', '速達', 300, 700, NULL),\n  ('105', '北', '普通', 200, 300, '2026-05-01');",
+    "other": "CREATE TABLE parcels (slip_no text NOT NULL, area text NOT NULL, service text NOT NULL, weight integer NOT NULL, fee integer NOT NULL, sent_on date);\nINSERT INTO parcels VALUES\n  ('012', '西', '速達', 1000, 500, '2026-05-01'),\n  ('004', '西', '普通', 999, 800, NULL),\n  ('002', '南', '普通', 500, 801, '2026-04-30'),\n  ('009', '東', '速達', 501, 800, NULL),\n  ('003', '東', '速達', 499, 799, '2026-04-01'),\n  ('001', '東', '普通', 700, 900, '2026-04-06'),\n  ('018', '北', '速達', 1050, 800, '2026-04-10');",
+    "empty": "CREATE TABLE parcels (slip_no text NOT NULL, area text NOT NULL, service text NOT NULL, weight integer NOT NULL, fee integer NOT NULL, sent_on date);"
+  },
+  "entries": {
+    "example": "CREATE TABLE entries (entry_id integer NOT NULL, student_id integer NOT NULL, name text NOT NULL, course text NOT NULL, state text NOT NULL, score integer, phone text);\nINSERT INTO entries VALUES\n  (31, 7, '森', '基礎', '受講', 80, '007'),\n  (32, 8, '森', '基礎', '受講', 0, NULL),\n  (33, 7, '森', '応用', '受講', 90, '007'),\n  (34, 2, '上野', '基礎', '取消', NULL, ''),\n  (35, 3, '佐藤', '応用', '受講', NULL, ''),\n  (36, 5, '吉田', '応用', '受講', 80, '152');",
+    "other": "CREATE TABLE entries (entry_id integer NOT NULL, student_id integer NOT NULL, name text NOT NULL, course text NOT NULL, state text NOT NULL, score integer, phone text);\nINSERT INTO entries VALUES\n  (12, 5, '赤井', '応用', '受講', 60, NULL),\n  (11, 3, '沢', '基礎', '受講', 60, '006'),\n  (21, 7, '沢', '応用', '取消', 100, ''),\n  (17, 3, '沢', '応用', '受講', 59, '006'),\n  (16, 4, '沢', '応用', '受講', 60, ''),\n  (15, 1, '奥', '基礎', '受講', 100, NULL),\n  (18, 5, '赤井', '基礎', '受講', NULL, ''),\n  (22, 9, '山', '基礎', '取消', 0, '009');",
+    "empty": "CREATE TABLE entries (entry_id integer NOT NULL, student_id integer NOT NULL, name text NOT NULL, course text NOT NULL, state text NOT NULL, score integer, phone text);"
+  },
+  "circulation": {
+    "example": "CREATE TABLE circulation (loan_id integer NOT NULL, member_id integer NOT NULL, title text NOT NULL, genre text NOT NULL, due_on date NOT NULL, returned_on date);\nINSERT INTO circulation VALUES\n  (11, 10, '空の図鑑', '自然', '2026-04-01', NULL),\n  (12, 2, '森を歩く', '旅行', '2026-04-30', '2026-04-07'),\n  (13, 10, '空の地図', '自然', '2026-05-01', NULL),\n  (15, 3, '青い空', '文学', '2026-04-01', NULL),\n  (16, 5, '海の図鑑', '自然', '2026-03-31', '2026-04-01');",
+    "other": "CREATE TABLE circulation (loan_id integer NOT NULL, member_id integer NOT NULL, title text NOT NULL, genre text NOT NULL, due_on date NOT NULL, returned_on date);\nINSERT INTO circulation VALUES\n  (45, 8, '森の図鑑', '自然', '2026-04-25', NULL),\n  (21, 2, '空', '文学', '2026-04-30', NULL),\n  (17, 3, '空の町', '旅行', '2026-04-01', '2026-04-01'),\n  (18, 3, '空の図鑑', '自然', '2026-05-02', NULL),\n  (19, 3, '空の図鑑', '自然', '2026-04-01', NULL),\n  (13, 8, '空港', '旅行', '2026-04-30', NULL);",
+    "empty": "CREATE TABLE circulation (loan_id integer NOT NULL, member_id integer NOT NULL, title text NOT NULL, genre text NOT NULL, due_on date NOT NULL, returned_on date);"
+  },
+  "routes": {
+    "example": "CREATE TABLE routes (ride_id integer NOT NULL, route text NOT NULL, stop integer NOT NULL);\nINSERT INTO routes VALUES\n  (2, '01', 1),\n  (1, '01', 1),\n  (8, '01', 2),\n  (5, '02', 1);",
+    "other": "CREATE TABLE routes (ride_id integer NOT NULL, route text NOT NULL, stop integer NOT NULL);\nINSERT INTO routes VALUES\n  (9, '07', 2),\n  (10, '03', 4),\n  (6, '03', 2),\n  (4, '03', 4),\n  (7, '01', 8);",
+    "empty": "CREATE TABLE routes (ride_id integer NOT NULL, route text NOT NULL, stop integer NOT NULL);"
+  }
+}

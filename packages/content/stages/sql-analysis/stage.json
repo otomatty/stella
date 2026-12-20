@@ -1,0 +1,23 @@
+{
+  "format": 2,
+  "title": "07 期間と順位を分析する",
+  "category": "SQL実践",
+  "color": "green",
+  "description": "毎月の動きと商品の順位を調べます。売上が0円の月も含め、最初の月と比較できる月を区別します。",
+  "header": "期間と順位を分析する",
+  "tenantId": "ses",
+  "audience": "granted",
+  "prerequisites": ["sql-audit"],
+  "parent": "sql-audit",
+  "plannedHours": 16,
+  "environment": "db-02",
+  "canDo": "取引のない月を補って前月差と累計を求め、同順位の扱いを選べる",
+  "theme": "SQLで仕事のデータを扱う",
+  "modules": {
+    "u01-months": "月ごとに集計する",
+    "u02-empty": "売上のない月を残す",
+    "u03-rank": "順位の意味を決める",
+    "u04-previous": "前月と比べる",
+    "u05-monthly": "月報を仕上げる"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "format": 2,
+  "title": "10 研修予約の仕事を完遂する",
+  "category": "SQL実践",
+  "color": "green",
+  "description": "研修の受付を担当します。出欠の訂正を反映した報告、再予約と記録の保全、依頼の変更までを一つずつ解きます。",
+  "header": "研修予約の仕事を完遂する",
+  "tenantId": "ses",
+  "audience": "granted",
+  "prerequisites": ["sql-design"],
+  "parent": "sql-design",
+  "plannedHours": 20.5,
+  "environment": "db-02",
+  "canDo": "新しい予約台帳で名簿、空席、月報を作り、再予約と仕様変更に対応できる",
+  "theme": "SQLで仕事のデータを扱う",
+  "modules": {
+    "u01-roster": "受付名簿を作る",
+    "u02-seats": "空席と参加率を報告する",
+    "u03-attendance": "参加者の増減を調べる",
+    "u04-rebook": "予約台帳を変更する",
+    "u05-handover": "変更依頼に応える"
+  }
+}

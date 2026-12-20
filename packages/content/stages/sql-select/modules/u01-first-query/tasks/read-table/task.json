@@ -1,0 +1,107 @@
+{
+  "id": "sql-select/u01-first-query/read-table",
+  "title": "受注票を見て、はじめてのSQLを動かす",
+  "kind": "basic",
+  "pattern": "sql-read-table",
+  "skills": {
+    "uses": [
+      "stella-task-loop"
+    ],
+    "assesses": [
+      "sql-table",
+      "sql-run"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-table",
+    "SRC-pg18-query"
+  ],
+  "estimatedMinutes": 45,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "注文番号を照合する",
+      "folder": true,
+      "after": "1-1-3",
+      "refs": [
+        "1-1-2"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "商品代金を確かめる",
+      "folder": true,
+      "after": "1-1-3",
+      "refs": [
+        "problem-u01-first-query-read-table-q01",
+        "1-1-2"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "注文ごとの顧客番号を読む",
+      "folder": true,
+      "after": "1-1-3",
+      "refs": [
+        "problem-u01-first-query-read-table-q01",
+        "1-1-2"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "注文の状態を調べる",
+      "folder": true,
+      "after": "1-1-3",
+      "refs": [
+        "problem-u01-first-query-read-table-q03",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "確認A　商品台帳の品名を読む",
+      "folder": true,
+      "after": "1-1-3",
+      "refs": [
+        "problem-u01-first-query-read-table-q02",
+        "1-1-2"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認B　荷物の行き先を調べる",
+      "folder": true,
+      "after": "1-1-3",
+      "refs": [
+        "problem-u01-first-query-read-table-q04",
+        "1-1-2"
+      ],
+      "statementFile": "statements/q06.md"
+    }
+  ]
+}

@@ -162,6 +162,7 @@ export function shouldRevealDevMap(
  * `tiers=5` は Python の島も島として描ける画面。
  * `tiers=6` は退役した C# の島に割り当てた版。
  * `tiers=7` は開発ラボG の島も島として描ける画面。
+ * `tiers=8` は SQL実践も独立したコースとして描ける画面。
  */
 export const SKILL_MAP_TIERS_PARAM = "tiers";
 

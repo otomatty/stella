@@ -1,0 +1,7 @@
+SELECT area, slip_no
+FROM parcels
+WHERE (
+    area = '東'
+    OR area = '西'
+  )
+  AND fee >= 800;

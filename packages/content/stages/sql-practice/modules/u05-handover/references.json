@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-practice/u05-handover@2",
+  "contentHash": "8c3ea5c5812f0e46b4e53d4da7c525cc13555896e3a5a4ee621a075e93a06dd7",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-handover/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-group", "SRC-pg18-aggs"],
+      "usedFor": "「集計の前に対象の変更を反映する」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-handover/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-window", "SRC-pg18-ranks", "SRC-pg18-dates", "SRC-pg18-from"],
+      "usedFor": "「引き継ぐ数字に根拠を添える」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-handover/knowledge.md",
+      "sourceRefs": [
+        "SRC-pg18-from",
+        "SRC-pg18-group",
+        "SRC-pg18-aggs",
+        "SRC-pg18-window",
+        "SRC-pg18-ranks",
+        "SRC-pg18-dates"
+      ],
+      "usedFor": "「変更依頼に応える」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/handover/README.md",
+      "sourceRefs": [
+        "SRC-pg18-from",
+        "SRC-pg18-group",
+        "SRC-pg18-aggs",
+        "SRC-pg18-window",
+        "SRC-pg18-ranks",
+        "SRC-pg18-dates",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-view",
+        "SRC-pg18-cte",
+        "SRC-pg18-order",
+        "SRC-pg18-comparison",
+        "SRC-pg18-cond"
+      ],
+      "usedFor": "「変更依頼に応える」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

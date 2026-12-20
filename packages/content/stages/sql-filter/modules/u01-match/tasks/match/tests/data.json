@@ -1,0 +1,22 @@
+{
+  "refunds": {
+    "example": "CREATE TABLE refunds (refund_id integer NOT NULL, order_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO refunds VALUES\n  (501, 104, 8000, '返金済み'),\n  (502, 108, 500, '保留');",
+    "other": "CREATE TABLE refunds (refund_id integer NOT NULL, order_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO refunds VALUES\n  (611, 267, 3000, '返金済み'),\n  (620, 204, 100, '保留');",
+    "empty": "CREATE TABLE refunds (refund_id integer NOT NULL, order_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);"
+  },
+  "base": {
+    "example": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders VALUES\n  (101, 1, 3000, '支払済み'),\n  (102, 1, 3000, '支払済み'),\n  (103, 2, 4500, '支払済み'),\n  (104, 3, 8000, 'キャンセル'),\n  (105, 2, 2800, '支払済み');",
+    "other": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders VALUES\n  (219, 8, 2999, '支払済み'),\n  (267, 9, 3000, 'キャンセル'),\n  (215, 8, 3001, '支払済み'),\n  (205, 5, 3000, '支払済み'),\n  (218, 5, 3000, '支払済み'),\n  (208, 9, 5000, '支払済み'),\n  (207, 9, 4999, '支払済み'),\n  (230, 8, 7000, '未払い'),\n  (250, 5, 0, '支払済み');",
+    "empty": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);"
+  },
+  "items": {
+    "example": "CREATE TABLE items (code text NOT NULL, name text NOT NULL, category text NOT NULL, price integer NOT NULL, stock integer, note text);\nINSERT INTO items VALUES\n  ('001', '青い鉛筆', '文具', 100, 8, NULL),\n  ('002', '赤いノート', '文具', 200, 0, ''),\n  ('010', '青い鳥', '書籍', 800, 3, '新着'),\n  ('011', '絵で学ぶ青', '書籍', 500, 0, NULL),\n  ('105', '青いカップ', '食器', 800, 5, '限定'),\n  ('201', 'ペン立て', '雑貨', 300, NULL, '');",
+    "other": "CREATE TABLE items (code text NOT NULL, name text NOT NULL, category text NOT NULL, price integer NOT NULL, stock integer, note text);\nINSERT INTO items VALUES\n  ('010', '青', '文具', 500, NULL, NULL),\n  ('013', '海の青い鳥', '書籍', 501, 1, ''),\n  ('001', '青いペン', '文具', 99, 0, '完売'),\n  ('111', '青い花', '雑貨', 200, 6, '花'),\n  ('102', '青い海', '書籍', 1000, 4, NULL),\n  ('028', '青いペン', '文具', 100, 4, ''),\n  ('201', '赤い箱', '文具', 199, 2, '限定'),\n  ('411', '青い図鑑', '書籍', 999, 0, '');",
+    "empty": "CREATE TABLE items (code text NOT NULL, name text NOT NULL, category text NOT NULL, price integer NOT NULL, stock integer, note text);"
+  },
+  "desks": {
+    "example": "CREATE TABLE desks (ticket_no text NOT NULL, counter text NOT NULL, state text NOT NULL);\nINSERT INTO desks VALUES\n  ('007', '西', '完了'),\n  ('021', '東', '保留'),\n  ('009', '北', '完了');",
+    "other": "CREATE TABLE desks (ticket_no text NOT NULL, counter text NOT NULL, state text NOT NULL);\nINSERT INTO desks VALUES\n  ('013', '北', '保留'),\n  ('005', '南', '完了'),\n  ('003', '東', '完了'),\n  ('007', '西', '受付中');",
+    "empty": "CREATE TABLE desks (ticket_no text NOT NULL, counter text NOT NULL, state text NOT NULL);"
+  }
+}

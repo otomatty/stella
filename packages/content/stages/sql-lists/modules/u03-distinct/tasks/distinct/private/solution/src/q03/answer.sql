@@ -1,0 +1,1 @@
+SELECT DISTINCT fee FROM parcels ORDER BY fee;

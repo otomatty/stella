@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-changes/u01-precheck@2",
+  "contentHash": "2740f8e57163bbd53a92100a1e4ef1e0a2c899a6472500e05a1cfc321fef576e",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-precheck/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-query", "SRC-pg18-trans", "SRC-pg18-logical"],
+      "usedFor": "「触る前に番号を読む」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-precheck/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-isolation", "SRC-pg18-trans"],
+      "usedFor": "「予定と違ったら保留する」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-precheck/knowledge.md",
+      "sourceRefs": [
+        "SRC-pg18-query",
+        "SRC-pg18-trans",
+        "SRC-pg18-logical",
+        "SRC-pg18-aggs",
+        "SRC-pg18-isolation"
+      ],
+      "usedFor": "「変更前に止まれるようにする」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/precheck/README.md",
+      "sourceRefs": [
+        "SRC-pg18-query",
+        "SRC-pg18-trans",
+        "SRC-pg18-logical",
+        "SRC-pg18-aggs",
+        "SRC-pg18-isolation",
+        "SRC-pg18-columns",
+        "SRC-pg18-order",
+        "SRC-pg18-from",
+        "SRC-pg18-comparison"
+      ],
+      "usedFor": "「変更前に止まれるようにする」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

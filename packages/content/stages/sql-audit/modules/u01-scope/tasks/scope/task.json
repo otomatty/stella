@@ -1,0 +1,155 @@
+{
+  "id": "sql-audit/u01-scope/scope",
+  "title": "あいまいな依頼を確認する",
+  "kind": "basic",
+  "pattern": "sql-work-6-scope",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-join-customers",
+      "sql-filter-match",
+      "sql-lists-period",
+      "sql-lists-sort",
+      "sql-aggregate-amounts",
+      "sql-aggregate-people",
+      "sql-aggregate-count"
+    ],
+    "assesses": [
+      "sql-audit-scope",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-dates",
+    "SRC-pg18-time",
+    "SRC-pg18-from",
+    "SRC-pg18-columns",
+    "SRC-pg18-aggs",
+    "SRC-pg18-group",
+    "SRC-pg18-query",
+    "SRC-pg18-order",
+    "SRC-pg18-comparison",
+    "SRC-pg18-cond"
+  ],
+  "estimatedMinutes": 72,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　日付を見比べる",
+      "folder": true,
+      "after": "1-1-1",
+      "refs": [
+        "sql-lists:problem-u06-period-period-q04",
+        "sql-select:2-1-1",
+        "sql-filter:1-1-1",
+        "sql-join:7-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "注文月で報告する",
+      "folder": true,
+      "after": "1-1-1",
+      "refs": [
+        "sql-lists:problem-u06-period-period-q03",
+        "sql-select:6-1-3",
+        "sql-lists:6-1-1",
+        "sql-lists:1-1-2"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "支払月へ変更する",
+      "folder": true,
+      "after": "1-1-1",
+      "refs": [
+        "problem-u01-scope-scope-q02",
+        "sql-select:6-1-3",
+        "sql-lists:6-1-2",
+        "sql-lists:1-1-2"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "商品代金と請求額を区別する",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "sql-lists:problem-u04-calculate-calculate-q03",
+        "sql-select:6-1-3",
+        "sql-aggregate:3-1-1",
+        "sql-lists:6-1-2",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "修正　不要な費用を外す",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-scope-scope-q04",
+        "sql-select:5-1-4",
+        "sql-aggregate:3-1-1",
+        "sql-lists:6-1-2",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　決済が確定した人",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-scope-scope-q03",
+        "sql-aggregate:problem-u02-people-people-q04",
+        "sql-select:4-1-3",
+        "sql-aggregate:2-1-2",
+        "sql-aggregate:1-1-2",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　入金日の請求報告",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-scope-scope-q04",
+        "sql-select:6-1-3",
+        "sql-aggregate:1-1-2",
+        "sql-lists:6-1-1",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

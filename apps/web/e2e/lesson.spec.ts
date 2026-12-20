@@ -1,11 +1,91 @@
 import type { TaskSummary } from "@stella/shared/tasks/catalog";
 import type { ProblemStepState } from "@stella/shared/tasks/problem-steps";
+import type { Page } from "playwright/test";
 import { signInAs } from "./support/auth";
 import { expect, test } from "./support/test";
 
 // export-seed-sql.ts の安定 UUID。dev-env-basics の U01「VS Code と STELLA 拡張の準備」のシード行。
 const stageId = "77e54045-9e80-530d-8952-7aa6a7ba5938";
 const lessonId = "85c2dd22-aa7f-5924-9cf1-ab1f4b4a2004";
+
+// SQL超入門の受注票。配布する PNG と Mermaid から書き出した図を同じ表示で読む。
+const sqlStage = "700bade9-492f-5d83-b0a4-3005658b370a";
+const sqlFirst = "b488e4f7-7203-58b5-9e82-8d3009b13596";
+const sqlSecond = "7c89ac20-ddb6-5632-ad09-3e6b3c13f700";
+
+async function openSqlProblem(page: Page, stage: string, lesson: string) {
+  await signInAs(page, "seed-learner");
+  await page.goto(`/stages/${stage}/lessons/${lesson}`);
+  // 全ステージに登録したテスト受講者の教材一覧が届いてから、図の読み込みを確かめる。
+  const doc = page.getByTestId("lesson-doc");
+  await doc.waitFor({ state: "visible" });
+  return doc;
+}
+
+test("SQLの受注票とMermaidを拡大でき、手がかりから前の問を開ける", async ({ page }) => {
+  const doc = await openSqlProblem(page, sqlStage, sqlSecond);
+  const diagram = doc.getByRole("img", { name: /同じ値が2行/ });
+  await expect(diagram).toBeVisible();
+  await expect
+    .poll(() => diagram.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
+  await expect(doc).not.toContainText("flowchart");
+  await expect(doc.getByRole("columnheader", { name: "amount" }).first()).toBeVisible();
+  const zoom = doc.getByRole("button", { name: "図を拡大" });
+  await zoom.click();
+  await expect(doc.getByRole("button", { name: "元の大きさに戻す" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+  await doc.getByRole("button", { name: "元の大きさに戻す" }).click();
+  await page
+    .getByRole("region", { name: "手がかり" })
+    .getByRole("link", { name: /復習問題/ })
+    .click();
+  await expect(page).toHaveURL(new RegExp(sqlFirst));
+  await expect(doc.getByRole("img", { name: /左の列で注文番号/ })).toBeVisible();
+  await expect(doc).toContainText("注文番号だけを一覧");
+});
+
+test("SQLの日時を含む表だけを横にスクロールして、問題文と図は画面に収める", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const stage = "58a1f5aa-ddb3-559e-b01c-4e2f5fc0e1f4";
+  const lesson = "36d36517-74f7-5371-8fae-8ba5249643ff";
+  const doc = await openSqlProblem(page, stage, lesson);
+  await expect(doc.getByRole("img", { name: /見出しだけ/ })).toBeVisible();
+  const table = doc.getByRole("table").filter({ hasText: "paid_at" });
+  await expect(table).toHaveCount(1);
+  const scrolled = await table.evaluate((node) => {
+    const wrapper = node.parentElement;
+    if (!wrapper) return false;
+    wrapper.scrollLeft = wrapper.scrollWidth;
+    return wrapper.scrollLeft > 0 && document.documentElement.scrollWidth <= window.innerWidth;
+  });
+  expect(scrolled).toBe(true);
+});
+
+test("SQLの図が取得できないときも代替文と問題を読める", async ({ page }) => {
+  await page.route("**/api/tasks/problem-figure?*", (route) => route.abort());
+  const doc = await openSqlProblem(page, sqlStage, sqlFirst);
+  await expect(doc).toContainText("図の説明");
+  await expect(doc).toContainText("左の列で注文番号");
+  await expect(doc).toContainText("src/q01/answer.sql");
+  await expect(doc.getByRole("img")).toHaveCount(0);
+});
+
+test("SQLの管理画面で同じ課題の画像とMermaidを確認できる", async ({ page }) => {
+  await signInAs(page, "seed-admin");
+  const task = "sql-select/u01-first-query/read-table";
+  await page.goto(`/stages/${sqlStage}/tasks/${task}?tab=statement`);
+  const first = page.getByRole("img", { name: /左の列で注文番号/ });
+  await first.waitFor({ state: "visible" });
+  await expect(page.getByText(/Webの問題文とVS Codeの課題パネル/)).toBeVisible();
+  await expect(page.getByRole("img", { name: /同じ値が2行/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "図を拡大" })).toHaveCount(2);
+});
 
 test("受講中のステージの手順を読める", async ({ page }) => {
   await signInAs(page, "seed-learner");
@@ -127,9 +207,9 @@ test("問題のレッスンは手元の進捗でロックし、提出は取り�
   });
 
   await page.goto(`/stages/${problemStageId}`);
-  const row = page
-    .getByTestId("stage-syllabus")
-    .getByRole("button", { name: /問1 税込価格を返す/ });
+  const syllabus = page.getByTestId("stage-syllabus");
+  await syllabus.waitFor({ state: "visible" });
+  const row = syllabus.getByRole("button", { name: /問1 税込価格を返す/ });
   await expect(row).toBeDisabled();
   await expect(row).not.toContainText("解けます");
 
@@ -138,7 +218,7 @@ test("問題のレッスンは手元の進捗でロックし、提出は取り�
   const handoff = lesson.getByTestId("lesson-problem-handoff");
   const open = handoff.getByRole("button", { name: "VS Code で開く", exact: true });
   const statement = lesson.getByTestId("lesson-doc");
-  await expect(statement).toBeVisible();
+  await statement.waitFor({ state: "visible" });
   await expect(lesson.getByRole("heading", { level: 1 })).toHaveText("問1 税込価格を返す");
   await expect(statement.getByRole("heading")).toHaveCount(0);
   await expect(

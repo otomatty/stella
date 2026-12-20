@@ -1,0 +1,136 @@
+{
+  "id": "sql-select/u03-columns/choose-columns",
+  "title": "受け取る人に必要な列だけを返す",
+  "kind": "independent",
+  "pattern": "sql-pick-columns",
+  "skills": {
+    "uses": [
+      "sql-table",
+      "sql-from",
+      "sql-compare"
+    ],
+    "assesses": [
+      "sql-select-list",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-columns",
+    "SRC-pg18-syntax",
+    "SRC-pg18-query"
+  ],
+  "estimatedMinutes": 65,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "注文番号を1列で返す",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u01-first-query-read-table-q01",
+        "2-1-2"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "同じ金額を2件とも残す",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u01-first-query-read-table-q02",
+        "1-1-2"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "金額を注文番号と並べる",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u03-columns-choose-columns-q02",
+        "1-1-3"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "倉庫が使う順に並べる",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-columns-choose-columns-q03",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "値札に載せる3項目を選ぶ",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-columns-choose-columns-q04",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "仕入価格が見える一覧を直す",
+      "folder": true,
+      "after": "3-1-3",
+      "refs": [
+        "problem-u03-columns-choose-columns-q05",
+        "3-1-2"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認A　返品を受け付けた記録を残す",
+      "folder": true,
+      "after": "3-1-3",
+      "refs": [
+        "problem-u03-columns-choose-columns-q04",
+        "problem-u02-from-choose-table-q03",
+        "2-1-2",
+        "3-1-2"
+      ],
+      "statementFile": "statements/q07.md"
+    },
+    {
+      "id": "q08",
+      "title": "確認B　本を1冊ずつ台帳に載せる",
+      "folder": true,
+      "after": "3-1-3",
+      "refs": [
+        "problem-u03-columns-choose-columns-q05",
+        "1-1-2",
+        "3-1-2"
+      ],
+      "statementFile": "statements/q08.md"
+    }
+  ]
+}

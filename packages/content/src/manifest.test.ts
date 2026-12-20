@@ -10,6 +10,18 @@ import { describe, expect, it } from "vitest";
 import { buildContentManifest, collectStageThumbnails } from "./manifest.js";
 import { parseSlides } from "./parse-slides.js";
 
+const sqlStages = [
+  ["sql-filter", 7, 49],
+  ["sql-lists", 7, 49],
+  ["sql-aggregate", 7, 48],
+  ["sql-join", 7, 50],
+  ["sql-audit", 6, 43],
+  ["sql-analysis", 5, 35],
+  ["sql-changes", 6, 44],
+  ["sql-design", 7, 50],
+  ["sql-practice", 5, 36],
+] as const;
+
 describe("スライドの進捗の版", () => {
   function source(revision: string) {
     return `---\nid: 1-1-1\ntitle: 動画\ntakeaway: 要点\n${revision}---\n# 動画\n`;
@@ -25,8 +37,11 @@ describe("スライドの進捗の版", () => {
   });
 });
 
+// 全ステージの実データは読み取りだけに使う。編集を伴う検査は個別の一時ディレクトリで行う。
+const courseManifest = buildContentManifest();
+
 describe("buildContentManifest", () => {
-  const { stages, quizzes, tasks } = buildContentManifest();
+  const { stages, quizzes, tasks } = courseManifest;
   const sample = stages.find((c) => c.id === "salesforce-dev-basics");
   if (!sample) throw new Error("salesforce-dev-basics stage missing");
   const sampleQuizzes = quizzes.filter((q) => q.stageId === "salesforce-dev-basics");
@@ -426,7 +441,134 @@ describe("buildContentManifest", () => {
     }
   });
 
-  it("まとめを廃止し、確認クイズと10件の手順のページを配る", () => {
+  it("SQL超入門は各解説の後に実技を置き、1問ごとにSQLファイルを配る", () => {
+    const stage = stages.find((s) => s.id === "sql-select");
+    expect(stage).toMatchObject({
+      category: "SQL実践",
+      audience: "granted",
+      prerequisites: ["dev-env-basics"],
+      parent: "dev-env-basics",
+    });
+    const sections = stage?.sections ?? [];
+    expect(sections).toHaveLength(6);
+    expect(quizzes.filter((q) => q.stageId === stage?.id).map((q) => q.questions.length)).toEqual([
+      5, 5, 5, 5, 5, 5,
+    ]);
+    const sqlTasks = tasks.filter((task) => task.stageId === stage?.id);
+    expect(sqlTasks.map((t) => t.definition.problems.length)).toEqual([6, 7, 8, 8, 9, 8]);
+    const graders = new Set<string>();
+    for (const task of sqlTasks) {
+      const { manifest, files } = task.bundle;
+      const lessons = sections.find((unit) => unit.id === task.unitId)?.lessons ?? [];
+      const order = lessons.map((lesson) => lesson.id);
+      expect(manifest).toMatchObject({
+        runner: "db",
+        problemSteps: true,
+        submit: { files: ["src/*/answer.sql"] },
+      });
+      expect(manifest.problems.slice(-2).map(({ title }) => title.slice(0, 3))).toEqual([
+        "確認A",
+        "確認B",
+      ]);
+      expect(Object.keys(files).some((path) => path.startsWith("private/"))).toBe(false);
+      expect(files["tests/select.ts"]).toBeTruthy();
+      graders.add(files["tests/select.ts"]);
+      let previous = 0;
+      for (const [index, { id, after, folder, statement }] of task.definition.problems.entries()) {
+        const file = `src/${id}/answer.sql`;
+        const step = task.problemSteps?.[index];
+        const position = order.indexOf(step?.stepLessonId ?? "");
+        expect(step?.problemId).toBe(id);
+        expect(position).toBeGreaterThan(previous);
+        expect(order.slice(0, position)).toContain(after);
+        if (task.unitId === "u01-first-query")
+          expect(order.slice(0, position)).toContain("steps-1-1");
+        expect(folder).toBe(true);
+        expect(statement).toContain(file);
+        expect(lessons[position].markdown).toBe(statement);
+        expect(Object.keys(files).filter((key) => key.startsWith(`src/${id}/`))).toEqual([file]);
+        expect(files[`tests/${id}.test.ts`]).toBeTruthy();
+        expect(task.privateFiles[`solution/${file}`]).toBeTruthy();
+        expect(task.privateFiles[`solution/${file}`]).not.toBe(files[file]);
+        previous = position;
+      }
+    }
+    expect(graders.size).toBe(1);
+  });
+
+  it("SQL実践の02〜10は直前のステージから進み、入門の復習と確認A・Bを各単元で提出できる", () => {
+    let parent = "sql-select";
+    const graders = new Map<string, Set<string>>();
+    for (const [id, unitCount, problemCount] of sqlStages) {
+      const stage = stages.find((item) => item.id === id);
+      expect(stage, id).toMatchObject({
+        category: "SQL実践",
+        audience: "granted",
+        parent,
+        prerequisites: [parent],
+      });
+      parent = id;
+      const sections = stage?.sections ?? [];
+      expect(sections).toHaveLength(unitCount);
+      expect(quizzes.filter((q) => q.stageId === id).map((q) => q.questions.length)).toEqual(
+        Array(unitCount).fill(5),
+      );
+      const exercises = tasks.filter((task) => task.stageId === id);
+      expect(exercises.map((t) => t.unitId)).toEqual(sections.map((u) => u.id));
+      expect(exercises.flatMap((task) => task.definition.problems)).toHaveLength(problemCount);
+      for (const [i, task] of exercises.entries()) {
+        const { manifest, files } = task.bundle;
+        expect(manifest).toMatchObject({
+          runner: "db",
+          problemSteps: true,
+          submit: { files: ["src/*/answer.sql"] },
+        });
+        const problems = task.definition.problems;
+        expect(problems[0].title).toMatch(/^復習/);
+        expect(problems.some((problem) => problem.title.startsWith("修正"))).toBe(true);
+        expect(problems.slice(-2).map((problem) => problem.title.slice(0, 3))).toEqual([
+          "確認A",
+          "確認B",
+        ]);
+        expect(Object.keys(files).some((path) => path.startsWith("private/"))).toBe(false);
+        expect(Object.keys(task.mutants ?? {}).length).toBeGreaterThan(0);
+        const lessons = sections[i].lessons.map((lesson) => lesson.id);
+        let previous = -1;
+        for (const [index, problem] of problems.entries()) {
+          const step = task.problemSteps?.[index];
+          const position = lessons.indexOf(step?.stepLessonId ?? "");
+          expect(position).toBeGreaterThan(previous);
+          expect(lessons.slice(0, position)).toContain(problem.after);
+          previous = position;
+          expect(step?.problemId).toBe(problem.id);
+          expect(problem.refs?.some((ref) => ref.startsWith("sql-select:"))).toBe(true);
+          expect(problem.folder).toBe(true);
+          const file = `src/${problem.id}/answer.sql`;
+          expect(problem.statement).toContain(file);
+          expect(files[file]).toBeTruthy();
+          expect(task.privateFiles[`solution/${file}`]).toBeTruthy();
+          expect(files[file]).not.toBe(task.privateFiles[`solution/${file}`]);
+          expect(files[`tests/${problem.id}.test.ts`]).toBeTruthy();
+        }
+        // 各課題は別々に配布される。共通の検査手順が単元ごとにずれていないことを確かめる。
+        const changes = files["tests/change.ts"] !== undefined;
+        for (const path of [
+          "tests/results.ts",
+          "tests/check.ts",
+          ...(changes ? ["tests/change.ts"] : []),
+        ]) {
+          expect(files[path]).toBeTruthy();
+          const key = path === "tests/check.ts" && changes ? "changes" : path;
+          const seen = graders.get(key) ?? new Set<string>();
+          seen.add(files[path]);
+          graders.set(key, seen);
+        }
+      }
+    }
+    for (const [key, versions] of graders) expect(versions.size, key).toBe(1);
+  });
+
+  it("まとめを廃止し、確認クイズと11件の手順のページを配る", () => {
     const m1 = sample.sections?.find((s) => s.id === "m0-orientation");
     expect(m1?.lessons.filter((l) => l.type === "quiz").map((l) => l.id)).toContain("quiz-0-1");
     const lessons = stages.flatMap(
@@ -448,6 +590,7 @@ describe("buildContentManifest", () => {
       ["進め方とルール", undefined],
       ["ファイル操作の手順", undefined],
       ["確認A・Bの進め方", undefined],
+      ["SQLの課題を開いて最初の1問を確認する", undefined],
     ]);
   });
 
@@ -649,7 +792,7 @@ describe("buildContentManifest — セクションの並び", () => {
 
   // 実ステージでも見ておく。stage.json への登録漏れや配線ミスは一時ディレクトリでは出ない。
   it("AWS資格の模擬試験 (M10) と直前対策 (M11) が末尾に並ぶ", () => {
-    const aws = buildContentManifest().stages.find((c) => c.id === "aws-clf-c02-basics");
+    const aws = courseManifest.stages.find((c) => c.id === "aws-clf-c02-basics");
     expect(aws?.sections?.[0].id).toBe("m0-exam-map");
     expect(aws?.sections?.slice(-2).map((section) => [section.id, section.title])).toEqual([
       ["m10-mock-exam", "M10. 模擬試験"],
@@ -1229,7 +1372,7 @@ describe("buildContentManifest — スキルツリーのフィールド", () => 
 // 実データ側の作り込み。次フェーズ (ホームのステージマップ) が読む前提なので、
 // 欠けたまま気付かずに進まないよう manifest 全体で検査する。
 describe("buildContentManifest — 実データのスキルツリー", () => {
-  const { stages, quizzes, tasks } = buildContentManifest();
+  const { stages, quizzes, tasks, units } = courseManifest;
 
   it("Claude の基礎 → 単問の練習 → 120分の模試を受講する", () => {
     const foundations = stages.find((stage) => stage.id === "claude-developer-foundations");
@@ -1324,7 +1467,7 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
       "claude-cowork-basics",
       "csharp-foundations",
     ];
-    expect(stages).toHaveLength(41);
+    expect(stages).toHaveLength(51);
     for (const slug of placeholders) {
       const stage = stages.find((c) => c.id === slug);
       expect(stage, slug).toBeDefined();
@@ -1339,8 +1482,8 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
         expect(sectionIds).toEqual(["u00-start", "u01-vscode-setup", "u02-first-task"]);
         for (const section of stage?.sections ?? [])
           expect(section.title).toBe(config.modules[section.id]);
-        const publicUnits = buildContentManifest()
-          .units.filter((unit) => unit.stageId === slug && unit.config.public)
+        const publicUnits = units
+          .filter((unit) => unit.stageId === slug && unit.config.public)
           .map((unit) => unit.unitId);
         expect(publicUnits).toEqual(["u00-start", "u01-vscode-setup"]);
         expect(
@@ -1657,6 +1800,8 @@ describe("buildContentManifest — 実データのスキルツリー", () => {
       "terraform-basics",
       "kubernetes-basics",
       "salesforce-dev-basics",
+      "sql-select",
+      ...sqlStages.map(([slug]) => slug),
     ];
     expect(
       stages

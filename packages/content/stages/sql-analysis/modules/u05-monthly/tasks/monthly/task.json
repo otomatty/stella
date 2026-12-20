@@ -1,0 +1,168 @@
+{
+  "id": "sql-analysis/u05-monthly/monthly",
+  "title": "月報を仕上げる",
+  "kind": "integration",
+  "pattern": "sql-work-7-monthly",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-audit-difference",
+      "sql-analysis-months",
+      "sql-analysis-empty",
+      "sql-analysis-rank",
+      "sql-analysis-previous",
+      "sql-lists-period",
+      "sql-lists-sort",
+      "sql-audit-cte"
+    ],
+    "assesses": [
+      "sql-analysis-monthly",
+      "sql-columns",
+      "sql-verify",
+      "sql-identity",
+      "sql-lists-period",
+      "sql-analysis-empty",
+      "sql-analysis-rank",
+      "sql-analysis-previous"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-ranks",
+    "SRC-pg18-window",
+    "SRC-pg18-cte",
+    "SRC-pg18-aggs",
+    "SRC-pg18-group",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-order",
+    "SRC-pg18-from",
+    "SRC-pg18-comparison",
+    "SRC-pg18-dates",
+    "SRC-pg18-cond"
+  ],
+  "estimatedMinutes": 126,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　集計する注文を確かめる",
+      "folder": true,
+      "after": "5-1-1",
+      "refs": [
+        "problem-u01-months-months-q01",
+        "sql-select:6-1-3",
+        "sql-lists:6-1-2",
+        "sql-lists:1-1-2",
+        "4-1-2",
+        "sql-audit:6-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "売上がない月を含める",
+      "folder": true,
+      "after": "5-1-1",
+      "refs": [
+        "problem-u02-empty-empty-q04",
+        "sql-select:4-1-1",
+        "1-1-2",
+        "sql-audit:4-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "修正　比較しない先頭を直す",
+      "folder": true,
+      "after": "5-1-1",
+      "refs": [
+        "problem-u04-previous-previous-q03",
+        "sql-select:5-1-4",
+        "4-1-1",
+        "sql-lists:6-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "月の順位も添える",
+      "folder": true,
+      "after": "5-1-2",
+      "refs": [
+        "problem-u03-rank-rank-q06",
+        "sql-select:4-1-3",
+        "3-1-2",
+        "1-1-2",
+        "5-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "月報を完成する",
+      "folder": true,
+      "after": "5-1-2",
+      "refs": [
+        "problem-u05-monthly-monthly-q02",
+        "problem-u05-monthly-monthly-q03",
+        "sql-select:4-1-1",
+        "4-1-1",
+        "1-1-2",
+        "5-1-1",
+        "sql-audit:6-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　5月開始に変更する",
+      "folder": true,
+      "after": "5-1-2",
+      "refs": [
+        "problem-u05-monthly-monthly-q05",
+        "problem-u04-previous-previous-q04",
+        "sql-select:4-1-1",
+        "4-1-1",
+        "1-1-2",
+        "5-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　助成実績を月ごとに比較する",
+      "folder": true,
+      "after": "5-1-2",
+      "refs": [
+        "problem-u05-monthly-monthly-q05",
+        "sql-select:4-1-1",
+        "4-1-1",
+        "1-1-2",
+        "5-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

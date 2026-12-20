@@ -1,0 +1,145 @@
+{
+  "id": "sql-join/u01-keys/keys",
+  "title": "表の関係を読む",
+  "kind": "basic",
+  "pattern": "sql-work-5-keys",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-aggregate-report",
+      "sql-lists-sort",
+      "sql-filter-match"
+    ],
+    "assesses": [
+      "sql-join-keys",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-constraints",
+    "SRC-pg18-table",
+    "SRC-pg18-from",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-order",
+    "SRC-pg18-comparison"
+  ],
+  "estimatedMinutes": 72,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　1行が1人の表",
+      "folder": true,
+      "after": "1-1-1",
+      "refs": [
+        "sql-lists:problem-u01-sort-sort-q02",
+        "sql-select:2-1-2",
+        "sql-lists:1-1-2",
+        "sql-aggregate:7-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "番号をたどる",
+      "folder": true,
+      "after": "1-1-1",
+      "refs": [
+        "sql-filter:problem-u01-match-match-q02",
+        "sql-select:3-1-2",
+        "sql-filter:1-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "顧客を1人選ぶ",
+      "folder": true,
+      "after": "1-1-1",
+      "refs": [
+        "problem-u01-keys-keys-q02",
+        "sql-select:3-1-2",
+        "sql-filter:1-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "1人の複数注文を出す",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-keys-keys-q03",
+        "sql-select:3-1-2",
+        "sql-lists:1-1-2",
+        "sql-filter:1-1-1",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "修正　番号の意味を見直す",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-keys-keys-q04",
+        "sql-select:5-1-4",
+        "sql-filter:1-1-1",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　同じ注文にある商品",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-keys-keys-q04",
+        "sql-filter:problem-u01-match-match-q02",
+        "sql-select:3-1-2",
+        "sql-lists:1-1-2",
+        "sql-filter:1-1-1",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　所属校舎で教室を探す",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-keys-keys-q05",
+        "sql-select:3-1-2",
+        "sql-lists:1-1-2",
+        "sql-filter:1-1-1",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

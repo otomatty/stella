@@ -123,6 +123,51 @@ def motif_sql(c: str) -> str:
     <path d="M 258 484 L 274 504 L 290 484 Z" fill="{c}"/>"""
 
 
+def motif_select(c: str) -> str:
+    """3 列の表から中央の列を選ぶ。"""
+    out = [f'<rect x="40" y="88" width="468" height="384" rx="16" fill="{PAPER}" stroke="{RULE_SOLID}" stroke-width="2.5"/>']
+    for i in range(3):
+        x = 40 + i * 156
+        if i:
+            out.append(f'<path d="M{x} 88v384" stroke="{RULE}" stroke-width="2"/>')
+        if i == 1:
+            out.append(f'<rect x="{x + 5}" y="66" width="146" height="428" rx="12" fill="{c}"/>')
+        for row in range(5):
+            width = (100, 78, 90, 68, 94)[(row + i) % 5]
+            fill = PAPER if i == 1 else INK if row == 0 else RULE
+            out.append(f'<rect x="{x + 28}" y="{126 + row * 72}" width="{width}" height="14" rx="7" fill="{fill}"/>')
+    return "".join(out)
+
+
+def sql_report(mark: str):
+    """SQL 実践の帳票。右下の印はスキルツリーと同じ図形。"""
+    def render(c: str) -> str:
+        out = [
+            f'<rect x="64" y="60" width="376" height="422" rx="20" fill="{PAPER}" stroke="{RULE_SOLID}" stroke-width="3"/>',
+            f'<rect x="99" y="100" width="144" height="24" rx="6" fill="{INK}"/>',
+            f'<path d="M100 158h304" stroke="{RULE}" stroke-width="3"/>',
+        ]
+        for row, widths in enumerate(((88, 108, 64), (64, 86, 48), (76, 98), (62, 72), (94, 64))):
+            for col, width in enumerate(widths):
+                color = c if col == 0 else RULE
+                out.append(f'<rect x="{100 + col * 116}" y="{196 + row * 56}" width="{width}" height="14" rx="7" fill="{color}"/>')
+        out.append(f'<circle cx="404" cy="398" r="112" fill="{c}" stroke="{PAPER}" stroke-width="10"/>')
+        out.append(f'<path d="{mark}" fill="{PAPER}" transform="translate(332 326) scale(6)"/>')
+        return "".join(out)
+
+    return render
+
+
+def sql_stage(subtitle: str, icon: str) -> dict:
+    return {
+        "title": "SQL",
+        "title_size": 148,
+        "subtitle": subtitle,
+        "motif": sql_report(icon),
+        "icon": icon,
+    }
+
+
 def motif_html_css(c: str) -> str:
     """箱の入れ子。 外から margin / border / 中身。"""
     return f"""
@@ -669,6 +714,49 @@ SPECS = {
         "subtitle": "開発 入門",
         "motif": motif_salesforce,
     },
+    "sql-select": {
+        "title": "SQL",
+        "title_size": 148,
+        "subtitle": "01　超入門",
+        "motif": motif_select,
+        "icon": "M2 5h5v14H2zM9 2h6v20H9zM17 5h5v14h-5z",
+    },
+    "sql-filter": sql_stage(
+        "02　条件で絞る",
+        "M2 3h20v3l-8 8v6l-4 2v-8L2 6z",
+    ),
+    "sql-lists": sql_stage(
+        "03　一覧を整える",
+        "M3 4h11v3H3zm0 6h8v3H3zm0 6h5v3H3zm14-12h3v12h3l-4.5 5L14 16h3z",
+    ),
+    "sql-aggregate": sql_stage(
+        "04　集計と検算",
+        "M2 13h5v8H2zm7-9h6v17H9zm8 5h5v12h-5z",
+    ),
+    "sql-join": sql_stage(
+        "05　表の結合",
+        "M2 2h8v8H2zm12 12h8v8h-8zM5 11h2v6h6v2H5zm6-6h8v8h-2V7h-6z",
+    ),
+    "sql-audit": sql_stage(
+        "06　集計を直す",
+        "M2 9a7 7 0 1 1 14 5l6 6-2 2-6-6A7 7 0 0 1 2 9z",
+    ),
+    "sql-analysis": sql_stage(
+        "07　月報と順位",
+        "M2 17l6-8 5 3 5-7h-3V2h7v8h-3V8l-5 8-5-3-5 7z",
+    ),
+    "sql-changes": sql_stage(
+        "08　変更と取消",
+        "M2 7l6-6v4h6a8 8 0 1 1 0 16H5v-4h9a4 4 0 1 0 0-8H8v4z",
+    ),
+    "sql-design": sql_stage(
+        "09　設計と移行",
+        "M2 2h8v7H2zm12 0h8v7h-8zM5 10h2v2h10v-2h2v4h-6v2h3v6H8v-6h3v-2H5z",
+    ),
+    "sql-practice": sql_stage(
+        "10　修了案件",
+        "M2 5h20v5H2zm0 7h6v8H2zm8 5 2-2 3 3 6-6 2 2-8 8z",
+    ),
     "sql-basics": {
         "title": "SQL",
         "title_size": 148,
@@ -838,7 +926,8 @@ def build(slugs: list[str]) -> None:
             png = page.screenshot(type="png")
             if spec.get("icon"):
                 icon = STAGES / slug / "icon.svg"
-                icon.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="{spec["icon"]}"/></svg>\n', encoding="utf-8")
+                icon.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="{spec["icon"]}"/></svg>\n',
+                                encoding="utf-8", newline="\n")
             out = STAGES / slug / "thumbnail.webp"
             Image.open(BytesIO(png)).convert("RGB").save(out, "WEBP", quality=WEBP_QUALITY, method=6)
             print(f"{out.relative_to(ROOT)}  {out.stat().st_size // 1024}KB")

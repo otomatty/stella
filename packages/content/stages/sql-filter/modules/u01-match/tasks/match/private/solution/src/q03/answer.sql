@@ -1,0 +1,3 @@
+SELECT order_id, customer_id
+FROM orders
+WHERE amount = 3000;

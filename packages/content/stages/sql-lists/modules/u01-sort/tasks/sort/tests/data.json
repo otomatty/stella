@@ -1,0 +1,22 @@
+{
+  "base": {
+    "example": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders VALUES\n  (101, 1, 3000, '支払済み'),\n  (102, 1, 3000, '支払済み'),\n  (103, 2, 4500, '支払済み'),\n  (104, 3, 8000, 'キャンセル'),\n  (105, 2, 2800, '支払済み');",
+    "other": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders VALUES\n  (219, 8, 2999, '支払済み'),\n  (267, 9, 3000, 'キャンセル'),\n  (215, 8, 3001, '支払済み'),\n  (205, 5, 3000, '支払済み'),\n  (218, 5, 3000, '支払済み'),\n  (208, 9, 5000, '支払済み'),\n  (207, 9, 4999, '支払済み'),\n  (230, 8, 7000, '未払い'),\n  (250, 5, 0, '支払済み');",
+    "empty": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);"
+  },
+  "entries": {
+    "example": "CREATE TABLE entries (entry_id integer NOT NULL, student_id integer NOT NULL, name text NOT NULL, course text NOT NULL, state text NOT NULL, score integer, phone text);\nINSERT INTO entries VALUES\n  (31, 7, '森', '基礎', '受講', 80, '007'),\n  (32, 8, '森', '基礎', '受講', 0, NULL),\n  (33, 7, '森', '応用', '受講', 90, '007'),\n  (34, 2, '上野', '基礎', '取消', NULL, ''),\n  (35, 3, '佐藤', '応用', '受講', NULL, ''),\n  (36, 5, '吉田', '応用', '受講', 80, '152');",
+    "other": "CREATE TABLE entries (entry_id integer NOT NULL, student_id integer NOT NULL, name text NOT NULL, course text NOT NULL, state text NOT NULL, score integer, phone text);\nINSERT INTO entries VALUES\n  (12, 5, '赤井', '応用', '受講', 60, NULL),\n  (11, 3, '沢', '基礎', '受講', 60, '006'),\n  (21, 7, '沢', '応用', '取消', 100, ''),\n  (17, 3, '沢', '応用', '受講', 59, '006'),\n  (16, 4, '沢', '応用', '受講', 60, ''),\n  (15, 1, '奥', '基礎', '受講', 100, NULL),\n  (18, 5, '赤井', '基礎', '受講', NULL, ''),\n  (22, 9, '山', '基礎', '取消', 0, '009');",
+    "empty": "CREATE TABLE entries (entry_id integer NOT NULL, student_id integer NOT NULL, name text NOT NULL, course text NOT NULL, state text NOT NULL, score integer, phone text);"
+  },
+  "items": {
+    "example": "CREATE TABLE items (code text NOT NULL, name text NOT NULL, category text NOT NULL, price integer NOT NULL, stock integer, note text);\nINSERT INTO items VALUES\n  ('001', '青い鉛筆', '文具', 100, 8, NULL),\n  ('002', '赤いノート', '文具', 200, 0, ''),\n  ('010', '青い鳥', '書籍', 800, 3, '新着'),\n  ('011', '絵で学ぶ青', '書籍', 500, 0, NULL),\n  ('105', '青いカップ', '食器', 800, 5, '限定'),\n  ('201', 'ペン立て', '雑貨', 300, NULL, '');",
+    "other": "CREATE TABLE items (code text NOT NULL, name text NOT NULL, category text NOT NULL, price integer NOT NULL, stock integer, note text);\nINSERT INTO items VALUES\n  ('010', '青', '文具', 500, NULL, NULL),\n  ('013', '海の青い鳥', '書籍', 501, 1, ''),\n  ('001', '青いペン', '文具', 99, 0, '完売'),\n  ('111', '青い花', '雑貨', 200, 6, '花'),\n  ('102', '青い海', '書籍', 1000, 4, NULL),\n  ('028', '青いペン', '文具', 100, 4, ''),\n  ('201', '赤い箱', '文具', 199, 2, '限定'),\n  ('411', '青い図鑑', '書籍', 999, 0, '');",
+    "empty": "CREATE TABLE items (code text NOT NULL, name text NOT NULL, category text NOT NULL, price integer NOT NULL, stock integer, note text);"
+  },
+  "queue": {
+    "example": "CREATE TABLE queue (repair_id integer NOT NULL, priority integer NOT NULL, state text NOT NULL);\nINSERT INTO queue VALUES\n  (10, 2, '待機'),\n  (5, 2, '待機'),\n  (8, 3, '終了'),\n  (7, 1, '待機');",
+    "other": "CREATE TABLE queue (repair_id integer NOT NULL, priority integer NOT NULL, state text NOT NULL);\nINSERT INTO queue VALUES\n  (42, 4, '待機'),\n  (31, 3, '待機'),\n  (29, 4, '待機'),\n  (12, 5, '終了'),\n  (21, 4, '待機');",
+    "empty": "CREATE TABLE queue (repair_id integer NOT NULL, priority integer NOT NULL, state text NOT NULL);"
+  }
+}

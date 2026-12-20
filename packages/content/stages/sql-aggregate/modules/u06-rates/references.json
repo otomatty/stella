@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-aggregate/u06-rates@2",
+  "contentHash": "53faca6bc655c20197b77db823505db2541bbbf87a4952b7af5e8a1c607834af",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-rates/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-cond", "SRC-pg18-aggs"],
+      "usedFor": "「数えたい行だけに印を付ける」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-rates/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-cond", "SRC-pg18-numeric", "SRC-pg18-aggs"],
+      "usedFor": "「割れない場合を先に決める」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-rates/knowledge.md",
+      "sourceRefs": ["SRC-pg18-cond", "SRC-pg18-aggs", "SRC-pg18-numeric"],
+      "usedFor": "「割合を出す」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/rates/README.md",
+      "sourceRefs": [
+        "SRC-pg18-cond",
+        "SRC-pg18-aggs",
+        "SRC-pg18-numeric",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-from",
+        "SRC-pg18-comparison",
+        "SRC-pg18-dates"
+      ],
+      "usedFor": "「割合を出す」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

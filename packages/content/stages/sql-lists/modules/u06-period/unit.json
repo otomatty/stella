@@ -1,0 +1,17 @@
+{
+  "plannedHours": 2.5,
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-filter-target",
+      "sql-lists-display",
+      "sql-lists-sort",
+      "sql-filter-nulls",
+      "sql-filter-boundary"
+    ],
+    "assesses": ["sql-lists-period", "sql-columns"]
+  },
+  "reuses": []
+}

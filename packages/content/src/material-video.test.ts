@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildContentManifest } from "./manifest.js";
+import { buildContentManifest, ENTRY_STAGE_SLUG } from "./manifest.js";
 import { collectPdfTargets } from "./material-pdf.js";
 import {
   addTtsUsage,
@@ -62,15 +62,16 @@ describe("教材動画の配信", () => {
     expect(summarizeVideoError("😀".repeat(201))).toBe(`${"😀".repeat(199)}…`);
   });
   it("format 2 の slides を seed と同じ本文で動画用に集める", () => {
-    const manifest = buildContentManifest();
+    // collectPdfTargets が全教材を検査するので、比較元は対象ステージだけを読む。
+    const manifest = buildContentManifest(undefined, (slug) => slug === ENTRY_STAGE_SLUG);
     const lesson = manifest.stages
-      .find((stage) => stage.id === "dev-env-basics")
+      .find((stage) => stage.id === ENTRY_STAGE_SLUG)
       ?.sections?.flatMap((section) => section.lessons)
       .find((row) => row.id === "00-1-1");
     expect(lesson?.type).toBe("slides");
     expect(collectPdfTargets()).toContainEqual(
       expect.objectContaining({
-        stageSlug: "dev-env-basics",
+        stageSlug: ENTRY_STAGE_SLUG,
         lessonId: "00-1-1",
         source: lesson?.markdown,
       }),

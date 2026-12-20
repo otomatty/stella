@@ -1,0 +1,7 @@
+{
+  "drafts": {
+    "example": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));\nINSERT INTO drafts VALUES\n  (8, '008', '確定'),\n  (7, '007', '仮'),\n  (9, '014', '仮');",
+    "other": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));\nINSERT INTO drafts VALUES\n  (11, '011', '仮'),\n  (7, '072', '保留'),\n  (8, '008', '仮'),\n  (39, '007', '確定');",
+    "empty": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));"
+  }
+}

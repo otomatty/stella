@@ -1,0 +1,4 @@
+BEGIN;
+ALTER TABLE jobs
+ADD COLUMN priority integer NOT NULL DEFAULT 1;
+COMMIT;

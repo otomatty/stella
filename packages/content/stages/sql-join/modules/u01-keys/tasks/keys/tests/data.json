@@ -1,0 +1,34 @@
+{
+  "orders": {
+    "example": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL, ordered_on date NOT NULL, paid_at timestamptz, shipping integer NOT NULL, coupon text, PRIMARY KEY (order_id));\nINSERT INTO orders VALUES\n  (101, 1, 3000, '支払済み', '2026-03-31', '2026-04-01 00:00+09', 500, 'X1'),\n  (102, 1, 3000, '支払済み', '2026-04-30', '2026-04-30 23:59:59.5+09', 0, NULL),\n  (103, 2, 4500, '支払済み', '2026-04-10', '2026-04-15 12:00+09', 300, 'X1'),\n  (104, 3, 8000, 'キャンセル', '2026-04-17', '2026-04-18 12:00+09', 300, NULL),\n  (105, 2, 2800, '支払済み', '2026-04-23', '2026-04-25 11:00+09', 200, NULL),\n  (106, 1, 4000, '支払済み', '2026-04-30', '2026-05-01 00:00+09', 500, 'X2'),\n  (107, 2, 6000, '支払済み', '2026-03-31', '2026-03-31 23:59:59+09', 0, NULL),\n  (108, 3, 7000, '未払い', '2026-04-20', NULL, 300, NULL),\n  (109, 2, 5000, '支払済み', '2026-06-30', '2026-07-01 00:00+09', 0, NULL);",
+    "other": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL, ordered_on date NOT NULL, paid_at timestamptz, shipping integer NOT NULL, coupon text, PRIMARY KEY (order_id));\nINSERT INTO orders VALUES\n  (102, 1, 2999, '支払済み', '2026-04-10', '2026-04-30 23:59:59.7+09', 100, 'Q2'),\n  (101, 1, 3000, '支払済み', '2026-03-31', '2026-04-01 00:00+09', 0, NULL),\n  (103, 2, 4500, '支払済み', '2026-04-01', '2026-04-01 00:00+09', 500, NULL),\n  (106, 1, 4000, '支払済み', '2026-04-29', '2026-04-30 23:59:59+09', 0, 'Q3'),\n  (217, 5, 2000, '支払済み', '2026-04-03', '2026-04-04 11:00+09', 200, NULL),\n  (216, 5, 2000, '支払済み', '2026-04-02', '2026-04-02 12:00+09', 100, 'Q3'),\n  (215, 5, 2000, '支払済み', '2026-04-01', '2026-04-01 00:00+09', 100, 'Q1'),\n  (210, 3, 9000, 'キャンセル', '2026-04-30', '2026-04-30 12:00+09', 0, 'Q3'),\n  (220, 2, 4600, '支払済み', '2026-04-01', '2026-05-01 00:00+09', 500, NULL),\n  (211, 9, 4000, '支払済み', '2026-04-14', '2026-04-14 08:00+09', 100, 'Q5'),\n  (206, 9, 4000, '支払済み', '2026-04-04', '2026-04-04 08:00+09', 100, 'Q5'),\n  (204, 6, 5500, '未払い', '2026-04-01', NULL, 0, NULL),\n  (237, 2, 7100, '支払済み', '2026-06-10', '2026-06-30 12:00+09', 0, 'Q4'),\n  (234, 2, 3100, '支払済み', '2026-07-30', '2026-08-01 00:00+09', 0, NULL);",
+    "empty": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL, ordered_on date NOT NULL, paid_at timestamptz, shipping integer NOT NULL, coupon text, PRIMARY KEY (order_id));"
+  },
+  "customers": {
+    "example": "CREATE TABLE customers (customer_id integer NOT NULL, name text NOT NULL, PRIMARY KEY (customer_id));\nINSERT INTO customers VALUES\n  (1, '青木'),\n  (2, '井上'),\n  (3, '上田'),\n  (4, '大野');",
+    "other": "CREATE TABLE customers (customer_id integer NOT NULL, name text NOT NULL, PRIMARY KEY (customer_id));\nINSERT INTO customers VALUES\n  (9, '森'),\n  (2, '井上'),\n  (5, '青木'),\n  (1, '青木'),\n  (6, '高井'),\n  (3, '新田'),\n  (4, '木谷');",
+    "empty": "CREATE TABLE customers (customer_id integer NOT NULL, name text NOT NULL, PRIMARY KEY (customer_id));"
+  },
+  "products": {
+    "example": "CREATE TABLE products (code text NOT NULL, name text NOT NULL, price integer NOT NULL, PRIMARY KEY (code));\nINSERT INTO products VALUES\n  ('A', 'ポーチ', 1500),\n  ('B', 'ボトル', 1000),\n  ('C', 'バッグ', 3200),\n  ('D', 'かご', 800);",
+    "other": "CREATE TABLE products (code text NOT NULL, name text NOT NULL, price integer NOT NULL, PRIMARY KEY (code));\nINSERT INTO products VALUES\n  ('C', 'かばん', 5000),\n  ('D', '箱', 800),\n  ('B', 'びん', 900),\n  ('A', '財布', 1500),\n  ('E', '手帳', 500);",
+    "empty": "CREATE TABLE products (code text NOT NULL, name text NOT NULL, price integer NOT NULL, PRIMARY KEY (code));",
+    "split": "CREATE TABLE products (code text NOT NULL, name text NOT NULL, price integer NOT NULL, PRIMARY KEY (code));\nINSERT INTO products VALUES\n  ('A', 'ポーチ', 1500),\n  ('B', 'ボトル', 1000),\n  ('C', 'バッグ', 3200),\n  ('D', 'かご', 800);"
+  },
+  "lines": {
+    "example": "CREATE TABLE lines (order_id integer NOT NULL, line_no integer NOT NULL, code text NOT NULL, unit_price integer NOT NULL, qty integer NOT NULL, PRIMARY KEY (order_id, line_no));\nINSERT INTO lines VALUES\n  (101, 1, 'A', 1000, 2),\n  (101, 2, 'B', 1000, 1),\n  (102, 1, 'C', 3000, 1),\n  (103, 1, 'A', 1500, 3),\n  (104, 1, 'D', 800, 10),\n  (105, 1, 'B', 1400, 2),\n  (106, 1, 'B', 1000, 4),\n  (107, 1, 'C', 3000, 2),\n  (108, 1, 'C', 3500, 2),\n  (109, 1, 'D', 1000, 5);",
+    "other": "CREATE TABLE lines (order_id integer NOT NULL, line_no integer NOT NULL, code text NOT NULL, unit_price integer NOT NULL, qty integer NOT NULL, PRIMARY KEY (order_id, line_no));\nINSERT INTO lines VALUES\n  (102, 1, 'C', 2999, 1),\n  (101, 1, 'A', 1000, 1),\n  (101, 2, 'B', 1000, 1),\n  (101, 3, 'A', 1000, 1),\n  (103, 1, 'A', 1500, 3),\n  (106, 1, 'C', 4000, 1),\n  (217, 1, 'B', 1000, 2),\n  (216, 1, 'B', 1000, 2),\n  (215, 1, 'B', 1000, 2),\n  (210, 1, 'C', 3000, 3),\n  (220, 1, 'C', 2300, 2),\n  (211, 1, 'D', 1000, 1),\n  (211, 2, 'B', 1000, 3),\n  (206, 1, 'B', 1000, 4),\n  (204, 1, 'A', 5500, 1),\n  (237, 1, 'C', 7100, 1),\n  (234, 1, 'D', 3100, 1);",
+    "empty": "CREATE TABLE lines (order_id integer NOT NULL, line_no integer NOT NULL, code text NOT NULL, unit_price integer NOT NULL, qty integer NOT NULL, PRIMARY KEY (order_id, line_no));",
+    "split": "CREATE TABLE lines (order_id integer NOT NULL, line_no integer NOT NULL, code text NOT NULL, unit_price integer NOT NULL, qty integer NOT NULL, PRIMARY KEY (order_id, line_no));\nINSERT INTO lines VALUES\n  (101, 1, 'A', 1000, 1),\n  (101, 3, 'A', 1000, 1),\n  (101, 2, 'B', 1000, 1),\n  (102, 1, 'C', 3000, 1),\n  (103, 1, 'A', 1500, 3),\n  (104, 1, 'D', 800, 10),\n  (105, 1, 'B', 1400, 2),\n  (106, 1, 'B', 1000, 4),\n  (107, 1, 'C', 3000, 2),\n  (108, 1, 'C', 3500, 2),\n  (109, 1, 'D', 1000, 5);"
+  },
+  "schools": {
+    "example": "CREATE TABLE schools (school_id integer NOT NULL, name text NOT NULL);\nINSERT INTO schools VALUES\n  (1, '中央'),\n  (2, '分室');",
+    "other": "CREATE TABLE schools (school_id integer NOT NULL, name text NOT NULL);\nINSERT INTO schools VALUES\n  (9, '南'),\n  (2, '本部'),\n  (3, '北');",
+    "empty": "CREATE TABLE schools (school_id integer NOT NULL, name text NOT NULL);"
+  },
+  "rooms": {
+    "example": "CREATE TABLE rooms (room_id integer NOT NULL, school_id integer NOT NULL, seats integer NOT NULL);\nINSERT INTO rooms VALUES\n  (1, 2, 20),\n  (3, 1, 15),\n  (2, 2, 12);",
+    "other": "CREATE TABLE rooms (room_id integer NOT NULL, school_id integer NOT NULL, seats integer NOT NULL);\nINSERT INTO rooms VALUES\n  (7, 2, 20),\n  (8, 3, 41),\n  (5, 9, 30),\n  (13, 2, 10);",
+    "empty": "CREATE TABLE rooms (room_id integer NOT NULL, school_id integer NOT NULL, seats integer NOT NULL);"
+  }
+}

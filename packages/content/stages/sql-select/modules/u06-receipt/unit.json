@@ -1,0 +1,23 @@
+{
+  "plannedHours": 2.5,
+  "skills": {
+    "uses": [
+      "sql-table",
+      "sql-from",
+      "sql-select-list",
+      "sql-compare",
+      "sql-values",
+      "sql-identity",
+      "sql-repair"
+    ],
+    "assesses": [
+      "sql-delivery",
+      "sql-verify",
+      "sql-from",
+      "sql-columns",
+      "sql-identity",
+      "sql-values"
+    ]
+  },
+  "reuses": []
+}

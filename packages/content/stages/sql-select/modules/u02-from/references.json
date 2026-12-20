@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-select/u02-from@2",
+  "contentHash": "bdb54c2911432247ed57e5faaa40a415882094a3768d5758593909082c39e673",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-from/t1-source/slides.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-query"],
+      "usedFor": "「読む表を指定する」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-from/t2-shared-name/slides.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-table"],
+      "usedFor": "「同じ列名を見分ける」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-from/t3-original/slides.md",
+      "sourceRefs": ["SRC-pg18-query", "SRC-pg18-columns"],
+      "usedFor": "「検索後の表を確かめる」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-from/knowledge.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-query", "SRC-pg18-table", "SRC-pg18-columns"],
+      "usedFor": "「読む表を選ぶ」の知識問題で扱う表の性質と正答の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/choose-table/README.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-query", "SRC-pg18-table", "SRC-pg18-columns"],
+      "usedFor": "「同じ名前の列を持つ表から、依頼に合う表を選ぶ」の出力と判定の根拠。実技の依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

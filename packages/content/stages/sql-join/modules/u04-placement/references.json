@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-join/u04-placement@2",
+  "contentHash": "61bd8c74ebc2f121acd70a40ea712e93c7b01817642374b519f0cde24cd00bfe",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-placement/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-logical"],
+      "usedFor": "「右に該当する行がなくても残す」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-placement/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-comparison"],
+      "usedFor": "「残す人を決める」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-placement/knowledge.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-logical", "SRC-pg18-comparison"],
+      "usedFor": "「条件を置く場所を選ぶ」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/placement/README.md",
+      "sourceRefs": [
+        "SRC-pg18-from",
+        "SRC-pg18-logical",
+        "SRC-pg18-comparison",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-order",
+        "SRC-pg18-aggs",
+        "SRC-pg18-group",
+        "SRC-pg18-dates",
+        "SRC-pg18-cond"
+      ],
+      "usedFor": "「条件を置く場所を選ぶ」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

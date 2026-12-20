@@ -1,0 +1,24 @@
+{
+  "format": 2,
+  "title": "06 依頼を読み、既存の集計を直す",
+  "category": "SQL実践",
+  "color": "green",
+  "description": "増えすぎた売上を調査します。中間結果を確かめ、表を足したときに金額が変わった原因を突き止めます。",
+  "header": "依頼を読み、既存の集計を直す",
+  "tenantId": "ses",
+  "audience": "granted",
+  "prerequisites": ["sql-join"],
+  "parent": "sql-join",
+  "plannedHours": 17,
+  "environment": "db-02",
+  "canDo": "集計の対象と単位を確認し、差が生じた注文を突き止めてSQLを修正できる",
+  "theme": "SQLで仕事のデータを扱う",
+  "modules": {
+    "u01-scope": "あいまいな依頼を確認する",
+    "u02-trace": "既存のSQLを調べる",
+    "u03-subquery": "別の結果を条件にする",
+    "u04-cte": "途中結果を分ける",
+    "u05-compare": "二つの一覧を突き合わせる",
+    "u06-difference": "売上の差を説明する"
+  }
+}

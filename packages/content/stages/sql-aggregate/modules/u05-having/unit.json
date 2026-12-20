@@ -1,0 +1,15 @@
+{
+  "plannedHours": 2.5,
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-lists-delivery",
+      "sql-aggregate-groups",
+      "sql-lists-sort"
+    ],
+    "assesses": ["sql-aggregate-having", "sql-columns"]
+  },
+  "reuses": []
+}

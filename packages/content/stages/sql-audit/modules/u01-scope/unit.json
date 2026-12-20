@@ -1,0 +1,19 @@
+{
+  "plannedHours": 2,
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-join-customers",
+      "sql-filter-match",
+      "sql-lists-period",
+      "sql-lists-sort",
+      "sql-aggregate-amounts",
+      "sql-aggregate-people",
+      "sql-aggregate-count"
+    ],
+    "assesses": ["sql-audit-scope", "sql-columns"]
+  },
+  "reuses": []
+}

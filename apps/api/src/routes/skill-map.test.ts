@@ -137,10 +137,10 @@ vi.mock("../lib/authz.js", async (importOriginal) => {
 const app = new Hono<{ Bindings: Env }>().route("/", skillMapRoute);
 const env = {} as Env;
 
-/** 既定は現行 web の `tiers=7` (幽霊ノード + DevOps・Anthropic認定資格・Python・開発ラボG の島)。 */
+/** 既定は現行 web の `tiers=8` (SQL実践までの島)。 */
 const get = (path: string, auth = true) =>
   app.request(
-    `${path}${path.includes("?") ? "&" : "?"}tiers=7`,
+    `${path}${path.includes("?") ? "&" : "?"}tiers=8`,
     auth ? { headers: { Authorization: "Bearer test" } } : {},
     env,
   );
@@ -483,7 +483,7 @@ describe("GET /api/skill-map/mine", () => {
     );
   });
 
-  it("退役した島の版を申告する画面には Python までを配る", async () => {
+  it("画面が描ける版のコースだけを配る", async () => {
     vi.mocked(loadSkillMapSource).mockResolvedValue({
       stages: [
         {
@@ -510,6 +510,14 @@ describe("GET /api/skill-map/mine", () => {
           prerequisites: ["dev-env-basics"],
           theme: "選考の課題",
         },
+        {
+          id: "id-sql-select",
+          slug: "sql-select",
+          title: "01 SQL超入門",
+          category: "SQL実践",
+          prerequisites: ["dev-env-basics"],
+          theme: "SQLで仕事のデータを扱う",
+        },
       ],
       clearedStageIds: new Set(["id-dev-env-basics"]),
       activeStageId: undefined,
@@ -523,11 +531,16 @@ describe("GET /api/skill-map/mine", () => {
     const pythonStages = ["id-dev-env-basics", "id-python-basics"];
     expect(await idsOf(await getTiers5(path))).toEqual(pythonStages);
     expect(await idsOf(await getTiers6(path))).toEqual(pythonStages);
-    expect(await idsOf(await get(path))).toEqual([
-      "id-dev-env-basics",
-      "id-devlab-ts-ch00",
-      "id-python-basics",
-    ]);
+    const labStages = ["id-dev-env-basics", "id-devlab-ts-ch00", "id-python-basics"];
+    const previous = await app.request(
+      `${path}?tiers=7`,
+      {
+        headers: { Authorization: "Bearer test" },
+      },
+      env,
+    );
+    expect(await idsOf(previous)).toEqual(labStages);
+    expect(await idsOf(await get(path))).toEqual([...labStages, "id-sql-select"]);
   });
 
   it("旧画面の修了数は配った星だけ数える (落とした島のクリアを混ぜない)", async () => {
