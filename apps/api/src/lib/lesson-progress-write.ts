@@ -69,6 +69,44 @@ export function isProblemTaskOverviewLesson(lessonId: SQL) {
   return sql<number>`(${lessonId} in (select lesson_id from (${problemTaskOverviewTasks})))`;
 }
 
+/**
+ * 本人について、完了をサーバーが決めるレッスン (問題のレッスンと課題一覧のレッスン)。
+ *
+ * これらの完了は取り消されることがある (課題の版が変わって提出が数えられなくなる、管理者が
+ * 手動の完了を取り消すなど)。取り消したあとは `GET /api/lesson-progress` が行を返さず、
+ * 手動の完了の取り消しでは提出や課題の進捗の記録も消える。Web が手元の完了を OR で残さない
+ * よう、本人が関わるステージ (受講登録・提出や課題の進捗の記録・レッスンの進捗がある) の
+ * 対象レッスンの ID をこれで別に返す (#288)。
+ */
+export async function loadServerDecidedLessonIds(db: Db, userId: string): Promise<string[]> {
+  const rows = await db.all<{ lessonId: string }>(sql`
+    with touched_tasks as (
+      select task_id from task_problem_results where user_id = ${userId}
+      union
+      select task_id from task_progress where user_id = ${userId}
+    ), user_stages as (
+      select stage_id from enrollments where user_id = ${userId}
+      union
+      select s.stage_id from tasks t join sections s on s.id = t.section_id
+      where t.id in (select task_id from touched_tasks)
+      union
+      select s.stage_id from lesson_progress lp
+      join lessons l on l.id = lp.lesson_id
+      join sections s on s.id = l.section_id
+      where lp.user_id = ${userId}
+    )
+    select p.id lessonId from lessons p
+    join sections s on s.id = p.section_id
+    where p.problem_id is not null and s.stage_id in (select stage_id from user_stages)
+    union
+    select t.lesson_id from (${problemTaskOverviewTasks}) t
+    join lessons l on l.id = t.lesson_id
+    join sections s on s.id = l.section_id
+    where s.stage_id in (select stage_id from user_stages)
+  `);
+  return rows.map((row) => row.lessonId);
+}
+
 /** 一覧レッスンの完了は課題の現在の合格状態から決める。本人の活動を集計するときは、手動と旧形式から引き継いだ合格を除く。 */
 export async function loadPassedOverviewLessons(
   db: Db,

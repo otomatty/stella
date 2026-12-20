@@ -46,16 +46,33 @@ function rowToEntry(row: LessonProgressRow): LessonProgressEntry {
   };
 }
 
+/** サーバーから取り込んだ受講者本人の進捗。 */
+export interface RemoteProgress {
+  /** lessonId → entry */
+  entries: Record<string, LessonProgressEntry>;
+  /**
+   * 完了をサーバーが決めるレッスン (問題のレッスン・課題一覧のレッスン)。この ID の完了は
+   * 手元の値と合わせず、`entries` の値 (無ければ未完了) を使う。古い API は返さないので空。
+   */
+  serverDecided: ReadonlySet<string>;
+}
+
 /** 受講者本人の全進捗を取得し lessonId → entry の map にして返す。 */
-export async function fetchProgressForUser(
-  _userId: string,
-): Promise<Record<string, LessonProgressEntry>> {
-  const { rows } = await apiFetch<{ rows: LessonProgressRow[] }>("/api/lesson-progress");
-  const map: Record<string, LessonProgressEntry> = {};
+export async function fetchProgressForUser(_userId: string): Promise<RemoteProgress> {
+  const { rows, server_decided_lesson_ids } = await apiFetch<{
+    rows: LessonProgressRow[];
+    server_decided_lesson_ids?: string[];
+  }>("/api/lesson-progress");
+  const entries: Record<string, LessonProgressEntry> = {};
   for (const row of rows ?? []) {
-    map[row.lesson_id] = rowToEntry(row);
+    entries[row.lesson_id] = rowToEntry(row);
   }
-  return map;
+  return {
+    entries,
+    serverDecided: new Set(
+      Array.isArray(server_decided_lesson_ids) ? server_decided_lesson_ids : [],
+    ),
+  };
 }
 
 /**

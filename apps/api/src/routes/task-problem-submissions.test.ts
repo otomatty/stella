@@ -2200,11 +2200,17 @@ describe("問題の提出", () => {
       } else expect(previousHashes).toBeNull();
       const progress = await request(app(), env, "/api/lesson-progress", { token });
       expect(progress.status).toBe(200);
-      const { rows } = await json<{ rows: { lesson_id: string; completed: boolean }[] }>(progress);
+      const { rows, server_decided_lesson_ids } = await json<{
+        rows: { lesson_id: string; completed: boolean }[];
+        server_decided_lesson_ids: string[];
+      }>(progress);
       expect(rows.find((row) => row.lesson_id === "step-1")?.completed).toBe(change === "after");
       expect(rows.find((row) => row.lesson_id === "step-2")?.completed).toBe(
         change === "broken" ? undefined : true,
       );
+      // 行が無い取り消し済みの問題も、Web が手元の完了を外せるよう ID を返す (#288)。
+      expect(server_decided_lesson_ids).toEqual(expect.arrayContaining(["step-1", "step-2"]));
+      expect(server_decided_lesson_ids).not.toContain("video");
       const query = vi.spyOn(database.binding, "prepare");
       let states: string[] = [];
       try {

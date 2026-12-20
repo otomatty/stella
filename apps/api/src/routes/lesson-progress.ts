@@ -25,6 +25,7 @@ import {
   isProblemTaskOverviewLesson,
   loadCompletedProblemSteps,
   loadPassedOverviewLessons,
+  loadServerDecidedLessonIds,
 } from "../lib/lesson-progress-write.js";
 import {
   autoCompleteStagesIfMet,
@@ -51,7 +52,7 @@ const SELECT = {
 lessonProgressRoute.get("/api/lesson-progress", async (c) => {
   try {
     const { caller, db } = await getCaller(c);
-    const [stored, completedSteps, passedOverviews] = await Promise.all([
+    const [stored, completedSteps, passedOverviews, touchedDecided] = await Promise.all([
       db
         .select({
           ...SELECT,
@@ -62,15 +63,23 @@ lessonProgressRoute.get("/api/lesson-progress", async (c) => {
         .where(eq(lessonProgress.userId, caller.id)),
       loadCompletedProblemSteps(db, [caller.id]),
       loadPassedOverviewLessons(db, [caller.id]),
+      loadServerDecidedLessonIds(db, caller.id),
     ]);
+    // 完了をサーバーが決めるレッスン。Web はこの ID の完了を手元の値と合わせず、
+    // 応答の行 (無ければ未完了) で置き換える (#288)。
+    const serverDecided = new Set(touchedDecided);
     const derivedByLesson = new Map(
       [...passedOverviews, ...completedSteps].map((row) => [row.lessonId, row]),
     );
     const rows = stored.map(({ problemStep, problemOverview, ...row }) => {
-      if (problemStep || problemOverview) row.completed = derivedByLesson.delete(row.lesson_id);
+      if (problemStep || problemOverview) {
+        row.completed = derivedByLesson.delete(row.lesson_id);
+        serverDecided.add(row.lesson_id);
+      }
       return row;
     });
     for (const row of derivedByLesson.values()) {
+      serverDecided.add(row.lessonId);
       rows.push({
         user_id: row.userId,
         lesson_id: row.lessonId,
@@ -81,7 +90,7 @@ lessonProgressRoute.get("/api/lesson-progress", async (c) => {
         updated_at: new Date(row.updatedAt),
       });
     }
-    return c.json({ rows });
+    return c.json({ rows, server_decided_lesson_ids: [...serverDecided].sort() });
   } catch (err) {
     return errorResponse(c, err);
   }
