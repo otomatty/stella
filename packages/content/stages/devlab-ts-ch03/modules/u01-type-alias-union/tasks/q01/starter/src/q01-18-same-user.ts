@@ -7,7 +7,7 @@
 // distinctIds(ids: readonly UserId[]): UserId[]
 // sameUser で一致するIDを重複とみなし、最初に出た型と値のまま残します。
 // 数値の7と文字列の "7" は同じで "07" は別です。入力は変えません。
-// 例　distinctIds(Object.freeze([7,"7","07",8,"8"])) → [7,"07",8]
+// 例 distinctIds(Object.freeze([7,"7","07",8,"8"])) → [7,"07",8]
 //
-// 復習　問5、問8、問17、02章Q04問9、02章Q05問14
+// 復習 問5、問8、問17、02章Q04問9、02章Q05問14
 // ここに型 UserId と関数 sameUser を書く

@@ -5,9 +5,9 @@
 // 追加する関数も同じファイルから export します。
 // isVersion(text: string): text is Version
 // 現在の VERSION と一致するかを調べる型ガードにします。
-// 例　isVersion("1.2.3") → true
+// 例 isVersion("1.2.3") → true
 //
-// 復習　問7、問8、03章Q07問1、05章Q09問1
+// 復習 問7、問8、03章Q07問1、05章Q09問1
 
 export const VERSION = "1.2.3";
 

@@ -7,8 +7,8 @@
 // uniqueNames(rows: readonly { first: string | null; last: string | null }[]): string[]
 // joinPresent に姓、名の順で渡してつなぎ、結果の前後の空白を除きます。空欄と2回目以降の同名を除き、
 // 順番は保ちます。
-// 例　uniqueNames([{last:"山",first:"空"},{last:null,first:"山 空"},{last:"星",first:null}]) → ["山 空","星"]
+// 例 uniqueNames([{last:"山",first:"空"},{last:null,first:"山 空"},{last:"星",first:null}]) → ["山 空","星"]
 //
-// 復習　問11、問16、問18、02章Q01問12、02章Q05問14
+// 復習 問11、問16、問18、02章Q01問12、02章Q05問14
 
 export function joinPresent() {}

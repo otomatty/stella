@@ -7,7 +7,7 @@
 // 追加する関数も同じファイルから export します。
 // rankTotal(results: readonly (Rank | "欠場")[], options: { double?: boolean }): number
 // 欠場を除いて rankPoint の点を足します。double が true のときだけ合計を2倍にします。
-// 例　rankTotal(["gold","欠場","bronze"],{double:true}) → 8
+// 例 rankTotal(["gold","欠場","bronze"],{double:true}) → 8
 //
-// 復習　問8、問14、問15、02章Q04問1、03章Q01問17
+// 復習 問8、問14、問15、02章Q04問1、03章Q01問17
 // ここに型 Rank と関数 rankPoint を書く

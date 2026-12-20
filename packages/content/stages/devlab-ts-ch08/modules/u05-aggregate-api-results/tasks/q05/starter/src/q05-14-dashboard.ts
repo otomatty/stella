@@ -8,7 +8,7 @@
 // ユーザーと投稿の取得の成否は Promise.all と Promise.allSettled を使って分けてください。
 // dashboard は async function で宣言してください。
 //
-// 復習　問7、問8、問13、08章Q01問18、08章Q02問19、08章Q04問16
+// 復習 問7、問8、問13、08章Q01問18、08章Q02問19、08章Q04問16
 
 export type User = { id: number; name: string };
 

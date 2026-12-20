@@ -14,8 +14,8 @@
 // 追加する関数も同じファイルから export します。
 // requireNames(names: readonly (string | undefined)[], separator?: string): string
 // 各要素で assertDefined を使い、空文字も残したまま、指定された区切り（省略なら半角カンマ）でつなぎます。
-// 例　requireNames(["A","","B"]) → "A,,B"
+// 例 requireNames(["A","","B"]) → "A,,B"
 //
-// 復習　問6、問11、問14、05章Q03問1、05章Q04問8
+// 復習 問6、問11、問14、05章Q03問1、05章Q04問8
 
 export function assertDefined() {}

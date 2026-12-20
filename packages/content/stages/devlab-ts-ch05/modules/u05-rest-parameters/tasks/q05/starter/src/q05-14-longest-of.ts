@@ -8,9 +8,9 @@
 // 先頭の max はデフォルト引数にしてください。undefined を渡すと上限は5文字になります。
 // 前後の空白を取り longestOf で最長の語を選びます。同じ長さは先頭です。
 // 上限を超えたら先頭 max 文字に … を加えます。max は0以上の整数です。
-// 例　longestPreview(2," a ","bee","cat") → "be…"
+// 例 longestPreview(2," a ","bee","cat") → "be…"
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問2、問3、問12、05章Q01問17、05章Q04問15
+// 復習 問2、問3、問12、05章Q01問17、05章Q04問15
 
 export function longestOf() {}

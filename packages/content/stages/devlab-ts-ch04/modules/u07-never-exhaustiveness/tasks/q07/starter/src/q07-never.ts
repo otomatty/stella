@@ -20,12 +20,12 @@
 // reviewArea(items: readonly { shape: Shape; status: TaskStatus }[], minimum: unknown): string[]
 // 下限が有限の0以上の数でなければ Error。完了済みを除き、area が下限以上のものだけ、
 // statusLabel と面積（小数第1位まで）を元の順で表示します。
-// 例　reviewArea([{shape:{kind:"circle",radius:1},status:"review"},{shape:{kind:"square",size:5},
+// 例 reviewArea([{shape:{kind:"circle",radius:1},status:"review"},{shape:{kind:"square",size:5},
 //   status:"done"}],3) → ["確認待ち: 3.1"]
 // area、statusLabel は function で宣言し、switch の default で判定対象の変数をそのまま assertNever
 // に渡してください。
 //
-// 復習　問7、問11、問19、04章Q02問20、04章Q03問15、04章Q05問1、04章Q06問3
+// 復習 問7、問11、問19、04章Q02問20、04章Q03問15、04章Q05問1、04章Q06問3
 
 export type Shape =
   | { kind: "circle"; radius: number }

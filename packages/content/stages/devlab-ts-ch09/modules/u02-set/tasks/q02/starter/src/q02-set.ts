@@ -24,7 +24,7 @@
 // 含まれる値と不足した値をそれぞれ要望の初出順に並べます。
 // intersection、difference、isSubset は function で宣言し、関数内で Set の has を呼びます。
 //
-// 復習　問12、問14、問20、07章Q06問14、07章Q08問15、09章Q01問12
+// 復習 問12、問14、問20、07章Q06問14、07章Q08問15、09章Q01問12
 
 export function unique() {}
 

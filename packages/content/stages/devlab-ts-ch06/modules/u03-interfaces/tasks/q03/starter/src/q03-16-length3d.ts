@@ -10,4 +10,4 @@
 // nearest(points: readonly Point3D[], accept: (p: Point2D) => boolean): Point3D | undefined
 // 判定を通った点のうち、length3d が最小の元の点を返します。同じ距離なら最初、該当なしなら undefined です。
 //
-// 復習　問5、問7、問8、06章Q01問18、06章Q02問10
+// 復習 問5、問7、問8、06章Q01問18、06章Q02問10

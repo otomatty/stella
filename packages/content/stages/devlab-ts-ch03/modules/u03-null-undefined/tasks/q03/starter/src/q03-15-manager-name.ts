@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // managerList(teams: readonly { manager: { name: string } | null }[]): string
 // 担当者が未定のチームだけ除き、managerName を使って名前を順に「、」でつなぎます。実名が「未定」でも除きません。
-// 例　managerList([{manager:null},{manager:{name:"未定"}},{manager:{name:"空"}}]) → "未定、空"
+// 例 managerList([{manager:null},{manager:{name:"未定"}},{manager:{name:"空"}}]) → "未定、空"
 //
-// 復習　問7、問11、問14、02章Q02問19、02章Q04問11
+// 復習 問7、問11、問14、02章Q02問19、02章Q04問11
 
 export function managerName() {}

@@ -7,8 +7,8 @@
 // errorLines(errors: readonly unknown[]): string[]
 // 各項目を messageOf で文字列にします。
 // 空の文を除き、元の位置を1から数えた番号と文を半角スペースでつないでください。
-// 例　errorLines([new Error("停止"),"",0]) → ["1 停止","3 0"]
+// 例 errorLines([new Error("停止"),"",0]) → ["1 停止","3 0"]
 //
-// 復習　問1、問4、03章Q04問9、03章Q05問14
+// 復習 問1、問4、03章Q04問9、03章Q05問14
 
 export function messageOf() {}

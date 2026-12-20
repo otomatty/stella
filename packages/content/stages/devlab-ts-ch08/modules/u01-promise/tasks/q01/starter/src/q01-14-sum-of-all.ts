@@ -6,9 +6,9 @@
 // 追加する関数も同じファイルから export します。
 // sumOr(promises: Promise<number>[], fallback: number): Promise<number>
 // 失敗した要素だけを fallback に置き換え、sumOfAll で合計します。
-// 例　sumOr([Promise.resolve(1),Promise.reject(new Error("x")),Promise.resolve(0)],5) → 6 で解決
+// 例 sumOr([Promise.resolve(1),Promise.reject(new Error("x")),Promise.resolve(0)],5) → 6 で解決
 // 関数は function で宣言します。この問全体で async と await は使いません。
 //
-// 復習　問5、問10、問13、05章Q07問10、07章Q07問9
+// 復習 問5、問10、問13、05章Q07問10、07章Q07問9
 
 export function sumOfAll() {}

@@ -8,8 +8,8 @@
 // mailUser(email: string): string
 // 前後の空白を除いた後、atPosition で @ を探します。
 // @ がちょうど1つあり両側が空でない場合は左側を小文字にし、それ以外は空文字列を返します。
-// 例　mailUser(" Dev@abc.jp ") → "dev"
+// 例 mailUser(" Dev@abc.jp ") → "dev"
 //
-// 復習　問3、問9、問10、01章Q02問10
+// 復習 問3、問9、問10、01章Q02問10
 
 export function atPosition() {}

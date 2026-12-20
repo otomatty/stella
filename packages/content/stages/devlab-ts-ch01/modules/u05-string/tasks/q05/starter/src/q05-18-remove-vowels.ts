@@ -10,8 +10,8 @@
 // shortCode(word: string): string
 // 英字の単語から前後の空白を除いて小文字にし、removeVowels で母音を除きます。
 // 残った英字の先頭3文字までを大文字で返します。残らなければ「---」です。
-// 例　shortCode(" Orange ") → "RNG"
+// 例 shortCode(" Orange ") → "RNG"
 //
-// 復習　問2、問3、問9、01章Q01問16、01章Q02問10
+// 復習 問2、問3、問9、01章Q01問16、01章Q02問10
 
 export function removeVowels() {}

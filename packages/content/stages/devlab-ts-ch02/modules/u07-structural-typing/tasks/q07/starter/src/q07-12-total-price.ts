@@ -5,9 +5,9 @@
 // 追加する関数も同じファイルから export します。
 // paidSummary(items: readonly { price: number }[]): [number, number]
 // 価格が正のものだけについて、[件数, 税抜合計] を返します。合計には totalPrice を使います。
-// 例　paidSummary([{price:0},{price:19},{price:12}]) → [2,31]
+// 例 paidSummary([{price:0},{price:19},{price:12}]) → [2,31]
 //
-// 復習　問4、問7、問8、02章Q04問1、02章Q05問6、02章Q06問1
+// 復習 問4、問7、問8、02章Q04問1、02章Q05問6、02章Q06問1
 
 export type Product = { name: string; price: number; stock: number };
 

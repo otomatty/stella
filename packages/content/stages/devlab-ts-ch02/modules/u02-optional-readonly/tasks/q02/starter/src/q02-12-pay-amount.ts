@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // totalDue(order: { price: number; coupon?: number; shipping?: number }): number
 // payAmount の結果が負なら0にし、送料を加えます。送料が省略されたときだけ500円とします。
-// 例　totalDue({price:800}) → 1300
+// 例 totalDue({price:800}) → 1300
 //
-// 復習　問4、問6、問11、02章Q01問9、02章Q01問11
+// 復習 問4、問6、問11、02章Q01問9、02章Q01問11
 
 export function payAmount() {}

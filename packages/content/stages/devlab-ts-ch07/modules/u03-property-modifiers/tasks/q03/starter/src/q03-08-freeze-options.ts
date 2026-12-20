@@ -4,7 +4,7 @@
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // freezeOptions（Readonly）。関数は function で宣言します。
 //
-// 復習　問3、問6、07章Q01問14
+// 復習 問3、問6、07章Q01問14
 
 export type Options = { size: number; color: string; bold: boolean };
 

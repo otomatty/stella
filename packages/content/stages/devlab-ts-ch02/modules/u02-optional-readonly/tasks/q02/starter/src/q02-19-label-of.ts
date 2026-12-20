@@ -8,8 +8,8 @@
 //   id: number; label?: string }
 // 指定がなければ元の項目を新しいオブジェクトに写します。指定があれば前後の空白を除いた値に更新し、
 // 空なら label 自体を省略します。
-// 例　renameItem({id:1,label:"旧"},{label:" 新 "}) → {id:1,label:"新"}
+// 例 renameItem({id:1,label:"旧"},{label:" 新 "}) → {id:1,label:"新"}
 //
-// 復習　問3、問16、問18、01章Q05問9、02章Q01問5
+// 復習 問3、問16、問18、01章Q05問9、02章Q01問5
 
 export function labelOf() {}

@@ -7,8 +7,8 @@
 // shortTag(text: string, mark: string): string
 // 本文の前後の空白を除き、空なら空文字列を返します。5文字を超えるときは先頭5文字と … に短くし、
 // 最後に surround で囲みます。
-// 例　shortTag(" hello! ","#") → "#hello…#"
+// 例 shortTag(" hello! ","#") → "#hello…#"
 //
-// 復習　問3、問9、問12、01章Q02問13
+// 復習 問3、問9、問12、01章Q02問13
 
 export function surround() {}

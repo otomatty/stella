@@ -2,7 +2,7 @@
 //     例: isUser({ name: "山田", age: 30 }) → true
 // ファイル内に定義済みの User 型を使ってください。
 //
-// 復習　問1、問2、04章Q06問12
+// 復習 問1、問2、04章Q06問12
 
 export type User = { name: string; age: number };
 

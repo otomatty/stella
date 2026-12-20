@@ -11,7 +11,7 @@
 // 前後の空白を除き、空欄以外のタイトルを createTodo で1つずつ追加します。ID を順に返し、最初の失敗で止めます。
 // createTodo は async function で宣言してください。
 //
-// 復習　問6、問11、問13、05章Q09問17、08章Q02問15
+// 復習 問6、問11、問13、05章Q09問17、08章Q02問15
 
 export const API = "https://api.example.com";
 

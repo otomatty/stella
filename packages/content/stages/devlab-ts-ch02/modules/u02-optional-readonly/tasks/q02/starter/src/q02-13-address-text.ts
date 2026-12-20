@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // deliveryLabel(address: { city: string; building?: string }, contact?: string): string
 // addressText の前に宛名と「宛 」を付けます。前後の空白を除いた宛名が空か、省略されたら「ご担当者」とします。
-// 例　deliveryLabel({city:"京都",building:"A棟"}," 空 ") → "空宛 京都 A棟"
+// 例 deliveryLabel({city:"京都",building:"A棟"}," 空 ") → "空宛 京都 A棟"
 //
-// 復習　問3、問9、問10、01章Q05問9、02章Q01問12
+// 復習 問3、問9、問10、01章Q05問9、02章Q01問12
 
 export function addressText() {}

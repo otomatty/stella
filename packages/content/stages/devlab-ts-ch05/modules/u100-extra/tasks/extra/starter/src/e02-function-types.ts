@@ -18,7 +18,7 @@
 // compose で作った「first の後に second」の処理を repeatFn で times 回繰り返し、
 // 最後に after を左から順に1回ずつ実行する関数を pipe で作ります。times は0以上の整数です。
 //
-// 復習　05章Q05問18、05章Q07問20、05章Q08問19、05章Q10問16
+// 復習 05章Q05問18、05章Q07問20、05章Q08問19、05章Q10問16
 
 export type NumberFn = unknown;
 

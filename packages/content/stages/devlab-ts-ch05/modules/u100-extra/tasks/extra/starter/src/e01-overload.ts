@@ -24,9 +24,9 @@
 // pickNumber(items: readonly string[], index?: number): number | undefined
 // index の指定時は pick で取り出した1件を、未指定ならコピーした配列を先頭から調べます。
 // 空欄を除き、convert で有限の数になった最初の値を返します。なければ undefined。
-// 例　pickNumber([" ","x","0","7"]) → 0
+// 例 pickNumber([" ","x","0","7"]) → 0
 //
-// 復習　05章Q03問19、05章Q05問18、05章Q09問12
+// 復習 05章Q03問19、05章Q05問18、05章Q09問12
 
 export function convert() {}
 

@@ -2,6 +2,6 @@
 //     例: completeTodo({ id: 1, title: "買い物", done: false }) → { id: 1, title: "買い物", done: true }
 // 引数と戻り値には型注釈を付けます。
 //
-// 復習　問7、02章Q01問5
+// 復習 問7、02章Q01問5
 
 export function completeTodo() {}

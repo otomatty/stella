@@ -7,7 +7,7 @@
 // requireEmail の例外を受けて該当者の名前を missing に渡し、続けて処理します。
 // 値がある人のメールだけを入力順に返します。
 //
-// 復習　問9、問10、問12、04章Q05問6、06章Q04問17、07章Q01問17
+// 復習 問9、問10、問12、04章Q05問6、06章Q04問17、07章Q01問17
 
 export type Profile = { name: string; email?: string; age?: number };
 

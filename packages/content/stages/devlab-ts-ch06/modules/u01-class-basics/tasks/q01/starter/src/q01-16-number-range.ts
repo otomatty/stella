@@ -7,6 +7,6 @@
 // start と end は整数で start ≦ end です。
 // select(accept: (n: number) => boolean): number[] は範囲の整数を小さい順に1度ずつ調べ、合うものを返します。
 //
-// 復習　問10、問13、問15、04章Q03問6、05章Q07問4
+// 復習 問10、問13、問15、04章Q03問6、05章Q07問4
 
 export class NumberRange {}

@@ -5,7 +5,7 @@
 // 追加する関数も同じファイルから export します。
 // boxAll<T>(items: readonly T[]): Box<T>[]
 // boxOf で各要素を順に包み、配列で返します。
-// 例　boxAll([0,1]) → [{value:0},{value:1}]
+// 例 boxAll([0,1]) → [{value:0},{value:1}]
 //
-// 復習　問6、問7、07章Q01問1、07章Q04問7
+// 復習 問6、問7、07章Q01問1、07章Q04問7
 // ここに型 Box と関数 boxOf を書く

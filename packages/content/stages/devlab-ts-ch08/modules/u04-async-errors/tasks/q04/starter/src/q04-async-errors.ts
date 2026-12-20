@@ -37,7 +37,7 @@
 // 全候補が失敗した組だけ「すべて失敗しました」を残して次に進みます。attempts は1以上の整数です。
 // tryAsync、withRetry、firstSuccessful、runAll は async function で宣言します。
 //
-// 復習　問15、問18、問20、07章Q06問18、08章Q01問19、08章Q02問20、08章Q03問19
+// 復習 問15、問18、問20、07章Q06問18、08章Q01問19、08章Q02問20、08章Q03問19
 
 export type Result<T> = { ok: true; value: T } | { ok: false; error: Error };
 

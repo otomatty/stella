@@ -2,6 +2,6 @@
 //     例: withScore(scores, "鈴木", 90) → 鈴木を足した新しい Map
 // 引数と戻り値に型注釈を付けます。
 //
-// 復習　問1、問3、07章Q03問6
+// 復習 問1、問3、07章Q03問6
 
 export function withScore() {}

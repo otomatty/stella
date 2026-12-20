@@ -7,8 +7,8 @@
 // 追加する関数も同じファイルから export します。
 // addIds<T extends object>(rows: readonly T[], start: number): (T & { id: number })[]
 // addId で先頭から順に連番を付けます。元のオブジェクトは変更しません。
-// 例　addIds([Object.freeze({a:1}),{a:2}],0) → [{a:1,id:0},{a:2,id:1}]
+// 例 addIds([Object.freeze({a:1}),{a:2}],0) → [{a:1,id:0},{a:2,id:1}]
 //
-// 復習　問4、問5、07章Q04問11、07章Q06問8
+// 復習 問4、問5、07章Q04問11、07章Q06問8
 
 export function addId() {}

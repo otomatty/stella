@@ -7,8 +7,8 @@
 // isPhrasePalindrome(text: string): boolean
 // 前後の空白を取り、小文字にそろえ、半角スペースをすべて除きます。
 // 空になれば false、それ以外は isPalindrome で判定してください。
-// 例　isPhrasePalindrome(" Never odd or even ") → true
+// 例 isPhrasePalindrome(" Never odd or even ") → true
 //
-// 復習　問9、問10、問12、01章Q01問10、01章Q02問13
+// 復習 問9、問10、問12、01章Q01問10、01章Q02問13
 
 export function isPalindrome() {}

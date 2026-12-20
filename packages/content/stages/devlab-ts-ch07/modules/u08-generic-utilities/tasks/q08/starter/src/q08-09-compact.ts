@@ -7,8 +7,8 @@
 // 追加する関数も同じファイルから export します。
 // compactGroups<T>(groups: readonly (readonly (T | null | undefined)[])[]): NonNullable<T>[][]
 // 各配列に compact を使い、空になった組だけ除きます。0 や false の組は残します。
-// 例　compactGroups([[null,0],[undefined],[1,null,2]]) → [[0],[1,2]]
+// 例 compactGroups([[null,0],[undefined],[1,null,2]]) → [[0],[1,2]]
 //
-// 復習　問7、問8、05章Q09問4、07章Q06問18
+// 復習 問7、問8、05章Q09問4、07章Q06問18
 
 export function compact() {}

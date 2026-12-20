@@ -6,10 +6,10 @@
 // 追加する関数も同じファイルから export します。
 // uniqueCodes(notices: readonly Notice[]): number[]
 // errorCode が返す値から undefined と重複だけを除き、最初に現れた順に返します。0もコードです。
-// 例　uniqueCodes([{type:"error",message:"a",code:0},{type:"warning",level:4,message:"b"},{type:"error",
+// 例 uniqueCodes([{type:"error",message:"a",code:0},{type:"warning",level:4,message:"b"},{type:"error",
 //   message:"c",code:3},{type:"error",message:"d",code:0}]) → [0,3]
 //
-// 復習　問8、問9、問10、02章Q05問14、03章Q03問12
+// 復習 問8、問9、問10、02章Q05問14、03章Q03問12
 
 export type Notice =
   | { type: "info"; message: string }

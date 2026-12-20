@@ -15,9 +15,9 @@
 // export function share(price: number, quantity: number, coupon: number, people: number): number { }
 // 人数 people は1人以上の整数です。checkout で求めた送料込みの合計を割り勘にし、
 // 1人分を100円単位で切り上げてください。
-// 例　share(2500,2,1,2) → 2800
+// 例 share(2500,2,1,2) → 2800
 //
-// 復習　問2、問14、問15
+// 復習 問2、問14、問15
 
 export function checkout(price: number, quantity: number, coupon: number): number {
   // ここに書く

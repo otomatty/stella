@@ -11,8 +11,8 @@
 // 在庫不足か個数が0以下の行の名前を入力順に missing に並べます。
 // 1行以上あり全行が有効な場合だけ ready を true にし、その場合だけ個数の合計を total に入れます。
 // ほかは total を0とします。
-// 例　shipment([{name:"米",stock:2,count:2},{name:"茶",stock:1}]) → {ready:true,total:3,missing:[]}
+// 例 shipment([{name:"米",stock:2,count:2},{name:"茶",stock:1}]) → {ready:true,total:3,missing:[]}
 //
-// 復習　問14、問16、問19、02章Q01問9、02章Q02問18、02章Q03問15
+// 復習 問14、問16、問19、02章Q01問9、02章Q02問18、02章Q03問15
 
 export function allPositive() {}

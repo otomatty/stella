@@ -11,10 +11,10 @@
 // LogLevel の候補以外なら「不明なレベル」の Error。
 // moreSevere を使って最も重いレベルと元の位置（0始まり）を返します。同じなら先頭、候補なしなら null。
 // error の後も入力を検査します。
-// 例　worstLog([null," info ","WARN","warn"]) → {level:"warn",index:2}
+// 例 worstLog([null," info ","WARN","warn"]) → {level:"warn",index:2}
 // levelRank は function で宣言し、switch の default で判定対象の変数をそのまま assertNever に渡してください。
 //
-// 復習　問11、問12、問17、04章Q02問20、04章Q03問4、04章Q05問3、04章Q06問1
+// 復習 問11、問12、問17、04章Q02問20、04章Q03問4、04章Q05問3、04章Q06問1
 
 export type LogLevel = "debug" | "info" | "warn" | "error";
 

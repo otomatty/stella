@@ -6,6 +6,6 @@
 //   discountPrice(999, 10) → 899（899.1 の切り捨て）
 // 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (number, number)、戻り値の型は number になる。
 //
-// 復習　問1、問5、01章Q01問1
+// 復習 問1、問5、01章Q01問1
 
 export function discountPrice() {}

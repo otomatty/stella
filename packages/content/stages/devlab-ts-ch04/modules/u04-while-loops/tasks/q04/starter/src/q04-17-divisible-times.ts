@@ -8,9 +8,9 @@
 // mostDivisible(values: readonly number[], divisor: number): number | null
 // 0以上の整数のうち divisibleTimes で最も多く割れる元の値を返します。回数が同じなら先頭、空なら null。
 // divisor は2以上の整数です。
-// 例　mostDivisible([3,8,24],2) → 8
+// 例 mostDivisible([3,8,24],2) → 8
 // divisibleTimes は function で宣言してください。
 //
-// 復習　問2、問4、問15、04章Q01問18、04章Q03問4
+// 復習 問2、問4、問15、04章Q01問18、04章Q03問4
 
 export function divisibleTimes() {}

@@ -8,7 +8,7 @@
 // メッセージは「HTTP 503」のように実際のステータスを使います。
 // getUsers は async function で宣言してください。
 //
-// 復習　問6、問7、05章Q09問17、08章Q02問10
+// 復習 問6、問7、05章Q09問17、08章Q02問10
 
 export const API = "https://api.example.com";
 

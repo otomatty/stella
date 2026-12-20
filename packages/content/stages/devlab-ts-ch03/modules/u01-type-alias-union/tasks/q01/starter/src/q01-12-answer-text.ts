@@ -7,7 +7,7 @@
 // 追加する関数も同じファイルから export します。
 // yesCount(replies: readonly Reply[]): number
 // answerText が「はい」になる回答だけを数えます。未回答は数に入れません。
-// 例　yesCount([false,"未回答",true,true]) → 2
+// 例 yesCount([false,"未回答",true,true]) → 2
 //
-// 復習　問5、問7、問10、01章Q07問10、02章Q04問7
+// 復習 問5、問7、問10、01章Q07問10、02章Q04問7
 // ここに型 Reply と関数 answerText を書く

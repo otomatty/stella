@@ -4,7 +4,7 @@
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // diffOptions（Partial）。関数は function で宣言します。
 //
-// 復習　問5、問6、問10、07章Q02問14
+// 復習 問5、問6、問10、07章Q02問14
 
 export type Options = { size: number; color: string; bold: boolean };
 

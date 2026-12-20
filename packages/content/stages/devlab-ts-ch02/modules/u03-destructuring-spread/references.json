@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch02/u03-destructuring-spread@12",
-  "contentHash": "dafe48f21f5d84d43f60f5d73c93218b94e079955dfd1104640e823003e6bc4a",
+  "unitId": "devlab-ts-ch02/u03-destructuring-spread@13",
+  "contentHash": "8240768d4a996c4ca19f3df3aa3cade13885e2ec99947de0587171e919eb3e10",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

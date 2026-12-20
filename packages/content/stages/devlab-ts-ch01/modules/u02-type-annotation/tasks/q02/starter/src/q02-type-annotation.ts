@@ -14,10 +14,10 @@
 // 追加する関数も同じファイルから export します。
 // memberReceipt(name: string, age: number, isLeader: boolean, price: number): string
 // 会員紹介の後に「 / 」と参加費を続けます。リーダーは500円引きで、最低0円です。先に作った2つの関数で表示します。
-// 例　memberReceipt("佐藤",28,true,2500) → "佐藤（28歳・リーダー） / 2,000円"
+// 例 memberReceipt("佐藤",28,true,2500) → "佐藤（28歳・リーダー） / 2,000円"
 // 関数は function で宣言し、引数と戻り値に型注釈を付けてください。
 //
-// 復習　問12、問15、問20、01章Q01問15
+// 復習 問12、問15、問20、01章Q01問15
 
 export function formatPrice() {}
 

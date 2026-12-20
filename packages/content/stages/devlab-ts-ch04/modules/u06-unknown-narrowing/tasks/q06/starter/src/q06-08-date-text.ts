@@ -4,6 +4,6 @@
 // instanceof Date で Date かどうかを確かめます。
 // 無効な日時も「日付ではありません」です。getTime() が NaN かどうかで判別できます。
 //
-// 復習　問5、問7、03章Q03問20
+// 復習 問5、問7、03章Q03問20
 
 export function dateText() {}

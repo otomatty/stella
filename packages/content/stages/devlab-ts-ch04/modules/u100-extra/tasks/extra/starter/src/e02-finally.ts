@@ -19,9 +19,9 @@
 // runUntilEnd(lines: readonly string[]): { total: number; errors: string[]; log: string[] }
 // 前後の空白を除いた結果が空なら読み飛ばし、END なら終了します。
 // 残りの整えた行だけを processAll で処理してください。
-// 例　runUntilEnd([" 2 "," ","x","null","-1"," END ","7"]) → {total:1,errors:["読めません: x",
+// 例 runUntilEnd([" 2 "," ","x","null","-1"," END ","7"]) → {total:1,errors:["読めません: x",
 //   "数値ではありません: null"],log:["done: 2","done: x","done: null","done: -1"]}
 //
-// 復習　04章Q03問15、04章Q04問11、04章Q05問20、04章Q06問20、04章Q08問20
+// 復習 04章Q03問15、04章Q04問11、04章Q05問20、04章Q06問20、04章Q08問20
 
 export function processAll() {}

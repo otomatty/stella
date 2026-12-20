@@ -6,7 +6,7 @@
 // 追加する関数も同じファイルから export します。
 // restore<T>(items: readonly Maybe<T>[], fallback: T): { values: T[]; replaced: number[] }
 // orElse を使って各要素を復元し、null だった位置を0始まりで記録します。
-// 例　restore([0,null,2],9) → {values:[0,9,2],replaced:[1]}
+// 例 restore([0,null,2],9) → {values:[0,9,2],replaced:[1]}
 //
-// 復習　問8、問9、問17、03章Q03問3、07章Q03問18
+// 復習 問8、問9、問17、03章Q03問3、07章Q03問18
 // ここに型 Maybe と関数 orElse を書く

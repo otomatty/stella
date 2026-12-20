@@ -11,10 +11,10 @@
 // 同じ ID は最初だけを残してから、ID ごとに postsWithAuthor([id]) を同時に実行します。
 // 投稿のある人は名前とタイトルの一覧を、失敗した人は ID を、最初に入力した順に返します。
 // 投稿がない人はどちらにも含めません。
-// 例　byAuthor([4,9,2,3,2]) → {authors:[{name:"佐藤",titles:["非同期処理のまとめ"]}],failed:[9,3]} で解決
+// 例 byAuthor([4,9,2,3,2]) → {authors:[{name:"佐藤",titles:["非同期処理のまとめ"]}],failed:[9,3]} で解決
 // postsWithAuthor は async function で宣言してください。
 //
-// 復習　問8、問11、問14、08章Q01問18、08章Q02問19、08章Q04問16
+// 復習 問8、問11、問14、08章Q01問18、08章Q02問19、08章Q04問16
 
 export type User = { id: number; name: string };
 

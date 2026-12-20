@@ -11,8 +11,8 @@
 // maskedId(text: string): string
 // 前後の空白を除き、3文字未満なら「短すぎます」。それ以外は charAtOrEmpty で両端の文字を取得し、
 // 間を元と同じ文字数の * にします。入力は英数字と空白です。
-// 例　maskedId("  Abcd9  ") → "A***9"
+// 例 maskedId("  Abcd9  ") → "A***9"
 //
-// 復習　問3、問4、問15、01章Q02問4、01章Q03問20
+// 復習 問3、問4、問15、01章Q02問4、01章Q03問20
 
 export function charAtOrEmpty() {}

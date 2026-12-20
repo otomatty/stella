@@ -8,9 +8,9 @@
 //   keys: readonly K[]): { valid: T[]; errors: { index: number; keys: K[] }[] }
 // hasAllKeys で確認し、全項目がある行を入力順に残します。
 // 不足なら0始まりの位置と undefined だったキーを指定順で記録します。空欄・0・false は有効です。
-// 例　requiredRows([{id:0,ok:false},{id:undefined,ok:undefined}],["ok","id"]) → {valid:[{id:0,
+// 例 requiredRows([{id:0,ok:false},{id:undefined,ok:undefined}],["ok","id"]) → {valid:[{id:0,
 //   ok:false}],errors:[{index:1,keys:["ok","id"]}]}
 //
-// 復習　問14、問15、問16、07章Q02問16、07章Q03問9、07章Q04問6
+// 復習 問14、問15、問16、07章Q02問16、07章Q03問9、07章Q04問6
 
 export function hasAllKeys() {}

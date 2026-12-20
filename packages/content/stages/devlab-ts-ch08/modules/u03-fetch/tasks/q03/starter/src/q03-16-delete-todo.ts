@@ -8,7 +8,7 @@
 // 成功は deleted に分けます。どちらも初出順です。
 // deleteTodo は async function で宣言してください。
 //
-// 復習　問2、問10、問14、08章Q01問17、08章Q02問19
+// 復習 問2、問10、問14、08章Q01問17、08章Q02問19
 
 export const API = "https://api.example.com";
 

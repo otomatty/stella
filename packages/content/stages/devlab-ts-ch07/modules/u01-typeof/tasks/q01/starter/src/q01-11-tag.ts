@@ -5,9 +5,9 @@
 // 追加する関数も同じファイルから export します。
 // allTags(...added: Tag[]): Tag[]
 // TAGS のコピーの末尾に新しいタグを順に追加します。前後の空白を除き、空文字と重複は飛ばします。
-// 例　allTags(" new "," hot ","hot","") → ["new","sale","hot"]
+// 例 allTags(" new "," hot ","hot","") → ["new","sale","hot"]
 //
-// 復習　問5、問6、問7、03章Q07問1、06章Q01問20
+// 復習 問5、問6、問7、03章Q07問1、06章Q01問20
 
 export const TAGS = ["new", "sale"];
 

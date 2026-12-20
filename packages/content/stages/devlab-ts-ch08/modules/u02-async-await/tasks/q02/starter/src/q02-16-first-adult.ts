@@ -15,7 +15,7 @@
 // グループ内は順番を守り、該当なしの位置も残します。
 // firstAdult は async function で宣言してください。
 //
-// 復習　問11、問13、問15、07章Q07問18、08章Q01問20
+// 復習 問11、問13、問15、07章Q07問18、08章Q01問20
 
 export type User = { id: number; name: string; age: number };
 

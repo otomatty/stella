@@ -7,4 +7,4 @@
 // 子クラスの constructor では、最初に super(…) で親の constructor を呼んでください。
 // ここに Wallet と OverdraftAccount を書く
 //
-// 復習　問3、問4、06章Q01問8、06章Q02問11
+// 復習 問3、問4、06章Q01問8、06章Q02問11

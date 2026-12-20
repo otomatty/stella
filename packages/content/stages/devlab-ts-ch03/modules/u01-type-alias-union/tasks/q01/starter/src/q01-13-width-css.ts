@@ -7,7 +7,7 @@
 // 追加する関数も同じファイルから export します。
 // layoutWidth(value: { width?: Width; max: number }): string
 // 幅の指定がなければ "auto" とします。数値なら0〜max に収め、widthCss を使って表示します。max は0以上です。
-// 例　layoutWidth({max:120,width:130}) → "120px"
+// 例 layoutWidth({max:120,width:130}) → "120px"
 //
-// 復習　問3、問8、問10、01章Q04問9、02章Q02問6
+// 復習 問3、問8、問10、01章Q04問9、02章Q02問6
 // ここに型 Width と関数 widthCss を書く

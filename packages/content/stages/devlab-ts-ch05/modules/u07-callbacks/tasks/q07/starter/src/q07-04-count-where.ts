@@ -5,6 +5,6 @@
 // map、filter、find、some、every、reduce などは使わず、for-of や for で回してコールバックを直接呼んでください。
 // countWhere は function で宣言し、for または for-of の中で渡された関数を呼びます。
 //
-// 復習　問2、問3、05章Q01問5
+// 復習 問2、問3、05章Q01問5
 
 export function countWhere() {}

@@ -7,6 +7,6 @@
 // 追加する関数も同じファイルから export します。
 // shiftPoint(p: FixedPoint, dx: number, dy: number): FixedPoint
 // 元を変えずに (dx, dy) だけ移動した新しい座標を返します。
-// 例　shiftPoint(origin(),-1,2) → {x:-1,y:2}
+// 例 shiftPoint(origin(),-1,2) → {x:-1,y:2}
 //
-// 復習　問4、問6、06章Q01問18、06章Q02問10
+// 復習 問4、問6、06章Q01問18、06章Q02問10

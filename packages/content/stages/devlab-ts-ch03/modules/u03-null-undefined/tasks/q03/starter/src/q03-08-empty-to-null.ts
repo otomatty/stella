@@ -2,6 +2,6 @@
 //     例: emptyToNull("") → null
 // 引数と戻り値に型注釈を付ける。
 //
-// 復習　問1、問4、01章Q06問11
+// 復習 問1、問4、01章Q06問11
 
 export function emptyToNull() {}

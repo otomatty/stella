@@ -4,7 +4,7 @@
 // 引数の型には Named & Identified と書く。
 // idLabel は function で宣言し、指定された引数または戻り値に & を使ってください。
 //
-// 復習　問1、問5、02章Q01問7
+// 復習 問1、問5、02章Q01問7
 
 export type Named = { name: string };
 

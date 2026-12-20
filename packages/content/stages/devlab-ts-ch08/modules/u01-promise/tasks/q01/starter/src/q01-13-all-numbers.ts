@@ -9,6 +9,6 @@
 // 空なら undefined、1件でも失敗したらその失敗を伝えます。
 // 関数は function で宣言します。この問全体で async と await は使いません。
 //
-// 復習　問1、問5、問8、07章Q06問2、05章Q07問1
+// 復習 問1、問5、問8、07章Q06問2、05章Q07問1
 
 export function allNumbers() {}

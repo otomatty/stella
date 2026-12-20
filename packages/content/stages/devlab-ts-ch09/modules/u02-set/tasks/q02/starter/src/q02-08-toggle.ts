@@ -6,6 +6,6 @@
 // toggleMany(start: Set<string>, values: readonly string[]): Set<string>
 // toggle で順番に選択を切り替えます。消して再び追加したものは末尾です。操作がなくても別の Set にします。
 //
-// 復習　問6、問7、07章Q06問20、09章Q01問3
+// 復習 問6、問7、07章Q06問20、09章Q01問3
 
 export function toggle() {}

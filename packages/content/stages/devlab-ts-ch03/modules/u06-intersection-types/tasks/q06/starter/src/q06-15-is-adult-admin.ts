@@ -7,10 +7,10 @@
 // 追加する関数も同じファイルから export します。
 // adminNames(rows: readonly (Member | null)[]): string[]
 // 欠損している行を除き、isAdultAdmin を満たす人だけの名前を入力順に返します。
-// 例　adminNames([null,{name:"A",age:18,role:"admin"},{name:"B",age:27,role:"member"},{name:"C",age:17,
+// 例 adminNames([null,{name:"A",age:18,role:"admin"},{name:"B",age:27,role:"member"},{name:"C",age:17,
 //   role:"admin"}]) → ["A"]
 //
-// 復習　問1、問11、問13、03章Q02問17、03章Q03問11
+// 復習 問1、問11、問13、03章Q02問17、03章Q03問11
 
 export type Named = { name: string };
 

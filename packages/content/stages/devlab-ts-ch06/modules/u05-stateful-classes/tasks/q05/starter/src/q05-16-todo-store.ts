@@ -7,6 +7,6 @@
 // completeWhere(test: (title: string) => boolean): number[] で未完了のものだけを登録順に判定し、
 //   合うものを toggle で完了にして、今回完了した id を順に返します。
 //
-// 復習　問7、問14、問15、06章Q01問16、06章Q02問15、06章Q03問12
+// 復習 問7、問14、問15、06章Q01問16、06章Q02問15、06章Q03問12
 
 export class TodoStore {}

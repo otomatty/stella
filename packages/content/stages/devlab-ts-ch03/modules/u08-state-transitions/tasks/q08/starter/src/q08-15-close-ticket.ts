@@ -9,10 +9,10 @@
 // tryClose(ticket: Ticket, resolution: string): { ok: true; ticket: Ticket } | { ok: false; error: string }
 // 既に完了なら「完了済み」、それ以外で前後の空白を除いた解決内容が空なら「内容なし」の失敗にします。
 // 成功時は整えた内容で closeTicket を使います。
-// 例　tryClose({status:"assigned",title:"X",assignee:"海"}," 修正 ") → {ok:true,
+// 例 tryClose({status:"assigned",title:"X",assignee:"海"}," 修正 ") → {ok:true,
 //   ticket:{status:"closed",title:"X",resolution:"修正"}}
 //
-// 復習　問3、問11、問14、01章Q05問9、03章Q05問15
+// 復習 問3、問11、問14、01章Q05問9、03章Q05問15
 
 export type Ticket =
   | { status: "open"; title: string }

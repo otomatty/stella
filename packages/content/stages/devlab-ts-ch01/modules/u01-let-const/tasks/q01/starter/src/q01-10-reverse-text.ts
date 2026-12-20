@@ -7,7 +7,7 @@
 //   reverseText("") → ""
 // 条件: for-of で1文字ずつ取り出し、結果の文字列の前に足していく。結果は let の変数に入れる。
 //
-// 復習　問7、問9
+// 復習 問7、問9
 
 export function reverseText(text: string): string {
   // ここに書く

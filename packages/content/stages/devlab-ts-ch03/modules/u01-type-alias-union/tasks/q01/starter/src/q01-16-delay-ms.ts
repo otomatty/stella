@@ -8,7 +8,7 @@
 // waitBudget(delays: readonly Delay[], options: { maximum?: number }): number | "超過"
 // 各待ち時間は0以上の秒数か now です。delayMs でミリ秒に換算して合計し、上限（ミリ秒）が指定され、
 // かつ超えた場合だけ「超過」です。
-// 例　waitBudget([1,"now",0.5],{maximum:1500}) → 1500
+// 例 waitBudget([1,"now",0.5],{maximum:1500}) → 1500
 //
-// 復習　問6、問14、問15、02章Q02問17、02章Q04問1
+// 復習 問6、問14、問15、02章Q02問17、02章Q04問1
 // ここに型 Delay と関数 delayMs を書く

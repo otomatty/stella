@@ -10,9 +10,9 @@
 // 有効な日時か null が入ります。lastLoginText の日付（UTC、
 // YYYY-MM-DD）のうち最も新しいものを latest にします。この形式なら文字列の大小で日付を比べられます。
 // 全員未ログインなら null。未ログインの名前は前後の空白を取り入力順に並べます。
-// 例　loginSummary([{name:" 海 ",lastLoginAt:null},{name:"A",
+// 例 loginSummary([{name:" 海 ",lastLoginAt:null},{name:"A",
 //   lastLoginAt:new Date("2026-01-01T01:00:00+09:00")}]) → {latest:"2025-12-31",missing:["海"]}
 //
-// 復習　問11、問15、問19、02章Q04問5、02章Q06問20、03章Q01問20、03章Q02問17
+// 復習 問11、問15、問19、02章Q04問5、02章Q06問20、03章Q01問20、03章Q02問17
 
 export function lastLoginText() {}

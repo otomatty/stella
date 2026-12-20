@@ -8,9 +8,9 @@
 // rejectAndMap(values: readonly number[], reject: (n: number) => boolean,
 //   transform: (n: number) => number): number[]
 // rejectNumbers の結果だけに transform を順に適用します。入力は変更しません。
-// 例　rejectAndMap([-1,0,2],n=>n<0,n=>n+2) → [2,4]
+// 例 rejectAndMap([-1,0,2],n=>n<0,n=>n+2) → [2,4]
 // rejectNumbers は function で宣言し、for または for-of の中で渡された関数を呼びます。
 //
-// 復習　問2、問6、問11、05章Q01問15、05章Q02問17
+// 復習 問2、問6、問11、05章Q01問15、05章Q02問17
 
 export function rejectNumbers() {}

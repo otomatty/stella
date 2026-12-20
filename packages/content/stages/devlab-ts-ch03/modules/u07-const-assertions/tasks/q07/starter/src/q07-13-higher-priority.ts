@@ -6,9 +6,9 @@
 // 追加する関数も同じファイルから export します。
 // highest(items: readonly (Priority | null)[]): Priority | null
 // null を除き、higherPriority を使って最優先のものを選びます。候補なしなら null。
-// 例　highest([null,"low","high","middle"]) → "high"
+// 例 highest([null,"low","high","middle"]) → "high"
 //
-// 復習　問5、問10、問12、03章Q01問17、03章Q03問11
+// 復習 問5、問10、問12、03章Q01問17、03章Q03問11
 
 export const PRIORITY_POINTS = { high: 3, middle: 2, low: 1 } as const;
 

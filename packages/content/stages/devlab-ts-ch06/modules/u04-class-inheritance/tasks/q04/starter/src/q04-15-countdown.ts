@@ -8,7 +8,7 @@
 // within(timers: readonly Timer[], limit: number): string[]
 // seconds は読み取り専用にします。指定秒数以下のものだけを短い順に並べ、label の結果を返します。
 // 同じ秒数は入力順で、元の配列は変更しません。
-// 例　within(Object.freeze([new Timer(20),new Countdown(20),new Timer(21),new Countdown(0)]),20) →
+// 例 within(Object.freeze([new Timer(20),new Countdown(20),new Timer(21),new Countdown(0)]),20) →
 //   ["残り0秒","20秒","残り20秒"]
 //
-// 復習　問7、問10、問12、06章Q01問7、06章Q03問11
+// 復習 問7、問10、問12、06章Q01問7、06章Q03問11

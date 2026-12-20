@@ -4,6 +4,6 @@
 // map や filter などでループを置き換えないでください。
 // evensUpTo は function で宣言し、for 文か for-of 文を使います。map、filter、reduce、forEach は使いません。
 //
-// 復習　問2、問7、04章Q01問18
+// 復習 問2、問7、04章Q01問18
 
 export function evensUpTo() {}

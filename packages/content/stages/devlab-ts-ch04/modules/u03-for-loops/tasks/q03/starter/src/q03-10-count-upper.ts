@@ -6,9 +6,9 @@
 // 追加する関数も同じファイルから export します。
 // loudWords(words: readonly string[]): string[]
 // countUpper で英大文字が2つ以上ある単語を選びます。前後の空白だけを除き、元の順に返します。
-// 例　loudWords([" Hi "," STELLA ","A1B","あ"]) → ["STELLA","A1B"]
+// 例 loudWords([" Hi "," STELLA ","A1B","あ"]) → ["STELLA","A1B"]
 // countUpper は function で宣言し、for 文か for-of 文を使います。map、filter、reduce、forEach は使いません。
 //
-// 復習　問2、問8、01章Q05問9、04章Q02問16
+// 復習 問2、問8、01章Q05問9、04章Q02問16
 
 export function countUpper() {}

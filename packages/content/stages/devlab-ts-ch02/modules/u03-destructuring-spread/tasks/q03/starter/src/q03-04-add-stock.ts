@@ -5,7 +5,7 @@
 // 元のオブジェクトを変えず、スプレッド構文で新しいオブジェクトを作ります。
 // addStock は function で宣言し、スプレッド構文を使います。
 //
-// 復習　問2、問3、02章Q02問15
+// 復習 問2、問3、02章Q02問15
 
 export type Item = { id: number; name: string; price: number; stock: number };
 

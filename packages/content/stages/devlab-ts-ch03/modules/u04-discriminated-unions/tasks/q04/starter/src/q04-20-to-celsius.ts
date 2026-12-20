@@ -9,8 +9,8 @@
 //   max: number | null; alerts: number[] }
 // 欠測 null を除き、toCelsius で摂氏に丸めた値を使います。測定件数、最高気温（欠測のみなら null）、
 // しきい値以上だった元の位置（0始まり）を返します。
-// 例　temperatureAlerts([null,{unit:"F",value:100},{unit:"C",value:37.76},{unit:"C",value:37.7}],37.8) →
+// 例 temperatureAlerts([null,{unit:"F",value:100},{unit:"C",value:37.76},{unit:"C",value:37.7}],37.8) →
 //   {count:3,max:37.8,alerts:[1,2]}
 //
-// 復習　問7、問11、問15、01章Q04問20、03章Q01問20、03章Q02問14、03章Q03問13
+// 復習 問7、問11、問15、01章Q04問20、03章Q01問20、03章Q02問14、03章Q03問13
 // ここに型 Reading と関数 toCelsius を書く

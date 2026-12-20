@@ -9,9 +9,9 @@
 // 完了済みの場合は reopen で再開します。新しい担当者が null ならそこまで、
 // それ以外ならどの状態からでも指定された担当者の assigned にします。古い resolution は残しません。
 // 入力は変更しません。
-// 例　reassign({status:"closed",title:"X",resolution:"済"},"海") → {status:"assigned",title:"X",assignee:"海"}
+// 例 reassign({status:"closed",title:"X",resolution:"済"},"海") → {status:"assigned",title:"X",assignee:"海"}
 //
-// 復習　問3、問14、問15、03章Q03問11、03章Q04問5
+// 復習 問3、問14、問15、03章Q03問11、03章Q04問5
 
 export type Ticket =
   | { status: "open"; title: string }

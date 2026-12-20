@@ -6,6 +6,6 @@
 // 表自身の項目だけを使います。toString や constructor、__proto__ も通常のキーと同じ扱いです。
 // キーと値のペアから表を作るには Object.fromEntries が使えます。
 //
-// 復習　問1、問2、問9、02章Q04問9
+// 復習 問1、問2、問9、02章Q04問9
 
 export function pickKeys() {}

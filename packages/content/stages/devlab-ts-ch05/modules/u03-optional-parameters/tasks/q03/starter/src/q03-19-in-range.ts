@@ -6,10 +6,10 @@
 // 追加する関数も同じファイルから export します。
 // keepRange(target: number[], values: readonly number[], min?: number, max?: number): number
 // inRange が true の値だけを入力順に target に追加し、追加数を返します。境界は省略された側だけ既定値を使います。
-// 例　keepRange([],[-1,0,100,101]) → 2
+// 例 keepRange([],[-1,0,100,101]) → 2
 // keepRange では、既定値を補った後の min が max を超える場合、target を変えず RangeError を投げます。
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問5、問13、問17、05章Q01問16、05章Q02問17
+// 復習 問5、問13、問17、05章Q01問16、05章Q02問17
 
 export function inRange() {}

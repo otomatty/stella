@@ -5,6 +5,6 @@
 // Set の要素をスプレッド構文で配列にします。
 // uniqueChars は function で宣言し、関数内で new Set を使います。
 //
-// 復習　問2、問4、09章Q01問11
+// 復習 問2、問4、09章Q01問11
 
 export function uniqueChars() {}

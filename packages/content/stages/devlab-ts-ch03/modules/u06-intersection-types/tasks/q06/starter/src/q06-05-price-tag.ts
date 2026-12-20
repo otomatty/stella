@@ -4,7 +4,7 @@
 // 引数の型には Named & Priced と書く。
 // priceTag は function で宣言し、指定された引数または戻り値に & を使ってください。
 //
-// 復習　問1、問2、02章Q01問7
+// 復習 問1、問2、02章Q01問7
 
 export type Named = { name: string };
 

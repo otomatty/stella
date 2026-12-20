@@ -12,8 +12,8 @@
 // errorLines(values: readonly unknown[]): string[]
 // null と undefined を読み飛ばし、残りは problemText で変換します。
 // 先頭に元の行番号（1始まり）と「: 」を付けます。
-// 例　errorLines([null,new TypeError("型"),"入力",42]) → ["2: 型","3: 入力","4: エラー"]
+// 例 errorLines([null,new TypeError("型"),"入力",42]) → ["2: 型","3: 入力","4: エラー"]
 //
-// 復習　問5、問7、問13、04章Q02問4、04章Q05問10
+// 復習 問5、問7、問13、04章Q02問4、04章Q05問10
 
 export function problemText() {}

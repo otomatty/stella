@@ -15,7 +15,7 @@
 // affordable(items: readonly Item[], limit: number): Item[]
 // 価格が上限以下の品を選び、価格の低い順でコピーを返します。同額なら入力順で、元の配列は変更しません。
 //
-// 復習　問3、問10、問11、05章Q03問19、06章Q01問14
+// 復習 問3、問10、問11、05章Q03問19、06章Q01問14
 
 export function makeItem(name: string, price: number) {
   return { name, price, createdAt: 0 };

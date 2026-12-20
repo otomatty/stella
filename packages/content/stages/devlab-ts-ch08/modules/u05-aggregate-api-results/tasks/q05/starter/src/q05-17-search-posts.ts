@@ -9,10 +9,10 @@
 // async function matchingTitles(ids: readonly number[], words: readonly string[]): Promise<string[]>
 // 前後の空白を除いて空でないキーワードを1回ずつ searchPosts で同時に検索します。
 // キーワードの順に結果をつなぎ、タイトルの重複は初出だけ残します。
-// 例　matchingTitles([2,1,3],[" 型 ","","の","型"]) → ["型注釈のこつ","非同期処理のまとめ"] で解決
+// 例 matchingTitles([2,1,3],[" 型 ","","の","型"]) → ["型注釈のこつ","非同期処理のまとめ"] で解決
 // searchPosts は async function で宣言してください。
 //
-// 復習　問10、問12、問16、08章Q01問18、08章Q02問10、08章Q03問11
+// 復習 問10、問12、問16、08章Q01問18、08章Q02問10、08章Q03問11
 
 export type Post = { id: number; userId: number; title: string };
 

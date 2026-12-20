@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch01/u03-type-inference@15",
-  "contentHash": "9144d6286e484e00aab88ea042f0ef411131cc9437b50f906a19ee26ee8eb1c8",
+  "unitId": "devlab-ts-ch01/u03-type-inference@16",
+  "contentHash": "a58c86958b6e8923b085795af68be5223defd4cddd79c8843010f4c9ba74f826",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

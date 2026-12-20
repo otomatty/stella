@@ -5,9 +5,9 @@
 // 追加する関数も同じファイルから export します。
 // moveOnLine(x: number, direction: "left" | "right", max: number): number
 // moveX の結果が0より小さいなら0、上限を超えるなら max、ほかはそのまま返します。max は0以上です。
-// 例　moveOnLine(0,"left",4) → 0
+// 例 moveOnLine(0,"left",4) → 0
 // 関数は function で宣言し、引数と戻り値に型注釈を付けてください。
 //
-// 復習　問1、問9、01章Q04問9
+// 復習 問1、問9、01章Q04問9
 
 export function moveX() {}

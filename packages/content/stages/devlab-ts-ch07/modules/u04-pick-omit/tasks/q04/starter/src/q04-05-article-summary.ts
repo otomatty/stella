@@ -11,7 +11,7 @@
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // ArticleSummary（Pick）。
 //
-// 復習　問1、問2、07章Q02問5
+// 復習 問1、問2、07章Q02問5
 
 export type Article = {
   id: number;

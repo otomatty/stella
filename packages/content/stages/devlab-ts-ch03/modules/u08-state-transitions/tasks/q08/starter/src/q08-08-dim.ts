@@ -8,9 +8,9 @@
 // dimBy(light: Light, amounts: readonly number[]): Light
 // 0以上の調整量を順に dim に渡します。前の操作の結果が次の入力です。途中で消灯したら消えたままです。
 // 元は変えません。
-// 例　dimBy({state:"on",brightness:60},[10,20]) → {state:"on",brightness:30}
+// 例 dimBy({state:"on",brightness:60},[10,20]) → {state:"on",brightness:30}
 //
-// 復習　問6、問7、03章Q01問14、03章Q04問5
+// 復習 問6、問7、03章Q01問14、03章Q04問5
 
 export type Light = { state: "off" } | { state: "on"; brightness: number };
 

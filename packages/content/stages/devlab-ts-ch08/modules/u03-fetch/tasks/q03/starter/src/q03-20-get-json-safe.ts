@@ -12,7 +12,7 @@
 // 0、false、null は型ガード次第で成功です。
 // getJsonSafe は async function で宣言してください。
 //
-// 復習　問6、問18、問19、05章Q09問17、08章Q01問19、08章Q02問19
+// 復習 問6、問18、問19、05章Q09問17、08章Q01問19、08章Q02問19
 
 export const API = "https://api.example.com";
 

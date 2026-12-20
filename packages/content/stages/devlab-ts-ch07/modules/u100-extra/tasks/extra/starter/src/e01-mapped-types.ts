@@ -20,7 +20,7 @@
 // readMasked<T extends object, K extends keyof T>(obj: T, flags: Flags<T>, key: K): T[K] | null
 // flags の指定された項目が true なら toNullable で得た値を、false なら null を返します。0や空文字も保持します。
 //
-// 復習　07章Q02問7、07章Q03問11、07章Q04問14、07章Q05問12、07章Q07問1
+// 復習 07章Q02問7、07章Q03問11、07章Q04問14、07章Q05問12、07章Q07問1
 
 export type Nullable = unknown;
 export type Flags = unknown;

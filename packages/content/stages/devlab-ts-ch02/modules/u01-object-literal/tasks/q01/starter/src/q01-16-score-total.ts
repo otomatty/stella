@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // scoreGrade(score: { math: number; english: number; science: number }): "A" | "B" | "C"
 // 3科目の合計を scoreTotal で求め、平均を四捨五入してから80点以上は A、60点以上は B、それ以外は C にします。
-// 例　scoreGrade({math:80,english:80,science:79}) → "A"
+// 例 scoreGrade({math:80,english:80,science:79}) → "A"
 //
-// 復習　問6、問9、問14、01章Q04問1、01章Q07問6
+// 復習 問6、問9、問14、01章Q04問1、01章Q07問6
 
 export function scoreTotal() {}

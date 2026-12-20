@@ -8,7 +8,7 @@
 // 同じ年齢なら入力の先頭を優先します。
 // oldestName は async function で宣言してください。
 //
-// 復習　問8、問9、問10、07章Q07問11、08章Q01問13
+// 復習 問8、問9、問10、07章Q07問11、08章Q01問13
 
 export type User = { id: number; name: string; age: number };
 

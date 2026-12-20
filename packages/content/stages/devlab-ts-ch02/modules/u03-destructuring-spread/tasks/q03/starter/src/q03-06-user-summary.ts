@@ -4,7 +4,7 @@
 // 定義済みの User 型を使います。
 // userSummary は function で宣言し、分割代入を使います。
 //
-// 復習　問1、02章Q01問12
+// 復習 問1、02章Q01問12
 
 export type User = { id: number; name: string; age: number; email: string };
 

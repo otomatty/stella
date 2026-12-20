@@ -30,7 +30,7 @@
 // parseLogLine で形を検査し、WARN と ERROR だけを日付文字列ごとにまとめます。
 // maskPhone で電話番号を隠した後の本文が同じなら初回だけを残します。日付と本文は初出順です。
 //
-// 復習　09章Q01問12、09章Q02問18、09章Q03問8、09章Q04問20、09章Q05問19
+// 復習 09章Q01問12、09章Q02問18、09章Q03問8、09章Q04問20、09章Q05問19
 
 export type LogLine = { level: "INFO" | "WARN" | "ERROR"; time: string; message: string };
 

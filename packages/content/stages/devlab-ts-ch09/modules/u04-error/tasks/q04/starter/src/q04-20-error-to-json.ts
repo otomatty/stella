@@ -11,7 +11,7 @@
 // AggregateError はその直下の errors の各要素を順に処理し、空なら記録しません。
 // 同じ日で name と message が両方同じ記録は最初だけ残します。無効な日時は飛ばし、日付は記録の初出順です。
 //
-// 復習　問9、問14、問19、09章Q01問12、09章Q02問18、09章Q03問16
+// 復習 問9、問14、問19、09章Q01問12、09章Q02問18、09章Q03問16
 
 export class HttpError extends Error {
   readonly status: number;

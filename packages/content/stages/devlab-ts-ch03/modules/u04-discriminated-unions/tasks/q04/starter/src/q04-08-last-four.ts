@@ -6,9 +6,9 @@
 // 追加する関数も同じファイルから export します。
 // cardLabel(payment: Payment): string
 // lastFour があるカードは「****」に続けて下4桁だけを返します。振込は銀行名だけ、現金は「現金」とします。
-// 例　cardLabel({method:"card",cardNumber:"12340001"}) → "****0001"
+// 例 cardLabel({method:"card",cardNumber:"12340001"}) → "****0001"
 //
-// 復習　問6、問7、01章Q05問15、03章Q03問5
+// 復習 問6、問7、01章Q05問15、03章Q03問5
 
 export type Payment =
   | { method: "cash" }

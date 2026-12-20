@@ -7,9 +7,9 @@
 // 追加する関数も同じファイルから export します。
 // saleLabel(product: Product, option: { coupon?: number }): string
 // 値引きがあれば0円を下限として反映し、productText で表示します。元は変えません。
-// 例　saleLabel(Object.freeze({id:1,name:"本",price:100}),{coupon:150}) → "#1 本 0円"
+// 例 saleLabel(Object.freeze({id:1,name:"本",price:100}),{coupon:150}) → "#1 本 0円"
 //
-// 復習　問3、問5、問8、02章Q02問12、03章Q01問11
+// 復習 問3、問5、問8、02章Q02問12、03章Q01問11
 
 export type Named = { name: string };
 

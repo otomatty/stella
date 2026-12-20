@@ -8,6 +8,6 @@
 // 追加する関数も同じファイルから export します。
 // validInputs(rules: readonly Validator[], values: readonly string[]): string[]
 // 全規則を通る値だけを順に返します。最初の失敗以降の規則はその値には適用しません。
-// 例　validInputs([new MinLength(2),{validate:v=>v.startsWith("a")}],["b","ab","abc","bc"]) → ["ab","abc"]
+// 例 validInputs([new MinLength(2),{validate:v=>v.startsWith("a")}],["b","ab","abc","bc"]) → ["ab","abc"]
 //
-// 復習　問2、問6、問11、05章Q07問6、06章Q02問2
+// 復習 問2、問6、問11、05章Q07問6、06章Q02問2

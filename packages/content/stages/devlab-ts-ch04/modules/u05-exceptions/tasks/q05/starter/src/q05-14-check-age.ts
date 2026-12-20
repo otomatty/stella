@@ -6,9 +6,9 @@
 // readAge(text: string): number
 // 前後の空白を除いた文字列が空か整数に変換できなければ TypeError、
 // 範囲外なら checkAge による RangeError とします。
-// 例　readAge(" 0 ") → 0
+// 例 readAge(" 0 ") → 0
 // checkAge は NaN や無限大も範囲外とします。readAge の文字列は Number で数値に変換してください。
 //
-// 復習　問1、問3、問13、03章Q05問8、04章Q01問5
+// 復習 問1、問3、問13、03章Q05問8、04章Q01問5
 
 export function checkAge() {}

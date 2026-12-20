@@ -10,7 +10,7 @@
 //   - 定義済みの定数は書き換えない
 // 型 EndpointName も export してください。ENDPOINTS のキーを抜き出したユニオン型です。
 //
-// 復習　問4、問7、03章Q07問7
+// 復習 問4、問7、03章Q07問7
 
 export const ENDPOINTS = { users: "/api/users", rooms: "/api/rooms" } as const;
 

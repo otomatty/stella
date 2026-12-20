@@ -12,7 +12,7 @@
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // SafeUser（Omit）。
 //
-// 復習　問1、問2、07章Q02問1
+// 復習 問1、問2、07章Q02問1
 
 export type User = { id: number; name: string; email: string; password: string; age: number };
 

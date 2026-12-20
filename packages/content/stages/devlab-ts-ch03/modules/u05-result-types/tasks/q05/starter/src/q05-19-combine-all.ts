@@ -8,9 +8,9 @@
 // settle(groups: readonly (readonly Result[])[]): Result
 // グループごとに combineAll を使い、成功なら合計を積み上げます。
 // 失敗なら最初の失敗にグループの番号（1始まり）を付けた失敗を返します。空グループは0として数えます。
-// 例　settle([[],[{ok:false,error:"不足"}]]) → {ok:false,error:"第2組 不足"}
+// 例 settle([[],[{ok:false,error:"不足"}]]) → {ok:false,error:"第2組 不足"}
 //
-// 復習　問10、問12、問13、02章Q04問1、03章Q04問16
+// 復習 問10、問12、問13、02章Q04問1、03章Q04問16
 
 export type Result = { ok: true; value: number } | { ok: false; error: string };
 

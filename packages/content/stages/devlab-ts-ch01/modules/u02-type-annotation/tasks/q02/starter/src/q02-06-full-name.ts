@@ -5,6 +5,6 @@
 //   fullName("山田", "太郎") → "山田 太郎"
 // 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (string, string)、戻り値の型は string になる。
 //
-// 復習　問2、01章Q01問3
+// 復習 問2、01章Q01問3
 
 export function fullName() {}

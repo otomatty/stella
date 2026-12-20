@@ -10,7 +10,7 @@
 // 取得できなかった組には undefined を入れ、元のグループ順で返します。
 // getFirstOk は async function で宣言してください。
 //
-// 復習　問12、問17、問18、08章Q01問16、08章Q02問16
+// 復習 問12、問17、問18、08章Q01問16、08章Q02問16
 
 export const API = "https://api.example.com";
 

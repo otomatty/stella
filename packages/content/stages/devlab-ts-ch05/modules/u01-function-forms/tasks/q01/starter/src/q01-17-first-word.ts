@@ -6,8 +6,8 @@
 // さらに、アロー関数で次の関数を定義し、export します。引数と戻り値に型注釈を付けてください。
 // heads(lines: readonly string[]): string[]
 // 前後の空白を取り、firstWord で取り出した先頭語を小文字にして空欄と重複を除きます。最初の順に並べます。
-// 例　heads([" Ada may ","ada light"," X ",""]) → ["ada","x"]
+// 例 heads([" Ada may ","ada light"," X ",""]) → ["ada","x"]
 //
-// 復習　問5、問10、問14、01章Q05問9、02章Q05問14
+// 復習 問5、問10、問14、01章Q05問9、02章Q05問14
 
 export const firstWord = () => {};

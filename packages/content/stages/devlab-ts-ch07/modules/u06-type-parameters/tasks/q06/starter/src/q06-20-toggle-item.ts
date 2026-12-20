@@ -19,9 +19,9 @@
 //   typeof COUNTERS, number>
 // 変更の enabled は省略時だけ true です。変更を問の前半のタプルに直し、selectionHistory の結果から、
 // 最後の選択数、操作した回数、飛ばした回数を集計します。
-// 例　selectionCounts([1],[{item:1},{item:2,enabled:false},{item:3},{item:4}],n=>n%2===1) →
+// 例 selectionCounts([1],[{item:1},{item:2,enabled:false},{item:3},{item:4}],n=>n%2===1) →
 //   {selected:1,applied:2,skipped:2}
 //
-// 復習　問14、問15、問17、問19、07章Q01問8、07章Q02問3、07章Q03問1、07章Q04問14、07章Q05問4
+// 復習 問14、問15、問17、問19、07章Q01問8、07章Q02問3、07章Q03問1、07章Q04問14、07章Q05問4
 
 export function toggleItem() {}

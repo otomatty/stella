@@ -7,10 +7,10 @@
 // memberFrom(x: Named & Aged, id: number): (Named & Aged & Identified) | undefined
 // 名前の前後の空白を除きます。空になった場合か年齢が18歳未満の場合は undefined。
 // ほかは makeMember を使って登録用データを作ります。
-// 例　memberFrom({name:" 雪 ",age:18},8) → {name:"雪",age:18,id:8}
+// 例 memberFrom({name:" 雪 ",age:18},8) → {name:"雪",age:18,id:8}
 // makeMember は function で宣言し、指定された引数または戻り値に & を使ってください。
 //
-// 復習　問2、問3、問8、02章Q01問6、03章Q03問5
+// 復習 問2、問3、問8、02章Q01問6、03章Q03問5
 
 export type Named = { name: string };
 

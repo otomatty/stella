@@ -8,8 +8,8 @@
 // Date でないものは「日付以外」、Date であり getTime() が NaN なら「無効」、
 // それ以外は「日付」を返します。文字列を日付に変換しません。instanceof Date で型を絞ってから、
 // Number.isNaN で確かめます。
-// 例　dateKind(new Date(0)) → "日付"
+// 例 dateKind(new Date(0)) → "日付"
 //
-// 復習　問1、問4、04章Q05問11
+// 復習 問1、問4、04章Q05問11
 
 export function isDateValue() {}

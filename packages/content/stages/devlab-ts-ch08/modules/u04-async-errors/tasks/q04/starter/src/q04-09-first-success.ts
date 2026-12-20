@@ -5,7 +5,7 @@
 // 失敗は try・catch で受け止めてください。
 // firstSuccess は async function で宣言します。
 //
-// 復習　問6、問7、08章Q02問16、08章Q03問19
+// 復習 問6、問7、08章Q02問16、08章Q03問19
 
 export type Task = () => Promise<number>;
 

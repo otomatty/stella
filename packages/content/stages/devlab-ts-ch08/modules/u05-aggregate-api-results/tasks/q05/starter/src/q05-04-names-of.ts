@@ -7,7 +7,7 @@
 // 取得は指定した順に1人1回始めます。同じ ID が複数回あればその回数だけ取得します。
 // namesOf は async function で宣言してください。
 //
-// 復習　問1、問3、08章Q01問13、08章Q02問10
+// 復習 問1、問3、08章Q01問13、08章Q02問10
 
 export type User = { id: number; name: string };
 

@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // canAttend(age: number, consent: boolean): boolean
 // 13〜19歳で保護者の同意がある場合だけ参加できます。両方の条件を both に渡してください。
-// 例　canAttend(13,true) → true
+// 例 canAttend(13,true) → true
 //
-// 復習　問4、問7、01章Q02問19
+// 復習 問4、問7、01章Q02問19
 
 export function both() {}

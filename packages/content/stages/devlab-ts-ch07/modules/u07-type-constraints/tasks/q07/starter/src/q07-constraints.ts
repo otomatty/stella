@@ -26,9 +26,9 @@
 //   select: (value: T[K]) => boolean): { rows: (T & { id: number })[]; values: T[K][] }
 // getProperty で列の値を読み、条件を通る行だけに withId で start から連番を付けます。
 // 選んだ行の列の値も pluck で入力順に取り出します。元の行に id はなく、入力は変更しません。
-// 例　labelRows(Object.freeze([{n:1},{n:0},{n:3}]),"n",8,x=>x>0) → {rows:[{n:1,id:8},{n:3,id:9}],values:[1,3]}
+// 例 labelRows(Object.freeze([{n:1},{n:0},{n:3}]),"n",8,x=>x>0) → {rows:[{n:1,id:8},{n:3,id:9}],values:[1,3]}
 //
-// 復習　問4、問6、問11、07章Q01問13、07章Q02問13、07章Q04問14、07章Q06問9
+// 復習 問4、問6、問11、07章Q01問13、07章Q02問13、07章Q04問14、07章Q06問9
 
 export function getProperty() {}
 

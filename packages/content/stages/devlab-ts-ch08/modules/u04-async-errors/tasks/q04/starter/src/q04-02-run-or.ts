@@ -4,7 +4,7 @@
 // 失敗は try・catch で受け止めてください。
 // runOr は async function で宣言します。
 //
-// 復習　問1、08章Q01問10
+// 復習 問1、08章Q01問10
 
 export type Task = () => Promise<number>;
 

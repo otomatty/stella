@@ -8,8 +8,8 @@
 // podium(scores: Map<string, number>, places: number): { place: number; names: string[]; score: number }[]
 // sortedByValue で高得点順にし、異なる得点ごとに上位 places 組を作ります。同点は同じ組で登録順を保ち、
 // 組に1から連番を振ります。places は0以上の整数です。
-// 例　podium(new Map<string,number>([["b",0],["a",2],["c",2]]),1) → [{place:1,names:["a","c"],score:2}]
+// 例 podium(new Map<string,number>([["b",0],["a",2],["c",2]]),1) → [{place:1,names:["a","c"],score:2}]
 //
-// 復習　問7、問14、問15、07章Q05問15、07章Q07問12
+// 復習 問7、問14、問15、07章Q05問15、07章Q07問12
 
 export function sortedByValue() {}

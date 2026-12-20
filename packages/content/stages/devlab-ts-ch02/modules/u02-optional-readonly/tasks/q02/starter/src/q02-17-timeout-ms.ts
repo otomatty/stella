@@ -7,8 +7,8 @@
 // retryBudget(options: { readonly retries?: number; timeoutSeconds?: number }): number
 // 再試行回数は省略なら2です。初回を含め全試行で待つ最長時間を timeoutMs からミリ秒で返します。
 // 回数は0以上の整数、秒数は0以上の有限な数です。外れたら Error です。
-// 例　retryBudget({}) → 90000
+// 例 retryBudget({}) → 90000
 //
-// 復習　問6、問12、問15、01章Q04問12、02章Q01問9
+// 復習 問6、問12、問15、01章Q04問12、02章Q01問9
 
 export function timeoutMs() {}

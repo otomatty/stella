@@ -4,6 +4,6 @@
 // 繰り返しには while 文を使います。
 // maxCountWithin は function で宣言してください。
 //
-// 復習　問3、問4、04章Q03問15
+// 復習 問3、問4、04章Q03問15
 
 export function maxCountWithin() {}

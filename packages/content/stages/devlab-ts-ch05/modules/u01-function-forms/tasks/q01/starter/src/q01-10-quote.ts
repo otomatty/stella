@@ -5,8 +5,8 @@
 // さらに、関数式で次の関数を定義し、export します。引数と戻り値に型注釈を付けてください。
 // quotedWords(words: readonly string[]): string
 // 空欄を除き、前後の空白を取った各語を quote で囲み、カンマでつなぎます。
-// 例　quotedWords([" A ","","B"]) → "\"A\",\"B\""
+// 例 quotedWords([" A ","","B"]) → "\"A\",\"B\""
 //
-// 復習　問3、問5、01章Q05問9、02章Q04問11
+// 復習 問3、問5、01章Q05問9、02章Q04問11
 
 export const quote = function () {};

@@ -5,6 +5,6 @@
 // 要素が Set にあるかは has() で調べます。
 // intersection は function で宣言し、関数内で Set の has を呼びます。
 //
-// 復習　問8、問9、09章Q01問17
+// 復習 問8、問9、09章Q01問17
 
 export function intersection() {}

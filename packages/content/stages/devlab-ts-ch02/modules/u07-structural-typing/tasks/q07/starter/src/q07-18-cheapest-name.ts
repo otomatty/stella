@@ -2,7 +2,7 @@
 //     例: cheapestName([相談, りんご]) → "りんご"
 // 引数と戻り値には型注釈を付けます。
 //
-// 復習　問9、問12、問17、02章Q04問13、02章Q06問14
+// 復習 問9、問12、問17、02章Q04問13、02章Q06問14
 
 export type Product = { name: string; price: number; stock: number };
 

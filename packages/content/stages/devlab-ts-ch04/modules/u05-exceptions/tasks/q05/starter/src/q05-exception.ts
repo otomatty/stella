@@ -22,10 +22,10 @@
 // fareReport(inputs: readonly string[], weekend: boolean): { total: number; errors: string[] }
 // parseAges の成功分だけを運賃に換算し、失敗は元の順に返します。6歳未満0円、12歳以下120円、ほか240円。
 // 週末は半額です。
-// 例　fareReport(["0","x","12","13","151"],true) → {total:180,errors:["年齢として読めません: x",
+// 例 fareReport(["0","x","12","13","151"],true) → {total:180,errors:["年齢として読めません: x",
 //   "年齢として読めません: 151"]}
 //
-// 復習　問13、問14、問20、04章Q01問8、04章Q02問12、04章Q03問15、04章Q04問18
+// 復習 問13、問14、問20、04章Q01問8、04章Q02問12、04章Q03問15、04章Q04問18
 
 export function parseAge() {}
 

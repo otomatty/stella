@@ -11,10 +11,10 @@
 // passBadge(name: string, score: number)
 // firstChar の結果が undefined、または点数が0〜100の範囲外なら undefined。それ以外は頭文字を大文字にし、
 // 60点以上は合格、それ未満は不合格とします。戻り値の型は推論に任せます。
-// 例　passBadge("sora",60) → "S（60点・合格）"
+// 例 passBadge("sora",60) → "S（60点・合格）"
 // 関数内に変数を置くときも型注釈を省き、推論に任せます。
 // passBadge では firstChar の結果を const で受け取ります。
 //
-// 復習　問11、問12、問16、問19、01章Q01問3、01章Q02問10
+// 復習 問11、問12、問16、問19、01章Q01問3、01章Q02問10
 
 export function firstChar() {}

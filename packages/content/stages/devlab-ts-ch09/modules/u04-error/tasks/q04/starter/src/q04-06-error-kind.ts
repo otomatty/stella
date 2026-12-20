@@ -7,6 +7,6 @@
 // kinds(errors: readonly unknown[]): Map<string, number>
 // errorKind で種類を調べて、初出順に件数を数えます。
 //
-// 復習　問1、問2、06章Q04問11、09章Q01問11
+// 復習 問1、問2、06章Q04問11、09章Q01問11
 
 export function errorKind() {}

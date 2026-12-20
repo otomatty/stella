@@ -7,9 +7,9 @@
 // matchesCode(a: string, b: string): boolean
 // 前後の空白を取り、両方が数字だけのときに限り trimZeros で先頭の0を除いて比較します。
 // 長い番号でも数値には変換しません。
-// 例　matchesCode(" 0012 ","12") → true
+// 例 matchesCode(" 0012 ","12") → true
 // trimZeros は function で宣言してください。
 //
-// 復習　問1、問11、問12、01章Q05問9、03章Q01問18
+// 復習 問1、問11、問12、01章Q05問9、03章Q01問18
 
 export function trimZeros() {}

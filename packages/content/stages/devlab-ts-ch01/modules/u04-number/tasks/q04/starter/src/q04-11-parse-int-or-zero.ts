@@ -11,8 +11,8 @@
 // 追加する関数も同じファイルから export します。
 // evenStock(text: string): number
 // 在庫を parseIntOrZero で読みます。0〜100個に収めてから、2個組で売れる個数を返します。端数の1個は売れません。
-// 例　evenStock("7個") → 6
+// 例 evenStock("7個") → 6
 //
-// 復習　問6、問9、01章Q02問8
+// 復習 問6、問9、01章Q02問8
 
 export function parseIntOrZero() {}

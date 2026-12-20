@@ -19,9 +19,9 @@
 //   paths: string[] } | { ok: false; blocked: RouteName }
 // 入力順に pathOf で取得し、未ログインなら protectedPaths に初めて該当した名前で失敗とします。
 // 成功時は重複を除いた順に返します。
-// 例　routeResult(["home","settings","admin"],false) → {ok:false,blocked:"settings"}
+// 例 routeResult(["home","settings","admin"],false) → {ok:false,blocked:"settings"}
 //
-// 復習　03章Q02問20、03章Q04問16、03章Q05問12、03章Q07問16
+// 復習 03章Q02問20、03章Q04問16、03章Q05問12、03章Q07問16
 
 export type Route = { path: string; auth: boolean };
 

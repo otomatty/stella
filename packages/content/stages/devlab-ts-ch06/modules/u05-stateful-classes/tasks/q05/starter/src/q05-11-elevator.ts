@@ -8,6 +8,6 @@
 // visit(stops: readonly number[], reject: (n: number) => void): number は各階を goTo で訪ね、
 //   存在しない階だけ reject に渡して続け、最後の階を返します。history はコピーにします。
 //
-// 復習　問3、問4、問9、06章Q02問17、06章Q04問17
+// 復習 問3、問4、問9、06章Q02問17、06章Q04問17
 
 export class Elevator {}

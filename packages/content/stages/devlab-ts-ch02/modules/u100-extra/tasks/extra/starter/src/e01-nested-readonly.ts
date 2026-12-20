@@ -18,10 +18,10 @@
 // changeConfig(config: Config, origins: readonly string[], options: { maxUsers?: number }): Config
 // addOrigin で先頭から順に追加し、指定があれば setMaxUsers で上限を更新します。
 // 新しい許可先も上限変更もなければ元と同じオブジェクトです。元の配列と limits は変更しません。
-// 例　changeConfig({name:"会場",allowedOrigins:["a"],limits:{maxUsers:2,maxRooms:1}},["a","b","b"],
+// 例 changeConfig({name:"会場",allowedOrigins:["a"],limits:{maxUsers:2,maxRooms:1}},["a","b","b"],
 //   {maxUsers:0}) → {name:"会場",allowedOrigins:["a","b"],limits:{maxUsers:0,maxRooms:1}}
 //
-// 復習　02章Q02問15、02章Q03問10、02章Q04問9、02章Q05問14
+// 復習 02章Q02問15、02章Q03問10、02章Q04問9、02章Q05問14
 
 export type Config = unknown;
 

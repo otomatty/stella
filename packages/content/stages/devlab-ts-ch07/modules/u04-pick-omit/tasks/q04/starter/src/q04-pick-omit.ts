@@ -26,7 +26,7 @@
 // PublicUser（Omit）、UserSummary（Pick）、NewUser（Omit）、UserUpdate（Partial・Pick）。
 // 関数は function で宣言します。
 //
-// 復習　問10、問13、問14、07章Q01問16、07章Q02問14、07章Q03問11
+// 復習 問10、問13、問14、07章Q01問16、07章Q02問14、07章Q03問11
 
 export type User = {
   id: number;

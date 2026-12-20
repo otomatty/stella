@@ -7,8 +7,8 @@
 // bookCard(book: { readonly id: number; title: string; subtitle?: string }): string
 // 題名と副題の前後の空白を取り、空の副題は省略して titleText で組み立てます。
 // 先頭に # と番号と空白を加え、元の本は変えません。
-// 例　bookCard({id:2,title:" 月 ",subtitle:" 海 "}) → "#2 月: 海"
+// 例 bookCard({id:2,title:" 月 ",subtitle:" 海 "}) → "#2 月: 海"
 //
-// 復習　問3、問9、問13、01章Q05問9、02章Q01問7
+// 復習 問3、問9、問13、01章Q05問9、02章Q01問7
 
 export function titleText() {}

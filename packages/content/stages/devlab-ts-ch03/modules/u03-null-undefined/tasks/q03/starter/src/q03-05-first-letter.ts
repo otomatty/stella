@@ -2,6 +2,6 @@
 //     例: firstLetter("abc") → "a"
 // 引数と戻り値に型注釈を付ける。
 //
-// 復習　問1、問2、01章Q05問3
+// 復習 問1、問2、01章Q05問3
 
 export function firstLetter() {}

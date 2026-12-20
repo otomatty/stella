@@ -9,7 +9,7 @@
 // 追加する関数も同じファイルから export します。
 // ticketTotal(tickets: readonly AdmissionTicket[], discounts: readonly Discount[]): number
 // 各券で finalPrice を求め、割引を左から順に適用してから合計します。割引後の金額は0以上です。
-// 例　ticketTotal([new AdmissionTicket(21),new ChildTicket(21)],[{apply:n=>n-2},
+// 例 ticketTotal([new AdmissionTicket(21),new ChildTicket(21)],[{apply:n=>n-2},
 //   {apply:n=>Math.floor(n/2)}]) → 13
 //
-// 復習　問2、問9、問16、06章Q01問14、06章Q03問19
+// 復習 問2、問9、問16、06章Q01問14、06章Q03問19

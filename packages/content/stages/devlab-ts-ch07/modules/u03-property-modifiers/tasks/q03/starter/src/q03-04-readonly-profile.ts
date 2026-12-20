@@ -13,7 +13,7 @@
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // ReadonlyProfile（Readonly）。
 //
-// 復習　問2、問3、07章Q01問3
+// 復習 問2、問3、07章Q01問3
 
 export type Profile = { name: string; email?: string; age?: number };
 

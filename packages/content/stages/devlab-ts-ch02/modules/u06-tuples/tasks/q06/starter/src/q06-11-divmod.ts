@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // timePair(seconds: number): [string, number]
 // 0以上の整数の秒数を divmod で分と秒に分けます。秒だけを2桁の文字列にし、分を後ろに置きます。
-// 例　timePair(125) → ["05",2]
+// 例 timePair(125) → ["05",2]
 //
-// 復習　問3、問4、問9、01章Q04問18
+// 復習 問3、問4、問9、01章Q04問18
 
 export function divmod() {}

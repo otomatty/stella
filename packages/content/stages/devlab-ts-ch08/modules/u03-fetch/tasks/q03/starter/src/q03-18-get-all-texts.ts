@@ -10,7 +10,7 @@
 // getAllTexts で取得後、前後の空白を除いた本文を順に判定し、合うものだけを元の URL と組にして返します。
 // getAllTexts は async function で宣言してください。
 //
-// 復習　問12、問16、問17、08章Q01問13、08章Q02問19
+// 復習 問12、問16、問17、08章Q01問13、08章Q02問19
 
 export const API = "https://api.example.com";
 

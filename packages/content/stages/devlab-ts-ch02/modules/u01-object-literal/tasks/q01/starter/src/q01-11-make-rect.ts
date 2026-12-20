@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // fromCorners(a: { x: number; y: number }, b: { x: number; y: number }): { width: number; height: number }
 // 2つの対角の頂点から幅と高さを求め、makeRect で長方形にします。各辺は座標の差の絶対値です。
-// 例　fromCorners({x:5,y:-1},{x:2,y:4}) → {width:3,height:5}
+// 例 fromCorners({x:5,y:-1},{x:2,y:4}) → {width:3,height:5}
 //
-// 復習　問3、問8、問10、01章Q04問4
+// 復習 問3、問8、問10、01章Q04問4
 
 export function makeRect() {}

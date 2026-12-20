@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // boundedRgb(color: [number, number, number]): string
 // 各成分は整数です。タプルを分割代入し、各成分を0〜255に収めて rgbText に渡します。
-// 例　boundedRgb([-1,10,280]) → "rgb(0, 10, 255)"
+// 例 boundedRgb([-1,10,280]) → "rgb(0, 10, 255)"
 //
-// 復習　問6、問9、01章Q04問9、02章Q01問18
+// 復習 問6、問9、01章Q04問9、02章Q01問18
 
 export function rgbText() {}

@@ -13,8 +13,8 @@
 // 追加する関数も同じファイルから export します。
 // storeHeading(page: string, price: number): string
 // shop の priceWithTax と formatYen を使って、siteTitle の後ろに税込価格を添えます。
-// 例　storeHeading("新着",100) → "新着 | サンプル商店（110円）"
+// 例 storeHeading("新着",100) → "新着 | サンプル商店（110円）"
 //
-// 復習　問7、問8、06章Q01問5、06章Q03問14
+// 復習 問7、問8、06章Q01問5、06章Q03問14
 
 export function siteTitle() {}

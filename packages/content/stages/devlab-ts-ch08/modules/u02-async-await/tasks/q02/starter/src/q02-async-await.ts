@@ -27,7 +27,7 @@
 // 空のグループは空文字です。失敗時はそのまま失敗し、次のグループを始めません。
 // getUserName、getUsersInOrder、getUsersAtOnce、getNamesText は async function で宣言してください。
 //
-// 復習　問16、問19、問20、07章Q06問14、08章Q01問13
+// 復習 問16、問19、問20、07章Q06問14、08章Q01問13
 
 export type User = { id: number; name: string };
 export type FetchUser = (id: number) => Promise<User>;

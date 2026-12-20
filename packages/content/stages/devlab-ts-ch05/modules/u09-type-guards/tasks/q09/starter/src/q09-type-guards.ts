@@ -24,9 +24,9 @@
 // importGroups(rejected: number[], accept: (user: User) => boolean, ...jsons: string[]): User[]
 // 各行を parseUsers で読みます。失敗した行だけ元の位置（0始まり）を rejected に追加して次の行へ進みます。
 // 成功行は accept が true の人だけを元の順で集めます。accept が投げた例外はそのまま伝えます。
-// 例　importGroups([],u=>u.age>=18,`[{"name":"A","age":18},{"name":"B","age":17}]`) → [{name:"A",age:18}]
+// 例 importGroups([],u=>u.age>=18,`[{"name":"A","age":18},{"name":"B","age":17}]`) → [{name:"A",age:18}]
 //
-// 復習　問4、問16、問20、05章Q02問1、05章Q05問18、05章Q07問4、05章Q08問11
+// 復習 問4、問16、問20、05章Q02問1、05章Q05問18、05章Q07問4、05章Q08問11
 
 export type User = { name: string; age: number };
 

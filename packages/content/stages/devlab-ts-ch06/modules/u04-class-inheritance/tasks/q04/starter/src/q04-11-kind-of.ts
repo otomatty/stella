@@ -8,7 +8,7 @@
 // 追加する関数も同じファイルから export します。
 // animalName(c: Creature): string
 // name は読み取り専用にし、kindOf で得た種類と組み合わせて「種類: 名前」を返します。
-// 例　animalName(new Fish("鳥")) → "魚: 鳥"
+// 例 animalName(new Fish("鳥")) → "魚: 鳥"
 // kindOf は function で宣言します。
 //
-// 復習　問1、問9、問10、06章Q01問5、06章Q02問1、06章Q03問8
+// 復習 問1、問9、問10、06章Q01問5、06章Q02問1、06章Q03問8

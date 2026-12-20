@@ -25,7 +25,7 @@
 // 各回の合計は設定値に makeMultiplier で変換した全値を足します。
 // createCounter で処理した要素数だけを累計し、別の createBatch とは共有しません。
 //
-// 復習　問7、問13、問20、05章Q02問1、05章Q05問18、05章Q07問12
+// 復習 問7、問13、問20、05章Q02問1、05章Q05問18、05章Q07問12
 
 export function createCounter() {}
 

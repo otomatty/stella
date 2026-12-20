@@ -8,9 +8,9 @@
 // lineTotal(price: number, quantity: number): Result
 // 先に validatePrice で単価を検査し、失敗ならそのまま返します。
 // 次に個数が正の整数でなければ「個数エラー」で失敗。両方正しい場合は小計で成功します。
-// 例　lineTotal(0,2) → {ok:true,value:0}
+// 例 lineTotal(0,2) → {ok:true,value:0}
 //
-// 復習　問8、問10、問12、02章Q01問9、03章Q04問16
+// 復習 問8、問10、問12、02章Q01問9、03章Q04問16
 
 export type Result = { ok: true; value: number } | { ok: false; error: string };
 

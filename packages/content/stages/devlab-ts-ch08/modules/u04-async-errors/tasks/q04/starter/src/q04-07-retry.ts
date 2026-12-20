@@ -5,7 +5,7 @@
 // attempts は1以上の整数に限ります。違う場合は task を呼ばず Error を投げます。
 // retry は async function で宣言します。
 //
-// 復習　問5、問6、08章Q02問15
+// 復習 問5、問6、08章Q02問15
 
 export type Task = () => Promise<number>;
 

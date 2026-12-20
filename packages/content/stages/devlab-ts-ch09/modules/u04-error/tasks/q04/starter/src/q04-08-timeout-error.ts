@@ -14,6 +14,6 @@
 //   - constructor の引数に型注釈を付ける
 //   - any は使わない
 //
-// 復習　問3、問7、06章Q04問3、08章Q04問12
+// 復習 問3、問7、06章Q04問3、08章Q04問12
 
 export class TimeoutError {}

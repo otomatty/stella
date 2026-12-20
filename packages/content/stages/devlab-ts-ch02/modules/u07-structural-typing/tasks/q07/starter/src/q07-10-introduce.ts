@@ -6,9 +6,9 @@
 // adultLabel(x: {name: string; age: number}): string
 // introduce の結果に、18歳以上なら「・成人」、それ以外は「・未成年」を付けます。
 // 動物の種類を表す項目は使いません。
-// 例　adultLabel({name:"山",age:18}) → "山（18歳）・成人"
+// 例 adultLabel({name:"山",age:18}) → "山（18歳）・成人"
 //
-// 復習　問3、問4、02章Q01問6、02章Q03問6
+// 復習 問3、問4、02章Q01問6、02章Q03問6
 
 export type Cat = { name: string; age: number; meow: string };
 

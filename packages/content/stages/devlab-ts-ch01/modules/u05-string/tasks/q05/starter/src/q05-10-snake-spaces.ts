@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // keyFromName(name: string): string
 // 名前の前後の空白を取り除いて小文字にし、snakeSpaces で半角スペースを置き換えます。
-// 例　keyFromName(" New  PAGE ") → "new__page"
+// 例 keyFromName(" New  PAGE ") → "new__page"
 //
-// 復習　問2、問9、01章Q02問6
+// 復習 問2、問9、01章Q02問6
 
 export function snakeSpaces() {}

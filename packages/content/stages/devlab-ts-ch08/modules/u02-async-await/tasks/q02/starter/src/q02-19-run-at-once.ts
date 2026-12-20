@@ -11,6 +11,6 @@
 // 空文字も成功として数えます。
 // runAtOnce は async function で宣言してください。
 //
-// 復習　問13、問16、問18、08章Q01問18
+// 復習 問13、問16、問18、08章Q01問18
 
 export function runAtOnce() {}

@@ -9,9 +9,9 @@
 // weekReport(schedule: Partial<Record<ScheduleDay, string[]>>, include: (event: string) => boolean): string[]
 // 指定された曜日の予定を絞り、残りがある日だけを月曜から順に「曜日: 予定、予定」の形で返します。
 // weekdayLabel を使います。
-// 例　weekReport({fri:["空"],wed:["予備"],mon:["朝","昼","予備"]},s=>s!=="予備") → ["月: 朝、昼","金: 空"]
+// 例 weekReport({fri:["空"],wed:["予備"],mon:["朝","昼","予備"]},s=>s!=="予備") → ["月: 朝、昼","金: 空"]
 //
-// 復習　問8、問16、問17、07章Q01問19、07章Q02問3、07章Q03問10
+// 復習 問8、問16、問17、07章Q01問19、07章Q02問3、07章Q03問10
 
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
 

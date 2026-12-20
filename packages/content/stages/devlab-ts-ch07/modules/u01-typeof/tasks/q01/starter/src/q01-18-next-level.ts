@@ -6,10 +6,10 @@
 // 追加する関数も同じファイルから export します。
 // levelHistory(start: (typeof LEVELS)[number], ...steps: ("up" | "reset" | "stay")[]): (typeof LEVELS)[number][]
 // up は nextLevel、reset は開始時の値に戻し、stay は変更しません。各操作後のレベルを順に返します。
-// 例　levelHistory(2,"up","up","reset","stay") → [3,3,2,2]
+// 例 levelHistory(2,"up","up","reset","stay") → [3,3,2,2]
 // 元の関数は function で宣言し、指定された値から typeof を使って直接型を作ります。
 //
-// 復習　問5、問15、問17、06章Q01問19、06章Q05問19
+// 復習 問5、問15、問17、06章Q01問19、06章Q05問19
 
 export const LEVELS = [1, 2, 3] as const;
 

@@ -8,7 +8,7 @@
 // responseCounts(texts: readonly string[]): { yes: number; invalid: number }
 // 前後の空白を取って parseAnswer で解釈し、yes と読み取れなかった回答を別々に数えます。
 // no と maybe はどちらにも含みません。
-// 例　responseCounts([" Yes ","NO","maybe","?",""]) → {yes:1,invalid:2}
+// 例 responseCounts([" Yes ","NO","maybe","?",""]) → {yes:1,invalid:2}
 //
-// 復習　問2、問6、問10、02章Q04問7、03章Q01問12
+// 復習 問2、問6、問10、02章Q04問7、03章Q01問12
 // ここに型 Answer と関数 parseAnswer を書く

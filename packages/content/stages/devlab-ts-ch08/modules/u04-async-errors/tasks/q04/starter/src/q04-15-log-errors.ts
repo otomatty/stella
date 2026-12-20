@@ -6,7 +6,7 @@
 // 失敗の理由は instanceof Error で確かめてから message を読んでください。
 // logErrors は async function で宣言します。
 //
-// 復習　問3、問4、問13、08章Q01問19、08章Q02問15
+// 復習 問3、問4、問13、08章Q01問19、08章Q02問15
 
 export type Task = () => Promise<number>;
 

@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // atIndices<T>(items: readonly T[], ...indexes: number[]): (T | undefined)[]
 // nth で各位置を読みます。負の位置や重複も許し、範囲外も結果に残します。
-// 例　atIndices([1,0],-2,-1,1,2,-3) → [1,0,0,undefined,undefined]
+// 例 atIndices([1,0],-2,-1,1,2,-3) → [1,0,0,undefined,undefined]
 //
-// 復習　問2、問3、問10、05章Q05問1、07章Q02問13
+// 復習 問2、問3、問10、05章Q05問1、07章Q02問13
 
 export function nth() {}

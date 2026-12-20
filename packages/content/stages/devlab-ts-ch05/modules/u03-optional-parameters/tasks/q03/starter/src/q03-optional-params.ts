@@ -19,10 +19,10 @@
 // visitorLine(last: string, first?: string, middle?: string, title?: string, color?: string): string
 // formatName で作った名前を greet と createTag の両方に渡し、あいさつの後ろに「 [色]」を続けます。
 // 空文字と引数の省略を区別します。
-// 例　visitorLine("山田") → "山田さん、こんにちは [gray]"
+// 例 visitorLine("山田") → "山田さん、こんにちは [gray]"
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問10、問12、問16、05章Q01問17、05章Q02問14
+// 復習 問10、問12、問16、05章Q01問17、05章Q02問14
 
 export function greet() {}
 

@@ -4,6 +4,6 @@
 // slice と toUpperCase が使えます。
 // 文字列の組み立てにはテンプレートリテラルを使ってください。
 //
-// 復習　問2、問3、01章Q02問10
+// 復習 問2、問3、01章Q02問10
 
 export function capitalize() {}

@@ -9,4 +9,4 @@
 // copyKeys(from: KeyValueStore, to: KeyValueStore, keys: readonly string[]): number
 // keys の順に読み、値があったキーだけを to に書いて書き込み件数を返します。空文字もコピーします。
 //
-// 復習　問3、問5、06章Q01問10、06章Q02問14
+// 復習 問3、問5、06章Q01問10、06章Q02問14

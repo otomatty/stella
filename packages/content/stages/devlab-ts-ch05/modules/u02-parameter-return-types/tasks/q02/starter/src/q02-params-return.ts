@@ -17,9 +17,9 @@
 // recordDurations(lines: string[], values: readonly number[], max: number): number
 // max は0以上の整数です。各整数の秒数を clamp で0〜max に収め、formatDuration で整えます。
 // 元と違えば warn、同じなら info で logLine に渡し、補正後の秒数の合計を返します。
-// 例　recordDurations([],[1,10],8) → 9
+// 例 recordDurations([],[1,10],8) → 9
 //
-// 復習　問10、問13、問18、04章Q05問19、05章Q01問12
+// 復習 問10、問13、問18、04章Q05問19、05章Q01問12
 
 export function clamp() {}
 

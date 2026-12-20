@@ -6,8 +6,8 @@
 // symbolOf(raw: unknown): "加" | "減" | "乗" | "除"
 // 文字列でなければ TypeError。前後の空白を取って parseOperator に渡し、switch で分類します。
 // default は引数型と戻り値が never の関数 assertNever で検査します。assertNever もこのファイルに書きます。
-// 例　symbolOf(" * ") → "乗"
+// 例 symbolOf(" * ") → "乗"
 //
-// 復習　問3、問7、問12、04章Q02問3、04章Q05問3、04章Q07問6
+// 復習 問3、問7、問12、04章Q02問3、04章Q05問3、04章Q07問6
 
 export function parseOperator() {}

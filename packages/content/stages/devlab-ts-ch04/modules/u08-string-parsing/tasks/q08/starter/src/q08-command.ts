@@ -33,7 +33,7 @@
 //   execute の switch の default で使い、case の書き忘れを型エラーで確かめる。
 // toNumber では Number で変換し、Number.isFinite で有限の数値か確かめます。
 //
-// 復習　問16、問17、問19、04章Q02問3、04章Q05問2、04章Q06問20、04章Q07問18
+// 復習 問16、問17、問19、04章Q02問3、04章Q05問2、04章Q06問20、04章Q07問18
 
 function errorMessage() {}
 

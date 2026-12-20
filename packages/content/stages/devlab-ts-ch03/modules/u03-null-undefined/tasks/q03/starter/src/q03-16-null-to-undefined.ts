@@ -7,8 +7,8 @@
 // preferredEmail(record: { primary: string | null; backup?: string }): string | undefined
 // primary を nullToUndefined で変換し、なければ backup を使います。どちらもなければ undefined、
 // 選ばれた文字列は前後の空白を除きます。空文字も選択済みとして扱います。
-// 例　preferredEmail({primary:null,backup:" x "}) → "x"
+// 例 preferredEmail({primary:null,backup:" x "}) → "x"
 //
-// 復習　問3、問11、問14、02章Q02問3、03章Q01問12
+// 復習 問3、問11、問14、02章Q02問3、03章Q01問12
 
 export function nullToUndefined() {}

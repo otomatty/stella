@@ -7,8 +7,8 @@
 // repeatLines(text: string, counts: readonly number[]): string[]
 // 各回数について safeRepeat を呼びます。繰り返した結果が空なら、その位置に「空」を入れます。
 // 負の回数で失敗しても、後ろの行まで処理してください。回数は整数です。
-// 例　repeatLines("ab",[2,-1,0,1]) → ["abab","空","空","ab"]
+// 例 repeatLines("ab",[2,-1,0,1]) → ["abab","空","空","ab"]
 //
-// 復習　問1、問5、01章Q02問4
+// 復習 問1、問5、01章Q02問4
 
 export function safeRepeat() {}

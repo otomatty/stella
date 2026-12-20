@@ -7,9 +7,9 @@
 // meanUpTo3(a: number, b?: number, c?: number): number | null
 // sumUpTo3 で得た合計を、指定された数値の個数で割ります。0は数に入れます。
 // 2番目だけ省略することもあります。合計が NaN または無限大なら null を返します。
-// 例　meanUpTo3(9) → 9
+// 例 meanUpTo3(9) → 9
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問11、問15、問16、05章Q01問19、05章Q02問13
+// 復習 問11、問15、問16、05章Q01問19、05章Q02問13
 
 export function sumUpTo3() {}

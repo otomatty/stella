@@ -5,8 +5,8 @@
 // 追加する関数も同じファイルから export します。
 // interval(a: number, b: number): [number, number, number]
 // order2 で整列して [小さい値, 大きい値, 差の絶対値] を返します。
-// 例　interval(3,-2) → [-2,3,5]
+// 例 interval(3,-2) → [-2,3,5]
 //
-// 復習　問2、問5、問7、01章Q04問4
+// 復習 問2、問5、問7、01章Q04問4
 
 export function order2() {}

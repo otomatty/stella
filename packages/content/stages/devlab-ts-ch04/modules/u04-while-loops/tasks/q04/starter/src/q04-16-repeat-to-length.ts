@@ -8,9 +8,9 @@
 // paddedLabels(labels: readonly string[], width: number, fill: string): string[]
 // 各ラベルを幅 width にそろえます。長ければ先頭だけを残し、短ければ repeatToLength で末尾を補います。
 // 幅は0以上の整数で fill は空でない文字列です。
-// 例　paddedLabels(["A","abcde",""],4,"+-") → ["A+-+","abcd","+-+-"]
+// 例 paddedLabels(["A","abcde",""],4,"+-") → ["A+-+","abcd","+-+-"]
 // repeatToLength は function で宣言してください。
 //
-// 復習　問5、問12、問13、01章Q05問8、04章Q03問9
+// 復習 問5、問12、問13、01章Q05問8、04章Q03問9
 
 export function repeatToLength() {}

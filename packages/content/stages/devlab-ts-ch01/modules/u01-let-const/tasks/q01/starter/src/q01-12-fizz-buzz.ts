@@ -12,9 +12,9 @@
 // 追加する関数も同じファイルから export します。
 // export function fizzCount(n: number): number { }
 // 0以上の整数 n を受け取ります。1〜n で fizzBuzz が "Fizz" だけを返す数を数えます。"FizzBuzz" は含めません。
-// 例　fizzCount(15) → 4
+// 例 fizzCount(15) → 4
 //
-// 復習　問5、問7、問11
+// 復習 問5、問7、問11
 
 export function fizzBuzz(n: number): string {
   // ここに書く

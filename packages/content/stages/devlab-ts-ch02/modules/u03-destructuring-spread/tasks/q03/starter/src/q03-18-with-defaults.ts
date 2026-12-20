@@ -8,9 +8,9 @@
 //   color?: string }): { size: number; color: string }
 // 初期値、base、patch の順に上書きしてから整数の size を8〜32に収め、
 // 色の前後の空白を取って小文字にします。色が空なら black。withDefaults を使い、入力は変えません。
-// 例　theme({},{}) → {size:10,color:"black"}
+// 例 theme({},{}) → {size:10,color:"black"}
 // withDefaults は function で宣言し、スプレッド構文を使います。
 //
-// 復習　問10、問15、問17、01章Q04問9、02章Q02問20
+// 復習 問10、問15、問17、01章Q04問9、02章Q02問20
 
 export function withDefaults() {}

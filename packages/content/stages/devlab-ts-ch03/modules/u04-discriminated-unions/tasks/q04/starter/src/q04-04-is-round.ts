@@ -3,7 +3,7 @@
 // 引数と戻り値に型注釈を付ける。
 // 定義済みの Shape 型を使い、kind で場合を分ける。
 //
-// 復習　問1、問2、03章Q02問3
+// 復習 問1、問2、03章Q02問3
 
 export type Shape =
   | { kind: "circle"; radius: number }

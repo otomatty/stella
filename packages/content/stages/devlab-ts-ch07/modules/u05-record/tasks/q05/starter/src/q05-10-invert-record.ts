@@ -6,6 +6,6 @@
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // invertRecord（Record）。関数は function で宣言します。
 //
-// 復習　問6、問9、07章Q02問13
+// 復習 問6、問9、07章Q02問13
 
 export function invertRecord() {}

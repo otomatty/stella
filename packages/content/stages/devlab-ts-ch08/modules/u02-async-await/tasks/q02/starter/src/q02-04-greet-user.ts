@@ -5,7 +5,7 @@
 // ユーザーの取得には定義済みの fetchUser を使ってください。
 // greetUser は async function で宣言してください。
 //
-// 復習　問2、問3、08章Q01問7
+// 復習 問2、問3、08章Q01問7
 
 export type User = { id: number; name: string; age: number };
 

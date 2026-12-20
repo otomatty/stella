@@ -9,9 +9,9 @@
 // discounted(price: number, text: string): Result
 // 0以上の整数の価格から parsePercent の割合を引き、1円未満を切り捨てます。
 // 読み取り失敗はそのまま、0〜100の外は「範囲外」の失敗です。
-// 例　discounted(101,"10%") → {ok:true,value:90}
+// 例 discounted(101,"10%") → {ok:true,value:90}
 //
-// 復習　問8、問9、問15、03章Q01問15、03章Q04問16
+// 復習 問8、問9、問15、03章Q01問15、03章Q04問16
 
 export type Result = { ok: true; value: number } | { ok: false; error: string };
 

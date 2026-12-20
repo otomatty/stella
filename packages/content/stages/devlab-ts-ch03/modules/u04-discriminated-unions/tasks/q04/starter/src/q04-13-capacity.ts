@@ -7,7 +7,7 @@
 // 追加する関数も同じファイルから export します。
 // seatsLeft(vehicles: readonly Vehicle[], passengers: number): number | "不足"
 // capacity で定員を合計し、人数を引いて残席を返します。収まらなければ「不足」です。
-// 例　seatsLeft([{type:"bike"},{type:"car",seats:4}],5) → 0
+// 例 seatsLeft([{type:"bike"},{type:"car",seats:4}],5) → 0
 //
-// 復習　問5、問7、問11、02章Q04問1、03章Q01問14
+// 復習 問5、問7、問11、02章Q04問1、03章Q01問14
 // ここに型 Vehicle と関数 capacity を書く

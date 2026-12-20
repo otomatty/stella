@@ -6,6 +6,6 @@
 // take(item: string, n: number): boolean は在庫が足りる場合だけ n 個減らして true、
 //   足りなければ false を返します。個数は正の整数です。
 //
-// 復習　問3、問5、04章Q01問3、06章Q01問8
+// 復習 問3、問5、04章Q01問3、06章Q01問8
 
 export class Stock {}

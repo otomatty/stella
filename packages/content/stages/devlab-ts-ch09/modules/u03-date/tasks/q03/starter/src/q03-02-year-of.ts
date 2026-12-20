@@ -4,6 +4,6 @@
 // ローカル時刻の年は getFullYear() で取り出します。
 // 引数の Date は変更しません。
 //
-// 復習　問1、06章Q01問1
+// 復習 問1、06章Q01問1
 
 export function yearOf() {}

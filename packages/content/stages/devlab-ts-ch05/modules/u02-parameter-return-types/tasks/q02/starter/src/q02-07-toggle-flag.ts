@@ -2,6 +2,6 @@
 //     例: toggleFlag(flags, "dark") → flags.dark が反転する
 // 引数には型注釈を付け、戻り値の型は void と明記してください。
 //
-// 復習　問4、問6、02章Q08問6
+// 復習 問4、問6、02章Q08問6
 
 export function toggleFlag() {}

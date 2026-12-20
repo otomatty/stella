@@ -4,7 +4,7 @@
 // 戻り値の型には Named & Identified と書く。
 // withId は function で宣言し、指定された引数または戻り値に & を使ってください。
 //
-// 復習　問1、問2、02章Q03問2
+// 復習 問1、問2、02章Q03問2
 
 export type Named = { name: string };
 

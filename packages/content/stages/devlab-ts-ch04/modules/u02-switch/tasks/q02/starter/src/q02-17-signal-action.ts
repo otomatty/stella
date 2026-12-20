@@ -7,9 +7,9 @@
 // firstStop(lights: readonly ("red" | "yellow" | "green")[], careful: boolean): number | null
 // signalAction が「止まれ」になる最初の位置（0始まり）を返します。
 // careful が true なら「注意」でも止まります。該当なしなら null。
-// 例　firstStop(["green","yellow","red"],true) → 1
+// 例 firstStop(["green","yellow","red"],true) → 1
 // signalAction は function で宣言し、引数を switch で2つ以上の case に分けてください。
 //
-// 復習　問4、問7、問12、03章Q02問18、04章Q01問16
+// 復習 問4、問7、問12、03章Q02問18、04章Q01問16
 
 export function signalAction() {}

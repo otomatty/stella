@@ -4,7 +4,7 @@
 // NaN や Infinity も number です。
 // 2. isUsableNumber(value) を export します。isNum で型を確かめ、さらに Number.isNaN で NaN を除きます。
 // 戻り値の型は boolean にします。
-// 例　isNum(NaN) → true、isUsableNumber(NaN) → false、isUsableNumber(0) → true
+// 例 isNum(NaN) → true、isUsableNumber(NaN) → false、isUsableNumber(0) → true
 // NaN を除く条件まで型ガードに含めると、false の側にも数値があることを表せません。
 
 export function isNum() {}

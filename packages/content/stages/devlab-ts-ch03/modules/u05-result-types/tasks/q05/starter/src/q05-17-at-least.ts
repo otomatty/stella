@@ -8,9 +8,9 @@
 // firstBelow(items: readonly Result[], min: number): string | undefined
 // 入力順に atLeast を適用し、元からの失敗または下限未満になった最初のエラー文を返します。
 // なければ undefined です。
-// 例　firstBelow([{ok:true,value:5},{ok:true,value:4},{ok:false,error:"x"}],5) → "5未満です"
+// 例 firstBelow([{ok:true,value:5},{ok:true,value:4},{ok:false,error:"x"}],5) → "5未満です"
 //
-// 復習　問10、問12、問15、03章Q01問14、03章Q04問16
+// 復習 問10、問12、問15、03章Q01問14、03章Q04問16
 
 export type Result = { ok: true; value: number } | { ok: false; error: string };
 

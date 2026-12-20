@@ -7,9 +7,9 @@
 // calendarText({year,month=1,day=1}: {year:number;month?:number;day?:number}): string
 // 年は正の整数。月が1〜12の整数、日がその月に存在する整数なら ymd で表示し、違えば Error です。
 // うるう年は400の倍数、または4の倍数で100の倍数でない年です。
-// 例　calendarText({year:2000,month:2,day:29}) → "2000-02-29"
+// 例 calendarText({year:2000,month:2,day:29}) → "2000-02-29"
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問5、問12、問14、04章Q08問5、05章Q04問14
+// 復習 問5、問12、問14、04章Q08問5、05章Q04問14
 
 export function ymd() {}

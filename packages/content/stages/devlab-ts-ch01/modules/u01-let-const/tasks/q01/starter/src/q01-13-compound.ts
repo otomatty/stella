@@ -10,7 +10,7 @@
 //   compound(10000, 5, 0) → 10000（0 年なら元金のまま）
 // 条件: 引数 principal は書き換えず、let で宣言した変数に写し、毎年その変数を更新する。
 //
-// 復習　問1、問8
+// 復習 問1、問8
 
 export function compound(principal: number, rate: number, years: number): number {
   // ここに書く

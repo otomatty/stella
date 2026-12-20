@@ -7,10 +7,10 @@
 // 追加する関数も同じファイルから export します。
 // async function summaries(ids: readonly number[]): Promise<string[]>
 // userSummary を一度に開始し、取得できた人だけの表示を指定順に並べます。
-// 例　summaries([3,4,9,2]) → ["田中（投稿 0件）","佐藤（投稿 1件）"] で解決
+// 例 summaries([3,4,9,2]) → ["田中（投稿 0件）","佐藤（投稿 1件）"] で解決
 // userSummary は async function で宣言してください。
 //
-// 復習　問1、問6、08章Q01問15、08章Q02問19、08章Q04問15
+// 復習 問1、問6、08章Q01問15、08章Q02問19、08章Q04問15
 
 export type User = { id: number; name: string };
 

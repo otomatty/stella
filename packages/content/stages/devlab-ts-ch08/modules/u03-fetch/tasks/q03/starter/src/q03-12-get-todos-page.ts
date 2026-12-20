@@ -12,7 +12,7 @@
 // getTodosPage で各ページを同時に取得し、指定されたページ順で未完了のタイトルだけを返します。
 // getTodosPage は async function で宣言してください。
 //
-// 復習　問8、問9、問10、08章Q01問13、08章Q02問10
+// 復習 問8、問9、問10、08章Q01問13、08章Q02問10
 
 export const API = "https://api.example.com";
 

@@ -7,8 +7,8 @@
 // wideGaps(lines: readonly string[], limit: number): number[]
 // 先頭と末尾の空白は除き、内部の半角空白の個数を countSpaces で求めます。
 // 上限を超えた行番号だけを1始まりで返してください。
-// 例　wideGaps([" A B  ","a  b","","a b c"],1) → [2,4]
+// 例 wideGaps([" A B  ","a  b","","a b c"],1) → [2,4]
 //
-// 復習　問10、問14、問17、01章Q05問9、04章Q03問11
+// 復習 問10、問14、問17、01章Q05問9、04章Q03問11
 
 export const countSpaces = () => {};

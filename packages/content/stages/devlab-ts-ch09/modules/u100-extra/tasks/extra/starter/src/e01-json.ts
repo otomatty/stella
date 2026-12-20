@@ -27,7 +27,7 @@
 // ごとに同じタイトルの初回だけを残します。無効な行は0始まりの位置を記録して続けます。
 // 日付とタイトルは初出順です。
 //
-// 復習　09章Q01問12、09章Q02問18、09章Q03問8、09章Q04問16、09章Q05問19
+// 復習 09章Q01問12、09章Q02問18、09章Q03問8、09章Q04問16、09章Q05問19
 
 export type User = { id: number; name: string; tags: string[] };
 export type AppEvent = { title: string; at: Date };

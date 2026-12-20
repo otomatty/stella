@@ -8,9 +8,9 @@
 // 追加する関数も同じファイルから export します。
 // changeList(before: Set<number>, after: Set<number>): { id: number; added: boolean }[]
 // symmetricDifference を使って削除、追加の順に並べます。各グループはそれぞれの登録順です。
-// 例　changeList(new Set([5,1,2]),new Set([4,2])) → [{id:5,added:false},{id:1,added:false},{id:4,added:true}]
+// 例 changeList(new Set([5,1,2]),new Set([4,2])) → [{id:5,added:false},{id:1,added:false},{id:4,added:true}]
 // symmetricDifference は function で宣言し、関数内で Set の has を呼びます。
 //
-// 復習　問9、問10、問11、09章Q01問17
+// 復習 問9、問10、問11、09章Q01問17
 
 export function symmetricDifference() {}

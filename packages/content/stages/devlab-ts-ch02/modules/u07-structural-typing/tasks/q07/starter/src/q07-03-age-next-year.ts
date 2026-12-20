@@ -2,7 +2,7 @@
 //     例: ageNextYear(ミケ) → 4
 // 引数と戻り値には型注釈を付けます。
 //
-// 復習　問1、02章Q01問2
+// 復習 問1、02章Q01問2
 
 export type Cat = { name: string; age: number; meow: string };
 

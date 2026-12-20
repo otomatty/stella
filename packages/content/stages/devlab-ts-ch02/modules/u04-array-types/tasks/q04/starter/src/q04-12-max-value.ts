@@ -5,8 +5,8 @@
 // 追加する関数も同じファイルから export します。
 // peak(values: readonly number[]): { max: number; count: number }
 // maxValue が返す最大値と、その値が何個あるかをまとめて返します。空配列では同様に Error を投げてください。
-// 例　peak([2,3,1,3]) → {max:3,count:2}
+// 例 peak([2,3,1,3]) → {max:3,count:2}
 //
-// 復習　問1、問5、問9、02章Q01問3、02章Q02問11
+// 復習 問1、問5、問9、02章Q01問3、02章Q02問11
 
 export function maxValue() {}

@@ -7,9 +7,9 @@
 // nextMeeting(a: number, b: number, after: number): number
 // 0分を起点に、2つの出来事がそれぞれ a 分、b 分おきに起きます。
 // lcm で間隔を求めて、after 分より後に初めて重なる時刻を返します。間隔は正の整数、after は0以上です。
-// 例　nextMeeting(2,3,6) → 12
+// 例 nextMeeting(2,3,6) → 12
 // lcm は function で宣言してください。
 //
-// 復習　問5、問7、01章Q01問18、04章Q01問15
+// 復習 問5、問7、01章Q01問18、04章Q01問15
 
 export function lcm() {}

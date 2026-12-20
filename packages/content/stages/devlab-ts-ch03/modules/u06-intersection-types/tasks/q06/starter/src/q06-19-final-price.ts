@@ -9,9 +9,9 @@
 //   value: number } | { ok: false; error: string }
 // finalPrice の単価に個数を掛けた合計で成功します。
 // 個数が正の整数でなければ、最初の該当行（1始まり）を「2行目」の形で失敗として返します。
-// 例　discountTotal([{price:20,discount:2,count:3},{price:10,discount:30,count:2}]) → {ok:true,value:54}
+// 例 discountTotal([{price:20,discount:2,count:3},{price:10,discount:30,count:2}]) → {ok:true,value:54}
 //
-// 復習　問11、問12、問14、03章Q04問16、03章Q05問15
+// 復習 問11、問12、問14、03章Q04問16、03章Q05問15
 
 export type Priced = { price: number };
 

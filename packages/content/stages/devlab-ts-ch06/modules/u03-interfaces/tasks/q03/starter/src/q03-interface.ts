@@ -20,9 +20,9 @@
 //   largestName: string | undefined }
 // 周りの長さが limit 以下の図形を選び、個数と totalArea で求めた面積の合計、
 // largest で選んだ図形の名前を返します。最大が同じなら先の名前です。
-// 例　shapeReport([new Rectangle(2,2),new Circle(3)],8) → {count:1,area:4,largestName:"長方形"}
+// 例 shapeReport([new Rectangle(2,2),new Circle(3)],8) → {count:1,area:4,largestName:"長方形"}
 //
-// 復習　問2、問4、問17、06章Q01問3、06章Q02問10
+// 復習 問2、問4、問17、06章Q01問3、06章Q02問10
 
 export type Shape = unknown;
 

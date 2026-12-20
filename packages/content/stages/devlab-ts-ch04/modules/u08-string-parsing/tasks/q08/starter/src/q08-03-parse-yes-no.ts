@@ -3,6 +3,6 @@
 //     例: parseYesNo("YES") → true
 // 引数と戻り値に型注釈を付けます。
 //
-// 復習　問1、問2、04章Q02問2
+// 復習 問1、問2、04章Q02問2
 
 export function parseYesNo() {}

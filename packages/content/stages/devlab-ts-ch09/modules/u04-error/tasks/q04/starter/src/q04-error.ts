@@ -35,7 +35,7 @@
 // 成功分はローカル日付の0時のミリ秒値でまとめ、
 // 同じ日の同じメールアドレスは最初に成功した1件だけ残します。順番はすべて入力順です。
 //
-// 復習　問16、問19、問20、09章Q01問12、09章Q02問18、09章Q03問16
+// 復習 問16、問19、問20、09章Q01問12、09章Q02問18、09章Q03問16
 
 export type User = { email: string; age: number };
 export type ValidationResult = { ok: true; user: User } | { ok: false; errors: ValidationError[] };

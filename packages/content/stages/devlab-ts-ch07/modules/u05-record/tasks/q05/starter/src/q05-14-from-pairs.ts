@@ -7,10 +7,10 @@
 // readColumns(pairs: readonly [string, number][], keys: readonly string[]): (number | null)[]
 // fromPairs で辞書を作り、指定された順に値を読み出します。存在しないキーだけを null にしてください。
 // 0や同じキーの再指定も残します。辞書自身のキーかは Object.hasOwn で確認できます。
-// 例　readColumns([["b",2],["a",0],["b",3]],["a","x","b","a"]) → [0,null,3,0]
+// 例 readColumns([["b",2],["a",0],["b",3]],["a","x","b","a"]) → [0,null,3,0]
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // fromPairs（Record）。関数は function で宣言します。
 //
-// 復習　問10、問12、問13、07章Q02問13
+// 復習 問10、問12、問13、07章Q02問13
 
 export function fromPairs() {}

@@ -3,7 +3,7 @@
 //     例: nameLength(1) → 2 で解決する
 // fetchUser の結果は await で受け取ってください。
 //
-// 復習　問2、問4、05章Q01問7、08章Q01問6
+// 復習 問2、問4、05章Q01問7、08章Q01問6
 
 export type User = { id: number; name: string; age: number };
 

@@ -8,8 +8,8 @@
 // welcomeUsers(users: readonly { name: string; lang?: Lang }[], fallback: Lang): string[]
 // 名前の前後の空白を取り、空欄を省きます。言語を省略したら fallback です。
 // hello の後に日本語なら「、名前さん」、英語なら「, 名前」を続けます。
-// 例　welcomeUsers([{name:" 海 "},{name:" Ann ",lang:"en"},{name:" "}],"ja") → ["こんにちは、海さん",
+// 例 welcomeUsers([{name:" 海 "},{name:" Ann ",lang:"en"},{name:" "}],"ja") → ["こんにちは、海さん",
 //   "Hello, Ann"]
 //
-// 復習　問2、問12、問13、01章Q05問9、02章Q02問1、03章Q01問12
+// 復習 問2、問12、問13、01章Q05問9、02章Q02問1、03章Q01問12
 // ここに型 Lang と関数 hello を書く

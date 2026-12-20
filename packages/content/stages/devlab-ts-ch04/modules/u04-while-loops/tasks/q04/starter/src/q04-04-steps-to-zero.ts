@@ -4,6 +4,6 @@
 // 繰り返しには while 文を使います。
 // stepsToZero は function で宣言してください。
 //
-// 復習　問2、問3、01章Q01問17
+// 復習 問2、問3、01章Q01問17
 
 export function stepsToZero() {}

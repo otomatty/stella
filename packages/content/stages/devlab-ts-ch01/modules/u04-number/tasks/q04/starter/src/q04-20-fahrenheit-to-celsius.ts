@@ -7,8 +7,8 @@
 // temperatureNotice(f: number, limit: number): string
 // 華氏 f を fahrenheitToCelsius で摂氏に直した後、摂氏の基準 limit 以上なら「注意」、
 // 未満なら「通常」と判定します。摂氏は常に小数第1位まで表示します。入力に有限でない値があれば「測定不可」です。
-// 例　temperatureNotice(100,37.8) → "37.8℃（注意）"
+// 例 temperatureNotice(100,37.8) → "37.8℃（注意）"
 //
-// 復習　問10、問12、問19、01章Q02問7、01章Q03問9
+// 復習 問10、問12、問19、01章Q02問7、01章Q03問9
 
 export function fahrenheitToCelsius() {}

@@ -4,6 +4,6 @@
 // ローカル時刻の時と分は getHours()、getMinutes() で取り出します。
 // 引数の Date は変更しません。
 //
-// 復習　問7、問8、06章Q01問7
+// 復習 問7、問8、06章Q01問7
 
 export function formatTime() {}

@@ -11,7 +11,7 @@
 // 元の配列と要素は変更しません。
 // uniqueById は function で宣言し、関数内で new Set を使います。
 //
-// 復習　問6、問16、問17、07章Q08問4、09章Q01問19
+// 復習 問6、問16、問17、07章Q08問4、09章Q01問19
 
 export type User = { id: number; name: string };
 

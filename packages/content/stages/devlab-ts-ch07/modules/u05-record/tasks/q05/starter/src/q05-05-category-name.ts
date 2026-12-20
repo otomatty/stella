@@ -3,7 +3,7 @@
 //     例: categoryName("drink") → "飲み物"
 // 引数と戻り値に型注釈を付けます。
 //
-// 復習　問3、問4、07章Q01問19、07章Q02問19
+// 復習 問3、問4、07章Q01問19、07章Q02問19
 
 export type Category = "food" | "drink" | "other";
 

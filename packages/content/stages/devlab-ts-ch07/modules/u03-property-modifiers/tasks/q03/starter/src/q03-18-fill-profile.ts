@@ -11,7 +11,7 @@
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // fillProfile（Required）。関数は function で宣言します。
 //
-// 復習　問7、問8、問12、07章Q01問14、07章Q02問15
+// 復習 問7、問8、問12、07章Q01問14、07章Q02問15
 
 export type Profile = { name: string; email?: string; age?: number };
 

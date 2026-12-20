@@ -4,6 +4,6 @@
 // 繰り返しには while 文を使います。
 // powerOfTwoAtLeast は function で宣言してください。
 //
-// 復習　問1、問2、01章Q01問8
+// 復習 問1、問2、01章Q01問8
 
 export function powerOfTwoAtLeast() {}

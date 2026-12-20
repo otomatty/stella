@@ -9,7 +9,7 @@
 //   - export { 元の名前 as 新しい名前 } の形で、square という名前で export する
 //   - 関数 internalSquare 自体の名前は変えない
 //
-// 復習　問1、問4、05章Q01問1
+// 復習 問1、問4、05章Q01問1
 
 function internalSquare(n: number): number {
   return n * n;

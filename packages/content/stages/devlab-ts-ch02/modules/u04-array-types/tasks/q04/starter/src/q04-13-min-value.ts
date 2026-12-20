@@ -5,8 +5,8 @@
 // 追加する関数も同じファイルから export します。
 // spreadOf(numbers: readonly number[]): number
 // 最大値と minValue の差を返します。空なら0にします。
-// 例　spreadOf([-4,-2,-1]) → 3
+// 例 spreadOf([-4,-2,-1]) → 3
 //
-// 復習　問3、問7、問12、01章Q04問4
+// 復習 問3、問7、問12、01章Q04問4
 
 export function minValue() {}

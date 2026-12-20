@@ -4,7 +4,7 @@
 // res.json() の結果を unknown 型の変数に入れてから返してください。
 // getJson は async function で宣言してください。
 //
-// 復習　問2、問3、05章Q09問4、08章Q02問2
+// 復習 問2、問3、05章Q09問4、08章Q02問2
 
 export const API = "https://api.example.com";
 

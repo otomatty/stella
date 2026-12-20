@@ -8,8 +8,8 @@
 // 追加する関数も同じファイルから export します。
 // checkedPort(json: string): number
 // readPort で読み、数値が1〜65535の整数でなければ RangeError です。読み取り時の Error と区別してください。
-// 例　checkedPort(`{"port":1}`) → 1
+// 例 checkedPort(`{"port":1}`) → 1
 //
-// 復習　問5、問13、問14、03章Q01問15、04章Q01問5
+// 復習 問5、問13、問14、03章Q01問15、04章Q01問5
 
 export function readPort() {}

@@ -11,7 +11,7 @@
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // UserValue（keyof）。
 //
-// 復習　問1、問5、07章Q01問4
+// 復習 問1、問5、07章Q01問4
 
 export type User = { id: number; name: string; email: string; age: number };
 
