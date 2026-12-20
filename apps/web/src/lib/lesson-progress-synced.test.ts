@@ -10,7 +10,7 @@ import {
 
 const { upsert } = vi.hoisted(() => ({ upsert: vi.fn() }));
 vi.mock("./lesson-progress-api", () => ({
-  fetchProgressForUser: async () => ({}),
+  fetchProgressForUser: async () => ({ entries: {}, serverDecided: new Set<string>() }),
   upsertProgressBatch: upsert,
 }));
 
