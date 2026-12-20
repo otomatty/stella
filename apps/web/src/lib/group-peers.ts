@@ -101,3 +101,18 @@ export function peerStageBubble(stage: PeerStageSnapshot & { percentDayAgo?: num
 export function peerHiddenBubble(ahead: boolean): string {
   return ahead ? "先に進んでいます" : "まだ開いていないステージ";
 }
+
+/** 直近24時間の件数で見た目を変えるしきい値。50 / 100 / 150。 */
+export const RECENT_TIER_THRESHOLDS = [50, 100, 150] as const;
+
+/** 直近24時間の合計件数の段階。非公開と 0〜49 件は 0。 */
+export function recentTier(
+  recent: { lessons: number; problems: number; tasks: number } | null | undefined,
+): 0 | 1 | 2 | 3 {
+  if (!recent) return 0;
+  const total = recent.lessons + recent.problems + recent.tasks;
+  if (total >= RECENT_TIER_THRESHOLDS[2]) return 3;
+  if (total >= RECENT_TIER_THRESHOLDS[1]) return 2;
+  if (total >= RECENT_TIER_THRESHOLDS[0]) return 1;
+  return 0;
+}

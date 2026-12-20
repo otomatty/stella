@@ -18,6 +18,7 @@ import {
   peerNow,
   peerStageBubble,
   peerStageShortLabels,
+  recentTier,
   stripSharedTitlePrefix,
   type PeerNow,
 } from "@/lib/group-peers";
@@ -382,18 +383,25 @@ function PeerBands({ progress }: { progress: GroupPeerProgress }) {
                   };
                 });
                 const now = peerNow(snapshots, member.ahead, hasHiddenStages);
+                const tier = showsRecent ? recentTier(member.recent) : 0;
                 return (
                   <li
                     key={JSON.stringify([member.name, occurrence])}
                     className={cn(
                       "rounded-xl border border-border",
                       member.isMe ? "bg-brand-soft" : "bg-card",
+                      tier === 2 && "border-recent",
+                      tier === 3 && "peer-recent-card-glow relative isolate",
                     )}
                   >
+                    {tier === 3 ? (
+                      <span className="peer-recent-card-glow-ring" aria-hidden="true" />
+                    ) : null}
                     <div
                       className={cn(
                         "grid grid-cols-1 items-center gap-2 px-3 py-2 sm:gap-3 sm:py-3",
                         gridColumns,
+                        tier === 3 && "relative",
                       )}
                     >
                       <div className="flex min-w-0 items-center justify-between gap-2 max-sm:sticky max-sm:left-[17px] max-sm:max-w-[calc(100cqw-26px)] sm:justify-start">
@@ -459,12 +467,19 @@ function RecentCount({ recent }: { recent: GroupPeerProgress["members"][number][
   ]
     .filter(Boolean)
     .join("・");
+  const tier = recentTier(recent);
   return (
     <span
       role="img"
       aria-label={`直近24時間に ${total} 件 (${breakdown})`}
       title={breakdown}
-      className="shrink-0 whitespace-nowrap font-bold text-recent tabular-nums"
+      className={cn(
+        "shrink-0 whitespace-nowrap font-bold tabular-nums",
+        tier === 0 && "text-recent",
+        tier === 1 && "peer-recent-badge peer-recent-badge-outline",
+        tier === 2 && "peer-recent-badge peer-recent-badge-fill",
+        tier === 3 && "peer-recent-badge peer-recent-badge-gold",
+      )}
     >
       +{total} <span className="text-[10px] font-medium">件</span>
     </span>
