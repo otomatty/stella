@@ -23,8 +23,8 @@ const retiredStageKeys = new Set(
 
 /**
  * 課題と問題の手がかり。教材に書いた `task_refs` に加え、問題レッスンの直前にある
- * 動画・スライドを自動の手がかりにする。自動の手がかりは `task_problem_steps` を読まず、
- * ステージのレッスン順から求める。
+ * 動画・スライドを自動の手がかりにする。自動の手がかりはステージのレッスン順から求める
+ * (問題とレッスンの対応は `lessons.problem_task_id` / `problem_id`)。
  */
 export async function loadTaskRefs(
   db: Db,
