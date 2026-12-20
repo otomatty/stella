@@ -1,0 +1,17 @@
+{
+  "base": {
+    "example": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders VALUES\n  (101, 1, 3000, '支払済み'),\n  (102, 1, 3000, '支払済み'),\n  (103, 2, 4500, '支払済み'),\n  (104, 3, 8000, 'キャンセル'),\n  (105, 2, 2800, '支払済み');",
+    "other": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders VALUES\n  (219, 8, 2999, '支払済み'),\n  (267, 9, 3000, 'キャンセル'),\n  (215, 8, 3001, '支払済み'),\n  (205, 5, 3000, '支払済み'),\n  (218, 5, 3000, '支払済み'),\n  (208, 9, 5000, '支払済み'),\n  (207, 9, 4999, '支払済み'),\n  (230, 8, 7000, '未払い'),\n  (250, 5, 0, '支払済み');",
+    "empty": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);"
+  },
+  "items": {
+    "example": "CREATE TABLE items (code text NOT NULL, name text NOT NULL, category text NOT NULL, price integer NOT NULL, stock integer, note text);\nINSERT INTO items VALUES\n  ('001', '青い鉛筆', '文具', 100, 8, NULL),\n  ('002', '赤いノート', '文具', 200, 0, ''),\n  ('010', '青い鳥', '書籍', 800, 3, '新着'),\n  ('011', '絵で学ぶ青', '書籍', 500, 0, NULL),\n  ('105', '青いカップ', '食器', 800, 5, '限定'),\n  ('201', 'ペン立て', '雑貨', 300, NULL, '');",
+    "other": "CREATE TABLE items (code text NOT NULL, name text NOT NULL, category text NOT NULL, price integer NOT NULL, stock integer, note text);\nINSERT INTO items VALUES\n  ('010', '青', '文具', 500, NULL, NULL),\n  ('013', '海の青い鳥', '書籍', 501, 1, ''),\n  ('001', '青いペン', '文具', 99, 0, '完売'),\n  ('111', '青い花', '雑貨', 200, 6, '花'),\n  ('102', '青い海', '書籍', 1000, 4, NULL),\n  ('028', '青いペン', '文具', 100, 4, ''),\n  ('201', '赤い箱', '文具', 199, 2, '限定'),\n  ('411', '青い図鑑', '書籍', 999, 0, '');",
+    "empty": "CREATE TABLE items (code text NOT NULL, name text NOT NULL, category text NOT NULL, price integer NOT NULL, stock integer, note text);"
+  },
+  "readings": {
+    "example": "CREATE TABLE readings (reading_id integer NOT NULL, level integer NOT NULL, zone text NOT NULL);\nINSERT INTO readings VALUES\n  (5, 12, '北'),\n  (2, 45, '北'),\n  (7, 45, '北'),\n  (1, 60, '西'),\n  (3, 30, '北');",
+    "other": "CREATE TABLE readings (reading_id integer NOT NULL, level integer NOT NULL, zone text NOT NULL);\nINSERT INTO readings VALUES\n  (19, 30, '北'),\n  (11, 40, '北'),\n  (9, 30, '北'),\n  (15, 90, '西'),\n  (1, 45, '北'),\n  (3, 30, '北');",
+    "empty": "CREATE TABLE readings (reading_id integer NOT NULL, level integer NOT NULL, zone text NOT NULL);"
+  }
+}

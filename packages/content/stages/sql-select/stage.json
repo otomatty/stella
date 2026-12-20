@@ -1,0 +1,24 @@
+{
+  "format": 2,
+  "title": "01 SQL超入門",
+  "category": "SQL実践",
+  "color": "green",
+  "description": "5件の受注票を手がかりに、表の読み方から始めます。VS CodeでSQLを書き、依頼された列だけを正しい順に取り出して、元の表と照らし合わせます。",
+  "header": "SQL超入門",
+  "tenantId": "ses",
+  "audience": "granted",
+  "prerequisites": ["dev-env-basics"],
+  "parent": "dev-env-basics",
+  "plannedHours": 10.5,
+  "environment": "db-02",
+  "canDo": "依頼に合う表と列を選んでSQLを書き、件数や値の誤りを見つけて直せる",
+  "theme": "SQLで仕事のデータを扱う",
+  "modules": {
+    "u01-first-query": "表から1件を読み取る",
+    "u02-from": "読む表を選ぶ",
+    "u03-columns": "必要な列を順に並べる",
+    "u04-values": "番号、金額、日付を読み分ける",
+    "u05-repair": "エラーと結果の違いを直す",
+    "u06-receipt": "受注票を仕上げる"
+  }
+}

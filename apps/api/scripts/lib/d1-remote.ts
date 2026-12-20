@@ -20,15 +20,15 @@ const MAX_ATTEMPTS = 3;
 
 export function splitSqlStatements(sql: string): string[] {
   const statements: string[] = [];
-  let current = "";
+  // 画像を含む教材は長い。1文字ずつ連結せず、文の終端で元のSQLを切り出す。
+  let start = 0;
   let inString = false;
   for (let i = 0; i < sql.length; i++) {
     const ch = sql[i];
     if (ch === undefined) break;
-    current += ch;
     if (inString) {
       if (ch === "'" && sql[i + 1] === "'") {
-        current += sql[++i];
+        i++;
         continue;
       }
       if (ch === "'") inString = false;
@@ -39,12 +39,12 @@ export function splitSqlStatements(sql: string): string[] {
       continue;
     }
     if (ch === ";") {
-      const trimmed = current.trim();
+      const trimmed = sql.slice(start, i + 1).trim();
       if (trimmed.length > 0) statements.push(trimmed);
-      current = "";
+      start = i + 1;
     }
   }
-  const tail = current.trim();
+  const tail = sql.slice(start).trim();
   if (tail.length > 0) statements.push(tail);
   return statements;
 }

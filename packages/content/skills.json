@@ -526,5 +526,277 @@
   {
     "id": "dom-form-repair",
     "title": "フォームの不具合を見つけて直す"
+  },
+  {
+    "id": "sql-table",
+    "title": "表の1行、1列、値の関係を読む"
+  },
+  {
+    "id": "sql-run",
+    "title": "SQLを実行し、元の表と結果を見比べる"
+  },
+  {
+    "id": "sql-from",
+    "title": "依頼に合う表をFROMで指定する"
+  },
+  {
+    "id": "sql-compare",
+    "title": "同じ列名を持つ表を1行の意味で見分ける"
+  },
+  {
+    "id": "sql-select-list",
+    "title": "必要な列だけをSELECTで取り出す"
+  },
+  {
+    "id": "sql-columns",
+    "title": "出力する列の順序と件数を確かめる"
+  },
+  {
+    "id": "sql-values",
+    "title": "数値、文字列、日付を区別して元の値を保つ"
+  },
+  {
+    "id": "sql-identity",
+    "title": "番号を使って同じ値の別の記録を区別する"
+  },
+  {
+    "id": "sql-repair",
+    "title": "SQLの表名、列名、区切りの誤りを直す"
+  },
+  {
+    "id": "sql-verify",
+    "title": "正しく実行できたSQLの結果も依頼と照合する"
+  },
+  {
+    "id": "sql-delivery",
+    "title": "業務依頼を読み、元の表から指定された一覧を作る"
+  },
+  {
+    "id": "sql-filter-match",
+    "title": "注文ごとの状態を読み、条件に使った列を相手に渡す列から外せる"
+  },
+  {
+    "id": "sql-filter-boundary",
+    "title": "以上・以下と、境界を含まない比較を使い分けられる"
+  },
+  {
+    "id": "sql-filter-range",
+    "title": "上下限と状態のすべてを満たす記録に絞れる"
+  },
+  {
+    "id": "sql-filter-choices",
+    "title": "候補をまとめて共通条件を適用し、除外の範囲も説明できる"
+  },
+  {
+    "id": "sql-filter-patterns",
+    "title": "候補の一覧と名前の一部分を使って行を選べる"
+  },
+  {
+    "id": "sql-filter-nulls",
+    "title": "未確認の値、0、空文字を区別して抽出できる"
+  },
+  {
+    "id": "sql-filter-target",
+    "title": "依頼から出力列と対象条件を分け、同額注文を落とさず一覧を渡せる"
+  },
+  {
+    "id": "sql-lists-sort",
+    "title": "同じ金額が並んでも順序を決め、必要な列だけを返せる"
+  },
+  {
+    "id": "sql-lists-limit",
+    "title": "同順位が境目にあっても指定件数だけを安定して取り出せる"
+  },
+  {
+    "id": "sql-lists-distinct",
+    "title": "注文と注文者を区別し、出力する列の組で重複を判定できる"
+  },
+  {
+    "id": "sql-lists-calculate",
+    "title": "元の金額を保ちながら請求額を追加し、割り算の型と丸めを指定できる"
+  },
+  {
+    "id": "sql-lists-display",
+    "title": "未確認、0件、在庫ありを判別し、依頼ごとの表示に変えられる"
+  },
+  {
+    "id": "sql-lists-period",
+    "title": "日本時間で日付の境界を決め、支払日時で月内の全件を抽出できる"
+  },
+  {
+    "id": "sql-lists-delivery",
+    "title": "対象期間と金額条件を保ち、同額時の順序を決めて全件を渡せる"
+  },
+  {
+    "id": "sql-aggregate-count",
+    "title": "対象に残った行数と入力済みの件数をそれぞれ数えられる"
+  },
+  {
+    "id": "sql-aggregate-people",
+    "title": "同じ人の複数取引と同姓同名の別人を区別して人数を求められる"
+  },
+  {
+    "id": "sql-aggregate-amounts",
+    "title": "合計、平均、最小、最大を出し、0件と未入力を区別できる"
+  },
+  {
+    "id": "sql-aggregate-groups",
+    "title": "結果の1行が表すものを決め、グループ別の合計と全体を照合できる"
+  },
+  {
+    "id": "sql-aggregate-having",
+    "title": "取引1件への条件と合計への条件を正しい位置に書き分けられる"
+  },
+  {
+    "id": "sql-aggregate-rates",
+    "title": "分母と分子を同じ対象から作り、分母が0なら割合を未定にできる"
+  },
+  {
+    "id": "sql-aggregate-report",
+    "title": "月次一覧から件数、人数、金額を別々に検算し、条件変更に対応できる"
+  },
+  {
+    "id": "sql-join-keys",
+    "title": "1行の意味と番号の役割から、表を結ぶと何行になるか予想できる"
+  },
+  {
+    "id": "sql-join-inner",
+    "title": "対応する番号を指定し、所属を明示した列だけを返せる"
+  },
+  {
+    "id": "sql-join-left",
+    "title": "記録がない人を残し、0件と0円を正しく報告できる"
+  },
+  {
+    "id": "sql-join-placement",
+    "title": "顧客を残す条件と対応する注文の条件を分けて一覧を作れる"
+  },
+  {
+    "id": "sql-join-lines",
+    "title": "注文と商品の間にある明細から、商品ごとの点数と当時の金額を求められる"
+  },
+  {
+    "id": "sql-join-double",
+    "title": "結合前後の行を比べ、注文数、明細行数、点数を分けて検算できる"
+  },
+  {
+    "id": "sql-join-customers",
+    "title": "対象のない顧客も含めた帳票を作り、注文ごとの条件と顧客ごとの条件を切り替えられる"
+  },
+  {
+    "id": "sql-audit-scope",
+    "title": "集計の単位、基準日、含める費用、除外条件、渡す列を決めて抽出できる"
+  },
+  {
+    "id": "sql-audit-trace",
+    "title": "行の絞り込みと結合を順に確かめ、最初に数が変わった場所を示せる"
+  },
+  {
+    "id": "sql-audit-subquery",
+    "title": "平均との比較、関連記録の有無を使って対象を絞り込める"
+  },
+  {
+    "id": "sql-audit-cte",
+    "title": "明細を先にまとめ、送料を1回ずつ加えて請求額を出せる"
+  },
+  {
+    "id": "sql-audit-compare",
+    "title": "一覧を縦につなぎ、片側の不足と重複回数の差を区別できる"
+  },
+  {
+    "id": "sql-audit-difference",
+    "title": "過大な集計の原因を注文ごとに特定し、件数と金額を別経路で確かめられる"
+  },
+  {
+    "id": "sql-analysis-months",
+    "title": "支払時点を日本時間の月にまとめ、年をまたぐ期間も区別できる"
+  },
+  {
+    "id": "sql-analysis-empty",
+    "title": "集計に現れない月を月一覧から補い、0件と0円を正しく示せる"
+  },
+  {
+    "id": "sql-analysis-rank",
+    "title": "同点の扱いに合わせ、グループ別に連番、順位、飛ばさない順位を使い分けられる"
+  },
+  {
+    "id": "sql-analysis-previous",
+    "title": "月を補った結果から前月差と期間内の累計を出し、先頭の月を扱える"
+  },
+  {
+    "id": "sql-analysis-monthly",
+    "title": "期間、0件、前月差、順位の条件を組み合わせ、月報を検算できる"
+  },
+  {
+    "id": "sql-changes-precheck",
+    "title": "変更先、承認された番号、現在の状態、予定件数を照合し、変更を見送る理由を説明できる"
+  },
+  {
+    "id": "sql-changes-trial",
+    "title": "練習表に1行を登録して読み直し、取り消しと確定の違いを確認できる"
+  },
+  {
+    "id": "sql-changes-update",
+    "title": "元の状態を条件に1件を更新し、実際の変更行と再実行時の0件を確認できる"
+  },
+  {
+    "id": "sql-changes-delete",
+    "title": "履歴を残す取消と、廃棄が認められた仮登録の削除を区別できる"
+  },
+  {
+    "id": "sql-changes-atomic",
+    "title": "変更したときだけ履歴を作り、途中で失敗しても一方だけが残らない処理を書ける"
+  },
+  {
+    "id": "sql-changes-impact",
+    "title": "訂正と履歴を確定し、顧客別、月別、前月差への影響を検算できる"
+  },
+  {
+    "id": "sql-design-model",
+    "title": "業務のまとまりと関係を図で読み、注文ごと、商品ごと、明細ごとに持つ値を選べる"
+  },
+  {
+    "id": "sql-design-create",
+    "title": "記録する値の意味に応じて型と主キーを選び、列を定義できる"
+  },
+  {
+    "id": "sql-design-constraints",
+    "title": "参照、重複、必須、範囲の制約を組み合わせ、正しい登録を妨げず不正な登録を拒める"
+  },
+  {
+    "id": "sql-design-migration",
+    "title": "既存行を残して列を追加し、初期値、以後の既定値、失敗時の復旧を確認できる"
+  },
+  {
+    "id": "sql-design-view",
+    "title": "依頼された列と行に絞ったビューを作り、元の変更が反映されるか確かめられる"
+  },
+  {
+    "id": "sql-design-index",
+    "title": "検索条件と並び順に合う索引を作り、実行計画と結果の違いを説明できる"
+  },
+  {
+    "id": "sql-design-history",
+    "title": "価格改定後も過去の明細と月報を再現し、欠落と重複を検出できる"
+  },
+  {
+    "id": "sql-practice-roster",
+    "title": "研修の開催日と予約状態を確認し、受付で使える順番に必要な列だけを渡せる"
+  },
+  {
+    "id": "sql-practice-seats",
+    "title": "有効な予約で残りの席を求め、最後の出欠を使った会場別の参加率を算出できる"
+  },
+  {
+    "id": "sql-practice-attendance",
+    "title": "訂正履歴を1件に絞り、延べ出席数、実人数、前月差を区別して報告できる"
+  },
+  {
+    "id": "sql-practice-rebook",
+    "title": "同一の予約番号で再予約し、履歴、残席、受付区分の移行を確認できる"
+  },
+  {
+    "id": "sql-practice-handover",
+    "title": "新しい条件で帳票を作り直し、別業務でも対象期間、最新状態、0件を説明できる"
   }
 ]

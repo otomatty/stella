@@ -1,0 +1,8 @@
+{
+  "plannedHours": 1.5,
+  "skills": {
+    "uses": ["stella-task-loop"],
+    "assesses": ["sql-table", "sql-run"]
+  },
+  "reuses": []
+}

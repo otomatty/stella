@@ -86,9 +86,20 @@ const markdownComponents: Components = {
   ),
 };
 
+// 日時・列名の多い入力表でも、本文や図ごと画面の外へ押し出さない。
+// 固定サイズで測るスライドは従来の markdownComponents を使う。
+const lessonComponents: Components = {
+  ...markdownComponents,
+  table: ({ children }) => (
+    <div className="min-w-0 max-w-full overflow-x-auto">
+      <table className="[&_th]:whitespace-nowrap">{children}</table>
+    </div>
+  ),
+};
+
 function MarkdownBody({ children }: { children: string }) {
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={lessonComponents}>
       {children}
     </ReactMarkdown>
   );

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-select/u06-receipt@2",
+  "contentHash": "ada82d6803a83a9038ee7c606e9c2a0ddaddd65c7121bd21daceb7910d5e8d9b",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-delivery/t1-brief/slides.md",
+      "sourceRefs": ["SRC-pg18-table", "SRC-pg18-from"],
+      "usedFor": "「依頼を表に対応させる」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-delivery/t2-deliver/slides.md",
+      "sourceRefs": ["SRC-pg18-columns", "SRC-pg18-types"],
+      "usedFor": "「相手の使う形に合わせる」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-delivery/t3-check/slides.md",
+      "sourceRefs": ["SRC-pg18-query", "SRC-pg18-columns"],
+      "usedFor": "「一覧を渡す前に検算する」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-delivery/knowledge.md",
+      "sourceRefs": [
+        "SRC-pg18-table",
+        "SRC-pg18-from",
+        "SRC-pg18-columns",
+        "SRC-pg18-types",
+        "SRC-pg18-query"
+      ],
+      "usedFor": "「受注票を仕上げる」の知識問題で扱う表の性質と正答の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/deliver-receipt/README.md",
+      "sourceRefs": [
+        "SRC-pg18-table",
+        "SRC-pg18-from",
+        "SRC-pg18-columns",
+        "SRC-pg18-types",
+        "SRC-pg18-query"
+      ],
+      "usedFor": "「依頼文から受注票を作り、元の表と照合する」の出力と判定の根拠。実技の依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

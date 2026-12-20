@@ -43,6 +43,12 @@ describe("splitSqlStatements", () => {
     const sql = "insert into t values ('it''s; fine');\nselect 1;\n";
     expect(splitSqlStatements(sql)).toEqual(["insert into t values ('it''s; fine');", "select 1;"]);
   });
+
+  it("大きい教材の引用符、改行、末尾のセミコロンのない文を保つ", () => {
+    const first = `insert into t values ('図;''\n${"ABC+".repeat(20_000)}');`;
+    const last = "select '金額;注文''番号'";
+    expect(splitSqlStatements(`  ${first}\r\n ${last}\n`)).toEqual([first, last]);
+  });
 });
 
 describe("chunkStatements", () => {

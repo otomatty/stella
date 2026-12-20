@@ -1,0 +1,17 @@
+{
+  "drafts": {
+    "example": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));\nINSERT INTO drafts VALUES\n  (8, '008', '確定'),\n  (7, '007', '仮'),\n  (9, '014', '仮');",
+    "other": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));\nINSERT INTO drafts VALUES\n  (11, '011', '仮'),\n  (7, '072', '保留'),\n  (8, '008', '仮'),\n  (39, '007', '確定');",
+    "empty": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));"
+  },
+  "stockroom": {
+    "example": "CREATE TABLE stockroom (slot_id integer NOT NULL, code text NOT NULL, qty integer NOT NULL, PRIMARY KEY (slot_id), CHECK(qty >= 0));\nINSERT INTO stockroom VALUES\n  (1, '005', 0),\n  (2, '011', 5);",
+    "other": "CREATE TABLE stockroom (slot_id integer NOT NULL, code text NOT NULL, qty integer NOT NULL, PRIMARY KEY (slot_id), CHECK(qty >= 0));\nINSERT INTO stockroom VALUES\n  (4, '002', 9),\n  (2, '004', 1),\n  (1, '003', 10);",
+    "empty": "CREATE TABLE stockroom (slot_id integer NOT NULL, code text NOT NULL, qty integer NOT NULL, PRIMARY KEY (slot_id), CHECK(qty >= 0));"
+  },
+  "tags": {
+    "example": "CREATE TABLE tags (tag_id integer NOT NULL, code text NOT NULL, bin text NOT NULL, PRIMARY KEY(tag_id));\nINSERT INTO tags VALUES\n  (1, '001', '西'),\n  (2, '002', '東');",
+    "other": "CREATE TABLE tags (tag_id integer NOT NULL, code text NOT NULL, bin text NOT NULL, PRIMARY KEY(tag_id));\nINSERT INTO tags VALUES\n  (7, '007', '北'),\n  (6, '006', '北');",
+    "empty": "CREATE TABLE tags (tag_id integer NOT NULL, code text NOT NULL, bin text NOT NULL, PRIMARY KEY(tag_id));"
+  }
+}

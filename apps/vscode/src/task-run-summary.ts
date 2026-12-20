@@ -4,9 +4,20 @@ import {
   type TestCaseResult,
 } from "@stella/shared/tasks/run-result";
 import { escapeHtml } from "./markdown-html.js";
+import type { SqlPreview } from "./runner/parsers.js";
 import { expectedActual } from "./task-test-message.js";
 
 export { shortStepLabel } from "./task-check-progress.js";
+
+export function sqlPreviewHtml(preview?: SqlPreview): string {
+  if (!preview) return "";
+  const { columns, rows } = preview;
+  const heading = columns.map((name) => `<th scope="col">${escapeHtml(name)}</th>`).join("");
+  const body = rows
+    .map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`)
+    .join("");
+  return `<div class="sql-preview"><table><caption>例の表での検索結果（${rows.length}行・${columns.length}列）</caption><thead><tr>${heading}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
 
 export interface TestCounts {
   passed: number;
@@ -87,6 +98,14 @@ export function renderFailedTest(test: TestCaseResult, fileLink?: string): strin
 }
 
 export const RUN_SUMMARY_CSS = `
+    .sql-preview { overflow: auto; margin: 0.75rem 0; max-height: 22rem; }
+    .sql-preview table { margin: 0; border-collapse: collapse; }
+    .sql-preview caption { text-align: left; font-weight: 600; white-space: nowrap; padding-bottom: 0.3rem; }
+    .sql-preview th, .sql-preview td {
+      text-align: left; font-family: var(--vscode-editor-font-family); white-space: pre;
+      border: 1px solid var(--vscode-panel-border); padding: 0.25rem 0.5rem;
+    }
+    .sql-preview th { background-color: var(--vscode-textCodeBlock-background); }
     .tests-line { display: flex; align-items: center; gap: 0.6rem; font-variant-numeric: tabular-nums; }
     .tbar { display: inline-flex; gap: 3px; flex: 1; max-width: 220px; }
     .tbar i { flex: 1; height: 8px; border-radius: 2px; background: var(--vscode-panel-border); }

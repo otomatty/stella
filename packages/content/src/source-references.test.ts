@@ -21,6 +21,7 @@ import { buildContentManifest } from "./manifest.js";
 import { parsePublicSourceReferences } from "../../shared/src/tasks/source-reference.js";
 import {
   parseUnitReferences,
+  publicContentFiles,
   publicReferences,
   readSourceRefs,
   readSourceRegistry,
@@ -461,6 +462,9 @@ describe("参照元の公開ゲートと表示", () => {
       mkdirSync(join(topic, "assets"));
       writeFileSync(join(topic, "slides.pptx"), "pptx");
       writeFileSync(join(topic, "assets/figure.diagram.png"), "png");
+      expect(publicContentFiles(unit)).not.toContain(
+        "l1-save-and-preview/t1-saved-html/assets/figure.diagram.png",
+      );
       writeFileSync(join(unit, ".DS_Store"), "junk");
       mkdirSync(join(unit, `${task}/starter/node_modules/pkg`), { recursive: true });
       writeFileSync(join(unit, `${task}/starter/node_modules/pkg/index.js`), "x");

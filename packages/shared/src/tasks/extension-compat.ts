@@ -31,6 +31,7 @@ export function requiredExtensionVersion(manifest: TaskManifest): string {
       .map(([, version]) => version),
   ];
   if (manifest.problems.some((problem) => problem.folder)) versions.push("0.18.0");
+  if (manifest.problems.some((problem) => problem.figures)) versions.push("0.23.0");
   if (
     manifest.runner === "e2e" ||
     manifest.runner === "next-app" ||

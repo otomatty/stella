@@ -1,0 +1,154 @@
+{
+  "id": "sql-join/u04-placement/placement",
+  "title": "条件を置く場所を選ぶ",
+  "kind": "connection",
+  "pattern": "sql-work-5-placement",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-aggregate-report",
+      "sql-join-left",
+      "sql-aggregate-groups",
+      "sql-lists-sort"
+    ],
+    "assesses": [
+      "sql-join-placement",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-from",
+    "SRC-pg18-logical",
+    "SRC-pg18-comparison",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-order",
+    "SRC-pg18-aggs",
+    "SRC-pg18-group",
+    "SRC-pg18-dates",
+    "SRC-pg18-cond"
+  ],
+  "estimatedMinutes": 90,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　全件の基準を戻す",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u03-left-left-q04",
+        "sql-select:2-1-2",
+        "3-1-2",
+        "sql-aggregate:4-1-1",
+        "sql-aggregate:7-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "該当なしの番号を読む",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u03-left-left-q02",
+        "sql-select:6-1-3",
+        "3-1-2",
+        "sql-lists:1-1-2"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "支払いがない人も0件にする",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u04-placement-placement-q01",
+        "problem-u04-placement-placement-q02",
+        "sql-select:6-1-3",
+        "3-1-2",
+        "sql-aggregate:4-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "修正　条件の置き場所",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-placement-placement-q03",
+        "sql-select:5-1-4",
+        "3-1-2",
+        "sql-aggregate:4-1-1",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "案内範囲だけを絞る",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-placement-placement-q03",
+        "sql-select:6-1-3",
+        "3-1-2",
+        "sql-aggregate:4-1-1",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　4月出発の件数",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-placement-placement-q05",
+        "sql-lists:problem-u06-period-period-q04",
+        "sql-select:6-1-3",
+        "3-1-2",
+        "sql-aggregate:4-1-1",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　活動中の部に案内する",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-placement-placement-q05",
+        "sql-select:3-1-2",
+        "3-1-2",
+        "sql-aggregate:4-1-1",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-join/u06-double@2",
+  "contentHash": "e32822d42154602e5b0c9859ed690c8e16d15e32eb761357a87359cd0b787c46",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-double/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-order"],
+      "usedFor": "「どの番号が増えたかをたどる」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-double/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-cast", "SRC-pg18-from"],
+      "usedFor": "「同じ表から三つの数を出す」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-double/knowledge.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-order", "SRC-pg18-aggs", "SRC-pg18-cast"],
+      "usedFor": "「二重計上を見つける」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/double/README.md",
+      "sourceRefs": [
+        "SRC-pg18-from",
+        "SRC-pg18-order",
+        "SRC-pg18-aggs",
+        "SRC-pg18-cast",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-group",
+        "SRC-pg18-comparison",
+        "SRC-pg18-dates",
+        "SRC-pg18-cond"
+      ],
+      "usedFor": "「二重計上を見つける」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

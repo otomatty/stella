@@ -52,6 +52,8 @@ export async function loadTaskRefs(
       lessonId: lessons.id,
       title: lessons.title,
       lessonType: lessons.type,
+      problemTaskId: lessons.problemTaskId,
+      unitTitle: refSections.title,
       stageId: stages.id,
       stageTitle: stages.title,
       stageSlug: stages.slug,
@@ -122,10 +124,11 @@ export async function loadTaskRefs(
     push(row.taskId, row.problemId, {
       lessonId: row.lessonId,
       stageId: row.stageId,
-      title: row.title,
-      lessonType: row.lessonType,
+      title: row.problemTaskId && row.unitTitle ? `${row.unitTitle}　${row.title}` : row.title,
+      lessonType: row.problemTaskId ? "problem" : row.lessonType,
       ...(sameStage ? {} : { stageTitle: row.stageTitle }),
-      completed: Boolean(row.completed),
+      // 復習リンクは問題の提出状況を表さない。lesson_progress は読み物と動画だけに使う。
+      completed: !row.problemTaskId && Boolean(row.completed),
       accessible: staff || sameStage || row.enrollmentId !== null,
     });
   }

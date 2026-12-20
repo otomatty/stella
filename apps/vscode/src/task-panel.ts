@@ -36,6 +36,7 @@ import {
   type TaskCheckView,
 } from "./task-check-progress-view.js";
 import { defaultOsForPlatform, escapeHtml } from "./markdown-html.js";
+import type { SqlPreview } from "./runner/parsers.js";
 import {
   buildTaskGuideHtml,
   GUIDE_COMMANDS,
@@ -48,6 +49,7 @@ import {
   remainingSteps,
   renderFailedTest,
   RUN_SUMMARY_CSS,
+  sqlPreviewHtml,
   shortStepLabel,
   STEP_MARKS,
   stepChips,
@@ -119,7 +121,9 @@ export type TaskPanelInput =
   | {
       kind: "result";
       manifest: TaskManifest;
-      result: RunResult /** 結果を残さない実行 (課題外の環境診断) */;
+      result: RunResult;
+      sqlPreview?: SqlPreview;
+      /** 結果を残さない実行 (課題外の環境診断) */
       standalone?: boolean;
       root?: string;
     }
@@ -276,7 +280,11 @@ function renderResult(input: Extract<TaskPanelInput, { kind: "result" }>): {
   const summaryLine = summaryLines[outcome];
   const action = input.standalone
     ? commandControl("もう一度確認する", "command:stella.diagnoseEnvironment", true)
-    : commandControl("提出する", `command:stella.submitTask${submissionArgs}`, true);
+    : commandControl(
+        input.sqlPreview && outcome !== "passed" ? "直して確認して提出" : "提出する",
+        `command:stella.submitTask${submissionArgs}`,
+        true,
+      );
   const links = [
     !input.standalone &&
     outcome !== "cancelled" &&
@@ -295,6 +303,7 @@ function renderResult(input: Extract<TaskPanelInput, { kind: "result" }>): {
     referencesHtml(manifest.references),
     `<div class="summary ${outcome}"><span class="summary-mark" aria-hidden="true">${STEP_MARKS[outcome === "cancelled" ? "skipped" : outcome]}</span><div class="summary-text"><p class="summary-title">${RUN_OUTCOME_LABELS[outcome]}</p>${summaryLine ? `<p class="summary-sub">${summaryLine}</p>` : ""}</div>${action}</div>`,
     stepChips(steps),
+    sqlPreviewHtml(input.sqlPreview),
     styleChecksHtml(manifest, result),
     ...repairs,
     passedSteps.length ? `<ul class="passed-steps">${passedSteps.join("\n")}</ul>` : "",
@@ -470,6 +479,28 @@ export function showTaskPanel(input: TaskPanelInput, options: { reveal?: boolean
   currentPanel.webview.html = html;
 }
 
+/** 左で次のSQLを開いたとき、右に提出済みの問題の「提出する」を残さない。 */
+export function closeSubmittedSqlResult(root: string, problemId: string): void {
+  const input = currentPanelInput;
+  if (
+    !currentPanel ||
+    input?.kind !== "result" ||
+    input.manifest.runner !== "db" ||
+    !sameTaskRoot(input.root, root) ||
+    input.result.problemId !== problemId
+  )
+    return;
+  const revealGuide =
+    currentPanel.visible &&
+    currentPanel.viewColumn === vscode.ViewColumn.Two &&
+    readmePanel?.viewColumn === vscode.ViewColumn.Two &&
+    sameTaskRoot(readmeRoot, root) &&
+    !compact &&
+    hasLeftEditor();
+  currentPanel.dispose();
+  if (revealGuide) readmePanel?.reveal(vscode.ViewColumn.Two, true);
+}
+
 /** 課題文は描き直さず、結果パネルは確認中でなければ作り直す。 */
 export function syncTaskPanelsBusy(busy: boolean): void {
   void readmePanel?.webview.postMessage({ type: "busy", busy });
@@ -574,7 +605,16 @@ function taskReadmePage(input: TaskReadmeInput, reportInitialLayout: boolean): s
       padding: 0.15rem 0 0.15rem 0.9rem;
       border-left: 3px solid var(--vscode-textBlockQuote-border);
     }
+    .markdown-table { max-width: 100%; overflow-x: auto; }
+    .problem-figure { margin: 1rem 0; max-width: 100%; }
+    .figure-scroll { max-height: 65vh; overflow: auto; background: white; border-radius: 6px; }
+    .figure-scroll img { display: block; width: auto; max-width: 100%; max-height: 22rem; margin: auto; }
+    .problem-figure.expanded img { max-width: clamp(42rem, 180%, 75rem); max-height: none; }
+    .problem-figure figcaption { margin-top: .5rem; line-height: 1.65; overflow-wrap: anywhere; }
+    .figure-zoom { font: inherit; color: var(--vscode-textLink-foreground); border: 1px solid currentColor; border-radius: 4px; padding: .12rem .6rem; margin: 0 .6rem .25rem 0; background: transparent; cursor: pointer; }
+    .figure-zoom:focus-visible { outline: 2px solid var(--vscode-focusBorder); outline-offset: 2px; }
     table { border-collapse: collapse; margin: 0.75rem 0; }
+    .markdown-table th { white-space: nowrap; }
     th, td {
       border: 1px solid var(--vscode-panel-border);
       padding: 0.35rem 0.6rem;
@@ -612,6 +652,12 @@ ${content}
   applyBusy(document.body.classList.contains("busy"));
   // 処理が始まる前からフォーカスされていたリンクの Enter も止める。
   document.addEventListener("click", (event) => {
+    const zoom = event.target.closest?.(".figure-zoom");
+    if (zoom) {
+      const expanded = zoom.closest("figure").classList.toggle("expanded");
+      zoom.setAttribute("aria-pressed", String(expanded));
+      zoom.textContent = expanded ? "元の大きさに戻す" : "図を拡大";
+    }
     if (document.body.classList.contains("busy") && event.target.closest?.(busySelector)) {
       event.preventDefault();
     }

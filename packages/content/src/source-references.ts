@@ -476,6 +476,8 @@ export function publicContentFiles(directory: string): string[] {
       const stat = lstatSync(path);
       if (stat.isSymbolicLink()) throw new Error(`参照先にシンボリックリンクは使えません: ${rel}`);
       if (stat.isDirectory()) walk(path, rel);
+      // PPTX 用に SVG から作る手元の画像。upload-materials と同じく配布対象から外す。
+      else if (entry.endsWith(".diagram.png")) continue;
       else if (
         ["slides.md", "steps.md", "practice.md", "knowledge.md", "README.md"].includes(entry) ||
         /\/assets\/[^/]+\.(svg|png|webp|jpg)$/.test(rel)

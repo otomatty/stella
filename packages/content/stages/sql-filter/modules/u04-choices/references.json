@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-filter/u04-choices@2",
+  "contentHash": "0c7f5efc175d7e233c576c5fa940ba4f15b1db33ce7611b1b752b50471a52027",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-choices/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-logical"],
+      "usedFor": "「二つの候補を選ぶ」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-choices/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-logical", "SRC-pg18-syntax"],
+      "usedFor": "「共通の条件をかける」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-choices/t3-check/slides.md",
+      "sourceRefs": ["SRC-pg18-logical"],
+      "usedFor": "「まとめて除く」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-choices/knowledge.md",
+      "sourceRefs": ["SRC-pg18-logical", "SRC-pg18-syntax"],
+      "usedFor": "「どちらかを満たす行を選ぶ」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/choices/README.md",
+      "sourceRefs": [
+        "SRC-pg18-logical",
+        "SRC-pg18-syntax",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-from",
+        "SRC-pg18-comparison"
+      ],
+      "usedFor": "「どちらかを満たす行を選ぶ」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

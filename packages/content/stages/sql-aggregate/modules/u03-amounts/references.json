@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-aggregate/u03-amounts@2",
+  "contentHash": "4306312fc7165d6fde30d5339b4e563f71c25a40f405ac2bbcb46e6c071bbb30",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-amounts/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-aggs"],
+      "usedFor": "「合計と両端を求める」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-amounts/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-numeric"],
+      "usedFor": "「平均の分母を確かめる」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-amounts/t3-check/slides.md",
+      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-cond"],
+      "usedFor": "「対象がない合計を表示する」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-amounts/knowledge.md",
+      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-numeric", "SRC-pg18-cond"],
+      "usedFor": "「金額をまとめる」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/amounts/README.md",
+      "sourceRefs": [
+        "SRC-pg18-aggs",
+        "SRC-pg18-numeric",
+        "SRC-pg18-cond",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-order",
+        "SRC-pg18-from",
+        "SRC-pg18-comparison",
+        "SRC-pg18-dates"
+      ],
+      "usedFor": "「金額をまとめる」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

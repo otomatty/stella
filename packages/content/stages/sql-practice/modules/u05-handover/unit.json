@@ -1,0 +1,34 @@
+{
+  "plannedHours": 5,
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-design-history",
+      "sql-practice-roster",
+      "sql-practice-seats",
+      "sql-practice-attendance",
+      "sql-practice-rebook",
+      "sql-lists-period",
+      "sql-lists-sort",
+      "sql-join-inner",
+      "sql-analysis-rank",
+      "sql-audit-cte",
+      "sql-filter-match"
+    ],
+    "assesses": [
+      "sql-practice-handover",
+      "sql-columns",
+      "sql-verify",
+      "sql-identity",
+      "sql-lists-period",
+      "sql-join-placement",
+      "sql-join-double",
+      "sql-analysis-rank",
+      "sql-design-view",
+      "sql-practice-seats"
+    ]
+  },
+  "reuses": []
+}

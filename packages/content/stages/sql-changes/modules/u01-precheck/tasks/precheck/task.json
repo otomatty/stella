@@ -1,0 +1,153 @@
+{
+  "id": "sql-changes/u01-precheck/precheck",
+  "title": "変更前に止まれるようにする",
+  "kind": "basic",
+  "pattern": "sql-work-8-precheck",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-analysis-monthly",
+      "sql-filter-match",
+      "sql-filter-range",
+      "sql-lists-sort",
+      "sql-aggregate-count"
+    ],
+    "assesses": [
+      "sql-changes-precheck",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-query",
+    "SRC-pg18-trans",
+    "SRC-pg18-logical",
+    "SRC-pg18-aggs",
+    "SRC-pg18-isolation",
+    "SRC-pg18-columns",
+    "SRC-pg18-order",
+    "SRC-pg18-from",
+    "SRC-pg18-comparison"
+  ],
+  "estimatedMinutes": 90,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　番号から変更候補を探す",
+      "folder": true,
+      "after": "1-1-1",
+      "refs": [
+        "sql-join:problem-u01-keys-keys-q05",
+        "sql-select:2-1-1",
+        "sql-filter:1-1-1",
+        "sql-analysis:5-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "状態も照合する",
+      "folder": true,
+      "after": "1-1-1",
+      "refs": [
+        "problem-u01-precheck-precheck-q01",
+        "sql-select:6-1-3",
+        "sql-filter:3-1-1",
+        "sql-filter:1-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "似た注文と見分ける",
+      "folder": true,
+      "after": "1-1-1",
+      "refs": [
+        "problem-u01-precheck-precheck-q02",
+        "sql-select:6-1-3",
+        "sql-lists:1-1-2",
+        "sql-filter:3-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "予定件数と比べる",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-precheck-precheck-q03",
+        "sql-aggregate:problem-u01-count-count-q03",
+        "sql-select:6-1-3",
+        "sql-aggregate:1-1-2",
+        "sql-filter:3-1-1",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "修正　条件が広すぎる検索",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-precheck-precheck-q03",
+        "sql-select:5-1-4",
+        "sql-filter:3-1-1",
+        "sql-filter:1-1-1",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　受付コードも一致するか",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-precheck-precheck-q05",
+        "sql-select:4-1-2",
+        "sql-filter:3-1-1",
+        "sql-filter:1-1-1",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　訂正対象のレシート",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-precheck-precheck-q04",
+        "sql-aggregate:problem-u01-count-count-q03",
+        "sql-select:4-1-3",
+        "sql-aggregate:1-1-2",
+        "sql-filter:3-1-1",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

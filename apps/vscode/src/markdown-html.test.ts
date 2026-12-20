@@ -103,6 +103,23 @@ describe("markdownToHtml", () => {
     expect(html).toContain("<strong>takeaway</strong>");
   });
 
+  it("SQLの入力表の名前を強調し、コードの中の文字をそのまま表示する", () => {
+    const html = markdownToHtml("**`orders`**　受注票。**`a < b` を確認**");
+    expect(html).toBe(
+      "<p><strong><code>orders</code></strong>　受注票。<strong><code>a &lt; b</code> を確認</strong></p>",
+    );
+  });
+
+  it("SQLの出力例の1列だけの表を、同じ値の行も残して表示する", () => {
+    const html = markdownToHtml("| amount |\n| --- |\n| 3000 |\n| 3000 |\n\n確認します。");
+    expect(html).toContain("<thead><tr><th>amount</th></tr></thead>");
+    expect(html).toContain("<tbody><tr><td>3000</td></tr><tr><td>3000</td></tr></tbody>");
+    expect(html).toContain("<p>確認します。</p>");
+    expect(markdownToHtml("項目\n---\n007")).not.toContain("<table>");
+    expect(markdownToHtml("| amount |")).toBe("<p>| amount |</p>");
+    expect(markdownToHtml("a | b")).toBe("<p>a | b</p>");
+  });
+
   it("renders a 2-column pipe table", () => {
     const html = markdownToHtml("| a | b |\n| --- | --- |\n| 1 | 2 |");
     expect(html).toContain("<table>");

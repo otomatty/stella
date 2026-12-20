@@ -400,6 +400,64 @@ if (process.argv.includes("--ignore-scripts")) process.exitCode = 1;`,
   });
 });
 
+describe("runTask (SQL の問題)", () => {
+  it("選んだ問題の answer.sql だけを提出対象にし、表は手元だけで表示する", async () => {
+    const preview = { columns: ["code"], rows: [["007"], ["007"]] };
+    const root = await makeTask({
+      "package.json": '{"name":"sql","private":true}',
+      "package-lock.json": "{}",
+      "npm-cli.cjs": FAKE_NPM,
+      "src/q01/answer.sql": "SELECT code FROM products;",
+      "src/q02/answer.sql": "-- まだ書いていない",
+      "tests/q01.test.ts": "// 配布されたテスト",
+      "node_modules/@electric-sql/pglite/package.json": "{}",
+      ...fakePackage(
+        "vitest",
+        "vitest",
+        `
+        const out = process.argv.find(a => a.startsWith("--outputFile=")).slice("--outputFile=".length);
+        if (!process.argv.some(arg => arg.endsWith("q01.test.ts"))) process.exit(1);
+        require("node:fs").writeFileSync(out, JSON.stringify({
+          success: true,
+          testResults: [{ name: process.cwd() + "/tests/q01.test.ts", assertionResults: [
+            { title: "表の確認", status: "passed", meta: { stellaSql: ${JSON.stringify(preview)} } }
+          ] }]
+        }));
+      `,
+      ),
+    });
+    try {
+      const onSqlPreview = vi.fn();
+      const result = await runTask({
+        root,
+        problem: "q01",
+        manifestSha256: "",
+        manifest: manifest({
+          runner: "db",
+          checks: { lint: false, format: false },
+          submit: { files: ["src/*/answer.sql"] },
+          problems: [
+            { id: "q01", title: "商品", folder: true },
+            { id: "q02", title: "発送", folder: true },
+          ],
+        }),
+        toolchain: {
+          node: NODE,
+          npm: { file: NODE, prefixArgs: [path.join(root, "npm-cli.cjs")] },
+        },
+        onSqlPreview,
+      });
+      expect(result.outcome).toBe("passed");
+      expect(result.files.map(({ path }) => path)).toEqual(["src/q01/answer.sql"]);
+      expect(onSqlPreview).toHaveBeenCalledWith(preview);
+      expect(JSON.stringify(result)).not.toContain('"007"');
+      expect(result).not.toHaveProperty("sqlPreview");
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("runTask (ブラウザー操作の問題)", () => {
   it.each(["e2e", "next-app"] as const)("%s は選んだ問題のテストに絞る", async (runner) => {
     const testFile = "tests/q01-demo.spec.js";

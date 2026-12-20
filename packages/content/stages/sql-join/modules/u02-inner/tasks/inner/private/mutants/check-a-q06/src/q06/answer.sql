@@ -1,0 +1,5 @@
+SELECT t.trip_id, f.name, t.allowance
+FROM trips t
+  JOIN offices f
+    ON t.office_id = f.office_id
+ORDER BY t.start_on, t.trip_id;

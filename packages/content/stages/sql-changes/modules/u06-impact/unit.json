@@ -1,0 +1,35 @@
+{
+  "plannedHours": 4,
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-analysis-monthly",
+      "sql-changes-precheck",
+      "sql-changes-trial",
+      "sql-changes-update",
+      "sql-changes-delete",
+      "sql-changes-atomic",
+      "sql-lists-period",
+      "sql-lists-sort",
+      "sql-aggregate-people",
+      "sql-aggregate-count",
+      "sql-join-left",
+      "sql-aggregate-groups",
+      "sql-join-inner",
+      "sql-analysis-previous",
+      "sql-analysis-months"
+    ],
+    "assesses": [
+      "sql-changes-impact",
+      "sql-columns",
+      "sql-verify",
+      "sql-identity",
+      "sql-changes-atomic",
+      "sql-join-customers",
+      "sql-analysis-previous"
+    ]
+  },
+  "reuses": []
+}

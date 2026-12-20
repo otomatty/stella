@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-select/u03-columns@2",
+  "contentHash": "68c66bf702048e7e70c685e568d95c6ab9d8597efe4fc6cb0e246bf6429a6083",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-select/t1-lists/slides.md",
+      "sourceRefs": ["SRC-pg18-columns", "SRC-pg18-syntax"],
+      "usedFor": "「複数の列を返す」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-select/t2-order/slides.md",
+      "sourceRefs": ["SRC-pg18-columns", "SRC-pg18-query"],
+      "usedFor": "「左からの順を決める」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-select/t3-scope/slides.md",
+      "sourceRefs": ["SRC-pg18-columns", "SRC-pg18-query"],
+      "usedFor": "「渡してよい列に絞る」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-select/knowledge.md",
+      "sourceRefs": ["SRC-pg18-columns", "SRC-pg18-syntax", "SRC-pg18-query"],
+      "usedFor": "「必要な列を順に並べる」の知識問題で扱う表の性質と正答の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/choose-columns/README.md",
+      "sourceRefs": ["SRC-pg18-columns", "SRC-pg18-syntax", "SRC-pg18-query"],
+      "usedFor": "「受け取る人に必要な列だけを返す」の出力と判定の根拠。実技の依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

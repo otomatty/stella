@@ -7,6 +7,7 @@ import {
   type TaskProblem,
 } from "@stella/shared/tasks/problems";
 import { isRunnerId, type RunnerId } from "@stella/shared/tasks/runners";
+import { readProblemFigures } from "@stella/shared/tasks/problem-figures";
 import { parsePublicTaskBundle, type TaskBundle } from "@stella/shared/tasks/catalog";
 import { CI_PROBLEM_LABELS } from "@stella/shared/tasks/ci-run";
 import { readProblemChecks } from "@stella/shared/tasks/manifest";
@@ -127,6 +128,7 @@ export function readTaskDefinition(definition: string): TaskDefinitionView {
     const check = "check" in item && item.check === true;
     const statement =
       "statement" in item && typeof item.statement === "string" ? item.statement : undefined;
+    const figures = "figures" in item ? readProblemFigures(item.figures, statement) : null;
     const style = "style" in item ? readStyleConditions(item.style) : undefined;
     problems.push({
       id,
@@ -134,6 +136,7 @@ export function readTaskDefinition(definition: string): TaskDefinitionView {
       ...(folder ? { folder } : {}),
       ...(check ? { check: true } : {}),
       ...(statement === undefined ? {} : { statement }),
+      ...(figures ? { figures } : {}),
       ...(after ? { after } : {}),
       ...(style ? { style } : {}),
     });

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-filter/u05-patterns@2",
+  "contentHash": "7cd1957420726867807df6352fed32556cc08439ab3ab2340bf68836eddf2028",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-patterns/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-membership", "SRC-pg18-logical"],
+      "usedFor": "「候補を並べる」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-patterns/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-matching"],
+      "usedFor": "「名前の一部で探す」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-patterns/knowledge.md",
+      "sourceRefs": ["SRC-pg18-membership", "SRC-pg18-logical", "SRC-pg18-matching"],
+      "usedFor": "「候補や文字で探す」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/patterns/README.md",
+      "sourceRefs": [
+        "SRC-pg18-membership",
+        "SRC-pg18-logical",
+        "SRC-pg18-matching",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-from",
+        "SRC-pg18-comparison"
+      ],
+      "usedFor": "「候補や文字で探す」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

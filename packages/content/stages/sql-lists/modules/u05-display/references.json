@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-lists/u05-display@2",
+  "contentHash": "57d1978355f1a150e60903bea9112d7587d27302d8ed7567fe4747e5d1e9ec30",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-display/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-cond", "SRC-pg18-logical"],
+      "usedFor": "「条件ごとに表示を変える」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-display/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-cond", "SRC-pg18-comparison"],
+      "usedFor": "「表示だけを補う」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-display/knowledge.md",
+      "sourceRefs": ["SRC-pg18-cond", "SRC-pg18-logical", "SRC-pg18-comparison"],
+      "usedFor": "「表示条件を決める」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/display/README.md",
+      "sourceRefs": [
+        "SRC-pg18-cond",
+        "SRC-pg18-logical",
+        "SRC-pg18-comparison",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-order",
+        "SRC-pg18-from"
+      ],
+      "usedFor": "「表示条件を決める」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

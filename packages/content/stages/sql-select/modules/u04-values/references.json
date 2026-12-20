@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-select/u04-values@2",
+  "contentHash": "078e27ea3e1b87d7b7941f09cd74128b28b7e961cdfd3434fbeb01b19890b89b",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-types/t1-type/slides.md",
+      "sourceRefs": ["SRC-pg18-types", "SRC-pg18-table"],
+      "usedFor": "「列の型を確かめる」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-types/t2-code/slides.md",
+      "sourceRefs": ["SRC-pg18-types", "SRC-pg18-columns"],
+      "usedFor": "「先頭の0を保つ」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-types/t3-identity/slides.md",
+      "sourceRefs": ["SRC-pg18-table", "SRC-pg18-query"],
+      "usedFor": "「同じ値の行を区別する」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-types/knowledge.md",
+      "sourceRefs": ["SRC-pg18-types", "SRC-pg18-table", "SRC-pg18-columns", "SRC-pg18-query"],
+      "usedFor": "「番号、金額、日付を読み分ける」の知識問題で扱う表の性質と正答の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/read-values/README.md",
+      "sourceRefs": ["SRC-pg18-types", "SRC-pg18-table", "SRC-pg18-columns", "SRC-pg18-query"],
+      "usedFor": "「コードの先頭の0や日付をそのまま渡す」の出力と判定の根拠。実技の依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

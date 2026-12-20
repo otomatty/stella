@@ -1,0 +1,25 @@
+{
+  "format": 2,
+  "title": "03 業務に渡せる一覧を作る",
+  "category": "SQL実践",
+  "color": "green",
+  "description": "並べ替えや上位の取り出し、金額計算、日付の範囲を練習します。最後に、支払日を基準にした月次一覧を仕上げます。",
+  "header": "業務に渡せる一覧を作る",
+  "tenantId": "ses",
+  "audience": "granted",
+  "prerequisites": ["sql-filter"],
+  "parent": "sql-filter",
+  "plannedHours": 15,
+  "environment": "db-02",
+  "canDo": "対象期間と同額時の順序を決め、必要な計算や表示を加えた一覧を渡せる",
+  "theme": "SQLで仕事のデータを扱う",
+  "modules": {
+    "u01-sort": "順番を指定する",
+    "u02-limit": "件数を限定する",
+    "u03-distinct": "重複の意味を考える",
+    "u04-calculate": "計算結果を添える",
+    "u05-display": "表示条件を決める",
+    "u06-period": "期間を決める",
+    "u07-delivery": "月次一覧を納品する"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-lists/u02-limit@2",
+  "contentHash": "6765e133b93a4a681640dd748525dc14a9bbc62bccee6d7c83c680cd672daecb",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-limit/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-limit", "SRC-pg18-order"],
+      "usedFor": "「先頭から取り出す」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-limit/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-limit", "SRC-pg18-order"],
+      "usedFor": "「境目の同額を扱う」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-limit/knowledge.md",
+      "sourceRefs": ["SRC-pg18-limit", "SRC-pg18-order"],
+      "usedFor": "「件数を限定する」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/limit/README.md",
+      "sourceRefs": [
+        "SRC-pg18-limit",
+        "SRC-pg18-order",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-from",
+        "SRC-pg18-comparison"
+      ],
+      "usedFor": "「件数を限定する」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

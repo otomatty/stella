@@ -1,0 +1,144 @@
+{
+  "id": "sql-design/u03-constraints/constraints",
+  "title": "不正な入力を防ぐ",
+  "kind": "independent",
+  "pattern": "sql-work-9-constraints",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-changes-impact",
+      "sql-design-create",
+      "sql-join-inner",
+      "sql-lists-sort",
+      "sql-filter-boundary"
+    ],
+    "assesses": [
+      "sql-design-constraints",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-constraints",
+    "SRC-pg18-ddl",
+    "SRC-pg18-comparison",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-order",
+    "SRC-pg18-from"
+  ],
+  "estimatedMinutes": 144,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　注文と明細の組を確認",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u01-model-model-q03",
+        "sql-select:2-1-2",
+        "sql-join:2-1-1",
+        "sql-lists:1-1-2",
+        "2-1-2",
+        "sql-changes:6-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "登録済みの人だけに配る",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u02-create-create-q04",
+        "sql-select:4-1-1",
+        "sql-changes:6-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "座席の二重登録を防ぐ",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u03-constraints-constraints-q02",
+        "sql-select:4-1-1",
+        "sql-changes:6-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "修正　0と未入力を両方防ぐ",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-constraints-constraints-q03",
+        "sql-select:5-1-4",
+        "sql-filter:2-1-1",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "明細を守る",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-constraints-constraints-q04",
+        "sql-select:4-1-1",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　顧客ごとの割り当て",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-constraints-constraints-q02",
+        "problem-u02-create-create-q07",
+        "sql-select:4-1-3",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　機材の貸出日数",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-constraints-constraints-q05",
+        "problem-u02-create-create-q06",
+        "sql-select:4-1-1",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-filter/u01-match@2",
+  "contentHash": "d4372be3f692add64d44bce6c1a8ad118447fd26b38f31f65576f752e7272142",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-match/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-comparison"],
+      "usedFor": "「残す行を決める」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-match/t1-start/assets/filter.svg",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-comparison"],
+      "usedFor": "スライドと演習に共通する図を制作。発送表の例では、1の行を選び、伝票番号だけを出しています。今度は受注票の状態を見て、渡す2列を選びます。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-match/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-syntax", "SRC-pg18-comparison"],
+      "usedFor": "「文字を条件にする」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-match/knowledge.md",
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-comparison", "SRC-pg18-syntax"],
+      "usedFor": "「値が一致する行を選ぶ」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/match/README.md",
+      "sourceRefs": [
+        "SRC-pg18-from",
+        "SRC-pg18-comparison",
+        "SRC-pg18-syntax",
+        "SRC-pg18-columns",
+        "SRC-pg18-query"
+      ],
+      "usedFor": "「値が一致する行を選ぶ」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

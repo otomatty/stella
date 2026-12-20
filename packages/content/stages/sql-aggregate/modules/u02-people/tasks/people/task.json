@@ -1,0 +1,154 @@
+{
+  "id": "sql-aggregate/u02-people/people",
+  "title": "人と取引を区別する",
+  "kind": "connection",
+  "pattern": "sql-work-4-people",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-lists-delivery",
+      "sql-aggregate-count",
+      "sql-lists-sort",
+      "sql-filter-match",
+      "sql-lists-period"
+    ],
+    "assesses": [
+      "sql-aggregate-people",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-query",
+    "SRC-pg18-columns",
+    "SRC-pg18-aggs",
+    "SRC-pg18-cast",
+    "SRC-pg18-order",
+    "SRC-pg18-from",
+    "SRC-pg18-comparison",
+    "SRC-pg18-dates"
+  ],
+  "estimatedMinutes": 72,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　一人一度の案内を戻す",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "sql-lists:problem-u03-distinct-distinct-q02",
+        "sql-select:6-1-3",
+        "sql-lists:1-1-2",
+        "sql-filter:1-1-1",
+        "1-1-2",
+        "sql-lists:7-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "同じ表示名を調べる",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "sql-lists:problem-u03-distinct-distinct-q05",
+        "sql-select:4-1-3",
+        "sql-lists:1-1-2",
+        "sql-filter:1-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "購入者を数える",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-people-people-q01",
+        "problem-u01-count-count-q04",
+        "sql-select:3-1-2",
+        "1-1-2",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "注文数と購入者数を比べる",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-people-people-q03",
+        "sql-select:4-1-3",
+        "1-1-2",
+        "sql-lists:6-1-2",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "修正　表示名でまとめない",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-people-people-q02",
+        "sql-select:5-1-4",
+        "1-1-2",
+        "sql-filter:1-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　受講人数",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-people-people-q04",
+        "sql-select:4-1-3",
+        "1-1-2",
+        "sql-filter:1-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　ジムの実利用者数",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-people-people-q05",
+        "sql-lists:problem-u03-distinct-distinct-q02",
+        "sql-select:4-1-3",
+        "1-1-2",
+        "sql-filter:1-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

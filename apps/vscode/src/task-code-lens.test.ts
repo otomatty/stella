@@ -180,6 +180,24 @@ describe("問題ファイルの CodeLens", () => {
     ]);
   });
 
+  it("SQLは問題ごとに、検索結果を見る操作と提出する操作を選べる", async () => {
+    state.loadTask.mockResolvedValue({
+      ok: true,
+      manifest: {
+        ...manifest,
+        runner: "db",
+        problems: [{ id: "q01", title: "注文番号", folder: true }],
+        submit: { files: ["src/*/answer.sql"] },
+      },
+    });
+    expect(
+      await lenses(`${root}/src/q01/answer.sql`, "SELECT order_id FROM orders;"),
+    ).toMatchObject([
+      { command: { command: "stella.runTask", arguments: [root, "q01"] } },
+      { command: { command: "stella.submitTask", arguments: [root, "q01"] } },
+    ]);
+  });
+
   it("問題ファイル以外とワークスペース外には出さない", async () => {
     expect(await lenses(`${root}/tests/q01.test.ts`, "export {};")).toEqual([]);
     expect(await lenses(`${root}/src/other.ts`, "export {};")).toEqual([]);

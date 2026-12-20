@@ -1,0 +1,121 @@
+import { checkSql } from "./check";
+
+checkSql("q05", {
+  "tables": ["drafts"],
+  "ordered": false,
+  "hint": "取消の記録を残すのか、仮の行を消すのか確認しましょう。",
+  "cases": [
+    {
+      "key": "example",
+      "title": "例の表で、列と行が依頼に合う",
+      "checks": {
+        "outputs": [
+          [
+            {
+              "names": ["draft_id"],
+              "types": ["数値"],
+              "rows": [
+                ["7"]
+              ]
+            },
+            {
+              "names": ["draft_id","state"],
+              "types": ["数値","文字列"],
+              "rows": [
+                ["7","仮"]
+              ]
+            }
+          ]
+        ],
+        "observations": [
+          {
+            "label": "処理後の drafts を確認しましょう。対象外の行と元の値も比べます。",
+            "sql": "SELECT * FROM drafts",
+            "result": {
+              "names": ["draft_id","code","state"],
+              "types": ["数値","文字列","文字列"],
+              "rows": [
+                ["8","008","確定"],
+                ["7","007","仮"],
+                ["9","014","仮"]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "other",
+      "title": "番号、登録順、値や件数が変わっても依頼に合う",
+      "checks": {
+        "outputs": [
+          [
+            {
+              "names": ["draft_id"],
+              "types": ["数値"],
+              "rows": []
+            },
+            {
+              "names": ["draft_id","state"],
+              "types": ["数値","文字列"],
+              "rows": [
+                ["7","保留"]
+              ]
+            }
+          ]
+        ],
+        "observations": [
+          {
+            "label": "処理後の drafts を確認しましょう。対象外の行と元の値も比べます。",
+            "sql": "SELECT * FROM drafts",
+            "result": {
+              "names": ["draft_id","code","state"],
+              "types": ["数値","文字列","文字列"],
+              "rows": [
+                ["11","011","仮"],
+                ["7","072","保留"],
+                ["8","008","仮"],
+                ["39","007","確定"]
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "empty",
+      "title": "該当する記録がない場合も正しい",
+      "checks": {
+        "outputs": [
+          [
+            {
+              "names": ["draft_id"],
+              "types": ["数値"],
+              "rows": []
+            },
+            {
+              "names": ["draft_id","state"],
+              "types": ["数値","文字列"],
+              "rows": []
+            }
+          ]
+        ],
+        "observations": [
+          {
+            "label": "処理後の drafts を確認しましょう。対象外の行と元の値も比べます。",
+            "sql": "SELECT * FROM drafts",
+            "result": {
+              "names": ["draft_id","code","state"],
+              "types": ["数値","文字列","文字列"],
+              "rows": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "change": {
+    "transaction": "ROLLBACK",
+    "readAfter": true
+  }
+});

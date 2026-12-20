@@ -546,7 +546,7 @@ function insertProblemSteps(
   }
 }
 
-type TaskRefLessons = Map<string, { lessonId: string; unitIndex: number }>;
+type TaskRefLessons = Map<string, { lessonId: string; unitIndex: number; problemOrder?: number }>;
 
 function resolveTaskRefs(
   tasks: TaskSeed[],
@@ -583,6 +583,12 @@ function resolveTaskRefs(
           throw new Error(`${at} は前提をたどって到達できるステージを指してください: ${ref}`);
         const target = lessons.get(key);
         if (!target) throw new Error(`${at} が存在しないレッスンを指しています: ${ref}`);
+        if (target.problemOrder !== undefined && targetStageId === stageId) {
+          const current = task.problemSteps?.find((step) => step.problemId === problemId);
+          const order = current && lessons.get(current.stepLessonId)?.problemOrder;
+          if (order === undefined || order <= target.problemOrder)
+            throw new Error(`${at} の復習先には現在より前の問題を指定してください: ${ref}`);
+        }
         if (targetStageId === stageId && target.unitIndex > unitIndex)
           throw new Error(`${at} は同じ単元か前の単元のレッスンを指してください: ${ref}`);
         return { problemId, position, stageId: targetStageId, lessonId: target.lessonId };
@@ -824,6 +830,14 @@ function buildOneStage(
   }
 
   insertProblemSteps(sections, tasks, stepsAfterTopic);
+  // 同じ動画の後にも複数の問題が並ぶ。復習先は挿入後のレッスン順で判定する。
+  let problemOrder = 0;
+  for (const [unitIndex, section] of sections.entries()) {
+    for (const { id } of section.lessons) {
+      if (id.startsWith("problem-"))
+        refLessons.set(id, { lessonId: id, unitIndex, problemOrder: problemOrder++ });
+    }
+  }
 
   if (config.completion === "tasks" && tasks.length === 0) {
     throw new Error(`stages/${slug}/stage.json の completion: tasks には課題が必要です。`);

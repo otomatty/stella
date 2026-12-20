@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { URL } from "node:url";
 import { expect, it } from "vitest";
-import { sqliteD1 } from "../testing/sqlite-d1.js";
+import { sqliteD1, sqliteNow } from "../testing/sqlite-d1.js";
 
 const TAG = "0109_training";
 const migration = readFileSync(new URL(`../../drizzle/${TAG}.sql`, import.meta.url), "utf8");
@@ -38,9 +38,9 @@ it("0109 は復習と小テストの誤答を受講者と設問ごとに集計�
                ('attempt', 'quiz', 'q2', 'learner', 0),
                ('attempt', 'quiz', 'q3', 'learner', 1);
     `);
-    const migrationStart = Date.now();
+    const migrationStart = sqliteNow(sqlite);
     sqlite.exec(migration);
-    const migrationEnd = Date.now();
+    const migrationEnd = sqliteNow(sqlite);
 
     const card = sqlite.prepare(
       `SELECT lapses, last_lapse_at, recent_outcomes, streak_days, last_correct_date,

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { URL } from "node:url";
 import { expect, it } from "vitest";
-import { sqliteD1 } from "../testing/sqlite-d1.js";
+import { sqliteD1, sqliteNow } from "../testing/sqlite-d1.js";
 import type { Env } from "../env.js";
 import { getDb } from "./client.js";
 import { stages, sections, tasks, enrollments, integrationClients } from "./schema.js";
@@ -119,7 +119,7 @@ it.each([true, false])(
       expect(
         JSON.stringify(fixture.sqlite.prepare("select * from integration_events").all()),
       ).not.toContain("PRIVATE");
-      const deletedAfter = Date.now();
+      const beforeDelete = sqliteNow(fixture.sqlite);
       for (const userId of ["fixture-user", "outside"]) {
         fixture.sqlite
           .prepare(
@@ -130,6 +130,7 @@ it.each([true, false])(
         insertSubmission.run(`delete-${userId}`, userId, "PRIVATE", "", "pass", "manual", 7000, 2);
         fixture.sqlite.prepare("delete from submissions where id=?").run(`delete-${userId}`);
       }
+      const afterDelete = sqliteNow(fixture.sqlite);
       const revocations = fixture.sqlite
         .prepare(
           "select type,reason,submission_attempt,occurred_at from integration_events where type in ('task_pass_revoked','problem_pass_revoked') order by seq",
@@ -154,8 +155,8 @@ it.each([true, false])(
         expect(revocations[0]?.occurred_at).toBe(6000);
         for (const row of revocations.slice(1)) {
           expect(Number.isSafeInteger(row.occurred_at)).toBe(true);
-          expect(Number(row.occurred_at)).toBeGreaterThanOrEqual(deletedAfter);
-          expect(Number(row.occurred_at)).toBeLessThanOrEqual(Date.now());
+          expect(Number(row.occurred_at)).toBeGreaterThanOrEqual(beforeDelete);
+          expect(Number(row.occurred_at)).toBeLessThanOrEqual(afterDelete);
         }
       }
       expect(
@@ -163,13 +164,14 @@ it.each([true, false])(
           .prepare("select count(*) n from integration_events where user_id='outside'")
           .get()?.n,
       ).toBe(0);
-      const stageChangesAfter = Date.now();
+      const beforeStageChanges = sqliteNow(fixture.sqlite);
       for (const userId of ["fixture-user", "outside"]) {
         fixture.sqlite
           .prepare("update enrollments set status='active',completed_at=null where user_id=?")
           .run(userId);
         fixture.sqlite.prepare("delete from enrollments where user_id=?").run(userId);
       }
+      const afterStageChanges = sqliteNow(fixture.sqlite);
       const stageChanges = fixture.sqlite
         .prepare(
           "select type,occurred_at from integration_events where type in ('stage_clear_revoked','stage_unassigned') order by seq",
@@ -180,8 +182,8 @@ it.each([true, false])(
       );
       for (const row of stageChanges) {
         expect(Number.isSafeInteger(row.occurred_at)).toBe(true);
-        expect(Number(row.occurred_at)).toBeGreaterThanOrEqual(stageChangesAfter);
-        expect(Number(row.occurred_at)).toBeLessThanOrEqual(Date.now());
+        expect(Number(row.occurred_at)).toBeGreaterThanOrEqual(beforeStageChanges);
+        expect(Number(row.occurred_at)).toBeLessThanOrEqual(afterStageChanges);
       }
       expect(
         fixture.sqlite

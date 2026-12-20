@@ -1,0 +1,153 @@
+{
+  "id": "sql-lists/u06-period/period",
+  "title": "期間を決める",
+  "kind": "connection",
+  "pattern": "sql-work-3-period",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-filter-target",
+      "sql-lists-display",
+      "sql-lists-sort",
+      "sql-filter-nulls",
+      "sql-filter-boundary"
+    ],
+    "assesses": [
+      "sql-lists-period",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-dates",
+    "SRC-pg18-comparison",
+    "SRC-pg18-time",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-constraints",
+    "SRC-pg18-order",
+    "SRC-pg18-from"
+  ],
+  "estimatedMinutes": 90,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　日付のある荷物",
+      "folder": true,
+      "after": "6-1-1",
+      "refs": [
+        "sql-filter:problem-u06-nulls-nulls-q02",
+        "sql-select:4-1-2",
+        "1-1-2",
+        "sql-filter:6-1-1",
+        "5-1-2",
+        "sql-filter:7-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "返却期限が4月の本",
+      "folder": true,
+      "after": "6-1-1",
+      "refs": [
+        "sql-filter:problem-u03-range-range-q04",
+        "sql-select:3-1-2",
+        "1-1-2",
+        "sql-filter:2-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "注文日を基準にする",
+      "folder": true,
+      "after": "6-1-1",
+      "refs": [
+        "problem-u06-period-period-q02",
+        "sql-select:3-1-2",
+        "1-1-2",
+        "sql-filter:2-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "支払日時を基準にする",
+      "folder": true,
+      "after": "6-1-2",
+      "refs": [
+        "problem-u06-period-period-q03",
+        "sql-select:3-1-2",
+        "1-1-2",
+        "sql-filter:2-1-1",
+        "6-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "修正　月末の端数秒を含める",
+      "folder": true,
+      "after": "6-1-2",
+      "refs": [
+        "problem-u06-period-period-q04",
+        "sql-select:5-1-4",
+        "1-1-2",
+        "sql-filter:2-1-1",
+        "6-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　4月中に確定した入金",
+      "folder": true,
+      "after": "6-1-2",
+      "refs": [
+        "problem-u06-period-period-q05",
+        "sql-filter:problem-u03-range-range-q04",
+        "sql-select:3-1-2",
+        "1-1-2",
+        "sql-filter:2-1-1",
+        "6-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　返品の受付日を使う",
+      "folder": true,
+      "after": "6-1-2",
+      "refs": [
+        "problem-u06-period-period-q05",
+        "sql-select:3-1-2",
+        "1-1-2",
+        "sql-filter:2-1-1",
+        "6-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

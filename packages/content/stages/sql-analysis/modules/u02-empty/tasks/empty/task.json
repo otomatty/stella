@@ -1,0 +1,142 @@
+{
+  "id": "sql-analysis/u02-empty/empty",
+  "title": "売上のない月を残す",
+  "kind": "connection",
+  "pattern": "sql-work-7-empty",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-audit-difference",
+      "sql-analysis-months",
+      "sql-aggregate-groups",
+      "sql-lists-sort",
+      "sql-audit-cte",
+      "sql-join-left"
+    ],
+    "assesses": [
+      "sql-analysis-empty",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-from",
+    "SRC-pg18-dates",
+    "SRC-pg18-group",
+    "SRC-pg18-cond",
+    "SRC-pg18-aggs",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-cte",
+    "SRC-pg18-order",
+    "SRC-pg18-comparison"
+  ],
+  "estimatedMinutes": 90,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　集計のない月を発見する",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "problem-u01-months-months-q06",
+        "sql-select:4-1-1",
+        "1-1-2",
+        "sql-aggregate:4-1-1",
+        "sql-audit:6-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "先に必要な月を列挙する",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "sql-lists:problem-u01-sort-sort-q02",
+        "sql-select:3-1-2",
+        "sql-lists:1-1-2"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "来場0件の月も出す",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-empty-empty-q01",
+        "sql-join:problem-u03-left-left-q02",
+        "sql-select:4-1-1",
+        "1-1-2",
+        "sql-audit:4-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "修正　0円の月を取り戻す",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-empty-empty-q03",
+        "sql-select:5-1-4",
+        "1-1-2",
+        "sql-audit:4-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "確認A　毎月の来場報告",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-empty-empty-q04",
+        "sql-aggregate:problem-u02-people-people-q04",
+        "sql-select:4-1-3",
+        "1-1-2",
+        "sql-join:3-1-2",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認B　毎月の配達実績",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-empty-empty-q04",
+        "sql-select:4-1-1",
+        "1-1-2",
+        "sql-join:3-1-2",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    }
+  ]
+}

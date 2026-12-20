@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-audit/u04-cte@2",
+  "contentHash": "2934a228c43bd3613cc08475a191194b4dbec1569367ab3100cd250ac216a10b",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-cte/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-cte", "SRC-pg18-group"],
+      "usedFor": "「途中の表に名前を付ける」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-cte/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-cte", "SRC-pg18-from", "SRC-pg18-aggs"],
+      "usedFor": "「先に同じ単位へそろえる」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-cte/knowledge.md",
+      "sourceRefs": ["SRC-pg18-cte", "SRC-pg18-group", "SRC-pg18-from", "SRC-pg18-aggs"],
+      "usedFor": "「途中結果を分ける」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/cte/README.md",
+      "sourceRefs": [
+        "SRC-pg18-cte",
+        "SRC-pg18-group",
+        "SRC-pg18-from",
+        "SRC-pg18-aggs",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-order",
+        "SRC-pg18-comparison",
+        "SRC-pg18-dates",
+        "SRC-pg18-cond"
+      ],
+      "usedFor": "「途中結果を分ける」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

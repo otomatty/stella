@@ -1,0 +1,12 @@
+{
+  "monthly": {
+    "example": "CREATE TABLE monthly (month date NOT NULL, total integer NOT NULL);\nINSERT INTO monthly VALUES\n  ('2026-06-01', 0),\n  ('2026-04-01', 10500),\n  ('2026-07-01', 5000),\n  ('2026-05-01', 4000);",
+    "other": "CREATE TABLE monthly (month date NOT NULL, total integer NOT NULL);\nINSERT INTO monthly VALUES\n  ('2026-07-01', 2500),\n  ('2026-05-01', 0),\n  ('2026-06-01', 8000),\n  ('2026-04-01', 2500),\n  ('2026-03-01', 1000);",
+    "empty": "CREATE TABLE monthly (month date NOT NULL, total integer NOT NULL);"
+  },
+  "energy": {
+    "example": "CREATE TABLE energy (room_id integer NOT NULL, month date NOT NULL, kwh integer NOT NULL);\nINSERT INTO energy VALUES\n  (2, '2026-05-01', 15),\n  (1, '2026-04-01', 10),\n  (1, '2026-05-01', 20),\n  (2, '2026-04-01', 0),\n  (1, '2026-06-01', 20);",
+    "other": "CREATE TABLE energy (room_id integer NOT NULL, month date NOT NULL, kwh integer NOT NULL);\nINSERT INTO energy VALUES\n  (5, '2026-04-01', 2),\n  (5, '2026-05-01', 0),\n  (3, '2026-05-01', 50),\n  (5, '2026-06-01', 60),\n  (3, '2026-04-01', 80);",
+    "empty": "CREATE TABLE energy (room_id integer NOT NULL, month date NOT NULL, kwh integer NOT NULL);"
+  }
+}

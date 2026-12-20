@@ -1,0 +1,176 @@
+{
+  "id": "sql-practice/u02-seats/seats",
+  "title": "空席と参加率を報告する",
+  "kind": "connection",
+  "pattern": "sql-work-10-seats",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-design-history",
+      "sql-practice-roster",
+      "sql-join-inner",
+      "sql-lists-period",
+      "sql-join-left",
+      "sql-aggregate-groups",
+      "sql-analysis-rank",
+      "sql-audit-cte"
+    ],
+    "assesses": [
+      "sql-practice-seats",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-from",
+    "SRC-pg18-aggs",
+    "SRC-pg18-group",
+    "SRC-pg18-window",
+    "SRC-pg18-ranks",
+    "SRC-pg18-cte",
+    "SRC-pg18-cond",
+    "SRC-pg18-numeric",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-order",
+    "SRC-pg18-comparison",
+    "SRC-pg18-dates"
+  ],
+  "estimatedMinutes": 144,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　有効な予約番号を照合する",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "problem-u01-roster-roster-q05",
+        "sql-select:2-1-2",
+        "sql-join:2-1-1",
+        "sql-lists:6-1-1",
+        "1-1-2",
+        "sql-design:7-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "座席を使う件数",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "sql-join:problem-u04-placement-placement-q03",
+        "sql-select:3-1-2",
+        "sql-join:3-1-2",
+        "sql-aggregate:4-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "残席を受付に渡す",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "problem-u02-seats-seats-q02",
+        "sql-select:3-1-2",
+        "sql-join:3-1-2",
+        "sql-aggregate:4-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "予約ごとの最新の記録",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "sql-analysis:problem-u03-rank-rank-q03",
+        "sql-select:3-1-2",
+        "sql-analysis:3-1-1",
+        "sql-audit:4-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "修正　人数が増えた原因を直す",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-seats-seats-q04",
+        "sql-select:5-1-4",
+        "sql-analysis:3-1-1",
+        "sql-audit:4-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "会場別の参加率",
+      "folder": true,
+      "after": "2-1-3",
+      "refs": [
+        "problem-u02-seats-seats-q05",
+        "sql-select:3-1-2",
+        "sql-analysis:3-1-1",
+        "sql-audit:4-1-1",
+        "2-1-2"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認A　形式別の報告",
+      "folder": true,
+      "after": "2-1-3",
+      "refs": [
+        "problem-u02-seats-seats-q06",
+        "sql-aggregate:problem-u06-rates-rates-q05",
+        "sql-select:3-1-2",
+        "sql-analysis:3-1-1",
+        "sql-audit:4-1-1",
+        "2-1-2"
+      ],
+      "statementFile": "statements/q07.md"
+    },
+    {
+      "id": "q08",
+      "title": "確認B　貸切バスの空席と使用率",
+      "folder": true,
+      "after": "2-1-3",
+      "refs": [
+        "problem-u02-seats-seats-q03",
+        "sql-aggregate:problem-u06-rates-rates-q04",
+        "sql-select:3-1-2",
+        "sql-join:3-1-2",
+        "sql-aggregate:4-1-1",
+        "2-1-2"
+      ],
+      "statementFile": "statements/q08.md"
+    }
+  ]
+}

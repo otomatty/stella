@@ -169,6 +169,23 @@ describe("手がかり", () => {
     });
   });
 
+  it("前の問題の手がかりにステージ名を添える", () => {
+    expect(
+      taskRefText({
+        ...video,
+        auto: undefined,
+        completed: false,
+        lessonType: "problem",
+        stageTitle: "SQL超入門",
+      }),
+    ).toEqual({
+      metadata: "復習問題 ・ SQL超入門",
+      video: false,
+      completion: undefined,
+      accessNote: undefined,
+    });
+  });
+
   it("別ステージの未受講の読み物に受講案内を示す", () => {
     expect(
       taskRefText({

@@ -1,0 +1,174 @@
+{
+  "id": "sql-practice/u05-handover/handover",
+  "title": "変更依頼に応える",
+  "kind": "integration",
+  "pattern": "sql-work-10-handover",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-design-history",
+      "sql-practice-roster",
+      "sql-practice-seats",
+      "sql-practice-attendance",
+      "sql-practice-rebook",
+      "sql-lists-period",
+      "sql-lists-sort",
+      "sql-join-inner",
+      "sql-analysis-rank",
+      "sql-audit-cte",
+      "sql-filter-match"
+    ],
+    "assesses": [
+      "sql-practice-handover",
+      "sql-columns",
+      "sql-verify",
+      "sql-identity",
+      "sql-lists-period",
+      "sql-join-placement",
+      "sql-join-double",
+      "sql-analysis-rank",
+      "sql-design-view",
+      "sql-practice-seats"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-from",
+    "SRC-pg18-group",
+    "SRC-pg18-aggs",
+    "SRC-pg18-window",
+    "SRC-pg18-ranks",
+    "SRC-pg18-dates",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-view",
+    "SRC-pg18-cte",
+    "SRC-pg18-order",
+    "SRC-pg18-comparison",
+    "SRC-pg18-cond"
+  ],
+  "estimatedMinutes": 180,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　変更で外れる回を挙げる",
+      "folder": true,
+      "after": "5-1-1",
+      "refs": [
+        "problem-u01-roster-roster-q02",
+        "sql-select:2-1-1",
+        "sql-lists:6-1-1",
+        "sql-lists:1-1-2",
+        "4-1-2",
+        "sql-design:7-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "集合の受付を作り直す",
+      "folder": true,
+      "after": "5-1-1",
+      "refs": [
+        "problem-u01-roster-roster-q05",
+        "sql-select:4-1-3",
+        "sql-join:2-1-1",
+        "sql-lists:6-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "出欠のない回も確認する",
+      "folder": true,
+      "after": "5-1-1",
+      "refs": [
+        "problem-u02-seats-seats-q06",
+        "sql-select:3-1-2",
+        "sql-analysis:3-1-1",
+        "sql-audit:4-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "修正　定員を一度ずつ数え直す",
+      "folder": true,
+      "after": "5-1-2",
+      "refs": [
+        "problem-u05-handover-handover-q03",
+        "sql-select:5-1-4",
+        "sql-analysis:3-1-1",
+        "sql-audit:4-1-1",
+        "5-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "新しい受付一覧を引き継ぐ",
+      "folder": true,
+      "after": "5-1-2",
+      "refs": [
+        "problem-u05-handover-handover-q02",
+        "problem-u05-handover-handover-q03",
+        "sql-select:3-1-3",
+        "sql-filter:1-1-1",
+        "5-1-1",
+        "sql-design:7-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　集合研修だけの最終報告",
+      "folder": true,
+      "after": "5-1-2",
+      "refs": [
+        "problem-u05-handover-handover-q04",
+        "problem-u02-seats-seats-q06",
+        "sql-select:6-1-3",
+        "sql-analysis:3-1-1",
+        "sql-audit:4-1-1",
+        "5-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　問い合わせ窓口の週報",
+      "folder": true,
+      "after": "5-1-2",
+      "refs": [
+        "problem-u05-handover-handover-q03",
+        "problem-u03-attendance-attendance-q04",
+        "sql-select:6-1-3",
+        "sql-analysis:3-1-1",
+        "sql-audit:4-1-1",
+        "5-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

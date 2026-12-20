@@ -1,0 +1,32 @@
+{
+  "old_list": {
+    "example": "CREATE TABLE old_list (entry_id integer NOT NULL);\nINSERT INTO old_list VALUES\n  (1),\n  (2),\n  (2),\n  (3);",
+    "other": "CREATE TABLE old_list (entry_id integer NOT NULL);\nINSERT INTO old_list VALUES\n  (9),\n  (8),\n  (5),\n  (9),\n  (7),\n  (9);",
+    "empty": "CREATE TABLE old_list (entry_id integer NOT NULL);"
+  },
+  "new_list": {
+    "example": "CREATE TABLE new_list (entry_id integer NOT NULL);\nINSERT INTO new_list VALUES\n  (2),\n  (3),\n  (4);",
+    "other": "CREATE TABLE new_list (entry_id integer NOT NULL);\nINSERT INTO new_list VALUES\n  (8),\n  (9),\n  (9),\n  (3),\n  (8);",
+    "empty": "CREATE TABLE new_list (entry_id integer NOT NULL);"
+  },
+  "planned": {
+    "example": "CREATE TABLE planned (code text NOT NULL, qty integer NOT NULL);\nINSERT INTO planned VALUES\n  ('01', 2),\n  ('01', 2),\n  ('02', 1),\n  ('04', 1);",
+    "other": "CREATE TABLE planned (code text NOT NULL, qty integer NOT NULL);\nINSERT INTO planned VALUES\n  ('02', 2),\n  ('10', 3),\n  ('11', 5),\n  ('20', 4);",
+    "empty": "CREATE TABLE planned (code text NOT NULL, qty integer NOT NULL);"
+  },
+  "shipped": {
+    "example": "CREATE TABLE shipped (code text NOT NULL, qty integer NOT NULL);\nINSERT INTO shipped VALUES\n  ('01', 2),\n  ('02', 3),\n  ('03', 1);",
+    "other": "CREATE TABLE shipped (code text NOT NULL, qty integer NOT NULL);\nINSERT INTO shipped VALUES\n  ('11', 5),\n  ('10', 3),\n  ('10', 3),\n  ('02', 1);",
+    "empty": "CREATE TABLE shipped (code text NOT NULL, qty integer NOT NULL);"
+  },
+  "expected": {
+    "example": "CREATE TABLE expected (user_id integer NOT NULL, kind text NOT NULL);\nINSERT INTO expected VALUES\n  (1, 'A'),\n  (1, 'A'),\n  (2, 'B'),\n  (3, 'A');",
+    "other": "CREATE TABLE expected (user_id integer NOT NULL, kind text NOT NULL);\nINSERT INTO expected VALUES\n  (7, 'A'),\n  (8, 'B'),\n  (8, 'B'),\n  (8, 'B'),\n  (4, 'C');",
+    "empty": "CREATE TABLE expected (user_id integer NOT NULL, kind text NOT NULL);"
+  },
+  "issued": {
+    "example": "CREATE TABLE issued (user_id integer NOT NULL, kind text NOT NULL);\nINSERT INTO issued VALUES\n  (1, 'A'),\n  (2, 'A'),\n  (3, 'A'),\n  (5, 'B');",
+    "other": "CREATE TABLE issued (user_id integer NOT NULL, kind text NOT NULL);\nINSERT INTO issued VALUES\n  (7, 'A'),\n  (8, 'B'),\n  (4, 'A'),\n  (5, 'C');",
+    "empty": "CREATE TABLE issued (user_id integer NOT NULL, kind text NOT NULL);"
+  }
+}

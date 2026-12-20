@@ -1,0 +1,25 @@
+{
+  "format": 2,
+  "title": "02 条件に合う行を選ぶ",
+  "category": "SQL実践",
+  "color": "green",
+  "description": "5件の受注票に条件を足し、対象となる注文を選びます。3,000円ちょうどや未入力をどう扱うか、手で予想してから実行します。",
+  "header": "条件に合う行を選ぶ",
+  "tenantId": "ses",
+  "audience": "granted",
+  "prerequisites": ["sql-select"],
+  "parent": "sql-select",
+  "plannedHours": 14,
+  "environment": "db-02",
+  "canDo": "金額や状態の条件を組み合わせ、境界の値や未入力を含む注文から、必要な行と列だけを選べる",
+  "theme": "SQLで仕事のデータを扱う",
+  "modules": {
+    "u01-match": "値が一致する行を選ぶ",
+    "u02-boundary": "境界を決める",
+    "u03-range": "条件を重ねる",
+    "u04-choices": "どちらかを満たす行を選ぶ",
+    "u05-patterns": "候補や文字で探す",
+    "u06-nulls": "未登録を区別する",
+    "u07-target": "対象の注文を選ぶ"
+  }
+}

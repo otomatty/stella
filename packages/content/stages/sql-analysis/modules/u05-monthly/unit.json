@@ -1,0 +1,29 @@
+{
+  "plannedHours": 3.5,
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-audit-difference",
+      "sql-analysis-months",
+      "sql-analysis-empty",
+      "sql-analysis-rank",
+      "sql-analysis-previous",
+      "sql-lists-period",
+      "sql-lists-sort",
+      "sql-audit-cte"
+    ],
+    "assesses": [
+      "sql-analysis-monthly",
+      "sql-columns",
+      "sql-verify",
+      "sql-identity",
+      "sql-lists-period",
+      "sql-analysis-empty",
+      "sql-analysis-rank",
+      "sql-analysis-previous"
+    ]
+  },
+  "reuses": []
+}

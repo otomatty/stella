@@ -1,0 +1,155 @@
+{
+  "id": "sql-join/u03-left/left",
+  "title": "対応がない人も残す",
+  "kind": "independent",
+  "pattern": "sql-work-5-left",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-aggregate-report",
+      "sql-join-inner",
+      "sql-lists-sort",
+      "sql-filter-nulls",
+      "sql-aggregate-groups"
+    ],
+    "assesses": [
+      "sql-join-left",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-from",
+    "SRC-pg18-aggs",
+    "SRC-pg18-cond",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-order",
+    "SRC-pg18-group",
+    "SRC-pg18-comparison"
+  ],
+  "estimatedMinutes": 90,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　購入した人の一覧",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u02-inner-inner-q02",
+        "sql-select:2-1-2",
+        "2-1-1",
+        "sql-lists:1-1-2",
+        "2-1-2",
+        "sql-aggregate:7-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "注文がない人も残す",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u03-left-left-q01",
+        "sql-select:3-1-2",
+        "sql-lists:1-1-2"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "初回案内の対象者",
+      "folder": true,
+      "after": "3-1-1",
+      "refs": [
+        "problem-u03-left-left-q02",
+        "sql-filter:problem-u06-nulls-nulls-q02",
+        "sql-select:3-1-2",
+        "sql-lists:1-1-2",
+        "sql-filter:6-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "修正　空の行を数えない",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-left-left-q02",
+        "sql-aggregate:problem-u01-count-count-q04",
+        "sql-select:5-1-4",
+        "sql-aggregate:4-1-1",
+        "sql-lists:1-1-2",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "金額も0にする",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-left-left-q04",
+        "sql-aggregate:problem-u03-amounts-amounts-q05",
+        "sql-select:6-1-3",
+        "sql-aggregate:4-1-1",
+        "sql-lists:1-1-2",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　事業所をすべて載せる",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-left-left-q04",
+        "sql-select:3-1-2",
+        "sql-aggregate:4-1-1",
+        "sql-lists:1-1-2",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　著者ごとの刊行実績",
+      "folder": true,
+      "after": "3-1-2",
+      "refs": [
+        "problem-u03-left-left-q05",
+        "sql-aggregate:problem-u04-groups-groups-q03",
+        "sql-select:6-1-3",
+        "sql-aggregate:4-1-1",
+        "sql-lists:1-1-2",
+        "3-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "sql-design/u01-model/model",
+  "title": "関係を図で読む",
+  "kind": "basic",
+  "pattern": "sql-work-9-model",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-changes-impact",
+      "sql-lists-sort",
+      "sql-join-inner",
+      "sql-filter-match"
+    ],
+    "assesses": [
+      "sql-design-model",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-table",
+    "SRC-pg18-constraints",
+    "SRC-pg18-from",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-order",
+    "SRC-pg18-comparison"
+  ],
+  "estimatedMinutes": 90,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　一人ごとの表を探す",
+      "folder": true,
+      "after": "1-1-1",
+      "refs": [
+        "sql-join:problem-u01-keys-keys-q01",
+        "sql-select:2-1-2",
+        "sql-lists:1-1-2",
+        "sql-changes:6-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "どの人の注文かを示す",
+      "folder": true,
+      "after": "1-1-1",
+      "refs": [
+        "sql-join:problem-u02-inner-inner-q02",
+        "sql-select:3-1-2",
+        "sql-join:2-1-1",
+        "sql-lists:1-1-2"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "明細の組を並べる",
+      "folder": true,
+      "after": "1-1-1",
+      "refs": [
+        "sql-join:problem-u05-lines-lines-q01",
+        "sql-select:3-1-2",
+        "sql-lists:1-1-2"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "二つの単価を比較",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-model-model-q03",
+        "sql-select:4-1-1",
+        "sql-join:2-1-1",
+        "sql-lists:1-1-2",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "修正　購入時点の値を直す",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "sql-join:problem-u05-lines-lines-q04",
+        "sql-select:5-1-4",
+        "sql-lists:1-1-2",
+        "sql-filter:1-1-1",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　契約したときの料金を守る",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-model-model-q05",
+        "sql-join:problem-u05-lines-lines-q07",
+        "sql-select:4-1-1",
+        "sql-join:2-1-1",
+        "sql-lists:1-1-2",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　機材の貸出記録",
+      "folder": true,
+      "after": "1-1-2",
+      "refs": [
+        "problem-u01-model-model-q02",
+        "sql-select:3-1-2",
+        "sql-join:2-1-1",
+        "sql-lists:1-1-2",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

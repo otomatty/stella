@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-changes/u02-trial@2",
+  "contentHash": "8274d127f8fd1201ee1f2f0a671830f43ea4d00751ae61e46cbb14d0a5c951d1",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-trial/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-insert", "SRC-pg18-syntax"],
+      "usedFor": "「登録する列と値をそろえる」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-trial/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-trans", "SRC-pg18-insert"],
+      "usedFor": "「試した登録を取り消す」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-trial/t2-apply/assets/rollback.svg",
+      "sourceRefs": ["SRC-pg18-trans", "SRC-pg18-insert"],
+      "usedFor": "スライドと演習に共通する図を制作。棚の例では31を追加し、取り消すと30だけの状態に戻ります。この問は仮登録の表で、追加した直後の行も確かめます。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-trial/t3-check/slides.md",
+      "sourceRefs": ["SRC-pg18-trans", "SRC-pg18-insert"],
+      "usedFor": "「確認した変更を確定する」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-trial/knowledge.md",
+      "sourceRefs": ["SRC-pg18-insert", "SRC-pg18-syntax", "SRC-pg18-trans"],
+      "usedFor": "「試して取り消す」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/trial/README.md",
+      "sourceRefs": [
+        "SRC-pg18-insert",
+        "SRC-pg18-syntax",
+        "SRC-pg18-trans",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-order",
+        "SRC-pg18-from",
+        "SRC-pg18-comparison"
+      ],
+      "usedFor": "「試して取り消す」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

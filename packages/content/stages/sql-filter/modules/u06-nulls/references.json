@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-filter/u06-nulls@2",
+  "contentHash": "c7605650b2926e0b088fd00ee0161cc23533172a25e055f1ac3bbeab1bfc19ad",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-nulls/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-comparison", "SRC-pg18-logical"],
+      "usedFor": "「未確認の印を探す」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-nulls/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-comparison", "SRC-pg18-logical"],
+      "usedFor": "「入力済みの値を区別する」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-nulls/knowledge.md",
+      "sourceRefs": ["SRC-pg18-comparison", "SRC-pg18-logical"],
+      "usedFor": "「未登録を区別する」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/nulls/README.md",
+      "sourceRefs": [
+        "SRC-pg18-comparison",
+        "SRC-pg18-logical",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-constraints",
+        "SRC-pg18-from"
+      ],
+      "usedFor": "「未登録を区別する」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

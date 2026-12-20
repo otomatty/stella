@@ -149,6 +149,66 @@ describe("課題の配布 API (実 SQLite)", () => {
       .where(eq(tasks.id, fixture.input.taskId));
     return bundle;
   };
+  it("図は受講者が指定した問題からだけ取得でき、一覧と旧拡張には配らない", async () => {
+    const png =
+      "iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAYAAAB/qH1jAAAAEklEQVR4AWP8DwQMSICJAQ0AAH3oBACtexrhAAAAAElFTkSuQmCC";
+    const sha256 = createHash("sha256").update(Buffer.from(png, "base64")).digest("hex");
+    const figure = { offset: 0, alt: "注文の数", sha256 };
+    const problem = {
+      id: "q01",
+      folder: true,
+      statement: "確かめる",
+      title: "注文",
+      figures: [figure],
+    };
+    const taskId = fixture.input.taskId;
+    const manifest = {
+      ...fixture.bundle.manifest,
+      runner: "db",
+      problems: [problem, { id: "q02", folder: true, title: "集計", statement: "件数" }],
+      protected: ["tests/**"],
+      submit: { files: ["src/*/answer.sql"] },
+    };
+    const files = {
+      [`problem-media/${sha256}.png`]: png,
+      ".stella/task.json": encode(JSON.stringify(manifest)),
+    };
+    const bundle = { ...fixture.bundle, manifest, files };
+    const entry = { bundle: JSON.stringify(bundle), definition: JSON.stringify(manifest) };
+    await db.update(tasks).set(entry).where(eq(tasks.id, taskId));
+    await db.update(taskRevisions).set(entry).where(eq(taskRevisions.taskId, taskId));
+    const image = (problemId: string, hash = sha256, as = token) =>
+      request(
+        app(),
+        env,
+        `/api/tasks/problem-figure?${new URLSearchParams({ taskId, problemId, sha256: hash })}`,
+        { token: as },
+      );
+    const summary = await request(app(), env, "/api/tasks/for-stage/stage", { token });
+    expect(summary.status).toBe(200);
+    const body = await summary.text();
+    expect(body).toContain(sha256);
+    expect(body).not.toContain(png);
+    expect(body).not.toContain(PRIVATE_MARKER);
+    const response = await image("q01");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toContain("no-store");
+    expect(await response.json()).toEqual({ png });
+    expect((await image("q01", sha256, otherToken)).status).toBe(404);
+    expect((await image("q02")).status).toBe(404);
+    expect((await image("q01", "../private")).status).toBe(404);
+    expect((await image("q01", "f".repeat(64))).status).toBe(404);
+    expect((await bundleOf(token, "0.22.0")).status).toBe(426);
+    expect((await revisionFiles(bundle.contentHash, token, "0.22.0")).status).toBe(426);
+    expect((await bundleOf(token, "0.23.0")).status).toBe(200);
+    expect((await revisionFiles(bundle.contentHash, token, "0.23.0")).status).toBe(200);
+    files[`problem-media/${sha256}.png`] = encode(PRIVATE_MARKER);
+    await db
+      .update(tasks)
+      .set({ bundle: JSON.stringify(bundle) })
+      .where(eq(tasks.id, taskId));
+    expect((await image("q01")).status).toBe(404);
+  });
   it("配布は公開ファイルだけで、private/ の素材を返さない", async () => {
     const response = await bundleOf();
     expect(response.status, await response.clone().text()).toBe(200);

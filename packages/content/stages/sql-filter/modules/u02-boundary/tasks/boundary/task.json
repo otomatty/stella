@@ -1,0 +1,139 @@
+{
+  "id": "sql-filter/u02-boundary/boundary",
+  "title": "境界を決める",
+  "kind": "connection",
+  "pattern": "sql-work-2-boundary",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-delivery",
+      "sql-filter-match"
+    ],
+    "assesses": [
+      "sql-filter-boundary",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-comparison",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-from"
+  ],
+  "estimatedMinutes": 54,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　書籍だけを開く",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "problem-u01-match-match-q04",
+        "sql-select:2-1-1",
+        "1-1-1",
+        "1-1-2",
+        "sql-select:6-1-2"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "3,000円からが対象",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "problem-u01-match-match-q03",
+        "sql-select:3-1-2",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "重さの上限",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "problem-u02-boundary-boundary-q02",
+        "sql-select:4-1-2",
+        "1-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "上限を含めない",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-boundary-boundary-q03",
+        "sql-select:3-1-2",
+        "1-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "修正　上限ちょうどを除く",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-boundary-boundary-q04",
+        "sql-select:5-1-4",
+        "1-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　送料を調べる",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-boundary-boundary-q05",
+        "sql-select:problem-u04-values-read-values-q06",
+        "sql-select:4-1-2",
+        "1-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　電池を交換する",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-boundary-boundary-q03",
+        "sql-select:3-1-2",
+        "1-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

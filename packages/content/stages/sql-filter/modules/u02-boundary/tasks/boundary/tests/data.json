@@ -1,0 +1,22 @@
+{
+  "items": {
+    "example": "CREATE TABLE items (code text NOT NULL, name text NOT NULL, category text NOT NULL, price integer NOT NULL, stock integer, note text);\nINSERT INTO items VALUES\n  ('001', '青い鉛筆', '文具', 100, 8, NULL),\n  ('002', '赤いノート', '文具', 200, 0, ''),\n  ('010', '青い鳥', '書籍', 800, 3, '新着'),\n  ('011', '絵で学ぶ青', '書籍', 500, 0, NULL),\n  ('105', '青いカップ', '食器', 800, 5, '限定'),\n  ('201', 'ペン立て', '雑貨', 300, NULL, '');",
+    "other": "CREATE TABLE items (code text NOT NULL, name text NOT NULL, category text NOT NULL, price integer NOT NULL, stock integer, note text);\nINSERT INTO items VALUES\n  ('010', '青', '文具', 500, NULL, NULL),\n  ('013', '海の青い鳥', '書籍', 501, 1, ''),\n  ('001', '青いペン', '文具', 99, 0, '完売'),\n  ('111', '青い花', '雑貨', 200, 6, '花'),\n  ('102', '青い海', '書籍', 1000, 4, NULL),\n  ('028', '青いペン', '文具', 100, 4, ''),\n  ('201', '赤い箱', '文具', 199, 2, '限定'),\n  ('411', '青い図鑑', '書籍', 999, 0, '');",
+    "empty": "CREATE TABLE items (code text NOT NULL, name text NOT NULL, category text NOT NULL, price integer NOT NULL, stock integer, note text);"
+  },
+  "base": {
+    "example": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders VALUES\n  (101, 1, 3000, '支払済み'),\n  (102, 1, 3000, '支払済み'),\n  (103, 2, 4500, '支払済み'),\n  (104, 3, 8000, 'キャンセル'),\n  (105, 2, 2800, '支払済み');",
+    "other": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);\nINSERT INTO orders VALUES\n  (219, 8, 2999, '支払済み'),\n  (267, 9, 3000, 'キャンセル'),\n  (215, 8, 3001, '支払済み'),\n  (205, 5, 3000, '支払済み'),\n  (218, 5, 3000, '支払済み'),\n  (208, 9, 5000, '支払済み'),\n  (207, 9, 4999, '支払済み'),\n  (230, 8, 7000, '未払い'),\n  (250, 5, 0, '支払済み');",
+    "empty": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL);"
+  },
+  "parcels": {
+    "example": "CREATE TABLE parcels (slip_no text NOT NULL, area text NOT NULL, service text NOT NULL, weight integer NOT NULL, fee integer NOT NULL, sent_on date);\nINSERT INTO parcels VALUES\n  ('007', '東', '速達', 500, 800, '2026-04-30'),\n  ('011', '西', '普通', 499, 500, '2026-03-31'),\n  ('012', '東', '普通', 1000, 900, NULL),\n  ('018', '南', '速達', 800, 800, '2026-04-01'),\n  ('022', '西', '速達', 300, 700, NULL),\n  ('105', '北', '普通', 200, 300, '2026-05-01');",
+    "other": "CREATE TABLE parcels (slip_no text NOT NULL, area text NOT NULL, service text NOT NULL, weight integer NOT NULL, fee integer NOT NULL, sent_on date);\nINSERT INTO parcels VALUES\n  ('012', '西', '速達', 1000, 500, '2026-05-01'),\n  ('004', '西', '普通', 999, 800, NULL),\n  ('002', '南', '普通', 500, 801, '2026-04-30'),\n  ('009', '東', '速達', 501, 800, NULL),\n  ('003', '東', '速達', 499, 799, '2026-04-01'),\n  ('001', '東', '普通', 700, 900, '2026-04-06'),\n  ('018', '北', '速達', 1050, 800, '2026-04-10');",
+    "empty": "CREATE TABLE parcels (slip_no text NOT NULL, area text NOT NULL, service text NOT NULL, weight integer NOT NULL, fee integer NOT NULL, sent_on date);"
+  },
+  "batteries": {
+    "example": "CREATE TABLE batteries (serial text NOT NULL, level integer NOT NULL, section text NOT NULL);\nINSERT INTO batteries VALUES\n  ('007', 20, '本社'),\n  ('002', 19, '支店'),\n  ('081', 21, '倉庫'),\n  ('017', 0, '支店');",
+    "other": "CREATE TABLE batteries (serial text NOT NULL, level integer NOT NULL, section text NOT NULL);\nINSERT INTO batteries VALUES\n  ('19', 20, '本社'),\n  ('13', 21, '支店'),\n  ('18', 1, '本社'),\n  ('34', 100, '倉庫');",
+    "empty": "CREATE TABLE batteries (serial text NOT NULL, level integer NOT NULL, section text NOT NULL);"
+  }
+}

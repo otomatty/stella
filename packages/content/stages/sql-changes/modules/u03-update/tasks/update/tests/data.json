@@ -1,0 +1,26 @@
+{
+  "drafts": {
+    "example": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));\nINSERT INTO drafts VALUES\n  (8, '008', '確定'),\n  (7, '007', '仮'),\n  (9, '014', '仮');",
+    "other": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));\nINSERT INTO drafts VALUES\n  (11, '011', '仮'),\n  (7, '072', '保留'),\n  (8, '008', '仮'),\n  (39, '007', '確定');",
+    "empty": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));",
+    "already": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));\nINSERT INTO drafts VALUES\n  (8, '008', '確定'),\n  (7, '007', '確定'),\n  (9, '014', '仮');"
+  },
+  "jobs": {
+    "example": "CREATE TABLE jobs (job_id integer NOT NULL, asset text NOT NULL, state text NOT NULL, PRIMARY KEY (job_id));\nINSERT INTO jobs VALUES\n  (1, '001', '完了'),\n  (2, '032', '待機'),\n  (3, '044', '作業中');",
+    "other": "CREATE TABLE jobs (job_id integer NOT NULL, asset text NOT NULL, state text NOT NULL, PRIMARY KEY (job_id));\nINSERT INTO jobs VALUES\n  (2, '017', '保留'),\n  (13, '011', '待機'),\n  (7, '032', '待機');",
+    "empty": "CREATE TABLE jobs (job_id integer NOT NULL, asset text NOT NULL, state text NOT NULL, PRIMARY KEY (job_id));",
+    "already": "CREATE TABLE jobs (job_id integer NOT NULL, asset text NOT NULL, state text NOT NULL, PRIMARY KEY (job_id));\nINSERT INTO jobs VALUES\n  (1, '001', '完了'),\n  (2, '032', '完了'),\n  (3, '044', '作業中');"
+  },
+  "stockroom": {
+    "example": "CREATE TABLE stockroom (slot_id integer NOT NULL, code text NOT NULL, qty integer NOT NULL, PRIMARY KEY (slot_id), CHECK(qty >= 0));\nINSERT INTO stockroom VALUES\n  (1, '005', 0),\n  (2, '011', 5);",
+    "other": "CREATE TABLE stockroom (slot_id integer NOT NULL, code text NOT NULL, qty integer NOT NULL, PRIMARY KEY (slot_id), CHECK(qty >= 0));\nINSERT INTO stockroom VALUES\n  (4, '002', 9),\n  (2, '004', 1),\n  (1, '003', 10);",
+    "empty": "CREATE TABLE stockroom (slot_id integer NOT NULL, code text NOT NULL, qty integer NOT NULL, PRIMARY KEY (slot_id), CHECK(qty >= 0));",
+    "already": "CREATE TABLE stockroom (slot_id integer NOT NULL, code text NOT NULL, qty integer NOT NULL, PRIMARY KEY (slot_id), CHECK(qty >= 0));\nINSERT INTO stockroom VALUES\n  (1, '005', 7),\n  (2, '011', 5);"
+  },
+  "repairs": {
+    "example": "CREATE TABLE repairs (repair_id integer NOT NULL, state text NOT NULL, cost integer NOT NULL, PRIMARY KEY(repair_id));\nINSERT INTO repairs VALUES\n  (31, '依頼中', 0),\n  (32, '依頼中', 1000),\n  (33, '完了', 900);",
+    "other": "CREATE TABLE repairs (repair_id integer NOT NULL, state text NOT NULL, cost integer NOT NULL, PRIMARY KEY(repair_id));\nINSERT INTO repairs VALUES\n  (31, '完了', 1400),\n  (38, '依頼中', 0),\n  (36, '完了', 0);",
+    "empty": "CREATE TABLE repairs (repair_id integer NOT NULL, state text NOT NULL, cost integer NOT NULL, PRIMARY KEY(repair_id));",
+    "already": "CREATE TABLE repairs (repair_id integer NOT NULL, state text NOT NULL, cost integer NOT NULL, PRIMARY KEY(repair_id));\nINSERT INTO repairs VALUES\n  (31, '依頼中', 1000),\n  (32, '依頼中', 1000),\n  (33, '完了', 900);"
+  }
+}

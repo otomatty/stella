@@ -19,6 +19,7 @@ import {
   taskCheckCacheKey,
 } from "./lib/task-check-cache.js";
 import { chapterPractice, courseProgressionIssues } from "./lib/devlab-progression.js";
+import { sqlProgressionIssues } from "./lib/sql-progression.js";
 import { taskCheckChangedStages } from "./lib/task-check-changed.js";
 import { DependencyPool, runTaskChecks, taskCheckConcurrency } from "./lib/task-check-pool.js";
 import { BUN_RESOURCES_DIR, mutantsFail, solutionPasses } from "./lib/task-run-check.js";
@@ -83,6 +84,8 @@ const { tasks, codingRules } = buildContentManifest();
 const progression = courseProgressionIssues(chapterPractice(tasks));
 if (progression.length)
   throw new Error(["開発ラボGの演習を見直してください", ...progression].join("\n"));
+const sqlIssues = await sqlProgressionIssues(tasks);
+if (sqlIssues.length) throw new Error(["SQL実践の演習を見直してください", ...sqlIssues].join("\n"));
 // コーディング規則の正本 (07 §6.4.1)。課題が指す規則の存在・範囲・導入済みかは
 // buildContentManifest が確かめる。正本そのものが無いことはここで止める。
 if (!codingRules.some((rule) => rule.scope === "common"))

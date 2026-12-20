@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-aggregate/u01-count@2",
+  "contentHash": "08e3b78263ba259dd0dccd99e50f42ea2c6052bfe961d121e23faa1102e01844",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-count/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-group"],
+      "usedFor": "「行をまとめて数える」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-count/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-comparison"],
+      "usedFor": "「値が入った行だけを数える」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-count/knowledge.md",
+      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-group", "SRC-pg18-comparison"],
+      "usedFor": "「数える対象を決める」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/count/README.md",
+      "sourceRefs": [
+        "SRC-pg18-aggs",
+        "SRC-pg18-group",
+        "SRC-pg18-comparison",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-order",
+        "SRC-pg18-from",
+        "SRC-pg18-dates"
+      ],
+      "usedFor": "「数える対象を決める」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

@@ -51,6 +51,7 @@
     "./tasks/manifest": "./src/tasks/manifest.ts",
     "./tasks/manual-completion": "./src/tasks/manual-completion.ts",
     "./tasks/problems": "./src/tasks/problems.ts",
+    "./tasks/problem-figures": "./src/tasks/problem-figures.ts",
     "./tasks/problem-steps": "./src/tasks/problem-steps.ts",
     "./tasks/step-lock": "./src/tasks/step-lock.ts",
     "./tasks/environment": "./src/tasks/environment.ts",

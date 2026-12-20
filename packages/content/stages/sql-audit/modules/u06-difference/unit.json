@@ -1,0 +1,33 @@
+{
+  "plannedHours": 3.5,
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-join-customers",
+      "sql-audit-scope",
+      "sql-audit-trace",
+      "sql-audit-subquery",
+      "sql-audit-cte",
+      "sql-audit-compare",
+      "sql-aggregate-count",
+      "sql-lists-period",
+      "sql-join-inner",
+      "sql-aggregate-having",
+      "sql-aggregate-groups",
+      "sql-aggregate-people",
+      "sql-join-left"
+    ],
+    "assesses": [
+      "sql-audit-difference",
+      "sql-columns",
+      "sql-verify",
+      "sql-identity",
+      "sql-join-double",
+      "sql-audit-trace",
+      "sql-audit-cte"
+    ]
+  },
+  "reuses": []
+}

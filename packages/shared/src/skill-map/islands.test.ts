@@ -35,6 +35,7 @@ describe("filterIslandStages", () => {
     stage("aws-clf-c02-basics", "AWS資格"),
     stage("claude-developer-foundations", "Anthropic認定資格"),
     stage("salesforce-dev-basics", "Salesforce案件"),
+    stage("sql-select", "SQL実践"),
   ];
 
   it("条件を満たしていない島は存在ごと落ちる (本土は常に残る)", () => {
@@ -159,5 +160,12 @@ describe("dropIslandsUnknownToClient", () => {
     expect(SKILL_MAP_ISLAND_MIN_TIERS["開発ラボG"]).toBe(7);
     expect(slugsOf(dropIslandsUnknownToClient([lab, aws], "7"))).toEqual(slugsOf([lab, aws]));
     expect(slugsOf(dropIslandsUnknownToClient([lab, aws], "6"))).toEqual(slugsOf([aws]));
+  });
+
+  it("SQL実践は tiers=8 から配り、従来のバックエンドの SQL は常に残す", () => {
+    const backend = stage("sql-basics", "バックエンド");
+    const first = stage("sql-select", "SQL実践");
+    expect(dropIslandsUnknownToClient([backend, first], "7")).toEqual([backend]);
+    expect(dropIslandsUnknownToClient([backend, first], "8")).toEqual([backend, first]);
   });
 });

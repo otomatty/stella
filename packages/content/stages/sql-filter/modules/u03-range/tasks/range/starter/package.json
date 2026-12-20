@@ -1,0 +1,14 @@
+{
+  "name": "stella-db",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest",
+    "lint": "oxlint"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.8",
+    "oxlint": "1.93.0",
+    "vitest": "5.0.3"
+  }
+}

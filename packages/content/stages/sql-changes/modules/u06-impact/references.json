@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-changes/u06-impact@2",
+  "contentHash": "01ccae2f0b8c1e1694987afcf17252b91a5cbe36f899de65047869ebbeae2b8d",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-impact/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-update", "SRC-pg18-aggs", "SRC-pg18-group"],
+      "usedFor": "「変わった記録と変わらない記録を追う」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-impact/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-ranks", "SRC-pg18-window", "SRC-pg18-cte"],
+      "usedFor": "「翌月の増減にも目を向ける」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-impact/knowledge.md",
+      "sourceRefs": [
+        "SRC-pg18-update",
+        "SRC-pg18-aggs",
+        "SRC-pg18-group",
+        "SRC-pg18-ranks",
+        "SRC-pg18-window",
+        "SRC-pg18-cte"
+      ],
+      "usedFor": "「訂正後の影響を報告する」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/impact/README.md",
+      "sourceRefs": [
+        "SRC-pg18-update",
+        "SRC-pg18-aggs",
+        "SRC-pg18-group",
+        "SRC-pg18-ranks",
+        "SRC-pg18-window",
+        "SRC-pg18-cte",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-trans",
+        "SRC-pg18-insert",
+        "SRC-pg18-returning",
+        "SRC-pg18-order",
+        "SRC-pg18-from",
+        "SRC-pg18-comparison",
+        "SRC-pg18-dates",
+        "SRC-pg18-cond"
+      ],
+      "usedFor": "「訂正後の影響を報告する」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

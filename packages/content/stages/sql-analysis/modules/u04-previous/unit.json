@@ -1,0 +1,17 @@
+{
+  "plannedHours": 3.5,
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-audit-difference",
+      "sql-analysis-rank",
+      "sql-lists-sort",
+      "sql-aggregate-amounts",
+      "sql-lists-period"
+    ],
+    "assesses": ["sql-analysis-previous", "sql-columns"]
+  },
+  "reuses": []
+}

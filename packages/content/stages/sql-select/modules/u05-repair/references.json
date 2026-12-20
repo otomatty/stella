@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-select/u05-repair@2",
+  "contentHash": "f5ad45e7a72eee42245d9ec09a125b4a62e74e18a9e11ae4c3d385afb6833b3d",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-repair/t1-read/slides.md",
+      "sourceRefs": ["SRC-pg18-errors", "SRC-pg18-syntax"],
+      "usedFor": "「エラーの場所を探す」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-repair/t2-names/slides.md",
+      "sourceRefs": ["SRC-pg18-errors", "SRC-pg18-from"],
+      "usedFor": "「表名と列名の誤りを直す」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-repair/t3-separator/slides.md",
+      "sourceRefs": ["SRC-pg18-syntax", "SRC-pg18-columns"],
+      "usedFor": "「カンマの抜けを見つける」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-repair/t4-mismatch/slides.md",
+      "sourceRefs": ["SRC-pg18-query", "SRC-pg18-columns"],
+      "usedFor": "「動くSQLの間違いを探す」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-repair/knowledge.md",
+      "sourceRefs": [
+        "SRC-pg18-errors",
+        "SRC-pg18-syntax",
+        "SRC-pg18-from",
+        "SRC-pg18-columns",
+        "SRC-pg18-query"
+      ],
+      "usedFor": "「エラーと結果の違いを直す」の知識問題で扱う表の性質と正答の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/repair-query/README.md",
+      "sourceRefs": [
+        "SRC-pg18-errors",
+        "SRC-pg18-syntax",
+        "SRC-pg18-from",
+        "SRC-pg18-columns",
+        "SRC-pg18-query"
+      ],
+      "usedFor": "「止まったSQLと、結果の違うSQLを直す」の出力と判定の根拠。実技の依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

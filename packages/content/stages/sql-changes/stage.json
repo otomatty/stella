@@ -1,0 +1,24 @@
+{
+  "format": 2,
+  "title": "08 データを安全に変更する",
+  "category": "SQL実践",
+  "color": "green",
+  "description": "使い捨ての練習用データベースで登録・訂正・削除を行います。対象外の行を保ち、変更を取り消した場合も検算します。",
+  "header": "データを安全に変更する",
+  "tenantId": "ses",
+  "audience": "granted",
+  "prerequisites": ["sql-analysis"],
+  "parent": "sql-analysis",
+  "plannedHours": 19.5,
+  "environment": "db-02",
+  "canDo": "対象の事前確認から訂正と履歴の記録、失敗時の取り消し、変更後の検算まで行える",
+  "theme": "SQLで仕事のデータを扱う",
+  "modules": {
+    "u01-precheck": "変更前に止まれるようにする",
+    "u02-trial": "試して取り消す",
+    "u03-update": "狙った行だけを直す",
+    "u04-delete": "取り消しと削除を使い分ける",
+    "u05-atomic": "複数の変更をまとめる",
+    "u06-impact": "訂正後の影響を報告する"
+  }
+}

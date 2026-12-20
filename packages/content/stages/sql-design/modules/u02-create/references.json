@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-design/u02-create@2",
+  "contentHash": "c5207a74e08ae4a42da17af96c427965d16818e53ef6ce6bd5ecd2c52ffbe12f",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-create/t1-start/slides.md",
+      "sourceRefs": ["SRC-pg18-create", "SRC-pg18-ddl", "SRC-pg18-types"],
+      "usedFor": "「値の形を型で決める」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-create/t2-apply/slides.md",
+      "sourceRefs": ["SRC-pg18-constraints", "SRC-pg18-ddl"],
+      "usedFor": "「組で1行を識別する」の動作と注意点を確認。例と説明は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-create/t2-apply/assets/paired-key.svg",
+      "sourceRefs": ["SRC-pg18-constraints", "SRC-pg18-ddl"],
+      "usedFor": "スライドと演習に共通する図を制作。貸出が違えば同じ明細番号1を使えます。今回も注文ごとに明細番号が1から始まります。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-create/knowledge.md",
+      "sourceRefs": ["SRC-pg18-create", "SRC-pg18-ddl", "SRC-pg18-types", "SRC-pg18-constraints"],
+      "usedFor": "「表と列を作る」の理解を確かめる設問の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/create/README.md",
+      "sourceRefs": [
+        "SRC-pg18-create",
+        "SRC-pg18-ddl",
+        "SRC-pg18-types",
+        "SRC-pg18-constraints",
+        "SRC-pg18-columns",
+        "SRC-pg18-query",
+        "SRC-pg18-order"
+      ],
+      "usedFor": "「表と列を作る」で扱う操作と結果の確認。依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

@@ -100,7 +100,7 @@ test("ポイント交換の価格が変わったら最新の価格で確認し�
       json: { purchase: { stage_id: offer.stage_id, price_paid: price, balance: 70 } },
     });
   });
-  await page.route("**/api/skill-map/mine?tiers=7", async (route) => {
+  await page.route("**/api/skill-map/mine?tiers=8", async (route) => {
     if (!acquired) return route.continue();
     const response = await route.fetch();
     const body: { skill_map: { stages: unknown[] } } = await response.json();

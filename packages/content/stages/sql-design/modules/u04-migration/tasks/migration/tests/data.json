@@ -1,0 +1,34 @@
+{
+  "drafts": {
+    "example": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));\nINSERT INTO drafts VALUES\n  (8, '008', '確定'),\n  (7, '007', '仮'),\n  (9, '014', '仮');",
+    "other": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));\nINSERT INTO drafts VALUES\n  (11, '011', '仮'),\n  (7, '072', '保留'),\n  (8, '008', '仮'),\n  (39, '007', '確定');",
+    "empty": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));",
+    "failure": "CREATE TABLE drafts (draft_id integer NOT NULL, code text NOT NULL, state text NOT NULL, PRIMARY KEY (draft_id));\nINSERT INTO drafts VALUES\n  (8, '008', '確定'),\n  (7, '007', '仮'),\n  (9, '014', '仮');"
+  },
+  "jobs": {
+    "example": "CREATE TABLE jobs (job_id integer NOT NULL, asset text NOT NULL, state text NOT NULL, PRIMARY KEY (job_id));\nINSERT INTO jobs VALUES\n  (1, '001', '完了'),\n  (2, '032', '待機'),\n  (3, '044', '作業中');",
+    "other": "CREATE TABLE jobs (job_id integer NOT NULL, asset text NOT NULL, state text NOT NULL, PRIMARY KEY (job_id));\nINSERT INTO jobs VALUES\n  (2, '017', '保留'),\n  (13, '011', '待機'),\n  (7, '032', '待機');",
+    "empty": "CREATE TABLE jobs (job_id integer NOT NULL, asset text NOT NULL, state text NOT NULL, PRIMARY KEY (job_id));"
+  },
+  "stockroom": {
+    "example": "CREATE TABLE stockroom (slot_id integer NOT NULL, code text NOT NULL, qty integer NOT NULL, PRIMARY KEY (slot_id), CHECK(qty >= 0));\nINSERT INTO stockroom VALUES\n  (1, '005', 0),\n  (2, '011', 5);",
+    "other": "CREATE TABLE stockroom (slot_id integer NOT NULL, code text NOT NULL, qty integer NOT NULL, PRIMARY KEY (slot_id), CHECK(qty >= 0));\nINSERT INTO stockroom VALUES\n  (4, '002', 9),\n  (2, '004', 1),\n  (1, '003', 10);",
+    "empty": "CREATE TABLE stockroom (slot_id integer NOT NULL, code text NOT NULL, qty integer NOT NULL, PRIMARY KEY (slot_id), CHECK(qty >= 0));"
+  },
+  "migration_log": {
+    "example": "CREATE TABLE migration_log (log_id integer NOT NULL, action text NOT NULL, PRIMARY KEY (log_id));\nINSERT INTO migration_log VALUES\n  (1, '登録');",
+    "other": "CREATE TABLE migration_log (log_id integer NOT NULL, action text NOT NULL, PRIMARY KEY (log_id));\nINSERT INTO migration_log VALUES\n  (2, '準備');",
+    "empty": "CREATE TABLE migration_log (log_id integer NOT NULL, action text NOT NULL, PRIMARY KEY (log_id));",
+    "failure": "CREATE TABLE migration_log (log_id integer NOT NULL, action text NOT NULL, PRIMARY KEY (log_id));\nINSERT INTO migration_log VALUES\n  (1, '登録');\nALTER TABLE migration_log ADD CONSTRAINT training_failure CHECK(false) NOT VALID;"
+  },
+  "corrected": {
+    "example": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL, ordered_on date NOT NULL, paid_at timestamptz, shipping integer NOT NULL, coupon text, PRIMARY KEY (order_id));\nINSERT INTO orders VALUES\n  (101, 1, 3000, '支払済み', '2026-03-31', '2026-04-01 00:00+09', 500, 'X1'),\n  (102, 1, 3000, 'キャンセル', '2026-04-30', '2026-04-30 23:59:59.5+09', 0, NULL),\n  (103, 2, 4500, '支払済み', '2026-04-10', '2026-04-15 12:00+09', 300, 'X1'),\n  (104, 3, 8000, 'キャンセル', '2026-04-17', '2026-04-18 12:00+09', 300, NULL),\n  (105, 2, 2800, '支払済み', '2026-04-23', '2026-04-25 11:00+09', 200, NULL),\n  (106, 1, 4000, '支払済み', '2026-04-30', '2026-05-01 00:00+09', 500, 'X2'),\n  (107, 2, 6000, '支払済み', '2026-03-31', '2026-03-31 23:59:59+09', 0, NULL),\n  (108, 3, 7000, '未払い', '2026-04-20', NULL, 300, NULL),\n  (109, 2, 5000, '支払済み', '2026-06-30', '2026-07-01 00:00+09', 0, NULL);",
+    "other": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL, ordered_on date NOT NULL, paid_at timestamptz, shipping integer NOT NULL, coupon text, PRIMARY KEY (order_id));\nINSERT INTO orders VALUES\n  (102, 1, 2999, 'キャンセル', '2026-04-10', '2026-04-30 23:59:59.7+09', 100, 'Q2'),\n  (101, 1, 3000, '支払済み', '2026-03-31', '2026-04-01 00:00+09', 0, NULL),\n  (103, 2, 4500, '支払済み', '2026-04-01', '2026-04-01 00:00+09', 500, NULL),\n  (106, 1, 4000, '支払済み', '2026-04-29', '2026-04-30 23:59:59+09', 0, 'Q3'),\n  (217, 5, 2000, '支払済み', '2026-04-03', '2026-04-04 11:00+09', 200, NULL),\n  (216, 5, 2000, '支払済み', '2026-04-02', '2026-04-02 12:00+09', 100, 'Q3'),\n  (215, 5, 2000, '支払済み', '2026-04-01', '2026-04-01 00:00+09', 100, 'Q1'),\n  (210, 3, 9000, 'キャンセル', '2026-04-30', '2026-04-30 12:00+09', 0, 'Q3'),\n  (220, 2, 4600, '支払済み', '2026-04-01', '2026-05-01 00:00+09', 500, NULL),\n  (211, 9, 4000, '支払済み', '2026-04-14', '2026-04-14 08:00+09', 100, 'Q5'),\n  (206, 9, 4000, '支払済み', '2026-04-04', '2026-04-04 08:00+09', 100, 'Q5'),\n  (204, 6, 5500, '未払い', '2026-04-01', NULL, 0, NULL),\n  (237, 2, 7100, '支払済み', '2026-06-10', '2026-06-30 12:00+09', 0, 'Q4'),\n  (234, 2, 3100, '支払済み', '2026-07-30', '2026-08-01 00:00+09', 0, NULL);",
+    "empty": "CREATE TABLE orders (order_id integer NOT NULL, customer_id integer NOT NULL, amount integer NOT NULL, status text NOT NULL, ordered_on date NOT NULL, paid_at timestamptz, shipping integer NOT NULL, coupon text, PRIMARY KEY (order_id));"
+  },
+  "machines": {
+    "example": "CREATE TABLE machines (machine_id integer NOT NULL, code text NOT NULL, installed_on date NOT NULL, PRIMARY KEY (machine_id));\nINSERT INTO machines VALUES\n  (1, 'A-2', '2025-04-10'),\n  (4, 'A-3', '2025-07-01');",
+    "other": "CREATE TABLE machines (machine_id integer NOT NULL, code text NOT NULL, installed_on date NOT NULL, PRIMARY KEY (machine_id));\nINSERT INTO machines VALUES\n  (22, 'B-2', '2026-01-03'),\n  (23, 'B-3', '2026-04-05');",
+    "empty": "CREATE TABLE machines (machine_id integer NOT NULL, code text NOT NULL, installed_on date NOT NULL, PRIMARY KEY (machine_id));"
+  }
+}

@@ -5,6 +5,7 @@ describe("taskCheckChangedStages", () => {
   it.each([
     "packages/content/environments/ts-test-02.json",
     "packages/content/src/manifest.ts",
+    "packages/content/src/problem-statements.ts",
     "packages/content/src/task-content.ts",
     "packages/content/src/task-schema.ts",
     "bun.lock",

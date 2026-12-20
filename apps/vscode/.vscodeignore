@@ -1,6 +1,7 @@
 .vscode/**
 src/**
 **/*.ts
+**/*.tsbuildinfo
 **/*.map
 esbuild.mjs
 tsconfig.json

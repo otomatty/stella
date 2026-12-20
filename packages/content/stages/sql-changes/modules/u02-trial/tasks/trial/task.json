@@ -1,0 +1,159 @@
+{
+  "id": "sql-changes/u02-trial/trial",
+  "title": "試して取り消す",
+  "kind": "connection",
+  "pattern": "sql-work-8-trial",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-analysis-monthly",
+      "sql-changes-precheck",
+      "sql-lists-sort",
+      "sql-filter-match"
+    ],
+    "assesses": [
+      "sql-changes-trial",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-insert",
+    "SRC-pg18-syntax",
+    "SRC-pg18-trans",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-order",
+    "SRC-pg18-from",
+    "SRC-pg18-comparison"
+  ],
+  "estimatedMinutes": 108,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　現在の仮登録を読む",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "sql-lists:problem-u01-sort-sort-q02",
+        "sql-select:2-1-1",
+        "sql-lists:1-1-2",
+        "1-1-2",
+        "sql-analysis:5-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "1行を登録する",
+      "folder": true,
+      "after": "2-1-1",
+      "refs": [
+        "problem-u02-trial-trial-q01",
+        "sql-select:3-1-2",
+        "sql-analysis:5-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "試して取り消す",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-trial-trial-q02",
+        "sql-select:3-1-2",
+        "sql-filter:1-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "取り消した後も読み直す",
+      "folder": true,
+      "after": "2-1-2",
+      "refs": [
+        "problem-u02-trial-trial-q03",
+        "sql-select:3-1-2",
+        "sql-filter:1-1-1",
+        "2-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "確定してから照合する",
+      "folder": true,
+      "after": "2-1-3",
+      "refs": [
+        "problem-u02-trial-trial-q04",
+        "sql-select:3-1-2",
+        "sql-filter:1-1-1",
+        "2-1-2"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "修正　確定の取り違えを直す",
+      "folder": true,
+      "after": "2-1-3",
+      "refs": [
+        "problem-u02-trial-trial-q05",
+        "sql-select:5-1-4",
+        "sql-filter:1-1-1",
+        "2-1-2"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認A　棚への仮登録",
+      "folder": true,
+      "after": "2-1-3",
+      "refs": [
+        "problem-u02-trial-trial-q06",
+        "sql-select:problem-u04-values-read-values-q04",
+        "sql-select:4-1-2",
+        "sql-filter:1-1-1",
+        "2-1-2"
+      ],
+      "statementFile": "statements/q07.md"
+    },
+    {
+      "id": "q08",
+      "title": "確認B　新しい識別札",
+      "folder": true,
+      "after": "2-1-3",
+      "refs": [
+        "problem-u02-trial-trial-q05",
+        "sql-select:3-1-2",
+        "sql-filter:1-1-1",
+        "2-1-2"
+      ],
+      "statementFile": "statements/q08.md"
+    }
+  ]
+}

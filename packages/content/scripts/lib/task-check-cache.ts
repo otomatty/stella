@@ -12,6 +12,7 @@ import { createHash } from "node:crypto";
 import { lstatSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import type { TaskManifest } from "../../../shared/src/tasks/manifest.js";
+import { problemFigurePath } from "../../../shared/src/tasks/problem-figures.js";
 import type { TaskSeed } from "../../src/task-content.js";
 
 /** オブジェクトのキー順に依存しない JSON。配列の順は内容の一部として残す。 */
@@ -47,11 +48,16 @@ export function taskCheckCacheKey(input: TaskCheckCacheInput): string {
       const fields: Record<string, unknown> = { ...problem };
       delete fields.title;
       delete fields.after;
+      delete fields.figures;
       return fields;
     });
   }
   const files = { ...input.files };
   delete files[".stella/task.json"];
+  // 図の整合性は毎回検査する。配布から除いた場合でも SQL の実行・採点結果は変わらない。
+  for (const problem of input.manifest.problems ?? []) {
+    for (const figure of problem.figures ?? []) delete files[problemFigurePath(figure.sha256)];
+  }
   return createHash("sha256")
     .update(
       JSON.stringify(

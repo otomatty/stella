@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "2.1",
+  "unitId": "sql-select/u01-first-query@2",
+  "contentHash": "bc094008f4bcd27a139137d8a7ea642a673e9febff83b853de4db59e8d20a396",
+  "environmentRef": "db-02@1",
+  "uses": [
+    {
+      "contentId": "l1-table/t1-database/slides.md",
+      "sourceRefs": ["SRC-pg18-table"],
+      "usedFor": "「注文をどこから探すか」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-table/t2-cell/slides.md",
+      "sourceRefs": ["SRC-pg18-table"],
+      "usedFor": "「1件の金額を見つける」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-table/t2-cell/assets/order.svg",
+      "sourceRefs": ["SRC-pg18-table"],
+      "usedFor": "受注票を例に、行と列から値を見つける操作を図示。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-table/t3-run/slides.md",
+      "sourceRefs": ["SRC-pg18-query", "SRC-pg18-table"],
+      "usedFor": "「最初のSQLを動かす」で使う表とSQLの性質を確認。説明と例は教材用に作成。",
+      "authorship": "summary",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-table/t3-run/assets/order-column.svg",
+      "sourceRefs": ["SRC-pg18-query", "SRC-pg18-table"],
+      "usedFor": "スライドと演習に共通する図を制作。受注票の左の列で注文番号を確認します。初めのSQLで出た商品代金と、倉庫に渡す注文番号を見比べましょう。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-table/steps.md",
+      "sourceRefs": ["SRC-devlab-node-download-20261119", "SRC-pg18-query"],
+      "usedFor": "Node.jsの導入先と検索文の例を確認。必要な版と操作はdb-02とSTELLA拡張に基づく。",
+      "authorship": "original",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "l1-table/knowledge.md",
+      "sourceRefs": ["SRC-pg18-table", "SRC-pg18-query"],
+      "usedFor": "「表から1件を読み取る」の知識問題で扱う表の性質と正答の根拠。設問と選択肢は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    },
+    {
+      "contentId": "tasks/read-table/README.md",
+      "sourceRefs": ["SRC-pg18-table", "SRC-pg18-query"],
+      "usedFor": "「受注票を見て、はじめてのSQLを動かす」の出力と判定の根拠。実技の依頼、架空の表、採点例、図は独自に作成。",
+      "authorship": "original-exercise",
+      "reuse": "concept-reference",
+      "reviewStatus": "draft"
+    }
+  ]
+}

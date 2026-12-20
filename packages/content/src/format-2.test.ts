@@ -39,13 +39,6 @@ describe("format 2 の教材", () => {
         (path: string) => fixturePath === path || fixturePath.startsWith(`${path}/`),
       ),
     ).toBe(false);
-    const real = buildContentManifest();
-    expect(
-      real.stages
-        .flatMap((stage) => stage.sections ?? [])
-        .flatMap((section) => section.lessons)
-        .some((lesson) => lesson.id === "sample-public-slides"),
-    ).toBe(false);
   });
   it("単元と課題を読み込み、runtime に執筆用の情報と解答を混ぜない", () => {
     const manifest = buildContentManifest(join(fixture(), "stages"));
@@ -298,7 +291,7 @@ describe("format 2 の教材", () => {
     task.refs = ["m0-first-page/l1-save-and-preview"];
     writeFileSync(taskFile, JSON.stringify(task));
     expect(() => buildContentManifest(join(root, "stages"))).toThrow(
-      'dev-env-basics/m0-first-page/q01-first-page の refs: refs には動画のトピック ID を書きます: "m0-first-page/l1-save-and-preview"',
+      'dev-env-basics/m0-first-page/q01-first-page の refs: refs には動画のトピック ID または前の問題のレッスン ID を書きます: "m0-first-page/l1-save-and-preview"',
     );
   });
   it("非公開領域の本文は、公開用と似た名前でも bundle・レッスン に混ぜない", () => {

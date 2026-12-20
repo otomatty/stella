@@ -1,0 +1,4 @@
+BEGIN;
+ALTER TABLE drafts
+ADD COLUMN channel text NOT NULL DEFAULT '未分類';
+COMMIT;

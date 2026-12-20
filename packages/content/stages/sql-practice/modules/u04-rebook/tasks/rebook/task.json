@@ -1,0 +1,160 @@
+{
+  "id": "sql-practice/u04-rebook/rebook",
+  "title": "予約台帳を変更する",
+  "kind": "connection",
+  "pattern": "sql-work-10-rebook",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-design-history",
+      "sql-practice-attendance",
+      "sql-filter-match",
+      "sql-join-left",
+      "sql-aggregate-groups",
+      "sql-changes-update",
+      "sql-changes-trial",
+      "sql-design-migration"
+    ],
+    "assesses": [
+      "sql-practice-rebook",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-update",
+    "SRC-pg18-constraints",
+    "SRC-pg18-trans",
+    "SRC-pg18-returning",
+    "SRC-pg18-alter",
+    "SRC-pg18-aggs",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-insert",
+    "SRC-pg18-cte",
+    "SRC-pg18-group",
+    "SRC-pg18-from",
+    "SRC-pg18-comparison"
+  ],
+  "estimatedMinutes": 162,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　番号とイベントを照合",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u01-roster-roster-q01",
+        "sql-select:2-1-1",
+        "sql-filter:1-1-1",
+        "3-1-2",
+        "sql-design:7-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "席が空いているかを調べる",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u02-seats-seats-q03",
+        "sql-select:3-1-2",
+        "sql-join:3-1-2",
+        "sql-aggregate:4-1-1"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "再予約を確定する",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "sql-changes:problem-u06-impact-impact-q02",
+        "sql-select:3-1-2",
+        "sql-changes:3-1-2",
+        "sql-changes:2-1-2"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "修正　二度目の操作を直す",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u04-rebook-rebook-q03",
+        "sql-select:5-1-4",
+        "sql-changes:3-1-2",
+        "sql-changes:2-1-2"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "再予約後の空席を照合",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-rebook-rebook-q04",
+        "sql-select:3-1-2",
+        "sql-changes:3-1-2",
+        "sql-changes:2-1-2",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　受付区分を移行する",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-rebook-rebook-q03",
+        "sql-design:problem-u04-migration-migration-q02",
+        "sql-select:6-1-3",
+        "sql-changes:2-1-2",
+        "sql-design:4-1-1",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　返却を記録する",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-rebook-rebook-q04",
+        "sql-changes:problem-u05-atomic-atomic-q04",
+        "sql-select:3-1-2",
+        "sql-changes:3-1-2",
+        "sql-changes:2-1-2",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

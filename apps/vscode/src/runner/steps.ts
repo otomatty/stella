@@ -54,9 +54,11 @@ import {
   parseOxlintReport,
   parsePlaywrightReport,
   parsePrettierList,
+  parseSqlPreview,
   parseTscDiagnostics,
   parseVitestReport,
   redactLocalPaths,
+  type SqlPreview,
   summarizeLint,
 } from "./parsers.js";
 import type { ProcessOutcome, ProcessSpec } from "./process.js";
@@ -93,8 +95,8 @@ export interface StepContext {
   toolVersions: Partial<Record<EnvironmentTool, string>>;
   /** CI と公開の課題で、受講者が入力した実行・公開先の URL (拡張の入力欄から)。 */
   ci?: CiRunInput;
-  /** 手順が結果に残すもの (CI の申告)。 */
-  outputs: { ci?: CiRunClaim };
+  /** SQL の表は画面にだけ渡し、CI の申告だけを実行記録に残す。 */
+  outputs: { ci?: CiRunClaim; sqlPreview?: SqlPreview };
   exec: (
     spec: Omit<ProcessSpec, "env"> & {
       env?: NodeJS.ProcessEnv;
@@ -249,6 +251,7 @@ export function requiredPackages(manifest: TaskManifest): string[] {
   const plan = RUNNERS[manifest.runner].plan;
   const packages: string[] = [];
   if (plan === "vitest" || plan === "typescript") packages.push("vitest");
+  if (manifest.runner === "db") packages.push("@electric-sql/pglite");
   if (plan === "typescript") packages.push("typescript");
   if (plan === "playwright" || plan === "next") packages.push("@playwright/test");
   if (plan === "next") packages.push("next");
@@ -760,8 +763,13 @@ export const vitestStep: StepDefinition = {
     });
     const stopped = interrupted(out, "テスト", "failed");
     if (stopped) return stopped;
-    const parsed = parseVitestReport(await readJson(output), ctx.root);
+    const report = await readJson(output);
+    const parsed = parseVitestReport(report, ctx.root);
     if (!parsed) return errorOutcome("テストの結果を読めませんでした", out);
+    if (ctx.manifest.runner === "db" && ctx.problem) {
+      const preview = parseSqlPreview(report, ctx.root, ctx.problem.test);
+      if (preview) ctx.outputs.sqlPreview = preview;
+    }
     const log = parsed.status === "passed" ? "" : tailLines(out.stderr);
     return log ? { ...parsed, logTail: log } : parsed;
   },

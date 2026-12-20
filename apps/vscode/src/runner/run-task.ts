@@ -52,6 +52,7 @@ import {
   writeStateFile,
 } from "./files.js";
 import { protectedTaskFiles } from "../task-distribution.js";
+import type { SqlPreview } from "./parsers.js";
 import { buildPlan } from "./plans.js";
 import { childEnv, runProcess } from "./process.js";
 import { prepareSharedBun, type SharedToolsPaths } from "./shared-tools.js";
@@ -146,6 +147,7 @@ export interface RunTaskOptions {
   manifestSha256: string;
   signal?: AbortSignal;
   onProgress?: (event: RunProgress) => void;
+  onSqlPreview?: (preview: SqlPreview) => void;
   /** 実行ログ (手順の見出しと道具の出力)。 */
   log?: (text: string) => void;
   platform?: NodeJS.Platform;
@@ -689,6 +691,13 @@ export async function runTask(options: RunTaskOptions): Promise<RunResult> {
         )
       : plan;
   const steps = await executePlan(executionPlan, ctx, options, report);
+  if (ctx.outputs.sqlPreview && !options.signal?.aborted) {
+    try {
+      options.onSqlPreview?.(ctx.outputs.sqlPreview);
+    } catch {
+      // 表の表示で採点や提出を止めない。
+    }
+  }
   let files: HashedFile[] = [];
   let protectedFiles: HashedFile[] = [];
   let imported: HashedFile[] = [];

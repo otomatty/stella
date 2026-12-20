@@ -1,0 +1,42 @@
+{
+  "attendance": {
+    "example": "CREATE TABLE attendance (log_id integer NOT NULL, booking_id integer NOT NULL, result text NOT NULL, recorded_at timestamptz NOT NULL, PRIMARY KEY (log_id));\nINSERT INTO attendance VALUES\n  (1, 201, '出席', '2026-04-03 10:00+09'),\n  (3, 201, '出席', '2026-04-03 11:00+09'),\n  (2, 201, '欠席', '2026-04-03 11:00+09'),\n  (4, 202, '出席', '2026-04-03 10:00+09'),\n  (5, 202, '欠席', '2026-04-03 10:15+09'),\n  (6, 203, '出席', '2026-04-20 10:00+09'),\n  (7, 205, '出席', '2026-05-01 11:00+09');",
+    "other": "CREATE TABLE attendance (log_id integer NOT NULL, booking_id integer NOT NULL, result text NOT NULL, recorded_at timestamptz NOT NULL, PRIMARY KEY (log_id));\nINSERT INTO attendance VALUES\n  (3, 201, '欠席', '2026-04-01 12:00+09'),\n  (8, 201, '出席', '2026-04-01 08:00+09'),\n  (21, 207, '出席', '2026-04-01 10:00+09'),\n  (11, 207, '欠席', '2026-04-01 10:00+09'),\n  (12, 203, '出席', '2026-04-01 14:00+09'),\n  (13, 204, '出席', '2026-04-30 11:00+09'),\n  (16, 212, '出席', '2026-07-01 09:00+09'),\n  (2, 213, '出席', '2026-03-31 10:00+09'),\n  (18, 214, '出席', '2026-04-01 10:00+09'),\n  (17, 211, '出席', '2026-04-24 10:00+09'),\n  (20, 208, '欠席', '2026-04-01 10:00+09'),\n  (19, 208, '出席', '2026-04-01 10:00+09');",
+    "empty": "CREATE TABLE attendance (log_id integer NOT NULL, booking_id integer NOT NULL, result text NOT NULL, recorded_at timestamptz NOT NULL, PRIMARY KEY (log_id));",
+    "missing": "CREATE TABLE attendance (log_id integer NOT NULL, booking_id integer NOT NULL, result text NOT NULL, recorded_at timestamptz NOT NULL, PRIMARY KEY (log_id));\nINSERT INTO attendance VALUES\n  (4, 202, '出席', '2026-04-03 10:00+09'),\n  (5, 202, '欠席', '2026-04-03 10:15+09'),\n  (7, 205, '出席', '2026-05-01 11:00+09');"
+  },
+  "sessions": {
+    "example": "CREATE TABLE sessions (session_id integer NOT NULL, room text NOT NULL, held_on date NOT NULL, capacity integer NOT NULL, format text NOT NULL, PRIMARY KEY (session_id));\nINSERT INTO sessions VALUES\n  (11, 'A', '2026-04-03', 3, '集合'),\n  (12, 'A', '2026-04-20', 2, 'オンライン'),\n  (13, 'B', '2026-04-21', 2, '集合'),\n  (14, 'B', '2026-05-01', 2, '集合');",
+    "other": "CREATE TABLE sessions (session_id integer NOT NULL, room text NOT NULL, held_on date NOT NULL, capacity integer NOT NULL, format text NOT NULL, PRIMARY KEY (session_id));\nINSERT INTO sessions VALUES\n  (13, 'B', '2026-04-30', 2, '集合'),\n  (11, 'A', '2026-04-01', 2, '集合'),\n  (12, 'A', '2026-04-01', 3, 'オンライン'),\n  (14, 'B', '2026-05-01', 4, '集合'),\n  (15, 'C', '2026-07-01', 3, '集合'),\n  (16, 'A', '2026-04-24', 3, '集合'),\n  (17, 'C', '2026-04-21', 1, '集合'),\n  (18, 'C', '2026-03-31', 2, 'オンライン'),\n  (19, 'D', '2026-04-26', 8, 'オンライン');",
+    "empty": "CREATE TABLE sessions (session_id integer NOT NULL, room text NOT NULL, held_on date NOT NULL, capacity integer NOT NULL, format text NOT NULL, PRIMARY KEY (session_id));\nINSERT INTO sessions VALUES\n  (11, 'A', '2026-04-03', 3, '集合'),\n  (12, 'A', '2026-04-20', 2, 'オンライン'),\n  (13, 'B', '2026-04-21', 2, '集合'),\n  (14, 'B', '2026-05-01', 2, '集合');",
+    "missing": "CREATE TABLE sessions (session_id integer NOT NULL, room text NOT NULL, held_on date NOT NULL, capacity integer NOT NULL, format text NOT NULL, PRIMARY KEY (session_id));\nINSERT INTO sessions VALUES\n  (11, 'A', '2026-04-03', 3, '集合'),\n  (12, 'A', '2026-04-20', 2, 'オンライン'),\n  (13, 'B', '2026-04-21', 2, '集合'),\n  (14, 'B', '2026-05-01', 2, '集合');"
+  },
+  "bookings": {
+    "example": "CREATE TABLE bookings (booking_id integer NOT NULL, session_id integer NOT NULL, student_id integer NOT NULL, state text NOT NULL, applied_on date NOT NULL, PRIMARY KEY (booking_id), UNIQUE(student_id,session_id));\nINSERT INTO bookings VALUES\n  (201, 11, 1, '有効', '2026-03-21'),\n  (202, 11, 2, '有効', '2026-04-02'),\n  (203, 12, 1, '有効', '2026-04-01'),\n  (204, 13, 3, 'キャンセル', '2026-04-03'),\n  (205, 14, 3, '有効', '2026-04-30');",
+    "other": "CREATE TABLE bookings (booking_id integer NOT NULL, session_id integer NOT NULL, student_id integer NOT NULL, state text NOT NULL, applied_on date NOT NULL, PRIMARY KEY (booking_id), UNIQUE(student_id,session_id));\nINSERT INTO bookings VALUES\n  (207, 11, 4, '有効', '2026-04-01'),\n  (201, 11, 1, '有効', '2026-03-22'),\n  (203, 12, 1, '有効', '2026-04-11'),\n  (204, 13, 3, 'キャンセル', '2026-04-07'),\n  (208, 12, 2, '有効', '2026-03-21'),\n  (211, 16, 3, '有効', '2026-04-01'),\n  (212, 15, 1, '有効', '2026-05-30'),\n  (213, 18, 3, '有効', '2026-02-01'),\n  (214, 11, 5, 'キャンセル', '2026-04-01');",
+    "empty": "CREATE TABLE bookings (booking_id integer NOT NULL, session_id integer NOT NULL, student_id integer NOT NULL, state text NOT NULL, applied_on date NOT NULL, PRIMARY KEY (booking_id), UNIQUE(student_id,session_id));",
+    "missing": "CREATE TABLE bookings (booking_id integer NOT NULL, session_id integer NOT NULL, student_id integer NOT NULL, state text NOT NULL, applied_on date NOT NULL, PRIMARY KEY (booking_id), UNIQUE(student_id,session_id));\nINSERT INTO bookings VALUES\n  (201, 11, 1, '有効', '2026-03-21'),\n  (202, 11, 2, '有効', '2026-04-02'),\n  (203, 12, 1, '有効', '2026-04-01'),\n  (204, 13, 3, 'キャンセル', '2026-04-03'),\n  (205, 14, 3, '有効', '2026-04-30');"
+  },
+  "students": {
+    "example": "CREATE TABLE students (student_id integer NOT NULL, name text NOT NULL, memo text NOT NULL, PRIMARY KEY (student_id));\nINSERT INTO students VALUES\n  (1, '甲', '初回'),\n  (2, '乙', '午後'),\n  (3, '丙', '再案内');",
+    "other": "CREATE TABLE students (student_id integer NOT NULL, name text NOT NULL, memo text NOT NULL, PRIMARY KEY (student_id));\nINSERT INTO students VALUES\n  (5, '戊', '未定'),\n  (4, '甲', '初回'),\n  (3, '丙', '未定'),\n  (2, '乙', '追加'),\n  (1, '甲', '再案内');",
+    "empty": "CREATE TABLE students (student_id integer NOT NULL, name text NOT NULL, memo text NOT NULL, PRIMARY KEY (student_id));\nINSERT INTO students VALUES\n  (1, '甲', '初回'),\n  (2, '乙', '午後'),\n  (3, '丙', '再案内');",
+    "missing": "CREATE TABLE students (student_id integer NOT NULL, name text NOT NULL, memo text NOT NULL, PRIMARY KEY (student_id));\nINSERT INTO students VALUES\n  (1, '甲', '初回'),\n  (2, '乙', '午後'),\n  (3, '丙', '再案内');"
+  },
+  "months": {
+    "example": "CREATE TABLE months (month date NOT NULL);\nINSERT INTO months VALUES\n  ('2026-04-01'),\n  ('2026-05-01'),\n  ('2026-06-01'),\n  ('2026-07-01');",
+    "other": "CREATE TABLE months (month date NOT NULL);\nINSERT INTO months VALUES\n  ('2026-07-01'),\n  ('2026-04-01'),\n  ('2026-05-01'),\n  ('2026-06-01');",
+    "empty": "CREATE TABLE months (month date NOT NULL);\nINSERT INTO months VALUES\n  ('2026-04-01'),\n  ('2026-05-01'),\n  ('2026-06-01'),\n  ('2026-07-01');",
+    "missing": "CREATE TABLE months (month date NOT NULL);\nINSERT INTO months VALUES\n  ('2026-04-01'),\n  ('2026-05-01'),\n  ('2026-06-01'),\n  ('2026-07-01');"
+  },
+  "posts": {
+    "example": "CREATE TABLE posts (post_id integer NOT NULL, user_id integer NOT NULL);\nINSERT INTO posts VALUES\n  (11, 1),\n  (12, 1),\n  (13, 8),\n  (14, 9);",
+    "other": "CREATE TABLE posts (post_id integer NOT NULL, user_id integer NOT NULL);\nINSERT INTO posts VALUES\n  (3, 7),\n  (8, 11),\n  (10, 11),\n  (5, 3);",
+    "empty": "CREATE TABLE posts (post_id integer NOT NULL, user_id integer NOT NULL);"
+  },
+  "reviews": {
+    "example": "CREATE TABLE reviews (review_id integer NOT NULL, post_id integer NOT NULL, state text NOT NULL, day date NOT NULL);\nINSERT INTO reviews VALUES\n  (1, 11, '合格', '2026-04-01'),\n  (2, 11, '保留', '2026-04-02'),\n  (3, 11, '合格', '2026-04-02'),\n  (4, 12, '合格', '2026-04-06'),\n  (5, 13, '合格', '2026-04-01'),\n  (6, 13, '不合格', '2026-04-11');",
+    "other": "CREATE TABLE reviews (review_id integer NOT NULL, post_id integer NOT NULL, state text NOT NULL, day date NOT NULL);\nINSERT INTO reviews VALUES\n  (21, 3, '合格', '2026-04-06'),\n  (13, 3, '保留', '2026-04-05'),\n  (11, 8, '合格', '2026-04-05'),\n  (12, 8, '保留', '2026-04-05'),\n  (2, 5, '合格', '2026-04-06');",
+    "empty": "CREATE TABLE reviews (review_id integer NOT NULL, post_id integer NOT NULL, state text NOT NULL, day date NOT NULL);"
+  }
+}

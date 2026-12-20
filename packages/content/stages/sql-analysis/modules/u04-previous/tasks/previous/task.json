@@ -1,0 +1,154 @@
+{
+  "id": "sql-analysis/u04-previous/previous",
+  "title": "前月と比べる",
+  "kind": "connection",
+  "pattern": "sql-work-7-previous",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-audit-difference",
+      "sql-analysis-rank",
+      "sql-lists-sort",
+      "sql-aggregate-amounts",
+      "sql-lists-period"
+    ],
+    "assesses": [
+      "sql-analysis-previous",
+      "sql-columns"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-ranks",
+    "SRC-pg18-window",
+    "SRC-pg18-cond",
+    "SRC-pg18-cast",
+    "SRC-pg18-aggs",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-order",
+    "SRC-pg18-from",
+    "SRC-pg18-comparison",
+    "SRC-pg18-dates"
+  ],
+  "estimatedMinutes": 126,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　月報を時系列に直す",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u02-empty-empty-q02",
+        "sql-select:2-1-1",
+        "sql-lists:1-1-2",
+        "3-1-2",
+        "sql-audit:6-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "前月の数字を添える",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u04-previous-previous-q01",
+        "sql-select:3-1-2",
+        "sql-lists:1-1-2"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "修正　前月差の向きを確認する",
+      "folder": true,
+      "after": "4-1-1",
+      "refs": [
+        "problem-u04-previous-previous-q02",
+        "sql-select:5-1-4",
+        "sql-lists:1-1-2"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "期間累計を求める",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-previous-previous-q02",
+        "sql-select:3-1-2",
+        "sql-aggregate:3-1-1",
+        "sql-lists:1-1-2",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "0円の月と累計を比べる",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-previous-previous-q03",
+        "problem-u04-previous-previous-q04",
+        "sql-select:3-1-2",
+        "sql-aggregate:3-1-1",
+        "sql-lists:1-1-2",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　4月からの累計だけを渡す",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-previous-previous-q05",
+        "sql-select:3-1-2",
+        "sql-aggregate:3-1-1",
+        "sql-lists:6-1-1",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　部屋別の電力使用量",
+      "folder": true,
+      "after": "4-1-2",
+      "refs": [
+        "problem-u04-previous-previous-q05",
+        "problem-u03-rank-rank-q03",
+        "sql-select:3-1-2",
+        "sql-aggregate:3-1-1",
+        "sql-lists:1-1-2",
+        "4-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}

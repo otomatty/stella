@@ -86,6 +86,7 @@ import {
 import { ProblemStyleHistory, STYLE_STATUS_LABELS } from "./ProblemStyleHistory";
 import { SubmissionHistory } from "./SubmissionHistory";
 import { LessonMarkdown, MarkdownSlides } from "./MarkdownSlides";
+import { ProblemStatement } from "./ProblemStatement";
 import { QuizPlayer } from "./QuizPlayer";
 const SlidesViewer = lazy(() =>
   import("./SlidesViewer").then((m) => ({ default: m.SlidesViewer })),
@@ -195,11 +196,12 @@ export const LessonPlayer = ({
   const lessonId = lessonObj?.id ?? "";
   const problemLesson = problemLessons.get(lessonId);
   const problemOverview = problemOverviews.get(lessonId);
-  const problemSource = problemLesson
+  const problemItem = problemLesson
     ? stageTasks
         ?.find((task) => task.id === problemLesson.taskId)
-        ?.problem_items?.find((item) => item.id === problemLesson.problem.id)?.source
+        ?.problem_items?.find((item) => item.id === problemLesson.problem.id)
     : undefined;
+  const problemSource = problemItem?.source;
   // 課題一覧が取れるまで、問題かもしれないテキストの完了を送らない。
   const trackTextProgress =
     !problemLesson && !problemOverview && (!tasksEnabled || stageTasks != null);
@@ -702,6 +704,17 @@ export const LessonPlayer = ({
                       <LessonReadable
                         lesson={lessonObj}
                         isProblemLesson={Boolean(problemLesson)}
+                        problemContent={
+                          problemLesson && problemItem?.figures && problemItem.statement ? (
+                            <ProblemStatement
+                              taskId={problemLesson.taskId}
+                              problemId={problemItem.id}
+                              figures={problemItem.figures}
+                            >
+                              {problemItem.statement}
+                            </ProblemStatement>
+                          ) : undefined
+                        }
                         onComplete={trackTextProgress ? handleMarkComplete : undefined}
                         afterContent={
                           problemLesson ? (
@@ -1127,11 +1140,13 @@ const LessonOverview = ({ lesson, onComplete }: { lesson: Lesson; onComplete: ()
 const LessonReadable = ({
   lesson,
   isProblemLesson,
+  problemContent,
   onComplete,
   afterContent,
 }: {
   lesson: Lesson;
   isProblemLesson: boolean;
+  problemContent?: ReactNode;
   onComplete?: () => void;
   afterContent?: ReactNode;
 }) => {
@@ -1157,14 +1172,15 @@ const LessonReadable = ({
   return (
     <>
       <div data-testid="lesson-doc" className="prose-lms">
-        {lesson.markdown ? (
-          <LessonMarkdown>{lesson.markdown}</LessonMarkdown>
-        ) : isProblemLesson ? null : (
-          <div className="py-10 text-center text-[12.5px] text-ink-3">
-            <div className="text-[13.5px] font-semibold text-ink-1 mb-1.5">本文を準備中です</div>
-            この教材の本文はまだ登録されていません。 管理者が登録次第、 ここに表示されます。
-          </div>
-        )}
+        {problemContent ??
+          (lesson.markdown ? (
+            <LessonMarkdown>{lesson.markdown}</LessonMarkdown>
+          ) : isProblemLesson ? null : (
+            <div className="py-10 text-center text-[12.5px] text-ink-3">
+              <div className="text-[13.5px] font-semibold text-ink-1 mb-1.5">本文を準備中です</div>
+              この教材の本文はまだ登録されていません。 管理者が登録次第、 ここに表示されます。
+            </div>
+          ))}
 
         <div ref={endRef} aria-hidden="true" />
         {onComplete ? (

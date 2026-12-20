@@ -1,0 +1,162 @@
+{
+  "id": "sql-lists/u07-delivery/delivery",
+  "title": "月次一覧を納品する",
+  "kind": "integration",
+  "pattern": "sql-work-3-delivery",
+  "skills": {
+    "uses": [
+      "sql-from",
+      "sql-select-list",
+      "sql-values",
+      "sql-filter-target",
+      "sql-lists-sort",
+      "sql-lists-limit",
+      "sql-lists-distinct",
+      "sql-lists-calculate",
+      "sql-lists-display",
+      "sql-lists-period",
+      "sql-filter-boundary"
+    ],
+    "assesses": [
+      "sql-lists-delivery",
+      "sql-columns",
+      "sql-verify",
+      "sql-identity",
+      "sql-filter-boundary",
+      "sql-lists-sort",
+      "sql-lists-period"
+    ]
+  },
+  "runner": "db",
+  "environment": "db-02",
+  "submit": {
+    "files": [
+      "src/*/answer.sql"
+    ]
+  },
+  "support": {
+    "aiChat": false
+  },
+  "sources": [
+    "SRC-pg18-limit",
+    "SRC-pg18-order",
+    "SRC-pg18-dates",
+    "SRC-pg18-columns",
+    "SRC-pg18-query",
+    "SRC-pg18-from",
+    "SRC-pg18-comparison"
+  ],
+  "estimatedMinutes": 90,
+  "protected": [
+    "package.json",
+    "package-lock.json",
+    "vitest.config.js",
+    "tests/**"
+  ],
+  "checks": {
+    "lint": false,
+    "format": false
+  },
+  "problems": [
+    {
+      "id": "q01",
+      "title": "復習　状態と下限を保つ",
+      "folder": true,
+      "after": "7-1-1",
+      "refs": [
+        "sql-filter:problem-u07-target-target-q05",
+        "sql-select:2-1-1",
+        "1-1-2",
+        "sql-filter:2-1-1",
+        "6-1-2",
+        "sql-filter:7-1-1"
+      ],
+      "statementFile": "statements/q01.md"
+    },
+    {
+      "id": "q02",
+      "title": "支払いを月単位で切り出す",
+      "folder": true,
+      "after": "7-1-1",
+      "refs": [
+        "problem-u06-period-period-q04",
+        "sql-select:3-1-2",
+        "6-1-2",
+        "1-1-2"
+      ],
+      "statementFile": "statements/q02.md"
+    },
+    {
+      "id": "q03",
+      "title": "上位だけを確認する",
+      "folder": true,
+      "after": "7-1-1",
+      "refs": [
+        "problem-u02-limit-limit-q03",
+        "sql-select:4-1-3",
+        "6-1-2",
+        "1-1-2"
+      ],
+      "statementFile": "statements/q03.md"
+    },
+    {
+      "id": "q04",
+      "title": "修正　消し忘れた件数の指定",
+      "folder": true,
+      "after": "7-1-2",
+      "refs": [
+        "problem-u07-delivery-delivery-q02",
+        "sql-select:5-1-4",
+        "6-1-2",
+        "1-1-2",
+        "7-1-1"
+      ],
+      "statementFile": "statements/q04.md"
+    },
+    {
+      "id": "q05",
+      "title": "4月の受注票を納品する",
+      "folder": true,
+      "after": "7-1-2",
+      "refs": [
+        "problem-u07-delivery-delivery-q03",
+        "problem-u04-calculate-calculate-q03",
+        "sql-select:4-1-3",
+        "6-1-2",
+        "1-1-2",
+        "7-1-1",
+        "sql-filter:7-1-1"
+      ],
+      "statementFile": "statements/q05.md"
+    },
+    {
+      "id": "q06",
+      "title": "確認A　請求額を追加する",
+      "folder": true,
+      "after": "7-1-2",
+      "refs": [
+        "problem-u07-delivery-delivery-q05",
+        "problem-u01-sort-sort-q04",
+        "sql-select:4-1-3",
+        "6-1-2",
+        "1-1-2",
+        "7-1-1"
+      ],
+      "statementFile": "statements/q06.md"
+    },
+    {
+      "id": "q07",
+      "title": "確認B　修理代の月間明細",
+      "folder": true,
+      "after": "7-1-2",
+      "refs": [
+        "problem-u07-delivery-delivery-q05",
+        "sql-select:4-1-3",
+        "6-1-2",
+        "1-1-2",
+        "7-1-1"
+      ],
+      "statementFile": "statements/q07.md"
+    }
+  ]
+}
