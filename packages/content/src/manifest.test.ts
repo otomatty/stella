@@ -41,15 +41,34 @@ describe("スライドの進捗の版", () => {
 const courseManifest = buildContentManifest();
 
 describe("buildContentManifest", () => {
-  const { stages, quizzes, tasks } = courseManifest;
+  const { stages, quizzes, tasks, units } = courseManifest;
   const sample = stages.find((c) => c.id === "salesforce-dev-basics");
   if (!sample) throw new Error("salesforce-dev-basics stage missing");
   const sampleQuizzes = quizzes.filter((q) => q.stageId === "salesforce-dev-basics");
 
-  it("stages/ 配下のステージを stage.json から組み立てる", () => {
+  it("stages/ 配下のステージを stage.json から組み立て、テスト用の見本を含めない", () => {
     expect(stages.map((c) => c.id)).toContain("salesforce-dev-basics");
     expect(sample.category).toBe("Salesforce案件");
     expect(sample.title).toBe("Salesforce 開発 入門");
+    expect(
+      stages
+        .flatMap((stage) => stage.sections ?? [])
+        .flatMap((section) => section.lessons)
+        .some((lesson) => lesson.id === "sample-public-slides"),
+    ).toBe(false);
+  });
+
+  it("印の無い単元のレッスンには public を持たせない", () => {
+    const publicUnits = new Set(
+      units.filter((u) => u.config.public).map((u) => `${u.stageId}/${u.unitId}`),
+    );
+    const lessons = stages.flatMap((stage) =>
+      (stage.sections ?? [])
+        .filter((section) => !publicUnits.has(`${stage.id}/${section.id}`))
+        .flatMap((section) => section.lessons),
+    );
+    expect(lessons.length).toBeGreaterThan(0);
+    expect(lessons.some((l) => "public" in l)).toBe(false);
   });
 
   it("新しい道具の指定を配布用 manifest に写し、指定のない課題は従来の形で配る", () => {

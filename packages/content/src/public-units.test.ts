@@ -68,20 +68,6 @@ describe("ログインなしで読める単元", () => {
     expect(lessons.find((l) => l.id === "steps-sample-public")?.markdown).toContain("単元の参照元");
   });
 
-  it("印の無い単元のレッスンには public を持たせない", () => {
-    const manifest = buildContentManifest(join(content, "stages"));
-    const publicUnits = new Set(
-      manifest.units.filter((u) => u.config.public).map((u) => `${u.stageId}/${u.unitId}`),
-    );
-    const lessons = manifest.stages.flatMap((stage) =>
-      (stage.sections ?? [])
-        .filter((section) => !publicUnits.has(`${stage.id}/${section.id}`))
-        .flatMap((section) => section.lessons),
-    );
-    expect(lessons.length).toBeGreaterThan(0);
-    expect(lessons.some((l) => "public" in l)).toBe(false);
-  });
-
   it("手順をスライドと知識問題の間に公開し、単元の参照元を載せる", () => {
     const { root, unit } = publicUnitFixture();
     const stepsFile = join(unit, "l1-public/steps.md");

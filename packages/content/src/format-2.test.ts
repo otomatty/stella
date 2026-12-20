@@ -39,13 +39,6 @@ describe("format 2 の教材", () => {
         (path: string) => fixturePath === path || fixturePath.startsWith(`${path}/`),
       ),
     ).toBe(false);
-    const real = buildContentManifest();
-    expect(
-      real.stages
-        .flatMap((stage) => stage.sections ?? [])
-        .flatMap((section) => section.lessons)
-        .some((lesson) => lesson.id === "sample-public-slides"),
-    ).toBe(false);
   });
   it("単元と課題を読み込み、runtime に執筆用の情報と解答を混ぜない", () => {
     const manifest = buildContentManifest(join(fixture(), "stages"));
