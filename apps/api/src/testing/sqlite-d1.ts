@@ -3,6 +3,11 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+/** SQL が記録する時刻の前後を同じ時計で測る。Windows では Date.now() と数ミリ秒ずれる。 */
+export function sqliteNow(sqlite: DatabaseSync): number {
+  return Number(sqlite.prepare("select round(unixepoch('subsec') * 1000) as ms").get()?.ms);
+}
+
 /** D1 のバインド上限と batch のトランザクションも再現する実 SQLite のテスト用アダプター。 */
 export function sqliteD1(options: { beforeMigration?: string } = {}) {
   const sqlite = new DatabaseSync(":memory:");

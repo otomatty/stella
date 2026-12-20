@@ -3,7 +3,7 @@ import { URL } from "node:url";
 import { expect, it } from "vitest";
 import type { Env } from "../env.js";
 import { executeLessonProgressWrites } from "../lib/lesson-progress-write.js";
-import { sqliteD1 } from "../testing/sqlite-d1.js";
+import { sqliteD1, sqliteNow } from "../testing/sqlite-d1.js";
 import { getDb } from "./client.js";
 
 const TAG = "0106_lesson_progress_completed_at";
@@ -42,11 +42,11 @@ it("0106 は既存の完了を保ち、進捗同期の完了への遷移だけ�
     await sync("legacy", true, 2);
     expect(read.get("legacy")).toEqual({ completed: 1, completed_at: null, updated_at: 2 });
 
-    const before = Date.now();
+    const before = sqliteNow(sqlite);
     await sync("new", true, 3);
     const recorded = read.get("new")?.completed_at;
     expect(Number(recorded)).toBeGreaterThanOrEqual(before);
-    expect(Number(recorded)).toBeLessThanOrEqual(Date.now());
+    expect(Number(recorded)).toBeLessThanOrEqual(sqliteNow(sqlite));
 
     await sync("new", true, 4);
     await sync("new", false, 3);

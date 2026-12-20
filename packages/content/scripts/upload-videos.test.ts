@@ -356,7 +356,7 @@ it("--preview は動画を上げず、呼び出し回数だけ台帳に残し、
   expect(saved.ttsUsage).toEqual({ "2026-11-23": 1 });
   expect(() => readFileSync(manifest, "utf8")).toThrow();
   expect(log.mock.calls.map((call) => String(call[0])).join("\n")).toMatch(
-    /確認ページ: .*dist\/video\/index\.html .*python3 -m http\.server -d packages\/content\/dist\/video/,
+    /確認ページ: .*dist[\\/]video[\\/]index\.html .*python3 -m http\.server -d packages\/content\/dist\/video/,
   );
   expect(log.mock.calls.map((call) => String(call[0])).join("\n")).toContain("--cached-only");
   log.mockRestore();
@@ -512,9 +512,10 @@ it("--preview は --out の確認ページと再実行コマンドで引数を�
   try {
     buildVideos.mockResolvedValue({ reports: [], failures: [] });
     for (const [name, quoted] of [
-      ["a b", `'${root}/a b'`],
-      ["a'b", `'${root}/a'\\''b'`],
-      ["a_b-1", `${root}/a_b-1`],
+      ["a b", `'${join(root, "a b")}'`],
+      ["a'b", `'${join(root, "a")}'\\''b'`],
+      // Windows のパスにはバックスラッシュが入るので、空白がなくても引用する。
+      ["a_b-1", process.platform === "win32" ? `'${join(root, "a_b-1")}'` : join(root, "a_b-1")],
     ]) {
       const out = join(root, name);
       await uploadVideos(["dev-env-basics", "--tts", "fake", "--preview", "--out", out, ""]);
