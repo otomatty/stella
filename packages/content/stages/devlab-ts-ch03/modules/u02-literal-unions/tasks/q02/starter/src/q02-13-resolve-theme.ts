@@ -9,7 +9,7 @@
 // themeText(text: string, osDark: boolean): "ライト" | "ダーク" | "設定エラー"
 // 前後の空白を除いて小文字にし、light、dark、
 // system のどれかなら resolveTheme で判定して日本語で表示します。ほかは設定エラーです。
-// 例　themeText(" System ",true) → "ダーク"
+// 例 themeText(" System ",true) → "ダーク"
 //
-// 復習　問2、問10、問12、01章Q07問14、03章Q01問17
+// 復習 問2、問10、問12、01章Q07問14、03章Q01問17
 // ここに型 Theme と関数 resolveTheme を書く

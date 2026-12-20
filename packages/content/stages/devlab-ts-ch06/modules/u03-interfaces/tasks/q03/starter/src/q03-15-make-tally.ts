@@ -9,4 +9,4 @@
 // countMatches(tally: TallyLike, items: readonly string[], test: (s: string) => boolean): number
 // 該当する要素ごとに渡された tally の increment を呼び、累積値を返します。
 //
-// 復習　問5、問11、問13、05章Q07問4、06章Q01問4、06章Q02問3
+// 復習 問5、問11、問13、05章Q07問4、06章Q01問4、06章Q02問3

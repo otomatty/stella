@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // bill(total: number, member: boolean): number
 // 合計額は0以上の整数です。会員だけに discountRate の割引率を使います。値引額の1円未満を切り捨ててから引きます。
-// 例　bill(5001,true) → 4751
+// 例 bill(5001,true) → 4751
 //
-// 復習　問4、問8、01章Q02問11、02章Q01問9
+// 復習 問4、問8、01章Q02問11、02章Q01問9
 
 export function discountRate() {}

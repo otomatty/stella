@@ -13,7 +13,7 @@
 // totalLabel(prices: readonly number[]): string
 // 再公開する関数をこのファイルから使うには別途 import します。formatYen を yen という名前で import し、
 // 合計金額のラベルを返します。
-// 例　totalLabel([990,50]) → "1,040円"
+// 例 totalLabel([990,50]) → "1,040円"
 //
-// 復習　問4、問7、問10、02章Q04問1、05章Q07問10
+// 復習 問4、問7、問10、02章Q04問1、05章Q07問10
 // ここに re-export を書く

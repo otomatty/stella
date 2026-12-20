@@ -4,7 +4,7 @@
 // 定義済みの Result 型を使う。
 // ok で成功か失敗かを見分ける。
 //
-// 復習　問3、問9、03章Q04問16
+// 復習 問3、問9、03章Q04問16
 
 export type Result = { ok: true; value: number } | { ok: false; error: string };
 

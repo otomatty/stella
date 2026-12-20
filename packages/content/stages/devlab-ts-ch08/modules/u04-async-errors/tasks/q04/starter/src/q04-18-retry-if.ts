@@ -11,7 +11,7 @@
 // transient が真で回数が残る場合だけ再試行します。
 // retryIf は async function で宣言します。
 //
-// 復習　問3、問7、問17、08章Q01問11、08章Q02問15、08章Q03問5
+// 復習 問3、問7、問17、08章Q01問11、08章Q02問15、08章Q03問5
 
 export type Task = () => Promise<number>;
 

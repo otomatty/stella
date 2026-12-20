@@ -4,6 +4,6 @@
 // 非公開のフィールドには TypeScript の private を使ってください。
 // 作った後に値を変えないフィールドには readonly を付けてください。
 //
-// 復習　問2、問3、06章Q01問5
+// 復習 問2、問3、06章Q01問5
 
 export class Password {}

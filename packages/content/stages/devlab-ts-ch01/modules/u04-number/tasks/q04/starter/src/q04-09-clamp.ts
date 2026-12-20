@@ -8,6 +8,6 @@
 //   clamp(5, 0, 10) → 5
 // 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (number, number, number)、戻り値の型は number になる。
 //
-// 復習　問4、01章Q02問16
+// 復習 問4、01章Q02問16
 
 export function clamp() {}

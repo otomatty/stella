@@ -10,7 +10,7 @@
 // エラーは飛ばします。最初に成功した本文が空文字でもそこで止まり、全件失敗なら undefined です。
 // getWithToken は async function で宣言してください。
 //
-// 復習　問3、問14、問15、08章Q01問11、08章Q02問16
+// 復習 問3、問14、問15、08章Q01問11、08章Q02問16
 
 export const API = "https://api.example.com";
 

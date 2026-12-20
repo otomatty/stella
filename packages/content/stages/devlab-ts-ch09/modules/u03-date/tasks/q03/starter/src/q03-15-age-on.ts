@@ -10,6 +10,6 @@
 // ageGroups(people: readonly { id: number; birthday: Date }[], today: Date): Map<number, number>
 // 同じ ID は最初の1件を使い、ageOn で求めた満年齢ごとに人数を数えます。キーは初出順です。
 //
-// 復習　問11、問12、問14、08章Q02問3、09章Q01問11、09章Q02問18
+// 復習 問11、問12、問14、08章Q02問3、09章Q01問11、09章Q02問18
 
 export function ageOn() {}

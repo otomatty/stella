@@ -7,8 +7,8 @@
 // distanceText(meters: number): string
 // 0以上の距離を受け取り、1000m未満なら m、以上なら km に変換して小数第1位まで四捨五入します。
 // 値と単位を組にし、measureText で表示します。末尾の .0 は不要です。
-// 例　distanceText(1250) → "1.3km"
+// 例 distanceText(1250) → "1.3km"
 //
-// 復習　問4、問7、問9、01章Q04問1、01章Q04問16
+// 復習 問4、問7、問9、01章Q04問1、01章Q04問16
 
 export function measureText() {}

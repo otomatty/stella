@@ -8,10 +8,10 @@
 // 追加する関数も同じファイルから export します。
 // async function existing(ids: readonly number[]): Promise<number[]>
 // userExists で存在するか1人ずつ順に調べ、存在する ID を重複なく初出順に返します。
-// 例　existing([2,9,1,2]) → [2,1] で解決
+// 例 existing([2,9,1,2]) → [2,1] で解決
 // userExists は async function で宣言してください。
 //
-// 復習　問9、問10、問13、08章Q01問10
+// 復習 問9、問10、問13、08章Q01問10
 
 export type User = { id: number; name: string; age: number };
 

@@ -12,9 +12,9 @@
 // 追加する関数も同じファイルから export します。
 // labels(points: readonly [number, number][], handle: ClickHandler): string[]
 // 各点の2つの座標を順に handle に渡し、戻り値を並べます。
-// 例　labels([[1,2],[3,0]],handleClick) → ["1,2","3,0"]
+// 例 labels([[1,2],[3,0]],handleClick) → ["1,2","3,0"]
 //
-// 復習　問4、問11、問12、05章Q07問2、06章Q01問1
+// 復習 問4、問11、問12、05章Q07問2、06章Q01問1
 
 export function handleClick(x: number, y: number): string {
   return `${x},${y}`;

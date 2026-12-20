@@ -6,8 +6,8 @@
 // change: number): number を export してください。
 // 現在の残高 balance に反映された直前の入出金 change だけを取り消します。入金は正、出金は負です。
 // negate を使って取り消し後の残高を求めます。
-// 例　cancelEntry(250,-100) → 350
+// 例 cancelEntry(250,-100) → 350
 //
-// 復習　問1、問8、04章Q01問1
+// 復習 問1、問8、04章Q01問1
 
 export const negate = function () {};

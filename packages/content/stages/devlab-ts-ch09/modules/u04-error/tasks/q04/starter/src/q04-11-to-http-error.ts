@@ -8,7 +8,7 @@
 // httpErrors(codes: readonly number[]): Map<number, HttpError>
 // 400〜599 の整数だけを初出順に残し、同じコードに1つだけ toHttpError で作ったインスタンスを対応付けます。
 //
-// 復習　問6、問9、問10、08章Q03問5、09章Q01問11、09章Q02問2
+// 復習 問6、問9、問10、08章Q03問5、09章Q01問11、09章Q02問2
 
 export class HttpError extends Error {
   readonly status: number;

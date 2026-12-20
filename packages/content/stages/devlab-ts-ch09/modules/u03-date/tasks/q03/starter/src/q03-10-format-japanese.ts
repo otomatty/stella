@@ -10,6 +10,6 @@
 // dateLabels(dates: readonly Date[]): Map<string, number>
 // formatJapanese で表示した日付ごとに件数を数え、最初に現れた順に返します。
 //
-// 復習　問4、問8、09章Q01問11、09章Q02問5
+// 復習 問4、問8、09章Q01問11、09章Q02問5
 
 export function formatJapanese() {}

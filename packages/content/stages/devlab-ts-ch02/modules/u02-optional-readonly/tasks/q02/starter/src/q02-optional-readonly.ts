@@ -16,9 +16,9 @@
 // updateProfile(user: User, changes: { name?: string; nickname?: string }): User
 // id を保った新しい利用者を返します。指定がなければ元の値を残します。指定された文字列の前後の空白を除き、
 // name が空なら Error、nickname が空ならプロパティ自体を省略します。入力は変えません。
-// 例　updateProfile({id:0,name:"A",nickname:"B"},{name:" C "}) → {id:0,name:"C",nickname:"B"}
+// 例 updateProfile({id:0,name:"A",nickname:"B"},{name:" C "}) → {id:0,name:"C",nickname:"B"}
 //
-// 復習　問10、問16、問19、01章Q05問9、02章Q01問13
+// 復習 問10、問16、問19、01章Q05問9、02章Q01問13
 
 export type User = unknown;
 

@@ -12,8 +12,8 @@
 // 追加する関数も同じファイルから export します。
 // requiredString(value: unknown): string
 // 空白を除いた文字列を返します。文字列でなければ fail("型")、前後の空白を除いて空なら fail("空") を呼びます。
-// 例　requiredString(" abc ") → "abc"
+// 例 requiredString(" abc ") → "abc"
 //
-// 復習　問4、問9、問11、04章Q05問1、04章Q06問1
+// 復習 問4、問9、問11、04章Q05問1、04章Q06問1
 
 export function fail() {}

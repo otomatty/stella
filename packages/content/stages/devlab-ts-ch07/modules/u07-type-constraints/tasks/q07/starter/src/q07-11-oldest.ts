@@ -7,8 +7,8 @@
 // oldestField<T extends { age: number }, K extends keyof T>(items: readonly T[], key: K,
 //   min: number): T[K] | undefined
 // min 歳以上の人から oldest で選び、指定した項目の値を返します。対象なしなら undefined です。
-// 例　oldestField([{age:4,name:"A"},{age:4,name:"B"}],"name",4) → "A"
+// 例 oldestField([{age:4,name:"A"},{age:4,name:"B"}],"name",4) → "A"
 //
-// 復習　問1、問4、問8、07章Q01問12、07章Q02問13、07章Q06問2
+// 復習 問1、問4、問8、07章Q01問12、07章Q02問13、07章Q06問2
 
 export function oldest() {}

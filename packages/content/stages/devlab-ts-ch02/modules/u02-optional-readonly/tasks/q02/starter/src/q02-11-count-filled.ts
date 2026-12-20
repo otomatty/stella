@@ -7,8 +7,8 @@
 // 追加する関数も同じファイルから export します。
 // canSubmit(form: { a?: string; b?: string; c?: string }, allowed: boolean): boolean
 // 許可があり、a が指定され、かつ合計2項目以上が指定されている場合だけ true。指定数は countFilled を使います。
-// 例　canSubmit({a:"",c:"x"},true) → true
+// 例 canSubmit({a:"",c:"x"},true) → true
 //
-// 復習　問2、問7、問9、02章Q01問6
+// 復習 問2、問7、問9、02章Q01問6
 
 export function countFilled() {}

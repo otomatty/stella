@@ -6,8 +6,8 @@
 // lastInitial(text: string | null): string
 // null か空白だけなら "?"。それ以外は前後の空白を取って lastWord で最後の単語を取り、
 // その先頭1文字を大文字で返します。
-// 例　lastInitial(" Ada  lin ") → "L"
+// 例 lastInitial(" Ada  lin ") → "L"
 //
-// 復習　問3、問5、問10、01章Q05問9、03章Q03問11
+// 復習 問3、問5、問10、01章Q05問9、03章Q03問11
 
 export const lastWord = function () {};

@@ -3,6 +3,6 @@
 // 引数と戻り値に型注釈を付けます。
 // isValidJson は function で宣言し、try と catch を使います。
 //
-// 復習　問1、問3、03章Q05問8
+// 復習 問1、問3、03章Q05問8
 
 export function isValidJson() {}

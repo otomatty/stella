@@ -8,8 +8,8 @@
 //   convert: (item: T) => U): { converted: U[]; rest: T[] }
 // takeWhile で先頭の連続部分を選び、選んだ分だけ変換して rest に残りを元の順で入れます。
 // 判定は最初の失敗を含む位置まで、変換は入力順にそれぞれ1回だけです。
-// 例　takePrefix(["a","bb","","cc"],s=>s!=="",s=>s.length) → {converted:[1,2],rest:["","cc"]}
+// 例 takePrefix(["a","bb","","cc"],s=>s!=="",s=>s.length) → {converted:[1,2],rest:["","cc"]}
 //
-// 復習　問3、問12、問13、07章Q06問12、07章Q07問18
+// 復習 問3、問12、問13、07章Q06問12、07章Q07問18
 
 export function takeWhile() {}

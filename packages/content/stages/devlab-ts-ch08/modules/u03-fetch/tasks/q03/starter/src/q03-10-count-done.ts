@@ -11,7 +11,7 @@
 // countDone を1回だけ使い、件数と目標の達成状況を返します。失敗はそのまま伝えます。
 // countDone は async function で宣言してください。
 //
-// 復習　問8、問9、05章Q07問4、08章Q02問15
+// 復習 問8、問9、05章Q07問4、08章Q02問15
 
 export const API = "https://api.example.com";
 

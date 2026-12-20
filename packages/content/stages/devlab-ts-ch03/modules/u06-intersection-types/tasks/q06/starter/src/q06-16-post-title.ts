@@ -8,10 +8,10 @@
 // latestTitle(posts: readonly Post[]): string | null
 // createdAt が最も新しい投稿を postTitle で表示します。比較には日時の getTime() が返す数値を使えます。
 // 同時刻なら先頭、空なら null。配列は変更しません。
-// 例　latestTitle([{id:1,title:"古",createdAt:new Date(0)},{id:2,title:"新",createdAt:new Date(10)},
+// 例 latestTitle([{id:1,title:"古",createdAt:new Date(0)},{id:2,title:"新",createdAt:new Date(10)},
 //   {id:3,title:"同",createdAt:new Date(10)}]) → "#2 新"
 //
-// 復習　問10、問13、問14、02章Q05問9、03章Q03問20
+// 復習 問10、問13、問14、02章Q05問9、03章Q03問20
 
 export type Timestamped = { createdAt: Date };
 

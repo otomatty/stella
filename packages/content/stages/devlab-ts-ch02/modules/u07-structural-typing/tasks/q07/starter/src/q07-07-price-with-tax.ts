@@ -2,7 +2,7 @@
 //     例: priceWithTax(りんご) → 165
 // 引数と戻り値には型注釈を付けます。
 //
-// 復習　問3、問5、01章Q01問1
+// 復習 問3、問5、01章Q01問1
 
 export type Product = { name: string; price: number; stock: number };
 

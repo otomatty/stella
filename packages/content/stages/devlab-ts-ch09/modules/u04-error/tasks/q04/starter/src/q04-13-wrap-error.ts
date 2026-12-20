@@ -6,6 +6,6 @@
 // withLabels(reason: unknown, labels: readonly string[]): unknown
 // labels の先頭から順に wrapError で包みます。最後の文言が一番外側になります。空なら元の値をそのまま返します。
 //
-// 復習　問1、問6、問11、04章Q05問10、08章Q04問5
+// 復習 問1、問6、問11、04章Q05問10、08章Q04問5
 
 export function wrapError() {}

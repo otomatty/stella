@@ -7,8 +7,8 @@
 // presentSettings(obj: object, keys: readonly (keyof typeof SETTINGS)[]): (keyof typeof SETTINGS)[]
 // hasOwnKey を使い、obj 自身にある項目を指定順に1回ずつ返します。
 // 値が undefined や false でも項目があれば残します。
-// 例　presentSettings({beta:false,theme:undefined},["theme","fontSize","beta","theme"]) → ["theme","beta"]
+// 例 presentSettings({beta:false,theme:undefined},["theme","fontSize","beta","theme"]) → ["theme","beta"]
 //
-// 復習　問3、問12、問16、05章Q09問4、07章Q01問16
+// 復習 問3、問12、問16、05章Q09問4、07章Q01問16
 
 export function hasOwnKey() {}

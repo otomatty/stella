@@ -7,6 +7,6 @@
 // collect(values: readonly number[], reject: (n: number) => void): number は各値を add に渡し、
 //   失敗した値だけを reject に渡して続けます。過去の評価も含めた平均を返します。
 //
-// 復習　問8、問11、問16、04章Q05問6、05章Q02問1、06章Q01問13
+// 復習 問8、問11、問16、04章Q05問6、05章Q02問1、06章Q01問13
 
 export class Review {}

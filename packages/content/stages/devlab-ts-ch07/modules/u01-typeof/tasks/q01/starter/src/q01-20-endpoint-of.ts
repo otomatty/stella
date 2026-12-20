@@ -11,7 +11,7 @@
 // 無効な入力は元の文字列を毎回 invalid に記録します。各配列は入力順です。
 // 元の関数は function で宣言し、指定された値から typeof を使って直接型を作ります。
 //
-// 復習　問8、問17、問19、05章Q09問4、05章Q02問9、05章Q07問4
+// 復習 問8、問17、問19、05章Q09問4、05章Q02問9、05章Q07問4
 
 export const ENDPOINTS = { users: "/api/users", rooms: "/api/rooms" } as const;
 

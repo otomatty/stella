@@ -7,8 +7,8 @@
 //   max?: number }): { readonly x: number; readonly y: number }
 // x を steps（省略なら1）だけ増やし、max がある場合だけその値を上限にします。
 // 元の点を変えず、新しい点を返します。値はすべて0以上です。
-// 例　shift({x:2,y:4},{}) → {x:3,y:4}
+// 例 shift({x:2,y:4},{}) → {x:3,y:4}
 //
-// 復習　問6、問8、問14、01章Q04問9、02章Q01問11
+// 復習 問6、問8、問14、01章Q04問9、02章Q01問11
 
 export function moveRight() {}

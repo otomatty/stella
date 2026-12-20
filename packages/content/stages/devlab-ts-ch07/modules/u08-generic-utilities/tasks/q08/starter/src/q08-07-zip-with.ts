@@ -5,6 +5,6 @@
 // undefined も配列内にある限り1要素です。値が undefined でもその位置は残します。
 // 配列の values() で作った反復子は next() の done が true のときだけ終わりです。
 //
-// 復習　問3、問4、07章Q06問19
+// 復習 問3、問4、07章Q06問19
 
 export function zipWith() {}

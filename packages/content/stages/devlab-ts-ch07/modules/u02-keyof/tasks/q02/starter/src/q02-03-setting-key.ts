@@ -10,7 +10,7 @@
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // SettingKey（keyof・typeof SETTINGS）。
 //
-// 復習　問1、問2、07章Q01問3
+// 復習 問1、問2、07章Q01問3
 
 export const SETTINGS = { theme: "light", fontSize: 14, beta: false };
 

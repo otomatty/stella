@@ -11,7 +11,7 @@
 // 変更を上書きしてから resetKeys で指定項目を初期値に戻します。最終結果を新しいオブジェクトとして凍結し、
 // 元と異なる項目だけを size、color、bold の順で返します。
 //
-// 復習　問2、問8、問17、07章Q01問3、07章Q02問3
+// 復習 問2、問8、問17、07章Q01問3、07章Q02問3
 
 export type Options = { size: number; color: string; bold: boolean };
 

@@ -6,9 +6,9 @@
 // 追加する関数も同じファイルから export します。
 // scoreLine(a: number, b?: number): string
 // averageOf2 を小数第1位まで表示します。b の省略時は「1回」、指定時は「2回」と明示します。
-// 例　scoreLine(80) → "1回：80.0点"
+// 例 scoreLine(80) → "1回：80.0点"
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問2、問5、問10、05章Q01問19、05章Q02問13
+// 復習 問2、問5、問10、05章Q01問19、05章Q02問13
 
 export function averageOf2() {}

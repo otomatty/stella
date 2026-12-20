@@ -17,13 +17,13 @@
 // userTable(users: readonly User[], sort: string, columns: readonly string[]): string[]
 // isUserKey で並べ替えキーと表示項目を確かめます。並べ替えキーが不正なら Error、無効な表示項目は除き、
 // 重複した項目は最初だけ残します。sortUsers で並べて fieldsText で各行を作ります。
-// 例　userTable(Object.freeze([{id:5,name:"水",age:3,email:"b"},{id:7,name:"空",age:0,email:"a"},{id:6,
+// 例 userTable(Object.freeze([{id:5,name:"水",age:3,email:"b"},{id:7,name:"空",age:0,email:"a"},{id:6,
 //   name:"海",age:3,email:"b"}]),"age",["id","unknown","age","id"]) → ["id=7, age=0","id=5, age=3",
 //   "id=6, age=3"]
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // UserKey（keyof）。関数は function で宣言します。
 //
-// 復習　問12、問15、問18、05章Q07問15、07章Q01問17
+// 復習 問12、問15、問18、05章Q07問15、07章Q01問17
 
 export type User = { id: number; name: string; email: string; age: number };
 

@@ -4,7 +4,7 @@
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // emptySchedule（Record）。関数は function で宣言します。
 //
-// 復習　問2、問3、06章Q02問12
+// 復習 問2、問3、06章Q02問12
 
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
 

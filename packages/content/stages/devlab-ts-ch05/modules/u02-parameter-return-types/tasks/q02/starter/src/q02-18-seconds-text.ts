@@ -6,8 +6,8 @@
 // timeLog(lines: string[], values: readonly number[]): number
 // 0以上の有限な値だけをミリ秒で合計し secondsText で表示を1行追加します。
 // 有効な測定がなければ「記録なし」を追加します。戻り値は有効な件数です。
-// 例　timeLog([],[0]) → 1
+// 例 timeLog([],[0]) → 1
 //
-// 復習　問12、問13、問17、01章Q04問10、05章Q01問19
+// 復習 問12、問13、問17、01章Q04問10、05章Q01問19
 
 export function secondsText() {}

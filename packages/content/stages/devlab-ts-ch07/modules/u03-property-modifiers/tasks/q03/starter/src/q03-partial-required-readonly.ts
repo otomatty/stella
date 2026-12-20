@@ -27,7 +27,7 @@
 // updateProfile（Partial）、completeProfile（Partial・Required）、freezeProfile（Readonly）。
 // 関数は function で宣言します。
 //
-// 復習　問11、問12、問20、07章Q01問14、07章Q02問14
+// 復習 問11、問12、問20、07章Q01問14、07章Q02問14
 
 export type Profile = { name: string; email: string; bio: string; age: number };
 

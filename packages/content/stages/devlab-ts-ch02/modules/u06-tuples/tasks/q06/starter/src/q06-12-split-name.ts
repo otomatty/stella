@@ -7,8 +7,8 @@
 // nameParts(fullName: string): [string, string, boolean]
 // 前後の空白を除き、splitName で姓と名を分けます。区切りは半角スペース1つです。
 // [名, 姓, 両方が空でないか] の順で返してください。
-// 例　nameParts(" 森 海 ") → ["海","森",true]
+// 例 nameParts(" 森 海 ") → ["海","森",true]
 //
-// 復習　問1、問2、問9、01章Q05問9、02章Q01問12
+// 復習 問1、問2、問9、01章Q05問9、02章Q01問12
 
 export function splitName() {}

@@ -4,7 +4,7 @@
 // 戻り値の型には Named & Timestamped と書く。
 // stamp は function で宣言し、指定された引数または戻り値に & を使ってください。
 //
-// 復習　問2、問3、02章Q03問11
+// 復習 問2、問3、02章Q03問11
 
 export type Named = { name: string };
 

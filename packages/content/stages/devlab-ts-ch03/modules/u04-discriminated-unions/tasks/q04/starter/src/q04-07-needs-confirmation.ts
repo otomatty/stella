@@ -7,9 +7,9 @@
 // confirmationText(payment: Payment): string
 // needsConfirmation が false なら「不要」。確認が必要な場合は支払い方法を見分け、
 // カードなら番号の末尾4文字を、銀行なら銀行名を「確認：」の後ろに付けます。番号は4文字以上です。
-// 例　confirmationText({method:"card",cardNumber:"12340042"}) → "確認：0042"
+// 例 confirmationText({method:"card",cardNumber:"12340042"}) → "確認：0042"
 //
-// 復習　問4、問6、03章Q02問3
+// 復習 問4、問6、03章Q02問3
 
 export type Payment =
   | { method: "cash" }

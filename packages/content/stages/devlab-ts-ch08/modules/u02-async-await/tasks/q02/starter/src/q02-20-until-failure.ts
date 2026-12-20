@@ -13,6 +13,6 @@
 // 各グループ終了時には空の組や失敗時も done を1度だけ呼びます。
 // untilFailure は async function で宣言してください。
 //
-// 復習　問16、問17、問18、07章Q08問6、08章Q01問20
+// 復習 問16、問17、問18、07章Q08問6、08章Q01問20
 
 export function untilFailure() {}

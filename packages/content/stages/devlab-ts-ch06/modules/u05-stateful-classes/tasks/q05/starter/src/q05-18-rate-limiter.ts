@@ -11,6 +11,6 @@
 // admit(key: string, time: number): boolean では key ごとに初回だけ RateLimiter を作り、
 // 以後は同じインスタンスで判定します。すべての状態は private にします。
 //
-// 復習　問4、問6、問11、06章Q02問8、06章Q03問13、06章Q04問17
+// 復習 問4、問6、問11、06章Q02問8、06章Q03問13、06章Q04問17
 
 export class RateLimiter {}

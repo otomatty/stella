@@ -7,10 +7,10 @@
 // 追加する関数も同じファイルから export します。
 // async function adultAfter(id: number, years: number): Promise<boolean>
 // ageAfter を待って20歳以上になるか判定します。
-// 例　adultAfter(2,1) → true で解決
+// 例 adultAfter(2,1) → true で解決
 // ageAfter は async function で宣言してください。
 //
-// 復習　問3、問5、08章Q01問5
+// 復習 問3、問5、08章Q01問5
 
 export type User = { id: number; name: string; age: number };
 

@@ -6,6 +6,6 @@
 // 結果が確定した後の要素では predicate を呼びません。
 // everyMatch は function で宣言し、for または for-of の中で渡された関数を呼びます。
 //
-// 復習　問4、問5、05章Q05問8
+// 復習 問4、問5、05章Q05問8
 
 export function everyMatch() {}

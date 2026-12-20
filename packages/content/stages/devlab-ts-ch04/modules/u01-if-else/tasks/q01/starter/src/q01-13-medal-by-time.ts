@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // bestMedal(first: number | null, second: number | null): string
 // 欠場は null。速い方の記録を medalByTime に渡してください。両方とも欠場なら「記録なし」です。
-// 例　bestMedal(60,59) → "金"
+// 例 bestMedal(60,59) → "金"
 //
-// 復習　問3、問4、問9、01章Q07問20、03章Q03問13
+// 復習 問3、問4、問9、01章Q07問20、03章Q03問13
 
 export function medalByTime() {}

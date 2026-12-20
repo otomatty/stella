@@ -7,10 +7,10 @@
 // operationText(value: unknown, a: number, b: number): string
 // 演算名を表す値が Op でなければ Error("演算不正")。
 // 絞り込んだ値で計算し、opName の結果と計算結果を「: 」でつなぎます。
-// 例　operationText("mul",2,4) → "掛け算: 8"
+// 例 operationText("mul",2,4) → "掛け算: 8"
 // opName は function で宣言し、switch の default で判定対象の変数をそのまま assertNever に渡してください。
 //
-// 復習　問5、問6、問16、04章Q02問3、04章Q05問3、04章Q06問1
+// 復習 問5、問6、問16、04章Q02問3、04章Q05問3、04章Q06問1
 
 export function assertNever(value: never): never {
   throw new Error(`想定していない値です: ${JSON.stringify(value)}`);

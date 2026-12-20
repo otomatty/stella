@@ -2,7 +2,7 @@
 //     例: isSquareShape({ width: 5, height: 5 }) → true
 // 引数と戻り値には型注釈を付けます。
 //
-// 復習　問4、問5、01章Q06問8
+// 復習 問4、問5、01章Q06問8
 
 export type Box = { width: number; height: number; depth: number };
 

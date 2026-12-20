@@ -2,6 +2,6 @@
 //     例: makePair("a", 1) → ["a", 1]
 // 型変数を unknown で置き換えないでください。
 //
-// 復習　問1、問4、07章Q01問6
+// 復習 問1、問4、07章Q01問6
 
 export function makePair() {}

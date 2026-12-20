@@ -36,7 +36,7 @@
 // 検索自体が失敗したときは処理を止め、エラーをそのまま伝えます。
 // getJson、getUser、searchUsers、createPost は async function で宣言してください。
 //
-// 復習　問11、問14、問15、08章Q01問17、08章Q02問15
+// 復習 問11、問14、問15、08章Q01問17、08章Q02問15
 
 export const API_URL = "https://api.example.com";
 

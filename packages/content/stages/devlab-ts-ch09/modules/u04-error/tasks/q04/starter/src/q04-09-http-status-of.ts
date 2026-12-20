@@ -7,10 +7,10 @@
 // 追加する関数も同じファイルから export します。
 // httpCodes(errors: readonly unknown[]): number[]
 // httpStatusOf で取り出せたコードだけを Set で重複を除いて初出順に並べます。
-// 例　httpCodes([new HttpError(503,"x"),new NotFoundError("本"),{status:418},new HttpError(503,"y")]) →
+// 例 httpCodes([new HttpError(503,"x"),new NotFoundError("本"),{status:418},new HttpError(503,"y")]) →
 //   [503,404]
 //
-// 復習　問2、問8、06章Q04問11、08章Q03問5、09章Q02問2
+// 復習 問2、問8、06章Q04問11、08章Q03問5、09章Q02問2
 
 export class HttpError extends Error {
   readonly status: number;

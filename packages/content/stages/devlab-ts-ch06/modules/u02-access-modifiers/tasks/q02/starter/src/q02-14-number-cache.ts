@@ -6,6 +6,6 @@
 // getOrSet(key: string, create: (key: string) => number): number は未登録のときだけ create を呼び、
 //   結果を保存して返します。登録済みの0も有効です。
 //
-// 復習　問5、問7、問13、05章Q05問2、05章Q07問4、06章Q01問16
+// 復習 問5、問7、問13、05章Q05問2、05章Q07問4、06章Q01問16
 
 export class NumberCache {}

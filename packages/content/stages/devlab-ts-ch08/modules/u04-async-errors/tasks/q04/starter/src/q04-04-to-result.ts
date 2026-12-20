@@ -6,7 +6,7 @@
 // 失敗の理由は instanceof Error で確かめてから message を読んでください。
 // toResult は async function で宣言します。
 //
-// 復習　問1、問3、08章Q01問11
+// 復習 問1、問3、08章Q01問11
 
 export type Task = () => Promise<number>;
 

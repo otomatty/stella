@@ -19,10 +19,10 @@
 // isLandscape で横長だけを選び、面積の大きい順（同面積なら元の順）で最大 max 件の元の添字（0始まり）と、
 // その分だけの合計面積を返します。max は0以上の整数で省略なら全件。
 // area と totalArea を使い、元の配列は変えません。
-// 例　landscapeReport([{width:4,height:2},{width:3,height:3},{width:8,height:1},{width:6,height:2}],
+// 例 landscapeReport([{width:4,height:2},{width:3,height:3},{width:8,height:1},{width:6,height:2}],
 //   {max:2}) → {area:20,indices:[3,0]}
 //
-// 復習　問12、問19、問20、02章Q02問6、02章Q05問9、02章Q06問20
+// 復習 問12、問19、問20、02章Q02問6、02章Q05問9、02章Q06問20
 
 export type Rect = { width: number; height: number };
 export type Photo = { url: string; width: number; height: number };

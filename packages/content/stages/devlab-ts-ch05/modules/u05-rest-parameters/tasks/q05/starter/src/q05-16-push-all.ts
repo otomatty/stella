@@ -7,9 +7,9 @@
 // appendRange(target: number[], bounds: [number, number], ...values: number[]): number
 // 両端を含む範囲の値だけを pushAll で末尾に追加し、追加後の配列の長さを返します。
 // 範囲の左端が右端を超えていれば Error を投げます。
-// 例　appendRange([],[0,2],0,2,3) → 2
+// 例 appendRange([],[0,2],0,2,3) → 2
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問2、問7、問11、05章Q02問17、05章Q03問19
+// 復習 問2、問7、問11、05章Q02問17、05章Q03問19
 
 export function pushAll() {}

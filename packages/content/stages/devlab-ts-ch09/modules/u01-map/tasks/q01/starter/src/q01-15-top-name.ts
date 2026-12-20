@@ -7,8 +7,8 @@
 // bestTeam(rounds: readonly ReadonlyMap<string, number>[]): string[]
 // 全ラウンドの得点を名前ごとに加算してから topName で首位を確認し、
 // 同点の首位全員の名前を全体の初出順に並べます。
-// 例　bestTeam([new Map<string,number>([["b",0],["a",2],["c",2]])]) → ["a","c"]
+// 例 bestTeam([new Map<string,number>([["b",0],["a",2],["c",2]])]) → ["a","c"]
 //
-// 復習　問8、問11、問14、07章Q05問9、07章Q07問8
+// 復習 問8、問11、問14、07章Q05問9、07章Q07問8
 
 export function topName() {}

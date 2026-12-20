@@ -7,10 +7,10 @@
 // freeShipping(item: Item, quantity: number): boolean
 // 個数は整数です。0以下か在庫を超えれば false。個数分の合計を価格にしたコピーを作り、
 // isExpensive で送料無料か調べます。
-// 例　freeShipping({id:2,name:"茶",price:500,stock:2},2) → true
+// 例 freeShipping({id:2,name:"茶",price:500,stock:2},2) → true
 // isExpensive は function で宣言し、分割代入を使います。
 //
-// 復習　問1、問3、問12、01章Q06問16、02章Q01問9
+// 復習 問1、問3、問12、01章Q06問16、02章Q01問9
 
 export type Item = { id: number; name: string; price: number; stock: number };
 

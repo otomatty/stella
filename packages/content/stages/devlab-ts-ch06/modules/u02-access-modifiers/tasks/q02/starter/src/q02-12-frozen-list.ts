@@ -7,6 +7,6 @@
 // copy(start = 0, count?: number): string[] で start 番目から最大 count 件のコピーを返します。
 //   省略時は末尾まで。指定値は0以上の整数です。
 //
-// 復習　問5、問10、問11、05章Q03問19、06章Q01問10
+// 復習 問5、問10、問11、05章Q03問19、06章Q01問10
 
 export class FrozenList {}

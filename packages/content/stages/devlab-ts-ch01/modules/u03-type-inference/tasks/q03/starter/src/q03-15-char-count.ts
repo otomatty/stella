@@ -9,9 +9,9 @@
 // 追加する関数も同じファイルから export します。
 // room(text: string, limit: number)
 // 上限まであと何文字書けるか返します。超えていれば undefined を返します。文字数は charCount で求めます。
-// 例　room("abc",4) → 1
+// 例 room("abc",4) → 1
 // 関数内に変数を置くときも型注釈を省き、推論に任せます。
 //
-// 復習　問5、問12、01章Q02問13
+// 復習 問5、問12、01章Q02問13
 
 export function charCount() {}

@@ -6,9 +6,9 @@
 // selectUrl(text: string, fallback: string): { ok: true; url: string } | { ok: false }
 // 前後の空白を取り、isValidUrl で確認します。text が使えればその文字列、使えなければ fallback を試し、
 // 選んだ文字列と ok: true を返します。どちらも使えなければ { ok: false } です。
-// 例　selectUrl(" https://a.example ","https://b.example") → {ok:true,url:"https://a.example"}
+// 例 selectUrl(" https://a.example ","https://b.example") → {ok:true,url:"https://a.example"}
 // isValidUrl は function で宣言し、try と catch を使います。
 //
-// 復習　問3、問5、03章Q05問8
+// 復習 問3、問5、03章Q05問8
 
 export function isValidUrl() {}

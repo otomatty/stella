@@ -7,9 +7,9 @@
 // addUser(users: { name: string; age?: number }[], name: string, age?: number): boolean
 // 前後の空白を除いた名前が空なら何も足さず false。
 // ほかは makeUser で作った人を末尾に足して true を返します。年齢が省略されたらプロパティは作りません。
-// 例　addUser([]," ") → false
+// 例 addUser([]," ") → false
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問3、問9、05章Q01問17、05章Q02問4
+// 復習 問3、問9、05章Q01問17、05章Q02問4
 
 export function makeUser() {}

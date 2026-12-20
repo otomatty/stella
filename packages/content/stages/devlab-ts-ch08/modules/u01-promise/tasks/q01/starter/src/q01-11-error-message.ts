@@ -5,6 +5,6 @@
 // then と catch を使ってください。
 // 関数は function で宣言します。この問全体で async と await は使いません。
 //
-// 復習　問5、問9、問10、04章Q05問6、05章Q09問4
+// 復習 問5、問9、問10、04章Q05問6、05章Q09問4
 
 export function errorMessage() {}

@@ -9,8 +9,8 @@
 // 値の前後の空白を取り、空欄を除きます。
 // 希望する種類の先頭を選び、なければ有効な連絡先の先頭を contactText で表示します。全て空なら null。
 // 入力は変えません。
-// 例　primaryContact([{by:"phone",number:"03"},{by:"email",address:" x@y "},{by:"email",address:"z"}],
+// 例 primaryContact([{by:"phone",number:"03"},{by:"email",address:" x@y "},{by:"email",address:"z"}],
 //   "email") → "メール: x@y"
 //
-// 復習　問8、問16、問17、01章Q05問9、03章Q02問2、03章Q03問19
+// 復習 問8、問16、問17、01章Q05問9、03章Q02問2、03章Q03問19
 // ここに型 Contact と関数 contactText を書く

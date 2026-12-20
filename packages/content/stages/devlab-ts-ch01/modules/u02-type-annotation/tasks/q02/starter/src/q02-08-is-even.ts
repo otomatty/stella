@@ -7,6 +7,6 @@
 //   isEven(0) → true
 // 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (number)、戻り値の型は boolean になる。
 //
-// 復習　問3、01章Q01問12
+// 復習 問3、01章Q01問12
 
 export function isEven() {}

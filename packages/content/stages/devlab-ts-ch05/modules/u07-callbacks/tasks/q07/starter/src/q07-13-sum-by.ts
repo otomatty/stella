@@ -9,9 +9,9 @@
 // groupScores(groups: readonly (readonly string[])[], fn: (word: string) => number): number[]
 // 空のグループを除き、グループ単位で sumBy の合計を入力順に返します。
 // 合計が0でもグループに単語があれば残し、各単語に fn を入力順で1回ずつ適用します。
-// 例　groupScores([["a","b"],[],["b"]],w=>w==="a"?1:-1) → [0,-1]
+// 例 groupScores([["a","b"],[],["b"]],w=>w==="a"?1:-1) → [0,-1]
 // sumBy は function で宣言し、for または for-of の中で渡された関数を呼びます。
 //
-// 復習　問4、問10、問11、05章Q05問1
+// 復習 問4、問10、問11、05章Q05問1
 
 export function sumBy() {}

@@ -4,7 +4,7 @@
 // ファイル内に定義済みの Student 型を使ってください。
 // 元の配列や生徒のオブジェクトは変更しないでください。
 //
-// 復習　問1、問3、05章Q07問2
+// 復習 問1、問3、05章Q07問2
 
 export type Student = { name: string; grade: number; score: number };
 

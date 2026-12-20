@@ -7,7 +7,7 @@
 // 追加する関数も同じファイルから export します。
 // linePrice(unit: Price, count: number): string
 // 個数は0以上の整数です。非売品なら個数に関係なくそのまま、数値なら合計金額を priceText で表示します。
-// 例　linePrice(500,3) → "1,500円"
+// 例 linePrice(500,3) → "1,500円"
 //
-// 復習　問3、問10、02章Q01問9、02章Q02問12
+// 復習 問3、問10、02章Q01問9、02章Q02問12
 // ここに型 Price と関数 priceText を書く

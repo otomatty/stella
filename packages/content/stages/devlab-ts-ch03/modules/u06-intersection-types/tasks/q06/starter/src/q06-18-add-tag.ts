@@ -8,9 +8,9 @@
 // tagAll(x: Tagged, extras: readonly string[]): Tagged
 // 追加する各タグの前後の空白を取り、空欄と既存・追加済みのタグを除いて順に addTag で追加します。
 // 入力には重複がないものとし、何も追加しない場合もオブジェクトと tags は新しくします。
-// 例　tagAll({name:"A",tags:["文"]},[" 文 ","理","理"," "]) → {name:"A",tags:["文","理"]}
+// 例 tagAll({name:"A",tags:["文"]},[" 文 ","理","理"," "]) → {name:"A",tags:["文","理"]}
 //
-// 復習　問3、問11、問17、02章Q05問14、03章Q01問18
+// 復習 問3、問11、問17、02章Q05問14、03章Q01問18
 
 export type Named = { name: string };
 

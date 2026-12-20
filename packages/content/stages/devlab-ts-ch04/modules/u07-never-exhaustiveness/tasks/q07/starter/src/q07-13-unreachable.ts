@@ -12,8 +12,8 @@
 // 追加する関数も同じファイルから export します。
 // assertRatio(a: unknown, b: unknown): number
 // 両方が数値で b が0以外なら a ÷ b を返します。前提を満たさないときは unreachable で処理を中断してください。
-// 例　assertRatio(4,2) → 2
+// 例 assertRatio(4,2) → 2
 //
-// 復習　問4、問11、問12、04章Q05問2、04章Q06問6
+// 復習 問4、問11、問12、04章Q05問2、04章Q06問6
 
 export function unreachable() {}

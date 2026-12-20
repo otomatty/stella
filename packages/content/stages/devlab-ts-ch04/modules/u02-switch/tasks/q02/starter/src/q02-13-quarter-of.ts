@@ -10,9 +10,9 @@
 // fiscalQuarter(month: number): 1 | 2 | 3 | 4
 // 4月開始の年度に置き換え、4〜6月が第1四半期、1〜3月が第4四半期です。
 // quarterOf を使い、1〜12でなければ Error にします。
-// 例　fiscalQuarter(4) → 1
+// 例 fiscalQuarter(4) → 1
 // quarterOf は function で宣言し、引数を switch で2つ以上の case に分けてください。
 //
-// 復習　問2、問7、問12、04章Q01問5
+// 復習 問2、問7、問12、04章Q01問5
 
 export function quarterOf() {}

@@ -7,9 +7,9 @@
 // 追加する関数も同じファイルから export します。
 // successRate(results: readonly Result[]): number | null
 // countOk を使い、成功の割合を百分率にして整数へ四捨五入します。空の場合だけ null です。
-// 例　successRate([{ok:true,value:0},{ok:false,error:"x"},{ok:true,value:1}]) → 67
+// 例 successRate([{ok:true,value:0},{ok:false,error:"x"},{ok:true,value:1}]) → 67
 //
-// 復習　問2、問3、問10、02章Q04問14、03章Q03問13
+// 復習 問2、問3、問10、02章Q04問14、03章Q03問13
 
 export type Result = { ok: true; value: number } | { ok: false; error: string };
 

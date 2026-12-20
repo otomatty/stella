@@ -7,8 +7,8 @@
 // jsonPort(text: string): number | null
 // JSON として読めない場合は null です。読めたら portOf を適用し、結果が1〜65535の整数ならその値、
 // ほかは null。数値でない port は元の関数の既定値3000です。
-// 例　jsonPort(`{"port":65535}`) → 65535
+// 例 jsonPort(`{"port":65535}`) → 65535
 //
-// 復習　問12、問13、問15、04章Q01問5、04章Q05問16
+// 復習 問12、問13、問15、04章Q01問5、04章Q05問16
 
 export function portOf() {}

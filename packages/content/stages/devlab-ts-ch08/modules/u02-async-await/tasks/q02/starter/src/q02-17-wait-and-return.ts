@@ -9,7 +9,7 @@
 // 空欄も待ち、前後の空白を除いた空でない行だけを1行ずつ publish し、同じ順で返します。
 // waitAndReturn は async function で宣言してください。
 //
-// 復習　問9、問15、問16、08章Q01問4
+// 復習 問9、問15、問16、08章Q01問4
 // ms ミリ秒待つ
 
 export function wait(ms: number): Promise<void> {

@@ -7,7 +7,7 @@
 //   power(3, 3) → 27
 // 条件: ** や Math.pow は使わず、for 文で掛けていく。結果は let の変数に入れて更新する。
 //
-// 復習　問5、問6
+// 復習 問5、問6
 
 export function power(base: number, exponent: number): number {
   // ここに書く

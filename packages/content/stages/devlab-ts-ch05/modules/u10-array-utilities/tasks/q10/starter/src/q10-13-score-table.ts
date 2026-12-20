@@ -8,10 +8,10 @@
 // 追加する関数も同じファイルから export します。
 // mergeTables(...groups: (readonly Student[])[]): { [name: string]: number }
 // 複数の組を順につなぎ、同名なら後の組を優先して scoreTable に渡します。元は変えません。
-// 例　mergeTables(Object.freeze([{name:"空",grade:1,score:60},{name:"海",grade:2,score:90},{name:"山",
+// 例 mergeTables(Object.freeze([{name:"空",grade:1,score:60},{name:"海",grade:2,score:90},{name:"山",
 //   grade:1,score:90}]),[{name:"空",grade:1,score:0}]) → {空:0,海:90,山:90}
 //
-// 復習　問8、問9、問12、05章Q02問1、05章Q05問18
+// 復習 問8、問9、問12、05章Q02問1、05章Q05問18
 
 export type Student = { name: string; grade: number; score: number };
 

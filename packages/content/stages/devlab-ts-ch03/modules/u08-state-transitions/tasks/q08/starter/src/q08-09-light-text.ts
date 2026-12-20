@@ -3,7 +3,7 @@
 // 引数と戻り値に型注釈を付ける。
 // 定義済みの Light 型を使い、state で状態を見分ける。
 //
-// 復習　問6、問8、03章Q04問9
+// 復習 問6、問8、03章Q04問9
 
 export type Light = { state: "off" } | { state: "on"; brightness: number };
 

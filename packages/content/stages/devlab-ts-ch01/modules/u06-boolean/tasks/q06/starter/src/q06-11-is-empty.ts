@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // hasBothNames(first: string, last: string): boolean
 // 両方とも前後の空白を取り除いたうえで isEmpty を使い、どちらにも文字があれば true を返します。
-// 例　hasBothNames(" 花 ","子") → true
+// 例 hasBothNames(" 花 ","子") → true
 //
-// 復習　問6、問7、問8、01章Q05問9
+// 復習 問6、問7、問8、01章Q05問9
 
 export function isEmpty() {}

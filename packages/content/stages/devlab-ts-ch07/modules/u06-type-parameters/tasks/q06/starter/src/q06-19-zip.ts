@@ -8,8 +8,8 @@
 // 追加する関数も同じファイルから export します。
 // zipRemainder<A, B>(a: readonly A[], b: readonly B[]): { pairs: [A, B][]; left: A[]; right: B[] }
 // zip で組にした要素と組にできなかった各配列の末尾を分け、いずれも新しい配列で返します。
-// 例　zipRemainder([1,undefined,3],["a","b"]) → {pairs:[[1,"a"],[undefined,"b"]],left:[3],right:[]}
+// 例 zipRemainder([1,undefined,3],["a","b"]) → {pairs:[[1,"a"],[undefined,"b"]],left:[3],right:[]}
 //
-// 復習　問6、問7、問12、02章Q06問14、07章Q05問14
+// 復習 問6、問7、問12、02章Q06問14、07章Q05問14
 
 export function zip() {}

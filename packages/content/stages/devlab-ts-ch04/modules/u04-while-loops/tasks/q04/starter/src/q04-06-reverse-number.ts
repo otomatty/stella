@@ -4,6 +4,6 @@
 // 繰り返しには while 文を使います。
 // reverseNumber は function で宣言してください。
 //
-// 復習　問1、問4、04章Q03問12
+// 復習 問1、問4、04章Q03問12
 
 export function reverseNumber() {}

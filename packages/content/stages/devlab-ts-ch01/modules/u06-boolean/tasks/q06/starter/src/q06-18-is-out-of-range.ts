@@ -7,8 +7,8 @@
 // healthyReading(a: number, b: number, min: number, max: number): boolean
 // 4つとも有限で min が max 以下でなければ false。2回の測定値の平均が範囲内で、
 // かつ2回の差の絶対値が5以下なら true。isOutOfRange を使います。
-// 例　healthyReading(5,10,7.5,8) → true
+// 例 healthyReading(5,10,7.5,8) → true
 //
-// 復習　問1、問7、問8、01章Q04問12
+// 復習 問1、問7、問8、01章Q04問12
 
 export function isOutOfRange() {}

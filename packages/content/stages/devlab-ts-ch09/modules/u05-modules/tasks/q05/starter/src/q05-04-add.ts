@@ -11,7 +11,7 @@
 //   - ファイルの最後に export { … } を 1 行書き、2 つをまとめて export する
 //   - 関数の定義の前には export を付けない
 //
-// 復習　問1、問2、05章Q01問1
+// 復習 問1、問2、05章Q01問1
 
 function add(a: number, b: number): number {
   return a + b;

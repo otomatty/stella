@@ -4,7 +4,7 @@
 // 引数の型には readonly (Named & Aged)[] と書く。
 // oldestName は function で宣言し、指定された引数または戻り値に & を使ってください。
 //
-// 復習　問1、問11、問12、02章Q07問18
+// 復習 問1、問11、問12、02章Q07問18
 
 export type Named = { name: string };
 

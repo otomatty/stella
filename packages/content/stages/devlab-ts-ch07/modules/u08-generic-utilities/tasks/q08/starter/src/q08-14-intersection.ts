@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // commonItems<T>(groups: readonly (readonly T[])[]): T[]
 // intersection を使い全グループに共通する要素を最初のグループの順で1度ずつ返します。0組なら [] です。
-// 例　commonItems([[3,2,3,1],[1,2,3],[3,2]]) → [3,2]
+// 例 commonItems([[3,2,3,1],[1,2,3],[3,2]]) → [3,2]
 //
-// 復習　問4、問6、問13、07章Q06問14
+// 復習 問4、問6、問13、07章Q06問14
 
 export function intersection() {}

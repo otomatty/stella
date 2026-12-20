@@ -7,7 +7,7 @@
 // updateTodo を順に呼び、HTTP の失敗でも通信エラーでも残りに進みます。失敗した ID だけを入力順で返します。
 // updateTodo は async function で宣言してください。
 //
-// 復習　問5、問13、問14、08章Q01問10、08章Q02問15
+// 復習 問5、問13、問14、08章Q01問10、08章Q02問15
 
 export const API = "https://api.example.com";
 

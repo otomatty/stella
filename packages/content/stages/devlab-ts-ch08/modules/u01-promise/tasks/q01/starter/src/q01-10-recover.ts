@@ -7,9 +7,9 @@
 // readOrZero(text: Promise<string>): Promise<number>
 // 文字列を数に変換し、NaN なら Error で失敗させます。
 // 入力の失敗と変換の失敗は、最後に recover でどちらも0にします。
-// 例　readOrZero(Promise.resolve("-3")) → -3 で解決
+// 例 readOrZero(Promise.resolve("-3")) → -3 で解決
 // 関数は function で宣言します。この問全体で async と await は使いません。
 //
-// 復習　問5、問9、04章Q05問6、05章Q09問12
+// 復習 問5、問9、04章Q05問6、05章Q09問12
 
 export function recover() {}

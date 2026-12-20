@@ -3,7 +3,7 @@
 // 引数と戻り値に型注釈を付ける。
 // 定義済みの Notice 型を使い、type で場合を分ける。
 //
-// 復習　問2、問6、03章Q01問7
+// 復習 問2、問6、03章Q01問7
 
 export type Notice =
   | { type: "info"; message: string }

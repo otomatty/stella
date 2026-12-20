@@ -5,7 +5,7 @@
 // 元の配列や生徒のオブジェクトは変更しないでください。
 // sort を使う場合は、配列をコピーしてから並べ替えてください。
 //
-// 復習　問3、問4、05章Q07問15
+// 復習 問3、問4、05章Q07問15
 
 export type Student = { name: string; grade: number; score: number };
 

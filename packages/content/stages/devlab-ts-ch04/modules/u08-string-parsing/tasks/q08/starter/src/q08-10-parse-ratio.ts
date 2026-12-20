@@ -8,8 +8,8 @@
 // applyPercent(price: number, text: string): number
 // parseRatio で読み取った割合を割引率にし、1円未満を切り捨てた値引額を引きます。
 // 率が0〜100%を外れたら RangeError。
-// 例　applyPercent(105,"10%") → 95
+// 例 applyPercent(105,"10%") → 95
 //
-// 復習　問2、問7、04章Q01問9、04章Q05問3
+// 復習 問2、問7、04章Q01問9、04章Q05問3
 
 export function parseRatio() {}

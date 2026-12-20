@@ -10,10 +10,10 @@
 // top: number | undefined; failed: number[] }>
 // 各 ID の commentTotal を同時に呼び、成功した人のコメント総数、最多の人の ID、
 // 取得失敗した ID の一覧を返します。同数なら先の人で、成功者が0人のときだけ top は undefined。
-// 例　commentReport([2,3,1,4]) → {total:4,top:1,failed:[3]} で解決
+// 例 commentReport([2,3,1,4]) → {total:4,top:1,failed:[3]} で解決
 // commentTotal は async function で宣言してください。
 //
-// 復習　問5、問15、問16、08章Q01問18、08章Q02問11、08章Q04問16
+// 復習 問5、問15、問16、08章Q01問18、08章Q02問11、08章Q04問16
 
 export type Post = { id: number; userId: number; title: string };
 

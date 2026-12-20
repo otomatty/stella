@@ -9,11 +9,11 @@
 // async function postTotals(ids: readonly number[]): Promise<{ total: number; failed: number[] }>
 // postCountsById を使い、同じ ID は初回だけ集計します。取得失敗した ID は順に failed に記録します。
 // 投稿が0件の人も成功です。
-// 例　postTotals([4,3,2,1,3,1]) → {total:4,failed:[3]} で解決
+// 例 postTotals([4,3,2,1,3,1]) → {total:4,failed:[3]} で解決
 // この問では投稿だけを取得し、ユーザーの存在は確認しません。
 // postCountsById は async function で宣言してください。
 //
-// 復習　問7、問10、問11、07章Q05問17、08章Q01問17、08章Q04問16
+// 復習 問7、問10、問11、07章Q05問17、08章Q01問17、08章Q04問16
 
 export type Post = { id: number; userId: number; title: string };
 

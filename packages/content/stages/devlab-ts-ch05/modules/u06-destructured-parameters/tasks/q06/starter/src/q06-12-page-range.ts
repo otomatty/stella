@@ -9,9 +9,9 @@
 // pageItems({items,page=1,perPage=10}: {items:readonly string[];page?:number;perPage?:number}): string[]
 // pageRange の offset と limit で指定ページを切り出します。ページと件数は正の整数でなければ Error。
 // 入力は変えません。
-// 例　pageItems({items:["a","b","c"],page:2,perPage:2}) → ["c"]
+// 例 pageItems({items:["a","b","c"],page:2,perPage:2}) → ["c"]
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問5、問10、問11、02章Q04問4、05章Q04問3
+// 復習 問5、問10、問11、02章Q04問4、05章Q04問3
 
 export function pageRange() {}

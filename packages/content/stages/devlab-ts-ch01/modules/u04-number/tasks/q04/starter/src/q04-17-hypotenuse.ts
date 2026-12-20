@@ -10,8 +10,8 @@
 // walkingDistance(x1: number, y1: number, x2: number, y2: number): number
 // 2点間の横と縦の差を使い、直線距離を hypotenuse で計算します。
 // 歩数に換算するため、0.8で割って整数に切り上げます。
-// 例　walkingDistance(1,2,4,6) → 7
+// 例 walkingDistance(1,2,4,6) → 7
 //
-// 復習　問3、問4、問8、01章Q01問2、01章Q02問1
+// 復習 問3、問4、問8、01章Q01問2、01章Q02問1
 
 export function hypotenuse() {}

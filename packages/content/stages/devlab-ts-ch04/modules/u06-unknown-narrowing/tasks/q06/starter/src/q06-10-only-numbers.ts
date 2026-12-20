@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // finiteTotal(values: readonly unknown[]): number
 // onlyNumbers で絞った後、有限の数だけを合計します。数値に見える文字列は対象外です。
-// 例　finiteTotal([1,Infinity,NaN,"4",null,-3]) → -2
+// 例 finiteTotal([1,Infinity,NaN,"4",null,-3]) → -2
 //
-// 復習　問3、問9、04章Q01問7、04章Q03問1
+// 復習 問3、問9、04章Q01問7、04章Q03問1
 
 export function onlyNumbers() {}

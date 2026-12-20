@@ -8,7 +8,7 @@
 // expression(tokens: readonly Token[]): string | null
 // 数値、演算子、数値、…と交互に並び、最後も数値なら tokenText を半角空白でつなぎます。数値1個は有効。
 // 空、連続した数値、先頭や末尾または連続する演算子は null です。
-// 例　expression([{type:"number",value:0},{type:"minus"},{type:"number",value:2}]) → "0 - 2"
+// 例 expression([{type:"number",value:0},{type:"minus"},{type:"number",value:2}]) → "0 - 2"
 //
-// 復習　問6、問9、問11、03章Q01問3、03章Q03問18
+// 復習 問6、問9、問11、03章Q01問3、03章Q03問18
 // ここに型 Token と関数 tokenText を書く

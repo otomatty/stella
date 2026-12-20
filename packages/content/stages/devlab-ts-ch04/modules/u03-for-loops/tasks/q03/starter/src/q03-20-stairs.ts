@@ -8,9 +8,9 @@
 // 各行の優先度を switch で high は3、middle は2、low は1に換算して合計し、
 // 行ごとにその数だけ * を並べます。長さは最大10。空行は空文字です。階段を stairs で一度だけ作り、
 // 対応する長さを選びます。
-// 例　progressBars([["high","low"],[],["middle"]]) → ["****","","**"]
+// 例 progressBars([["high","low"],[],["middle"]]) → ["****","","**"]
 // stairs は function で宣言し、for 文か for-of 文を使います。map、filter、reduce、forEach は使いません。
 //
-// 復習　問7、問15、問18、04章Q01問18、04章Q02問20
+// 復習 問7、問15、問18、04章Q01問18、04章Q02問20
 
 export function stairs() {}

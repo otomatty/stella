@@ -6,7 +6,7 @@
 // 取得は指定した順に1人1回始めます。同じ ID が複数回あればその回数だけ取得します。
 // sumAges は async function で宣言してください。
 //
-// 復習　問3、問6、05章Q04問16、08章Q01問8
+// 復習 問3、問6、05章Q04問16、08章Q01問8
 
 export type User = { id: number; name: string; age: number };
 

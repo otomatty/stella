@@ -8,7 +8,7 @@
 //   countDown(0) → "発射"
 // 条件: for 文でくり返し、文字列は let の変数に足していく。
 //
-// 復習　問3、問5
+// 復習 問3、問5
 
 export function countDown(n: number): string {
   // ここに書く

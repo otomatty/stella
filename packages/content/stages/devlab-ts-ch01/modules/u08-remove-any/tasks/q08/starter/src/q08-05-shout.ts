@@ -6,7 +6,7 @@
 // 条件: any を使わず、引数と戻り値に具体的な型を書く。引数の型は (string)、戻り値の型は string になる。
 // 型を付け直すとエディターが知らせる誤りは、あわせて直す。
 //
-// 復習　問2、問3、01章Q05問2
+// 復習 問2、問3、01章Q05問2
 
 export function shout(text: any): any {
   return text.toUppercase();

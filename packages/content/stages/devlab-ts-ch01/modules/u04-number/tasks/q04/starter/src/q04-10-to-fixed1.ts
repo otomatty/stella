@@ -10,8 +10,8 @@
 // 追加する関数も同じファイルから export します。
 // reading(n: number, offset: number): string
 // 補正値 offset を足してから0〜100に収めます。toFixed1 で小数第1位まで表示して「度」を付けます。
-// 例　reading(28.54,0.2) → "28.7度"
+// 例 reading(28.54,0.2) → "28.7度"
 //
-// 復習　問4、問9、01章Q02問7
+// 復習 問4、問9、01章Q02問7
 
 export function toFixed1() {}

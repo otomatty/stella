@@ -7,7 +7,7 @@
 // 追加する関数も同じファイルから export します。
 // fontLabels(sizes: readonly FontSize[], options: { zoom?: number }): string[]
 // fontPx で変換してから倍率（省略は1、0も有効）を掛け、整数に四捨五入し、8〜40に収めて px を付けます。
-// 例　fontLabels(["S",15,"L",50],{zoom:1.5}) → ["18px","23px","30px","40px"]
+// 例 fontLabels(["S",15,"L",50],{zoom:1.5}) → ["18px","23px","30px","40px"]
 //
-// 復習　問13、問14、問17、02章Q02問20、02章Q04問5
+// 復習 問13、問14、問17、02章Q02問20、02章Q04問5
 // ここに型 FontSize と関数 fontPx を書く

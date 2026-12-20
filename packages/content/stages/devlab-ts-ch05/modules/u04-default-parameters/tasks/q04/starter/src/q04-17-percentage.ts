@@ -8,9 +8,9 @@
 // completionText(done: number, total = 100, cap = true): string
 // percentage の整数に % を付けます。cap が true なら表示は0〜100に収めます。
 // total のエラーは呼び出し元に伝えます。
-// 例　completionText(4,3) → "100%"
+// 例 completionText(4,3) → "100%"
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問3、問7、問16、05章Q01問12、05章Q02問13、05章Q03問19
+// 復習 問3、問7、問16、05章Q01問12、05章Q02問13、05章Q03問19
 
 export function percentage() {}

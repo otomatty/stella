@@ -22,9 +22,9 @@
 // isTheme でテーマを確かめ、ポートが指定されたら1〜65535の整数かを確かめます。
 // どちらか不正なら undefined。正しければ、テーマを除いた設定に mergeConfig を使い、
 // features もコピーした設定とテーマを返します。
-// 例　buildConfig({theme:"blue"}) → undefined
+// 例 buildConfig({theme:"blue"}) → undefined
 //
-// 復習　問16、問17、問20、06章Q02問12、06章Q05問13
+// 復習 問16、問17、問20、06章Q02問12、06章Q05問13
 
 export const DEFAULT_CONFIG = {
   host: "localhost",

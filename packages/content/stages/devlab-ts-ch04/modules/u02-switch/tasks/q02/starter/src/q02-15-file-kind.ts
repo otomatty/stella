@@ -10,9 +10,9 @@
 // classify(file: string): "画像" | "動画" | "文書" | "その他"
 // 前後の空白を除き、最後のドットより後を小文字に直して fileKind に渡します。
 // ドットがないか、最後のドットが先頭なら「その他」です。
-// 例　classify(" a.v2.JpG ") → "画像"
+// 例 classify(" a.v2.JpG ") → "画像"
 // fileKind は function で宣言し、引数を switch で2つ以上の case に分けてください。
 //
-// 復習　問4、問6、問12、01章Q05問16、04章Q01問10
+// 復習 問4、問6、問12、01章Q05問16、04章Q01問10
 
 export function fileKind() {}

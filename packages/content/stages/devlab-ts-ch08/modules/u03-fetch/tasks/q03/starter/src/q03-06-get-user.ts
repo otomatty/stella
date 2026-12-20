@@ -6,7 +6,7 @@
 // HTTP エラーのメッセージには実際の res.status を入れてください。
 // getUser は async function で宣言してください。
 //
-// 復習　問4、問5、05章Q09問17、08章Q02問2
+// 復習 問4、問5、05章Q09問17、08章Q02問2
 
 export const API = "https://api.example.com";
 

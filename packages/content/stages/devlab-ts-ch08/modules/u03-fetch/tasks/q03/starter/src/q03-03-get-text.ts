@@ -3,7 +3,7 @@
 // fetch と async・await を使ってください。
 // getText は async function で宣言してください。
 //
-// 復習　問1、問2、08章Q02問2
+// 復習 問1、問2、08章Q02問2
 
 export const API = "https://api.example.com";
 

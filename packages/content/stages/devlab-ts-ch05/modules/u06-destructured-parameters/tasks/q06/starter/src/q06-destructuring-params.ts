@@ -19,10 +19,10 @@
 //   limit?:number}): {user: User;query:string}
 // 名前の前後の空白を取り、空なら Error。それ以外は createUser と searchQuery を使い、管理者なら popular、
 // ほかは new で名前を検索する条件を組み立てます。
-// 例　memberSearch({name:" A B "}) → {user:{name:"A B",age:20,role:"member"},query:"q=A%20B&limit=10&sort=new"}
+// 例 memberSearch({name:" A B "}) → {user:{name:"A B",age:20,role:"member"},query:"q=A%20B&limit=10&sort=new"}
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問11、問12、問19、05章Q02問16、05章Q03問18、05章Q04問12、05章Q05問4
+// 復習 問11、問12、問19、05章Q02問16、05章Q03問18、05章Q04問12、05章Q05問4
 
 export type User = { name: string; age: number; role: "admin" | "member" };
 

@@ -7,9 +7,9 @@
 // 追加する関数も同じファイルから export します。
 // batchStatus(results: readonly Result[]): "空" | "完了" | "一部失敗" | "全件失敗"
 // 空を先に区別し、残りは allOk と成功が1つでもあるかで分類します。
-// 例　batchStatus([]) → "空"
+// 例 batchStatus([]) → "空"
 //
-// 復習　問11、問13、問17、03章Q02問17、03章Q03問11
+// 復習 問11、問13、問17、03章Q02問17、03章Q03問11
 
 export type Result = { ok: true; value: number } | { ok: false; error: string };
 

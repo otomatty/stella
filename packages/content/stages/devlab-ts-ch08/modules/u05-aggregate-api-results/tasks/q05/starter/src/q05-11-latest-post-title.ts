@@ -7,10 +7,10 @@
 // async function latestFor(ids: readonly number[]): Promise<(string | null | undefined)[]>
 // latestPostTitle で各人の取得を同時に始めます。投稿がなければ undefined、取得失敗なら null とし、
 // 全員分を入力順に返します。
-// 例　latestFor([3,4,2,1]) → [null,undefined,"非同期処理のまとめ","ジェネリクスに挑戦"] で解決
+// 例 latestFor([3,4,2,1]) → [null,undefined,"非同期処理のまとめ","ジェネリクスに挑戦"] で解決
 // latestPostTitle は async function で宣言してください。
 //
-// 復習　問3、問6、問7、07章Q07問8、08章Q02問11、08章Q04問16
+// 復習 問3、問6、問7、07章Q07問8、08章Q02問11、08章Q04問16
 
 export type Post = { id: number; userId: number; title: string };
 

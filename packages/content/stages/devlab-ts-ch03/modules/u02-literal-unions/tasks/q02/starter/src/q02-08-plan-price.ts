@@ -7,9 +7,9 @@
 // planTotal(plan: Plan, months: number): number
 // 利用月数は0以上の整数です。planPrice の月額に月数を掛け、
 // 12か月以上は合計から10%引き（1円未満切り捨て）にします。
-// 例　planTotal("pro",12) → 10800
+// 例 planTotal("pro",12) → 10800
 //
-// 復習　問4、問7、01章Q02問11
+// 復習 問4、問7、01章Q02問11
 
 export type Plan = "free" | "pro" | "enterprise";
 

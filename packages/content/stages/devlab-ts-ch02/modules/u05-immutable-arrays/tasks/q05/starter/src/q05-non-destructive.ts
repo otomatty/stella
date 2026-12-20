@@ -19,10 +19,10 @@
 // replaceBook(books: readonly Book[], index: number, replacement: Book, options: { maxPrice?: number }): Book[]
 // removeAt で指定位置を除き、addItem で交換後の本を末尾に追加します。上限価格があればその金額以下に絞り、
 // sortByPrice で安い順にします。同額では追加順を保ちます。位置が不正なら Error。入力は変更しません。
-// 例　replaceBook(Object.freeze([{title:"a",price:100},{title:"b",price:30},{title:"c",price:80}]),0,
+// 例 replaceBook(Object.freeze([{title:"a",price:100},{title:"b",price:30},{title:"c",price:80}]),0,
 //   {title:"d",price:30},{maxPrice:30}) → [{title:"b",price:30},{title:"d",price:30}]
 //
-// 復習　問15、問17、問18、02章Q01問7、02章Q02問6、02章Q04問14
+// 復習 問15、問17、問18、02章Q01問7、02章Q02問6、02章Q04問14
 
 export type Book = {
   title: string;

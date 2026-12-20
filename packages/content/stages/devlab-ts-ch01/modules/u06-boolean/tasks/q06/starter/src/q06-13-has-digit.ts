@@ -7,8 +7,8 @@
 // canUseCode(text: string): boolean
 // 前後の空白を取り除き、英字は小文字にそろえます。先頭が "g" で、hasDigit が true、
 // かつ途中に半角スペースがなければ true です。
-// 例　canUseCode(" G0a ") → true
+// 例 canUseCode(" G0a ") → true
 //
-// 復習　問6、問8、問12、01章Q05問6、01章Q05問9
+// 復習 問6、問8、問12、01章Q05問6、01章Q05問9
 
 export function hasDigit() {}

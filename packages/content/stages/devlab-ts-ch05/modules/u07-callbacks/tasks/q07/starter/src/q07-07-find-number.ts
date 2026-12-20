@@ -8,9 +8,9 @@
 // 追加する関数も同じファイルから export します。
 // firstOr(numbers: readonly number[], predicate: (n: number) => boolean, fallback: number): number
 // findNumber を呼び、一致なしのときだけ fallback を返します。最初の一致より後の要素には predicate を呼びません。
-// 例　firstOr([1,0,-1],n=>n<=0,8) → 0
+// 例 firstOr([1,0,-1],n=>n<=0,8) → 0
 // findNumber は function で宣言し、for または for-of の中で渡された関数を呼びます。
 //
-// 復習　問5、問6、03章Q03問4、05章Q03問11
+// 復習 問5、問6、03章Q03問4、05章Q03問11
 
 export function findNumber() {}

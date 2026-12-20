@@ -2,6 +2,6 @@
 //     例: clearAll(items) → items が [] になる
 // 引数には型注釈を付け、戻り値の型は void と明記してください。
 //
-// 復習　問1、問2、02章Q05問3
+// 復習 問1、問2、02章Q05問3
 
 export function clearAll() {}

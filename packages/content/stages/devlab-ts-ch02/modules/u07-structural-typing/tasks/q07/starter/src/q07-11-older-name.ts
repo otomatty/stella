@@ -6,9 +6,9 @@
 // senior(a: { name: string; age: number }, b: { name: string; age: number }): { name: string; gap: number }
 // 両者に共通の name と age だけを要求します。olderName で選んだ名前と年齢差の絶対値を返します。
 // 同い年なら先に渡した方です。
-// 例　senior({name:"空",age:2},{name:"月",age:5}) → {name:"月",gap:3}
+// 例 senior({name:"空",age:2},{name:"月",age:5}) → {name:"月",gap:3}
 //
-// 復習　問3、問4、問10、01章Q04問4、02章Q01問2
+// 復習 問3、問4、問10、01章Q04問4、02章Q01問2
 
 export type Cat = { name: string; age: number; meow: string };
 

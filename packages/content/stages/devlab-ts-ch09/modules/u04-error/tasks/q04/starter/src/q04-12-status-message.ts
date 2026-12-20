@@ -6,7 +6,7 @@
 // NotFoundError は HttpError より先に確かめます。
 // 定義済みのエラークラスを使います。
 //
-// 復習　問2、問9、問10、06章Q04問11、08章Q03問7
+// 復習 問2、問9、問10、06章Q04問11、08章Q03問7
 
 export class HttpError extends Error {
   readonly status: number;

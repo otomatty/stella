@@ -5,6 +5,6 @@
 // 文字列をキーにするときは __proto__ と constructor も通常の項目として扱います。
 // Object.hasOwn、Object.defineProperty、Object.fromEntries が使えます。
 //
-// 復習　問1、07章Q05問4、07章Q07問19
+// 復習 問1、07章Q05問4、07章Q07問19
 
 export function countItems() {}

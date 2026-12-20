@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // uniqueChanges<T>(a: readonly T[], b: readonly T[]): T[]
 // union の結果から両方にある要素だけを除き、片側だけにある要素を初出順で返します。
-// 例　uniqueChanges([3,1,1,2],[1,4,4,3]) → [2,4]
+// 例 uniqueChanges([3,1,1,2],[1,4,4,3]) → [2,4]
 //
-// 復習　問6、問8、問13、07章Q06問14
+// 復習 問6、問8、問13、07章Q06問14
 
 export function union() {}

@@ -4,7 +4,7 @@
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // toSafeUser（Omit）。関数は function で宣言します。
 //
-// 復習　問4、問7、07章Q01問14
+// 復習 問4、問7、07章Q01問14
 
 export type User = { id: number; name: string; email: string; password: string; age: number };
 

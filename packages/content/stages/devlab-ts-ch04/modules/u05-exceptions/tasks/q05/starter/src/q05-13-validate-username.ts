@@ -11,8 +11,8 @@
 // nameIssues(names: readonly string[]): string[]
 // 入力順に validateUsername を実行し、Error が出た行だけ、
 // 1から始まる位置とエラー文を半角スペースでつないで返します。
-// 例　nameIssues(["春","","夏","A B"]) → ["2 名前を入力してください","4 空白は使えません"]
+// 例 nameIssues(["春","","夏","A B"]) → ["2 名前を入力してください","4 空白は使えません"]
 //
-// 復習　問1、問3、問10、01章Q06問19、04章Q03問1
+// 復習 問1、問3、問10、01章Q06問19、04章Q03問1
 
 export function validateUsername() {}

@@ -13,7 +13,7 @@
 // それ以外は searchUsers で取得した名前を初出順に1度ずつ返します。
 // searchUsers は async function で宣言してください。
 //
-// 復習　問8、問9、問10、07章Q01問17、08章Q02問10
+// 復習 問8、問9、問10、07章Q01問17、08章Q02問10
 
 export const API = "https://api.example.com";
 

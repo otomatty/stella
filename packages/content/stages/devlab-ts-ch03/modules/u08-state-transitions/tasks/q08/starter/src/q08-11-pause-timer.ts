@@ -8,9 +8,9 @@
 // safePause(timer: Timer, now: number): { ok: true; timer: Timer } | { ok: false; error: string }
 // 動作中でなければ「停止中」、動作中でも now が開始より前なら「時刻エラー」で失敗します。
 // ほかは pauseTimer の結果で成功です。
-// 例　safePause({state:"running",startedAt:5},5) → {ok:true,timer:{state:"paused",elapsed:0}}
+// 例 safePause({state:"running",startedAt:5},5) → {ok:true,timer:{state:"paused",elapsed:0}}
 //
-// 復習　問4、問8、問10、03章Q04問5、03章Q05問15
+// 復習 問4、問8、問10、03章Q04問5、03章Q05問15
 
 export type Timer =
   | { state: "idle" }

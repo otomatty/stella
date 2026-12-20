@@ -8,8 +8,8 @@
 // parkingTotal(minutes: number, options: { freeMinutes?: number; cap?: number }): number
 // 無料券の分を利用時間から引いて parkingFee で計算し、上限があれば適用します。
 // すべて0以上の整数で、無料券の省略は0分、上限0円も有効です。
-// 例　parkingTotal(61,{freeMinutes:30}) → 400
+// 例 parkingTotal(61,{freeMinutes:30}) → 400
 //
-// 復習　問8、問9、問13、01章Q04問3、02章Q02問12
+// 復習 問8、問9、問13、01章Q04問3、02章Q02問12
 
 export function parkingFee() {}

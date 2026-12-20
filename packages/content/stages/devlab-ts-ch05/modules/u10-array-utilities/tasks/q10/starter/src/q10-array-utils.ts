@@ -33,10 +33,10 @@
 //   skipped: number }
 // partition で対象を選び、対象者の学年別人数と学年別平均点を countBy と averageBy で集計します。
 // topN で対象全体の上位 n 人の名前を求め、選ばれなかった人数は skipped に入れます。
-// 例　gradeReport(Object.freeze([{name:"空",grade:1,score:60},{name:"海",grade:2,score:90},{name:"山",
+// 例 gradeReport(Object.freeze([{name:"空",grade:1,score:60},{name:"海",grade:2,score:90},{name:"山",
 //   grade:1,score:90}]),s=>s.score>=70,1) → {count:{"1":1,"2":1},mean:{"1":90,"2":90},top:["海"],skipped:1}
 //
-// 復習　問10、問12、問20、05章Q02問13、05章Q03問19、05章Q07問17、05章Q09問17
+// 復習 問10、問12、問20、05章Q02問13、05章Q03問19、05章Q07問17、05章Q09問17
 
 function clamp() {}
 

@@ -9,8 +9,8 @@
 // pageOf(text: string): number
 // parseQuery の結果に page がなければ1です。ある場合、値が半角数字だけで、
 // 1〜100の範囲なら数値にして返します。それ以外なら RangeError を投げてください。
-// 例　pageOf("page=3&page=02") → 2
+// 例 pageOf("page=3&page=02") → 2
 //
-// 復習　問1、問2、問8、02章Q08問20、04章Q05問3
+// 復習 問1、問2、問8、02章Q08問20、04章Q05問3
 
 export function parseQuery() {}

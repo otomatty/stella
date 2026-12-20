@@ -6,7 +6,7 @@ function example(q: number): Practice {
   const problems = Array.from({ length: 21 }, (_, index) => {
     const n = index + 1;
     const id = `q0${q}-${n === 21 ? "final" : String(n).padStart(2, "0") + "-sample"}`;
-    const links = n < 6 ? "" : `// 復習　問1、問2${q === 1 ? "" : "、02章Q01問1"}\n`;
+    const links = n < 6 ? "" : `// 復習 問1、問2${q === 1 ? "" : "、02章Q01問1"}\n`;
     const logic =
       n <= 5
         ? "return a+1;"

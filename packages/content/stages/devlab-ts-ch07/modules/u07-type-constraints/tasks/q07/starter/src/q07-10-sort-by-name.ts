@@ -9,8 +9,8 @@
 //   sort: NameSorter = sortByName): T[K][]
 // sortedValues を function で宣言し、sort で並べ替えた後に key の値だけを列として返します。
 // sort を省略したら名前の昇順、同名なら入力順です。指定したらその関数の返した順を保ちます。
-// 例　sortedValues(Object.freeze([{name:"B",id:2},{name:"A",id:3},{name:"A",id:1}]),"id") → [3,1,2]
+// 例 sortedValues(Object.freeze([{name:"B",id:2},{name:"A",id:3},{name:"A",id:1}]),"id") → [3,1,2]
 //
-// 復習　問1、問4、07章Q01問13、07章Q02問15、07章Q06問10
+// 復習 問1、問4、07章Q01問13、07章Q02問15、07章Q06問10
 
 export function sortByName() {}

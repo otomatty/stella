@@ -7,7 +7,7 @@
 // 取得は指定した順に1人1回始めます。同じ ID が複数回あればその回数だけ取得します。
 // averageAge は async function で宣言してください。
 //
-// 復習　問8、問10、問11、07章Q07問9、08章Q01問14
+// 復習 問8、問10、問11、07章Q07問9、08章Q01問14
 
 export type User = { id: number; name: string; age: number };
 

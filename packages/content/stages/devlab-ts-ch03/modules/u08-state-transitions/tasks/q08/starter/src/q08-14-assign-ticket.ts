@@ -10,10 +10,10 @@
 // assignOpen(tickets: readonly Ticket[], name: string): Ticket[]
 // 前後の空白を除いた名前が空なら Error。open のものだけ assignTicket で割り当て、元の配列を変更せず、
 // すべてのチケットを同じ順序で返します。
-// 例　assignOpen([{status:"open",title:"A"},{status:"assigned",title:"B",assignee:"山"}]," 海 ") →
+// 例 assignOpen([{status:"open",title:"A"},{status:"assigned",title:"B",assignee:"山"}]," 海 ") →
 //   [{status:"assigned",title:"A",assignee:"海"},{status:"assigned",title:"B",assignee:"山"}]
 //
-// 復習　問3、問10、問12、03章Q03問4、03章Q04問5
+// 復習 問3、問10、問12、03章Q03問4、03章Q04問5
 
 export type Ticket =
   | { status: "open"; title: string }

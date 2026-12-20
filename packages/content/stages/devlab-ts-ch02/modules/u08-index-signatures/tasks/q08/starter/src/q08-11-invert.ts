@@ -8,6 +8,6 @@
 // キーと値のペアから表を作るには Object.fromEntries が使えます。
 // 元の値が重複するときは、Object.entries で後に現れたキーを残します。
 //
-// 復習　問2、問9、問10、02章Q06問2
+// 復習 問2、問9、問10、02章Q06問2
 
 export function invert() {}

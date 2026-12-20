@@ -8,7 +8,7 @@
 //   collatzSteps(7) → 16
 // 条件: while 文でくり返す。引数 n は書き換えず、let で宣言した変数に写してその変数を更新する。
 //
-// 復習　問11、問12
+// 復習 問11、問12
 
 export function collatzSteps(n: number): number {
   // ここに書く

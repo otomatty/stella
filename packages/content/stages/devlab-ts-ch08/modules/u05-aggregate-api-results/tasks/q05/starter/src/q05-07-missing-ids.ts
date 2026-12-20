@@ -7,7 +7,7 @@
 // 取得は指定した順に1人1回始めます。同じ ID が複数回あればその回数だけ取得します。
 // missingIds は async function で宣言してください。
 //
-// 復習　問2、問6、08章Q01問19、08章Q04問16
+// 復習 問2、問6、08章Q01問19、08章Q04問16
 
 export type User = { id: number; name: string };
 

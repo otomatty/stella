@@ -4,6 +4,6 @@
 // switch 文で分けます。
 // calc は function で宣言し、引数を switch で2つ以上の case に分けてください。
 //
-// 復習　問1、問2、03章Q01問3
+// 復習 問1、問2、03章Q01問3
 
 export function calc() {}

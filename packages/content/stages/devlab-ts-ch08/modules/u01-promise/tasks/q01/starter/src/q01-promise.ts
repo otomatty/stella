@@ -29,7 +29,7 @@
 // timeout は先に入力の Promise が決まったとき、成功・失敗どちらも clearTimeout で残りのタイマーを止めます。
 // 関数は function で宣言します。この問全体で async と await は使いません。
 //
-// 復習　問4、問14、問16、07章Q06問18、07章Q08問3
+// 復習 問4、問14、問16、07章Q06問18、07章Q08問3
 
 export function delay() {}
 

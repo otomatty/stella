@@ -4,6 +4,6 @@
 // import 元は ./shared/q05-modules.lib です。
 // 同じ最安値が複数あれば最初の商品を返します。
 //
-// 復習　問6、問7、07章Q07問8
+// 復習 問6、問7、07章Q07問8
 
 export function cheapest() {}

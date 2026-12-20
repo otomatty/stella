@@ -8,8 +8,8 @@
 // latestVersion(versions: readonly string[]): string | undefined
 // 入力は問13の規則に合う版の一覧です。compareVersions を使って最新の版を返します。
 // 同じ版なら先に現れた表記を残し、空なら undefined です。
-// 例　latestVersion(["1.9.8","1.10.0","1.2.99"]) → "1.10.0"
+// 例 latestVersion(["1.9.8","1.10.0","1.2.99"]) → "1.10.0"
 //
-// 復習　問5、問13、04章Q01問11、04章Q03問4
+// 復習 問5、問13、04章Q01問11、04章Q03問4
 
 export function compareVersions() {}

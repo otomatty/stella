@@ -5,7 +5,7 @@
 // ユーザーの取得には定義済みの fetchUser を使ってください。
 // getName は async function で宣言してください。
 //
-// 復習　問1、08章Q01問5
+// 復習 問1、08章Q01問5
 
 export type User = { id: number; name: string; age: number };
 

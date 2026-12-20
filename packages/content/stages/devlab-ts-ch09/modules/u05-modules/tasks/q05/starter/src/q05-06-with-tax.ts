@@ -10,6 +10,6 @@
 //   - shared/q05-modules.lib から priceWithTax を import して使う（計算を自分で書き直さない）
 //   - 引数と戻り値に型注釈を付ける
 //
-// 復習　問4、問5、06章Q01問6
+// 復習 問4、問5、06章Q01問6
 
 export function withTax() {}

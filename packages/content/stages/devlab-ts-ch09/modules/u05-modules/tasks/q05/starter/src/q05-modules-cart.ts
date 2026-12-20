@@ -23,6 +23,6 @@
 // linePrice と formatDays を作成済みなら利用できます。
 // 旧版で合格済みの場合、priceWithTax と formatYen だけを読み込んでも解けます。
 //
-// 復習　問11、問19、問20、09章Q01問11、09章Q02問18、09章Q03問8、09章Q04問7
+// 復習 問11、問19、問20、09章Q01問11、09章Q02問18、09章Q03問8、09章Q04問7
 
 export class ValidationError {}

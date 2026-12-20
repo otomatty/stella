@@ -7,8 +7,8 @@
 // earnsBonus(day: number, points: number): boolean
 // 土日（0か6）限定です。正の整数のポイントが3か5のどちらか一方だけの倍数なら true。
 // それ以外は false です。isMultipleOf3Or5 の結果と両方の倍数の判定を組み合わせます。
-// 例　earnsBonus(0,6) → true
+// 例 earnsBonus(0,6) → true
 //
-// 復習　問3、問5、問10、01章Q01問12、01章Q04問5
+// 復習 問3、問5、問10、01章Q01問12、01章Q04問5
 
 export function isMultipleOf3Or5() {}

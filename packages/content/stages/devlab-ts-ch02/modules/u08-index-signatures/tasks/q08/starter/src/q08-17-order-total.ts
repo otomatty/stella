@@ -10,8 +10,8 @@
 // combinedTotal(prices: { [item: string]: number }, orders: readonly { [item: string]: number }[]): number
 // 複数の注文を商品ごとに合算した新しい注文を作り、orderTotal で金額を求めます。
 // どこかの注文に未登録の商品があれば Error です。
-// 例　combinedTotal({a:10,b:5},[Object.freeze({a:2}),{a:1,b:2}]) → 40
+// 例 combinedTotal({a:10,b:5},[Object.freeze({a:2}),{a:1,b:2}]) → 40
 //
-// 復習　問6、問14、問16、02章Q03問10、02章Q04問1
+// 復習 問6、問14、問16、02章Q03問10、02章Q04問1
 
 export function orderTotal() {}

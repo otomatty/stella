@@ -11,6 +11,6 @@
 // 文字は for-of の単位で扱います。
 // commonChars は function で宣言し、関数内で Set の has を呼びます。
 //
-// 復習　問5、問11、問14、09章Q01問11
+// 復習 問5、問11、問14、09章Q01問11
 
 export function commonChars() {}

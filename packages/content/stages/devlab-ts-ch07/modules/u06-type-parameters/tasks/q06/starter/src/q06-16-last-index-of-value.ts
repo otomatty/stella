@@ -7,8 +7,8 @@
 // afterLast<T>(items: readonly T[], target: T): { index: number; tail: T[] } | undefined
 // lastIndexOfValue で最後の一致位置を探し、位置とその後ろの要素をコピーして返します。
 // 該当なしは undefined。比較は lastIndexOf と同じです。
-// 例　afterLast(Object.freeze([0,1,0,2]),0) → {index:2,tail:[2]}
+// 例 afterLast(Object.freeze([0,1,0,2]),0) → {index:2,tail:[2]}
 //
-// 復習　問3、問11、問12、02章Q05問18、03章Q03問9
+// 復習 問3、問11、問12、02章Q05問18、03章Q03問9
 
 export function lastIndexOfValue() {}

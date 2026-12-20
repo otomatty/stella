@@ -43,7 +43,7 @@
 // 空の入力なら []、size が1以上の整数でなければ Error です。
 // loadProfile、loadUsers、loadDashboard は async function で宣言してください。
 //
-// 復習　問12、問14、問20、08章Q01問12、08章Q02問19、08章Q03問19、08章Q04問7
+// 復習 問12、問14、問20、08章Q01問12、08章Q02問19、08章Q03問19、08章Q04問7
 
 function timeout() {}
 

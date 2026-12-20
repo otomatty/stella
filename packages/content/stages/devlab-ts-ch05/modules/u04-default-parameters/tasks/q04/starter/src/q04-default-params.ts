@@ -20,10 +20,10 @@
 // pricePage(prices: readonly number[], page = 1, perPage = 10, tax = false): string
 // formatPrice に数値を渡し、paginate で指定ページに絞ります。対象がなければ空文字。
 // あれば repeatText で作った3個のハイフンで金額をつなぎます。
-// 例　pricePage([1000,200]) → "1,000円---200円"
+// 例 pricePage([1000,200]) → "1,000円---200円"
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問3、問8、問9、05章Q01問17、05章Q02問13、05章Q03問8
+// 復習 問3、問8、問9、05章Q01問17、05章Q02問13、05章Q03問8
 
 export function paginate() {}
 

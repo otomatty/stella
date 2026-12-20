@@ -7,7 +7,7 @@
 // 追加する関数も同じファイルから export します。
 // hardest(levels: readonly Level[]): [number, Level] | "なし"
 // levelValue が最大になる最初の位置（0始まり）と元の Level を組で返します。空なら「なし」です。
-// 例　hardest([1,"max",3,"max"]) → [1,"max"]
+// 例 hardest([1,"max",3,"max"]) → [1,"max"]
 //
-// 復習　問12、問14、問16、02章Q04問12、02章Q06問20
+// 復習 問12、問14、問16、02章Q04問12、02章Q06問20
 // ここに型 Level と関数 levelValue を書く

@@ -28,7 +28,7 @@
 // 訪問がない平日も0件で残し、別の月と週末を除きます。
 // 月初から endOfMonth までを daysBetween と addDays でたどり、isWeekend で選び、formatDate で日付を書きます。
 //
-// 復習　問16、問17、問20、09章Q01問12、09章Q02問18
+// 復習 問16、問17、問20、09章Q01問12、09章Q02問18
 
 export function addDays() {}
 

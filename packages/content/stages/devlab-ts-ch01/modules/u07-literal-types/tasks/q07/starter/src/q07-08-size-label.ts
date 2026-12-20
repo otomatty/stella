@@ -12,9 +12,9 @@
 // orderSize(size: "S" | "M" | "L", count: number): string
 // 個数は0以上の整数です。0なら「注文なし」、
 // それ以外は sizeLabel の結果と個数を半角スペースでつないで「個」を付けます。
-// 例　orderSize("M",3) → "中 3個"
+// 例 orderSize("M",3) → "中 3個"
 // 関数は function で宣言し、引数と戻り値に型注釈を付けてください。
 //
-// 復習　問5、問6、01章Q02問6
+// 復習 問5、問6、01章Q02問6
 
 export function sizeLabel() {}

@@ -8,4 +8,4 @@
 // largestRect(items: readonly Rectangle[]): Rectangle | undefined
 // 面積の最大値を持つ元の図形を返します。同じなら先に現れたもの、空なら undefined です。
 //
-// 復習　問2、問11、問12、06章Q01問2、06章Q03問16
+// 復習 問2、問11、問12、06章Q01問2、06章Q03問16

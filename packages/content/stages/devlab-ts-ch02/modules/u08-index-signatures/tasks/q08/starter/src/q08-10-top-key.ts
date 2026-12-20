@@ -4,6 +4,6 @@
 // キーが自由なオブジェクトの型は { [key: string]: number } の形で書きます。
 // キーと値を順に見るには Object.entries を使います。
 //
-// 復習　問5、問9、02章Q07問18
+// 復習 問5、問9、02章Q07問18
 
 export function topKey() {}

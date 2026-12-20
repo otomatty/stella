@@ -3,6 +3,6 @@
 // 引数と戻り値に型注釈を付けます。
 // エラーの種類は instanceof で見分けます。
 //
-// 復習　問1、08章Q01問11
+// 復習 問1、08章Q01問11
 
 export function errorMessage() {}

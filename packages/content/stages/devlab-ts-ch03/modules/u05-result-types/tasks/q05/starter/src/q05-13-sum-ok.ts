@@ -8,9 +8,9 @@
 // averageOk(results: readonly Result[]): Result
 // sumOk を使い成功した値だけの平均を成功として返します。空か失敗のみなら「成功なし」の失敗です。
 // 0の成功も数えます。
-// 例　averageOk([{ok:true,value:0},{ok:false,error:"x"},{ok:true,value:5}]) → {ok:true,value:2.5}
+// 例 averageOk([{ok:true,value:0},{ok:false,error:"x"},{ok:true,value:5}]) → {ok:true,value:2.5}
 //
-// 復習　問10、問11、問12、03章Q03問13
+// 復習 問10、問11、問12、03章Q03問13
 
 export type Result = { ok: true; value: number } | { ok: false; error: string };
 

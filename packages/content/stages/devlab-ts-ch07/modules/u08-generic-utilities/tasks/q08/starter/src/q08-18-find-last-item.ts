@@ -9,8 +9,8 @@
 //   accept: (value: T[K]) => boolean): (T[K] | undefined)[]
 // グループごとに findLastItem を使い、
 // 指定した項目が判定を通った最後の要素からその項目の値を取り出します。該当しない組も undefined として残します。
-// 例　lastFields([[{n:0},{n:1},{n:2}],[],[{n:0}]],"n",x=>x%2===0) → [2,undefined,0]
+// 例 lastFields([[{n:0},{n:1},{n:2}],[],[{n:0}]],"n",x=>x%2===0) → [2,undefined,0]
 //
-// 復習　問14、問16、問17、07章Q02問13、07章Q06問16、07章Q07問18
+// 復習 問14、問16、問17、07章Q02問13、07章Q06問16、07章Q07問18
 
 export function findLastItem() {}

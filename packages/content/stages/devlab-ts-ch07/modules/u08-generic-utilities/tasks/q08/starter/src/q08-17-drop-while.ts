@@ -8,8 +8,8 @@
 // trimEdges<T>(items: readonly T[], skip: (item: T) => boolean): T[]
 // dropWhile を両端で使い、先頭と末尾で条件を満たし続ける部分だけを取り除きます。
 // 途中の一致はそのまま残し、元を変えません。
-// 例　trimEdges(Object.freeze([0,1,0,2,0]),x=>x===0) → [1,0,2]
+// 例 trimEdges(Object.freeze([0,1,0,2,0]),x=>x===0) → [1,0,2]
 //
-// 復習　問6、問12、問16、07章Q06問18、07章Q07問17
+// 復習 問6、問12、問16、07章Q06問18、07章Q07問17
 
 export function dropWhile() {}

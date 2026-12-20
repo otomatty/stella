@@ -3,6 +3,6 @@
 //     例: shortest(["abc", "a", "ab"]) → "a"
 // 型変数を使い、unknown で型を置き換えないでください。
 //
-// 復習　問1、07章Q06問2
+// 復習 問1、07章Q06問2
 
 export function shortest() {}

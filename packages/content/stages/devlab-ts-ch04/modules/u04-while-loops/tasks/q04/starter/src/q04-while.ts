@@ -20,11 +20,11 @@
 // binarySummary(items: readonly number[]): { binary: string; count: number; next: number }
 // sumUntilNegative で0を飛ばし負の数の手前まで集計します。合計を toBinary で2進数にして、件数と、
 // その合計を超える最小の2の正の整数乗を firstPowerOver で求めます。入力は整数です。
-// 例　binarySummary([3,0,5,-1,3]) → {binary:"1000",count:2,next:16}
+// 例 binarySummary([3,0,5,-1,3]) → {binary:"1000",count:2,next:16}
 // 最初の3関数は function で宣言し、toBinary と firstPowerOver は while、
 // sumUntilNegative は break と continue を使います。
 //
-// 復習　問3、問18、問20、04章Q01問7、04章Q02問3、04章Q03問15
+// 復習 問3、問18、問20、04章Q01問7、04章Q02問3、04章Q03問15
 
 export function toBinary() {}
 

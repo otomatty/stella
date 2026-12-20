@@ -14,9 +14,9 @@
 // 得点に加点（省略なら0）を足し、正の結果だけを2倍にします。
 // 対象の件数、最高点、整数に四捨五入した平均を返します。対象なしなら3つとも0。
 // 上の4関数を組み合わせ、入力は変更しません。
-// 例　bonusStats([{score:-1,bonus:3},{score:4},{score:3,bonus:-3},{score:4}]) → {count:3,best:8,mean:7}
+// 例 bonusStats([{score:-1,bonus:3},{score:4},{score:3,bonus:-3},{score:4}]) → {count:3,best:8,mean:7}
 //
-// 復習　問12、問14、問16、01章Q04問1、02章Q01問16、02章Q02問12
+// 復習 問12、問14、問16、01章Q04問1、02章Q01問16、02章Q02問12
 
 export function sum() {}
 

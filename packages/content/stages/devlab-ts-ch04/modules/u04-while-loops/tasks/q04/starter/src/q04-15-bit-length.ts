@@ -7,9 +7,9 @@
 // bitClass(value: number, limit: number): "余裕" | "上限" | "超過"
 // value は0以上の整数、limit は1以上です。bitLength と上限桁数を比較し、短いときは余裕、同じなら上限、
 // 長ければ超過です。
-// 例　bitClass(0,1) → "上限"
+// 例 bitClass(0,1) → "上限"
 // bitLength は function で宣言してください。
 //
-// 復習　問1、問2、問14、03章Q02問17、04章Q01問11
+// 復習 問1、問2、問14、03章Q02問17、04章Q01問11
 
 export function bitLength() {}

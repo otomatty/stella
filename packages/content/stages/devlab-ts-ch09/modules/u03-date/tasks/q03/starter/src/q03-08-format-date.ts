@@ -8,9 +8,9 @@
 // 追加する関数も同じファイルから export します。
 // datesInOrder(dates: readonly Date[]): string[]
 // formatDate で日付に変え、同じ日を Set でまとめて入力での初出順に返します。
-// 例　datesInOrder([new Date(2024,1,29,12),new Date(2023,11,31),new Date(2024,1,29,8)]) →
+// 例 datesInOrder([new Date(2024,1,29,12),new Date(2023,11,31),new Date(2024,1,29,8)]) →
 //   ["2024-02-29","2023-12-31"]
 //
-// 復習　問2、問3、09章Q01問7、09章Q02問2
+// 復習 問2、問3、09章Q01問7、09章Q02問2
 
 export function formatDate() {}

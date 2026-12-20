@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // travelPrice(day: number, base: number): number
 // 関数宣言で書きます。曜日番号が0〜6の整数でなければ Error。isWeekendDay なら半額にして1円未満を切り捨てます。
-// 例　travelPrice(0,101) → 50
+// 例 travelPrice(0,101) → 50
 //
-// 復習　問4、問5、01章Q06問5、04章Q01問8
+// 復習 問4、問5、01章Q06問5、04章Q01問8
 
 export function isWeekendDay() {}

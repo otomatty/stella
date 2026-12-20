@@ -5,7 +5,7 @@
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // busiestDay（Record）。関数は function で宣言します。
 //
-// 復習　問6、問7、07章Q02問15
+// 復習 問6、問7、07章Q02問15
 
 export type Weekday = "mon" | "tue" | "wed" | "thu" | "fri";
 

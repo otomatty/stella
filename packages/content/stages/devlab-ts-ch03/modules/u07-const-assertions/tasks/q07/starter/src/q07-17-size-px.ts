@@ -7,7 +7,7 @@
 // layoutSize(items: readonly ({ size: "S" | "M" | "L" } & { count: number })[], gap: number): number
 // 各サイズの幅を sizePx で求めて個数分合計します。隣り合う要素の間にだけ gap を1回ずつ足します。
 // 個数は0以上の整数です。
-// 例　layoutSize([{size:"S",count:2},{size:"L",count:1}],3) → 50
+// 例 layoutSize([{size:"S",count:2},{size:"L",count:1}],3) → 50
 //
-// 復習　問4、問12、問13、03章Q01問19、03章Q06問12
+// 復習 問4、問12、問13、03章Q01問19、03章Q06問12
 // ここに SIZE_PX と関数 sizePx を書く

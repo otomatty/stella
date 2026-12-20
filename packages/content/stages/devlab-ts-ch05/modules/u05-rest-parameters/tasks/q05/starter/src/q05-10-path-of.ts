@@ -7,9 +7,9 @@
 // assetPath(root: string, ...parts: string[]): string
 // 各要素の前後の空白を取り、空になった部分を省き、pathOf にまとめて渡します。
 // 結果の先頭には / を1つ付けます。各要素自体には / を含めません。
-// 例　assetPath(" app "," ","file") → "/app/file"
+// 例 assetPath(" app "," ","file") → "/app/file"
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問4、問6、05章Q01問17、05章Q03問18、05章Q04問8
+// 復習 問4、問6、05章Q01問17、05章Q03問18、05章Q04問8
 
 export function pathOf() {}

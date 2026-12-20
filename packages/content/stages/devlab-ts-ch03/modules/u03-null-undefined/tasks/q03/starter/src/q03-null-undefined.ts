@@ -25,10 +25,10 @@
 //   complete: boolean }[]
 // 利用者ごとに名前・companyLabel・departmentOf を「 / 」でつなぎます。
 // bioLength が0より大きく findEmail が null でなければ complete は true です。空文字のメールは登録済みとします。
-// 例　profileRows([{name:"空",company:null},{name:"月",bio:"A",company:{name:"星",department:"開発"}}],
+// 例 profileRows([{name:"空",company:null},{name:"月",bio:"A",company:{name:"星",department:"開発"}}],
 //   {月:""}) → [{label:"空 / フリー / 未設定",complete:false},{label:"月 / 星（開発） / 開発",complete:true}]
 //
-// 復習　問11、問18、問20、02章Q08問1、03章Q01問7、03章Q02問17
+// 復習 問11、問18、問20、02章Q08問1、03章Q01問7、03章Q02問17
 
 export type Profile = {
   name: string;

@@ -20,10 +20,10 @@
 // temperatureQuery(min: Temperature, max: Temperature, limit?: number): string
 // QueryBuilder を使い、摂氏の下限と上限を順に条件に加えます。件数を指定した場合だけ LIMIT を付け、
 // 0も反映します。下限が上限を超える場合は Error です。
-// 例　temperatureQuery(Temperature.fromFahrenheit(32),new Temperature(10),0) →
+// 例 temperatureQuery(Temperature.fromFahrenheit(32),new Temperature(10),0) →
 //   "WHERE celsius >= 0 AND celsius <= 10 LIMIT 0"
 //
-// 復習　06章Q01問11、06章Q02問8、06章Q03問14、06章Q04問15
+// 復習 06章Q01問11、06章Q02問8、06章Q03問14、06章Q04問15
 
 export class Temperature {}
 

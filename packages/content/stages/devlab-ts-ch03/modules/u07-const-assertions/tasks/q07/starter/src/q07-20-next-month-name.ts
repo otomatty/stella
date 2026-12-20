@@ -7,9 +7,9 @@
 //   value: string[] } | { ok: false; error: number }
 // 年は整数です。月が1〜12の整数でない行があれば、最初の該当位置（0始まり）で失敗します。
 // 有効なら nextMonthName を使い、12月だけ年を1増やして翌月の表示を入力順で返します。
-// 例　nextPeriods([{year:2025,month:12},{year:2026,month:1}]) → {ok:true,value:["2026年1月","2026年2月"]}
+// 例 nextPeriods([{year:2025,month:12},{year:2026,month:1}]) → {ok:true,value:["2026年1月","2026年2月"]}
 //
-// 復習　問11、問14、問18、03章Q01問15、03章Q04問16、03章Q05問15、03章Q06問11
+// 復習 問11、問14、問18、03章Q01問15、03章Q04問16、03章Q05問15、03章Q06問11
 
 export const MONTH_NAMES = [
   "1月",

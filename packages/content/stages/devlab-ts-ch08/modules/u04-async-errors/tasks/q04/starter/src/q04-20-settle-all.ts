@@ -15,7 +15,7 @@
 // に0始まりの位置を伝えます。attempts が1以上の整数でなければ開始前に Error です。
 // settleAll は async function で宣言します。
 //
-// 復習　問10、問18、問19、08章Q01問19、08章Q02問19、08章Q03問20
+// 復習 問10、問18、問19、08章Q01問19、08章Q02問19、08章Q03問20
 
 export type Task = () => Promise<number>;
 

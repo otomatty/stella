@@ -6,6 +6,6 @@
 // run(action: () => string): string | undefined はログイン中だけ action を1回呼んでその結果を返します。
 //   空文字のトークンでもログイン中です。
 //
-// 復習　問3、問8、問9、05章Q07問4、06章Q01問16
+// 復習 問3、問8、問9、05章Q07問4、06章Q01問16
 
 export class Session {}

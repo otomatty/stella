@@ -8,10 +8,10 @@
 // taskLabels(rows: readonly { title: string; status: Status | null }[]): string[]
 // 未分類（null）と、前後の空白を除いて題名が空の行を除きます。
 // statusText を使って状態と題名を入力順に表示します。
-// 例　taskLabels([{title:" 企画 ",status:"doing"},{title:"試験",status:"done"}]) → ["【作業中】企画",
+// 例 taskLabels([{title:" 企画 ",status:"doing"},{title:"試験",status:"done"}]) → ["【作業中】企画",
 //   "【完了】試験"]
 //
-// 復習　問7、問12、問15、03章Q02問17、03章Q03問11
+// 復習 問7、問12、問15、03章Q02問17、03章Q03問11
 
 export const STATUSES = ["todo", "doing", "done"] as const;
 

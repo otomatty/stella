@@ -4,7 +4,7 @@
 // 失敗は try・catch で受け止めてください。
 // retryOnce は async function で宣言します。
 //
-// 復習　問1、問2、08章Q02問15
+// 復習 問1、問2、08章Q02問15
 
 export type Task = () => Promise<number>;
 

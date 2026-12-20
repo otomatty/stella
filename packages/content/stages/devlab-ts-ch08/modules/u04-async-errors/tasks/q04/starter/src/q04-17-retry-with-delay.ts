@@ -10,7 +10,7 @@
 // 指定の待ち時間を使い切ってなお失敗すれば最後の理由をそのまま投げます。
 // retryWithDelay は async function で宣言します。
 //
-// 復習　問7、問8、問12、08章Q01問3、08章Q02問17
+// 復習 問7、問8、問12、08章Q01問3、08章Q02問17
 
 export type Task = () => Promise<number>;
 

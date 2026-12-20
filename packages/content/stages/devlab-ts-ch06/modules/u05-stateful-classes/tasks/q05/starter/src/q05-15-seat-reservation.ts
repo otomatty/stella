@@ -7,6 +7,6 @@
 // move(from: string, to: string): boolean は予約があり移動先が空いているときだけ、
 //   予約順を保って席を移します。成功なら true、同じ席や移動できない場合は何もせず false です。
 //
-// 復習　問4、問7、問14、06章Q02問19、06章Q04問19
+// 復習 問4、問7、問14、06章Q02問19、06章Q04問19
 
 export class SeatReservation {}

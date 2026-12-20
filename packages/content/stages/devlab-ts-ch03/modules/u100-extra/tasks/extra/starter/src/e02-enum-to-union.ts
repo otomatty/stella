@@ -14,9 +14,9 @@
 // palette(texts: readonly string[]): { ok: true; colors: string[] } | { ok: false; index: number }
 // 前後の空白を取り小文字に直し、isColor で受け付けない最初の位置（0始まり）で失敗にします。
 // 成功なら toHex の値を重複なく先頭から並べます。
-// 例　palette([" Red ","GREEN","red"]) → {ok:true,colors:["#ff0000","#00ff00"]}
+// 例 palette([" Red ","GREEN","red"]) → {ok:true,colors:["#ff0000","#00ff00"]}
 //
-// 復習　03章Q02問2、03章Q05問12、03章Q07問17、03章Q08問20
+// 復習 03章Q02問2、03章Q05問12、03章Q07問17、03章Q08問20
 
 export enum Color {
   Red = "red",

@@ -7,7 +7,7 @@
 // 同時に始めた取得は Promise.all で待ってください。
 // commentsOfUser は async function で宣言してください。
 //
-// 復習　問5、問9、08章Q01問13、08章Q02問10
+// 復習 問5、問9、08章Q01問13、08章Q02問10
 
 export type Post = { id: number; userId: number; title: string };
 

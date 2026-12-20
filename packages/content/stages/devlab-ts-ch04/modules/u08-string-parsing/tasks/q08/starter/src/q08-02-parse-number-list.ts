@@ -5,6 +5,6 @@
 // 文字列を split で区切ります。
 // 数値に変換するには Number、有限の数値かの確認には Number.isFinite を使います。
 //
-// 復習　問1、04章Q05問3
+// 復習 問1、04章Q05問3
 
 export function parseNumberList() {}

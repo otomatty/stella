@@ -12,9 +12,9 @@
 // export function ratio(a: number, b: number): string { }
 // 2つの正の整数の最大公約数を gcd で求めます。
 // 両方をその数で割り、最も簡単な整数の比を半角の : でつないでください。
-// 例　ratio(12,18) → "2:3"
+// 例 ratio(12,18) → "2:3"
 //
-// 復習　問3、問11、問17
+// 復習 問3、問11、問17
 
 export function gcd(a: number, b: number): number {
   // ここに書く

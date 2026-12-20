@@ -11,7 +11,7 @@
 // 失敗しても記録を残し、既存のログは消しません。
 // attemptsNeeded は async function で宣言します。
 //
-// 復習　問6、問7、08章Q01問10、08章Q02問15
+// 復習 問6、問7、08章Q01問10、08章Q02問15
 
 export type Task = () => Promise<number>;
 

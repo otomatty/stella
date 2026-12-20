@@ -14,6 +14,6 @@
 //   - constructor の引数に型注釈を付ける
 //   - any は使わない
 //
-// 復習　問1、問6、06章Q02問1、06章Q04問3
+// 復習 問1、問6、06章Q02問1、06章Q04問3
 
 export class ValidationError {}

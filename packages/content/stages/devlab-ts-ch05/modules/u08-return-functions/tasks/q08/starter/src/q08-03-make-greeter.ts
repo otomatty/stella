@@ -2,6 +2,6 @@
 //     例: makeGreeter("おはよう")("山田") → "おはよう、山田さん"
 // 引数には型注釈を付け、戻り値の型は (x: number) => number のように書いてください。
 //
-// 復習　問1、05章Q01問10
+// 復習 問1、05章Q01問10
 
 export function makeGreeter() {}

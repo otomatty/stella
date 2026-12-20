@@ -7,8 +7,8 @@
 // welcomeAt(hour: number, name: string): string
 // 時が0〜23の整数でなければ Error。greetingFor のあいさつに「、名前さん」を付けます。
 // 前後の空白を取った名前が空なら、あいさつだけです。
-// 例　welcomeAt(5," 空 ") → "おはよう、空さん"
+// 例 welcomeAt(5," 空 ") → "おはよう、空さん"
 //
-// 復習　問6、問7、01章Q03問13、01章Q05問9
+// 復習 問6、問7、01章Q03問13、01章Q05問9
 
 export function greetingFor() {}

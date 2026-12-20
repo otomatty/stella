@@ -4,6 +4,6 @@
 // 繰り返しには while 文を使います。
 // halveUntilOdd は function で宣言してください。
 //
-// 復習　問1、04章Q01問18
+// 復習 問1、04章Q01問18
 
 export function halveUntilOdd() {}

@@ -7,8 +7,8 @@
 // canRename(oldName: string, newName: string): boolean
 // isBlank で空白だけの新しい名前を退けます。
 // 前後の空白と英字の大小を無視したときに名前が変わる場合だけ true です。
-// 例　canRename("Ada"," Bob ") → true
+// 例 canRename("Ada"," Bob ") → true
 //
-// 復習　問7、問10、問11、01章Q05問9
+// 復習 問7、問10、問11、01章Q05問9
 
 export function isBlank() {}

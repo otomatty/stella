@@ -35,10 +35,10 @@
 // 発送済み・キャンセル済みなら ship の失敗を返します。
 // 発送できる状態で発送が支払いより前なら「日時エラー」、
 // 次に追跡番号を前後の空白を除いて空なら「番号なし」の失敗とします。
-// 例　fulfill({status:"pending",id:2,amount:80},new Date(1),new Date(2)," X ") → {ok:true,
+// 例 fulfill({status:"pending",id:2,amount:80},new Date(1),new Date(2)," X ") → {ok:true,
 //   order:{status:"shipped",id:2,amount:80,paidAt:new Date(1),shippedAt:new Date(2),trackingNumber:"X"}}
 //
-// 復習　問10、問11、問19、03章Q04問16、03章Q05問10、03章Q06問17、03章Q07問16
+// 復習 問10、問11、問19、03章Q04問16、03章Q05問10、03章Q06問17、03章Q07問16
 
 export type PendingOrder = unknown;
 export type PaidOrder = unknown;

@@ -2,6 +2,6 @@
 //     例: withAdded(Set { "a" }, "b") → Set { "a", "b" }
 // 引数と戻り値に型注釈を付けます。
 //
-// 復習　問1、問2、09章Q01問4
+// 復習 問1、問2、09章Q01問4
 
 export function withAdded() {}

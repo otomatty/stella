@@ -6,9 +6,9 @@
 // 追加する関数も同じファイルから export します。
 // roundedMean(numbers: readonly number[], step?: number): number | undefined
 // 空なら undefined、ほかは平均を求めて roundStep で丸めます。step は正の数とします。
-// 例　roundedMean([10,11]) → 11
+// 例 roundedMean([10,11]) → 11
 // 関数は function で宣言し、上で指定された引数の書き方を守ります。
 //
-// 復習　問2、問7、問11、01章Q04問1、05章Q01問19
+// 復習 問2、問7、問11、01章Q04問1、05章Q01問19
 
 export function roundStep() {}

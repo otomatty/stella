@@ -10,9 +10,9 @@
 // taxLabel(price: number, quantity: number): string
 // 単価と個数は0以上の整数です。小計の10%を税額とし、1円未満を切り捨てます。
 // 小計と税額の合計を formatYen で表示します。
-// 例　taxLabel(399,3) → "1,316円"
+// 例 taxLabel(399,3) → "1,316円"
 // 関数は function で宣言し、引数と戻り値に型注釈を付けてください。
 //
-// 復習　問5、問11、01章Q01問1
+// 復習 問5、問11、01章Q01問1
 
 export function formatYen() {}

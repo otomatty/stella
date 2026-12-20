@@ -7,8 +7,8 @@
 // canOrder(item: string, count: number, price: number, money: number, available: number): boolean
 // 品名は空白だけではなく、数量は1以上かつ在庫以下が必要です。単価が負なら買えません。
 // すべて整数とし、合計額を払えるか canBuy で確かめます。
-// 例　canOrder("水",3,80,240,3) → true
+// 例 canOrder("水",3,80,240,3) → true
 //
-// 復習　問1、問4、問8、01章Q02問5、01章Q05問9
+// 復習 問1、問4、問8、01章Q02問5、01章Q05問9
 
 export function canBuy() {}

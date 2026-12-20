@@ -6,7 +6,7 @@
 // ユーザーと投稿の取得の成否は Promise.all と Promise.allSettled を使って分けてください。
 // mostActive は async function で宣言してください。
 //
-// 復習　問8、問11、問13、08章Q02問11、08章Q04問16
+// 復習 問8、問11、問13、08章Q02問11、08章Q04問16
 
 export type User = { id: number; name: string };
 

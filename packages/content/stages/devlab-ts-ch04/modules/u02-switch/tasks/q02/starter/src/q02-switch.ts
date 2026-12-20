@@ -21,10 +21,10 @@
 // daysInMonth の日数と月初の曜日番号（0が日曜、6が土曜）から最後の曜日を求めます。
 // weekdayName で最終日の曜日を表示し、calculate で総額を日数で割って1円未満を切り捨てます。
 // 月や曜日番号が不正なら Error。
-// 例　dailyBudget(2024,2,4,2901) → "29日（木）まで・1日100円"
+// 例 dailyBudget(2024,2,4,2901) → "29日（木）まで・1日100円"
 // daysInMonth、weekdayName、calculate は function で宣言し、引数を switch で2つ以上の case に分けてください。
 //
-// 復習　問3、問12、問13、01章Q06問5、04章Q01問15
+// 復習 問3、問12、問13、01章Q06問5、04章Q01問15
 
 export function daysInMonth() {}
 

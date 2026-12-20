@@ -13,6 +13,6 @@
 //   lines: number[] }
 // 品物ごとに applyDiscounts で指定順の割引を適用し、支払額の合計、値引額の合計、
 // 割引後の各価格を元の順に返します。
-// 例　receipt([101,9],new AmountOff(10),new PercentOff(10)) → {total:81,saved:29,lines:[81,0]}
+// 例 receipt([101,9],new AmountOff(10),new PercentOff(10)) → {total:81,saved:29,lines:[81,0]}
 //
-// 復習　問2、問5、問14、05章Q05問18、06章Q01問17、06章Q02問15
+// 復習 問2、問5、問14、05章Q05問18、06章Q01問17、06章Q02問15

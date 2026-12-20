@@ -9,9 +9,9 @@
 // countChosen<T, K extends string>(rows: readonly T[], allowed: readonly K[],
 //   classify: (row: T) => K): { key: K; count: number }[]
 // countByKey で集計し、allowed にあるキーだけをその順に1度ずつ返します。出現しないキーの件数は0です。
-// 例　countChosen([2,4,7],["odd","other","odd"],n=>n%2===0?"even":"odd") → [{key:"odd",count:1},
+// 例 countChosen([2,4,7],["odd","other","odd"],n=>n%2===0?"even":"odd") → [{key:"odd",count:1},
 //   {key:"other",count:0}]
 //
-// 復習　問15、問16、問17、07章Q03問10、07章Q05問17、07章Q06問13
+// 復習 問15、問16、問17、07章Q03問10、07章Q05問17、07章Q06問13
 
 export function countByKey() {}

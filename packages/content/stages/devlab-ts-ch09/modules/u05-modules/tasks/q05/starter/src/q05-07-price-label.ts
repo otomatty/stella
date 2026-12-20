@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // taxedLabel(price: number): string
 // priceWithTax も名前付きで読み込み、税込価格を priceLabel で表示します。
-// 例　taxedLabel(1200) → "1,320円"
+// 例 taxedLabel(1200) → "1,320円"
 //
-// 復習　問5、問6、06章Q03問14
+// 復習 問5、問6、06章Q03問14
 
 export function priceLabel() {}

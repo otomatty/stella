@@ -4,6 +4,6 @@
 // 引数と戻り値に型注釈を付けます。
 // 例外は throw new Error("メッセージ") で投げます。
 //
-// 復習　問1、問2、03章Q01問15
+// 復習 問1、問2、03章Q01問15
 
 export function parseIntStrict() {}

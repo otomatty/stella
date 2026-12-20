@@ -30,7 +30,7 @@
 // pendingTitles(reader: TodoReader, accept: (s: string) => boolean): string[]
 // 利用するクラスに依存せず、list("active") の結果から条件に合うタイトルを登録順に並べます。
 //
-// 復習　問15、問16、問19、06章Q01問4、06章Q02問15、06章Q03問18、06章Q04問7
+// 復習 問15、問16、問19、06章Q01問4、06章Q02問15、06章Q03問18、06章Q04問7
 
 class Counter {}
 

@@ -6,9 +6,9 @@
 // repeatedLetter(text: string): string | undefined
 // 英字の大文字小文字を無視し、空白と英字以外を飛ばします。
 // firstRepeatedChar で2回目が最初に現れた英字を小文字で返します。
-// 例　repeatedLetter("  A9b ! B a") → "b"
+// 例 repeatedLetter("  A9b ! B a") → "b"
 // firstRepeatedChar は function で宣言してください。
 //
-// 復習　問10、問11、問18、01章Q05問9、04章Q03問19
+// 復習 問10、問11、問18、01章Q05問9、04章Q03問19
 
 export function firstRepeatedChar() {}

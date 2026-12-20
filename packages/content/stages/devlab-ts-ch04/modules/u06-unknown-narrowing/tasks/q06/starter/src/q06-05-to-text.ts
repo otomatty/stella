@@ -3,6 +3,6 @@
 //     例: toText(true) → "true"
 // 引数と戻り値に型注釈を付けます。
 //
-// 復習　問3、問4、03章Q01問7
+// 復習 問3、問4、03章Q01問7
 
 export function toText() {}

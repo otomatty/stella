@@ -18,12 +18,12 @@
 // labeledDiff(a: User, b: User, keys: readonly (keyof UserLabels)[]): string[]
 // 指定された項目で値が違うものを1項目1回、指定順に表示します。USER_LABELS を使って「日本語名: 前 →
 // 後」の形にします。
-// 例　labeledDiff({id:7,name:"空",age:0,email:"a"},{id:5,name:"水",age:3,email:"b"},["age","id","age",
+// 例 labeledDiff({id:7,name:"空",age:0,email:"a"},{id:5,name:"水",age:3,email:"b"},["age","id","age",
 //   "name"]) → ["年齢: 0 → 3","ID: 7 → 5","名前: 空 → 水"]
 // 型や関数の宣言に直接、次の型演算子・ユーティリティ型を使ってください。
 // UserLabels（Record・keyof）。関数は function で宣言します。
 //
-// 復習　問12、問14、問17、05章Q07問4、07章Q01問19
+// 復習 問12、問14、問17、05章Q07問4、07章Q01問19
 
 export type User = { id: number; name: string; email: string; age: number };
 

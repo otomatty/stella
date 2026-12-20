@@ -6,8 +6,8 @@
 // 追加する関数も同じファイルから export します。
 // sail(speed: number | null, raining: boolean): "欠測" | "中止" | "注意" | "出航"
 // 未測定か負の風速は欠測。windLevel が強いか雨天なら中止、やや強いなら注意、それ以外は出航です。
-// 例　sail(null,true) → "欠測"
+// 例 sail(null,true) → "欠測"
 //
-// 復習　問7、問11、問14、03章Q03問11、03章Q04問20
+// 復習 問7、問11、問14、03章Q03問11、03章Q04問20
 
 export function windLevel() {}

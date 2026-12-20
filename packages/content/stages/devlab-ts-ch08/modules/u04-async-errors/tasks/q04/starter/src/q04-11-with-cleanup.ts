@@ -9,7 +9,7 @@
 // 後始末の失敗は優先します。
 // withCleanup は async function で宣言します。
 //
-// 復習　問1、問3、問9、08章Q01問12、08章Q02問18
+// 復習 問1、問3、問9、08章Q01問12、08章Q02問18
 
 export type Task = () => Promise<number>;
 

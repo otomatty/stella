@@ -6,7 +6,7 @@
 // 取得は指定した順に1人1回始めます。同じ ID が複数回あればその回数だけ取得します。
 // loadedUsers は async function で宣言してください。
 //
-// 復習　問1、問4、08章Q01問18、08章Q02問19
+// 復習 問1、問4、08章Q01問18、08章Q02問19
 
 export type User = { id: number; name: string };
 

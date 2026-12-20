@@ -7,8 +7,8 @@
 // names(values: readonly unknown[]): string[]
 // nameOrUnknown の結果から「不明」と空欄を除きます。前後の空白を除いて重複を1つにまとめ、
 // 最初の順で返します。名前が文字どおり「不明」の場合も省きます。
-// 例　names([null,{name:" 山 "},{name:""},{name:"山"},{name:"川"}]) → ["山","川"]
+// 例 names([null,{name:" 山 "},{name:""},{name:"山"},{name:"川"}]) → ["山","川"]
 //
-// 復習　問5、問9、問12、02章Q05問14、04章Q03問19
+// 復習 問5、問9、問12、02章Q05問14、04章Q03問19
 
 export function nameOrUnknown() {}

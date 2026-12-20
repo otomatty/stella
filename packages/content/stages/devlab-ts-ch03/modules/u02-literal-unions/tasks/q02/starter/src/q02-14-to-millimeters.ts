@@ -7,7 +7,7 @@
 // 追加する関数も同じファイルから export します。
 // totalMm(lengths: readonly { value: number; unit: Unit }[]): number
 // 単位が混在する長さを toMillimeters でそろえて合算し、最後に整数へ四捨五入します。
-// 例　totalMm([{value:0.5,unit:"m"},{value:1.25,unit:"cm"},{value:4,unit:"mm"}]) → 517
+// 例 totalMm([{value:0.5,unit:"m"},{value:1.25,unit:"cm"},{value:4,unit:"mm"}]) → 517
 //
-// 復習　問8、問12、問13、02章Q01問14、03章Q01問16
+// 復習 問8、問12、問13、02章Q01問14、03章Q01問16
 // ここに型 Unit と関数 toMillimeters を書く
