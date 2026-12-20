@@ -37,6 +37,7 @@ import { type CatalogLesson, getCachedCatalog } from "./catalog.js";
 import { stellaUrl } from "./config.js";
 import { findTestLine } from "./find-test-line.js";
 import { sendLocalRunReport } from "./local-run-report.js";
+import type { SqlPreview } from "./runner/parsers.js";
 import {
   findTaskRoot,
   type LoadedTask,
@@ -54,7 +55,9 @@ import { applyRunProgress, checkProgressLabel, emptyCheckProgress } from "./task
 import { readTestSource, resolveDiagnosticFile } from "./task-diagnostics.js";
 import { fixTaskFormatting, registerTaskFormatFix } from "./task-format-fix.js";
 import { resolveEditFiles } from "./task-guide.js";
+import { loadProblemFigures } from "./problem-figures.js";
 import {
+  closeSubmittedSqlResult,
   onTaskReadmeVisible,
   showTaskPanel,
   showTaskReadme,
@@ -569,10 +572,14 @@ async function checkTask(
       note,
       ...(problem ? { problemId: problem } : {}),
     });
+    let sqlPreview: SqlPreview | undefined;
     const result = await runTask({
       root,
       manifest,
       manifestSha256,
+      onSqlPreview: (preview) => {
+        sqlPreview = preview;
+      },
       sharedTools: options.sharedTools,
       signal,
       log,
@@ -624,7 +631,13 @@ async function checkTask(
       }
     }
     finishTaskCheck({ root, manifest, result, saved: result.outcome !== "cancelled" });
-    const panel = { kind: "result" as const, manifest, result, root };
+    const panel = {
+      kind: "result" as const,
+      manifest,
+      result,
+      root,
+      ...(sqlPreview ? { sqlPreview } : {}),
+    };
     const submitReady = canSubmit(result, allowsEmptyProblemSubmission(manifest, result.problemId));
     const snapshot = selection?.snapshot;
     const showProblemGuide =
@@ -639,7 +652,9 @@ async function checkTask(
         !active ||
         (active.scheme === "file" && (await taskRootOf(active.fsPath)) === root);
       if (reveal)
-        await renderTaskReadme(root, {}, snapshot, result).catch(() => showTaskPanel(panel));
+        await renderTaskReadme(root, {}, snapshot, result, sqlPreview).catch(() =>
+          showTaskPanel(panel),
+        );
     } else if (
       !options.forSubmission ||
       result.outcome === "failed" ||
@@ -657,7 +672,9 @@ async function checkTask(
       result.outcome !== "cancelled" &&
       taskReadmeRoot() === root
     )
-      void renderTaskReadme(root, { reveal: false }).catch(() => undefined);
+      void renderTaskReadme(root, { reveal: false }, undefined, result, sqlPreview).catch(
+        () => undefined,
+      );
     // 合格も失敗も、回数を数えるための要約だけを送る (#38)。コード・ファイル名・メッセージ・
     // ログは送らない。配布記録のない見本や中断した実行は送らない。失敗は合格と別の道に送る
     // (旧 API は local-result の本文を見ずに合格として扱うため)。
@@ -999,6 +1016,8 @@ async function submitProblemTask(
           problems.releasePending,
           session,
         );
+        if (manifest.runner === "db" && session === apiSession())
+          closeSubmittedSqlResult(root, problemId);
         if (taskReadmeRoot() === root)
           void renderTaskReadme(root, { reveal: false }, problems).catch(() => undefined);
         if (problems.releaseError) void vscode.window.showWarningMessage(problems.releaseError);
@@ -1097,6 +1116,7 @@ async function renderTaskReadme(
   options: { reveal?: boolean } = {},
   problemSnapshot?: TaskProblems,
   latestRun?: RunResult,
+  sqlPreview?: SqlPreview,
 ): Promise<void> {
   const loaded = await loadTask(root);
   if (!loaded.ok) throw new Error(loaded.errors.join("\n"));
@@ -1136,6 +1156,14 @@ async function renderTaskReadme(
       if (source) problemTestSource = { problemId: current.id, source };
     }
   }
+  const figures = (
+    current
+      ? manifest.problems.find(({ id }) => id === current.id)
+      : !problems
+        ? manifest.problems[0]
+        : undefined
+  )?.figures;
+  const problemImages = figures ? await loadProblemFigures(root, figures) : undefined;
   if (problems && session !== apiSession()) return;
   const server = problems?.server;
   const stageId =
@@ -1154,7 +1182,9 @@ async function renderTaskReadme(
         ...(problems?.releaseError ? { releaseError: problems.releaseError } : {}),
         ...(server ? { problemResults: server } : {}),
         ...(problemRun ? { problemRun, problemTestLines } : {}),
+        ...(sqlPreview && problemRun === latestRun ? { sqlPreview } : {}),
         ...(problemTestSource ? { problemTestSource } : {}),
+        ...(problemImages ? { problemImages } : {}),
         ...(stageId ? { stageId } : {}),
       },
     },

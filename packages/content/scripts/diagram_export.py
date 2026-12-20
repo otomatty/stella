@@ -118,8 +118,9 @@ def extract_svg(html_path, svg_path):
     svg = re.sub(r"(<svg[^>]*>)",
                  r"\1<defs><style>/*<![CDATA[*/" + FONT_IMPORT + "/*]]>*/</style></defs>",
                  svg, count=1)
+    # 単元の指紋にはSVGのバイト列も入る。Gitのチェックアウト後と同じ改行で書く。
     svg_path.write_text('<?xml version="1.0" encoding="UTF-8"?>\n' + svg,
-                        encoding="utf-8")
+                        encoding="utf-8", newline="\n")
 
 
 SIZE_JS = """
@@ -197,6 +198,7 @@ def self_test():
         extract_svg(h, h.with_suffix(".svg"))
         svg_text = h.with_suffix(".svg").read_text(encoding="utf-8")
         assert h.with_suffix(".svg").exists(), f"{h}: SVGが出ていない"
+        assert b"\r" not in h.with_suffix(".svg").read_bytes(), f"{h}: SVGの改行はLFにする"
         assert "fonts.googleapis.com" in svg_text, \
             f"{h}: フォント@importが入っていない"
         # PNGサイズはviewBoxのdevice_scale_factor(=2)倍になるはず。

@@ -254,6 +254,7 @@ vi.mock("vscode", () => ({
 }));
 
 vi.mock("./task-panel.js", () => ({
+  closeSubmittedSqlResult: vi.fn(),
   showTaskPanel: vscodeMock.showTaskPanel,
   showTaskReadme: vscodeMock.showTaskReadme,
   onTaskReadmeVisible: vscodeMock.onTaskReadmeVisible,

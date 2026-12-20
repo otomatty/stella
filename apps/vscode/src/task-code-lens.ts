@@ -59,12 +59,21 @@ export function registerTaskCodeLens(context: vscode.ExtensionContext): void {
               }),
             ];
           }
+          const submit = new vscode.CodeLens(range, {
+            title: "▷ 確認して提出",
+            command: "stella.submitTask",
+            arguments: [root, problem.id],
+          });
+          if (task.manifest.runner !== "db" || !document.uri.fsPath.endsWith(".sql"))
+            return [submit];
           return [
             new vscode.CodeLens(range, {
-              title: "▷ 確認して提出",
-              command: "stella.submitTask",
+              title: "▷ 実行して結果を見る",
+              command: "stella.runTask",
               arguments: [root, problem.id],
+              tooltip: "例の検索結果と採点結果を表示します。提出はしません。",
             }),
+            submit,
           ];
         },
       },

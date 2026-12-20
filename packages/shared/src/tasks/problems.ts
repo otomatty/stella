@@ -4,6 +4,7 @@
  */
 
 import { sha256Hex } from "./hash.js";
+import { type ProblemFigure, problemFigurePath, readProblemFigures } from "./problem-figures.js";
 import { withoutLineComments } from "./starter-code.js";
 import type { TaskManifest } from "./manifest.js";
 import { RUNNERS, type RunnerId, type RunnerPlanKind } from "./runners.js";
@@ -44,6 +45,7 @@ export interface TaskProblem {
   folder?: true;
   check?: true;
   statement?: string;
+  figures?: ProblemFigure[];
   after?: string;
   style?: StyleCondition[];
 }
@@ -194,6 +196,9 @@ export function readProblems(
       errors.push(`${at}.style の lint は JavaScript・TypeScript の runner で使えます`);
     }
     const statement = typeof item.statement === "string" ? item.statement : undefined;
+    const figures = readProblemFigures(item.figures, statement);
+    if (item.figures !== undefined && !figures)
+      errors.push(`${at}.figures は問題文の段落の境目に置く図・代替文・SHA-256 が必要です`);
     if (item.statement !== undefined) {
       if (!statement?.trim() || statement.length > PROBLEM_STATEMENT_LIMIT) {
         errors.push(
@@ -234,6 +239,7 @@ export function readProblems(
         ...(folder ? { folder } : {}),
         ...(check ? { check } : {}),
         ...(statement !== undefined ? { statement } : {}),
+        ...(figures ? { figures } : {}),
         ...(after ? { after } : {}),
         ...(style ? { style } : {}),
       });
@@ -406,6 +412,12 @@ export async function problemFingerprints(
 ): Promise<Record<string, string>> {
   if (!definition.problems?.length) return {};
   const distributedPaths = new Set(Object.keys(files));
+  // 問題文から参照した説明用の図だけを除く。tests や教材で使う一般の PNG は判定に残す。
+  const figures = new Set(
+    definition.problems.flatMap(
+      (problem) => problem.figures?.map(({ sha256 }) => problemFigurePath(sha256)) ?? [],
+    ),
+  );
   const problems = definition.problems.map(({ id, title, folder, check, statement, style }) => {
     const checkPath = problemCheckPath({ id, check });
     if (checkPath) return { id, title, check, statement, sources: [], paths: [checkPath] };
@@ -427,6 +439,7 @@ export async function problemFingerprints(
       const name = lowerPath.slice(lowerPath.lastIndexOf("/") + 1);
       if (
         ownerByPath.has(path) ||
+        figures.has(path) ||
         explanationFiles.has(lowerPath) ||
         fingerprintTooling.files.has(name) ||
         name.startsWith(fingerprintTooling.filePrefix)

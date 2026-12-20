@@ -26,6 +26,7 @@ import { starterCodeHash } from "@stella/shared/tasks/starter-code";
 import { decodeFile, matchesPattern } from "@stella/shared/tasks/submission";
 import { type ProblemResultSource, problemStepLabel } from "@stella/shared/tasks/problem-steps";
 import { problemFiles, type TaskProblem } from "@stella/shared/tasks/problems";
+import { problemFigurePath, verifiedProblemPng } from "@stella/shared/tasks/problem-figures";
 import type { TaskKind } from "@stella/shared/tasks/manifest";
 import { isSafeRelativePattern } from "@stella/shared/tasks/manifest";
 import { type LocalRunReport, parseLocalRunReport } from "@stella/shared/tasks/local-report";
@@ -39,7 +40,7 @@ import {
   taskRevisions,
   tasks,
 } from "../db/schema.js";
-import { ApiError, type Caller, errorResponse, getCaller } from "../lib/authz.js";
+import { ApiError, type Caller, errorResponse, getCaller, isStaffRole } from "../lib/authz.js";
 import { loadLivePlacementTaskAttempts } from "../lib/placement-access.js";
 import { problemKey } from "../lib/placement.js";
 import {
@@ -262,7 +263,10 @@ async function stageTaskList(
           const paths = runner && problemFiles(runner, problem.id, problem.folder);
           if (!paths && !problem.check) return [];
           const source = paths?.folder ? `${paths.source}/` : paths?.source;
-          const statement = problem.statement === undefined ? {} : { statement: problem.statement };
+          const statement = {
+            ...(problem.statement === undefined ? {} : { statement: problem.statement }),
+            ...(problem.figures ? { figures: problem.figures } : {}),
+          };
           const step = stepByProblem.get(problem.id);
           if (step)
             return [
@@ -626,7 +630,53 @@ function requireTaskExtensionVersion(
     throw new ApiError(extensionUpgradeMessage(required), 426);
 }
 
-/** 課題の公開配布ファイル (starter・tests・`.stella/task.json`)。 */
+/** 一覧には図の位置と説明だけを載せる。開いた問題の公開配布から、その図だけを返す。 */
+tasksRoute.get("/api/tasks/problem-figure", async (c) => {
+  try {
+    const { caller, db } = await getCaller(c);
+    const { taskId, problemId, sha256 } = c.req.query();
+    const unavailable = new ApiError("図が見つかりません", 404);
+    if (!taskId || !problemId || !/^[a-f0-9]{64}$/.test(sha256 ?? "")) throw unavailable;
+    const [row] = await db
+      .select({
+        id: tasks.id,
+        stageId: sections.stageId,
+        variantOf: tasks.variantOf,
+        bundle: tasks.bundle,
+      })
+      .from(tasks)
+      .innerJoin(sections, eq(sections.id, tasks.sectionId))
+      .where(
+        and(
+          eq(tasks.id, taskId),
+          isNull(tasks.variantOf),
+          isStaffRole(caller.role) ? undefined : eq(tasks.active, true),
+        ),
+      )
+      .limit(1);
+    if (!row) throw unavailable;
+    if (!isStaffRole(caller.role) && !(await canAccessTask(db, caller, row))) {
+      const attempts = await loadLivePlacementTaskAttempts(db, caller, row);
+      if (
+        !attempts.some(({ problems }) =>
+          problems.some((item) => item.task_id === row.id && item.problem_id === problemId),
+        )
+      )
+        throw unavailable;
+    }
+    const { manifest, files } = parsePublicTaskBundle(JSON.parse(row.bundle));
+    const problem = manifest.problems.find(({ id }) => id === problemId);
+    if (!problem?.figures?.some((figure) => figure.sha256 === sha256)) throw unavailable;
+    const png = files[problemFigurePath(sha256)];
+    if (!png || !(await verifiedProblemPng(decodeFile(png), sha256))) throw unavailable;
+    c.header("Cache-Control", "private, no-store");
+    return c.json({ png });
+  } catch (err) {
+    return errorResponse(c, err);
+  }
+});
+
+/** 課題の公開配布ファイル (starter・tests・図・`.stella/task.json`)。 */
 tasksRoute.get("/api/tasks/bundle", async (c) => {
   try {
     const { caller, db } = await getCaller(c);

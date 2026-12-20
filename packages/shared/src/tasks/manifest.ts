@@ -10,6 +10,7 @@
  */
 
 import picomatch from "picomatch";
+import { problemFigurePath } from "./problem-figures.js";
 import { isCiWorkflowPath } from "./ci-run.js";
 import { type EnvironmentRequirement, validateEnvironmentRequirement } from "./environment.js";
 import { parsePublicSourceReferences, type PublicSourceReference } from "./source-reference.js";
@@ -367,6 +368,18 @@ export function parseTaskManifest(raw: unknown): ParseTaskManifestResult {
 
   const protectedPatterns =
     raw.protected === undefined ? [] : readPatterns(raw.protected, "protected", errors);
+
+  for (const { figures } of problems.problems ?? []) {
+    for (const { sha256 } of figures ?? []) {
+      const path = problemFigurePath(sha256);
+      if (
+        [...submitFiles, ...protectedPatterns].some((pattern) =>
+          picomatch(pattern, { dot: true })(path),
+        )
+      )
+        errors.push(`説明用の図は submit.files と protected の対象外にしてください: ${path}`);
+    }
+  }
 
   for (const problem of checkProblems) {
     const file = problemCheckPath(problem);

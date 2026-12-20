@@ -23,6 +23,8 @@ import {
   watchInstallationQueue,
 } from "./task-distribution.js";
 import { listFiles, matchEditableFiles, sha256Hex } from "./runner/files.js";
+import { loadProblemFigures } from "./problem-figures.js";
+import { problemFigurePath } from "@stella/shared/tasks/problem-figures";
 
 vi.mock("node:fs/promises", async (importOriginal) => {
   const actual = await importOriginal<typeof import("node:fs/promises")>();
@@ -112,6 +114,69 @@ async function conflictOf(promise: Promise<unknown>): Promise<TaskInstallConflic
   return error as TaskInstallConflict;
 }
 describe("課題の配布", () => {
+  it("SQLを書いた後の版更新で図を追加・撤去でき、図は採点や提出に含めない", async () => {
+    const training = await root();
+    const png = Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAYAAAB/qH1jAAAAEklEQVR4AWP8DwQMSICJAQ0AAH3oBACtexrhAAAAAElFTkSuQmCC",
+      "base64",
+    );
+    const sha256 = sha256Hex(png);
+    const rel = problemFigurePath(sha256);
+    const figures = [{ offset: 0, alt: "顧客の一覧", sha256 }];
+    const sql = "src/q01/answer.sql";
+    const make = (letter: string, illustrated: boolean): TaskBundle => {
+      const manifest: TaskBundle["manifest"] = {
+        ...bundle.manifest,
+        runner: "db",
+        protected: ["tests/**"],
+        submit: { files: ["src/*/answer.sql"] },
+        problems: [
+          {
+            id: "q01",
+            title: "顧客",
+            folder: true,
+            statement: "一覧を作る",
+            ...(illustrated ? { figures } : {}),
+          },
+        ],
+      };
+      return {
+        manifest,
+        contentHash: letter.repeat(64),
+        files: {
+          [sql]: btoa("-- starter"),
+          "tests/q01.test.ts": btoa("test"),
+          ".stella/task.json": Buffer.from(JSON.stringify(manifest)).toString("base64"),
+          ...(illustrated ? { [rel]: png.toString("base64") } : {}),
+        },
+      };
+    };
+    const dir = await installTask(training, make("a", false));
+    await writeFile(path.join(dir, sql), "SELECT id FROM customers;");
+    const illustrated = make("b", true);
+    await installTask(training, illustrated);
+    expect((await loadProblemFigures(dir, figures)).get(sha256)).toEqual(png);
+    const files = await listFiles(dir);
+    expect(matchEditableFiles(files, illustrated.manifest).files).toEqual([sql]);
+    expect(protectedTaskFiles(illustrated.manifest, files).files).toEqual(["tests/q01.test.ts"]);
+    await rm(path.join(dir, rel));
+    await expect(installTask(training, illustrated)).resolves.toBe(dir);
+    expect((await loadProblemFigures(dir, figures)).size).toBe(0);
+    await writeFile(path.join(dir, rel), "broken");
+    expect((await loadProblemFigures(dir, figures)).size).toBe(0);
+    await installTask(training, make("c", false));
+    expect(await readFile(path.join(dir, sql), "utf8")).toBe("SELECT id FROM customers;");
+    await expect(readFile(path.join(dir, rel))).rejects.toMatchObject({ code: "ENOENT" });
+    expect(await readFile(path.join(dir, ".stella/previous/bbbbbbbbbbbb", rel), "utf8")).toBe(
+      "broken",
+    );
+  });
+
+  it("図のハッシュに別のパスを書かれても、そのファイルを開かない", async () => {
+    const dir = await root();
+    const data = await loadProblemFigures(dir, [{ sha256: "../private", alt: "図", offset: 0 }]);
+    expect(data.size).toBe(0);
+  });
   it("フォルダー問題は空でも作り、名前変更・削除を更新後も残す", async () => {
     const training = await root();
     const manifest: TaskBundle["manifest"] = {

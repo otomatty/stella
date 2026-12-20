@@ -266,6 +266,39 @@ describe("問題つきの課題のファイル", () => {
     ]);
   });
 
+  it("復習問題は同じ動画の後でも先に出る問だけを参照できる", () => {
+    const [first, second] = problemTask().problems;
+    const target = (id: string) => `problem-m0-first-page-q02-problems-${id}`;
+    const withReview = (ref: string) =>
+      problemTask({
+        problems: [
+          { ...first, after: "0-1-1" },
+          { ...second, after: "0-1-1", refs: [ref] },
+        ],
+      });
+    const root = place({}, withReview(target(first.id)));
+    expect(build(root).tasks.find((task) => task.definition.id === problemTask().id)?.refs).toEqual(
+      [
+        {
+          problemId: second.id,
+          position: 0,
+          stageId: "dev-env-basics",
+          lessonId: target(first.id),
+        },
+      ],
+    );
+    writeFileSync(join(root, unit, "task.json"), JSON.stringify(withReview(target(second.id))));
+    expect(() => build(root)).toThrow("現在より前");
+    const future = problemTask({
+      problems: [
+        { ...first, after: "0-1-1", refs: [target(second.id)] },
+        { ...second, after: "0-1-2" },
+      ],
+    });
+    writeFileSync(join(root, unit, "task.json"), JSON.stringify(future));
+    expect(() => build(root)).toThrow("現在より前");
+  });
+
   it("同じ単元と前の単元の手がかりを順番に解決し、配布物と指紋を保つ", async () => {
     const root = place({});
     const before = build(root).tasks.find((t) => t.definition.id === problemTask().id);
@@ -329,7 +362,7 @@ describe("問題つきの課題のファイル", () => {
     expect(() => build(root)).toThrow(/q02-problems.*存在しないレッスン.*z-first:1-2-4/);
     setRefs("m0-first-page/l9-missing");
     expect(() => build(root)).toThrow(
-      /q02-problems.*refs には動画のトピック ID を書きます.*m0-first-page\/l9-missing/,
+      /q02-problems.*refs には動画のトピック ID または前の問題のレッスン ID.*m0-first-page\/l9-missing/,
     );
   });
 

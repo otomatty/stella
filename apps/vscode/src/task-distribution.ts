@@ -12,6 +12,7 @@ import {
 } from "node:fs/promises";
 import path from "node:path";
 import { parsePublicTaskBundle, type TaskBundle } from "@stella/shared/tasks/catalog";
+import { isProblemFigurePath } from "@stella/shared/tasks/problem-figures";
 import { normalizeForHash } from "@stella/shared/tasks/hash";
 import { starterCodeHash } from "@stella/shared/tasks/starter-code";
 import type { HashedFile } from "@stella/shared/tasks/run-result";
@@ -718,7 +719,10 @@ async function planRetirements(
 ): Promise<DistributionChange[]> {
   const removed = Object.keys(oldFiles).filter((rel) => !Object.hasOwn(bundle.files, rel));
   const protectedPatterns = [...(oldManifest?.protected ?? []), ...bundle.manifest.protected];
-  const retired = matchPatterns(removed, protectedPatterns).files;
+  const retired = new Set([
+    ...matchPatterns(removed, protectedPatterns).files,
+    ...removed.filter(isProblemFigurePath),
+  ]);
   const editable = new Set([
     ...(oldEditable ?? []),
     ...matchEditableFiles(removed, bundle.manifest).files,
@@ -948,7 +952,10 @@ async function installTaskFiles(
       await writeDeferredRelease(base, root, bundle, options);
       await assertDistributionPresent(
         root,
-        paths.filter((rel) => !isFolderProblemSource(bundle.manifest, rel)),
+        // 図が欠けても代替文を読んで問題を続けられる。テスト等の欠落は従来どおり止める。
+        paths.filter(
+          (rel) => !isFolderProblemSource(bundle.manifest, rel) && !isProblemFigurePath(rel),
+        ),
       );
     }
     await prepareProblemDirectories(root, bundle.manifest, true);

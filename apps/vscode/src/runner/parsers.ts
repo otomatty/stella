@@ -96,6 +96,43 @@ function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/** 問題の例に対する検索結果。実行結果や提出データには含めない。 */
+export interface SqlPreview {
+  columns: string[];
+  rows: string[][];
+}
+
+/** Vitest のメタデータは配布ファイルに由来する。今の問題の小さな文字列表だけを表示する。 */
+export function parseSqlPreview(raw: unknown, root: string, test: string): SqlPreview | undefined {
+  if (!isObject(raw) || !Array.isArray(raw.testResults)) return;
+  const cells = (value: unknown, width?: number): value is string[] =>
+    Array.isArray(value) &&
+    (width === undefined ? value.length > 0 && value.length <= 10 : value.length === width) &&
+    value.every((cell) => typeof cell === "string" && cell.length <= 120);
+  for (const suite of raw.testResults) {
+    if (
+      !isObject(suite) ||
+      typeof suite.name !== "string" ||
+      relativePath(suite.name, root) !== test ||
+      !Array.isArray(suite.assertionResults)
+    )
+      continue;
+    for (const assertion of suite.assertionResults) {
+      if (!isObject(assertion) || !isObject(assertion.meta)) continue;
+      const preview = assertion.meta.stellaSql;
+      if (!isObject(preview)) continue;
+      const { columns, rows } = preview;
+      if (
+        cells(columns) &&
+        Array.isArray(rows) &&
+        rows.length <= 20 &&
+        rows.every((row) => cells(row, columns.length))
+      )
+        return { columns, rows };
+    }
+  }
+}
+
 export interface ParsedTests {
   status: StepStatus;
   summary: string;

@@ -279,6 +279,14 @@ it("段階がある課題は未解放も数え、次の動画と手がかりを�
     suffix: "（『<他のステージ>』を受講すると見られます）",
   });
   expect(problemRefText(video).title).toBe("動画『変数と定数』");
+  expect(
+    problemRefText({
+      ...video,
+      lessonType: "problem",
+      title: "問1　商品代金",
+      stageTitle: "SQL超入門",
+    }).title,
+  ).toBe("復習問題『SQL超入門　問1　商品代金』");
   expect(problemRefText({ ...video, lessonType: "video" }).title).toBe("動画『変数と定数』");
   const waiting = buildTaskGuideHtml(shared);
   expect(waiting).toContain("動画『変数と定数』を見る");

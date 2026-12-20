@@ -57,7 +57,8 @@ export function stringList(raw: unknown, at: string): string[] {
   return values;
 }
 
-const TASK_REF = /^(?:[a-z0-9][a-z0-9-]*:)?(?:\d+-\d+-\d+|m\d+-l\d+-t\d+)$/;
+const TASK_REF =
+  /^(?:[a-z0-9][a-z0-9-]*:)?(?:\d+-\d+-\d+|m\d+-l\d+-t\d+|problem-[a-z0-9][a-z0-9-]*)$/;
 
 function readTaskRefs(raw: unknown, taskId: string, problem?: TaskProblem): string[] | undefined {
   if (raw === undefined) return undefined;
@@ -67,7 +68,9 @@ function readTaskRefs(raw: unknown, taskId: string, problem?: TaskProblem): stri
   const seen = new Set<string>();
   return raw.map((ref: unknown) => {
     if (typeof ref !== "string" || !TASK_REF.test(ref) || ref !== ref.trim())
-      throw new Error(`${at}: refs には動画のトピック ID を書きます: ${JSON.stringify(ref)}`);
+      throw new Error(
+        `${at}: refs には動画のトピック ID または前の問題のレッスン ID を書きます: ${JSON.stringify(ref)}`,
+      );
     const key = ref.includes(":") ? ref : `${stageId}:${ref}`;
     if (seen.has(key)) throw new Error(`${at} に重複があります: ${ref}`);
     if (problem?.after && key === `${stageId}:${problem.after}`)
@@ -166,12 +169,13 @@ export function toRuntimeManifest(
     ...(task.toolchain === undefined ? {} : { toolchain: task.toolchain }),
     checks: task.checks,
     environment,
-    problems: task.problems.map(({ id, title, folder, check, statement, style }) => ({
+    problems: task.problems.map(({ id, title, folder, check, statement, figures, style }) => ({
       id,
       title,
       ...(folder ? { folder } : {}),
       ...(check ? { check } : {}),
       ...(statement === undefined ? {} : { statement }),
+      ...(figures ? { figures } : {}),
       ...(style === undefined ? {} : { style }),
     })),
     ...(task.problems.some((problem) => problem.after) ? { problemSteps: true } : {}),

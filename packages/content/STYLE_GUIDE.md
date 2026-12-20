@@ -78,11 +78,35 @@ npm --version
 - 入れ子にしない。リスト・引用・表の中には書けない。手順の番号はブロックの中で振り直す
 - ブロックの中には見出し・リスト・コードブロック・画像を書ける。コードブロックの中の `:::` は記法として扱わない
 - WindowsはPowerShell、macOSはターミナル(06 §3)。1つのブロックに両方のOSのコマンドを混ぜない。PowerShellのnpmは `npm.cmd` と書く(実行ポリシーで `npm.ps1` が止まることがあるため)
-- OSごとの画像は `<名前>.windows.png` / `<名前>.macos.png` の対にしてトピックの `assets/` に置き、それぞれのOSのブロックの中で `![説明](t1-…/assets/<名前>.windows.png)` の形で参照する。ブロックの外やスライドでは使わない。問題文 (`statement`・雛形のコメント) には教材内の画像を使えない(配布されないため)
+- OSごとの画像は `<名前>.windows.png` / `<名前>.macos.png` の対にしてトピックの `assets/` に置き、手順のページの各OSのブロックから `![説明](t1-…/assets/<名前>.windows.png)` の形で参照する。ブロックの外やスライドでは使わない。問題文にはトピックの `assets/` を直接指定できない
 - 画像を差し替えるときは、ファイル名を変える(例: `install.v2.windows.png` と `install.v2.macos.png`)。教材の画像はファイル名で決まる固定のURLで配信するので、同じ名前で上書きすると、古い画像がブラウザーやCDNのキャッシュに残る
-- VS Codeの拡張は画像を表示できない。画像だけに頼らず、操作は文でも書く
+- OS別の操作は文でも書く。図を配布する問題文とOS別のブロックは併用しない
 
 `bun run content:check` が、記法の誤り・片方のOSしか無い組・書けない場所のブロック・対になっていない画像を検出します。
+
+## 問題文の図とMarkdown
+
+長い問題文や図を含む問題文は、フォルダー単位の問題か確認だけの問題で `statementFile` を使います。`task.json` の問題には `"statementFile": "statements/q01.md"` のように書きます。ファイル名は問題IDと合わせ、同じ問題に `statement` は書きません。本文は展開後8,000文字まで、原稿はUTF-8で32 KiBまでです。
+
+まず依頼を文で書きます。図の前後を空行で区切り、直後に入力と出力の表を置きます。図を読めなくても内容が伝わる説明を1行で添えてください。色、矢印の向き、位置だけに頼らず、数や状態の違いを説明します。[最初の課題](stages/sql-select/modules/u01-first-query/tasks/read-table/statements/)で実例を確認できます。
+
+````markdown
+注文ごとに金額を返します。同じ金額が何行になるか、先に予想しましょう。
+
+![注文101と102は別の注文です。](images/orders.png)
+
+```mermaid
+flowchart LR
+    accDescr: 同じ3000円でも、注文101と102は別の行として残ります。
+    A["注文 101"] --> B["3000 円"]
+    C["注文 102"] --> D["3000 円"]
+```
+````
+
+- 1問に合計3点まで。画像は `statements/images/` に置くPNGだけで、名前には小文字の英数字とハイフンを使います。幅2,400px・高さ1,600px・400 KiB以内です。説明は各図240文字までです。
+- Mermaidは `flowchart LR`、`flowchart TD`、`flowchart TB`、`erDiagram` の簡単な図に限ります。2行目に `accDescr:` を書き、残る定義は16行以内、全体は2,400文字以内にします。フローの節点IDは大文字で始め、線は `-->` を使います。[ER図の例](stages/sql-design/modules/u01-model/tasks/model/statements/q02.md)も参照できます。
+- 図は独立した段落として置きます。表、リスト、引用、OS別のブロックの中、外部URL、生のHTML、SVG、クリック動作、Mermaidの設定は使えません。表は本文のMarkdownで書き、貼り付け画像だけで列名を示さないでください。
+- 作図には執筆者の端末でPlaywrightのChromiumを使います。`bun run --filter=@stella/content figures:render sql-select` のように書き出し、原稿と `statements/rendered/` の生成PNGを一緒に管理します。図を削除した場合は使わなくなったPNGも除きます。原稿だけを変えたときの古い画像や未使用ファイルは `bun run content:check` が検出します。
 
 ## 演習(practice.md)のルール
 

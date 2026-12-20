@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { useAppShell } from "@/components/shell/app-shell-context";
 import { TaskBoardPanel } from "@/components/instructor/TaskBoardPanel";
 import { LessonMarkdown } from "@/components/learner/MarkdownSlides";
+import { ProblemStatement } from "@/components/learner/ProblemStatement";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -170,25 +171,46 @@ export function StaffTaskDetail({ stageId, taskId }: { stageId: string; taskId: 
             </TabsContent>
             <TabsContent value="statement">
               <Card className="space-y-4 p-4 md:p-6">
-                <p className="text-xs text-ink-3">{statement.note}</p>
+                <p className="text-xs text-ink-3">
+                  {data.task.manifest.problems.some((problem) => problem.statement)
+                    ? "受講者はWebの問題文とVS Codeの課題パネルで同じ内容を読めます。"
+                    : statement.note}
+                </p>
                 {data.problems ? (
                   <ul className="space-y-4">
-                    {data.problems.map((problem) => (
-                      <li
-                        key={problem.id}
-                        className="space-y-2 border-b border-border pb-4 last:border-b-0 last:pb-0"
-                      >
-                        <h3 className="font-medium">
-                          {problem.label} {problem.title}
-                        </h3>
-                        <code className="break-all text-xs text-ink-3">{problem.source}</code>
-                        {problem.statement !== null && (
-                          <pre className="whitespace-pre-wrap break-words font-mono text-sm">
-                            {problem.statement}
-                          </pre>
-                        )}
-                      </li>
-                    ))}
+                    {data.problems.map((problem) => {
+                      const authored = data.task.manifest.problems.find(
+                        (item) => item.id === problem.id,
+                      );
+                      return (
+                        <li
+                          key={problem.id}
+                          className="space-y-2 border-b border-border pb-4 last:border-b-0 last:pb-0"
+                        >
+                          <h3 className="font-medium">
+                            {problem.label} {problem.title}
+                          </h3>
+                          <code className="break-all text-xs text-ink-3">{problem.source}</code>
+                          {authored?.statement ? (
+                            <div className="prose-lms">
+                              <ProblemStatement
+                                taskId={data.task.id}
+                                problemId={problem.id}
+                                figures={authored.figures}
+                              >
+                                {authored.statement}
+                              </ProblemStatement>
+                            </div>
+                          ) : (
+                            problem.statement !== null && (
+                              <pre className="whitespace-pre-wrap break-words font-mono text-sm">
+                                {problem.statement}
+                              </pre>
+                            )
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 ) : data.readme === null ? (
                   <p className="text-sm text-ink-3">課題文がありません</p>

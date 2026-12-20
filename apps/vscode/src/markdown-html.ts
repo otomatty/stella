@@ -52,7 +52,9 @@ function renderInline(text: string): string {
       const href = safeHref(target);
       parts.push(href ? `<a href="${href}">${match[2]}</a>` : match[2]);
     } else if (match[5] !== undefined) {
-      parts.push(`<strong>${match[5]}</strong>`);
+      // SQLの表名など、太字の中でもコードの区切りを本文に残さない。
+      const strong = match[5].replace(/`([^`]+)`/g, "<code>$1</code>");
+      parts.push(`<strong>${strong}</strong>`);
     } else if (match[6] !== undefined) {
       parts.push(`<em>${match[6]}</em>`);
     }
@@ -80,6 +82,8 @@ function splitTableRow(line: string): string[] {
 
 function isTableRow(line: string): boolean {
   const trimmed = line.trim();
+  // SQL の出力例のような 1 列の表も、両端が | なら行として扱う。
+  if (trimmed.length > 2 && trimmed.startsWith("|") && trimmed.endsWith("|")) return true;
   return trimmed.includes("|") && splitTableRow(trimmed).length >= 2;
 }
 
@@ -144,7 +148,7 @@ function renderTable(header: string[], rows: string[][]): string {
   const body = rows
     .map((row) => `<tr>${row.map((cell) => `<td>${renderInline(cell)}</td>`).join("")}</tr>`)
     .join("");
-  return `<table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>`;
+  return `<div class="markdown-table"><table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 /** Escape raw HTML first, then emit GFM-equivalent tags. No HTML passthrough. */
@@ -252,7 +256,9 @@ function renderPlainBlocks(markdown: string): string {
       continue;
     }
 
-    const para: string[] = [];
+    // 区切りの行がない | ... | など、表の候補に見えただけの行も必ず読み進める。
+    const para: string[] = [line];
+    i += 1;
     while (i < lines.length && (lines[i] ?? "").trim() !== "" && !isBlockStart(lines[i] ?? "")) {
       para.push(lines[i] ?? "");
       i += 1;

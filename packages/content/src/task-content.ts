@@ -12,6 +12,8 @@ import {
   TASK_MANIFEST_MAX_BYTES,
 } from "../../shared/src/tasks/manifest.js";
 import { bundleSizeProblem, type TaskBundle } from "../../shared/src/tasks/catalog.js";
+import { FIGURE_FOLDER } from "../../shared/src/tasks/problem-figures.js";
+import { readProblemStatements } from "./problem-statements.js";
 import { RUNNERS } from "../../shared/src/tasks/runners.js";
 import {
   isProblemSource,
@@ -376,7 +378,8 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
   }
   const raw = record(json(join(taskDir, "task.json")));
   const environment = readEnvironment(root, raw.environment);
-  const definition = parseTaskDefinition(raw, environment);
+  const { task, media } = readProblemStatements(taskDir, raw);
+  const definition = parseTaskDefinition(task, environment);
   if (definition.id !== `${stageId}/${unitId}/${taskId}`)
     throw new Error(`task.id とディレクトリが一致しません: ${definition.id}`);
   const runtime = toRuntimeManifest(definition, environment);
@@ -419,7 +422,7 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
   const assemble = (starter: Record<string, string>) => {
     const files: Record<string, string> = {};
     // Windows でも衝突する名前と、ファイル・ディレクトリの競合を検出する。
-    const bundlePaths = new Set(["readme.md", ".stella"]);
+    const bundlePaths = new Set(["readme.md", ".stella", FIGURE_FOLDER]);
     for (const [key, value] of Object.entries({ ...starter, ...testFiles })) {
       const normalized = key.toLowerCase();
       if (
@@ -436,7 +439,7 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
       files[key] = value;
     }
     files[".stella/task.json"] = manifestFile;
-    return files;
+    return { ...files, ...media };
   };
   const starterPath = join(taskDir, "starter");
   const starter = existsSync(starterPath) ? collectFiles(starterPath) : {};

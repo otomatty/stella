@@ -3,7 +3,7 @@
  *
  * パネルには全問の進み具合、いま取り組む問題とその確認結果を出す。
  *
- * パネルはスクリプトを動かさない。リンクは、このファイルが組み立てる固定のコマンド
+ * 教材のスクリプトは動かさない。リンクは、このファイルが組み立てる固定のコマンド
  * (`GUIDE_COMMANDS`) だけで、引数 (課題フォルダー・ファイル) はコマンドの側で改めて検証する。
  */
 
@@ -33,8 +33,10 @@ import {
 import type { RunResult, TestCaseResult } from "@stella/shared/tasks/run-result";
 import type { OsName } from "@stella/shared/markdown/os-blocks";
 import { escapeHtml, markdownToHtml } from "./markdown-html.js";
+import { type ProblemFigure, statementParts } from "@stella/shared/tasks/problem-figures";
 import { checkProgressHtml, type TaskCheckView } from "./task-check-progress-view.js";
 import { listFiles, matchEditableFiles } from "./runner/files.js";
+import type { SqlPreview } from "./runner/parsers.js";
 import {
   PROBLEM_STATUS_LABELS,
   problemSource,
@@ -46,6 +48,7 @@ import {
   countTests,
   renderFailedTest,
   RUN_SUMMARY_CSS,
+  sqlPreviewHtml,
   shortStepLabel,
   stepChips,
   type StepSummary,
@@ -108,6 +111,8 @@ export interface TaskGuideInput {
   releaseError?: string;
   problemResults?: ProblemResults;
   problemRun?: RunResult;
+  sqlPreview?: SqlPreview;
+  problemImages?: ReadonlyMap<string, Buffer>;
   problemTestLines?: ReadonlyMap<TestCaseResult, number>;
   /** いまの問題のテストまたは checks.json の本文。手元のファイルだけで、サーバーには送らない。 */
   problemTestSource?: { problemId: string; source: string };
@@ -145,7 +150,7 @@ export function guideProblems(input: TaskGuideInput) {
   const all = (input.manifest.problems ?? []).map((problem, index) => ({ problem, index }));
   return all
     .filter(({ problem }) => !target || target.has(problem.id))
-    .map(({ problem: { id, title, folder, check, statement }, index }) => {
+    .map(({ problem: { id, title, folder, check, statement, figures }, index }) => {
       const local = states.get(id);
       const remote = server.get(id);
       const lock: "locked-video" | "locked-previous" | "waiting" | undefined =
@@ -161,6 +166,7 @@ export function guideProblems(input: TaskGuideInput) {
         title,
         check,
         statement,
+        figures,
         index,
         label: problemStepLabel(title, index),
         source: local?.source ?? problemSource(input.manifest, id),
@@ -258,9 +264,14 @@ export function problemCellGroups(
 }
 
 export function problemRefText(ref: TaskRefSummary) {
-  const kind = ref.lessonType === "slides" || ref.lessonType === "video" ? "動画" : "読み物";
+  const kind =
+    ref.lessonType === "problem"
+      ? "復習問題"
+      : ref.lessonType === "slides" || ref.lessonType === "video"
+        ? "動画"
+        : "読み物";
   return {
-    title: `${kind}『${ref.title}』`,
+    title: `${kind}『${ref.lessonType === "problem" && ref.stageTitle ? `${ref.stageTitle}　` : ""}${ref.title}』`,
     suffix: ref.accessible
       ? ref.completed
         ? " ✓"
@@ -285,6 +296,7 @@ function problemRefsHtml(refs?: readonly TaskRefSummary[]): string {
 function problemProgressHtml(
   items: readonly GuideProblem[],
   now: ReturnType<typeof problemNow>,
+  runner: TaskManifest["runner"],
 ): string {
   const { drills, advanced } = problemCellGroups(items, now);
   const group = (cells: typeof drills) =>
@@ -297,8 +309,26 @@ function problemProgressHtml(
           .join("")}</span>`
       : "";
   const submitted = items.filter(({ status }) => status === "submitted").length;
-  return `<div class="problem-progress" role="group" aria-label="${items.length} 問中 ${submitted} 問を提出済み">${group(drills)}${group(advanced)}</div>
-<p class="problem-count"><strong>提出 ${submitted} / ${items.length} 問</strong><span>ドリル ${drills.length} ・ 応用 ${advanced.length}</span></p>`;
+  const hasChecks =
+    runner === "db" &&
+    !advanced.length &&
+    drills.length > 2 &&
+    items.at(-2)?.title.startsWith("確認A　") &&
+    items.at(-1)?.title.startsWith("確認B　");
+  const cells = hasChecks
+    ? group(drills.slice(0, -2)) +
+      group(
+        drills.slice(-2).map((cell, i) => ({
+          ...cell,
+          label: `${cell.label} 確認${i === 0 ? "A" : "B"}`,
+        })),
+      )
+    : group(drills) + group(advanced);
+  const counts = hasChecks
+    ? `練習 ${drills.length - 2} 問 ・ 確認A・B`
+    : `ドリル ${drills.length} ・ 応用 ${advanced.length}`;
+  return `<div class="problem-progress" role="group" aria-label="${items.length} 問中 ${submitted} 問を提出済み">${cells}</div>
+<p class="problem-count"><strong>提出 ${submitted} / ${items.length} 問</strong><span>${counts}</span></p>`;
 }
 
 export type ProblemTestExample =
@@ -616,6 +646,17 @@ function problemChecks(input: TaskGuideInput, run?: RunResult): string {
   );
 }
 
+function problemFigureHtml(figure: ProblemFigure, images?: ReadonlyMap<string, Buffer>) {
+  const alt = escapeHtml(figure.alt);
+  const png = images?.get(figure.sha256);
+  if (!png)
+    return `<figure class="problem-figure"><figcaption>図の説明　${alt}</figcaption></figure>`;
+  return `<figure class="problem-figure">
+    <div class="figure-scroll"><img src="data:image/png;base64,${png.toString("base64")}" alt="${alt}"></div>
+    <figcaption><button type="button" class="figure-zoom" aria-pressed="false">図を拡大</button><span aria-hidden="true">${alt}</span></figcaption>
+  </figure>`;
+}
+
 function problemNowHtml(input: TaskGuideInput, now: ReturnType<typeof problemNow>): string {
   const { root } = input;
   const card = (style: string, title: string, body = "", action = "", secondary = "") =>
@@ -659,9 +700,19 @@ function problemNowHtml(input: TaskGuideInput, now: ReturnType<typeof problemNow
       link("stella.showTaskReadme", [root], "表示を更新する", "button"),
     );
   const { id, label, title, source, check, statement } = now.current;
-  const instructions = statement ? markdownToHtml(statement, { os: input.os }) : "";
+  const sqlFile = input.manifest.runner === "db" && source?.endsWith(".sql");
+  const instructions = statement
+    ? statementParts(statement, now.current.figures)
+        .map((part) =>
+          typeof part === "string"
+            ? markdownToHtml(part, { os: input.os })
+            : problemFigureHtml(part, input.problemImages),
+        )
+        .join("")
+    : "";
   const details =
     instructions +
+    (now.run ? sqlPreviewHtml(input.sqlPreview) : "") +
     (now.run ? styleChecksHtml(input.manifest, now.run) : "") +
     problemChecks(input, now.run);
   const submit = (text: string) => link("stella.submitTask", [root, id], text, "button");
@@ -716,10 +767,11 @@ function problemNowHtml(input: TaskGuideInput, now: ReturnType<typeof problemNow
     "edit",
     `${label} ${escapeHtml(title)}`,
     instructions +
-      (now.current.folder
+      (now.current.folder && !sqlFile
         ? `<p><code>${escapeHtml(now.current.folder)}/</code> の中で作業して保存したら、確認して提出します。${now.current.hasLocalSource ? ` ${file}` : ""}</p>`
         : `<p>左の ${file} に書いて保存したら、確認して提出します。</p>`),
     submit("確認して提出"),
+    sqlFile ? link("stella.runTask", [root, id], "実行して結果を見る") : "",
   );
 }
 
@@ -746,7 +798,7 @@ function buildProblemGuideHtml(input: TaskGuideInput): string {
     problemResults?.placement
       ? '<p class="placement-note">飛び級テストの問題です。対象の問題を確認して提出すると、Web の飛び級テストの画面に反映されます。</p>'
       : "",
-    problemProgressHtml(items, now),
+    problemProgressHtml(items, now, manifest.runner),
     checkProgressSlot(input.check),
     reviewingBanner,
     problemNowHtml(input, now),

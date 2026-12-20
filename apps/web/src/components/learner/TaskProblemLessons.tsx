@@ -19,6 +19,7 @@ import {
 } from "@/lib/task-overview";
 import { cn } from "@/lib/utils";
 import { LessonMarkdown } from "./MarkdownSlides";
+import { ProblemStatement } from "./ProblemStatement";
 import { OpenInVscodeButton } from "./OpenInVscodeButton";
 import { OwnProblemFiles } from "./TaskLessonHandoff";
 import { TaskReferences } from "./TaskReferences";
@@ -208,7 +209,13 @@ export function TaskProblemsOverview({
               </p>
               {action.problem.statement ? (
                 <div className="prose-lms">
-                  <LessonMarkdown>{action.problem.statement}</LessonMarkdown>
+                  <ProblemStatement
+                    taskId={task.id}
+                    problemId={action.problem.id}
+                    figures={action.problem.figures}
+                  >
+                    {action.problem.statement}
+                  </ProblemStatement>
                 </div>
               ) : null}
               <OpenInVscodeButton taskId={task.id} problemId={action.problem.id} />

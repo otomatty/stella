@@ -6,6 +6,7 @@ import { GUIDE_COMMANDS } from "./task-guide.js";
 import {
   buildTaskPanelHtml,
   buildTaskReadmeHtml,
+  closeSubmittedSqlResult,
   decideReadmeLayout,
   onTaskReadmeVisible,
   showTaskPanel,
@@ -687,6 +688,7 @@ describe("課題文のパネル", () => {
         })),
       },
       disposeMessages,
+      dispose: vi.fn(),
       reveal: vi.fn(),
       onDidDispose: vi.fn(),
       onDidChangeViewState: vi.fn(),
@@ -712,7 +714,144 @@ describe("課題文のパネル", () => {
     ).toBe(expected);
   });
 
-  it("幅を通知するスクリプトだけに nonce を付け、生の HTML は文字のまま出す", () => {
+  it("検証した PNG だけを問題文の段落の間に出し、図がないときも本文と操作を残す", () => {
+    const sha256 = "4020d9621b41bb13b0d09ed7de00dad95ca28235974d749980ba2f37aa00bd6b";
+    const png =
+      "iVBORw0KGgoAAAANSUhEUgAAAAQAAAACCAYAAAB/qH1jAAAAEklEQVR4AWP8DwQMSICJAQ0AAH3oBACtexrhAAAAAElFTkSuQmCC";
+    const statement = "注文を見る\n\n| amount |\n| --- |\n| 3000 |";
+    const figures = [
+      { offset: "注文を見る\n\n".length, alt: '図"><script>bad()</script>', sha256 },
+    ];
+    const task: TaskManifest = {
+      ...manifest,
+      runner: "db",
+      problems: [{ id: "q01", title: "金額", folder: true, statement, figures }],
+    };
+    const guide = {
+      root: "/w/task",
+      manifest: task,
+      problems: [
+        {
+          id: "q01",
+          title: "金額",
+          source: "src/q01/answer.sql",
+          folder: "src/q01",
+          onDisk: true as const,
+          status: "not-submitted" as const,
+        },
+      ],
+    };
+    const render = (problemImages?: Map<string, Buffer>) =>
+      buildTaskReadmeHtml({ title: task.title, guide: { ...guide, problemImages } });
+    const html = render(new Map([[sha256, Buffer.from(png, "base64")]]));
+    expect(html).toContain("img-src data:");
+    expect(html).toContain(`src="data:image/png;base64,${png}"`);
+    expect(html.indexOf("注文を見る")).toBeLessThan(html.indexOf("data:image/png"));
+    expect(html.indexOf("data:image/png")).toBeLessThan(html.indexOf("<th>amount</th>"));
+    expect(html).toContain("図を拡大");
+    expect(html).not.toContain("<script>bad()");
+    expect(html).toContain("&lt;script&gt;bad()");
+    expect(render()).not.toContain("<img ");
+    expect(render()).toContain("図の説明");
+    expect(render()).toContain("<td>3000</td>");
+    expect(render()).toContain("command:stella.runTask?");
+  });
+
+  it("SQLの単元末の確認A・Bを練習と区別し、問番号は変えない", () => {
+    const task: TaskManifest = {
+      ...manifest,
+      runner: "db",
+      problems: ["選ぶ", "並べる", "確認A　他の表", "確認B　別の依頼"].map((title, i) => ({
+        id: `q0${i + 1}`,
+        title,
+        folder: true,
+        statement: title,
+      })),
+    };
+    const html = buildTaskReadmeHtml({ title: "受注票", guide: { root: "/a", manifest: task } });
+    expect(html).toContain("練習 2 問 ・ 確認A・B");
+    expect(html).toContain('aria-label="問3 確認A ');
+    expect(html).toContain('aria-label="問4 確認B ');
+    expect(html).not.toContain("応用 0");
+  });
+
+  it("SQLの問題は提出前にも結果を確認でき、前の問題の表は表示しない", () => {
+    const sql: TaskManifest = {
+      ...manifest,
+      runner: "db",
+      problems: [
+        { id: "q01", folder: true, title: "金額", statement: "| amount |\n| --- |\n| 3000 |" },
+      ],
+    };
+    const guide = {
+      root: "/w/task",
+      manifest: sql,
+      problems: [
+        {
+          id: "q01",
+          title: "金額",
+          source: "src/q01/answer.sql",
+          folder: "src/q01",
+          onDisk: true as const,
+          status: "not-submitted" as const,
+        },
+      ],
+    };
+    const edit = buildTaskReadmeHtml({ title: sql.title, guide });
+    expect(edit).toContain('class="markdown-table"');
+    expect(edit).toContain("<th>amount</th>");
+    expect(edit).toContain("実行して結果を見る");
+    expect(edit).toContain("command:stella.runTask?");
+    const sqlPreview = { columns: ["order_id"], rows: [["101"]] };
+    const problemRun = result({ runner: "db", problemId: "q01" });
+    const preview = (id: string) =>
+      buildTaskReadmeHtml({
+        title: sql.title,
+        guide: { ...guide, problemRun: { ...problemRun, problemId: id }, sqlPreview },
+      });
+    expect(preview("q01")).toContain("例の表での検索結果（1行・1列）");
+    expect(preview("q02")).not.toContain("例の表での検索結果");
+    expect(
+      buildTaskPanelHtml({ kind: "result", manifest: sql, result: problemRun, sqlPreview }),
+    ).toContain("<td>101</td>");
+  });
+
+  it("提出したSQLの結果だけを閉じ、右の課題を前面に戻して左の編集を続ける", () => {
+    const editor = { viewColumn: vscode.ViewColumn.One } as vscode.TextEditor;
+    const editors = vi.spyOn(vscode.window, "visibleTextEditors", "get").mockReturnValue([editor]);
+    const guide = mockReadmePanel();
+    const output = mockReadmePanel();
+    const create = vi.mocked(vscode.window.createWebviewPanel);
+    create.mockReturnValueOnce(guide as never).mockReturnValueOnce(output as never);
+    try {
+      const sql: TaskManifest = { ...manifest, runner: "db" };
+      showTaskReadme({ title: "注文", root: "/a", guide: { root: "/a", manifest: sql } });
+      const checked = {
+        kind: "result" as const,
+        manifest: sql,
+        result: result({ runner: "db", problemId: "q01" }),
+        root: "/a",
+        sqlPreview: { columns: ["amount"], rows: [["3000"]] },
+      };
+      showTaskPanel(checked);
+      expect(output.webview.html).toContain("直して確認して提出");
+      closeSubmittedSqlResult("/b", "q01");
+      closeSubmittedSqlResult("/a", "q02");
+      expect(output.dispose).not.toHaveBeenCalled();
+      expect(guide.reveal).not.toHaveBeenCalled();
+      closeSubmittedSqlResult("/a", "q01");
+      expect(output.dispose).toHaveBeenCalledOnce();
+      expect(guide.reveal).toHaveBeenCalledWith(vscode.ViewColumn.Two, true);
+    } finally {
+      for (const panel of [guide, output]) {
+        for (const [listener] of panel.onDidDispose.mock.calls) listener();
+      }
+      create.mockClear();
+      editors.mockRestore();
+    }
+  });
+
+  it("課題パネルのスクリプトだけに nonce を付け、生の HTML は文字のまま出す", () => {
     const html = buildTaskReadmeHtml({
       title: "<課題>",
       guide: { root: "/w/task", manifest: { ...manifest, title: "<script>alert(1)</script>" } },

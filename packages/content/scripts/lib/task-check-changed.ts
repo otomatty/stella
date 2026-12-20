@@ -13,6 +13,7 @@ const toolFiles = [
   "packages/content/scripts/lib/task-check-cache.ts",
   "packages/content/scripts/lib/task-check-changed.ts",
   "packages/content/src/manifest.ts",
+  "packages/content/src/problem-statements.ts",
   "packages/content/src/task-",
   "packages/content/scripts/check-tasks.ts",
   "bun.lock",

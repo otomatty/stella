@@ -73,6 +73,23 @@ describe("taskCheckCacheKey", () => {
     );
   });
 
+  it("問題文に挿入した図の変更だけなら実行を省ける。テスト用の画像は鍵に入れる", () => {
+    const task = seed();
+    const before = taskCheckCacheKey(taskCheckCacheInput(task, "tool"));
+    const sha256 = "a".repeat(64);
+    task.bundle.manifest = {
+      ...task.bundle.manifest,
+      problems: task.bundle.manifest.problems.map((item) => ({
+        ...item,
+        figures: [{ sha256, offset: 0, alt: "注文が2件" }],
+      })),
+    };
+    task.bundle.files = { ...task.bundle.files, [`problem-media/${sha256}.png`]: "YQ==" };
+    expect(taskCheckCacheKey(taskCheckCacheInput(task, "tool"))).toBe(before);
+    task.bundle.files["tests/table.png"] = "YQ==";
+    expect(taskCheckCacheKey(taskCheckCacheInput(task, "tool"))).not.toBe(before);
+  });
+
   it("contentHash と .stella/task.json のバイト列は鍵に入れない", () => {
     const task = seed();
     const key = taskCheckCacheKey(taskCheckCacheInput(task, "tool"));

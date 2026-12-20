@@ -74,13 +74,14 @@ afterAll(() => {
 
 let baseManifest: Promise<Manifest> | undefined;
 const sqlCache = new Map<string, string>();
-const statementsCache = new Map<string, readonly string[]>();
+// 各ケースは画像を含む全教材の別の版を作る。分割済みの各文も元のSQLを参照するので
+// 比較に使う直近の版だけを保持し、終了したケースの教材を解放できるようにする。
+let lastSplit: { sql: string; statements: readonly string[] } | undefined;
 
 function splitSql(sql: string): readonly string[] {
-  const cached = statementsCache.get(sql);
-  if (cached) return cached;
+  if (lastSplit?.sql === sql) return lastSplit.statements;
   const statements = splitSqlStatements(sql);
-  statementsCache.set(sql, statements);
+  lastSplit = { sql, statements };
   return statements;
 }
 
@@ -123,6 +124,10 @@ async function exportSql(
     fixture.manifest = undefined;
   }
   const sql = logs.join("\n");
+  if (sqlCache.size >= 2) {
+    const oldest = sqlCache.keys().next();
+    if (!oldest.done) sqlCache.delete(oldest.value);
+  }
   sqlCache.set(key, sql);
   return sql;
 }

@@ -1,4 +1,10 @@
 import type { StyleReviewStatus } from "./problems.js";
+import {
+  FIGURE_FOLDER,
+  isProblemFigurePath,
+  type ProblemFigure,
+  problemFigurePath,
+} from "./problem-figures.js";
 import type {
   ProblemResultSource,
   ProblemStepState,
@@ -38,6 +44,7 @@ export interface TaskProblemItem {
   label: string;
   source?: string;
   statement?: string;
+  figures?: ProblemFigure[];
   resultSource?: ProblemResultSource;
   firstPassedAt?: string | null;
   styleStatus?: StyleReviewStatus;
@@ -137,11 +144,18 @@ export function parsePublicTaskBundle(raw: unknown): TaskBundle {
     !/^[a-f0-9]{64}$/.test(raw.contentHash)
   )
     throw new Error("課題の配布データが不正です");
-  return {
-    manifest: manifest.manifest,
-    contentHash: raw.contentHash,
-    files: readPublicTaskFiles(raw.files),
-  };
+  const files = readPublicTaskFiles(raw.files);
+  const expected = new Set(
+    manifest.manifest.problems.flatMap(
+      ({ figures }) => figures?.map(({ sha256 }) => problemFigurePath(sha256)) ?? [],
+    ),
+  );
+  for (const path of Object.keys(files)) {
+    if (isProblemFigurePath(path) && !expected.delete(path))
+      throw new Error(`問題文にない図です: ${path}`);
+  }
+  if (expected.size) throw new Error("問題文の図が配布に含まれていません");
+  return { manifest: manifest.manifest, contentHash: raw.contentHash, files };
 }
 
 /** 過去の配布記録の照合でも、公開ファイルの境界は同じ。 */
@@ -152,6 +166,7 @@ export function readPublicTaskFiles(raw: unknown): Record<string, string> {
   for (const [path, value] of Object.entries(files)) {
     if (
       !isSafeRelativePattern(path) ||
+      (path.split("/")[0].toLowerCase() === FIGURE_FOLDER && !isProblemFigurePath(path)) ||
       /[*?{}[\]]/.test(path) ||
       path.split("/").some((s) => ["private", "solution", "variants"].includes(s)) ||
       ["hints.md", "explanation.md", "review.md"].includes(path) ||
