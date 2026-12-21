@@ -29,12 +29,12 @@ const GATEWAY_ENV = {
   ANTHROPIC_API_KEY: "sk-test",
   CLOUDFLARE_ACCOUNT_ID: "0a0dd103e779842ba2c67cbde20574a0",
   AI_GATEWAY_ID: "stella-ai",
-  ANTHROPIC_MODEL: "claude-sonnet-4-6",
+  ANTHROPIC_MODEL: "claude-sonnet-5-6",
 } as const;
 
 const DIRECT_ENV = {
   ANTHROPIC_API_KEY: "sk-test",
-  ANTHROPIC_MODEL: "claude-sonnet-4-6",
+  ANTHROPIC_MODEL: "claude-sonnet-5-6",
 } as const;
 
 describe("completeMessage Anthropic client config", () => {

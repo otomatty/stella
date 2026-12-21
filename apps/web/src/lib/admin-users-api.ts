@@ -5,7 +5,6 @@
  */
 
 import type { UserStatus } from "@stella/shared/admin/user-status";
-import type { MentorMemoView } from "@stella/shared/mentoring/weekly-memo";
 import type { StudyActivityDay } from "@stella/shared/study/activity";
 import type { TaskStatus } from "@stella/shared/tasks/catalog";
 import type { SkillProfileMine } from "./skill-map-api";
@@ -118,7 +117,6 @@ export interface AdminUserDetailData {
     local_failure_streak: number;
   }[];
   concerns: { signal: string; title: string; body: string; created_at: string }[];
-  mentor_memo: MentorMemoView | null;
   status: UserStatus;
 }
 

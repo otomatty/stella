@@ -8,19 +8,10 @@ export interface Env {
   ANTHROPIC_API_KEY: string;
   ANTHROPIC_MODEL?: string;
   OPENAI_API_KEY?: string;
-  /** 提出の一次レビューの接続先。未設定は anthropic。 */
+  /** 提出コードの書き方を確認する接続先。未設定は anthropic。 */
   AI_REVIEW_PROVIDER?: string;
-  /**
-   * 提出の AI 一次レビューだけに使うモデル。OpenAI では必須、Anthropic では
-   * 未設定なら ANTHROPIC_MODEL。構造化出力に対応したモデルを選ぶ。人の判定との一致率
-   * (`scripts/ai-review-eval.ts`) を見て切り替える。
-   */
+  /** 構造化出力に対応するモデル。Anthropic は未指定なら ANTHROPIC_MODEL、OpenAI は必須。 */
   AI_REVIEW_MODEL?: string;
-  /**
-   * 週次の育成メモ (#38) だけに使うモデル (未設定なら ANTHROPIC_MODEL)。構造化出力
-   * (`output_config.format`) に対応したモデルを選ぶ。API キーが無ければ機械的な要約になる。
-   */
-  MENTOR_MEMO_MODEL?: string;
   /** Cloudflare AI Gateway ID (例: stella-ai)。未設定なら Anthropic 直叩き。 */
   AI_GATEWAY_ID?: string;
   /**

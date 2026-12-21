@@ -17,7 +17,7 @@ import type { Env } from "../env.js";
 import { resolveAnthropicClientConfig } from "./ai-gateway.js";
 import { MissingApiKeyError } from "./anthropic.js";
 
-const DEFAULT_MODEL = "claude-sonnet-4-6";
+const DEFAULT_MODEL = "claude-sonnet-5-6";
 const MAX_TOKENS = 2048;
 /** Cloudflare Workers CPU 制限に合わせて chat ストリームより短めに設定 */
 const REQUEST_TIMEOUT_MS = 25_000;

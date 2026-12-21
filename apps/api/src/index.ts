@@ -28,8 +28,6 @@ import { onboardingRoute } from "./routes/onboarding.js";
 import { notifyStumbles } from "./lib/stumble-alerts.js";
 import { notifyGroupReactionDigests } from "./lib/group-reaction-digest.js";
 import { runGroupWeeklyGoals } from "./lib/group-weekly-goals.js";
-import { runMentorMemoCron } from "./lib/mentor-memo.js";
-import { mentorMemosRoute } from "./routes/mentor-memos.js";
 import { notificationsRoute } from "./routes/notifications.js";
 import { publicContentRoute } from "./routes/public-content.js";
 import { quizRoute } from "./routes/quiz.js";
@@ -93,7 +91,6 @@ app.route("/", stageOffersRoute);
 app.route("/", variantReviewsRoute);
 app.route("/", meRoute);
 app.route("/", onboardingRoute);
-app.route("/", mentorMemosRoute);
 app.route("/", enrollmentsRoute);
 app.route("/", enrollmentPresetsRoute);
 app.route("/", skillMapRoute);
@@ -152,12 +149,6 @@ export default {
     ctx.waitUntil(
       runGroupWeeklyGoals(getDb(env)).catch((e) => {
         console.error("[cron] group weekly goals failed", e);
-      }),
-    );
-    // 週次の育成メモ。前の週のぶんを積み、数件ずつ書く (受講者が待たないので急がない)。
-    ctx.waitUntil(
-      runMentorMemoCron(env, getDb(env)).catch((e) => {
-        console.error("[cron] mentor memo failed", e);
       }),
     );
   },
