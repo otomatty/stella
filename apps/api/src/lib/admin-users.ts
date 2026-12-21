@@ -7,14 +7,13 @@ import {
   studyDateStartMs,
   toStudyDate,
 } from "@stella/shared/study/activity";
-import { and, asc, desc, eq, isNull, max, sql } from "drizzle-orm";
+import { and, asc, eq, isNull, max, sql } from "drizzle-orm";
 import type { Db } from "../db/client.js";
 import {
   authSessions,
   authVscodeLinks,
   groupMembers,
   groups,
-  mentorMemos,
   profiles,
   sections,
   taskLocalRuns,
@@ -28,7 +27,6 @@ import {
   loadCompletedProblemSteps,
   loadPassedOverviewLessons,
 } from "./lesson-progress-write.js";
-import { mentorMemoView } from "./mentor-memo.js";
 import { loadPendingHumanReviewsByUser } from "./review-desk.js";
 import { loadSkillProfileCountsByUser } from "./skill-map-data.js";
 import {
@@ -404,7 +402,7 @@ async function loadCurrentStageTasks(db: Db, userId: string, stageId: string) {
 }
 
 export async function loadAdminUserDetail(db: Db, user: Profile, now = new Date()) {
-  const [[summary], memberships, [vscode], [login], [memo]] = await Promise.all([
+  const [[summary], memberships, [vscode], [login]] = await Promise.all([
     loadUserSummaries(db, [user], now),
     db
       .select({ id: groups.id, name: groups.name })
@@ -420,12 +418,6 @@ export async function loadAdminUserDetail(db: Db, user: Profile, now = new Date(
       .select({ date: max(authSessions.createdAt) })
       .from(authSessions)
       .where(eq(authSessions.userId, user.id)),
-    db
-      .select()
-      .from(mentorMemos)
-      .where(eq(mentorMemos.learnerId, user.id))
-      .orderBy(desc(mentorMemos.weekStart))
-      .limit(1),
   ]);
   if (!summary) throw new Error("Missing user summary");
   const currentStageId = summary.card.current_stage?.stage_id ?? null;
@@ -451,7 +443,6 @@ export async function loadAdminUserDetail(db: Db, user: Profile, now = new Date(
     current_stage_tasks:
       currentStageId === null ? [] : await loadCurrentStageTasks(db, user.id, currentStageId),
     concerns: summary.concerns,
-    mentor_memo: memo ? mentorMemoView(memo, user.displayName) : null,
     status: summary.card.status,
   };
 }

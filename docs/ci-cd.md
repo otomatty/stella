@@ -192,7 +192,7 @@ Settings → Secrets and variables → Actions で設定する。
 `github.optionalSecrets` だけは省略できる。値や API キーはこのファイルに書かない。
 
 `CLOUDFLARE_ACCOUNT_ID` は正本の `accountId` と同じアカウントにする。
-`CLOUDFLARE_API_TOKEN` には Workers Scripts Edit / D1 Edit / Account 読み取り / Workers R2 Storage Edit / Workers KV Storage Edit が必要。KV は `OAUTH_KV`（`stella-oauth`）を API の Worker にバインドするため。
+`CLOUDFLARE_API_TOKEN` には Workers Scripts Edit / D1 Edit / Account 読み取り / Workers R2 Storage Edit が必要。
 `VITE_SERVER_URL` は受講者用の Web のオリジン (`https://stella.saedgewell.workers.dev`) で、正本の `healthOrigin` と揃える。
 Web の Worker (`apps/web/worker`) が `/api/*` を API へ中継するので、画面と API は同じオリジンになる (ログインの Cookie のため)。旧ホストの Worker `stella-web` は 2026-12 に退役した。
 教材の配信 URL は `VITE_MATERIALS_BASE_URL` に入れる。
@@ -201,7 +201,7 @@ Web と VS Code 拡張のリリースワークフローも、スクリーンシ�
 `BETTER_AUTH_SECRET` (ログインの署名鍵。`openssl rand -base64 32` で作る。変えると全員のセッションが切れる) と
 `ANTHROPIC_API_KEY` は deploy が `stella-api` Worker の Secret に同期する。
 Google のクライアント (`GOOGLE_CLIENT_ID` は `wrangler.toml`、`GOOGLE_CLIENT_SECRET` は `stella-api` の Secret) は GitHub に置かない。
-`ANTHROPIC_API_KEY` は提出の書き方の AI レビューや育成メモにも使うため、未登録・空白はリモート処理前に失敗する。
+`ANTHROPIC_API_KEY` は提出コードの書き方の確認（`claude-sonnet-5-6`）とリリース要約に使うため、未登録・空白はリモート処理前に失敗する。
 `OPENAI_API_KEY` は任意の Repository secret として同期する。AI レビューに `AI_REVIEW_PROVIDER = "openai"` を選んだ場合は `AI_REVIEW_MODEL` とこのキーもリモート処理前に検査する。設定は `apps/api/wrangler.toml`、切り替えは [AI レビューのプロバイダー](ai-review-providers.md) を参照。
 `GOOGLE_CHAT_WEBHOOK_URL` はリリース通知用の任意の Repository secret。未設定なら Google Chat への投稿を省略する。
 `release-announce.yml` が読む。`apps/api/deployment.json` は `deploy.yml` が読む設定だけを管理するため、この Secret は掲載対象外。

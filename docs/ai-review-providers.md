@@ -30,22 +30,13 @@ API 固有のフィールドはアダプターが付ける。共通の入力は�
 
 モデルは少数の提出で評価してから指定する。OpenAI の既定モデルは置かず、設定の省略で意図しないモデルを使わない。未知の接続先・モデル未指定・必要な鍵の欠落は「判定できない」とする。別の接続先への自動切り替えは行わない。
 
-ローカルの設定先は `apps/api/.dev.vars`（例は `.dev.vars.example`）。本番は次の順で設定する。
+### 現在の設定
 
-1. クレジットの付与先の OpenAI API 組織でプロジェクトキーを作り、GitHub の Repository secret `OPENAI_API_KEY` に登録する。キーを Git やチャットへ貼り付けない。
-2. `apps/api/wrangler.toml` の `[vars]` に `AI_REVIEW_PROVIDER = "openai"` と、評価した `AI_REVIEW_MODEL` を書く。
-3. `main` へ push する。GitHub Actions が選んだ接続先の設定と鍵をリモート処理前に検査し、キーを Worker Secret に同期してからデプロイする。`/api/healthz` の `aiReviewConfigured` も選択した接続先で確かめる。
+`apps/api/wrangler.toml` では `AI_REVIEW_PROVIDER = "anthropic"`、`AI_REVIEW_MODEL = "claude-sonnet-5-6"` を指定し、Cloudflare AI Gateway を経由する。ローカルの設定先は `apps/api/.dev.vars`（例は `.dev.vars.example`）。モデルの指定がない場合も、Anthropic の既定値は `claude-sonnet-5-6`。
 
-`OPENAI_API_KEY` は OpenAI を選んだ場合に必要で、既存の Anthropic 設定のデプロイでは任意。`ANTHROPIC_API_KEY` は育成メモなどにも使うため、デプロイの必須キーとして残す。AI レビュー以外の接続先はこの設定では変わらない。
-
-### 本番の設定とキーの更新
-
-2026-11-03 の切り替え設定は `openai` / `gpt-6.1-sol`。Saedgewell 組織の STELLA プロジェクトで、Responses API の Write 権限に限定した `stella-ai-review` キーを使う。現在のキーは **2026-12-03 に期限切れ**になるため、それまでに更新する。
-
-1. API Platform の STELLA プロジェクトで、同じ権限の新しいキーを発行する。
-2. GitHub `otomatty/stella` の Settings → Secrets and variables → Actions で `OPENAI_API_KEY` を更新する。CLI なら `gh secret set OPENAI_API_KEY --repo otomatty/stella` を使い、対話入力する。キーをコマンドの引数に書かない。
-3. `main` の最新の成功した Deploy ワークフローを再実行する。Secret の更新だけでは稼働中の Worker へ反映されない。
-4. デプロイと接続を確認してから、旧キーを失効させる。
+- `ANTHROPIC_API_KEY` は GitHub の Repository secret に登録する。デプロイ前の検査と Worker Secret への同期は GitHub Actions が行う。Web と VS Code 拡張のリリース要約にもこのキーを使う。
+- OpenAI に切り替える場合は `AI_REVIEW_PROVIDER` を `openai` に変更し、`AI_REVIEW_MODEL` に対応モデル、`OPENAI_API_KEY` にプロジェクトキーを設定する。Anthropic を使う構成では OpenAI のキーは不要。
+- キーを更新した場合はデプロイで同期する。`/api/healthz` の `aiReviewConfigured` はキーや接続先の設定を確認する。モデルの利用可否は書き方の条件から外れた提出の結果と `ai_reviews` の `provider`、`model`、`failure` で確認する。
 
 ## クレジットと失敗時の扱い
 

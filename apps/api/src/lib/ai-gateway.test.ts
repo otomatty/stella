@@ -72,7 +72,7 @@ async function sentHeaders(env: Parameters<typeof resolveAnthropicClientConfig>[
           id: "msg_test",
           type: "message",
           role: "assistant",
-          model: "claude-sonnet-4-6",
+          model: "claude-sonnet-5-6",
           content: [{ type: "text", text: "ok" }],
           stop_reason: "end_turn",
           stop_sequence: null,
@@ -83,7 +83,7 @@ async function sentHeaders(env: Parameters<typeof resolveAnthropicClientConfig>[
     },
   });
   await client.messages.create({
-    model: "claude-sonnet-4-6",
+    model: "claude-sonnet-5-6",
     max_tokens: 16,
     messages: [{ role: "user", content: "hi" }],
   });

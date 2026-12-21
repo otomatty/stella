@@ -29,7 +29,6 @@ import {
   sql,
 } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
-import type { StumbleSignal } from "@stella/shared/mentoring/weekly-memo";
 import {
   aiConfirmedVerdict,
   ROUTE_REASON_LABELS,
@@ -123,12 +122,14 @@ export function weekdaysBetween(from: string, to: string, limit = 31): number {
  * 通知 ID の種類の部分。手元の失敗だけは種類の名前 (`local-failures`) と違う `local` のまま
  * (導入時の ID。変えると送った通知を引けなくなり、同じ日に 2 通目を送ってしまう)。
  */
-const SIGNAL_ID_SEGMENT: Record<StumbleSignal, string> = {
+const SIGNAL_ID_SEGMENT = {
   "local-failures": "local",
   idle: "idle",
   "assessment-b": "assessment-b",
   "review-escalations": "review-escalations",
 };
+
+type StumbleSignal = keyof typeof SIGNAL_ID_SEGMENT;
 
 /** 管理者ごとに届く通知から、受講者とシグナルごとに最新の 1 件を採る。 */
 export async function loadRecentStumbleConcerns(db: Db, userIds: readonly string[], now: Date) {
@@ -160,29 +161,14 @@ export async function loadRecentStumbleConcerns(db: Db, userIds: readonly string
   }));
 }
 
-/**
- * 受講者 1 人・種類 1 つのつまずきの通知 ID の接頭辞 (`stumble:<種類>:<受講者>:`)。
- * 育成メモの材料もこの接頭辞で引く (作る側と読む側で文字列を書き写さない)。
- */
-export const stumbleIdPrefix = (signal: StumbleSignal, learnerId: string) =>
+const stumbleIdPrefix = (signal: StumbleSignal, learnerId: string) =>
   `stumble:${SIGNAL_ID_SEGMENT[signal]}:${learnerId}:`;
 
 const stumbleId = (signal: StumbleSignal, learnerId: string, recipientId: string, key: string) =>
   `${stumbleIdPrefix(signal, learnerId)}${recipientId}:${key}`;
 
-/**
- * 通知 ID から宛先を除いた出来事の鍵。宛先が複数でも、同じ出来事は 1 回だけ数える。
- * 形は `stumble:<種類>:<受講者>:<宛先>:<鍵>`。
- */
-export function stumbleEventKey(id: string, signal: StumbleSignal, learnerId: string): string {
-  const prefix = stumbleIdPrefix(signal, learnerId);
-  const rest = id.startsWith(prefix) ? id.slice(prefix.length) : id;
-  const split = rest.indexOf(":");
-  return split === -1 ? rest : rest.slice(split + 1);
-}
-
 /** 受講者 1 人・種類 1 つのつまずきの通知を、主キーの範囲で引く条件 (接頭辞の次の文字の手前まで)。 */
-export function stumbleIdRange(signal: StumbleSignal, learnerId: string) {
+function stumbleIdRange(signal: StumbleSignal, learnerId: string) {
   const prefix = stumbleIdPrefix(signal, learnerId);
   return and(gte(notifications.id, prefix), lt(notifications.id, `${prefix.slice(0, -1)};`));
 }

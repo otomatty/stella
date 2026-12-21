@@ -45,7 +45,7 @@ stella/
 - **Radix UI** プリミティブ
 - **Bun** (パッケージマネージャ / Workspaces)
 - **VS Code 拡張** (`saedgewell.stella-lms` / `apps/vscode`) — 課題の手元での確認と提出
-- **AI**: Anthropic Claude（提出の書き方の AI レビュー・育成メモ）
+- **AI**: Anthropic Claude（提出コードの書き方の確認）
 
 ## セットアップ（実データ開発・既定）
 
@@ -66,7 +66,7 @@ cp apps/api/.dev.vars.example apps/api/.dev.vars
 | `apps/api/.dev.vars` | `AUTH_JWT_SECRET` | 任意の長いランダム文字列（example のままでも可） |
 | `apps/api/.dev.vars` | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google Cloud Console の OAuth クライアント |
 
-任意: `ANTHROPIC_API_KEY`（提出の書き方の AI レビュー・育成メモ）、`VITE_MATERIALS_BASE_URL`（R2 教材）。
+任意: `ANTHROPIC_API_KEY`（提出コードの書き方の確認）、`VITE_MATERIALS_BASE_URL`（R2 教材）。
 
 ### DB 初期化
 
@@ -389,10 +389,11 @@ CMS の `assignment` 型レッスンからのコード提出は、管理者の�
 - 出力は **CSV のみ** です (Issue #75 の受け入れ基準に合わせたスコープ。 Excel 形式は未対応)。
 - デモ専用 (`VITE_SERVER_URL` 未設定) では実データが無いため、 デモ行は出さず案内のみ表示します。
 
-### Anthropic（任意）
+### 提出コードの書き方の確認
 
-提出の書き方の AI レビュー・育成メモに Anthropic を使う場合は、`apps/api/.dev.vars` に `ANTHROPIC_API_KEY` を設定します。提出レビューの接続先とモデルは `AI_REVIEW_PROVIDER` と `AI_REVIEW_MODEL` で選びます。
-本番は Cloudflare Workers の Secret (`wrangler secret put ANTHROPIC_API_KEY`) で管理する。
+テストを通過し、問題の書き方の条件に合わない提出を Anthropic の `claude-sonnet-5-6` で確認します。
+ローカルで利用するときは `apps/api/.dev.vars` に `ANTHROPIC_API_KEY` を設定します。キーがない場合は「AI の確認なし」で完了します。
+本番では GitHub Actions がキーを Worker Secret に同期します。接続先とモデルの設定は [AI レビューのプロバイダー](docs/ai-review-providers.md) を参照してください。
 
 ## デザイントークン
 

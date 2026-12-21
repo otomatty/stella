@@ -422,10 +422,6 @@ describe("ユーザー管理", () => {
                     '{"learner_id":"taken","signal":"local-failures"}', ${now - 1}),
                  ('stumble-expired', 'admin', 'ses', 'learner_stumble', '期間外', '期間外',
                     '{"learner_id":"taken","signal":"idle"}', ${now - 14 * 86_400_000 - 1});
-        insert into mentor_memos
-          (id, tenant_id, learner_id, week_start, state, summary, next_attempt_at, created_at)
-          values ('memo1', 'ses', 'taken', '2026-11-09', 'ready', '前の週', 1, 1),
-                 ('memo2', 'ses', 'taken', '2026-11-16', 'ready', '最新のメモ', 2, 2);
       `);
 
       const list = await fetchAdmin(overview);
@@ -498,9 +494,9 @@ describe("ユーザー管理", () => {
             created_at: new Date(now - 1).toISOString(),
           },
         ],
-        mentor_memo: { id: "memo2", weekStart: "2026-11-16", summary: "最新のメモ" },
         status: { kind: "stumble" },
       });
+      expect(response).not.toHaveProperty("mentor_memo");
       expect(JSON.stringify(response)).not.toMatch(/SECRET_CODE|private-token|private-code/);
 
       db.sqlite.exec("update stages set format = 2, status = 'published' where id = 'focus'");

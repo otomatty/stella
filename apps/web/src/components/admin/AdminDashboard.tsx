@@ -3,7 +3,7 @@
  *
  * KPI カード / 受講推移 / ステージ別完了率 / つまずき分析 / 受講状況サマリを、
  * enrollment + lesson_progress + quiz_attempts + certificates から集計した実データで
- * 表示する (GET /api/analytics/tenant)。その下に週次の育成メモ (#38、GET /api/mentor-memos) を置く。
+ * 表示する (GET /api/analytics/tenant)。
  *
  * バックエンド (Neon) 未接続時 (dev fixtures フロー): DB が無いため、 従来の固定サンプルを表示する。
  */
@@ -35,7 +35,6 @@ import {
 } from "@/components/ui/table";
 import type { AnalyticsStumble, AnalyticsTrendPoint, Analytics } from "@stella/shared/cms/types";
 import { useAnalytics } from "@/hooks/useAnalytics";
-import { WeeklyMemoPanel } from "@/components/instructor/WeeklyMemoPanel";
 import { ENROLLMENT_TREND, COMPLETION_BY_STAGE, STUMBLES } from "@/demo/fixtures";
 
 interface Props {
@@ -74,11 +73,6 @@ function DashboardLive() {
       ) : (
         <LiveContent analytics={analytics} />
       )}
-
-      {/* 週次の育成メモ (#38)。staff には受講者全員のメモが出る。 */}
-      <div className="mt-6">
-        <WeeklyMemoPanel />
-      </div>
     </>
   );
 }

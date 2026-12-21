@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Notice } from "@/components/common/Notice";
 import { TaskSupportPanel } from "@/components/instructor/TaskSupportPanel";
-import { MemoMessage } from "@/components/instructor/MemoMessage";
 import { FirstStepsCard } from "@/components/learner/FirstStepsCard";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -119,9 +118,6 @@ export function UserDetailContent({
 }) {
   const { profile, concerns } = data;
   const firstSteps = useFirstSteps(profile.id, !profile.disabled);
-  const [messageOpen, setMessageOpen] = useState(false);
-  const [updatedMemo, setUpdatedMemo] = useState<AdminUserDetailData["mentor_memo"]>(null);
-  const memo = updatedMemo?.id === data.mentor_memo?.id ? updatedMemo : data.mentor_memo;
   const stage = data.stages.find((entry) => entry.stage_id === data.current_stage) ?? null;
   return (
     <div className="space-y-4">
@@ -139,50 +135,36 @@ export function UserDetailContent({
         </ol>
       </nav>
       <Card className="p-4 sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex min-w-0 items-start gap-3">
-            <ProfileAvatar profile={profile} size="lg" />
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="break-words text-xl font-semibold">{profile.display_name}</h1>
-                {profile.id === currentUserId && (
-                  <span className="text-xs text-ink-3">(あなた)</span>
-                )}
-                <RoleBadge role={profile.role} />
-                <UserStatusBadge status={data.status} />
-                {profile.disabled && <Badge variant="danger">無効</Badge>}
-              </div>
-              <dl className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-3">
-                <div>
-                  <dt className="sr-only">メール</dt>
-                  <dd className="break-all">{profile.email ?? "—"}</dd>
-                </div>
-                <div>
-                  <dt className="sr-only">グループ</dt>
-                  <dd className="break-words">
-                    {profile.groups.map(({ name }) => name).join("、") || "グループなし"}
-                  </dd>
-                </div>
-                <div className="flex gap-1">
-                  <dt>登録日</dt>
-                  <dd>{formatUserDate(profile.created_at)}</dd>
-                </div>
-                <div className="flex gap-1">
-                  <dt>最終ログイン</dt>
-                  <dd>{formatUserDate(profile.last_login_at)}</dd>
-                </div>
-              </dl>
+        <div className="flex min-w-0 items-start gap-3">
+          <ProfileAvatar profile={profile} size="lg" />
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="break-words text-xl font-semibold">{profile.display_name}</h1>
+              {profile.id === currentUserId && <span className="text-xs text-ink-3">(あなた)</span>}
+              <RoleBadge role={profile.role} />
+              <UserStatusBadge status={data.status} />
+              {profile.disabled && <Badge variant="danger">無効</Badge>}
             </div>
-          </div>
-          <div className={messageOpen ? "ml-auto w-full max-w-lg space-y-2" : "ml-auto"}>
-            <MemoMessage
-              key={memo?.id}
-              memo={memo}
-              label="ひとこと声をかける"
-              open={messageOpen}
-              onOpenChange={setMessageOpen}
-              onSent={setUpdatedMemo}
-            />
+            <dl className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-3">
+              <div>
+                <dt className="sr-only">メール</dt>
+                <dd className="break-all">{profile.email ?? "—"}</dd>
+              </div>
+              <div>
+                <dt className="sr-only">グループ</dt>
+                <dd className="break-words">
+                  {profile.groups.map(({ name }) => name).join("、") || "グループなし"}
+                </dd>
+              </div>
+              <div className="flex gap-1">
+                <dt>登録日</dt>
+                <dd>{formatUserDate(profile.created_at)}</dd>
+              </div>
+              <div className="flex gap-1">
+                <dt>最終ログイン</dt>
+                <dd>{formatUserDate(profile.last_login_at)}</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </Card>
@@ -211,35 +193,6 @@ export function UserDetailContent({
           <UserStageList stages={data.stages} currentStageId={data.current_stage} />
           <DetailSection title="確認・相談の記録">
             <TaskSupportPanel userId={profile.id} />
-          </DetailSection>
-          <DetailSection title="週次の育成メモ">
-            {memo ? (
-              <div className="space-y-2 break-words text-sm">
-                <p className="text-xs text-ink-3">
-                  {formatUserDate(memo.weekStart)}〜{formatUserDate(memo.weekEnd)}
-                </p>
-                {memo.state === "ready" ? (
-                  <>
-                    {memo.summary && <p className="whitespace-pre-wrap">{memo.summary}</p>}
-                    {memo.observations.length > 0 && (
-                      <ul className="list-disc space-y-1 pl-5">
-                        {memo.observations.map((observation, index) => (
-                          // biome-ignore lint/suspicious/noArrayIndexKey: 同じ文を含み得る保存済みのメモの順序
-                          <li key={index}>{observation}</li>
-                        ))}
-                      </ul>
-                    )}
-                    {memo.actionReason && <p className="text-xs text-ink-3">{memo.actionReason}</p>}
-                  </>
-                ) : memo.state === "failed" ? (
-                  <Notice role="alert">この週のメモを作れませんでした</Notice>
-                ) : (
-                  <p className="text-ink-3">メモを作成しています</p>
-                )}
-              </div>
-            ) : (
-              <p className="text-sm text-ink-3">育成メモはまだありません</p>
-            )}
           </DetailSection>
           <DetailSection title="アカウント">
             <UserAccount
@@ -273,28 +226,25 @@ function UserAdminDetailSkeleton() {
         ユーザーの詳細を読み込んでいます
       </span>
       <Card className="p-4 sm:p-5" aria-hidden="true">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex min-w-0 items-start gap-3">
-            <Skeleton aria-hidden="true" className="size-10 shrink-0 rounded-full" />
-            <div className="min-w-0">
-              <div aria-hidden="true" className="flex min-h-7 flex-wrap items-center gap-2">
-                <Skeleton className="h-5 w-32 max-w-full" />
-                <Skeleton className="h-5 w-14 rounded-full" />
-                <Skeleton className="h-5 w-16 rounded-full" />
+        <div className="flex min-w-0 items-start gap-3">
+          <Skeleton aria-hidden="true" className="size-10 shrink-0 rounded-full" />
+          <div className="min-w-0">
+            <div aria-hidden="true" className="flex min-h-7 flex-wrap items-center gap-2">
+              <Skeleton className="h-5 w-32 max-w-full" />
+              <Skeleton className="h-5 w-14 rounded-full" />
+              <Skeleton className="h-5 w-16 rounded-full" />
+            </div>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-3">
+              <Skeleton aria-hidden="true" className="h-3 w-36 max-w-full" />
+              <Skeleton aria-hidden="true" className="h-3 w-20" />
+              <div className="flex items-center gap-1">
+                登録日 <Skeleton aria-hidden="true" className="h-3 w-16" />
               </div>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-3">
-                <Skeleton aria-hidden="true" className="h-3 w-36 max-w-full" />
-                <Skeleton aria-hidden="true" className="h-3 w-20" />
-                <div className="flex items-center gap-1">
-                  登録日 <Skeleton aria-hidden="true" className="h-3 w-16" />
-                </div>
-                <div className="flex items-center gap-1">
-                  最終ログイン <Skeleton aria-hidden="true" className="h-3 w-16" />
-                </div>
+              <div className="flex items-center gap-1">
+                最終ログイン <Skeleton aria-hidden="true" className="h-3 w-16" />
               </div>
             </div>
           </div>
-          <Skeleton aria-hidden="true" className="ml-auto h-7 w-32 rounded-full" />
         </div>
       </Card>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-hidden="true">
@@ -413,7 +363,7 @@ function UserAdminDetailSkeleton() {
               </tfoot>
             </table>
           </DetailSection>
-          {["ステージ", "確認・相談の記録", "週次の育成メモ", "アカウント"].map((title) => (
+          {["ステージ", "確認・相談の記録", "アカウント"].map((title) => (
             <DetailSection key={title} title={title}>
               <UserDetailSkeletonLines />
             </DetailSection>

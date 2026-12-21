@@ -98,7 +98,6 @@ const detail: AdminUserDetailData = {
       created_at: "2026-11-27T00:00:00Z",
     },
   ],
-  mentor_memo: null,
 };
 
 describe("ユーザーの一覧カード", () => {
@@ -186,7 +185,6 @@ describe("ユーザーの詳細", () => {
       "合格",
       "レベルと XP の内訳",
       "確認・相談の記録",
-      "週次の育成メモ",
       "アカウント",
       "ロールを変える",
       "完了状態の変更",
@@ -194,7 +192,8 @@ describe("ユーザーの詳細", () => {
     ]) {
       expect(html).toContain(text);
     }
-    expect(html).toContain('title="週次の育成メモがまだありません"');
+    expect(html).not.toContain("週次の育成メモ");
+    expect(html).not.toContain("ひとこと声をかける");
     expect(html).toContain("stageId=html");
     expect(html).toContain("受講中 1 · 修了 0");
     expect(html).not.toContain("予定との差");

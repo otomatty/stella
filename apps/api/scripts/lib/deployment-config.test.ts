@@ -24,9 +24,18 @@ describe("deployment configuration contract", () => {
   it("checks the actual workflow and every Wrangler configuration without credentials", () => {
     expect(() => checkDeploymentConfig(root)).not.toThrow();
     expect(() => validateDeploymentConfig(workflow, configs(), deployment.accountId)).not.toThrow();
-    expect(api(configs()).kv_namespaces).toEqual([
-      { binding: "OAUTH_KV", id: "ffc7f0cc15fa4c8290fd9cc4e665371b" },
-    ]);
+  });
+
+  it("書き方の確認には Anthropic のキーだけでデプロイできる", () => {
+    const config = api(configs());
+    expect(config.vars).toMatchObject({
+      AI_REVIEW_PROVIDER: "anthropic",
+      AI_REVIEW_MODEL: "claude-sonnet-5-6",
+    });
+    expect(() => validateReviewDeployment(config, { ANTHROPIC_API_KEY: "test-key" })).not.toThrow();
+    expect(() => validateReviewDeployment(config, { OPENAI_API_KEY: "test-key" })).toThrow(
+      /ANTHROPIC_API_KEY/,
+    );
   });
 
   it("recognizes literal bracket names and ignores comments", () => {
