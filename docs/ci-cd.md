@@ -6,10 +6,9 @@ GitHub Actions を単一基盤とする。CI は認証不要、CD は `main` pus
 
 | ファイル | トリガ | 内容 |
 |---------|--------|------|
-| `.github/workflows/ci.yml` | `pull_request`（全ブランチ） + `workflow_call` | **検証ゲートの正本**。`verify`（deploy:config:check → typecheck → test → lint → content:check → 図解 lint → build）、`core-loop`（API スモーク）、`e2e`（PR のブラウザー E2E とリリースのお知らせ用スクリーンショットの撮影） |
-| `.github/workflows/deploy.yml` | `main` への push | `ci.yml` を呼ぶ（`verify` + `core-loop`）→ deploy:prepare → 教材の変更判定 →〔教材が変わっていれば R2 教材画像 upload(remote)〕→ 配布 PDF（`lesson-pdf/`）の削除予約 → D1 migrate(remote) → 教材 R2 の CORS → `BETTER_AUTH_SECRET`・`ANTHROPIC_API_KEY`・任意の `OPENAI_API_KEY` の同期 → deploy:api →〔教材が変わっていれば D1 seed(remote) → 指紋の記録〕→ deploy:web → deploy:health:check → 本棚 R2 の片付け (失敗してもデプロイは成功) → Web の新しい版のスクリーンショットを撮影・公開し、GitHub Release に更新の要点を添付 |
-| `.github/workflows/release-vscode.yml` | `main` への push（`apps/vscode/**` 変更時） | `ci.yml` を `scope: code` で呼ぶ → 新しい版のスクリーンショットを撮影・公開 → `.vsix` を GitHub Release（タグ `vscode-v<版>`）に添付 → 未掲載の版を Visual Studio Marketplace へ Trusted Publishing（`vsce publish --oidc`）で公開 → 公開できた版の Release に更新の要点を添付 |
-| `.github/workflows/release-announce.yml` | 毎日 7:50（日本時間）または手動（main のみ） | 送信待ちの版をまとめて Google Chat に投稿（任意） |
+| `.github/workflows/ci.yml` | `pull_request`（全ブランチ） + `workflow_call` | **検証ゲートの正本**。`verify`（deploy:config:check → typecheck → test → lint → content:check → 図解 lint → build）、`core-loop`（API スモーク）、`e2e`（PR のブラウザー E2E と GitHub Release 本文用スクリーンショットの撮影） |
+| `.github/workflows/deploy.yml` | `main` への push | `ci.yml` を呼ぶ（`verify` + `core-loop`）→ deploy:prepare → 教材の変更判定 →〔教材が変わっていれば R2 教材画像 upload(remote)〕→ 配布 PDF（`lesson-pdf/`）の削除予約 → D1 migrate(remote) → 教材 R2 の CORS → `BETTER_AUTH_SECRET`・`ANTHROPIC_API_KEY`・任意の `OPENAI_API_KEY` の同期 → deploy:api →〔教材が変わっていれば D1 seed(remote) → 指紋の記録〕→ deploy:web → deploy:health:check → 本棚 R2 の片付け (失敗してもデプロイは成功) → Web の新しい版のスクリーンショットを撮影・公開し、要約とスクリーンショットを本文に含む GitHub Release を作成 |
+| `.github/workflows/release-vscode.yml` | `main` への push（`apps/vscode/**` 変更時） | `ci.yml` を `scope: code` で呼ぶ → 新しい版のスクリーンショットを撮影・公開 → 要約とスクリーンショットを本文に含む GitHub Release（タグ `vscode-v<版>`）を作成し、`.vsix` を添付 → 未掲載の版を Visual Studio Marketplace へ Trusted Publishing（`vsce publish --oidc`）で公開 |
 
 検証ゲートの定義は `ci.yml` の 1 か所だけに置き、`deploy.yml` / `release-vscode.yml` は
 `uses: ./.github/workflows/ci.yml` で呼ぶ。3 つのワークフローに同じ手順を書き写すと、
@@ -119,7 +118,7 @@ seed は `packages/content/stages/<slug>/` を正本として各ステージを 
 
 新方式の Gemini は動画 1 本を 1 回で読み、無音の位置で文ごとに切る。検査に落ちたら 1 回作り直し、それでも落ちたら場面の切れ目で 2 つに分ける。追加の呼び出しは事前の回数に含めず、呼んだあとに台帳へ足す。Gemini の音声は動画ごと、映像は場面ごとに手元の `packages/content/dist/video-cache` に内容ハッシュで置く。読み上げを 1 文でも直すと音声を作り直し、全場面を描き直す。キャッシュが無い・壊れている場合はプレビューで作り直す。`video:sync` の終了時に使用したファイルの更新時刻を更新し、今回使わず最終更新から30日を超えたクリップ・音声を削除する。上限超えと `--dry-run` ではキャッシュを消さない。
 
-## リリースと更新のお知らせ
+## リリース
 
 新しい版を出すときは、対象の `package.json`（`apps/vscode` または `apps/web`）の `version` を手で上げ、同じ PR で同じディレクトリの `CHANGELOG.md` の一番上に `## [版] - YYYY-MM-DD` の節を足す。受講者・管理者から見える変化を箇条書きで書く。現在の版に空でない節があることを `verify` のテストで確かめる。
 
@@ -128,23 +127,15 @@ seed は `packages/content/stages/<slug>/` を正本として各ステージを 
 
 Release の本文は CHANGELOG の該当節を AI で要約し、全文も折りたたみに残す。既定のモデルは `claude-opus-5-5` で、`prepare` を実行する環境の `RELEASE_NOTES_MODEL` で変更できる。要約用の `ANTHROPIC_API_KEY` が空か、要約に失敗した場合は、該当節をそのまま本文に使う。
 
-Google Chat のお知らせは毎日 7:50（日本時間）に起動する。GitHub の定時実行は遅れることがある。送信待ちの版を 1 つのスレッドにまとめ、親メッセージには更新のお知らせと製品ごとの最新版を載せる。CHANGELOG の項目は書いた文章のままカードで 1 通ずつ返信し、公開 URL があるスクリーンショットはカードに添える。項目の文章は AI 要約を使わない。最後に製品ごとの反映方法と Release へのリンクを返信する。スレッドは合計 30 通までとし、省略した項目があれば最後の案内の直前に残りの件数を載せる。送る版が無い日は投稿しない。VS Code 拡張は Marketplace に公開できた版だけを載せる。
-
-VS Code 拡張の Release を作るときは `release-summary.pending.json` を添付し、Marketplace に公開できたら同じ要点を `release-summary.json` として添付する。公開や添付に失敗しても、再実行時に Release の添付を確認して続きから進める。
-
-Release に `release-summary.json` があり、`release-announced.json` が無い版を送信待ちとする。送信待ちのタグの組み合わせから `threadKey` を作り、各メッセージの `messageId` はそのハッシュと通し番号で決める。途中で送信に失敗したら印を付けずに止める。同じタグの組み合わせで再実行すると同じ ID で送り直し、HTTP 409 は送信済みとして次の投稿へ進む。全通を送れたら、対象の各 Release に `release-announced.json` を添付する。印の添付が一部だけ失敗した場合など、再実行時に送信待ちの版が変わると、新しいスレッドに重ねて載ることがある。今すぐ送るには、Actions の「Release announcement」で **Run workflow** を選ぶ（main のみ）。
-
-Chat のスペースの「アプリと統合」→「Webhook」で作った URL を Repository secret `GOOGLE_CHAT_WEBHOOK_URL` に登録する。未設定の場合は送信待ちのまま残る。
-
 リリースのトリガは `main` への push のみ。やり直しは Actions の Re-run で行う。
 
 受講者への配布は Visual Studio Marketplace に寄せる（Web の「VS Code で開く」で VS Code がインストールを尋ねる。受講者に `.vsix` を配らない）。Marketplace への公開もこのワークフローが行う。Release に付けた `.vsix` を `vsce publish --oidc --packagePath` で出し、同じ版は `--skip-duplicate` で飛ばす。認証は GitHub Actions の OIDC で、PAT は置かない。初回だけ、publisher `saedgewell` の Trusted Publishing に owner `otomatty`、repository `stella`、workflow `release-vscode.yml`、environment なしを登録する（手順は `apps/vscode/README.md` の「Marketplace 公開」）。Release の `.vsix` は控え。
 
 ### スクリーンショットの撮影
 
-お知らせに画面を添えるときは、CHANGELOG の該当項目に `![説明](shot:名前)` を単独の行で書く。場面の登録簿は [Web](../apps/web/release-shots/scenarios.ts) と [VS Code 拡張](../apps/vscode/scripts/release-shots/scenarios.ts) にある。新しい場面を使うときは、同じ PR で製品の登録簿にも追加する。
+Release 本文に画面を添えるときは、CHANGELOG の該当項目に `![説明](shot:名前)` を単独の行で書く。場面の登録簿は [Web](../apps/web/release-shots/scenarios.ts) と [VS Code 拡張](../apps/vscode/scripts/release-shots/scenarios.ts) にある。新しい場面を使うときは、同じ PR で製品の登録簿にも追加する。
 
-PR では `e2e` ジョブが、両製品の現在の版の CHANGELOG に指定された場面をブラウザー E2E の後で撮る。画像は Actions の成果物 `release-shots` で確認できる。新しい版のリリースでは撮り直して公開 R2 にアップロードし、画像の URL を Release 本文と Google Chat のお知らせに使う。撮影の準備・撮影・アップロードに失敗した場合は画像なしでリリースを続ける。同じ版の再 push で Release が作成済みなら撮影を省く。
+PR では `e2e` ジョブが、両製品の現在の版の CHANGELOG に指定された場面をブラウザー E2E の後で撮る。画像は Actions の成果物 `release-shots` で確認できる。新しい版のリリースでは撮り直して公開 R2 にアップロードし、画像の URL を Release 本文に使う。撮影の準備・撮影・アップロードに失敗した場合は画像なしでリリースを続ける。同じ版の再 push で Release が作成済みなら撮影を省く。
 
 Marketplace の変更履歴で表示できるよう、VSIX に同梱する CHANGELOG からは `![説明](shot:名前)` だけの行を取り除く。
 
@@ -203,9 +194,8 @@ Web と VS Code 拡張のリリースワークフローも、スクリーンシ�
 Google のクライアント (`GOOGLE_CLIENT_ID` は `wrangler.toml`、`GOOGLE_CLIENT_SECRET` は `stella-api` の Secret) は GitHub に置かない。
 `ANTHROPIC_API_KEY` は提出コードの書き方の確認（`claude-sonnet-5-6`）とリリース要約に使うため、未登録・空白はリモート処理前に失敗する。
 `OPENAI_API_KEY` は任意の Repository secret として同期する。AI レビューに `AI_REVIEW_PROVIDER = "openai"` を選んだ場合は `AI_REVIEW_MODEL` とこのキーもリモート処理前に検査する。設定は `apps/api/wrangler.toml`、切り替えは [AI レビューのプロバイダー](ai-review-providers.md) を参照。
-`GOOGLE_CHAT_WEBHOOK_URL` はリリース通知用の任意の Repository secret。未設定なら Google Chat への投稿を省略する。
-`release-announce.yml` が読む。`apps/api/deployment.json` は `deploy.yml` が読む設定だけを管理するため、この Secret は掲載対象外。
 GitHub の Repository Secret `GEMINI_API_KEY` と Variable `VIDEO_TTS_DAILY_LIMIT` は使わなくなった。
+Google Chat へのリリース通知に使っていた Repository secret `GOOGLE_CHAT_WEBHOOK_URL` は不要になり、管理者が削除できる。
 Cloudflare にだけキーが入っていても、次の deploy に備えて GitHub の Repository secret に同名で登録する。
 ローカル開発のキーは `apps/api/.dev.vars` に置く。Git にコミットしない。
 
