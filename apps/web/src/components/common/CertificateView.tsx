@@ -1,6 +1,10 @@
 import { DISPLAY_NAME } from "@stella/shared/brand/display";
 import type { CertificateAchievement } from "@stella/shared/cms/certificate-achievement";
-import { BrandMark } from "@/components/common/BrandMark";
+import {
+  BRAND_MARK_ACCENT_PATH,
+  BRAND_MARK_MAIN_PATH,
+  BrandMark,
+} from "@/components/common/BrandMark";
 import { VerificationQr } from "@/components/common/VerificationQr";
 import { achievementLabel, splitVerificationUrl } from "@/lib/certificate-display";
 
@@ -84,7 +88,8 @@ export function CertificateView({
           fill="none"
           stroke="#4335c6"
           strokeWidth="4"
-          d="M256 92 L298 232 L448 232 L326 316 L368 456 L256 372 L144 456 L186 316 L64 232 L214 232 Z"
+          strokeLinejoin="round"
+          d={`${BRAND_MARK_MAIN_PATH} ${BRAND_MARK_ACCENT_PATH}`}
         ></path>
       </svg>
 
@@ -109,25 +114,19 @@ export function CertificateView({
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "0.89047cqw" }}>
-            <div
-              className="sf-gradient-135-bg"
+            <BrandMark
               style={{
                 width: "3.02760cqw",
                 height: "3.02760cqw",
-                borderRadius: "0.80142cqw",
-                display: "grid",
-                placeItems: "center",
-                color: "#ffffff",
+                color: "#5749db",
               }}
-            >
-              <BrandMark style={{ width: "1.86999cqw", height: "1.86999cqw" }} />
-            </div>
+            />
             <span
               style={{
                 fontFamily: "Figtree, sans-serif",
-                fontWeight: "700",
+                fontWeight: 800,
                 fontSize: "1.42476cqw",
-                letterSpacing: "0.19947cqw",
+                letterSpacing: "-0.01em",
               }}
             >
               {DISPLAY_NAME}
@@ -322,11 +321,7 @@ export function CertificateView({
               strokeWidth="0.8"
               strokeDasharray="1.6 2.6"
             ></circle>
-            <path
-              transform="translate(28 19) scale(0.078)"
-              fill="#3a2fa8"
-              d="M256 92 L298 232 L448 232 L326 316 L368 456 L256 372 L144 456 L186 316 L64 232 L214 232 Z"
-            ></path>
+            <BrandMark mono x="30.85" y="22.8" width="34.304" height="34.304" color="#3a2fa8" />
             <text
               x="48"
               y="68"

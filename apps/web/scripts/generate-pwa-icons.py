@@ -37,7 +37,8 @@ def main() -> int:
     render(icon_svg, PUBLIC / "icon-512.png", 512)
     render(maskable_svg, PUBLIC / "icon-maskable-192.png", 192)
     render(maskable_svg, PUBLIC / "icon-maskable-512.png", 512)
-    render(icon_svg, PUBLIC / "apple-touch-icon.png", 180)
+    # iOS applies its own corner radius to the opaque icon.
+    render(maskable_svg, PUBLIC / "apple-touch-icon.png", 180)
 
     print("Generated PWA icons in", PUBLIC)
     return 0

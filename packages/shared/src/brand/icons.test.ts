@@ -11,26 +11,8 @@ const pngDimensions = (filePath: string): { width: number; height: number } => {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 };
 
-/** Android maskable safe zone: center ~80% diameter circle → 10% inset on each edge. */
-const MASKABLE_SAFE_INSET_RATIO = 0.1;
-
-const starBoundsFromPath = (
-  pathD: string,
-): { minX: number; maxX: number; minY: number; maxY: number } => {
-  const numbers = pathD.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
-  const xs: number[] = [];
-  const ys: number[] = [];
-  for (let i = 0; i + 1 < numbers.length; i += 2) {
-    xs.push(numbers[i] ?? 0);
-    ys.push(numbers[i + 1] ?? 0);
-  }
-  return {
-    minX: Math.min(...xs),
-    maxX: Math.max(...xs),
-    minY: Math.min(...ys),
-    maxY: Math.max(...ys),
-  };
-};
+/** Android maskable safe zone: a circle centered on the icon with a radius of 40%. */
+const MASKABLE_SAFE_RADIUS_RATIO = 0.4;
 
 describe("PWA / touch icons (Phase A)", () => {
   it("apple-touch-icon is 180×180", () => {
@@ -41,17 +23,42 @@ describe("PWA / touch icons (Phase A)", () => {
 
   it("maskable SVG star sits inside the Android safe zone", () => {
     const svg = readFileSync(join(publicDir, "icon-maskable.svg"), "utf8");
-    const pathMatch = svg.match(/<path[^>]*\sd="([^"]+)"/i);
-    expect(pathMatch?.[1], "maskable star path").toBeTruthy();
-    const bounds = starBoundsFromPath(pathMatch?.[1] ?? "");
-    const viewSize = 512;
-    const inset = viewSize * MASKABLE_SAFE_INSET_RATIO;
-    const safeMin = inset;
-    const safeMax = viewSize - inset;
-    expect(bounds.minX).toBeGreaterThanOrEqual(safeMin);
-    expect(bounds.minY).toBeGreaterThanOrEqual(safeMin);
-    expect(bounds.maxX).toBeLessThanOrEqual(safeMax);
-    expect(bounds.maxY).toBeLessThanOrEqual(safeMax);
+    const [, width, height] = svg.match(/\bviewBox="0 0 (\d+) (\d+)"/) ?? [];
+    const viewSize = Number(width);
+    expect(viewSize).toBeGreaterThan(0);
+    expect(Number(height)).toBe(viewSize);
+
+    const group = svg.match(/<g\b([^>]*)>([\s\S]*?)<\/g>/);
+    const attributes = group?.[1] ?? "";
+    const transform = attributes.match(
+      /\btransform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([\d.]+)\)"/,
+    );
+    expect(transform, "translation followed by uniform scaling").not.toBeNull();
+    const [, x, y, factor] = transform ?? [];
+    const scale = Number(factor);
+    expect(scale).toBeGreaterThan(0);
+    const strokeWidth = Number(attributes.match(/\bstroke-width="([\d.]+)"/)?.[1]);
+    expect(strokeWidth).toBeGreaterThan(0);
+    expect(attributes).toContain('stroke-linejoin="round"');
+
+    const paths = Array.from((group?.[2] ?? "").matchAll(/<path\b[^>]*>/g), ([path]) => path);
+    expect(paths).toHaveLength((svg.match(/<path\b/g) ?? []).length);
+    expect(paths.length).toBeGreaterThan(0);
+
+    const center = viewSize / 2;
+    const safeRadius = viewSize * MASKABLE_SAFE_RADIUS_RATIO;
+    for (const path of paths) {
+      expect(path).not.toMatch(/\b(?:transform|stroke-width|stroke-linejoin|vector-effect)=/);
+      const d = path.match(/\sd="([^"]+)"/)?.[1] ?? "";
+      expect(d).toMatch(/^(?:M(?:-?\d+(?:\.\d+)? -?\d+(?:\.\d+)? ?){3,}Z\s*)+$/);
+      // The safe circle is convex. Testing the vertices plus their round strokes also covers the edges.
+      for (const [, px, py] of d.matchAll(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g)) {
+        const dx = Number(x) + scale * Number(px) - center;
+        const dy = Number(y) + scale * Number(py) - center;
+        const radius = Math.hypot(dx, dy) + (scale * strokeWidth) / 2;
+        expect(radius, `vertex (${px}, ${py}) with stroke`).toBeLessThanOrEqual(safeRadius);
+      }
+    }
   });
 
   it("index.html links apple-touch-icon", () => {

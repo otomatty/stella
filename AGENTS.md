@@ -12,7 +12,7 @@ STELLA is a Learning Management System (LMS) monorepo using **Bun workspaces**. 
 |---------|------|---------|
 | `@stella/web` | `apps/web` | Vite + React frontend → Cloudflare Workers (Static Assets, `stella`; port 5173 dev). Login / video / docs / quiz / staff stage & task details |
 | `@stella/api` | `apps/api` | Hono API on Cloudflare Workers (port 8787) |
-| `stella` (`saedgewell.stella-lms`) | `apps/vscode` | VS Code extension (0.23.0) for receiving, running, and submitting `.stella/task.json` tasks. F5 Extension Development Host; settings `stella.serverUrl` / `stella.webUrl` (user settings only; unset = production `https://stella.saedgewell.workers.dev` for an installed extension, localhost under F5/tests) |
+| `stella` (`saedgewell.stella-lms`) | `apps/vscode` | VS Code extension (0.23.1) for receiving, running, and submitting `.stella/task.json` tasks. F5 Extension Development Host; settings `stella.serverUrl` / `stella.webUrl` (user settings only; unset = production `https://stella.saedgewell.workers.dev` for an installed extension, localhost under F5/tests) |
 | `@stella/shared` | `packages/shared` | Types, curriculum, task validation |
 | `@stella/content` | `packages/content` | 教材の正本。ステージは `stages/<slug>/stage.json`。執筆ルールは `packages/content/CLAUDE.md`。導入手順（新しいステージが既定）は `packages/content/ADDING_STAGE.md` |
 

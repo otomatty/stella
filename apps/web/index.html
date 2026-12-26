@@ -63,25 +63,20 @@
     opacity: var(--app-splash-opacity, 1);
   }
 
-  .app-splash-tile {
+  .app-splash-mark {
     width: 48px;
     height: 48px;
-    display: grid;
-    place-items: center;
-    border-radius: 13px;
-    background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 55%, #b45309 100%);
-    color: #fff;
+    display: block;
+    color: #5749db;
   }
 
-  .app-splash-mark {
-    width: 62%;
-    height: 62%;
-    display: block;
+  html.dark .app-splash-mark {
+    color: #a78bfa;
   }
 
   .app-splash-name {
-    font: 700 13px/1.6 "Figtree", "Noto Sans JP", sans-serif;
-    letter-spacing: 0.04em;
+    font: 800 13px/1.6 "Figtree", "Noto Sans JP", sans-serif;
+    letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -124,7 +119,7 @@
     }
   }
 </style>
-<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -137,11 +132,10 @@
   <!-- React 側の AppSplash.tsx と同じ構造。マークアップを変えるときは両方を直す。 -->
   <div role="status" aria-busy="true" aria-live="polite" aria-label="読み込み中" class="app-splash">
     <div class="app-splash-content" aria-hidden="true">
-      <div class="app-splash-tile">
-        <svg viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false" class="app-splash-mark">
-          <path fill="currentColor" d="M256 92 L298 232 L448 232 L326 316 L368 456 L256 372 L144 456 L186 316 L64 232 L214 232 Z"></path>
-        </svg>
-      </div>
+      <svg viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false" class="app-splash-mark">
+        <path d="M256 253 194.9 168.9 256 53 317.1 168.9Z M271.9 301.8 370.8 334 389.4 463.6 271.9 405.8Z M240.1 301.8 240.1 405.8 122.6 463.6 141.2 334Z M230.3 271.7 131.4 303.8 40.1 209.9 169.2 187.5Z" fill="currentColor" stroke="currentColor" stroke-width="16" stroke-linejoin="round"></path>
+        <path d="M281.7 271.7 342.8 187.5 471.9 209.9 380.6 303.8Z" fill="#F5B32E" stroke="#F5B32E" stroke-width="16" stroke-linejoin="round"></path>
+      </svg>
       <span class="app-splash-name">STELLA</span>
       <div class="app-splash-track">
         <div class="app-splash-indicator"></div>

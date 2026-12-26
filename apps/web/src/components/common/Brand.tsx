@@ -3,7 +3,7 @@ import { DISPLAY_NAME } from "@stella/shared/brand/display";
 import { BrandMark } from "@/components/common/BrandMark";
 
 interface BrandProps {
-  /** 32px for login, 28px for sidebar */
+  /** 34px for login, 28px for sidebar */
   size?: "sm" | "md";
   title?: string;
   subtitle?: string;
@@ -16,21 +16,17 @@ export const Brand = ({
   subtitle = "",
   className,
 }: BrandProps) => {
-  const markSize = size === "md" ? "w-8 h-8" : "w-[30px] h-[30px]";
+  const markSize = size === "md" ? "size-[34px]" : "size-7";
+  const titleSize = size === "md" ? "text-[19px]" : "text-base";
   return (
-    <div className={cn("flex items-center gap-2.5", className)}>
-      <div
-        className={cn(
-          "grid place-items-center rounded-[9px] shrink-0 sf-gradient-135-bg text-white",
-          markSize,
-        )}
-      >
-        <BrandMark className="w-[62%] h-[62%]" />
-      </div>
+    <div className={cn("flex items-center gap-1.5", className)}>
+      <BrandMark className={cn("shrink-0 text-brand", markSize)} />
       {(title || subtitle) && (
         <div className="leading-tight">
           {title && (
-            <div className="font-display font-bold text-[13px] tracking-[0.04em]">{title}</div>
+            <div className={cn("font-display font-extrabold tracking-[-0.01em]", titleSize)}>
+              {title}
+            </div>
           )}
           {subtitle && <div className="text-[11px] text-ink-3">{subtitle}</div>}
         </div>
