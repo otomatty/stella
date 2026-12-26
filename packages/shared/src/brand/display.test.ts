@@ -92,10 +92,31 @@ describe("display brand (Phase A–D)", () => {
     expect(certSource).toMatch(/issuer(?:=\{|_name:\s*)DISPLAY_NAME/);
   });
 
-  it("BrandMark is a star glyph (not the legacy F path)", () => {
+  it("BrandMark and the standalone Web SVGs use the same five fragments", () => {
     const markSource = readRepoFile("apps/web/src/components/common/BrandMark.tsx");
-    expect(markSource).not.toContain("M172 136 H340 V200");
-    expect(markSource.toLowerCase()).toMatch(/star|星/);
+    const paths = Array.from(
+      markSource.matchAll(/export const BRAND_MARK_(?:MAIN|ACCENT)_PATH\s*=\s*"([^"]+)"/g),
+      ([, path]) => path,
+    );
+    expect(paths).toEqual([
+      "M256 253 194.9 168.9 256 53 317.1 168.9Z M271.9 301.8 370.8 334 389.4 463.6 271.9 405.8Z M240.1 301.8 240.1 405.8 122.6 463.6 141.2 334Z M230.3 271.7 131.4 303.8 40.1 209.9 169.2 187.5Z",
+      "M281.7 271.7 342.8 187.5 471.9 209.9 380.6 303.8Z",
+    ]);
+    expect(markSource).toContain("d={BRAND_MARK_MAIN_PATH}");
+    expect(markSource).toContain("d={BRAND_MARK_ACCENT_PATH}");
+
+    for (const file of [
+      "public/favicon.svg",
+      "public/icon.svg",
+      "public/icon-maskable.svg",
+      "index.html",
+    ]) {
+      const svgPaths = Array.from(
+        readRepoFile(`apps/web/${file}`).matchAll(/<path\b[^>]*\sd="([^"]+)"/g),
+        ([, path]) => path,
+      );
+      expect(svgPaths, file).toEqual(paths);
+    }
   });
 
   it("theme tokens use night-sky palette (not Sports Force magenta accent)", () => {

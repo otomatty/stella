@@ -84,7 +84,6 @@
     #6d28d9 75%,
     #b45309 100%
   );
-  --sf-gradient-135: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 55%, #b45309 100%);
   --sf-magenta-soft: rgba(87, 73, 219, 0.14);
   --sf-magenta-ink: #6d28d9;
 
@@ -332,10 +331,6 @@
      繰り返され、 左端に終端色 / 右端に始端色の 1px フリンジが出る。 */
   .sf-gradient-bg {
     background: var(--sf-gradient);
-    background-origin: border-box;
-  }
-  .sf-gradient-135-bg {
-    background: var(--sf-gradient-135);
     background-origin: border-box;
   }
 

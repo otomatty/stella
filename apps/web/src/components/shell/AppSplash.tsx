@@ -12,9 +12,7 @@ export function AppSplash({ label }: { label: string }) {
       className="app-splash"
     >
       <div className="app-splash-content" aria-hidden="true">
-        <div className="app-splash-tile">
-          <BrandMark className="app-splash-mark" />
-        </div>
+        <BrandMark className="app-splash-mark" />
         <span className="app-splash-name">{DISPLAY_NAME}</span>
         <div className="app-splash-track">
           <div className="app-splash-indicator" />
