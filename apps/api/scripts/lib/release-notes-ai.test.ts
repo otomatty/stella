@@ -9,7 +9,7 @@ const args = {
   section: "- 追加",
 } as const;
 const content = (text: string) => [{ type: "text", text }];
-const validText = '{"summary":" 概要 ","points":[" 追加しました。 "]}';
+const validText = '{"summary":" 概要 "}';
 
 function mockClient(response: unknown) {
   const create = vi.fn().mockResolvedValue(response);
@@ -24,10 +24,7 @@ it("asks Claude for a structured release summary and parses the text blocks", as
     stop_reason: "end_turn",
     content: [...content(validText.slice(0, 10)), ...content(validText.slice(10))],
   });
-  await expect(summarizeChangelog({ ...args, client })).resolves.toEqual({
-    summary: "概要",
-    points: ["追加しました。"],
-  });
+  await expect(summarizeChangelog({ ...args, client })).resolves.toBe("概要");
   expect(create).toHaveBeenCalledExactlyOnceWith({
     model: "release-model",
     max_tokens: 4000,
@@ -41,9 +38,8 @@ it("asks Claude for a structured release summary and parses the text blocks", as
           type: "object",
           properties: {
             summary: { type: "string" },
-            points: { type: "array", items: { type: "string" } },
           },
-          required: ["summary", "points"],
+          required: ["summary"],
           additionalProperties: false,
         },
       },
@@ -59,21 +55,15 @@ it("asks Claude for a structured release summary and parses the text blocks", as
   });
 });
 
-it("asks for polite, reader-friendly wording and one point for internal-only changes", async () => {
+it("asks for polite, reader-friendly wording", async () => {
   const { create, client } = mockClient({ stop_reason: "end_turn", content: content(validText) });
   await summarizeChangelog({ ...args, client });
 
   const system = create.mock.calls[0]?.[0].system;
-  expect(system).toContain("1 項目 1 文");
+  expect(system).toContain("summary は 2〜4 文、1500 文字以内");
   expect(system).toContain("summary はです・ます調");
   expect(system).toContain(
-    "points の文末は「〜できるようになりました」「〜を直しました」「〜を変えました」のような、です・ます調",
-  );
-  expect(system).toContain(
     "受講者・管理者が読んで分かる言葉を使い、API・コンポーネント・リファクタなどの開発者向けの用語は避けて",
-  );
-  expect(system).toContain(
-    "利用者から見えない変更（内部の整理・テスト・CI など）しかないときは、points を「内部の改善を行いました」の 1 件",
   );
 });
 
@@ -82,7 +72,7 @@ it.each([
   ["max_tokens", { stop_reason: "max_tokens", content: content(validText) }],
   ["no text", { stop_reason: "end_turn", content: [] }],
   ["bad JSON", { stop_reason: "end_turn", content: content("private-output") }],
-  ["bad shape", { stop_reason: "end_turn", content: content('{"summary":"private-output"}') }],
+  ["bad shape", { stop_reason: "end_turn", content: content('{"unexpected":"private-output"}') }],
 ])("returns null for %s without logging the response", async (_kind, response) => {
   const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
   const { client } = mockClient(response);

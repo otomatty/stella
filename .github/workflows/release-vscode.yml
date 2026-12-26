@@ -31,7 +31,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.meta.outputs.version }}
-      queue: ${{ steps.announcement.outputs.queue }}
     steps:
       # ビルドと変更履歴の読み取りに同じコミットを使う。
       - uses: actions/checkout@v7
@@ -133,7 +132,7 @@ jobs:
             "apps/vscode/stella-lms-${VERSION}.vsix#stella-lms-${VERSION}.vsix（commit ${GITHUB_SHA::7}）" \
             --clobber
 
-      # 初回だけ本文と通知に使う要約を用意する。
+      # 初回だけリリース本文を用意する。
       - name: Prepare release notes
         if: steps.release.outputs.exists == 'false'
         env:
@@ -156,32 +155,10 @@ jobs:
           TAG: ${{ steps.meta.outputs.tag }}
           VERSION: ${{ steps.meta.outputs.version }}
         run: |
-          cp "$RUNNER_TEMP/release/release-summary.json" "$RUNNER_TEMP/release/release-summary.pending.json"
           gh release create "$TAG" \
             "apps/vscode/stella-lms-${VERSION}.vsix#stella-lms-${VERSION}.vsix（commit ${GITHUB_SHA::7}）" \
-            "$RUNNER_TEMP/release/release-summary.pending.json" --target "$GITHUB_SHA" \
+            --target "$GITHUB_SHA" \
             --title "VS Code 拡張 $TAG" --notes-file "$RUNNER_TEMP/release/release-body.md"
-
-      # 再実行は Release の添付から再開する。0.10.1 以前には pending がなく、通知の対象外。
-      - name: Check whether to queue the announcement
-        id: announcement
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.meta.outputs.tag }}
-          RELEASE_EXISTS: ${{ steps.release.outputs.exists }}
-        run: |
-          if [[ "$RELEASE_EXISTS" == 'false' ]]; then
-            echo "queue=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          assets=$(gh release view "$TAG" --json assets --jq '.assets[].name')
-          if grep -Fxq 'release-summary.pending.json' <<< "$assets" &&
-            ! grep -Fxq 'release-summary.json' <<< "$assets" &&
-            ! grep -Fxq 'release-announced.json' <<< "$assets"; then
-            echo "queue=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "queue=false" >> "$GITHUB_OUTPUT"
-          fi
 
   # 公開だけが OIDC トークンを要求できる。bun install や build と同じジョブに置くと、
   # それらの処理からも Trusted Publishing のトークンを取れてしまう。
@@ -216,23 +193,3 @@ jobs:
         env:
           VERSION: ${{ needs.release.outputs.version }}
         run: bunx @vscode/vsce@4.1.0 publish --oidc --packagePath "stella-lms-${VERSION}.vsix" --skip-duplicate
-
-  # Marketplace に公開できた版だけを翌朝のお知らせに載せる。
-  queue-announcement:
-    needs: [release, publish]
-    if: needs.release.outputs.queue == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Attach release summary
-        env:
-          GH_REPO: ${{ github.repository }}
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.release.outputs.version }}
-        run: |
-          tag="vscode-v${VERSION}"
-          dir="$RUNNER_TEMP/release"
-          gh release download "$tag" --pattern release-summary.pending.json --dir "$dir"
-          mv "$dir/release-summary.pending.json" "$dir/release-summary.json"
-          gh release upload "$tag" "$dir/release-summary.json" --clobber
