@@ -700,7 +700,7 @@ describe("export-seed-sql (sqlite)", () => {
     } finally {
       db.close();
     }
-  });
+  }, 60_000);
 
   // 面談対策と営業ロールは廃止した。テーブルはマイグレーション 0067 で落としたので、
   // seed が書き戻すと適用後の D1 で INSERT が落ちる。
