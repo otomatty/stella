@@ -1,7 +1,15 @@
-// 問6 支払い方法を表示する。cash は「現金」、card は「カード（末尾1234）」、bank は「振込（◯◯銀行）」
-//     例: paymentLabel({ method: "card", cardNumber: "4111111111111234" }) → "カード（末尾1234）"
-// 引数と戻り値に型注釈を付ける。
-// 定義済みの Payment 型を使い、method で場合を分ける。
+// 問6 支払い方法を表示する
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+// Payment 型は定義済み（method で現金・カード・振込を見分ける）。
+//
+// paymentLabel
+//   引数: payment（Payment）
+//   戻り値: string
+//     method が "cash" → "現金"
+//     method が "card" → "カード（末尾0007）" の形
+//     method が "bank" → bankName を入れて "振込（みらい銀行）" の形
+//   条件: カード番号の末尾4文字を使い、先頭の 0 も残す
+//   例: paymentLabel({ method: "card", cardNumber: "99990007" }) → "カード（末尾0007）"
 //
 // 復習 問2、問4、03章Q02問4
 

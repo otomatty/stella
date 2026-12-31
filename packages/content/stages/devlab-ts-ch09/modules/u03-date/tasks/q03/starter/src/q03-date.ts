@@ -19,9 +19,6 @@
 // 5. endOfMonth(date)
 //    date と同じ月の最終日の 0時0分の Date を返す（4月なら30日、2028年2月なら29日）
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - new Date(2026, 3, 31) は何月何日になるか。なぜそうなるか
-//
 // 追加する関数も同じファイルから export します。
 // monthVisits(month: Date, events: readonly { at: Date; user: string }[]): { day: string; visitors: number }[]
 // 指定した月の全平日を古い順に一覧にします。Map と Set を使って、同じ日の同一利用者は1回だけ数えます。

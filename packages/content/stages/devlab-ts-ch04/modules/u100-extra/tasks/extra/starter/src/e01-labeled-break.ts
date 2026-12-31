@@ -13,9 +13,6 @@
 //    引数の grid は readonly (readonly number[])[]
 //    例: findInGrid([[1, 2], [3, 4]], 3) → [1, 0]
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - ラベル付き break を使わずに書くなら、どう書くか
-//
 // 追加する関数も同じファイルから export します。
 // firstPairRow(grid: readonly (readonly number[])[], target: number): [number, number, number] | undefined
 // 上から各行で findPair を使い、最初に見つかった [行, 左の列, 右の列] を0始まりで返します。

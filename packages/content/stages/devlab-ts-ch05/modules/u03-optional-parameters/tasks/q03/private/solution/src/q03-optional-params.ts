@@ -11,11 +11,7 @@
 //
 // 3. createTag(name, color?)
 //    { name, color } を返す。color がなければ "gray"
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - オプション引数を、必須の引数より前に置けない理由
 
-// 引数は前から順に当てはめるので、省略できる引数が前にあると、後ろの必須の引数にどの値が入るか決められない
 export function greet(name: string, title?: string): string {
   return title === undefined ? `${name}さん、こんにちは` : `${name}${title}、こんにちは`;
 }

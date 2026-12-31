@@ -10,10 +10,6 @@
 // 5. isSubset(a, b): a の要素がすべて b にあれば true（a が空なら true）
 //
 // どの関数も、配列の includes をくり返し呼ぶのではなく、Set の has を使うこと
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - 要素が1万個の配列どうしの intersection を、配列の includes で書いた場合と Set の has で書いた場合で、
-//   比べる回数はおよそ何回になるか
 
 export function unique<T>(items: readonly T[]): T[] {
   return [...new Set(items)];

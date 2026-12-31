@@ -1,14 +1,26 @@
-// 問15 価格を確かめる。負なら「価格は0以上にしてください」、
-// 整数でなければ「価格は整数にしてください」の失敗。問題なければその価格の成功
-//     例: validatePrice(-1) → { ok: false, error: "価格は0以上にしてください" }
-// 引数と戻り値に型注釈を付ける。
-// 定義済みの Result 型を使う。
+// 問15 価格と個数を確かめ、小計を求める
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Result 型は定義済み（ok で成功と失敗を見分ける）。
 //
-// 追加する関数も同じファイルから export します。
-// lineTotal(price: number, quantity: number): Result
-// 先に validatePrice で単価を検査し、失敗ならそのまま返します。
-// 次に個数が正の整数でなければ「個数エラー」で失敗。両方正しい場合は小計で成功します。
-// 例 lineTotal(0,2) → {ok:true,value:0}
+// 1. validatePrice
+//   引数: price（number）
+//   戻り値: Result
+//     負の数 → { ok: false, error: "価格は0以上にしてください" }
+//     整数でない → { ok: false, error: "価格は整数にしてください" }
+//     それ以外 → price を value に入れた成功
+//   条件: 上から順に確かめる
+//   例: validatePrice(-1) → { ok: false, error: "価格は0以上にしてください" }
+//
+// 2. lineTotal
+//   引数: price（number）※ 単価
+//   引数: quantity（number）※ 個数
+//   戻り値: Result
+//     validatePrice が失敗 → その結果をそのまま返す
+//     quantity が 0 以下か整数でない → { ok: false, error: "個数エラー" }
+//     それ以外 → 単価 × 個数を value に入れた成功
+//   条件: 上から順に確かめる
+//   例: lineTotal(-1, 0) → { ok: false, error: "価格は0以上にしてください" }
+//   例: lineTotal(0, 2) → { ok: true, value: 0 }
 //
 // 復習 問8、問10、問12、02章Q01問9、03章Q04問16
 

@@ -14,12 +14,7 @@
 // 3. Report を継承した TodoReport(todos: readonly string[]) を書いてください
 //    - title() は "ToDo"
 //    - body() は todos をそのまま並べる。空なら ["なし"]
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - インターフェースではなく抽象クラスを使うとよいのは、どんなときか
 
-// 子クラスに共通の処理（render）を親に書いておき、違うところ（title と body）だけを子に任せたいときは抽象クラス。
-// 形だけを決めて、処理を共有しないならインターフェースで足りる
 export abstract class Report {
   abstract title(): string;
   abstract body(): string[];

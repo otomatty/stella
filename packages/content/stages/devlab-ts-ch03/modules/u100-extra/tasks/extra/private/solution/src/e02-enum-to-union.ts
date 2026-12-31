@@ -6,11 +6,7 @@
 // 2. COLOR_HEX を、as const を付けたオブジェクトにする（キーは色の名前、値は "#ff0000" など）
 // 3. toHex(color) と isColor(text) を、新しい Color と COLOR_HEX を使って書き直す
 //    呼び出す側は、toHex("red") のように文字列をそのまま渡せるようになる
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - enum には、どんな問題があるか
 
-// enum は JavaScript にない独自の構文で、文字列の enum には同じ文字列をそのまま渡せない（toHex("red") がエラーになる）
 export type Color = "red" | "green" | "blue";
 
 export const COLOR_HEX = {

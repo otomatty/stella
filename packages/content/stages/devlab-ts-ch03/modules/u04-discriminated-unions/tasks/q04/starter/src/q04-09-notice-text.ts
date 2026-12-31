@@ -1,7 +1,15 @@
-// 問9 お知らせを表示する。info は「[情報] 本文」、warning は「[注意Lv2] 本文」、error は「[エラー500] 本文」
-//     例: noticeText({ type: "info", message: "更新しました" }) → "[情報] 更新しました"
-// 引数と戻り値に型注釈を付ける。
-// 定義済みの Notice 型を使い、type で場合を分ける。
+// 問9 お知らせに種類ごとの見出しを付ける
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+// Notice 型は定義済み（type で情報・注意・エラーを見分ける）。
+//
+// noticeText
+//   引数: notice（Notice）
+//   戻り値: string
+//     type が "info" → "[情報] 更新しました" の形
+//     type が "warning" → "[注意Lv2] 容量が少ない" の形。数字は level
+//     type が "error" → "[エラー500] 失敗" の形。数字は code
+//   条件: 見出しと message の間に半角スペースを1つ入れる
+//   例: noticeText({ type: "warning", level: 3, message: "確認" }) → "[注意Lv3] 確認"
 //
 // 復習 問2、問6、03章Q01問7
 

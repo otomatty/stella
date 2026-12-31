@@ -1,10 +1,16 @@
-// 問10 タイマーを動かす。idle なら startedAt を now にして running に。
-// paused なら止まっていた分を引いて（startedAt = now - elapsed）running に。running ならそのまま
-//     例: startTimer({ state: "idle" }, 1000) → { state: "running", startedAt: 1000 }
-// 引数と戻り値に型注釈を付ける。
-// 定義済みの Timer 型を使い、state で状態を見分ける。
-// 状態を変えるときは、元のオブジェクトを変更せず、新しいオブジェクトを返す。
-// すでに動いているときは、引数のオブジェクト自体を返してください。
+// 問10 タイマーを開始または再開する
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+// Timer 型は定義済み（state でタイマーの状態を見分ける）。
+//
+// startTimer
+//   引数: timer（Timer）
+//   引数: now（number）※ 現在の時刻
+//   戻り値: Timer
+//     state が "idle" → { state: "running", startedAt: now }
+//     state が "paused" → { state: "running", startedAt: now - timer.elapsed }
+//     state が "running" → 引数の timer をそのまま（同じオブジェクト）返す
+//   条件: timer は変更せず、状態が変わるときは新しいオブジェクトを返す
+//   例: startTimer({ state: "paused", elapsed: 300 }, 1000) → { state: "running", startedAt: 700 }
 //
 // 復習 問2、問8、03章Q04問14
 

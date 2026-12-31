@@ -9,11 +9,6 @@
 //    - totalArea(sizes)   面積の合計を返す。引数は readonly Size[]
 //    - isLandscape(size)  横長（width が height より大きい）なら true を返す
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - Photo は Size を使って定義していないのに、なぜ area に渡せるのか
-// - area({ url: "a.png", width: 10, height: 20 }) のように、オブジェクトを直接書いて渡すとエラーになる。
-// それはなぜか
-//
 // 追加する関数も同じファイルから export します。
 // landscapeReport(sizes: readonly Size[], options: { max?: number }): { area: number; indices: number[] }
 // isLandscape で横長だけを選び、面積の大きい順（同面積なら元の順）で最大 max 件の元の添字（0始まり）と、

@@ -15,11 +15,7 @@
 //    いったん摂氏に直してから to の単位にする。上の3つの関数を使うこと
 //    （摂氏からケルビンは + 273.15）
 //    例: convert(100, "C", "F") → 212
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - 関数宣言とアロー関数の違いを1つ
 
-// 関数宣言は巻き上げられるので、宣言より前の行からも呼べる。アロー関数は this を持たず、宣言より前では使えない
 const round2 = (n: number): number => Math.round(n * 100) / 100;
 
 export function celsiusToFahrenheit(celsius: number): number {

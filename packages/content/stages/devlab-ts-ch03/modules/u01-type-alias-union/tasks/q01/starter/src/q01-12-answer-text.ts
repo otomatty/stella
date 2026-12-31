@@ -1,13 +1,25 @@
-// 問12 型 Reply（真偽値か "未回答"）を定義して export し、answerText(reply: Reply) を書く。
-// true は "はい"、false は "いいえ"、"未回答" はそのまま
-//     例: answerText(false) → "いいえ"
-// 引数と戻り値に型注釈を付ける。
-// 文字列のリテラル値と === で比較し、場合を分ける。
+// 問12 回答を表示し、「はい」の数を数える
+// 型を1つ、関数を2つ書く。すべて export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// yesCount(replies: readonly Reply[]): number
-// answerText が「はい」になる回答だけを数えます。未回答は数に入れません。
-// 例 yesCount([false,"未回答",true,true]) → 2
+// 1. 型 Reply
+//   真偽値、または "未回答"
+//
+// 2. answerText
+//   引数: reply（Reply）
+//   戻り値: string
+//     reply が true → "はい"
+//     reply が false → "いいえ"
+//     reply が "未回答" → そのまま
+//   条件: "未回答" と === で比べて場合を分ける
+//   例: answerText(false) → "いいえ"
+//
+// 3. yesCount
+//   引数: replies（readonly Reply[]）
+//   戻り値: number
+//     answerText の結果が "はい" になる回答の数。空の配列なら 0
+//   例: yesCount([false, "未回答", true, true]) → 2
+//   例: yesCount([]) → 0
 //
 // 復習 問5、問7、問10、01章Q07問10、02章Q04問7
-// ここに型 Reply と関数 answerText を書く
+
+// ここから下に書く

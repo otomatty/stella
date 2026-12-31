@@ -1,14 +1,35 @@
-// 問17 型 Draft（{ title: string }）と、型 Published（Draft & { publishedAt: Date }）を定義して export
-// し、publish(draft: Draft, at: Date) を書く。publishedAt を足した Published を返す
-//     例: publish({ title: "お知らせ" }, 日時) → { title: "お知らせ", publishedAt: 日時 }
-// 引数と戻り値に型注釈を付ける。
-// type を使って、& でつないだ型に名前を付ける。
+// 問17 題名のある原稿に公開日時を付ける
+// 型を2つ、関数を2つ書く。すべて export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// publishReady(drafts: readonly (Draft | null)[], at: Date): Published[]
-// 欠測と題名が空白だけの原稿を除き、前後の空白を除いたコピーを publish に渡します。入力順を保ちます。
-// 例 publishReady([null,{title:" 月 "},{title:" "},{title:"海"}],new Date(5)) → [{title:"月",
-//   publishedAt:new Date(5)},{title:"海",publishedAt:new Date(5)}]
+// 1. 型 Draft
+//   title（string）を持つ原稿
+//
+// 2. 型 Published
+//   原稿に公開日時を加えたもの
+//   条件: type で Draft & { publishedAt: Date } に名前を付ける
+//
+// 3. publish
+//   引数: draft（Draft）
+//   引数: at（Date）※ 公開日時
+//   戻り値: Published
+//     title → draft の題名
+//     publishedAt → 渡された公開日時
+//   例: publish({ title: "お知らせ" }, new Date(0)) → { title: "お知らせ", publishedAt: new Date(0) }
+//
+// 4. publishReady
+//   引数: drafts（readonly (Draft | null)[]）
+//   引数: at（Date）※ 共通の公開日時
+//   戻り値: Published[]
+//     公開できる原稿を入力順に並べた配列。1件もなければ []
+//   条件:
+//     - null と、前後の空白を除くと題名が空になる原稿を除く
+//     - 題名を整えたコピーと at を publish に渡す
+//     - 元の配列や原稿は変更しない
+//   例:
+//     drafts: [null, { title: " 月 " }, { title: " " }, { title: "海" }]
+//     at: new Date(5)
+//     結果: [{ title: "月", publishedAt: new Date(5) }, { title: "海", publishedAt: new Date(5) }]
 //
 // 復習 問3、問4、問16、03章Q03問12、03章Q04問16
-// ここに型 Draft、型 Published と関数 publish を書く
+
+// ここから下に書く

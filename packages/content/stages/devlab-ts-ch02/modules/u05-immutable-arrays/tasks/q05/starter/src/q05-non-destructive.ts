@@ -12,9 +12,6 @@
 // 3. sortByPrice(books)
 //    価格の安い順に並べた新しい配列を返す。同じ価格なら元の順のまま
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - readonly Book[] の引数に対して books.sort() を呼ぶと、どうなるか。それはなぜか
-//
 // 追加する関数も同じファイルから export します。
 // replaceBook(books: readonly Book[], index: number, replacement: Book, options: { maxPrice?: number }): Book[]
 // removeAt で指定位置を除き、addItem で交換後の本を末尾に追加します。上限価格があればその金額以下に絞り、

@@ -1,11 +1,20 @@
-// 問5 定数 LEVELS を [1, 2, 3] として宣言する
-// 定数の宣言に as const を付ける。
+// 問5 数値が指定のレベルのいずれかと一致するか調べる
+// 定数を1つ、関数を1つ書く。どちらも export する。
 //
-// 追加する関数も同じファイルから export します。
-// isLevel(value: number): boolean
-// LEVELS の3つの値のどれかと一致すれば true。配列の some では要素を1件ずつ比較できます。
-// 例 isLevel(1) → true
-// 定数の宣言には as const を使います。
+// 1. 定数 LEVELS
+//   値: [1, 2, 3]
+//   型: readonly [1, 2, 3]
+//   条件: 宣言に as const を付ける
+//
+// 2. isLevel
+//   引数: value（number）
+//   戻り値: boolean
+//     value が LEVELS のどれかと一致する → true
+//     それ以外 → false
+//   補足: 配列の some で要素を1件ずつ比べられる
+//   例: isLevel(1) → true
+//   例: isLevel(2.5) → false
 //
 // 復習 問1、問3、03章Q01問17
-// ここに LEVELS を宣言する
+
+// ここから下に書く

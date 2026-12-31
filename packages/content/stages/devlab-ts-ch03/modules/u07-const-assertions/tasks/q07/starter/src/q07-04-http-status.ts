@@ -1,11 +1,19 @@
-// 問4 定数 HTTP_STATUS を { ok: 200, notFound: 404 } として宣言する
-// 定数の宣言に as const を付ける。
+// 問4 検索結果に合う HTTP ステータスコードを返す
+// 定数を1つ、関数を1つ書く。どちらも export する。
 //
-// 追加する関数も同じファイルから export します。
-// statusCode(found: boolean): 200 | 404
-// 見つかった場合は HTTP_STATUS.ok、ほかは HTTP_STATUS.notFound を返します。
-// 例 statusCode(true) → 200
-// 定数の宣言には as const を使います。
+// 1. 定数 HTTP_STATUS
+//   値: { ok: 200, notFound: 404 }
+//   型: { readonly ok: 200; readonly notFound: 404 }
+//   条件: 宣言に as const を付ける
+//
+// 2. statusCode
+//   引数: found（boolean）※ 見つかったかどうか
+//   戻り値: 200 | 404
+//     found が true → HTTP_STATUS.ok
+//     found が false → HTTP_STATUS.notFound
+//   例: statusCode(true) → 200
+//   例: statusCode(false) → 404
 //
 // 復習 問2、問3、03章Q04問16
-// ここに HTTP_STATUS を宣言する
+
+// ここから下に書く

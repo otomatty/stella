@@ -12,9 +12,6 @@
 //
 // 4. largest(shapes): 面積がいちばん大きい図形を返す。同じなら先の方。空なら undefined
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - interface と type のどちらで書いても同じことができる場面で、どちらを選ぶか。その理由
-//
 // 追加する関数も同じファイルから export します。
 // shapeReport(shapes: readonly Shape[], limit: number): { count: number; area: number;
 //   largestName: string | undefined }

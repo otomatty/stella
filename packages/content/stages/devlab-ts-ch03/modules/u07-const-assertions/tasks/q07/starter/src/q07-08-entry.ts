@@ -1,11 +1,19 @@
-// 問8 定数 ENTRY を ["key", 1] として宣言する。型は readonly ["key", 1]
-// 定数の宣言に as const を付ける。
+// 問8 プロパティ名と既定の件数を定数にまとめて使う
+// 定数を1つ、関数を1つ書く。どちらも export する。
 //
-// 追加する関数も同じファイルから export します。
-// recordOf(count: number | undefined): { key: number }
-// ENTRY を分割代入し、キーをプロパティ名に、値を省略時の件数にします。
-// 例 recordOf(undefined) → {key:1}
-// 定数の宣言には as const を使います。
+// 1. 定数 ENTRY
+//   値: ["key", 1]
+//   型: readonly ["key", 1]
+//   条件: 宣言に as const を付ける
+//
+// 2. recordOf
+//   引数: count（number | undefined）※ 指定された件数
+//   戻り値: { key: number }
+//     key → count が数値ならその値（0も含む）。undefined なら ENTRY の2番目の値
+//   条件: ENTRY を分割代入し、最初の値をプロパティ名に使う
+//   例: recordOf(undefined) → { key: 1 }
+//   例: recordOf(0) → { key: 0 }
 //
 // 復習 問1、問7、02章Q06問17、02章Q08問3
-// ここに ENTRY を宣言する
+
+// ここから下に書く

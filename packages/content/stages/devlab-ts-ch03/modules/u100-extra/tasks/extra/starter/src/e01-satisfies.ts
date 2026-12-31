@@ -1,25 +1,40 @@
 // 問題
-// 画面の一覧 ROUTES は、型注釈 { [name: string]: Route } を付けて宣言されています。
-// このせいで、ROUTES のキー名（home、settings、admin）が型から消え、
-// RouteName が string | number になってしまっています。
+// ROUTES に型注釈があると個々のキー名が型に残らず、RouteName が string | number になる。
+// 定数を1つ書き直し、関数を3つ書く。すべて export する。
+// Route 型と RouteName 型は定義済み。
 //
-// 1. ROUTES の型注釈をやめ、satisfies を使って書き直す。
-//    { [name: string]: Route } の形になっているかは確かめつつ、キー名が型に残るようにする
-//    （RouteName が "home" | "settings" | "admin" になる。RouteName の書き方は07章で扱う）
+// 1. 定数 ROUTES
+//   値:
+//     home → { path: "/", auth: false }
+//     settings → { path: "/settings", auth: true }
+//     admin → { path: "/admin", auth: true }
+//   条件:
+//     - 型注釈を外し、satisfies で { [name: string]: Route } の形を確かめる
+//     - 値や順番は変えず、キー名を型に残す
+//   補足: RouteName は "home" | "settings" | "admin" になる。型の書き方は07章で扱う
 //
-// 2. pathOf(name) を書く。name の画面の path を返す。引数は RouteName
+// 2. pathOf
+//   引数: name（RouteName）
+//   戻り値: string
+//     name に対応する画面の path
+//   例: pathOf("home") → "/"
 //
-// 3. protectedPaths() を書く。auth が true の画面の path を、ROUTES に書いた順に配列で返す
+// 3. protectedPaths
+//   引数: なし
+//   戻り値: string[]
+//     auth が true の画面の path を ROUTES に書いた順に並べた配列
+//   例: protectedPaths() → ["/settings", "/admin"]
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - 型注釈で書いた場合と satisfies で書いた場合で、ROUTES の型はどう違うか
-//
-// 追加する関数も同じファイルから export します。
-// routeResult(names: readonly RouteName[], loggedIn: boolean): { ok: true;
-//   paths: string[] } | { ok: false; blocked: RouteName }
-// 入力順に pathOf で取得し、未ログインなら protectedPaths に初めて該当した名前で失敗とします。
-// 成功時は重複を除いた順に返します。
-// 例 routeResult(["home","settings","admin"],false) → {ok:false,blocked:"settings"}
+// 4. routeResult
+//   引数: names（readonly RouteName[]）
+//   引数: loggedIn（boolean）※ ログインしているか
+//   戻り値: { ok: true; paths: string[] } | { ok: false; blocked: RouteName }
+//     未ログインで保護された画面がある → 失敗。blocked は最初に該当した画面名
+//     それ以外 → 成功。paths は重複を除いたパスの配列。names が空なら []
+//   条件:
+//     - 入力順に pathOf でパスを取得し、protectedPaths で保護の有無を調べる
+//     - 同じパスは最初の1件を残す
+//   例: routeResult(["home", "settings", "admin"], false) → { ok: false, blocked: "settings" }
 //
 // 復習 03章Q02問20、03章Q04問16、03章Q05問12、03章Q07問16
 

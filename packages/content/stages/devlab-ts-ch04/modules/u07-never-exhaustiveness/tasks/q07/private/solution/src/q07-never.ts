@@ -12,12 +12,7 @@
 // 3. statusLabel(status) を書いてください
 //    "todo" は "未着手"、"doing" は "作業中"、"review" は "確認待ち"、"done" は "完了"。
 //    同じく switch の default で assertNever を使うこと
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - TaskStatus に "archived" を足すと、どこにどんなエラーが出るか（試したら元に戻す）
 
-// "archived" を足すと、statusLabel の default で assertNever(status) に "archived" が渡り、
-// 「型 '"archived"' の引数を型 'never' のパラメーターに割り当てることはできません」というエラーになる
 export type Shape =
   | { kind: "circle"; radius: number }
   | { kind: "square"; size: number }

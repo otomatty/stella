@@ -1,13 +1,27 @@
-// 問11 error なら code、それ以外は undefined を返す
-//     例: errorCode({ type: "error", message: "x", code: 404 }) → 404
-// 引数と戻り値に型注釈を付ける。
-// 定義済みの Notice 型を使い、type で場合を分ける。
+// 問11 エラー番号を取り出し、重複のない一覧にする
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Notice 型は定義済み（type で情報・注意・エラーを見分ける）。
 //
-// 追加する関数も同じファイルから export します。
-// uniqueCodes(notices: readonly Notice[]): number[]
-// errorCode が返す値から undefined と重複だけを除き、最初に現れた順に返します。0もコードです。
-// 例 uniqueCodes([{type:"error",message:"a",code:0},{type:"warning",level:4,message:"b"},{type:"error",
-//   message:"c",code:3},{type:"error",message:"d",code:0}]) → [0,3]
+// 1. errorCode
+//   引数: notice（Notice）
+//   戻り値: number | undefined
+//     type が "error" → code
+//     それ以外 → undefined
+//   例: errorCode({ type: "error", message: "x", code: 404 }) → 404
+//
+// 2. uniqueCodes
+//   引数: notices（readonly Notice[]）
+//   戻り値: number[]
+//     エラー番号を最初に現れた順に並べた配列。番号がなければ []
+//   条件: errorCode の結果から undefined と2回目以降の同じ番号を除く（0 は残す）
+//   例:
+//     notices: [
+//       { type: "error", message: "a", code: 0 },
+//       { type: "warning", level: 4, message: "b" },
+//       { type: "error", message: "c", code: 3 },
+//       { type: "error", message: "d", code: 0 },
+//     ]
+//     結果: [0, 3]
 //
 // 復習 問8、問9、問10、02章Q05問14、03章Q03問12
 

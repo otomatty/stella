@@ -1,13 +1,27 @@
-// 問13 型 Vehicle（{ type: "car"; seats } か { type: "bike" }）を定義して export し、
-// capacity(vehicle: Vehicle) を書く。car は seats、bike は 1
-//     例: capacity({ type: "bike" }) → 1
-// 引数と戻り値に型注釈を付ける。
-// type と | を使い、判別可能なユニオン型を定義する。
+// 問13 乗り物の定員を調べ、残りの席数を求める
+// 型を1つ、関数を2つ書く。すべて export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// seatsLeft(vehicles: readonly Vehicle[], passengers: number): number | "不足"
-// capacity で定員を合計し、人数を引いて残席を返します。収まらなければ「不足」です。
-// 例 seatsLeft([{type:"bike"},{type:"car",seats:4}],5) → 0
+// 1. 型 Vehicle
+//   type が "car" → seats（number）
+//   type が "bike" → ほかのプロパティなし
+//   条件: type と | で、type プロパティで見分けられるユニオン型を書く
+//
+// 2. capacity
+//   引数: vehicle（Vehicle）
+//   戻り値: number
+//     type が "car" → seats
+//     type が "bike" → 1
+//   例: capacity({ type: "bike" }) → 1
+//
+// 3. seatsLeft
+//   引数: vehicles（readonly Vehicle[]）
+//   引数: passengers（number）※ 乗る人数
+//   戻り値: number | "不足"
+//     定員の合計が人数以上 → 定員の合計から人数を引いた数
+//     定員の合計が人数未満 → "不足"
+//   条件: 各乗り物の定員は capacity で求める
+//   例: seatsLeft([{ type: "bike" }, { type: "car", seats: 4 }], 5) → 0
 //
 // 復習 問5、問7、問11、02章Q04問1、03章Q01問14
-// ここに型 Vehicle と関数 capacity を書く
+
+// ここから下に書く

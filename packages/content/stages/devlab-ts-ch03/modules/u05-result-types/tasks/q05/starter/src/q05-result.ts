@@ -1,28 +1,50 @@
 // 問題
-// 文字列を数値に変換する処理を、例外を使わずに「成功」と「失敗」を値で返す形で書いてください。
+// 数値の読み取りに使う型を1つ、関数を4つ書く。すべて export する。
+// 成功と失敗を値で返し、例外は使わない。
 //
-// 1. 型 ParseResult を、次の2つのユニオン型として定義して export する
-//    - 成功: ok が true、value（数値）
-//    - 失敗: ok が false、error（文字列）
+// 1. 型 ParseResult
+//   ok が true → value（number）
+//   ok が false → error（string）
 //
-// 2. parseNumber(text)
-//    前後の空白を取り除いて数値に変換する。変換できれば成功を返す。
-//    空の文字列、または有限の数値にならないときは、失敗を返す。error は "数値ではありません: <text>"
-//    例: parseNumber(" 42 ") → { ok: true, value: 42 }
-//        parseNumber("abc")  → { ok: false, error: "数値ではありません: abc" }
-//    ヒント: Number(…)、Number.isFinite
+// 2. parseNumber
+//   引数: text（string）
+//   戻り値: ParseResult
+//     前後の空白を除くと空、または有限の数に変換できない → 失敗
+//     それ以外 → 変換した数を value に入れた成功（0 や負の小数も含む）
+//   条件:
+//     - 数値に変換する前に、前後の空白を除く
+//     - 失敗の error は "数値ではありません: " に元の text をつなぐ
+//   補足: 変換には Number、有限かどうかの確認には Number.isFinite が使える
+//   例: parseNumber(" 42 ") → { ok: true, value: 42 }
+//   例: parseNumber("12px") → { ok: false, error: "数値ではありません: 12px" }
 //
-// 3. unwrapOr(result, fallback)
-//    成功なら value を、失敗なら fallback を返す
+// 3. unwrapOr
+//   引数: result（ParseResult）
+//   引数: fallback（number）※ 失敗時に使う数値
+//   戻り値: number
+//     ok が true → value
+//     ok が false → fallback
+//   例: unwrapOr({ ok: false, error: "x" }, 0) → 0
 //
-// 4. sumValid(results)
-//    成功したものの value だけを合計する。引数は readonly ParseResult[]
+// 4. sumValid
+//   引数: results（readonly ParseResult[]）
+//   戻り値: number
+//     成功した結果の value の合計。成功がなければ 0
+//   例: sumValid([{ ok: true, value: 3 }, { ok: false, error: "x" }]) → 3
 //
-// 追加する関数も同じファイルから export します。
-// importNumbers(lines: readonly string[], mode: "strict" | "skip"): ParseResult
-// parseNumber を使い、strict なら最初の失敗を返します。skip は読み取れない入力を無視し、
-// 成功が1つもないときだけ「数値なし」で失敗とします。ほかは sumValid の合計で成功。空の strict は合計0です。
-// 例 importNumbers([" 2 ","?","3","x"],"skip") → {ok:true,value:5}
+// 5. importNumbers
+//   引数: lines（readonly string[]）
+//   引数: mode（"strict" | "skip"）※ 読み取れない行の扱い
+//   戻り値: ParseResult
+//     "strict" で失敗がある → 入力順で最初の失敗
+//     "skip" で成功が1つもない → { ok: false, error: "数値なし" }
+//     それ以外 → 読み取れた値の合計を入れた成功
+//   条件:
+//     - parseNumber で読み取り、合計は sumValid で求める
+//     - "skip" では失敗を飛ばし、0 も成功として扱う
+//     - "strict" で lines が空なら合計は 0
+//   例: importNumbers([" 2 ", "?", "3", "x"], "skip") → { ok: true, value: 5 }
+//   例: importNumbers(["2", "?", "x"], "strict") → { ok: false, error: "数値ではありません: ?" }
 //
 // 復習 問8、問13、問20、03章Q01問15、03章Q03問8、03章Q04問16
 

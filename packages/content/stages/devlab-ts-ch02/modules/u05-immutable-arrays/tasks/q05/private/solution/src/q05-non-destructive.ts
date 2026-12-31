@@ -11,11 +11,7 @@
 //
 // 3. sortByPrice(books)
 //    価格の安い順に並べた新しい配列を返す。同じ価格なら元の順のまま
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - readonly Book[] の引数に対して books.sort() を呼ぶと、どうなるか。それはなぜか
 
-// readonly Book[] には sort のような配列を書き換えるメソッドがないので、books.sort() は型エラーになる
 export type Book = {
   title: string;
   price: number;

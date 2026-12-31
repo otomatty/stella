@@ -1,9 +1,14 @@
-// 問1 開いているドアを閉める（closed にする）。それ以外はそのまま
-//     例: closeDoor({ state: "open" }) → { state: "closed" }
-// 引数と戻り値に型注釈を付ける。
-// 定義済みの Door 型を使い、state で状態を見分ける。
-// 状態を変えるときは、元のオブジェクトを変更せず、新しいオブジェクトを返す。
-// 鍵がかかっているときは、引数のオブジェクト自体を返してください。
+// 問1 開いているドアを閉める
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+// Door 型は定義済み（state でドアの状態を見分ける）。
+//
+// closeDoor
+//   引数: door（Door）
+//   戻り値: Door
+//     state が "open" → { state: "closed" }
+//     それ以外 → 引数の door をそのまま（同じオブジェクト）返す
+//   条件: door は変更せず、状態が変わるときは新しいオブジェクトを返す
+//   例: closeDoor({ state: "open" }) → { state: "closed" }
 
 export type Door = { state: "open" } | { state: "closed" } | { state: "locked"; key: string };
 

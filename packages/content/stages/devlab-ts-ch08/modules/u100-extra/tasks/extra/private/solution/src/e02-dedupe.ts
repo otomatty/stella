@@ -11,9 +11,6 @@
 // 覚えておく場所には Map を使う（09章で詳しく扱う。new Map()、get、set、delete、has が使えれば十分）
 //
 // 型変数を使い、fn の key と戻り値の型に合わせて get の型が決まるようにする
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - 失敗した結果も覚えてしまうと、どんな困りごとが起きるか
 
 export function dedupe<K extends string | number, V>(
   fn: (key: K) => Promise<V>,

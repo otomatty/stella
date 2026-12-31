@@ -16,11 +16,7 @@
 // 4. findEmail(emails, name)
 //    名前からメールアドレスを探して返す。見つからなければ null を返す（undefined ではない）
 //    emails の型は { [name: string]: string }、戻り値は string | null
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - このコードで、undefined（bio がない）と null（company がない）は、それぞれ何を表しているか
 
-// bio の undefined は「書いていない（値がない）」、company の null は「所属していない、と分かっている」を表す
 export type Profile = {
   name: string;
   bio?: string;

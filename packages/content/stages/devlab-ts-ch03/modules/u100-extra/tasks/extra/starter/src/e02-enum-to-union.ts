@@ -1,20 +1,40 @@
 // 問題
-// 下のコードは enum を使っています。サバイバルTypeScriptでは、enum の代わりに
-// ユニオン型を使うことを勧めています。次のように書き直してください。
+// サバイバルTypeScriptでは、enum の代わりにユニオン型を使う。
+// 型を1つ、定数を1つ、関数を2つ書き直し、関数を1つ追加する。すべて export する。
 //
-// 1. enum Color を消し、Color を "red" | "green" | "blue" のユニオン型にする
-// 2. COLOR_HEX を、as const を付けたオブジェクトにする（キーは色の名前、値は "#ff0000" など）
-// 3. toHex(color) と isColor(text) を、新しい Color と COLOR_HEX を使って書き直す
-//    呼び出す側は、toHex("red") のように文字列をそのまま渡せるようになる
+// 1. 型 Color
+//   "red"、"green"、"blue" のいずれか。
+//   条件: enum Color を取り除く
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - enum には、どんな問題があるか
+// 2. 定数 COLOR_HEX
+//   値: { red: "#ff0000", green: "#00ff00", blue: "#0000ff" }
+//   条件: 色の名前をキーにしたオブジェクトに as const を付ける
 //
-// 追加する関数も同じファイルから export します。
-// palette(texts: readonly string[]): { ok: true; colors: string[] } | { ok: false; index: number }
-// 前後の空白を取り小文字に直し、isColor で受け付けない最初の位置（0始まり）で失敗にします。
-// 成功なら toHex の値を重複なく先頭から並べます。
-// 例 palette([" Red ","GREEN","red"]) → {ok:true,colors:["#ff0000","#00ff00"]}
+// 3. toHex
+//   引数: color（Color）
+//   戻り値: string
+//     color に対応する COLOR_HEX の値
+//   例: toHex("red") → "#ff0000"
+//
+// 4. isColor
+//   引数: text（string）
+//   戻り値: boolean
+//     Color の色の名前と一致する → true
+//     それ以外 → false
+//   条件:
+//     - COLOR_HEX のキーで色の名前を確かめる
+//     - 大文字と小文字を区別する
+//   例: isColor("Red") → false
+//
+// 5. palette
+//   引数: texts（readonly string[]）
+//   戻り値: { ok: true; colors: string[] } | { ok: false; index: number }
+//     色の名前として受け付けない要素がある → 失敗。index は最初の位置（0始まり）
+//     それ以外 → 成功。colors に重複のない色の値を並べる。texts が空なら []
+//   条件:
+//     - 入力順に、前後の空白を除いてから小文字に直し、isColor で確かめる
+//     - 色の値は toHex を使い、同じ値は最初の1件を残す
+//   例: palette([" Red ", "GREEN", "red"]) → { ok: true, colors: ["#ff0000", "#00ff00"] }
 //
 // 復習 03章Q02問2、03章Q05問12、03章Q07問17、03章Q08問20
 
