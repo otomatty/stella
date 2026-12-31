@@ -121,6 +121,19 @@ describe("問題のレッスンの本文下", () => {
     }
   });
 
+  it("この課題の問題を自分の提出より前に表示する", () => {
+    const configured = vi.spyOn(apiClient, "isApiConfigured").mockReturnValue(true);
+    try {
+      const problem = { ...problemStep("submitted"), resultSource: "tests" } as const;
+      const markup = renderProblem(problem, [problem, anotherProblem("open")]);
+      const progressIndex = markup.indexOf("この課題の問題");
+      expect(progressIndex).toBeGreaterThanOrEqual(0);
+      expect(markup.indexOf("自分の提出")).toBeGreaterThan(progressIndex);
+    } finally {
+      configured.mockRestore();
+    }
+  });
+
   it.each<Partial<TaskProblemStepSummary>>([
     { resultSource: "manual" },
     { resultSource: "legacy-pass" },
