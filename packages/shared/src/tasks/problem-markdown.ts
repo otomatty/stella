@@ -2,7 +2,7 @@ export const PROBLEM_FIGURE_MARKER = "（図は Web の問題ページにあり�
 
 const exampleStart = /^例(?:[:：][ \t　]*|[ \t　]+|$)/;
 const condition = /^(条件|引数|入力|出力|戻り値)[:：][ \t　]*(.*)$/;
-const listItem = /^([ \t]*)(-|\d{1,9}\.)([ \t]+)(.*)$/;
+const listItem = /^([ \t]*)([-*+]|\d{1,9}\.)([ \t]+)(.*)$/;
 const review = /^復習[ \t　]+(.*)$/;
 const functionName = /^([A-Za-z_$][\w$]*)(?=\(|<)/;
 const declarationStart = /^(?:async\s+function|export|type|interface|const)\s+/;
@@ -23,6 +23,16 @@ const proseBrackets = new Map([
   ["『", "』"],
   ["【", "】"],
 ]);
+
+function lessThanIsComparison(text: string, index: number) {
+  if (text[index - 1] === " " || text[index + 1] === "=") return true;
+  // 数値が来る場合も、型引数の区切りや閉じ括弧が続く数値リテラル型は残す。
+  const right = text.slice(index + 1);
+  const number = /^\s*[+-]?(?:\d[\w.]*|\.\d+)(?:[+-]\d+)?/.exec(right);
+  if (!number) return false;
+  const rest = right.slice(number[0].length);
+  return !/^\s*(?:>|(?:,|[|&](?![|&])|extends\b)[^→]*?(?<!=)>(?![\w$]))/.test(rest);
+}
 
 /** 文字列の中の括弧・矢印と、型や例の区切りを見分ける。 */
 function inspectCode(text: string, prose = false) {
@@ -56,8 +66,8 @@ function inspectCode(text: string, prose = false) {
         lastArrow = i;
       }
     }
-    // 空白を挟む比較演算子と => は型引数の括弧として数えない。
-    if (char === "<" && (text[i - 1] === " " || text[i + 1] === "=")) continue;
+    // 比較演算子と => は型引数の括弧として数えない。
+    if (char === "<" && lessThanIsComparison(text, i)) continue;
     if (char === ">" && (text[i - 1] === "=" || (text[i - 1] === " " && brackets.at(-1) !== ">"))) {
       continue;
     }
@@ -278,11 +288,8 @@ function indent(line: string): number {
 }
 
 function inlineListDetail(line: string): string {
-  const item = listItem.exec(line);
-  if (item) {
-    const [, leading, marker, space, content] = item;
-    return leading + marker + space + inlineListContent(content);
-  }
+  const item = inlineListItem(line, problemInlineCode);
+  if (item !== undefined) return item;
   const marker = exampleStart.exec(line);
   if (!marker) {
     const label = condition.exec(line);
@@ -316,9 +323,16 @@ function inlineListDetail(line: string): string {
   );
 }
 
-function inlineListContent(content: string) {
+function inlineListItem(line: string, inline: Inline) {
+  const item = listItem.exec(line);
+  if (!item) return;
+  const [, leading, marker, space, content] = item;
+  return leading + marker + space + inlineListContent(content, inline);
+}
+
+function inlineListContent(content: string, inline: Inline) {
   const checkbox = /^\[[ xX]\][ \t]+/.exec(content)?.[0] ?? "";
-  return checkbox + problemInlineCode(content.slice(checkbox.length));
+  return checkbox + inline(content.slice(checkbox.length));
 }
 
 function readList(lines: readonly string[], start: number) {
@@ -335,7 +349,7 @@ function readList(lines: readonly string[], start: number) {
     const item = listItem.exec(line);
     if (!item) break;
     const [, leading, marker, , content] = item;
-    items.push(marker + " " + inlineListContent(content));
+    items.push(marker + " " + inlineListContent(content, problemInlineCode));
     next++;
     const firstContinuation = next;
     while (
@@ -787,7 +801,11 @@ function renderStructuredSection(
         blocks.push("**" + label + "**");
         const items = [value, ...children].map((line) => line.trim()).filter(Boolean);
         if (items.length)
-          blocks.push(items.map((item) => "- " + inline(item.replace(/^-\s+/, ""))).join("\n"));
+          blocks.push(
+            items
+              .map((item) => "- " + inlineListContent(listItem.exec(item)?.[4] ?? item, inline))
+              .join("\n"),
+          );
         break;
       }
       case "例": {
@@ -812,7 +830,11 @@ function renderStructuredSection(
       default:
         if (listItem.test(value)) {
           const [item, ...continuation] = dedent([value, ...children]);
-          blocks.push([item, ...continuation].map(inline).join("\n"));
+          blocks.push(
+            [item, ...continuation]
+              .map((raw) => inlineListItem(raw, inline) ?? inline(raw))
+              .join("\n"),
+          );
         } else {
           prose(value);
         }

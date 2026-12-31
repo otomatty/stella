@@ -970,3 +970,85 @@ describe("新形式の例と複数行の戻り値", () => {
     );
   });
 });
+
+describe("箇条書きと空白のない比較", () => {
+  it.each(["*", "+"])("%s と空白で始まる行を箇条書きにする", (marker) => {
+    expect(
+      problemCommentMarkdown([`${marker} 最初の条件`, `${marker} runTask(input) を呼ぶ。`]),
+    ).toBe(markdown(`${marker} 最初の条件`, `${marker} \`runTask(input)\` を呼ぶ。`));
+  });
+
+  it("空白が続かないアスタリスクを箇条書きにしない", () => {
+    expect(problemCommentMarkdown(["**強調**", "*2"])).not.toContain("\n");
+  });
+
+  it.each(["1<2", "n<0", "n=>n<0,n=>n+2"])(
+    "%s を含む例で、後続の条件をコードに含めない",
+    (comparison) => {
+      expect(
+        problemCommentMarkdown([`例: toFlag(${comparison}) → 1`, "条件: 入力を変更しない。"]),
+      ).toBe(
+        markdown(
+          "**例**",
+          "",
+          "```ts",
+          `toFlag(${comparison})`,
+          "→ 1",
+          "```",
+          "",
+          "- **条件**　入力を変更しない。",
+        ),
+      );
+    },
+  );
+
+  it("ジェネリックと複数行の例の区切りを保つ", () => {
+    expect(
+      problemCommentMarkdown([
+        "例: f<T>(",
+        "  new Map<string, number>(),",
+        "  new Array<number>(),",
+        "  g<2>(),",
+        ") → 1",
+        "条件: 入力を変更しない。",
+      ]),
+    ).toBe(
+      markdown(
+        "**例**",
+        "",
+        "```ts",
+        "f<T>(",
+        "  new Map<string, number>(),",
+        "  new Array<number>(),",
+        "  g<2>(),",
+        ")",
+        "→ 1",
+        "```",
+        "",
+        "- **条件**　入力を変更しない。",
+      ),
+    );
+  });
+
+  it("新形式の節と条件で箇条書きの記号とチェック欄を保つ", () => {
+    expect(
+      problemCommentMarkdown([
+        "runTask",
+        "  引数: input（string）",
+        "  戻り値: number",
+        "  - [ ] runTask(input) を呼ぶ。",
+        "    + [x] input を確かめる。",
+        "  条件:",
+        "    - [ ] runTask(input) を呼ぶ。",
+      ]),
+    ).toBe(
+      [
+        "## `runTask`",
+        markdown("```ts", "runTask(input: string): number", "```"),
+        markdown("- [ ] `runTask(input)` を呼ぶ。", "  + [x] `input` を確かめる。"),
+        "**条件**",
+        "- [ ] `runTask(input)` を呼ぶ。",
+      ].join("\n\n"),
+    );
+  });
+});
