@@ -1,7 +1,15 @@
-// 問1 右に90度回った向きを返す。up → right → down → left → up
-//     例: turnRight("up") → "right"
-// 引数と戻り値に型注釈を付ける。
-// 定義済みの Direction 型を使う。
+// 問1 右に90度回ったあとの向きを返す
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+// Direction 型は定義済み。
+//
+// turnRight
+//   引数: direction（Direction）
+//   戻り値: Direction
+//     direction が "up" → "right"
+//     direction が "right" → "down"
+//     direction が "down" → "left"
+//     direction が "left" → "up"
+//   例: turnRight("left") → "up"
 
 export type Direction = "up" | "down" | "left" | "right";
 

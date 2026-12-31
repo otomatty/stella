@@ -1,13 +1,26 @@
-// 問14 型 Unit（"mm"、"cm"、"m"）を定義して export し、toMillimeters(value: number, unit: Unit) を書く。
-// mm に直した値を返す
-//     例: toMillimeters(1.5, "m") → 1500
-// 引数と戻り値に型注釈を付ける。
-// type と | を使い、リテラル型のユニオンを定義する。
+// 問14 単位の違う長さをミリメートルにそろえて合計する
+// 型を1つ、関数を2つ書く。すべて export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// totalMm(lengths: readonly { value: number; unit: Unit }[]): number
-// 単位が混在する長さを toMillimeters でそろえて合算し、最後に整数へ四捨五入します。
-// 例 totalMm([{value:0.5,unit:"m"},{value:1.25,unit:"cm"},{value:4,unit:"mm"}]) → 517
+// 1. 型 Unit
+//   "mm"、"cm"、"m" のどれか
+//   条件: type と | でリテラル型のユニオンを定義する
+//
+// 2. toMillimeters
+//   引数: value（number）※ 長さ
+//   引数: unit（Unit）※ 元の単位
+//   戻り値: number
+//     unit が "mm" → value
+//     unit が "cm" → value の10倍
+//     unit が "m" → value の1000倍
+//   例: toMillimeters(1.5, "m") → 1500
+//
+// 3. totalMm
+//   引数: lengths（readonly { value: number; unit: Unit }[]）
+//   戻り値: number
+//     ミリメートルにそろえた長さの合計を整数に四捨五入した値。空の配列なら 0
+//   条件: 各要素を toMillimeters で変換し、すべて足してから丸める
+//   例: totalMm([{ value: 0.4, unit: "mm" }, { value: 0.4, unit: "mm" }]) → 1
 //
 // 復習 問8、問12、問13、02章Q01問14、03章Q01問16
-// ここに型 Unit と関数 toMillimeters を書く
+
+// ここから下に書く

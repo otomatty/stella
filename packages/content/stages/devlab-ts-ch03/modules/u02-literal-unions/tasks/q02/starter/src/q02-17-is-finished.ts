@@ -1,14 +1,26 @@
-// 問17 型 TaskStatus（"todo"、"doing"、"done"）を定義して export し、
-// isFinished(status: TaskStatus) を書く。done なら true
-//     例: isFinished("done") → true
-// 引数と戻り値に型注釈を付ける。
-// type と | を使い、リテラル型のユニオンを定義する。
+// 問17 取り消していないタスクの完了率を求める
+// 型を1つ、関数を2つ書く。すべて export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// completion(tasks: readonly (TaskStatus | "cancelled")[]): number | "未登録"
-// 取り消した "cancelled" を分母と分子の両方から除き、isFinished で完了を数え、
-// 全体に占める割合を百分率にして整数に四捨五入します。取り消しを除いて空なら「未登録」です。
-// 例 completion(["doing","done","done"]) → 67
+// 1. 型 TaskStatus
+//   "todo"、"doing"、"done" のどれか
+//   条件: type と | でリテラル型のユニオンを定義する
+//
+// 2. isFinished
+//   引数: status（TaskStatus）
+//   戻り値: boolean
+//     status が "done" → true
+//     それ以外 → false
+//   例: isFinished("done") → true
+//
+// 3. completion
+//   引数: tasks（readonly (TaskStatus | "cancelled")[]）
+//   戻り値: number | "未登録"
+//     取り消しを除くと0件 → "未登録"
+//     それ以外 → 完了数を取り消し以外の件数で割り、百分率にして整数に四捨五入
+//   条件: "cancelled" を除いたうえで isFinished を使って完了数を数える
+//   例: completion(["done", "cancelled", "doing"]) → 50
+//   例: completion(["cancelled"]) → "未登録"
 //
 // 復習 問7、問12、問16、02章Q04問14、03章Q01問10
-// ここに型 TaskStatus と関数 isFinished を書く
+
+// ここから下に書く
