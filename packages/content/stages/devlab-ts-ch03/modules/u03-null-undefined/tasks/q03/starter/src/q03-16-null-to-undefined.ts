@@ -1,13 +1,21 @@
-// 問16 null なら undefined に変える
-//     例: nullToUndefined(null) → undefined
-// 引数と戻り値に型注釈を付ける。
-// ?? で、値がない場合を扱う。
+// 問16 優先するメールアドレスを選ぶ
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// preferredEmail(record: { primary: string | null; backup?: string }): string | undefined
-// primary を nullToUndefined で変換し、なければ backup を使います。どちらもなければ undefined、
-// 選ばれた文字列は前後の空白を除きます。空文字も選択済みとして扱います。
-// 例 preferredEmail({primary:null,backup:" x "}) → "x"
+// 1. nullToUndefined
+//   引数: value（string | null）
+//   戻り値: string | undefined
+//     value が文字列 → value
+//     value が null → undefined
+//   条件: ?? を使う
+//
+// 2. preferredEmail
+//   引数: record（{ primary: string | null; backup?: string }）※ primary が優先、backup が予備
+//   戻り値: string | undefined
+//     primary が文字列（空文字も含む） → 前後の空白を除いた primary
+//     primary が null で backup がある → 前後の空白を除いた backup
+//     primary が null で backup がない → undefined
+//   条件: primary の変換に nullToUndefined を使う
+//   例: preferredEmail({ primary: "", backup: "z" }) → ""
 //
 // 復習 問3、問11、問14、02章Q02問3、03章Q01問12
 
