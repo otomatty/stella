@@ -1,43 +1,23 @@
-// 問13 null を飛ばして合計する
+// 問13 null を除いて合計と平均を求める
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
 //
-// 関数を2つ作り、どちらも同じファイルから export します。
+// 1. sumNonNull
+//   引数: values（readonly (number | null)[]）
+//   戻り値: number
+//     数値がある → 数値の合計
+//     数値がない → 0
+//   条件: === null か !== null で調べる
+//   例: sumNonNull([null]) → 0
 //
-// ## 1. `sumNonNull`
-//
-// `null` を飛ばして、残りの数値の合計を返します。
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-// - 値があるかは `=== null` または `!== null` で確かめる
-//
-// **例**
-//
-// ```ts
-// sumNonNull([1, null, 2])
-// → 3
-// ```
-//
-// ## 2. `meanPresent`
-//
-// `null` でない値の平均を返します。
-//
-// （図は Web の問題ページにあります）
-//
-// ```ts
-// meanPresent(values: readonly (number | null)[]): number | null
-// ```
-//
-// - `sumNonNull` の合計を、`null` でない要素の数で割ります。
-// - `0` も1件として数えます。
-// - `null` でない要素が1件もなければ `null` を返します。
-//
-// **例**
-//
-// ```ts
-// meanPresent([0, null, 5])
-// → 2.5
-// ```
+// 2. meanPresent
+//   引数: values（readonly (number | null)[]）
+//   戻り値: number | null
+//     数値がある → 合計を数値の件数で割った値
+//     数値がない → null
+//   条件:
+//     - 合計には sumNonNull を使う
+//     - 0 も件数に含める
+//   例: meanPresent([0, null, 5]) → 2.5
 //
 // 復習 問10、問11、問12、02章Q04問14、03章Q01問20
 

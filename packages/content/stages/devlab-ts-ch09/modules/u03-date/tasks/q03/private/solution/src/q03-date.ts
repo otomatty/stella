@@ -17,9 +17,6 @@
 //
 // 5. endOfMonth(date)
 //    date と同じ月の最終日の 0時0分の Date を返す（4月なら30日、2028年2月なら29日）
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - new Date(2026, 3, 31) は何月何日になるか。なぜそうなるか
 
 export function addDays(date: Date, n: number): Date {
   const result = new Date(date.getTime());

@@ -1,59 +1,32 @@
-// 問18 定数 WEEKEND を ["土", "日"] として as const で宣言して export し、isWeekendDay を書く
+// 問18 曜日を土日・平日・不明に分けて数える
+// 定数を1つ、関数を2つ書く。すべて export し、引数と戻り値に型注釈を付ける。
 //
-// 関数を2つ作り、どちらも同じファイルから `export` します。
+// 1. 定数 WEEKEND
+//   値: ["土", "日"]
+//   型: readonly ["土", "日"]
+//   条件: 宣言に as const を付ける
 //
-// ## 1. `isWeekendDay`
+// 2. isWeekendDay
+//   引数: day（string）
+//   戻り値: boolean
+//     day が WEEKEND のどちらかと一致する → true
+//     それ以外 → false
+//   例: isWeekendDay("日") → true
 //
-// 受け取った曜日が土日かを返します。
-//
-// ```ts
-// isWeekendDay(day: string)
-// ```
-//
-// | `day` | 返す値 |
-// | --- | --- |
-// | `WEEKEND` のどちらかと一致する | `true` |
-// | それ以外 | `false` |
-//
-// **条件**
-//
-// - 定数 `WEEKEND` の宣言に `as const` を付け、`export` する
-// - 引数と戻り値に型注釈を付ける
-//
-// **例**
-//
-// ```ts
-// isWeekendDay("日")
-// → true
-// ```
-//
-// ## 2. `weekSummary`
-//
-// 曜日の一覧から、土日・平日・不明の件数を返します。
-//
-// （図は Web の問題ページにあります）
-//
-// ```ts
-// weekSummary(days: readonly (string | null)[]): {
-//   weekend: number;
-//   work: number;
-//   unknown: number;
-// }
-// ```
-//
-// | 入力（文字列は前後の空白を除いたあと） | 件数を足す先 |
-// | --- | --- |
-// | `isWeekendDay` が `true` | 土日（`weekend`） |
-// | 月〜金の漢字1文字 | 平日（`work`） |
-// | `null`、空欄、月〜日の漢字1文字に当てはまらない文字列 | 不明（`unknown`） |
-//
-// **例**
-//
-// ```ts
-// weekSummary(["土", " 日 ", "火", null, "木曜", ""])
-// → { weekend: 2, work: 1, unknown: 3 }
-// ```
+// 3. weekSummary
+//   引数: days（readonly (string | null)[]）
+//   戻り値: { weekend: number; work: number; unknown: number }
+//     weekend → 土日の件数
+//     work → 平日の件数
+//     unknown → null、空文字、有効な曜日に当てはまらない文字列の件数
+//     配列が空なら、どの件数も0
+//   条件:
+//     - 文字列の前後の空白を除いてから曜日を判定する
+//     - 有効な曜日は「月、火、水、木、金、土、日」のどれか1文字
+//     - 土日の判定には isWeekendDay を使う
+//   例: weekSummary(["土", " 日 ", "火", null, "木曜", ""]) → { weekend: 2, work: 1, unknown: 3 }
+//   例: weekSummary(["月火", "☀"]) → { weekend: 0, work: 0, unknown: 2 }
 //
 // 復習 問7、問9、問15、03章Q02問6、03章Q03問12
 
-// ここに WEEKEND と関数 isWeekendDay を書く
+// ここから下に書く

@@ -1,110 +1,45 @@
 // 問題
+// 図形を扱う型を1つ、関数を3つ書く。すべて export する。
 //
-// 型を1つと関数を3つ作り、すべて同じファイルから export します。
+// 1. 型 Shape
+//   kind が "circle" → radius（number、半径）
+//   kind が "rect" → width（number、幅）、height（number、高さ）
+//   kind が "triangle" → base（number、底辺）、height（number、高さ）
 //
-// **2と3の条件**
+// 2. area
+//   引数: shape（Shape）
+//   戻り値: number
+//     kind が "circle" → Math.PI × 半径 × 半径
+//     kind が "rect" → 幅 × 高さ
+//     kind が "triangle" → 底辺 × 高さ ÷ 2
+//   条件: switch を使うなら、すべての kind の case を書く
+//   例: area({ kind: "triangle", base: 3, height: 4 }) → 6
 //
-// - `switch` を使うときは、すべての `kind` の `case` を書く（`switch` は04章で詳しく扱います）
+// 3. describeShape
+//   引数: shape（Shape）
+//   戻り値: string
+//     kind が "circle" → "円（半径 2）" の形
+//     kind が "rect" → "長方形（3 × 4）" の形
+//     kind が "triangle" → "三角形（底辺 3・高さ 4）" の形
+//   条件: switch を使うなら、すべての kind の case を書く
+//   補足: switch は04章で詳しく扱う
+//   例: describeShape({ kind: "rect", width: 3, height: 4 }) → "長方形（3 × 4）"
 //
-// ## 1. `Shape`
-//
-// 3種類の図形を表す型を定義します。
-//
-// | 図形 | `kind` | ほかのプロパティ |
-// | --- | --- | --- |
-// | 円 | `"circle"` | 半径 `radius: number` |
-// | 長方形 | `"rect"` | 幅 `width: number` と高さ `height: number` |
-// | 三角形 | `"triangle"` | 底辺 `base: number` と高さ `height: number` |
-//
-// **条件**
-//
-// - 3種類をユニオン型にし、`kind` で図形を見分けられるようにする
-//
-// ## 2. `area`
-//
-// 図形の面積を返します。
-//
-// | `kind` | 返す値 |
-// | --- | --- |
-// | `"circle"` | `Math.PI` × 半径 × 半径 |
-// | `"rect"` | 長方形の面積 |
-// | `"triangle"` | 底辺 × 高さ ÷ `2` |
-//
-// **例**
-//
-// ```ts
-// area({ kind: "triangle", base: 2, height: 3 })
-// → 3
-// ```
-//
-// ```ts
-// area({ kind: "circle", radius: 1 })
-// → Math.PI
-// ```
-//
-// ## 3. `describeShape`
-//
-// 図形の名前と寸法を表示する文字列を返します。
-//
-// | `kind` | 表示に入れる寸法 |
-// | --- | --- |
-// | `"circle"` | 半径 `radius` |
-// | `"rect"` | 幅 `width` と高さ `height` |
-// | `"triangle"` | 底辺 `base` と高さ `height` |
-//
-// - 寸法は全角のかっこで囲みます。
-// - `半径`、`底辺`、`高さ` と、その直後の数値の間には半角スペースを1つ入れます。
-// - 長方形の寸法は、幅と高さを `" × "` でつなぎます。`×` の両側は半角スペースです。
-// - 三角形の底辺と高さの表示は `"・"` でつなぎます。
-//
-// **例**
-//
-// ```ts
-// describeShape({ kind: "circle", radius: 2 })
-// → "円（半径 2）"
-// ```
-//
-// ```ts
-// describeShape({ kind: "rect", width: 3, height: 4 })
-// → "長方形（3 × 4）"
-// ```
-//
-// ```ts
-// describeShape({ kind: "triangle", base: 3, height: 4 })
-// → "三角形（底辺 3・高さ 4）"
-// ```
-//
-// ## 4. `largestShape`
-//
-// 指定した面積以上の図形から、面積がいちばん大きいものを1つ選んで返します。
-//
-// （図は Web の問題ページにあります）
-//
-// ```ts
-// largestShape(
-//   shapes: readonly (Shape | null)[],
-//   minimum: number,
-// ): { label: string; area: number } | null
-// ```
-//
-// 1. 測定なし（`null`）を除きます。
-// 2. `area` で面積を求め、`minimum` より小さい図形を除きます。
-// 3. 残った中で、面積がいちばん大きい図形を選びます。同じ面積なら先に現れた方を選びます。
-// 4. 図形が1つも残らなければ `null` を返します。
-//
-// - `label` には、選んだ図形を `describeShape` で表示した文字列を入れます。
-// - `area` には、面積を比べたあとで四捨五入し、小数第1位までにした値を入れます。
-//
-// **例**
-//
-// ```ts
-// largestShape([
-//   null,
-//   { kind: "triangle", base: 2, height: 3 },
-//   { kind: "circle", radius: 1 },
-// ], 3)
-// → { label: "円（半径 1）", area: 3.1 }
-// ```
+// 4. largestShape
+//   引数: shapes（readonly (Shape | null)[]）
+//   引数: minimum（number）※ 対象にする面積の下限
+//   戻り値: { label: string; area: number } | null
+//     対象がない → null
+//     対象がある → 面積が最大の図形について次の2つを返す
+//       label → describeShape で作った説明
+//       area → 面積を小数第1位までに四捨五入した値
+//   条件:
+//     - null と、面積が minimum 未満の図形は除く
+//     - area で求めた面積を丸める前に比べ、同じなら最初の図形を選ぶ
+//   例:
+//     shapes: [null, { kind: "triangle", base: 2, height: 3 }, { kind: "circle", radius: 1 }]
+//     minimum: 3
+//     結果: { label: "円（半径 1）", area: 3.1 }
 //
 // 復習 問1、問5、問20、03章Q01問14、03章Q02問17、03章Q03問13
 

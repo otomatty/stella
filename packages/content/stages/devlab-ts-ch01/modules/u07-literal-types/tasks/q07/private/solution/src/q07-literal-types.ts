@@ -7,9 +7,6 @@
 //
 // 2. 定数 START_POSITION を、export を付けて宣言してください
 //    - 値は 0。型注釈は書かずに、推論される型が 0 になるようにする
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - let で宣言した場合と const で宣言した場合で、推論される型がどう変わるか。なぜそうなるのか
 
 export function move(position: number, direction: "up" | "down"): number {
   if (direction === "up") {
@@ -18,7 +15,6 @@ export function move(position: number, direction: "up" | "down"): number {
   return position - 1;
 }
 
-// let だと再代入できるので number に広がる（widening）。const は再代入できないので 0 のまま
 export const START_POSITION = 0;
 
 export function elevator(

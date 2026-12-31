@@ -1,57 +1,27 @@
-// 問14 型 Limitを定義して export し、isWithinLimit を書く
+// 問14 上限を超えない数値を数える
+// 型を1つ、関数を2つ書く。すべて export し、引数と戻り値に型注釈を付ける。
 //
-// 型を1つ、関数を2つ作り、どれも同じファイルから export します。
+// 1. 型 Limit
+//   数値、または "無制限"
 //
-// ## 1. `Limit`
+// 2. isWithinLimit
+//   引数: value（number）
+//   引数: limit（Limit）
+//   戻り値: boolean
+//     limit が "無制限" → true
+//     limit が数値で value が limit 以下 → true
+//     それ以外 → false
+//   条件: "無制限" と === で比べて場合を分ける
+//   例: isWithinLimit(3, 3) → true
 //
-// 数値か `"無制限"` を表す型を定義します。
-//
-// ## 2. `isWithinLimit`
-//
-// 値が上限を超えていないかを真偽値で返します。
-//
-// ```ts
-// isWithinLimit(value: number, limit: Limit): boolean
-// ```
-//
-// | 上限 `limit` | 返す値 |
-// | --- | --- |
-// | `"無制限"` | 常に `true` |
-// | 数値 | `value` が `limit` 以下なら `true`、それ以外は `false` |
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-// - `"無制限"` と `===` で比較して、場合を分ける
-//
-// **例**
-//
-// ```ts
-// isWithinLimit(5, 3)
-// → false
-// ```
-//
-// ## 3. `withinCount`
-//
-// `0` 以上で `isWithinLimit` が `true` になる値の数を返します。
-//
-// （図は Web の問題ページにあります）
-//
-// ```ts
-// withinCount(values: readonly number[], limit: Limit): number
-// ```
-//
-// - `"無制限"` でも負の数は数に入れません。
-//
-// **例**
-//
-// ```ts
-// withinCount([-1, 0, 1, 2], 1)
-// → 2
-// ```
-//
-// `-1` は負の数、`2` は上限を超える数なので、`0` と `1` を数えます。
+// 3. withinCount
+//   引数: values（readonly number[]）
+//   引数: limit（Limit）
+//   戻り値: number
+//     0以上で isWithinLimit が true になる数の件数。空の配列なら 0
+//   条件: "無制限" のときも負の数を除く
+//   例: withinCount([-1, 0, 1], "無制限") → 2
 //
 // 復習 問5、問10、問13、01章Q06問18、02章Q04問7
 
-// ここに型 Limit と関数 isWithinLimit を書く
+// ここから下に書く

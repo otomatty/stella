@@ -1,22 +1,16 @@
-// 問5 数値なら true
+// 問5 値の型が数値かどうかを調べる
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
 //
-// | 受け取る値 | 返す値 |
-// | --- | --- |
-// | 数値 | `true` |
-// | 文字列 | `false` |
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-// - 引数の型にはユニオン型を直接書く
-// - `typeof` で値の型を確かめて、場合を分ける
-//
-// **例**
-//
-// ```ts
-// isNumberValue(1)
-// → true
-// ```
+// isNumberValue
+//   引数: value（string | number）
+//   戻り値: boolean
+//     value の型が number → true（NaN も含む）
+//     value の型が string → false
+//   条件:
+//     - 引数の型にユニオン型を直接書く
+//     - typeof で型を調べる
+//   例: isNumberValue(NaN) → true
+//   例: isNumberValue("1") → false
 //
 // 復習 問3、問4、01章Q06問1
 

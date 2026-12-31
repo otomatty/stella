@@ -1,42 +1,25 @@
-// 問10 STATUSES の何番目かを返す
+// 問10 状態の位置を調べ、状態の配列をその位置で並べる
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// 定数 STATUSES と Status 型は定義済み。
 //
-// 関数を2つ作り、どちらも同じファイルから `export` します。
+// 1. statusIndex
+//   引数: status（Status）
+//   戻り値: number
+//     STATUSES の中で status がある位置（0から数える）
+//   例: statusIndex("done") → 2
 //
-// ## 1. `statusIndex`
-//
-// `STATUSES` の中で、受け取ったステータスがある位置を返します。位置は `0` から数えます。
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-// - 定義済みの `STATUSES` と `Status` を使う
-//
-// **例**
-//
-// ```ts
-// statusIndex("done")
-// → 2
-// ```
-//
-// ## 2. `byStatus`
-//
-// ステータスを、その位置と組にして返します。
-//
-// ```ts
-// byStatus(items: readonly Status[]): [number, Status][]
-// ```
-//
-// 1. `statusIndex` で求めた位置を先に、ステータスを後に置いて組にします。
-// 2. 位置の小さい順に並べます。
-//
-// - 元の配列は変更しません。
-//
-// **例**
-//
-// ```ts
-// byStatus(["done", "todo", "doing", "todo"])
-// → [[0, "todo"], [0, "todo"], [1, "doing"], [2, "done"]]
-// ```
+// 2. byStatus
+//   引数: items（readonly Status[]）
+//   戻り値: [number, Status][]
+//     [位置, 状態] の組を、位置の小さい順に並べた配列
+//     空の配列なら []
+//   条件:
+//     - 位置は statusIndex で求める
+//     - 同じ状態が複数あってもすべて残す
+//     - 元の配列は変更しない
+//   例:
+//     items: ["done", "todo", "doing", "todo"]
+//     結果: [[0, "todo"], [0, "todo"], [1, "doing"], [2, "done"]]
 //
 // 復習 問3、問9、02章Q06問20、03章Q02問17
 

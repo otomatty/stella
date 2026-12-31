@@ -1,50 +1,27 @@
-// 問7 名前と価格を持つ商品を作り、値引きに下限を設ける
+// 問7 商品を作り、値引きした商品を作る
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Named 型と Priced 型は定義済み。
 //
-// 関数を2つ作り、どちらも同じファイルから export します。
+// 1. makeItem
+//   引数: name（string）
+//   引数: price（number）※ 価格
+//   戻り値: Named & Priced
+//     name → 渡された商品名
+//     price → 渡された価格（0もそのまま）
+//   条件:
+//     - function で宣言する
+//     - 戻り値の型に Named & Priced と書く
+//   例: makeItem("水", 0) → { name: "水", price: 0 }
 //
-// ## 1. `makeItem`
-//
-// `name` と `price` をまとめた商品を返します。
-//
-// **条件**
-//
-// - `makeItem` は `function` で宣言する
-// - 引数と戻り値に型注釈を付ける
-// - 戻り値の型は `Named & Priced` と書く
-//
-// **例**
-//
-// ```ts
-// makeItem("りんご", 150)
-// → { name: "りんご", price: 150 }
-// ```
-//
-// ## 2. `saleItem`
-//
-// 元の商品と同じ名前で、値引きした商品を返します。
-//
-// ```ts
-// saleItem(item: Named & Priced, off: number): Named & Priced
-// ```
-//
-// | 元の価格から `off` 円を引いた値 | 新しい価格 |
-// | --- | --- |
-// | `0` 円以上 | 引いた値 |
-// | `0` 円より小さい | `0` 円 |
-//
-// - 元の価格と値引き額 `off` は、どちらも `0` 以上の整数です。
-// - 元の商品は変えません。
-//
-// **条件**
-//
-// - 新しい商品は `makeItem` で作る
-//
-// **例**
-//
-// ```ts
-// saleItem({ name: "茶", price: 100 }, 30)
-// → { name: "茶", price: 70 }
-// ```
+// 2. saleItem
+//   引数: item（Named & Priced）※ 元の商品。価格は0以上の整数
+//   引数: off（number）※ 値引き額。0以上の整数
+//   戻り値: Named & Priced
+//     name → item の名前
+//     price → 元の価格から off を引いた額。下限は0円
+//   条件: makeItem で商品を作り、元の商品は変更しない
+//   例: saleItem({ name: "茶", price: 100 }, 30) → { name: "茶", price: 70 }
+//   例: saleItem({ name: "本", price: 500 }, 600) → { name: "本", price: 0 }
 //
 // 復習 問2、問6、02章Q01問8
 

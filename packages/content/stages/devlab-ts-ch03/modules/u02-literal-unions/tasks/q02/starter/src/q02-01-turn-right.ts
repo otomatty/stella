@@ -1,27 +1,15 @@
-// 問1 右に90度回った向きを返す
+// 問1 右に90度回ったあとの向きを返す
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+// Direction 型は定義済み。
 //
-// 受け取った向きに応じて、次の値を返します。
-//
-// （図は Web の問題ページにあります）
-//
-// | 受け取る向き | 返す向き |
-// | --- | --- |
-// | `"up"` | `"right"` |
-// | `"right"` | `"down"` |
-// | `"down"` | `"left"` |
-// | `"left"` | `"up"` |
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-// - 定義済みの `Direction` 型を使う
-//
-// **例**
-//
-// ```ts
-// turnRight("up")
-// → "right"
-// ```
+// turnRight
+//   引数: direction（Direction）
+//   戻り値: Direction
+//     direction が "up" → "right"
+//     direction が "right" → "down"
+//     direction が "down" → "left"
+//     direction が "left" → "up"
+//   例: turnRight("left") → "up"
 
 export type Direction = "up" | "down" | "left" | "right";
 

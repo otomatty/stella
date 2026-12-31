@@ -1,52 +1,33 @@
-// 問15 open か assigned のチケットを、resolution を付けて closed にする
+// 問15 チケットに解決内容を付けて完了にする
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Ticket 型は定義済み（status でチケットの状態を見分ける）。
 //
-// 関数を2つ作り、どちらも同じファイルから export します。
+// 1. closeTicket
+//   引数: ticket（Ticket）
+//   引数: resolution（string）※ 解決内容
+//   戻り値: Ticket
+//     status が "open" か "assigned" → "closed" にして題名と解決内容を入れる
+//     status が "closed" → ticket をそのまま返す
+//   条件: ticket は変更せず、完了にするときは新しいオブジェクトを返す
+//   例:
+//     ticket: { status: "open", title: "バグ" }
+//     resolution: "修正済み"
+//     結果: { status: "closed", title: "バグ", resolution: "修正済み" }
 //
-// ## 1. `closeTicket`
-//
-// 完了の操作をしたあとのチケットを返します。
-//
-// | チケットの状態 | 返す値 |
-// | --- | --- |
-// | `"open"` または `"assigned"` | 解決内容 `resolution` を付けた、新しい `"closed"` のチケット |
-// | `"closed"` | 受け取ったチケットをそのまま |
-//
-// - 元のオブジェクトは変更しません。
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-// - 定義済みの `Ticket` 型を使う
-// - `status` で状態を見分ける
-//
-// **例**
-//
-// ```ts
-// closeTicket({ status: "open", title: "バグ" }, "修正済み")
-// → { status: "closed", title: "バグ", resolution: "修正済み" }
-// ```
-//
-// ## 2. `tryClose`
-//
-// チケットを完了にできるかを確かめ、操作の結果を返します。
-//
-// ```ts
-// tryClose(
-//   ticket: Ticket,
-//   resolution: string,
-// ): { ok: true; ticket: Ticket } | { ok: false; error: string }
-// ```
-//
-// 1. すでに完了していれば `{ ok: false, error: "完了済み" }` を返します。
-// 2. `resolution` の前後の空白を除きます。空の文字列なら `{ ok: false, error: "内容なし" }` を返します。
-// 3. 空白を除いた解決内容で `closeTicket` を使います。`ok` を `true` にし、その結果を `ticket` に入れて返します。
-//
-// **例**
-//
-// ```ts
-// tryClose({ status: "assigned", title: "X", assignee: "海" }, " 修正 ")
-// → { ok: true, ticket: { status: "closed", title: "X", resolution: "修正" } }
-// ```
+// 2. tryClose
+//   引数: ticket（Ticket）
+//   引数: resolution（string）※ 解決内容
+//   戻り値: { ok: true; ticket: Ticket } | { ok: false; error: string }
+//     status が "closed" → { ok: false, error: "完了済み" }
+//     resolution の前後の空白を除くと空 → { ok: false, error: "内容なし" }
+//     それ以外 → 成功。ticket に完了後のチケットを入れる
+//   条件:
+//     - 上から順に確かめる
+//     - 成功時は前後の空白を除いた解決内容で closeTicket を使う
+//   例:
+//     ticket: { status: "assigned", title: "X", assignee: "海" }
+//     resolution: " 修正 "
+//     結果: { ok: true, ticket: { status: "closed", title: "X", resolution: "修正" } }
 //
 // 復習 問3、問11、問14、01章Q05問9、03章Q05問15
 

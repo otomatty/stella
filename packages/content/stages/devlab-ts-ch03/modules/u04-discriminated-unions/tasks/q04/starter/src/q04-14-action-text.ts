@@ -1,77 +1,32 @@
-// 問14 イベントを型で見分け、最後のクリックを表示する
+// 問14 操作を表示し、一覧から最後のクリックを探す
+// 型を1つ、関数を2つ書く。すべて export し、引数と戻り値に型注釈を付ける。
 //
-// 型を1つと関数を2つ作り、すべて同じファイルから export します。
+// 1. 型 UserAction
+//   kind が "click" → x（number）、y（number）
+//   kind が "key" → key（string）
+//   条件: type と | で、kind で見分けられるユニオン型を書く
 //
-// ## 1. `UserAction`
+// 2. actionText
+//   引数: event（UserAction）
+//   戻り値: string
+//     kind が "click" → x、y の順で "click(10, 20)" の形
+//     kind が "key" → key を入れて "key(Enter)" の形
+//   例: actionText({ kind: "key", key: "Enter" }) → "key(Enter)"
 //
-// クリックとキー入力を表す型を定義します。
-//
-// | 操作 | `kind` | ほかのプロパティ |
-// | --- | --- | --- |
-// | クリック | `"click"` | 位置 `x: number` と `y: number` |
-// | キー入力 | `"key"` | キーの名前 `key: string` |
-//
-// **条件**
-//
-// - `type` と `|` を使い、判別可能なユニオン型を定義する
-//
-// ## 2. `actionText`
-//
-// 操作を表示する文字列を返します。
-//
-// ```ts
-// actionText(event: UserAction): string
-// ```
-//
-// | `kind` | 返す値 |
-// | --- | --- |
-// | `"click"` | `"click(10, 20)"` の形。かっこ内は `x`、`y` の順 |
-// | `"key"` | `"key(Enter)"` の形。かっこ内は `key` |
-//
-// - クリックの表示では、カンマの後ろに半角スペースを1つ入れます。
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-//
-// **例**
-//
-// ```ts
-// actionText({ kind: "click", x: 10, y: 20 })
-// → "click(10, 20)"
-// ```
-//
-// ```ts
-// actionText({ kind: "key", key: "Enter" })
-// → "key(Enter)"
-// ```
-//
-// ## 3. `lastClick`
-//
-// 最後のクリックを表示する文字列を返します。
-//
-// ```ts
-// lastClick(events: readonly UserAction[]): string | undefined
-// ```
-//
-// | クリック | 返す値 |
-// | --- | --- |
-// | ある | 最後に現れたクリックを `actionText` で表示した文字列 |
-// | ない | `undefined` |
-//
-// - キー入力は飛ばします。
-//
-// **例**
-//
-// ```ts
-// lastClick([
-//   { kind: "click", x: 1, y: 2 },
-//   { kind: "click", x: 0, y: -3 },
-//   { kind: "key", key: "a" },
-// ])
-// → "click(0, -3)"
-// ```
+// 3. lastClick
+//   引数: events（readonly UserAction[]）
+//   戻り値: string | undefined
+//     クリックがある → 最後のクリックを actionText で表示した文字列
+//     クリックがない（空の配列も含む） → undefined
+//   条件: キー入力は飛ばす
+//   例:
+//     events: [
+//       { kind: "click", x: 1, y: 2 },
+//       { kind: "click", x: 0, y: -3 },
+//       { kind: "key", key: "a" },
+//     ]
+//     結果: "click(0, -3)"
 //
 // 復習 問1、問9、問12、02章Q06問9、03章Q03問9
 
-// ここに型 UserAction と関数 actionText を書く
+// ここから下に書く

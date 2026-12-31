@@ -1,54 +1,25 @@
-// 問12 型 Replyを定義して export し、answerText を書く
+// 問12 回答を表示し、「はい」の数を数える
+// 型を1つ、関数を2つ書く。すべて export し、引数と戻り値に型注釈を付ける。
 //
-// 型を1つ、関数を2つ作り、どれも同じファイルから export します。
+// 1. 型 Reply
+//   真偽値、または "未回答"
 //
-// ## 1. `Reply`
+// 2. answerText
+//   引数: reply（Reply）
+//   戻り値: string
+//     reply が true → "はい"
+//     reply が false → "いいえ"
+//     reply が "未回答" → そのまま
+//   条件: "未回答" と === で比べて場合を分ける
+//   例: answerText(false) → "いいえ"
 //
-// 真偽値か `"未回答"` を表す型を定義します。
-//
-// ## 2. `answerText`
-//
-// 回答を表示する文字列を返します。
-//
-// ```ts
-// answerText(reply: Reply): string
-// ```
-//
-// | `reply` | 返す値 |
-// | --- | --- |
-// | `true` | `"はい"` |
-// | `false` | `"いいえ"` |
-// | `"未回答"` | `"未回答"` |
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-// - `"未回答"` と `===` で比較して、場合を分ける
-//
-// **例**
-//
-// ```ts
-// answerText(false)
-// → "いいえ"
-// ```
-//
-// ## 3. `yesCount`
-//
-// `answerText` の結果が `"はい"` になる回答の数を返します。
-//
-// ```ts
-// yesCount(replies: readonly Reply[]): number
-// ```
-//
-// - `"未回答"` は数に入れません。
-//
-// **例**
-//
-// ```ts
-// yesCount([false, "未回答", true, true])
-// → 2
-// ```
+// 3. yesCount
+//   引数: replies（readonly Reply[]）
+//   戻り値: number
+//     answerText の結果が "はい" になる回答の数。空の配列なら 0
+//   例: yesCount([false, "未回答", true, true]) → 2
+//   例: yesCount([]) → 0
 //
 // 復習 問5、問7、問10、01章Q07問10、02章Q04問7
 
-// ここに型 Reply と関数 answerText を書く
+// ここから下に書く

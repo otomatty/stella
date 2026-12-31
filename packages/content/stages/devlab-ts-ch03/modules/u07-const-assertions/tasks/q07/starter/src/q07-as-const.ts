@@ -1,85 +1,57 @@
 // 問題
+// 定数を1つ直し、定数を1つ、関数を3つ書く。すべて export する。
+// 定数 STATUSES と Status 型は定義済み。
+// タスクの状態を進め、表示名と今回完了したタスクの番号を求める。
 //
-// タスクのステータスを扱います。定数を整え、関数を3つ作って同じファイルから `export` します。
+// 1. 定数 STATUSES
+//   値: ["todo", "doing", "done"]
+//   型: readonly ["todo", "doing", "done"]
+//   条件:
+//     - 雛形の宣言に as const を付ける
+//     - Status 型の宣言は書き換えない
+//   補足: Status は "todo" | "doing" | "done" になる。型の書き方は07章で扱う
 //
-// ## 1. `STATUSES`
+// 2. nextStatus
+//   引数: status（Status）
+//   戻り値: Status
+//     status が最後の "done" → "done" のまま
+//     それ以外 → STATUSES で status の1つ先にある状態
+//   条件:
+//     - STATUSES と indexOf で位置を調べる
+//     - 関数の中に "todo" などの状態名を直接書かない
+//   例: nextStatus("todo") → "doing"
+//   例: nextStatus("done") → "done"
 //
-// **条件**
+// 3. 定数 STATUS_LABELS
+//   値: { todo: "未着手", doing: "作業中", done: "完了" }
+//   型: { readonly todo: "未着手"; readonly doing: "作業中"; readonly done: "完了" }
+//   条件: 宣言に as const を付ける
 //
-// - 定数 `STATUSES` に `as const` を付ける
-// - その下の `Status` 型の定義は書き換えない。型の書き方は07章で扱います
+// 4. labelOf
+//   引数: status（Status）
+//   戻り値: 型注釈は書かない。"未着手" | "作業中" | "完了" に推論される
+//     STATUS_LABELS で status に対応する表示名
+//   条件: as const によって推論された戻り値の型を確かめる
+//   例: labelOf("todo") → "未着手"
 //
-// `as const` を付けると、`Status` は `"todo" | "doing" | "done"` になります。
-//
-// ## 2. `nextStatus`
-//
-// `STATUSES` の並びで、`status` の1つ先のステータスを返します。
-//
-// | `status` | 返す値 |
-// | --- | --- |
-// | 最後の `"done"` | `"done"` |
-// | それ以外 | 1つ先のステータス |
-//
-// **条件**
-//
-// - `STATUSES` と `indexOf` を使う
-// - `"todo"` などのステータスの文字列を関数の中に直接書かない
-//
-// ## 3. `STATUS_LABELS`
-//
-// ステータスごとの表示名を定数に入れます。
-//
-// | ステータス | 表示名 |
-// | --- | --- |
-// | `todo` | `"未着手"` |
-// | `doing` | `"作業中"` |
-// | `done` | `"完了"` |
-//
-// **条件**
-//
-// - 定数の宣言に `as const` を付け、`export` する
-//
-// ## 4. `labelOf`
-//
-// `status` に対応する表示名を `STATUS_LABELS` から返します。
-//
-// **条件**
-//
-// - 戻り値に型注釈を書かない
-// - `as const` によって、戻り値がどんな型に推論されるかを確かめる
-//
-// ## 5. `advance`
-//
-// 処理後の全行の表示と、今回初めて完了した行の番号を返します。
-//
-// （図は Web の問題ページにあります）
-//
-// ```ts
-// advance(
-//   rows: readonly ({ id: number } & { status: Status; locked?: boolean })[],
-// ): { labels: string[]; newlyDone: number[] }
-// ```
-//
-// | 行の状態 | 次のステータス |
-// | --- | --- |
-// | ロックされている（`locked` が `true`） | そのまま |
-// | それ以外 | `nextStatus` で1段階進めたステータス |
-//
-// - `labels` には全行の表示を並べます。
-// - 表示は `"#番号 表示名"` の形にします。`#` を付けた番号と、`labelOf` で求めた表示名を、半角スペース1つでつなぎます。
-// - `newlyDone` には、今回初めて `"done"` になった行の `id` だけを並べます。
-// - 元の配列は変えません。
-//
-// **例**
-//
-// ```ts
-// advance([
-//   { id: 1, status: "todo" },
-//   { id: 2, status: "doing" },
-//   { id: 3, status: "done" },
-// ])
-// → { labels: ["#1 作業中", "#2 完了", "#3 完了"], newlyDone: [2] }
-// ```
+// 5. advance
+//   引数: rows（readonly ({ id: number } & { status: Status; locked?: boolean })[]）
+//   戻り値: { labels: string[]; newlyDone: number[] }
+//     labels → 全行を "#番号 表示名" の形にした配列
+//     newlyDone → 今回 "done" に変わった行だけの id の配列
+//   条件:
+//     - locked が true の行は状態をそのまま使う。それ以外は nextStatus で進める
+//     - 表示名には labelOf を使い、番号との間は半角スペース1つ
+//     - どちらの配列も入力順で並べる。rows が空なら両方とも []
+//     - 元の配列は変更しない
+//   例:
+//     rows: [
+//       { id: 0, status: "doing", locked: true },
+//       { id: 1, status: "todo" },
+//       { id: 2, status: "doing" },
+//       { id: 3, status: "done" },
+//     ]
+//     結果: { labels: ["#0 作業中", "#1 作業中", "#2 完了", "#3 完了"], newlyDone: [2] }
 //
 // 復習 問11、問16、問20、03章Q02問17、03章Q04問16、03章Q05問12、03章Q06問15
 

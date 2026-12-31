@@ -1,86 +1,31 @@
-// 問18 型 Tokenを定義して export し、tokenText を書く
+// 問18 数値と記号の並びを調べ、正しい式を文字列にする
+// 型を1つ、関数を2つ書く。すべて export し、引数と戻り値に型注釈を付ける。
 //
-// 型を1つと関数を2つ作り、すべて同じファイルから export します。
+// 1. 型 Token
+//   type が "number" → value（number）
+//   type が "plus" → ほかのプロパティなし
+//   type が "minus" → ほかのプロパティなし
+//   条件: type と | で、type プロパティで見分けられるユニオン型を書く
 //
-// ## 1. `Token`
+// 2. tokenText
+//   引数: token（Token）
+//   戻り値: string
+//     type が "number" → value を文字列にしたもの
+//     type が "plus" → "+"
+//     type が "minus" → "-"
+//   例: tokenText({ type: "plus" }) → "+"
 //
-// 式を作る1つ分の数値や演算子を表す型を定義します。
-//
-// | 式の部品 | `type` | ほかのプロパティ |
-// | --- | --- | --- |
-// | 数値 | `"number"` | 数値 `value: number` |
-// | 足す記号 | `"plus"` | なし |
-// | 引く記号 | `"minus"` | なし |
-//
-// **条件**
-//
-// - `type` と `|` を使い、判別可能なユニオン型を定義する
-//
-// ## 2. `tokenText`
-//
-// 式の部品1つを文字列にして返します。
-//
-// ```ts
-// tokenText(token: Token): string
-// ```
-//
-// | `type` | 返す値 |
-// | --- | --- |
-// | `"number"` | `value` を文字列にしたもの |
-// | `"plus"` | `"+"` |
-// | `"minus"` | `"-"` |
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-//
-// **例**
-//
-// ```ts
-// tokenText({ type: "plus" })
-// → "+"
-// ```
-//
-// ## 3. `expression`
-//
-// 正しく並んだ数値と演算子を、1つの文字列にして返します。
-//
-// （図は Web の問題ページにあります）
-//
-// ```ts
-// expression(tokens: readonly Token[]): string | null
-// ```
-//
-// | 並び方 | 返す値 |
-// | --- | --- |
-// | 数値で始まり、数値と演算子が交互に並び、数値で終わる | 各部品を `tokenText` で表示し、半角スペース1つずつでつないだ文字列 |
-// | 数値が1個だけ | その数値を `tokenText` で表示した文字列 |
-// | 空の配列 | `null` |
-// | 数値が連続する | `null` |
-// | 演算子が先頭か末尾にある | `null` |
-// | 演算子が連続する | `null` |
-//
-// **例**
-//
-// ```ts
-// expression([
-//   { type: "number", value: 0 },
-//   { type: "minus" },
-//   { type: "number", value: 2 },
-// ])
-// → "0 - 2"
-// ```
-//
-// ```ts
-// expression([{ type: "number", value: 0 }, { type: "number", value: 2 }])
-// → null
-// ```
-//
-// ```ts
-// expression([{ type: "number", value: 0 }, { type: "minus" }])
-// → null
-// ```
+// 3. expression
+//   引数: tokens（readonly Token[]）
+//   戻り値: string | null
+//     数値と演算子が交互に並び、最初と最後が数値 → 式の文字列
+//     数値1個だけ → その数値の文字列
+//     空の配列、数値同士か演算子同士が連続、先頭か末尾が演算子 → null
+//   条件: 有効な式は tokenText の結果を半角スペースでつなぐ
+//   例:
+//     tokens: [{ type: "number", value: 0 }, { type: "minus" }, { type: "number", value: 2 }]
+//     結果: "0 - 2"
 //
 // 復習 問6、問9、問11、03章Q01問3、03章Q03問18
 
-// ここに型 Token と関数 tokenText を書く
+// ここから下に書く

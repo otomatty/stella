@@ -1,62 +1,34 @@
-// 問20 自分の担当だけを完了にし、残りの件数を数える
+// 問20 自分の担当を完了にし、残りの件数を数える
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Ticket 型は定義済み（status でチケットの状態を見分ける）。
 //
-// 関数を2つ作り、どちらも同じファイルから export します。
+// 1. countUnfinished
+//   引数: tickets（readonly Ticket[]）
+//   戻り値: number
+//     status が "open" または "assigned" のチケットの数。配列が空なら 0
+//   例: countUnfinished([]) → 0
 //
-// ## 1. `countUnfinished`
-//
-// `"closed"` でないチケットの件数を返します。
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-// - 定義済みの `Ticket` 型を使う
-// - `status` で状態を見分ける
-//
-// **例**
-//
-// ```ts
-// countUnfinished([
-//   { status: "open", title: "A" },
-//   { status: "assigned", title: "B", assignee: "山" },
-//   { status: "closed", title: "C", resolution: "済" },
-// ])
-// → 2
-// ```
-//
-// ## 2. `finishMine`
-//
-// 自分の担当を完了にする操作の結果を返します。
-//
-// ```ts
-// finishMine(
-//   rows: readonly Ticket[],
-//   me: string,
-//   resolution: string,
-// ): { ok: true; tickets: Ticket[]; left: number } | { ok: false; error: "空欄" | "担当なし" }
-// ```
-//
-// 1. `resolution` の前後の空白を除きます。空の文字列なら `{ ok: false, error: "空欄" }` を返します。
-// 2. `me` が担当するチケットがなければ `{ ok: false, error: "担当なし" }` を返します。
-// 3. `me` が担当するチケットだけを `"closed"` にし、空白を除いた解決内容を付けます。
-// 4. `ok` を `true` にします。更新後の一覧を `tickets` に、`countUnfinished` で数えた残りの件数を `left` に入れて返します。
-//
-// - 完了にしたチケットに `assignee` は残しません。
-// - 元の一覧は変更しません。
-//
-// **例**
-//
-// ```ts
-// finishMine(
-//   [{ status: "assigned", title: "a", assignee: "山" }, { status: "open", title: "b" }],
-//   "山",
-//   " 済 ",
-// )
-// → {
-//   ok: true,
-//   tickets: [{ status: "closed", title: "a", resolution: "済" }, { status: "open", title: "b" }],
-//   left: 1,
-// }
-// ```
+// 2. finishMine
+//   引数: rows（readonly Ticket[]）
+//   引数: me（string）※ 自分の名前
+//   引数: resolution（string）※ 解決内容
+//   戻り値: 次のどちらか
+//     { ok: true; tickets: Ticket[]; left: number }
+//     { ok: false; error: "空欄" | "担当なし" }
+//     resolution の前後の空白を除くと空 → { ok: false, error: "空欄" }
+//     自分が担当するチケットがない → { ok: false, error: "担当なし" }
+//     それ以外 → 成功。tickets は更新後の一覧、left は残りの件数
+//   条件:
+//     - 上から順に確かめる
+//     - 自分が担当する全件を "closed" にし、題名と空白を除いた解決内容を入れる
+//     - 完了にしたチケットに assignee は残さない
+//     - 元の一覧とチケットは変更せず、入力順のまま返す
+//     - 更新後の残りの件数は countUnfinished で求める
+//   例:
+//     rows: [{ status: "assigned", title: "a", assignee: "山" }]
+//     me: "山"
+//     resolution: " 済 "
+//     結果: { ok: true, tickets: [{ status: "closed", title: "a", resolution: "済" }], left: 0 }
 //
 // 復習 問14、問15、問17、問19、03章Q04問16、03章Q05問12、03章Q07問19
 

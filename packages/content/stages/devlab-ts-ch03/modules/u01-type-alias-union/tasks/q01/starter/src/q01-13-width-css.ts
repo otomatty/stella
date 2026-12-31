@@ -1,60 +1,25 @@
-// 問13 自動と数値の幅を区別し上限を反映する
+// 問13 表示する幅を指定された範囲に収める
+// 型を1つ、関数を2つ書く。すべて export し、引数と戻り値に型注釈を付ける。
 //
-// 型を1つ、関数を2つ作り、どれも同じファイルから export します。
+// 1. 型 Width
+//   数値、または "auto"
 //
-// ## 1. `Width`
+// 2. widthCss
+//   引数: width（Width）
+//   戻り値: string
+//     width が数値 → "100px" の形（小数もそのまま使う）
+//     width が "auto" → そのまま
+//   条件: "auto" と === で比べて場合を分ける
+//   例: widthCss(2.5) → "2.5px"
 //
-// 数値か `"auto"` を表す型を定義します。
-//
-// ## 2. `widthCss`
-//
-// 幅を表示する文字列を返します。
-//
-// ```ts
-// widthCss(width: Width): string
-// ```
-//
-// | `width` | 返す値 |
-// | --- | --- |
-// | 数値 | 数値の後ろに `"px"` を付けた文字列 |
-// | `"auto"` | `"auto"` |
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-// - `"auto"` と `===` で比較して、場合を分ける
-//
-// **例**
-//
-// ```ts
-// widthCss(100)
-// → "100px"
-// ```
-//
-// ## 3. `layoutWidth`
-//
-// 指定された幅を調整し、`widthCss` で文字列にして返します。
-//
-// ```ts
-// layoutWidth(value: { width?: Width; max: number }): string
-// ```
-//
-// | `width` | `widthCss` に渡す値 |
-// | --- | --- |
-// | 指定がないか `"auto"` | `"auto"` |
-// | `0` より小さい | `0` |
-// | `max` より大きい | `max` |
-// | `0` 以上で `max` 以下 | そのままの数値 |
-//
-// - `max` は `0` 以上です。
-//
-// **例**
-//
-// ```ts
-// layoutWidth({ max: 120, width: 130 })
-// → "120px"
-// ```
+// 3. layoutWidth
+//   引数: value（{ width?: Width; max: number }）※ max は幅の上限（0以上）
+//   戻り値: string
+//     width が省略されているか "auto" → "auto"
+//     width が数値 → 0 から max の範囲に収めて widthCss で表示
+//   例: layoutWidth({ max: 120, width: 130 }) → "120px"
+//   例: layoutWidth({ max: 5, width: 0 }) → "0px"
 //
 // 復習 問3、問8、問10、01章Q04問9、02章Q02問6
 
-// ここに型 Width と関数 widthCss を書く
+// ここから下に書く

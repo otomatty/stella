@@ -16,11 +16,7 @@
 // 条件
 // - 引数には型注釈を書く
 // - 戻り値と、関数の中の変数には型注釈を書かない（推論に任せる）
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - 引数の型注釈を消すと、どんなエラーになるか。なぜ引数だけは推論されないのか
 
-// 引数は呼び出し側から推論できないため、注釈がないと暗黙の any になり strict ではエラー（TS7006）になる
 export function calcBmi(heightCm: number, weightKg: number) {
   const heightM = heightCm / 100;
   const bmi = weightKg / (heightM * heightM);

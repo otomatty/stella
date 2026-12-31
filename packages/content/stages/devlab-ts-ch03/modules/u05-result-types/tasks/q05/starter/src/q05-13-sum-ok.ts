@@ -1,53 +1,24 @@
-// 問13 成功の value だけを合計する
+// 問13 成功した値の合計と平均を求める
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Result 型は定義済み（ok で成功と失敗を見分ける）。
 //
-// 関数を2つ作り、どちらも同じファイルから export します。
+// 1. sumOk
+//   引数: results（readonly Result[]）
+//   戻り値: number
+//     ok が true の要素の value の合計。成功がなければ 0
+//   例: sumOk([]) → 0
 //
-// ## 1. `sumOk`
-//
-// 結果の配列から、成功の `value` だけを足した数値を返します。
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-// - 定義済みの `Result` 型を使う
-// - `ok` で成功か失敗かを見分ける
-//
-// **例**
-//
-// ```ts
-// sumOk([
-//   { ok: true, value: 1 },
-//   { ok: false, error: "x" },
-//   { ok: true, value: 2 },
-// ])
-// → 3
-// ```
-//
-// ## 2. `averageOk`
-//
-// 成功した値の平均を、成功の結果に入れて返します。
-//
-// ```ts
-// averageOk(results: readonly Result[]): Result
-// ```
-//
-// | `results` | 返す値 |
-// | --- | --- |
-// | 成功が1件以上ある | 成功。`sumOk` の合計を成功の件数で割った値を入れる |
-// | 空の配列、または失敗だけ | 失敗。エラー文は `"成功なし"` |
-//
-// - `value` が `0` の成功も1件として数えます。
-//
-// **例**
-//
-// ```ts
-// averageOk([
-//   { ok: true, value: 0 },
-//   { ok: false, error: "x" },
-//   { ok: true, value: 5 },
-// ])
-// → { ok: true, value: 2.5 }
-// ```
+// 2. averageOk
+//   引数: results（readonly Result[]）
+//   戻り値: Result
+//     成功がある → 成功した値の平均を value に入れた成功
+//     空の配列か失敗だけ → { ok: false, error: "成功なし" }
+//   条件:
+//     - sumOk で求めた合計を成功の件数で割る
+//     - value が 0 の成功も件数に含める
+//   例:
+//     results: [{ ok: true, value: 0 }, { ok: false, error: "x" }, { ok: true, value: 5 }]
+//     結果: { ok: true, value: 2.5 }
 //
 // 復習 問10、問11、問12、03章Q03問13
 

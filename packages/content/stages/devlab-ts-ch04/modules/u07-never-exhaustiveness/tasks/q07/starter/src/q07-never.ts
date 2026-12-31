@@ -13,9 +13,6 @@
 //    "todo" は "未着手"、"doing" は "作業中"、"review" は "確認待ち"、"done" は "完了"。
 //    同じく switch の default で assertNever を使うこと
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - TaskStatus に "archived" を足すと、どこにどんなエラーが出るか（試したら元に戻す）
-//
 // 追加する関数も同じファイルから export します。
 // reviewArea(items: readonly { shape: Shape; status: TaskStatus }[], minimum: unknown): string[]
 // 下限が有限の0以上の数でなければ Error。完了済みを除き、area が下限以上のものだけ、

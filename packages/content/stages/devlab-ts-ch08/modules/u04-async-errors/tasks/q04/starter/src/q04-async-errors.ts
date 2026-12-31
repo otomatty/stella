@@ -25,9 +25,6 @@
 // try の中で Promise を return するときは、return await と書く。
 // await を付けないと、その Promise の失敗は catch で捕まえられない（ESLint の return-await もこれを確かめる）
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - withRetry で、try の中を return fn(); と書くと何が起きるか。試した結果を書く
-//
 // 追加する関数も同じファイルから export します。
 // async function fallbackGroups<T>(groups: readonly (readonly (() => Promise<T>)[])[],
 // attempts: number): Promise<{ values: T[]; errors: string[] }>

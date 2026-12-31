@@ -11,9 +11,6 @@
 // 3. setMaxUsers(config, maxUsers)
 //    limits.maxUsers だけを変えた、新しい Config を返す（入れ子のオブジェクトもスプレッド構文で作り直す）
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - const で宣言した変数と、readonly のプロパティは、それぞれ何を変えられなくするのか
-//
 // 追加する関数も同じファイルから export します。
 // changeConfig(config: Config, origins: readonly string[], options: { maxUsers?: number }): Config
 // addOrigin で先頭から順に追加し、指定があれば setMaxUsers で上限を更新します。

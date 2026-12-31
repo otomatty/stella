@@ -1,47 +1,25 @@
-// 問15 { manager: { name } | null } の manager の name を返す
+// 問15 チームの担当者名を取り出して並べる
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
 //
-// 関数を2つ作り、どちらも同じファイルから export します。
+// 1. managerName
+//   引数: team（{ manager: { name: string } | null }）
+//   戻り値: string
+//     manager がある → 担当者の名前
+//     manager が null → "未定"
+//   条件: ?. と ?? を使う
+//   例: managerName({ manager: null }) → "未定"
 //
-// ## 1. `managerName`
-//
-// チームの担当者 `manager` の名前を返します。`manager` が `null` なら `"未定"` を返します。
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-// - 値がない場合は `?.` と `??` で扱う
-//
-// **例**
-//
-// ```ts
-// managerName({ manager: null })
-// → "未定"
-// ```
-//
-// ## 2. `managerList`
-//
-// 担当者が決まっているチームの、担当者の名前を1つの文字列にして返します。
-//
-// （図は Web の問題ページにあります）
-//
-// ```ts
-// managerList(teams: readonly { manager: { name: string } | null }[]): string
-// ```
-//
-// - `manager` が `null` のチームだけを除きます。
-// - 名前は `managerName` で取り出し、順に「、」でつなぎます。
-// - 担当者の実際の名前が「未定」のチームは除きません。
-//
-// **例**
-//
-// ```ts
-// managerList([
-//   { manager: null },
-//   { manager: { name: "未定" } },
-//   { manager: { name: "空" } },
-// ])
-// → "未定、空"
-// ```
+// 2. managerList
+//   引数: teams（readonly { manager: { name: string } | null }[]）
+//   戻り値: string
+//     担当者がいる → 名前を入力順に "、" でつないだ文字列
+//     担当者がいない → ""
+//   条件:
+//     - manager が null のチームだけを除く
+//     - 名前は managerName で取り出す
+//   例:
+//     teams: [{ manager: null }, { manager: { name: "未定" } }, { manager: { name: "空" } }]
+//     結果: "未定、空"
 //
 // 復習 問7、問11、問14、02章Q02問19、02章Q04問11
 

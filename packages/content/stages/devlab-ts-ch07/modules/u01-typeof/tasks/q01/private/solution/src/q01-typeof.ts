@@ -12,11 +12,8 @@
 //
 // 4. isTheme(text) を書く。Theme のどれかなら true。戻り値の型は text is Theme
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - 型 Config を手で書いた場合と比べて、typeof で作ると何がうれしいか
 // 定義済みの定数は書き換えず、関数の引数と戻り値に型注釈を付けます。
 
-// 値を直せば型も変わるので、型と値の食い違いが起きない。型を2か所で書き直す手間もない
 export const DEFAULT_CONFIG = {
   host: "localhost",
   port: 3000,

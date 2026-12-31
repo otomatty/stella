@@ -1,49 +1,26 @@
-// 問9 age を1増やした、新しい Named & Aged を返す
+// 問9 来年の年齢と成人になるかどうかを求める
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Named 型と Aged 型は定義済み。
 //
-// 関数を2つ作り、どちらも同じファイルから export します。
+// 1. olderByOne
+//   引数: person（Named & Aged）
+//   戻り値: Named & Aged
+//     name → person の名前
+//     age → person の年齢に1を足した値
+//   条件:
+//     - function で宣言する
+//     - 引数の型に Named & Aged と書く
+//     - person を変更せず、新しいオブジェクトを返す
+//   例: olderByOne({ name: "山田", age: 30 }) → { name: "山田", age: 31 }
 //
-// ## 1. `olderByOne`
-//
-// 名前は同じで、`age` を1増やした新しいオブジェクトを返します。
-//
-// **条件**
-//
-// - `olderByOne` は `function` で宣言する
-// - 引数と戻り値に型注釈を付ける
-// - 引数の型は `Named & Aged` と書く
-//
-// **例**
-//
-// ```ts
-// olderByOne({ name: "山田", age: 30 })
-// → { name: "山田", age: 31 }
-// ```
-//
-// ## 2. `nextYear`
-//
-// 来年の年齢と、来年の時点で18歳以上かを示す `adult` を含むオブジェクトを返します。
-//
-// ```ts
-// nextYear(person: Named & Aged): Named & Aged & { adult: boolean }
-// ```
-//
-// | 来年の年齢 | `adult` |
-// | --- | --- |
-// | 18歳以上 | `true` |
-// | 18歳未満 | `false` |
-//
-// - 入力は変えません。
-//
-// **条件**
-//
-// - `olderByOne` の結果に `adult` を足す
-//
-// **例**
-//
-// ```ts
-// nextYear(Object.freeze({ name: "佐藤", age: 17 }))
-// → { name: "佐藤", age: 18, adult: true }
-// ```
+// 2. nextYear
+//   引数: person（Named & Aged）
+//   戻り値: Named & Aged & { adult: boolean }
+//     name → olderByOne が返した名前
+//     age → olderByOne が返した年齢
+//     adult → 来年の年齢が18歳以上なら true。それ以外は false
+//   条件: person は変更しない
+//   例: nextYear({ name: "佐藤", age: 17 }) → { name: "佐藤", age: 18, adult: true }
 //
 // 復習 問1、問3、02章Q03問7、03章Q02問17
 

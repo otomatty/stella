@@ -16,11 +16,7 @@
 //   export function f(value: string): number;
 //   export function f(value: number): string;
 //   export function f(value: string | number): number | string { … }
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - オーバーロードを使わずに、戻り値の型を number | string にした場合と比べて、呼び出し側で何がうれしいか
 
-// 呼び出し側で戻り値を絞り込む（typeof で確かめる）手間がいらず、そのまま number や string として使える
 export function convert(value: string): number;
 export function convert(value: number): string;
 export function convert(value: string | number): number | string {

@@ -1,21 +1,14 @@
-// 問3 up か down なら true
+// 問3 上下の向きかどうかを調べる
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+// Direction 型は定義済み。
 //
-// | 受け取る向き | 返す値 |
-// | --- | --- |
-// | `"up"` または `"down"` | `true` |
-// | それ以外 | `false` |
-//
-// **条件**
-//
-// - 引数と戻り値に型注釈を付ける
-// - 定義済みの `Direction` 型を使う
-//
-// **例**
-//
-// ```ts
-// isVertical("down")
-// → true
-// ```
+// isVertical
+//   引数: direction（Direction）
+//   戻り値: boolean
+//     direction が "up" か "down" → true
+//     direction が "left" か "right" → false
+//   例: isVertical("down") → true
+//   例: isVertical("left") → false
 //
 // 復習 問1、問2、01章Q06問9
 

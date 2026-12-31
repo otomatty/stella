@@ -17,9 +17,6 @@
 //   export function f(value: number): string;
 //   export function f(value: string | number): number | string { … }
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - オーバーロードを使わずに、戻り値の型を number | string にした場合と比べて、呼び出し側で何がうれしいか
-//
 // 追加する関数も同じファイルから export します。
 // pickNumber(items: readonly string[], index?: number): number | undefined
 // index の指定時は pick で取り出した1件を、未指定ならコピーした配列を先頭から調べます。
