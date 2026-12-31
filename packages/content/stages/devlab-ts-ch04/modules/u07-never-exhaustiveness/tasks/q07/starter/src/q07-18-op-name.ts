@@ -1,14 +1,29 @@
-// 問18 add は "足し算"、sub は "引き算"、mul は "掛け算" を返す
-//     例: opName("add") → "足し算"
-// 引数と戻り値に型注釈を付けます。
-// switch で分け、default で用意されている assertNever を呼んだ結果を返します。
+// 問18 演算の名前と計算結果を表示する
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Op 型と assertNever は定義済み。
 //
-// 追加する関数も同じファイルから export します。
-// operationText(value: unknown, a: number, b: number): string
-// 演算名を表す値が Op でなければ Error("演算不正")。
-// 絞り込んだ値で計算し、opName の結果と計算結果を「: 」でつなぎます。
-// 例 operationText("mul",2,4) → "掛け算: 8"
-// opName は function で宣言し、switch の default で判定対象の変数をそのまま assertNever に渡してください。
+// 1. opName
+//   引数: op（Op）
+//   戻り値: "足し算" | "引き算" | "掛け算"
+//     "add" → "足し算"
+//     "sub" → "引き算"
+//     "mul" → "掛け算"
+//   条件:
+//     - function で宣言し、op を switch で分ける
+//     - default では op をそのまま assertNever に渡し、その結果を返す
+//   例: opName("add") → "足し算"
+//
+// 2. operationText
+//   引数: value（unknown）※ 演算の種類
+//   引数: a（number）
+//   引数: b（number）
+//   戻り値: string
+//     value が Op の候補以外 → "演算不正" の Error を投げる
+//     それ以外 → 演算名と計算結果を ": " でつないだ文字列
+//   条件:
+//     - "add" は a + b、"sub" は a - b、"mul" は a × b
+//     - 演算名には opName を使う
+//   例: operationText("mul", 2, 4) → "掛け算: 8"
 //
 // 復習 問5、問6、問16、04章Q02問3、04章Q05問3、04章Q06問1
 

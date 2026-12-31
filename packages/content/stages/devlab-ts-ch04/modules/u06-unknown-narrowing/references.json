@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch04/u06-unknown-narrowing@12",
-  "contentHash": "e05fe7ba53b0df36a9577ae796553432523ee5900affaf523fcf1959a588817b",
+  "contentHash": "a3307b8a28a0b6d96192e764a51af996f7872c023cf350737b79c9f902ce8c65",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

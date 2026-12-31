@@ -12,7 +12,7 @@
 //     500 → "Internal Server Error"
 //     それ以外 → "エラー"
 //   条件:
-//     - function で宣言し、04章Q02問4の4つの数値を switch の case に書く
+//     - function で宣言し、200、201、404、500 を switch の case に書く
 //     - 当てはまらない値は default で処理する
 //     - Error かどうかは instanceof Error で確かめる
 //   例: problemText(404) → "Not Found"

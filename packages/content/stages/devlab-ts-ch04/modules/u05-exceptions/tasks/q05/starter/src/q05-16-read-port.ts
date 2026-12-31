@@ -19,7 +19,7 @@
 //     読み取れた値が範囲外か整数でない → RangeError を投げる（メッセージは自由）
 //   条件: readPort で読み取る
 //   例: checkedPort('{"port":65535}') → 65535
-//   例: checkedPort('{"port":1.5}') → Error を投げる
+//   例: checkedPort('{"port":1.5}') → RangeError を投げる
 //
 // 復習 問5、問13、問14、03章Q01問15、04章Q01問5
 

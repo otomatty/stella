@@ -7,7 +7,7 @@
 //     0 から 150 までの数値 → 何も返さない
 //     それ以外（NaN や無限大も含む） → RangeError を投げる（メッセージは自由）
 //   補足: throw new RangeError("…") で投げる
-//   例: checkAge(200) → Error を投げる
+//   例: checkAge(200) → RangeError を投げる
 //
 // 2. readAge
 //   引数: text（string）
@@ -19,7 +19,7 @@
 //     - 前後の空白を除き、Number で数値に変換する
 //     - 範囲は checkAge で確かめる
 //   例: readAge(" 0 ") → 0
-//   例: readAge("12.5") → Error を投げる
+//   例: readAge("12.5") → TypeError を投げる
 //
 // 復習 問1、問3、問13、03章Q05問8、04章Q01問5
 
