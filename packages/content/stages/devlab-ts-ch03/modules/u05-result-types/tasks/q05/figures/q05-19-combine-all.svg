@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 364" font-family="Noto Sans JP">
+  <desc>第1組は空なので0の成功になり、第2組は「不足」の失敗なので、組の番号を付けて error が「第2組 不足」の失敗を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="364" rx="16" fill="#ffffff"/>
+  <text x="178" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">受け取る組</text>
+  <text x="563" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">組ごとの結果</text>
+  <rect x="20" y="48" width="316" height="84" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="178.0" y="83.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">第1組</text>
+  <text x="178.0" y="111.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">[]</text>
+  <path d="M354 90L374 90" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="386" y="48" width="354" height="84" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="563.0" y="83.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">空の組は成功として数える</text>
+  <text x="563.0" y="111.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">value: 0</text>
+  <rect x="20" y="142" width="316" height="84" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="178.0" y="177.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">第2組</text>
+  <text x="178.0" y="205.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">[{ ok: false, error: "不足" }]</text>
+  <path d="M354 184L374 184" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="386" y="142" width="354" height="84" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="563.0" y="177.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">失敗</text>
+  <text x="563.0" y="205.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">error: "不足"</text>
+  <path d="M563 232L563 250" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="386" y="260" width="354" height="84" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="563.0" y="295.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">第2組で失敗</text>
+  <text x="563.0" y="323.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">error: "第2組 不足"</text>
+</svg>

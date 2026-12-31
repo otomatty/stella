@@ -1,12 +1,40 @@
 // 問15 STATUSES をコピーした、書き換えられる配列を返す
-//     例: allStatuses() → ["todo", "doing", "done"]
-// 戻り値に型注釈を付ける。
-// 定義済みの STATUSES と Status を使う。
 //
-// 追加する関数も同じファイルから export します。
+// 関数を2つ作り、どちらも同じファイルから `export` します。
+//
+// ## 1. `allStatuses`
+//
+// `STATUSES` をコピーし、書き換えられる配列を返します。
+//
+// **条件**
+//
+// - 戻り値に型注釈を付ける
+// - 定義済みの `STATUSES` と `Status` を使う
+//
+// **例**
+//
+// ```ts
+// allStatuses()
+// → ["todo", "doing", "done"]
+// ```
+//
+// ## 2. `unusedStatuses`
+//
+// 使われていないステータスの配列を返します。
+//
+// ```ts
 // unusedStatuses(used: readonly Status[]): Status[]
-// allStatuses が返す配列から使用済みの状態を除き、元の定数の順に返します。
-// 例 unusedStatuses(["doing","doing"]) → ["todo","done"]
+// ```
+//
+// - `allStatuses` が返す配列から、`used` にあるステータスを除きます。
+// - 残ったステータスは、元の定数の順で返します。
+//
+// **例**
+//
+// ```ts
+// unusedStatuses(["doing", "doing"])
+// → ["todo", "done"]
+// ```
 //
 // 復習 問10、問11、問14、02章Q05問13、03章Q02問17
 

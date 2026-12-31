@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="Noto Sans JP">
+  <desc>位置0から順に測定なし、華氏100度、摂氏37.76度、摂氏37.7度を調べると、測定は3件、最高は37.8度で、丸めた摂氏が37.8度以上なのは位置1と2です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="430" rx="16" fill="#ffffff"/>
+  <text x="380" y="42" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">しきい値　37.8 °C</text>
+  <rect x="20" y="62" width="171" height="257" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="105" y="100" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">位置 0</text>
+  <image href="art:thermometer" x="67" y="106" width="76" height="76" opacity="0.35"/>
+  <text x="105" y="207" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">null</text>
+  <path d="M105 217L105 237" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="105" y="263" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">測定なし</text>
+  <text x="105" y="291" font-size="18" font-weight="500" fill="#c93a3a" text-anchor="middle">除く</text>
+  <rect x="203" y="62" width="171" height="257" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="288" y="100" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">位置 1</text>
+  <image href="art:thermometer" x="250" y="106" width="76" height="76"/>
+  <text x="288" y="207" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">100 °F</text>
+  <path d="M288 217L288 237" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="288" y="263" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">37.8 °C</text>
+  <text x="288" y="291" font-size="18" font-weight="500" fill="#1f8a48" text-anchor="middle">しきい値以上</text>
+  <rect x="386" y="62" width="171" height="257" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="471" y="100" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">位置 2</text>
+  <image href="art:thermometer" x="433" y="106" width="76" height="76"/>
+  <text x="471" y="207" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">37.76 °C</text>
+  <path d="M471 217L471 237" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="471" y="263" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">37.8 °C</text>
+  <text x="471" y="291" font-size="18" font-weight="500" fill="#1f8a48" text-anchor="middle">しきい値以上</text>
+  <rect x="569" y="62" width="171" height="257" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="654" y="100" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">位置 3</text>
+  <image href="art:thermometer" x="616" y="106" width="76" height="76"/>
+  <text x="654" y="207" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">37.7 °C</text>
+  <path d="M654 217L654 237" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="654" y="263" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">37.7 °C</text>
+  <text x="654" y="291" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">しきい値未満</text>
+  <path d="M380 328L380 342" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="20" y="351" width="720" height="59" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380" y="388" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">count  3　　 max  37.8　　 alerts  [1, 2]</text>
+</svg>

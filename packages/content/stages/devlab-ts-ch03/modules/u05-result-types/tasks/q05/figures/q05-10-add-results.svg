@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 332" font-family="Noto Sans JP">
+  <desc>a と b が成功で値が1と2なら合計3の成功、a が「a」の失敗なら b が値2の成功でも「b」の失敗でも先に見る a の失敗を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="332" rx="16" fill="#ffffff"/>
+  <text x="95" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">a の結果</text>
+  <text x="261" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">b の結果</text>
+  <text x="452" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">見る点</text>
+  <text x="650" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">返す値</text>
+  <rect x="20" y="48" width="150" height="84" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="95.0" y="83.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">成功</text>
+  <text x="95.0" y="111.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">value: 1</text>
+  <rect x="186" y="48" width="150" height="84" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="261.0" y="83.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">成功</text>
+  <text x="261.0" y="111.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">value: 2</text>
+  <text x="452" y="97" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">両方成功なので足す</text>
+  <path d="M548 90L570 90" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="580" y="48" width="160" height="84" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="660.0" y="83.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">成功</text>
+  <text x="660.0" y="111.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">value: 3</text>
+  <rect x="20" y="142" width="150" height="84" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="95.0" y="177.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">失敗</text>
+  <text x="95.0" y="205.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">error: "a"</text>
+  <rect x="186" y="142" width="150" height="84" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="261.0" y="177.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">成功</text>
+  <text x="261.0" y="205.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">value: 2</text>
+  <text x="452" y="191" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">a が失敗</text>
+  <path d="M548 184L570 184" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="580" y="142" width="160" height="84" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="660.0" y="177.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">a の失敗</text>
+  <text x="660.0" y="205.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">error: "a"</text>
+  <rect x="20" y="236" width="150" height="84" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="95.0" y="271.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">失敗</text>
+  <text x="95.0" y="299.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">error: "a"</text>
+  <rect x="186" y="236" width="150" height="84" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="261.0" y="271.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">失敗</text>
+  <text x="261.0" y="299.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">error: "b"</text>
+  <text x="452" y="285" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">先に見る a が失敗</text>
+  <path d="M548 278L570 278" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="580" y="236" width="160" height="84" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="660.0" y="271.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">a の失敗</text>
+  <text x="660.0" y="299.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">error: "a"</text>
+</svg>

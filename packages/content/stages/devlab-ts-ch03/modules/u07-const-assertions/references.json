@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u07-const-assertions@11",
-  "contentHash": "00a7370be8db1ffe6327051457451a7508926111fd01d15e30995027f0254e03",
+  "unitId": "devlab-ts-ch03/u07-const-assertions@12",
+  "contentHash": "d73d0a77a1d76168e9e245232b9ad70497205c1e45e860f104d81d177bcc7ac0",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Noto Sans JP">
+  <desc>dimBy は点灯中の明るさ60から最初に10を引いて50にし、次に20を引いて明るさ30の照明を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="300" rx="16" fill="#ffffff"/>
+  <text x="114" y="35" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">受け取る明るさ</text>
+  <rect x="20" y="54" width="188" height="225" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <image href="art:light-on" x="61" y="66" width="106" height="106"/>
+  <text x="114" y="205" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">on</text>
+  <text x="114" y="252" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">明るさ 60</text>
+  <text x="380" y="35" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">1回目のあと</text>
+  <rect x="286" y="54" width="188" height="225" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <image href="art:light-on" x="327" y="66" width="106" height="106"/>
+  <text x="380" y="205" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">on</text>
+  <text x="380" y="252" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">明るさ 50</text>
+  <text x="646" y="35" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">返す明るさ</text>
+  <rect x="552" y="54" width="188" height="225" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <image href="art:light-on" x="593" y="66" width="106" height="106"/>
+  <text x="646" y="205" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">on</text>
+  <text x="646" y="252" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">明るさ 30</text>
+  <text x="247" y="153" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">−10</text>
+  <path d="M220 173L274 173" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="513" y="153" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">−20</text>
+  <path d="M486 173L540 173" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+</svg>

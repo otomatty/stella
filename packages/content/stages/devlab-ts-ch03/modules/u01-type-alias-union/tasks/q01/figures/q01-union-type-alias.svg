@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Noto Sans JP">
+  <desc>7、" 000007 "、" AA "、"aa"、" "、"7"を整えて、重複と空の文字列を除くと、textは"000007, AA, 7"、rejectedは[1, 3, 4]になります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="440" rx="16" fill="#ffffff"/>
+  <text x="51" y="36" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">位置</text>
+  <text x="173" y="36" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">元の ID</text>
+  <text x="362" y="36" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">整えた結果</text>
+  <text x="602" y="36" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">採用か除くか</text>
+  <text x="51" y="81" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">0</text>
+  <text x="173" y="81" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">7</text>
+  <path d="M248 75L275 75" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="362" y="81" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"000007"</text>
+  <path d="M441 75L468 75" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="480" y="51" width="244" height="48" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="602" y="81" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">採用する</text>
+  <text x="51" y="132" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">1</text>
+  <text x="173" y="132" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"&#160;000007&#160;"</text>
+  <path d="M248 126L275 126" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="362" y="132" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"000007"</text>
+  <path d="M441 126L468 126" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="480" y="102" width="244" height="48" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="602" y="132" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">除く（同じ）</text>
+  <text x="51" y="183" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">2</text>
+  <text x="173" y="183" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"&#160;AA&#160;"</text>
+  <path d="M248 177L275 177" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="362" y="183" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"AA"</text>
+  <path d="M441 177L468 177" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="480" y="153" width="244" height="48" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="602" y="183" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">採用する</text>
+  <text x="51" y="234" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">3</text>
+  <text x="173" y="234" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"aa"</text>
+  <path d="M248 228L275 228" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="362" y="234" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"AA"</text>
+  <path d="M441 228L468 228" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="480" y="204" width="244" height="48" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="602" y="234" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">除く（同じ）</text>
+  <text x="51" y="285" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">4</text>
+  <text x="173" y="285" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"&#160;"</text>
+  <path d="M248 279L275 279" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="362" y="285" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">""</text>
+  <path d="M441 279L468 279" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="480" y="255" width="244" height="48" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="602" y="285" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">除く（空）</text>
+  <text x="51" y="336" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">5</text>
+  <text x="173" y="336" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"7"</text>
+  <path d="M248 330L275 330" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="362" y="336" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"7"</text>
+  <path d="M441 330L468 330" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="480" y="306" width="244" height="48" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="602" y="336" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">採用する</text>
+  <rect x="20" y="365" width="720" height="60" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="220" y="401" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">text　"000007, AA, 7"</text>
+  <text x="570" y="401" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">rejected　[1, 3, 4]</text>
+</svg>
