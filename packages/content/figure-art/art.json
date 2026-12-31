@@ -1,4 +1,36 @@
 {
+  "bicycle": {
+    "aspect": "1:1",
+    "prompt": "A bicycle, side view."
+  },
+  "calendar": {
+    "aspect": "1:1",
+    "prompt": "A blank wall calendar page with no writing."
+  },
+  "car": {
+    "aspect": "1:1",
+    "prompt": "A small car, side view."
+  },
+  "delivery-truck": {
+    "aspect": "1:1",
+    "prompt": "A delivery truck, side view, no writing."
+  },
+  "document": {
+    "aspect": "1:1",
+    "prompt": "A sheet of paper with plain gray lines instead of text."
+  },
+  "door-closed": {
+    "aspect": "1:1",
+    "prompt": "A closed door in its frame."
+  },
+  "door-open": {
+    "aspect": "1:1",
+    "prompt": "A wide open door in its frame."
+  },
+  "drink-cup": {
+    "aspect": "1:1",
+    "prompt": "A cup of iced drink with a straw."
+  },
   "empty-chair": {
     "aspect": "1:1",
     "prompt": "An empty office chair at a desk."
@@ -10,6 +42,22 @@
   "id-card": {
     "aspect": "1:1",
     "prompt": "A blank ID card with a small portrait and no writing."
+  },
+  "light-off": {
+    "aspect": "1:1",
+    "prompt": "An unlit light bulb."
+  },
+  "light-on": {
+    "aspect": "1:1",
+    "prompt": "A brightly glowing light bulb."
+  },
+  "package": {
+    "aspect": "1:1",
+    "prompt": "A closed cardboard box."
+  },
+  "padlock": {
+    "aspect": "1:1",
+    "prompt": "A closed padlock with a key beside it."
   },
   "person-man": {
     "aspect": "1:1",
@@ -27,8 +75,16 @@
     "aspect": "1:1",
     "prompt": "A smartphone with a blank screen."
   },
+  "stopwatch": {
+    "aspect": "1:1",
+    "prompt": "A stopwatch with no numbers."
+  },
   "thermometer": {
     "aspect": "1:1",
     "prompt": "A thermometer."
+  },
+  "traffic-light": {
+    "aspect": "1:1",
+    "prompt": "A traffic light with red, yellow and green lamps."
   }
 }
