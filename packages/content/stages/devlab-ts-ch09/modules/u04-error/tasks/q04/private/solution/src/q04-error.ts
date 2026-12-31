@@ -22,9 +22,6 @@
 // 5. describeError(error)
 //    error の型は unknown。ValidationError なら "email: メールアドレスの形が違います" のように `${field}: ${message}`、
 //    それ以外の Error なら `エラー: ${message}`、Error でなければ "不明なエラー" を返す
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - describeError で、ValidationError かどうかを Error かどうかより先に確かめる必要があるのはなぜか
 
 export type User = { email: string; age: number };
 export type ValidationResult = { ok: true; user: User } | { ok: false; errors: ValidationError[] };

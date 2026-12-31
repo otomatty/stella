@@ -22,9 +22,6 @@
 //    "userName" → "user-name"、"getHTTPStatus" → "get-h-t-t-p-status" のように、
 // 大文字の前に "-" を入れて小文字にする
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - g フラグを付けた正規表現を、変数に入れて test で何度も使うと、どんなことが起きるか（lastIndex）
-//
 // 追加する関数も同じファイルから export します。
 // dailyAlerts(lines: readonly string[]): Map<string, string[]>
 // parseLogLine で形を検査し、WARN と ERROR だけを日付文字列ごとにまとめます。

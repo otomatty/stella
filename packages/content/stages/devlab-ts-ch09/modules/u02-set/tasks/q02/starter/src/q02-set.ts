@@ -13,10 +13,6 @@
 //
 // 所属を判定する intersection、difference、isSubset では Set の has を使うこと
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - 要素が1万個の配列どうしの intersection を、配列の includes で書いた場合と Set の has で書いた場合で、
-//   比べる回数はおよそ何回になるか
-//
 // 追加する関数も同じファイルから export します。
 // memberships<T>(groups: ReadonlyMap<string, readonly T[]>, requested: readonly T[]): Map<string,
 //   { all: boolean; present: T[]; missing: T[] }>

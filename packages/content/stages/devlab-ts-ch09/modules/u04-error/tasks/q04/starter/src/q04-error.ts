@@ -24,9 +24,6 @@
 // `${field}: ${message}`、
 //    それ以外の Error なら `エラー: ${message}`、Error でなければ "不明なエラー" を返す
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - describeError で、ValidationError かどうかを Error かどうかより先に確かめる必要があるのはなぜか
-//
 // 追加する関数も同じファイルから export します。
 // validateAttendance(rows: readonly { email: string; age: unknown; at: Date }[]): { users: Map<number,
 //   User[]>; problems: { index: number; messages: string[] }[] }

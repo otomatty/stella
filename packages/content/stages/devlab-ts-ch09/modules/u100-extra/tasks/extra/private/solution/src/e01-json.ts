@@ -17,9 +17,6 @@
 //
 // 4. eventToJson(event)
 //    AppEvent を JSON の文字列にする（字下げなし）。at は "2026-04-01T10:00:00.000Z" の形になる
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - JSON.stringify で、値が undefined のプロパティや、関数のプロパティはどうなるか。試した結果を書く
 
 export type User = { id: number; name: string; tags: string[] };
 export type AppEvent = { title: string; at: Date };

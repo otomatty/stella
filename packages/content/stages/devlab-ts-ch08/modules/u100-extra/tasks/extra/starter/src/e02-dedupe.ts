@@ -12,9 +12,6 @@
 //
 // 型変数を使い、fn の key と戻り値の型に合わせて get の型が決まるようにする
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - 失敗した結果も覚えてしまうと、どんな困りごとが起きるか
-//
 // 追加する関数も同じファイルから export します。
 // async function loadShared<K extends string | number, V>(keys: readonly K[],
 // fn: (key: K) => Promise<V>): Promise<{ values: V[]; failed: K[] }>

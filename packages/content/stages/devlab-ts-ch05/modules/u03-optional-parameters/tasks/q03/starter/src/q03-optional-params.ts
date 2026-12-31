@@ -12,9 +12,6 @@
 // 3. createTag(name, color?)
 //    { name, color } を返す。color がなければ "gray"
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - オプション引数を、必須の引数より前に置けない理由
-//
 // 追加する関数も同じファイルから export します。
 // visitorLine(last: string, first?: string, middle?: string, title?: string, color?: string): string
 // formatName で作った名前を greet と createTag の両方に渡し、あいさつの後ろに「 [色]」を続けます。

@@ -11,12 +11,7 @@
 // 3. totalArea(shapes): 面積の合計を返す。引数は readonly Shape[]
 //
 // 4. largest(shapes): 面積がいちばん大きい図形を返す。同じなら先の方。空なら undefined
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - interface と type のどちらで書いても同じことができる場面で、どちらを選ぶか。その理由
 
-// クラスに implements させる形や、あとから宣言を足す（宣言マージ）ことがあるなら interface。
-// ユニオン型やインターセクション型を組み立てるなら type。どちらでもよいときはチームで決めてそろえる
 export interface Shape {
   readonly name: string;
   area(): number;

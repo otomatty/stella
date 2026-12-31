@@ -7,9 +7,6 @@
 // 3. toHex(color) と isColor(text) を、新しい Color と COLOR_HEX を使って書き直す
 //    呼び出す側は、toHex("red") のように文字列をそのまま渡せるようになる
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - enum には、どんな問題があるか
-//
 // 追加する関数も同じファイルから export します。
 // palette(texts: readonly string[]): { ok: true; colors: string[] } | { ok: false; index: number }
 // 前後の空白を取り小文字に直し、isColor で受け付けない最初の位置（0始まり）で失敗にします。

@@ -10,12 +10,7 @@
 // 2. pathOf(name) を書く。name の画面の path を返す。引数は RouteName
 //
 // 3. protectedPaths() を書く。auth が true の画面の path を、ROUTES に書いた順に配列で返す
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - 型注釈で書いた場合と satisfies で書いた場合で、ROUTES の型はどう違うか
 
-// 型注釈だと ROUTES の型は { [name: string]: Route } になり、キー名が消える。
-// satisfies は形を確かめるだけで、ROUTES の型は書いた中身から推論されたまま残る
 export type Route = { path: string; auth: boolean };
 
 export const ROUTES = {

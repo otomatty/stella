@@ -23,9 +23,6 @@
 // 注意
 // try の中で Promise を return するときは、return await と書く。
 // await を付けないと、その Promise の失敗は catch で捕まえられない（ESLint の return-await もこれを確かめる）
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - withRetry で、try の中を return fn(); と書くと何が起きるか。試した結果を書く
 
 export type Result<T> = { ok: true; value: T } | { ok: false; error: Error };
 

@@ -15,10 +15,6 @@
 // 4. getNamesText(fetchUser, ids)
 //    getUsersAtOnce を使って取得し、名前を「、」でつないだ文字列を返す。ids が空なら ""
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - ids が10件で、1件の取得に1秒かかるとき、getUsersInOrder と getUsersAtOnce はそれぞれ何秒かかるか。
-//   順番に取得しなければならないのは、どんなときか
-//
 // 追加する関数も同じファイルから export します。
 // async function nameGroups(fetchUser: FetchUser, groups: readonly (readonly number[])[],
 // mode: "sequence" | "parallel"): Promise<string[]>

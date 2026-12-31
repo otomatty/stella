@@ -12,11 +12,7 @@
 //    2次元の配列から value を探し、最初に見つかった位置 [行, 列] を返す。なければ undefined。
 //    引数の grid は readonly (readonly number[])[]
 //    例: findInGrid([[1, 2], [3, 4]], 3) → [1, 0]
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - ラベル付き break を使わずに書くなら、どう書くか
 
-// ラベルを使わないなら、内側で見つけたときにすぐ return する。ループを別の関数に切り出すと書きやすい
 export function findPair(numbers: readonly number[], target: number): [number, number] | undefined {
   let found: [number, number] | undefined;
   outer: for (let i = 0; i < numbers.length; i++) {

@@ -17,9 +17,6 @@
 //    名前からメールアドレスを探して返す。見つからなければ null を返す（undefined ではない）
 //    emails の型は { [name: string]: string }、戻り値は string | null
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - このコードで、undefined（bio がない）と null（company がない）は、それぞれ何を表しているか
-//
 // 追加する関数も同じファイルから export します。
 // profileRows(profiles: readonly Profile[], emails: { [name: string]: string }): { label: string;
 //   complete: boolean }[]

@@ -15,9 +15,6 @@
 //    - title() は "ToDo"
 //    - body() は todos をそのまま並べる。空なら ["なし"]
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - インターフェースではなく抽象クラスを使うとよいのは、どんなときか
-//
 // 追加する関数も同じファイルから export します。
 // renderReports(reports: readonly Report[], include: (title: string) => boolean): string
 // 指定されたタイトルの条件に合うレポートだけを render し、順番を保って空行1行で区切ります。

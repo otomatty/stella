@@ -10,11 +10,7 @@
 //
 // 3. setMaxUsers(config, maxUsers)
 //    limits.maxUsers だけを変えた、新しい Config を返す（入れ子のオブジェクトもスプレッド構文で作り直す）
-//
-// 説明すること（答えは、この下に // のコメントで書く）
-// - const で宣言した変数と、readonly のプロパティは、それぞれ何を変えられなくするのか
 
-// const は変数に別の値を入れ直すことを禁じる。readonly はオブジェクトのプロパティの書き換えを禁じる
 export type Config = {
   readonly name: string;
   readonly allowedOrigins: readonly string[];

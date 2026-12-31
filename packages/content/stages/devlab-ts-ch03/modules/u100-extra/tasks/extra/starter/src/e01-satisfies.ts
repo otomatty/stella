@@ -11,9 +11,6 @@
 //
 // 3. protectedPaths() を書く。auth が true の画面の path を、ROUTES に書いた順に配列で返す
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - 型注釈で書いた場合と satisfies で書いた場合で、ROUTES の型はどう違うか
-//
 // 追加する関数も同じファイルから export します。
 // routeResult(names: readonly RouteName[], loggedIn: boolean): { ok: true;
 //   paths: string[] } | { ok: false; blocked: RouteName }

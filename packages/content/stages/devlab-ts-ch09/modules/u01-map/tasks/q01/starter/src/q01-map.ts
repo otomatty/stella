@@ -16,10 +16,6 @@
 // 4. groupByLength(words)
 //    単語の配列を、文字数ごとにまとめた Map<number, string[]> を返す。キーは最初に出てきた順
 //
-// 説明すること（答えは、この下に // のコメントで書く）
-// - wordCount の結果を、Map ではなくオブジェクト（Record<string, number>）で返すとしたら、
-//   どんな単語で困ることがありそうか（ヒント: "constructor" や "__proto__"）
-//
 // 追加する関数も同じファイルから export します。
 // wordReport(lines: readonly string[], min: number, n: number): Map<number, string[]>
 // 各行を wordCount で数えて mergeCounts で合算します。
