@@ -46,14 +46,6 @@ export function ProblemLessonHandoff({ taskId, problem, problems }: ProblemLesso
               label={submitted ? "VS Code で見直す" : undefined}
             />
           </div>
-          {submitted && problem.resultSource === "tests" && isApiConfigured() ? (
-            <OwnProblemFiles
-              key={JSON.stringify([taskId, problem.id])}
-              taskId={taskId}
-              problemId={problem.id}
-              variant="inline"
-            />
-          ) : null}
           {problems && index >= 0 ? (
             <div className="mt-4">
               <div className="flex gap-1" aria-hidden="true">
@@ -84,6 +76,14 @@ export function ProblemLessonHandoff({ taskId, problem, problems }: ProblemLesso
                 </span>
               </div>
             </div>
+          ) : null}
+          {submitted && problem.resultSource === "tests" && isApiConfigured() ? (
+            <OwnProblemFiles
+              key={JSON.stringify([taskId, problem.id])}
+              taskId={taskId}
+              problemId={problem.id}
+              variant="inline"
+            />
           ) : null}
         </>
       )}
@@ -158,12 +158,7 @@ export function OwnProblemFiles({
           {text === null ? (
             <p className="mt-1 text-xs text-ink-2">テキストとして表示できないファイルです。</p>
           ) : (
-            <CodeBlock
-              code={text}
-              filename={path}
-              lineNumbers
-              className={cn("mt-1", inline && "max-h-[28rem]")}
-            />
+            <CodeBlock code={text} filename={path} lineNumbers className="mt-1" />
           )}
         </div>
       ))}
