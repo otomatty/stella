@@ -17,6 +17,7 @@
     "check:graph": "bun run scripts/check-graph.ts",
     "check:devlab": "bun run scripts/check-devlab.ts",
     "check:sql": "bun run scripts/check-sql.ts",
+    "figure:art": "bun run scripts/generate-figure-art.ts",
     "figures:render": "bun run scripts/render-problem-figures.ts",
     "check:os": "bun run scripts/check-os-blocks.ts",
     "check:starter-whitespace": "bun run scripts/check-starter-whitespace.ts",

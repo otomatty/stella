@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 418" font-family="Noto Sans JP">
+  <desc>2025年12月は年を増やして2026年1月に、2026年1月は2026年2月になります。その順で { ok: true, value: ["2026年1月", "2026年2月"] } を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="418" rx="16" fill="#ffffff"/>
+  <image href="art:calendar" x="30" y="12" width="84" height="84"/>
+  <text x="165" y="70" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">入力</text>
+  <text x="640" y="70" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">翌月の表示名</text>
+  <rect x="20" y="108" width="200" height="74" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="120" y="154" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">2025年12月</text>
+  <rect x="266" y="108" width="228" height="74" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="380" y="152" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">年を1増やす</text>
+  <path d="M228 145L258 145" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M502 145L532 145" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="540" y="108" width="200" height="74" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="640" y="154" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">2026年1月</text>
+  <rect x="20" y="210" width="200" height="74" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="120" y="256" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">2026年1月</text>
+  <rect x="266" y="210" width="228" height="74" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380" y="254" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">年はそのまま</text>
+  <path d="M228 247L258 247" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M502 247L532 247" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="540" y="210" width="200" height="74" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="640" y="256" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">2026年2月</text>
+  <path d="M640 294L640 318" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="20" y="328" width="720" height="70" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380" y="371" font-size="21" font-weight="700" fill="#1d1d24" text-anchor="middle">{ ok: true, value: ["2026年1月", "2026年2月"] }</text>
+</svg>

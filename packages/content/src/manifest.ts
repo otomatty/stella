@@ -13,7 +13,7 @@
 
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, extname, join } from "node:path";
+import { basename, dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type {
@@ -33,10 +33,13 @@ import {
   referencesMarkdown,
 } from "./source-references.js";
 import {
-  problemStatementFromSource,
-  problemStepLabel,
-} from "../../shared/src/tasks/problem-steps.js";
-import { problemFiles, type TaskProblem } from "../../shared/src/tasks/problems.js";
+  problemCommentMarkdown,
+  problemFigureMarkerLines,
+  problemInlineCode,
+  splitProblemIntroduction,
+} from "../../shared/src/tasks/problem-markdown.js";
+import { problemStepLabel } from "../../shared/src/tasks/problem-steps.js";
+import type { TaskProblem } from "../../shared/src/tasks/problems.js";
 import type { PublicSourceReference } from "../../shared/src/tasks/source-reference.js";
 import {
   isIslandWithoutRequirements,
@@ -48,12 +51,14 @@ import { parseKnowledge, readKnowledgeMetadata } from "./parse-knowledge.js";
 import {
   assertKnownSkills,
   readEnvironment,
+  readProblemComment,
   readUnit,
   registryIds,
   type TaskSeed,
   type UnitSeed,
 } from "./task-content.js";
 import { parseSlides } from "./parse-slides.js";
+import { PROBLEM_DIAGRAM_ASSET_FOLDER } from "./problem-diagrams.js";
 import { splitSlides } from "./split-slides.js";
 import { type CodingRule, readCodingRules } from "./coding-rules.js";
 import type { StageColor, StageConfig, QuizQuestionSeed, QuizSeed } from "./types.js";
@@ -474,20 +479,32 @@ function unwrapProblemIntroduction(text: string): string {
 /** 画面に題名があるので、雛形のコメントから問題を解くための補足だけを本文にする。 */
 function problemStepMarkdown(task: TaskSeed, problem: TaskProblem, title: string): string {
   if (problem.statement !== undefined) return problem.statement;
-  const path = problemFiles(task.definition.runner, problem.id)?.source;
-  const file = path ? task.bundle.files[path] : undefined;
-  const source = file ? Buffer.from(file, "base64").toString("utf8") : "";
   const { heading: firstLine = title, details = [] } =
-    problemStatementFromSource(source, path) ?? {};
-  const introduction = firstLine.startsWith(title)
-    ? unwrapProblemIntroduction(firstLine.slice(title.length).replace(/^[。、.,\s]+/, ""))
-    : firstLine;
-  const paragraphs = introduction ? [introduction] : [];
-  const supplementalLines = details.filter((line) => line !== title);
-  if (supplementalLines.some((line) => line !== "")) {
-    paragraphs.push(supplementalLines.join("  \n"));
+    readProblemComment(task.definition.runner, problem, task.bundle.files) ?? {};
+  const hasTitle = firstLine.startsWith(title);
+  const { introduction, consumed } = splitProblemIntroduction(
+    hasTitle ? firstLine.slice(title.length).replace(/^[。、.,\s]+/, "") : firstLine,
+    details,
+  );
+  const supplementalLines = details.slice(consumed).filter((line) => line.trim() !== title);
+  let markdown = problemCommentMarkdown(supplementalLines);
+  const diagram = task.diagrams?.get(problem.id);
+  if (diagram) {
+    const lines = markdown.split("\n");
+    const [marker] = problemFigureMarkerLines(lines);
+    const key = assetPath(task.stageId, PROBLEM_DIAGRAM_ASSET_FOLDER, basename(diagram.file));
+    const alt = diagram.alt.replace(/[\\[\]!`*_&<>]/g, "\\$&");
+    lines[marker] = `![${alt}](${key})`;
+    markdown = lines.join("\n");
   }
-  return paragraphs.join("\n\n");
+  const formattedIntroduction = problemInlineCode(
+    hasTitle && consumed === 0 ? unwrapProblemIntroduction(introduction) : introduction,
+  );
+  // 番号と直後の型や呼び出しが同じコードスパンに入ることがある。
+  const bodyIntroduction = hasTitle
+    ? formattedIntroduction
+    : formattedIntroduction.replace(/^問(?:\d+[ \t　]+|(`+)\d+[ \t　]+)/, "$1");
+  return [bodyIntroduction, markdown].filter(Boolean).join("\n\n");
 }
 
 /** 指定された動画の単元に問題を置き、提出順をレッスンの位置から決めます。 */

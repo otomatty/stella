@@ -45,6 +45,7 @@
 //     - "strict" で lines が空なら合計は 0
 //   例: importNumbers([" 2 ", "?", "3", "x"], "skip") → { ok: true, value: 5 }
 //   例: importNumbers(["2", "?", "x"], "strict") → { ok: false, error: "数値ではありません: ?" }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問8、問13、問20、03章Q01問15、03章Q03問8、03章Q04問16
 

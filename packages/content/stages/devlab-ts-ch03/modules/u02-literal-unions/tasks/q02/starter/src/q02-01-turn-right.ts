@@ -10,6 +10,7 @@
 //     direction が "down" → "left"
 //     direction が "left" → "up"
 //   例: turnRight("left") → "up"
+//   （図は Web の問題ページにあります）
 
 export type Direction = "up" | "down" | "left" | "right";
 

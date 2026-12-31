@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 386" font-family="Noto Sans JP">
+  <desc>幅 12 の "S" を2個、幅 20 の "L" を1個並べます。gap が 3 で、すき間は隣り合う2か所だけなので、合計は 50 です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="386" rx="16" fill="#ffffff"/>
+  <rect x="20" y="20" width="720" height="62" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380" y="58" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">入力    "S" が2個、"L" が1個、gap は3</text>
+  <path d="M380 90L380 121" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="20" y="130" width="148" height="112" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="94.0" y="169" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">S</text>
+  <text x="94.0" y="212" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">幅 12</text>
+  <rect x="306" y="130" width="148" height="112" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="380.0" y="169" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">S</text>
+  <text x="380.0" y="212" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">幅 12</text>
+  <rect x="592" y="130" width="148" height="112" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="666.0" y="169" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">L</text>
+  <text x="666.0" y="212" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">幅 20</text>
+  <rect x="180" y="130" width="114" height="112" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="237" y="169" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">すき間</text>
+  <text x="237" y="212" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">gap  3</text>
+  <rect x="466" y="130" width="114" height="112" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="523" y="169" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">すき間</text>
+  <text x="523" y="212" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">gap  3</text>
+  <path d="M380 251L380 285" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="20" y="294" width="720" height="72" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380" y="339" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">合計　12 + 3 + 12 + 3 + 20 = 50</text>
+</svg>

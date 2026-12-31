@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" font-family="Noto Sans JP">
+  <desc>values が [0, null, 5] の例。null を除き、0 は1件と数えます。合計 5 を件数 2 で割り、2.5 を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="272" rx="16" fill="#ffffff"/>
+  <rect x="20" y="20" width="124" height="232" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <image href="art:thermometer" x="32" y="32" width="100" height="100"/>
+  <text x="82" y="178" font-size="28" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+  <text x="82" y="226" font-size="18" font-weight="500" fill="#1f8a48" text-anchor="middle">1件</text>
+  <rect x="160" y="20" width="124" height="232" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <image href="art:thermometer" x="172" y="32" width="100" height="100" opacity="0.35"/>
+  <text x="222" y="178" font-size="28" font-weight="700" fill="#c93a3a" text-anchor="middle">null</text>
+  <text x="222" y="226" font-size="18" font-weight="500" fill="#c93a3a" text-anchor="middle">数えない</text>
+  <rect x="300" y="20" width="124" height="232" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <image href="art:thermometer" x="312" y="32" width="100" height="100"/>
+  <text x="362" y="178" font-size="28" font-weight="700" fill="#1d1d24" text-anchor="middle">5</text>
+  <text x="362" y="226" font-size="18" font-weight="500" fill="#1f8a48" text-anchor="middle">1件</text>
+  <path d="M436 136L474 136" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="484" y="20" width="256" height="232" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="612" y="64" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">合計　0 + 5 = 5</text>
+  <text x="612" y="104" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">件数　2</text>
+  <path d="M508 130H716" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="612" y="170" font-size="20" font-weight="500" fill="#62626e" text-anchor="middle">5 ÷ 2</text>
+  <text x="612" y="220" font-size="36" font-weight="700" fill="#1f8a48" text-anchor="middle">平均　2.5</text>
+</svg>

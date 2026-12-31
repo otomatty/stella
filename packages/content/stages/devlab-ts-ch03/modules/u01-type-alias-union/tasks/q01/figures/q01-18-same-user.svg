@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 428" font-family="Noto Sans JP">
+  <desc>ids の 7、"7"、"07"、8、"8" を文字列にして比べます。"7" と "8" を重複として除き、最初に出た ID の型と値を保って [7, "07", 8] を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="428" rx="16" fill="#ffffff"/>
+  <text x="380" y="42" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">ids を文字列にして比べる</text>
+  <rect x="20" y="66" width="140" height="216" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <image href="art:id-card" x="48" y="82" width="84" height="84"/>
+  <text x="90" y="199" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">7</text>
+  <text x="90" y="230" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">初めて</text>
+  <text x="90" y="257" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">残す</text>
+  <rect x="165" y="66" width="140" height="216" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <image href="art:id-card" x="193" y="82" width="84" height="84" opacity="0.45"/>
+  <text x="235" y="199" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">"7"</text>
+  <text x="235" y="230" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">7 と同じ</text>
+  <text x="235" y="257" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">除く</text>
+  <rect x="310" y="66" width="140" height="216" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <image href="art:id-card" x="338" y="82" width="84" height="84"/>
+  <text x="380" y="199" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">"07"</text>
+  <text x="380" y="230" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">別の ID</text>
+  <text x="380" y="257" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">残す</text>
+  <rect x="455" y="66" width="140" height="216" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <image href="art:id-card" x="483" y="82" width="84" height="84"/>
+  <text x="525" y="199" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">8</text>
+  <text x="525" y="230" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">初めて</text>
+  <text x="525" y="257" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">残す</text>
+  <rect x="600" y="66" width="140" height="216" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <image href="art:id-card" x="628" y="82" width="84" height="84" opacity="0.45"/>
+  <text x="670" y="199" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">"8"</text>
+  <text x="670" y="230" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">8 と同じ</text>
+  <text x="670" y="257" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">除く</text>
+  <path d="M380 294L380 322" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="180" y="336" width="400" height="72" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380" y="381" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">返す値　[7, "07", 8]</text>
+</svg>

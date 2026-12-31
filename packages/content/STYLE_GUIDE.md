@@ -108,6 +108,41 @@ flowchart LR
 - 図は独立した段落として置きます。表、リスト、引用、OS別のブロックの中、外部URL、生のHTML、SVG、クリック動作、Mermaidの設定は使えません。表は本文のMarkdownで書き、貼り付け画像だけで列名を示さないでください。
 - 作図には執筆者の端末でPlaywrightのChromiumを使います。`bun run --filter=@stella/content figures:render sql-select` のように書き出し、原稿と `statements/rendered/` の生成PNGを一緒に管理します。図を削除した場合は使わなくなったPNGも除きます。原稿だけを変えたときの古い画像や未使用ファイルは `bun run content:check` が検出します。
 
+## ファイル単位の問題文
+
+雛形の先頭に題名と説明を書き、その下に書くものを `1. 型 名前`、`2. 関数名`、`3. 定数 名前` のように並べます。書くものが1つなら番号を省けます。各見出しの下は2字下げ、節の中で行を足すときはさらに2字下げます。
+
+```ts
+// 問13 乗り物の定員を調べる
+// 型を1つ、関数を1つ書く。どちらも export する。
+//
+// 1. 型 Vehicle
+//   type が "car" → seats（number）
+//   type が "bike" → ほかのプロパティなし
+//
+// 2. capacity
+//   引数: vehicle（Vehicle）※ 定員を調べる乗り物
+//   戻り値: number
+//     type が "car" → seats
+//     type が "bike" → 1
+//   条件: 引数と戻り値に型注釈を付ける
+//   例: capacity({ type: "bike" }) → 1
+//   （図は Web の問題ページにあります）
+//
+// 復習 問5、問7
+```
+
+Web では、名前を見出しに、引数と戻り値を関数の宣言に、`→` で示した場合分けやプロパティを表に変換します。`※` の説明と条件・補足は箇条書きになり、定数の `値:`・`型:` と例はコードフェンスになります。長い例は `例:` の下に `引数名: 値` を順に並べ、最後に `結果: 値` を書きます。条件が複数あるときは `条件:` の下に `- 内容` を並べます。復習は末尾に表示されます。
+
+見出し・表・コードフェンスなどを使い、問題文全体を Markdown で直接書くこともできます。
+
+Web に個別の問題レッスンがある課題では、図で示す例の下（節の最後）に `（図は Web の問題ページにあります）` だけの行を字下げして置きます。図が無くても解けるように、入力・出力・条件はすべて本文に書いてください。手本は [03章 Q04 問13](stages/devlab-ts-ch03/modules/u04-discriminated-unions/tasks/q04/starter/src/q04-13-capacity.ts) です。
+
+- 原稿は `tasks/<課題>/figures/<問題ID>.svg` に1問1点。幅760・高さ640以下の `viewBox` を指定し、`svg` 直下の `<desc>` に改行なしで1〜240文字の画像説明を書きます。文字は16以上にし、`viewBox` の内側に収めます。
+- 人や物は `packages/content/figure-art/` の挿絵を `<image href="art:person-man" … />` のように参照します。値や文字は挿絵に描かせず、SVG の `<text>` で書きます。矢印や枠も SVG に書きます。
+- 挿絵を足すときは `figure-art/art.json` に名前・`prompt`・`aspect`（`1:1` または `16:9`）を登録し、`bun run --filter=@stella/content figure:art` で生成します。挿絵は長辺1,024 px、200 KiBまでです。内容の確認には `--dry-run`、特定の挿絵の再生成には `--only 名前,名前` を使えます。
+- `bun run --filter=@stella/content figures:render <ステージ>` で書き出し、原稿と `figures/rendered/` の WebP（200 KiBまで）を一緒に管理します。
+
 ## 演習(practice.md)のルール
 
 レッスン単位で1本。動画に収まらない手を動かす要素をここへ集約します。

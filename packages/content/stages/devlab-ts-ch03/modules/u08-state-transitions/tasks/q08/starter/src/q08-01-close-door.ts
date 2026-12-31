@@ -9,6 +9,7 @@
 //     それ以外 → 引数の door をそのまま（同じオブジェクト）返す
 //   条件: door は変更せず、状態が変わるときは新しいオブジェクトを返す
 //   例: closeDoor({ state: "open" }) → { state: "closed" }
+//   （図は Web の問題ページにあります）
 
 export type Door = { state: "open" } | { state: "closed" } | { state: "locked"; key: string };
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 358" font-family="Noto Sans JP">
+  <desc>limit が「無制限」の例。values の -1 は負なので除き、0 と 1 を数えて 2 を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="358" rx="16" fill="#ffffff"/>
+  <text x="380" y="42" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">limit は "無制限"</text>
+  <rect x="112" y="66" width="168" height="142" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="196" y="110" font-size="28" font-weight="700" fill="#1d1d24" text-anchor="middle">-1</text>
+  <text x="196" y="149" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">負の数</text>
+  <text x="196" y="182" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">除く</text>
+  <rect x="296" y="66" width="168" height="142" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="380" y="110" font-size="28" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+  <text x="380" y="149" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">0以上</text>
+  <text x="380" y="182" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">数える</text>
+  <rect x="480" y="66" width="168" height="142" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="564" y="110" font-size="28" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <text x="564" y="149" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">0以上</text>
+  <text x="564" y="182" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">数える</text>
+  <path d="M380 220L380 252" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="204" y="266" width="352" height="72" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380" y="310" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">0 と 1 を数えて 2 個</text>
+</svg>

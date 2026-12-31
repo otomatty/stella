@@ -224,7 +224,9 @@ test("問題のレッスンは手元の進捗でロックし、提出は取り�
   await expect(
     statement.getByRole("paragraph").filter({ hasText: "税率10%。税額の1円未満は切り捨て" }),
   ).toBeVisible();
-  await expect(statement).toContainText("例: addTax(1000) → 1100");
+  await expect(statement.locator("pre").filter({ hasText: "addTax(1000)" })).toContainText(
+    "→ 1100",
+  );
   await expect(handoff).toContainText("を終えると解けます");
   await expect(open).toHaveCount(0);
   await expect(lesson.getByRole("tab", { name: "教材" })).toBeVisible();

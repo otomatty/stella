@@ -29,6 +29,7 @@
 //     drafts: [null, { title: " 月 " }, { title: " " }, { title: "海" }]
 //     at: new Date(5)
 //     結果: [{ title: "月", publishedAt: new Date(5) }, { title: "海", publishedAt: new Date(5) }]
+//   （図は Web の問題ページにあります）
 //
 // 復習 問3、問4、問16、03章Q03問12、03章Q04問16
 

@@ -42,6 +42,7 @@
 //     orders: [{ size: " s ", count: 2, upgrade: true }, { size: "L", count: 1, upgrade: true }]
 //     結果: 1300
 //   例: drinkTotal([{ size: "S", count: 0.5 }]) → "注文エラー"
+//   （図は Web の問題ページにあります）
 //
 // 復習 問10、問16、問20、02章Q01問9、02章Q02問6、03章Q01問16
 

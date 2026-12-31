@@ -62,6 +62,7 @@
 //     meta: { id: 1, createdAt: new Date(2) }
 //     change: { body: " 二 ", at: new Date(2) }
 //     結果: { ok: true, value: { title: "空", body: "二", id: 1, createdAt: new Date(2), updatedAt: new Date(2) } }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問4、問11、問16、03章Q03問11、03章Q04問16、03章Q05問12
 

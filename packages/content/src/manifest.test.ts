@@ -1,4 +1,7 @@
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import remarkGfm from "remark-gfm";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import {
@@ -7,8 +10,13 @@ import {
 } from "../../shared/src/skill-map/appearances.js";
 import { SKILL_MAP_ISLAND_CATEGORIES } from "../../shared/src/skill-map/islands.js";
 import { describe, expect, it } from "vitest";
-import { buildContentManifest, collectStageThumbnails } from "./manifest.js";
+import {
+  PROBLEM_FIGURE_MARKER,
+  problemCommentMarkdown,
+} from "../../shared/src/tasks/problem-markdown.js";
+import { assetPath, buildContentManifest, collectStageThumbnails } from "./manifest.js";
 import { parseSlides } from "./parse-slides.js";
+import { renderedDiagramName } from "./problem-diagrams.js";
 
 const sqlStages = [
   ["sql-filter", 7, 49],
@@ -40,11 +48,95 @@ describe("スライドの進捗の版", () => {
 // 全ステージの実データは読み取りだけに使う。編集を伴う検査は個別の一時ディレクトリで行う。
 const courseManifest = buildContentManifest();
 
+it("問題文の表ではコードスパン内のパイプを列の区切りにしない", () => {
+  const markdown = problemCommentMarkdown([
+    "summarize",
+    "  戻り値: { value: number | null }",
+    "    value → number | null",
+  ]);
+  const table = unified().use(remarkParse).use(remarkGfm).parse(markdown).children.at(-1);
+  expect(table).toMatchObject({
+    type: "table",
+    children: [
+      { children: [{ children: [{ value: "返す項目" }] }, { children: [{ value: "中身" }] }] },
+      {
+        children: [
+          { children: [{ type: "inlineCode", value: "value" }] },
+          { children: [{ type: "inlineCode", value: "number | null" }] },
+        ],
+      },
+    ],
+  });
+});
+
+it("入れ子の箇条書きのあとに続く説明・例・条件を親の項目の段落にする", () => {
+  const markdown = problemCommentMarkdown([
+    "1. isLeapYear(year)",
+    "   うるう年なら true を返す",
+    "   - 4で割り切れる年はうるう年",
+    "   - ただし、400で割り切れる年はうるう年",
+    "   例: isLeapYear(2000) → true",
+    "   条件: year は整数",
+    "2. hasText(text)",
+    "   - 空白を除く",
+    "   結果を返す。",
+  ]);
+  const [list] = unified().use(remarkParse).parse(markdown).children;
+  expect(list).toMatchObject({
+    type: "list",
+    children: [
+      {
+        type: "listItem",
+        children: [
+          { type: "paragraph" },
+          { type: "list" },
+          {
+            type: "paragraph",
+            children: [
+              label("例"),
+              { type: "text" },
+              { type: "inlineCode", value: "isLeapYear(2000)" },
+              { type: "text" },
+              { type: "inlineCode", value: "true" },
+            ],
+          },
+          {
+            type: "paragraph",
+            children: [label("条件"), { type: "text", value: "　year は整数" }],
+          },
+        ],
+      },
+      {
+        type: "listItem",
+        children: [
+          { type: "paragraph" },
+          { type: "list" },
+          { type: "paragraph", children: [{ type: "text", value: "結果を返す。" }] },
+        ],
+      },
+    ],
+  });
+
+  function label(value: string) {
+    return { type: "strong", children: [{ type: "text", value }] };
+  }
+});
+
 describe("buildContentManifest", () => {
   const { stages, quizzes, tasks, units } = courseManifest;
   const sample = stages.find((c) => c.id === "salesforce-dev-basics");
   if (!sample) throw new Error("salesforce-dev-basics stage missing");
   const sampleQuizzes = quizzes.filter((q) => q.stageId === "salesforce-dev-basics");
+
+  it("問題ページで雛形の見出しの折り返しを1つの段落にする", () => {
+    const task = tasks.find(({ definition }) => definition.id === "devlab-ts-ch08/u03-fetch/q03");
+    const step = task?.problemSteps?.find(({ problemId }) => problemId === "q03-20-get-json-safe");
+    const lesson = stages
+      .find(({ id }) => id === task?.stageId)
+      ?.sections?.flatMap(({ lessons }) => lessons)
+      .find(({ id }) => id === step?.stepLessonId);
+    expect(lesson?.markdown).toContain("JSON として読めない、のどれでも `undefined` を返す");
+  });
 
   it("stages/ 配下のステージを stage.json から組み立て、テスト用の見本を含めない", () => {
     expect(stages.map((c) => c.id)).toContain("salesforce-dev-basics");
@@ -118,13 +210,23 @@ describe("buildContentManifest", () => {
       markdown: [
         "税率10%。税額の1円未満は切り捨て",
         "",
-        "入力: price（税抜きの価格。0 以上の整数の円）  ",
-        "出力: 税込価格（number）。税額は price の 10% で、1円未満は切り捨てる。税額を price に足した値を返す  ",
-        "例:  ",
-        "addTax(1000) → 1100  ",
-        "addTax(980) → 1078（税額は 98）  ",
-        "addTax(5) → 5（税額は 0.5 の切り捨てで 0）  ",
-        "条件: 税額を計算した結果は、名前を付けた const の変数に入れてから使う。",
+        "- **入力**　price（税抜きの価格。0 以上の整数の円）",
+        "- **出力**　税込価格（number）。税額は price の 10% で、1円未満は切り捨てる。税額を price に足した値を返す",
+        "",
+        "**例**",
+        "",
+        "```ts",
+        "addTax(1000)",
+        "→ 1100",
+        "",
+        "addTax(980)",
+        "→ 1078（税額は 98）",
+        "",
+        "addTax(5)",
+        "→ 5（税額は 0.5 の切り捨てで 0）",
+        "```",
+        "",
+        "- **条件**　税額を計算した結果は、名前を付けた const の変数に入れてから使う。",
       ].join("\n"),
     });
     expect(lessons?.find((lesson) => lesson.id.endsWith("q01-q01-let-const"))?.title).toBe(
@@ -228,6 +330,126 @@ describe("buildContentManifest", () => {
         title: `${task.definition.title}の問題`,
         duration: "1 問",
         markdown: "",
+      });
+    });
+  });
+
+  describe("ファイル単位の問題の図", () => {
+    const taskId = "fixture-calculation/u01/q01-add";
+    const webp = Buffer.from(
+      "UklGRiYAAABXRUJQVlA4IBoAAAAwAQCdASoQABAAAMASJaQAA3AA/v7deAAAAA==",
+      "base64",
+    );
+
+    function writeDiagram(taskDir: string, id = "q01", alt = "足し算の図") {
+      const svg = `<svg viewBox="0 0 200 100"><desc>${alt}</desc></svg>`;
+      const dir = join(taskDir, "figures");
+      const name = renderedDiagramName(id, svg, new Map(), webp);
+      mkdirSync(join(dir, "rendered"), { recursive: true });
+      writeFileSync(join(dir, `${id}.svg`), svg);
+      writeFileSync(join(dir, "rendered", name), webp);
+      return name;
+    }
+
+    function writeMarkers(taskDir: string, count: number, heading = "問1 足す") {
+      writeFileSync(
+        join(taskDir, "starter/src/q01.js"),
+        [
+          `// ${heading}`,
+          "// ## 条件",
+          "// 2 つの整数を足す。",
+          ...Array.from({ length: count }, () => `// ${PROBLEM_FIGURE_MARKER}`),
+          "// 結果を返す。",
+          "",
+        ].join("\n"),
+      );
+    }
+
+    it.each([
+      ["問1 足す", ""],
+      ["問1 add(2, 3) のように足す", "`add(2, 3)` のように足す\n\n"],
+    ])(
+      "図は Web 本文だけに差し込み、図の更新は配布一式と版に影響しない (%s)",
+      (heading, introduction) => {
+        withProblemTaskFixture((_root, stagesRoot, taskDir) => {
+          const taskFile = join(taskDir, "task.json");
+          const config = JSON.parse(readFileSync(taskFile, "utf8"));
+          config.problems[0].after = "1-1-1";
+          writeFileSync(taskFile, JSON.stringify(config));
+          const topicDir = join(stagesRoot, "fixture-calculation/modules/u01/l1-add/t1-sum");
+          mkdirSync(topicDir, { recursive: true });
+          writeFileSync(
+            join(topicDir, "slides.md"),
+            "---\nid: 1-1-1\ntitle: 足す\ntakeaway: 和\n---\n# 足す\n",
+          );
+          writeFileSync(
+            join(dirname(topicDir), "knowledge.md"),
+            [
+              "## 確認クイズ",
+              "",
+              "### Q1. 1 足す 1 はいくつですか？",
+              "<!-- kind: single; skills: addition -->",
+              "- A. 2",
+              "- B. 3",
+              "<details>",
+              "<summary>解答</summary>",
+              "",
+              "**A** — 1 足す 1 は 2 です。",
+              "",
+              "</details>",
+              "",
+            ].join("\n"),
+          );
+          writeMarkers(taskDir, 1, heading);
+
+          const name = writeDiagram(taskDir, "q01", "足し算 [入力]");
+          const first = buildContentManifest(stagesRoot);
+          const task = first.tasks[0];
+          const lesson = first.stages[0].sections?.[0].lessons.find(
+            ({ id }) => id === task.problemSteps?.[0].stepLessonId,
+          );
+          const url = assetPath("fixture-calculation", "problem-figures", name);
+          expect(lesson?.markdown).toBe(
+            introduction +
+              `## 条件\n2 つの整数を足す。\n\n![足し算 \\[入力\\]](${url})\n\n結果を返す。`,
+          );
+          expect(Buffer.from(task.bundle.files["src/q01.js"], "base64").toString()).toContain(
+            PROBLEM_FIGURE_MARKER,
+          );
+          expect(Object.keys(task.bundle.files).some((file) => file.includes("figures"))).toBe(
+            false,
+          );
+          expect(task.bundle.manifest.problems[0]).not.toHaveProperty("statement");
+
+          rmSync(join(taskDir, "figures/rendered", name));
+          writeDiagram(taskDir, "q01", "更新した図");
+          const updated = buildContentManifest(stagesRoot);
+          expect(updated.tasks[0].bundle).toEqual(task.bundle);
+          expect(updated.tasks[0].bundle.contentHash).toBe(task.bundle.contentHash);
+        });
+      },
+    );
+
+    it.each([
+      { count: 0, id: "q01", error: "目印.*がありません" },
+      { count: 1, error: "対応する figures/q01.svg がありません" },
+      { count: 2, id: "q01", error: "目印は 1 つだけ" },
+      { count: 0, id: "unknown", error: "問題 unknown が存在しません" },
+      { count: 0, id: "q01", statement: "別の問題文", error: "statement を持つ問題" },
+    ])("図と目印の誤設定を課題 ID つきで拒否する ($error)", ({ count, id, statement, error }) => {
+      withProblemTaskFixture((_root, stagesRoot, taskDir) => {
+        writeMarkers(taskDir, count);
+        if (id) writeDiagram(taskDir, id);
+        if (statement) {
+          const taskFile = join(taskDir, "task.json");
+          const config = JSON.parse(readFileSync(taskFile, "utf8"));
+          config.problems[0].statement = statement;
+          config.problems[0].folder = true;
+          rmSync(join(taskDir, "starter/src/q01.js"));
+          rmSync(join(taskDir, "private/solution/src/q01.js"));
+          writeFileSync(taskFile, JSON.stringify(config));
+        }
+        expect(() => buildContentManifest(stagesRoot)).toThrow(new RegExp(`${taskId}.*${error}`));
       });
     });
   });

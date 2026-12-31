@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Noto Sans JP">
+  <desc>rows のメールと電話を3組調べます。null は設定なし、空の文字列は値ありとして、["なし", "片方", "両方"] を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" rx="16" fill="#ffffff"/>
+  <image href="art:envelope" x="196" y="8" width="84" height="84"/>
+  <image href="art:smartphone" x="396" y="8" width="84" height="84"/>
+  <text x="238" y="112" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">メール</text>
+  <text x="438" y="112" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">電話</text>
+  <text x="645" y="112" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">結果</text>
+  <text x="56" y="164" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">1組目</text>
+  <rect x="148" y="130" width="180" height="52" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="238" y="164" font-size="20" font-weight="700" fill="#c93a3a" text-anchor="middle">null</text>
+  <rect x="348" y="130" width="180" height="52" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="438" y="164" font-size="20" font-weight="700" fill="#c93a3a" text-anchor="middle">null</text>
+  <path d="M538 156L566 156" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="576" y="130" width="140" height="52" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="646" y="164" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"なし"</text>
+  <text x="56" y="228" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">2組目</text>
+  <rect x="148" y="194" width="180" height="52" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="238" y="228" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"a"</text>
+  <rect x="348" y="194" width="180" height="52" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="438" y="228" font-size="20" font-weight="700" fill="#c93a3a" text-anchor="middle">null</text>
+  <path d="M538 220L566 220" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="576" y="194" width="140" height="52" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="646" y="228" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"片方"</text>
+  <text x="56" y="292" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">3組目</text>
+  <rect x="148" y="258" width="180" height="52" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="238" y="292" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">""</text>
+  <rect x="348" y="258" width="180" height="52" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="438" y="292" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">""</text>
+  <path d="M538 284L566 284" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="576" y="258" width="140" height="52" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="646" y="292" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"両方"</text>
+</svg>

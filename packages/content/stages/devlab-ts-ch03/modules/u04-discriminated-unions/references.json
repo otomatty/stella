@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "devlab-ts-ch03/u04-discriminated-unions@12",
-  "contentHash": "726a174f73af1b7fa157c0968e90da6e8b8731f2ad4fba78256de3df0d42eeef",
+  "unitId": "devlab-ts-ch03/u04-discriminated-unions@13",
+  "contentHash": "c86b23c8328ca63b6021cf6ad5293d84409cc6d9a6749067fd4ae3d26d8216ae",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

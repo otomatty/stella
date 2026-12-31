@@ -24,6 +24,7 @@
 //     periods: [{ year: 2025, month: 12 }, { year: 2026, month: 1 }]
 //     結果: { ok: true, value: ["2026年1月", "2026年2月"] }
 //   例: nextPeriods([{ year: 2026, month: 1.5 }]) → { ok: false, error: 0 }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問11、問14、問18、03章Q01問15、03章Q04問16、03章Q05問15、03章Q06問11
 

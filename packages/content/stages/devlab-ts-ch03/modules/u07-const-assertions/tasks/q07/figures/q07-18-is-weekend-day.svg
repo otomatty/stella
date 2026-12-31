@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 417" font-family="Noto Sans JP">
+  <desc>["土", " 日 ", "火", null, "木曜", ""] を分類します。文字列の前後の空白を除いて、土日は 2、平日は 1、不明は 3 と数えます。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="417" rx="16" fill="#ffffff"/>
+  <image href="art:calendar" x="32" y="12" width="86" height="86"/>
+  <rect x="130" y="20" width="610" height="62" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="435" y="58" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">入力　["土", " 日 ", "火", null, "木曜", ""]</text>
+  <text x="380" y="119" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">前後の空白を除いて、土日・平日・不明に分ける</text>
+  <path d="M134 134L134 163" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M380 134L380 163" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M626 134L626 163" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="20" y="172" width="228" height="110" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="134" y="209" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">土日</text>
+  <text x="134" y="253" font-size="19" font-weight="500" fill="#1d1d24" text-anchor="middle">"土"、"日"</text>
+  <path d="M134 292L134 322" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="20" y="331" width="228" height="66" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="134" y="372" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">weekend  2</text>
+  <rect x="266" y="172" width="228" height="110" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380" y="209" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">平日</text>
+  <text x="380" y="253" font-size="19" font-weight="500" fill="#1d1d24" text-anchor="middle">"火"</text>
+  <path d="M380 292L380 322" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="266" y="331" width="228" height="66" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380" y="372" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">work  1</text>
+  <rect x="512" y="172" width="228" height="110" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="626" y="209" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">不明</text>
+  <text x="626" y="253" font-size="19" font-weight="500" fill="#1d1d24" text-anchor="middle">null、"木曜"、""</text>
+  <path d="M626 292L626 322" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="512" y="331" width="228" height="66" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="626" y="372" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">unknown  3</text>
+</svg>

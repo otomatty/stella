@@ -558,6 +558,15 @@
     padding-left: 22px;
     margin: 0 0 16px;
   }
+  .prose-lms ul {
+    list-style: disc;
+  }
+  .prose-lms ol {
+    list-style: decimal;
+  }
+  .prose-lms li.task-list-item {
+    list-style: none;
+  }
   .prose-lms li {
     margin-bottom: 4px;
   }

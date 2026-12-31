@@ -10,6 +10,7 @@
 //     kind が "rect" → 幅 × 高さ
 //   条件: 寸法に小数があってもそのまま計算する
 //   例: shapeArea({ kind: "rect", width: 1.5, height: 4 }) → 6
+//   （図は Web の問題ページにあります）
 
 export type Shape =
   | { kind: "circle"; radius: number }

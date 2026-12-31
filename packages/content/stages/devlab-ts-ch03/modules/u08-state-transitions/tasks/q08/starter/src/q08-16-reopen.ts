@@ -30,6 +30,7 @@
 //     ticket: { status: "closed", title: "X", resolution: "済" }
 //     assignee: "海"
 //     結果: { status: "assigned", title: "X", assignee: "海" }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問3、問14、問15、03章Q03問11、03章Q04問5
 

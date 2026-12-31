@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 364" font-family="Noto Sans JP">
+  <desc>attempts の第1組は初回の成功 0 を選び、第2組は初回の "失敗" を受けて再試行の成功 4 を選びます。合計は { ok: true, value: 4 } です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="364" rx="16" fill="#ffffff"/>
+  <text x="220" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">初回</text>
+  <text x="425" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">再試行</text>
+  <text x="642" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">orElse で選ぶ結果</text>
+  <text x="59" y="97" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">第1組</text>
+  <rect x="122" y="48" width="196" height="84" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="220.0" y="83.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">成功・選ぶ</text>
+  <text x="220.0" y="111.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">value: 0</text>
+  <rect x="327" y="48" width="196" height="84" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="425.0" y="83.0" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">成功・選ばない</text>
+  <text x="425.0" y="111.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">value: 99</text>
+  <path d="M534 90L552 90" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="562" y="48" width="160" height="84" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="642.0" y="83.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">初回の成功</text>
+  <text x="642.0" y="111.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">value: 0</text>
+  <text x="59" y="191" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">第2組</text>
+  <rect x="122" y="142" width="196" height="84" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="220.0" y="177.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">失敗・選ばない</text>
+  <text x="220.0" y="205.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">error: "失敗"</text>
+  <rect x="327" y="142" width="196" height="84" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="425.0" y="177.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">成功・選ぶ</text>
+  <text x="425.0" y="205.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">value: 4</text>
+  <path d="M534 184L552 184" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="562" y="142" width="160" height="84" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="642.0" y="177.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">再試行の成功</text>
+  <text x="642.0" y="205.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">value: 4</text>
+  <path d="M728 90H744V184H728" stroke="#62626e" stroke-width="2.5" fill="none"/>
+  <path d="M744 184V242H642V250" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="540" y="260" width="200" height="84" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="640.0" y="295.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">合計の成功</text>
+  <text x="640.0" y="323.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">0 + 4 = 4</text>
+</svg>

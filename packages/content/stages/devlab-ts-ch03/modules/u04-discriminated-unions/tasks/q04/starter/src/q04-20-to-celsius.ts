@@ -33,6 +33,7 @@
 //     threshold: 37.8
 //     結果: { count: 3, max: 37.8, alerts: [1, 2] }
 //   例: temperatureAlerts([], 0) → { count: 0, max: null, alerts: [] }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問7、問11、問15、01章Q04問20、03章Q01問20、03章Q02問14、03章Q03問13
 

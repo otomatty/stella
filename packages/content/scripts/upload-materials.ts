@@ -19,10 +19,11 @@
  */
 
 import { existsSync, readdirSync, statSync } from "node:fs";
-import { dirname, extname, join } from "node:path";
+import { basename, dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { assetPath, collectStageIcons, collectStageThumbnails } from "../src/manifest.js";
+import { PROBLEM_DIAGRAM_ASSET_FOLDER, readTaskDiagrams } from "../src/problem-diagrams.js";
 import { sortNatural } from "../src/natural-order.mjs";
 import { createR2Client, putAll } from "./lib/r2.js";
 
@@ -34,7 +35,8 @@ const onlyDiagrams = process.argv.includes("--diagrams");
 const wantDiagrams = !onlyThumbnails || onlyDiagrams;
 const wantThumbnails = !onlyDiagrams || onlyThumbnails;
 const here = dirname(fileURLToPath(import.meta.url));
-const stagesRoot = join(here, "..", "stages");
+const contentRoot = join(here, "..");
+const stagesRoot = join(contentRoot, "stages");
 
 function dirsIn(path: string): string[] {
   // 並びは manifest.ts と揃える (自然順)。ここは R2 キーの列挙なので順序に意味は
@@ -67,12 +69,20 @@ const ASSET_CONTENT_TYPES: Record<string, string> = {
 };
 
 const targets = new Map<string, Target>();
+const problemTargets = new Map<string, Target>();
 const collisions: string[] = [];
 
 for (const slug of wantDiagrams ? dirsIn(stagesRoot) : []) {
   const root = join(stagesRoot, slug, "modules");
   if (!existsSync(root)) continue;
   for (const moduleDir of dirsIn(root)) {
+    const tasks = join(root, moduleDir, "tasks");
+    for (const task of existsSync(tasks) ? dirsIn(tasks) : []) {
+      for (const { file } of readTaskDiagrams(join(tasks, task), contentRoot).values()) {
+        const key = assetPath(slug, PROBLEM_DIAGRAM_ASSET_FOLDER, basename(file));
+        problemTargets.set(key, { source: file, contentType: "image/webp" });
+      }
+    }
     for (const lessonDir of dirsIn(join(root, moduleDir))) {
       if (lessonDir === "tasks" || lessonDir === "private") continue;
       const lessonPath = join(root, moduleDir, lessonDir);
@@ -94,6 +104,12 @@ for (const slug of wantDiagrams ? dirsIn(stagesRoot) : []) {
       }
     }
   }
+}
+
+for (const [key, target] of problemTargets) {
+  const seen = targets.get(key);
+  if (seen) collisions.push(`  ${key}\n    ${seen.source}\n    ${target.source}`);
+  else targets.set(key, target);
 }
 
 // スキルツリーのアイコン (stages/<slug>/icon.svg) はステージ単位の画像なのでサムネイルと同じ括り。

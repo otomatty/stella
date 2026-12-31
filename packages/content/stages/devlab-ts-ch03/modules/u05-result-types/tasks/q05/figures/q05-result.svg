@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Noto Sans JP">
+  <desc>mode が "skip" の例。lines の [" 2 ", "?", "3", "x"] を読み取り、"?" と "x" の失敗を飛ばして 2 と 3 を足し、{ ok: true, value: 5 } を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="440" rx="16" fill="#ffffff"/>
+  <text x="124" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">受け取る行 lines</text>
+  <text x="380" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">読み取った結果</text>
+  <text x="640" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">mode が "skip" のとき</text>
+  <rect x="20" y="48" width="208" height="60" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="124.0" y="85.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">" 2 "</text>
+  <path d="M238 78L252 78" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="262" y="48" width="236" height="60" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="380.0" y="85.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">成功・value: 2</text>
+  <path d="M510 78L530 78" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="540" y="48" width="200" height="60" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="640.0" y="85.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">合計に入れる</text>
+  <rect x="20" y="120" width="208" height="60" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="124.0" y="157.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">"?"</text>
+  <path d="M238 150L252 150" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="262" y="120" width="236" height="60" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="380.0" y="157.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">数値ではありません: ?</text>
+  <path d="M510 150L530 150" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="540" y="120" width="200" height="60" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="640.0" y="157.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">飛ばす</text>
+  <rect x="20" y="192" width="208" height="60" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="124.0" y="229.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">"3"</text>
+  <path d="M238 222L252 222" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="262" y="192" width="236" height="60" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="380.0" y="229.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">成功・value: 3</text>
+  <path d="M510 222L530 222" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="540" y="192" width="200" height="60" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="640.0" y="229.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">合計に入れる</text>
+  <rect x="20" y="264" width="208" height="60" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="124.0" y="301.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">"x"</text>
+  <path d="M238 294L252 294" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="262" y="264" width="236" height="60" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="380.0" y="301.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">数値ではありません: x</text>
+  <path d="M510 294L530 294" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="540" y="264" width="200" height="60" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="640.0" y="301.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">飛ばす</text>
+  <rect x="540" y="344" width="200" height="84" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="640.0" y="379.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">合計の成功</text>
+  <text x="640.0" y="407.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">2 + 3 = 5</text>
+</svg>

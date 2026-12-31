@@ -8,6 +8,7 @@
 //     ok → true
 //     value → 引数の value（0 や負の小数もそのまま）
 //   例: success(0) → { ok: true, value: 0 }
+//   （図は Web の問題ページにあります）
 
 export type Result = { ok: true; value: number } | { ok: false; error: string };
 
