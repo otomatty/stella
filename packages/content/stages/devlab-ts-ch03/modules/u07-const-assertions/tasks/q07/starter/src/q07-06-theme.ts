@@ -1,11 +1,19 @@
-// 問6 定数 THEME を { primary: "#0066ff", radius: 4 } として宣言する
-// 定数の宣言に as const を付ける。
+// 問6 テーマの色と角の丸みを表示用の文字列にする
+// 定数を1つ、関数を1つ書く。どちらも export する。
 //
-// 追加する関数も同じファイルから export します。
-// themeStyle(options: { radius?: number }): string
-// THEME の色と角丸を使います。radius があればその値だけ優先し、0も区別します。
-// 例 themeStyle({}) → "#0066ff / 4px"
-// 定数の宣言には as const を使います。
+// 1. 定数 THEME
+//   値: { primary: "#0066ff", radius: 4 }
+//   型: { readonly primary: "#0066ff"; readonly radius: 4 }
+//   条件: 宣言に as const を付ける
+//
+// 2. themeStyle
+//   引数: options（{ radius?: number }） ※ radius は角の丸み
+//   戻り値: string
+//     THEME の色と角の丸みを "#0066ff / 4px" の形でつないだ文字列
+//   条件: options.radius があればその値（0も含む）、なければ THEME.radius を使う
+//   例: themeStyle({}) → "#0066ff / 4px"
+//   例: themeStyle({ radius: 0 }) → "#0066ff / 0px"
 //
 // 復習 問2、問4、02章Q02問20
-// ここに THEME を宣言する
+
+// ここから下に書く
