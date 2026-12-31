@@ -1,32 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Noto Sans JP">
-  <desc>0.5 m、1.25 cm、4 mm をそれぞれ500 mm、12.5 mm、4 mm にそろえて足すと516.5 mm になり、最後に整数に四捨五入して517 mm になります。</desc>
+  <desc>lengths の 0.4 mm 2件を toMillimeters で mm にそろえると、それぞれ 0.4 mm です。先に合計して 0.8 mm にし、最後に整数に四捨五入して 1 を返します。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
     </marker>
   </defs>
   <rect width="760" height="440" rx="16" fill="#ffffff"/>
-  <rect x="20" y="20" width="228" height="64" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
-  <text x="134" y="61" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">0.5 m</text>
-  <path d="M134 91L134 125" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <rect x="20" y="132" width="228" height="64" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
-  <text x="134" y="173" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">500 mm</text>
-  <path d="M134 204L134 238" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <rect x="266" y="20" width="228" height="64" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
-  <text x="380" y="61" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">1.25 cm</text>
-  <path d="M380 91L380 125" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <rect x="266" y="132" width="228" height="64" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
-  <text x="380" y="173" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">12.5 mm</text>
-  <path d="M380 204L380 238" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <rect x="512" y="20" width="228" height="64" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
-  <text x="626" y="61" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">4 mm</text>
-  <path d="M626 91L626 125" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <rect x="512" y="132" width="228" height="64" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
-  <text x="626" y="173" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">4 mm</text>
-  <path d="M626 204L626 238" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <rect x="20" y="246" width="720" height="68" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
-  <text x="380" y="288" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">合計　500 + 12.5 + 4 = 516.5 mm</text>
-  <path d="M380 322L380 354" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <rect x="180" y="362" width="400" height="58" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
-  <text x="380" y="399" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">整数に四捨五入　517 mm</text>
+  <rect x="136" y="20" width="234" height="64" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="253" y="61" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">0.4 mm</text>
+  <path d="M253 91V125" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="68" y="159" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">toMillimeters</text>
+  <text x="68" y="181" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">mm にそろえる</text>
+  <rect x="136" y="132" width="234" height="64" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="253" y="173" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">0.4 mm</text>
+  <path d="M253 204V238" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="390" y="20" width="234" height="64" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="507" y="61" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">0.4 mm</text>
+  <path d="M507 91V125" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="390" y="132" width="234" height="64" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="507" y="173" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">0.4 mm</text>
+  <path d="M507 204V238" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="136" y="246" width="488" height="68" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380" y="288" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">合計　0.4 + 0.4 = 0.8 mm</text>
+  <path d="M380 322V354" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="136" y="362" width="488" height="58" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380" y="399" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">整数に四捨五入して 1 を返す</text>
 </svg>

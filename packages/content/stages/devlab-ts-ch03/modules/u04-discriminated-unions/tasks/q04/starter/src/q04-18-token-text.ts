@@ -25,6 +25,7 @@
 //   例:
 //     tokens: [{ type: "number", value: 0 }, { type: "minus" }, { type: "number", value: 2 }]
 //     結果: "0 - 2"
+//   （図は Web の問題ページにあります）
 //
 // 復習 問6、問9、問11、03章Q01問3、03章Q03問18
 

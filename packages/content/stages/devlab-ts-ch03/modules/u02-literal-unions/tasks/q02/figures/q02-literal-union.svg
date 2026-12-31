@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Noto Sans JP">
-  <desc>サイズ変更ありの注文2行では、空白つきの小文字 s を S と読み取って M にした2個が800円、L のままの1個が500円で、合計1300円になります。</desc>
+  <desc>orders の2行はどちらも upgrade が true。空白つきの小文字 s は S と読み取って M に上げた2個で800円、L はそのままの1個で500円です。合計 1300 を返します。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
@@ -24,7 +24,7 @@
   <text x="415" y="257" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">サイズ変更　L のまま</text>
   <path d="M530 250L566 250" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <text x="654" y="257" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">500 × 1 = 500円</text>
-  <text x="380" y="316" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">両方の行で upgrade は true</text>
+  <text x="380" y="316" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">orders の両方の行で upgrade は true</text>
   <path d="M380 330L380 356" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <rect x="154" y="364" width="452" height="58" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
   <text x="380" y="402" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">合計　800 + 500 = 1300円</text>

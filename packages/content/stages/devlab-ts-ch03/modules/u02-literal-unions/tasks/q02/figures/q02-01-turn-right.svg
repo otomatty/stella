@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" font-family="Noto Sans JP">
-  <desc>上の up から右に90度回るたびに right、down、left の順に向きが変わり、4回で up に戻ります。</desc>
+  <desc>右に90度回ると "up"、"right"、"down"、"left" の順に移ります。問題文の例では direction が "left" なので "up" を返します。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
@@ -10,14 +10,14 @@
   <path d="M593 229 Q593 312 468 312" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <path d="M292 312 Q167 312 167 229" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <path d="M167 140 Q167 58 292 58" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <rect x="302" y="20" width="156" height="76" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="302" y="20" width="156" height="76" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
   <text x="380" y="65" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">"up"（上）</text>
-  <rect x="515" y="147" width="156" height="76" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="515" y="147" width="156" height="76" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
   <text x="593" y="192" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">"right"（右）</text>
   <rect x="302" y="274" width="156" height="76" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
   <text x="380" y="319" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">"down"（下）</text>
   <rect x="89" y="147" width="156" height="76" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
   <text x="167" y="192" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">"left"（左）</text>
   <text x="380" y="179" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">右に90度</text>
-  <text x="380" y="212" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">例　"up" → "right"</text>
+  <text x="380" y="212" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">例　"left" → "up"</text>
 </svg>

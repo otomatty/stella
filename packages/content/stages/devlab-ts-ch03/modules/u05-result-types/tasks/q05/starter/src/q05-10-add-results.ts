@@ -14,6 +14,7 @@
 //     a: { ok: false, error: "a" }
 //     b: { ok: false, error: "b" }
 //     結果: { ok: false, error: "a" }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問3、問9、03章Q04問16
 

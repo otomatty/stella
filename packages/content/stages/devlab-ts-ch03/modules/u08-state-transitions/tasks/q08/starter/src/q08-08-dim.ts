@@ -21,6 +21,7 @@
 //     - amounts の順に dim を使い、前の結果を次の入力にする
 //     - light と amounts は変更しない
 //   例: dimBy({ state: "on", brightness: 40 }, [10, 30, 1]) → { state: "off" }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問6、問7、03章Q01問14、03章Q04問5
 

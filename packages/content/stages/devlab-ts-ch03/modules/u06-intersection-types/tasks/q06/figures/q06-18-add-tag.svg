@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 394" font-family="Noto Sans JP">
-  <desc>元のタグ ["文"] に " 文 "、"理"、"理"、" " を順に検討し、前後の空白を除いた結果が既存・追加済み・空のものを除くと ["文", "理"] になります。</desc>
+  <desc>name が "A"、tags が ["文"] のデータに " 文 "、"理"、"理"、" " を順に検討します。前後の空白を除き、空と重複を飛ばして { name: "A", tags: ["文", "理"] } を返します。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
@@ -17,7 +17,7 @@
   <text x="289" y="225" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">足す</text>
   <rect x="384" y="140" width="174" height="108" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
   <text x="471" y="182" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"理"</text>
-  <text x="471" y="225" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">足し済み</text>
+  <text x="471" y="225" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">追加済み</text>
   <rect x="566" y="140" width="174" height="108" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
   <text x="653" y="182" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">" " → ""</text>
   <text x="653" y="225" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">空</text>

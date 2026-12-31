@@ -1,25 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 276" font-family="Noto Sans JP">
-  <desc>数値の3を入れた成功の Result は ok: true と value: 3 を持ち、エラー文「だめ」を入れた失敗の Result は ok: false と error: "だめ" を持ちます。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 160" font-family="Noto Sans JP">
+  <desc>引数 value が 0 の例。0 をそのまま使い、{ ok: true, value: 0 } を返します。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
     </marker>
   </defs>
-  <rect width="760" height="276" rx="16" fill="#ffffff"/>
-  <text x="195" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">数値の例</text>
-  <text x="565" y="34" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">エラー文の例</text>
-  <rect x="20" y="48" width="350" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
-  <text x="195.0" y="82.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">3</text>
-  <rect x="390" y="48" width="350" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
-  <text x="565.0" y="82.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">"だめ"</text>
-  <path d="M195 110L195 128" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <path d="M565 110L565 128" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <rect x="20" y="138" width="350" height="118" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
-  <text x="195.0" y="176.0" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">成功</text>
-  <text x="195.0" y="204.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">ok: true</text>
-  <text x="195.0" y="232.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">value: 3</text>
-  <rect x="390" y="138" width="350" height="118" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
-  <text x="565.0" y="176.0" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">失敗</text>
-  <text x="565.0" y="204.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">ok: false</text>
-  <text x="565.0" y="232.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">error: "だめ"</text>
+  <rect width="760" height="160" rx="16" fill="#ffffff"/>
+  <rect x="20" y="40" width="300" height="100" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="170" y="81" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">引数 value</text>
+  <text x="170" y="117" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+  <path d="M333 90H410" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="424" y="40" width="316" height="100" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="582" y="81" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">成功</text>
+  <text x="582" y="117" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">{ ok: true, value: 0 }</text>
 </svg>

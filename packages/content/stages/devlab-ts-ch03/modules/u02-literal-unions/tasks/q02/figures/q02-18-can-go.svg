@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Noto Sans JP">
-  <desc>目標は1歩で、最初の青信号で1歩進んで目標に着くため、次の赤信号は見ずに「到着」を返します。</desc>
+  <desc>signals が ["green", "red"]、target が 1 の例。最初の信号で1歩進むと目標に達するので、次の信号は見ずに "到着" を返します。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
     </marker>
   </defs>
   <rect width="760" height="330" rx="16" fill="#ffffff"/>
-  <text x="380" y="40" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">目標　1歩</text>
+  <text x="380" y="40" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">目標の歩数 target　1</text>
   <rect x="20" y="66" width="338" height="146" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
   <rect x="402" y="66" width="338" height="146" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
   <circle cx="84" cy="139" r="25" fill="#1f8a48"/>

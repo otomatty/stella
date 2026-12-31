@@ -497,14 +497,14 @@ function problemStepMarkdown(task: TaskSeed, problem: TaskProblem, title: string
     lines[marker] = `![${alt}](${key})`;
     markdown = lines.join("\n");
   }
-  return [
-    problemInlineCode(
-      hasTitle && consumed === 0 ? unwrapProblemIntroduction(introduction) : introduction,
-    ),
-    markdown,
-  ]
-    .filter(Boolean)
-    .join("\n\n");
+  const formattedIntroduction = problemInlineCode(
+    hasTitle && consumed === 0 ? unwrapProblemIntroduction(introduction) : introduction,
+  );
+  // 番号と直後の型や呼び出しが同じコードスパンに入ることがある。
+  const bodyIntroduction = hasTitle
+    ? formattedIntroduction
+    : formattedIntroduction.replace(/^問(?:\d+[ \t　]+|(`+)\d+[ \t　]+)/, "$1");
+  return [bodyIntroduction, markdown].filter(Boolean).join("\n\n");
 }
 
 /** 指定された動画の単元に問題を置き、提出順をレッスンの位置から決めます。 */

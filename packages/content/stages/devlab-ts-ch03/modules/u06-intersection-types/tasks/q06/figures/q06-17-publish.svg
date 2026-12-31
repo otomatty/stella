@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 356" font-family="Noto Sans JP">
-  <desc>原稿4件のうち null と空白だけの題名を除き、" 月 " は前後の空白を除いて "月" にし、"海" とともに new Date(5) を公開日時として入力順に返します。</desc>
+  <desc>原稿4件のうち null と空白だけの題名を除きます。" 月 " の前後の空白を除いて "月" にし、"海" とともに new Date(5) を publishedAt として入力順に返します。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
@@ -18,7 +18,7 @@
   <rect x="566" y="52" width="174" height="108" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
   <text x="653" y="94" font-size="23" font-weight="700" fill="#1d1d24" text-anchor="middle">"海"</text>
   <text x="653" y="136" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">そのまま公開</text>
-  <text x="380" y="30" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">原稿の題名（title）</text>
+  <text x="380" y="30" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">原稿の題名 title</text>
   <path d="M289 170L289 206" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <path d="M653 170L653 206" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <rect x="202" y="218" width="538" height="118" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>

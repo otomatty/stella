@@ -28,6 +28,7 @@
 //     contacts: [{ by: "email", address: " " }, { by: "phone", number: " 01 " }]
 //     prefer: "email"
 //     結果: "電話: 01"
+//   （図は Web の問題ページにあります）
 //
 // 復習 問8、問16、問17、01章Q05問9、03章Q02問2、03章Q03問19
 

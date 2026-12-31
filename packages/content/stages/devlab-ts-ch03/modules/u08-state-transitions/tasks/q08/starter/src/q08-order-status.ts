@@ -104,6 +104,7 @@
 //         paidAt: new Date(1), shippedAt: new Date(2), trackingNumber: "X",
 //       },
 //     }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問10、問11、問19、03章Q04問16、03章Q05問10、03章Q06問17、03章Q07問16
 

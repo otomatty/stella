@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  PROBLEM_FIGURE_MARKER,
   problemCommentMarkdown,
+  problemFigureMarkerLines,
   problemInlineCode,
   splitProblemIntroduction,
 } from "./problem-markdown.js";
@@ -9,6 +11,32 @@ import { problemStatementFromSource } from "./problem-steps.js";
 const markdown = (...lines: string[]) => lines.join("\n");
 
 describe("雛形のコメントを Markdown に変換する", () => {
+  it.each([0, 1, 2, 3])("手書きの見出しと表は%d字下げでもそのまま保つ", (spaces) => {
+    const indent = " ".repeat(spaces);
+    for (const marker of ["## 手順", "| 場合 | 返す値 |"]) {
+      const lines = [indent + marker, indent + "値を返す。"];
+      expect(problemCommentMarkdown(lines)).toBe(lines.join("\n"));
+    }
+  });
+
+  it("入れ子の箇条書き・番号・チェック欄を保ち、本文だけを装飾する", () => {
+    expect(
+      problemCommentMarkdown([
+        "1. 手順",
+        "   - runTask(input) を呼ぶ。",
+        "   - [x] readValue() を呼ぶ。",
+        "     1. [ ] saveValue() を呼ぶ。",
+      ]),
+    ).toBe(
+      markdown(
+        "1. 手順",
+        "   - `runTask(input)` を呼ぶ。",
+        "   - [x] `readValue()` を呼ぶ。",
+        "     1. [ ] `saveValue()` を呼ぶ。",
+      ),
+    );
+  });
+
   it.each(["## 手順", "### 型", "#### 確認", "| 型 | 例 |", "```ts"])(
     "Markdown の書式があれば行の内容を保つ (%s)",
     (marker) => {
@@ -490,4 +518,455 @@ it("リスト内の例を、文字列や括弧の外の読点で組ごとに分�
       '  **例**　`format("月、火 → 水")` → `"木、金"`、`wrap((a、b))` → `[1, 2]`',
     ),
   );
+});
+
+describe("型・定数・関数ごとに書かれた問題文", () => {
+  it("定義済みの名前、分岐、定数のキー、構文、数値を装飾する", () => {
+    const output = problemCommentMarkdown([
+      "Named 型と 定数 FLAGS は定義済み（state でドアの状態を見分ける）。",
+      "ID と Alice と YYYY-MM-DD は説明。URL は https://example.com/export/FLAGS。",
+      "1. 定数 OPTIONS",
+      "  値:",
+      '    home → { path: "/", auth: false }',
+      "  補足: home の path と auth を使う",
+      "2. closeDoor",
+      "  引数: なし",
+      "  戻り値: number",
+      '    state が "open" → 1',
+      "    verified が true → -1",
+      "  条件: type と | でユニオンを定義し、export する",
+      "  補足: as const と satisfies と typeof と enum と readonly を確かめる",
+      '  補足: `export` と "as const" の表記',
+    ]);
+    expect(output).toContain(
+      "`Named` 型と 定数 `FLAGS` は定義済み（`state` でドアの状態を見分ける）。",
+    );
+    expect(output).toContain(
+      "ID と Alice と YYYY-MM-DD は説明。URL は https://example.com/export/FLAGS。",
+    );
+    expect(output).toContain("- `home` の `path` と `auth` を使う");
+    expect(output).toContain('| `state` が `"open"` | `1` |');
+    expect(output).toContain("| `verified` が `true` | `-1` |");
+    expect(output).toContain("- `type` と `|` でユニオンを定義し、`export` する");
+    expect(output).toContain(
+      "- `as const` と `satisfies` と `typeof` と `enum` と `readonly` を確かめる",
+    );
+    expect(output).toContain('- `export` と `"as const"` の表記');
+    expect(problemCommentMarkdown(["export と as const と readonly を使う"])).toBe(
+      "export と as const と readonly を使う",
+    );
+  });
+
+  it("前置き、型の説明、関数の宣言と引数の説明を変換する", () => {
+    expect(
+      problemCommentMarkdown([
+        "Vehicle 型を定義する。",
+        "capacity と seatsLeft を書く。",
+        "1. 型 Vehicle",
+        "  乗り物のユニオン型",
+        '  type が "car" → seats（number）',
+        '  type が "bike" → ほかのプロパティなし',
+        "2. capacity",
+        "  引数: vehicle（Vehicle）",
+        "  戻り値: number",
+        "    seats が正 → seats",
+        "3. seatsLeft",
+        "  引数: vehicles（readonly Vehicle[]）",
+        "  引数: passengers（number）※ 乗る人数（0も含む）",
+        '  戻り値: number | "不足"',
+        "    定員の合計が人数以上 → 定員の合計から人数を引いた数",
+        "  条件: 各乗り物の定員は capacity で求める",
+        "復習 問5、問7",
+        "  補足: `passengers` と `Vehicle` を確かめる",
+      ]),
+    ).toBe(
+      [
+        "`Vehicle` 型を定義する。",
+        "`capacity` と `seatsLeft` を書く。",
+        "## 1. 型 `Vehicle`",
+        "乗り物のユニオン型",
+        markdown(
+          "| 場合 | プロパティ |",
+          "| --- | --- |",
+          '| `type` が `"car"` | `seats`（`number`） |',
+          '| `type` が `"bike"` | ほかのプロパティなし |',
+        ),
+        "## 2. `capacity`",
+        markdown("```ts", "capacity(vehicle: Vehicle): number", "```"),
+        markdown("| 場合 | 返す値 |", "| --- | --- |", "| `seats` が正 | `seats` |"),
+        "## 3. `seatsLeft`",
+        markdown(
+          "```ts",
+          'seatsLeft(vehicles: readonly Vehicle[], passengers: number): number | "不足"',
+          "```",
+        ),
+        "- `passengers`: 乗る人数（0も含む）",
+        markdown(
+          "| 場合 | 返す値 |",
+          "| --- | --- |",
+          "| 定員の合計が人数以上 | 定員の合計から人数を引いた数 |",
+        ),
+        "**条件**",
+        "- 各乗り物の定員は `capacity` で求める",
+        "**補足**",
+        "- `passengers` と `Vehicle` を確かめる",
+        "復習　問5、問7",
+      ].join("\n\n"),
+    );
+  });
+
+  it("番号と引数のない関数の推論された型は本文に残す", () => {
+    expect(
+      problemCommentMarkdown([
+        "closeDoor",
+        "  引数: なし",
+        '  戻り値: 型注釈は書かない。"closed" に推論される',
+        "    いつ呼んでも同じ値を返す",
+        "  条件:",
+        '    - "closeDoor" の文字列と closedoor2 は区別する',
+        "    - closeDoor を export する",
+        '  例: closeDoor() → "closed"',
+      ]),
+    ).toBe(
+      [
+        "## `closeDoor`",
+        markdown("```ts", "closeDoor()", "```"),
+        "**戻り値**",
+        markdown('- 型注釈は書かない。`"closed"` に推論される', "- いつ呼んでも同じ値を返す"),
+        "**条件**",
+        markdown(
+          '- `"closeDoor"` の文字列と closedoor2 は区別する',
+          "- `closeDoor` を `export` する",
+        ),
+        "**例**",
+        markdown("```ts", "closeDoor()", '→ "closed"', "```"),
+      ].join("\n\n"),
+    );
+  });
+
+  it.each(["次のどちらか", "次のどれか"])("長い引数とユニオンを折り返す (%s)", (label) => {
+    const result = problemCommentMarkdown([
+      "registerPlace",
+      "  引数: name（readonly PlacesWithRegisteredNames[]）",
+      "  引数: location（readonly PlacesWithRegisteredLocations[]）",
+      `  戻り値: ${label}`,
+      "    { ok: true; value: Place & { id: string } }",
+      '    { ok: false; error: "空欄" | "範囲外" }',
+      "    名前が空 → 失敗",
+    ]);
+    expect(result).toContain(
+      markdown(
+        "registerPlace(",
+        "  name: readonly PlacesWithRegisteredNames[],",
+        "  location: readonly PlacesWithRegisteredLocations[]",
+        "):",
+        "  | { ok: true; value: Place & { id: string } }",
+        '  | { ok: false; error: "空欄" | "範囲外" }',
+      ),
+    );
+    expect(result).toContain("| 名前が空 | 失敗 |");
+  });
+
+  it("戻り値の表と文を順番どおりに出し、表内のコードにあるパイプを逃がす", () => {
+    expect(
+      problemCommentMarkdown([
+        "summarize",
+        "  引数: なし",
+        "  戻り値: { count: number; max?: number | null }",
+        "    count → 件数",
+        "    値を返す",
+        "    max → number | null",
+        "    件数は0以上",
+      ]),
+    ).toBe(
+      [
+        "## `summarize`",
+        markdown("```ts", "summarize(): { count: number; max?: number | null }", "```"),
+        "| 返す項目 | 中身 |\n| --- | --- |\n| `count` | 件数 |",
+        "**戻り値**",
+        "値を返す",
+        "| 返す項目 | 中身 |\n| --- | --- |\n| `max` | `number \\| null` |",
+        "**戻り値**",
+        "件数は0以上",
+      ].join("\n\n"),
+    );
+  });
+
+  it("定数の値と型を別に出し、名前別の値は表にする", () => {
+    expect(
+      problemCommentMarkdown([
+        "1. 定数 DAYS",
+        '  値: ["月", "火", "水"]',
+        '  型: readonly ["月", "火", "水"]',
+        "2. 定数 ROUTES",
+        "  値:",
+        '    home → { path: "/", auth: false }',
+        '    admin → { path: "/admin", auth: true }',
+      ]),
+    ).toBe(
+      [
+        "## 1. 定数 `DAYS`",
+        "**値**",
+        markdown("```ts", '["月", "火", "水"]', "```"),
+        "**型**",
+        markdown("```ts", 'readonly ["月", "火", "水"]', "```"),
+        "## 2. 定数 `ROUTES`",
+        markdown(
+          "| 名前 | 値 |",
+          "| --- | --- |",
+          '| `home` | `{ path: "/", auth: false }` |',
+          '| `admin` | `{ path: "/admin", auth: true }` |',
+        ),
+      ].join("\n\n"),
+    );
+  });
+
+  it("長い例を呼び出しに組み立て、例ごとにフェンスを分け、図を元の位置に残す", () => {
+    const result = problemCommentMarkdown([
+      "seatsLeft",
+      "  引数: vehicles（readonly Vehicle[]）",
+      "  引数: passengers（number）",
+      "  戻り値: { remaining: number }",
+      "  例:",
+      '    vehicles: [{ type: "bike" }]',
+      "    passengers: 1",
+      "    結果: { remaining: 0 }",
+      "  例:",
+      "    vehicles: [",
+      '      { type: "car", seats: 4 },',
+      '      { type: "bike" },',
+      "    ]",
+      "    passengers: 5",
+      "    結果: {",
+      "      remaining: 0,",
+      "    }",
+      "    " + PROBLEM_FIGURE_MARKER,
+      "  例: seatsLeft([], -1) → Error を投げる",
+      "  形が決まっていない補足。",
+    ]);
+    expect(result.match(/^\*\*例\*\*$/gm)).toEqual(["**例**"]);
+    expect(result).toContain(
+      [
+        markdown("```ts", 'seatsLeft([{ type: "bike" }], 1)', "→ { remaining: 0 }", "```"),
+        markdown(
+          "```ts",
+          "seatsLeft(",
+          "  [",
+          '    { type: "car", seats: 4 },',
+          '    { type: "bike" },',
+          "  ],",
+          "  5",
+          ")",
+          "→ {",
+          "  remaining: 0,",
+          "}",
+          "```",
+        ),
+        PROBLEM_FIGURE_MARKER,
+        markdown("```ts", "seatsLeft([], -1)", "→ Error を投げる", "```"),
+        "形が決まっていない補足。",
+      ].join("\n\n"),
+    );
+    const lines = result.split("\n");
+    expect(problemFigureMarkerLines(lines)).toEqual([lines.indexOf(PROBLEM_FIGURE_MARKER)]);
+  });
+
+  it("形の外にある引数や例でも、書かれた内容は落とさない", () => {
+    const result = problemCommentMarkdown([
+      "f",
+      "  引数: x の説明だけある",
+      "  戻り値: string",
+      "  例:",
+      "    文で説明した例です。",
+      "  - その他の条件",
+    ]);
+    expect(result).toContain("**引数**　x の説明だけある");
+    expect(result).toContain("**例**\n\n文で説明した例です。\n\n- その他の条件");
+  });
+
+  it("従来の見出しとリストの書式を保つ", () => {
+    expect(
+      problemCommentMarkdown(["1. lookup(key)", "   引数: key は文字列", "   戻り値: number"]),
+    ).toBe("1. `lookup(key)`\n\n   **引数**　key は文字列\n\n   **戻り値**　number");
+    expect(
+      problemCommentMarkdown(["## 手順", "1. lookup", "  引数: key（string）", "  戻り値: number"]),
+    ).toBe("## 手順\n1. lookup\n  引数: key（string）\n  戻り値: number");
+  });
+});
+
+describe("字下げされた戻り値と型の説明", () => {
+  it("親の条件を見出しにし、項目の表を挟んで親の段の表を再開する", () => {
+    const result = problemCommentMarkdown([
+      "largestShape",
+      "  戻り値: { label: string; area: number } | null",
+      "    対象がない → null",
+      "    対象がある → 面積が最大の図形について次の2つを返す",
+      "      label → 図形の説明",
+      "      area → 図形の面積",
+      "    対象を選べない → null",
+    ]);
+    expect(result).toContain(
+      [
+        markdown(
+          "| 場合 | 返す値 |",
+          "| --- | --- |",
+          "| 対象がない | `null` |",
+          "| 対象がある | 面積が最大の図形について次の2つを返す |",
+        ),
+        "**対象がある**",
+        markdown(
+          "| 返す項目 | 中身 |",
+          "| --- | --- |",
+          "| `label` | 図形の説明 |",
+          "| `area` | 図形の面積 |",
+        ),
+        markdown("| 場合 | 返す値 |", "| --- | --- |", "| 対象を選べない | `null` |"),
+      ].join("\n\n"),
+    );
+  });
+
+  it("入れ子の条件を別の表にし、見出しにもコードスパンを使う", () => {
+    const result = problemCommentMarkdown([
+      "stopAndRead",
+      "  戻り値: [Timer, number]",
+      "    1番目 → リセット後のタイマー",
+      '    state が "idle" → リセット前の経過時間',
+      '      mode が "fixed" → 0',
+      '      mode が "custom" → 1',
+    ]);
+    expect(result).toContain(
+      [
+        markdown(
+          "| 場合 | 返す値 |",
+          "| --- | --- |",
+          "| 1番目 | リセット後のタイマー |",
+          '| `state` が `"idle"` | リセット前の経過時間 |',
+        ),
+        '**`state` が `"idle"`**',
+        markdown(
+          "| 場合 | 返す値 |",
+          "| --- | --- |",
+          '| `mode` が `"fixed"` | `0` |',
+          '| `mode` が `"custom"` | `1` |',
+        ),
+      ].join("\n\n"),
+    );
+  });
+
+  it("型の説明文が親なら、見出しを足さずに表を分ける", () => {
+    expect(
+      problemCommentMarkdown([
+        "型 Timer",
+        "  状態によって項目が変わる。",
+        '    state が "idle" → elapsed は 0',
+        '    state が "running" → startedAt を持つ',
+        '  state が "paused" → pausedAt を持つ',
+      ]),
+    ).toBe(
+      [
+        "## 型 `Timer`",
+        "状態によって項目が変わる。",
+        markdown(
+          "| 場合 | 返す値 |",
+          "| --- | --- |",
+          '| `state` が `"idle"` | elapsed は 0 |',
+          '| `state` が `"running"` | `startedAt` を持つ |',
+        ),
+        markdown(
+          "| 場合 | プロパティ |",
+          "| --- | --- |",
+          '| `state` が `"paused"` | `pausedAt` を持つ |',
+        ),
+      ].join("\n\n"),
+    );
+  });
+
+  it("新形式の文中の switch・case と演算子をコードスパンにする", () => {
+    const text = "switch と case を使う。?. と ?? も使う。";
+    expect(problemCommentMarkdown(["run", "  戻り値: number", "  条件: " + text])).toContain(
+      "- `switch` と `case` を使う。`?.` と `??` も使う。",
+    );
+    expect(problemCommentMarkdown([text])).toBe("switch と case を使う。`?.` と `??` も使う。");
+  });
+});
+
+describe("新形式の例と複数行の戻り値", () => {
+  it("末尾の任意引数を省いた例を組み立て、宣言と引数の説明も表示する", () => {
+    const output = problemCommentMarkdown([
+      "format",
+      "  引数: value（number）",
+      "  引数: unit?（string）※ 単位",
+      "  戻り値: string",
+      "  例:",
+      "    value: 5",
+      '    結果: "5"',
+      "  例:",
+      "    value: 5",
+      '    unit: "px"',
+      '    結果: "5px"',
+    ]);
+    expect(output).toContain("format(value: number, unit?: string): string");
+    expect(output).toContain("- `unit`: 単位");
+    expect(output).toContain('```ts\nformat(5)\n→ "5"\n```');
+    expect(output).toContain('```ts\nformat(5, "px")\n→ "5px"\n```');
+  });
+
+  it.each([
+    ["unit（string）", ["value: 5"], "value: 5"],
+    ["unit?（string）", ['unit: "px"'], 'unit: "px"'],
+  ])("必須の引数が欠けた例は入力と結果の行を残す (%s)", (unit, rows, preserved) => {
+    const output = problemCommentMarkdown([
+      "format",
+      "  引数: value（number）",
+      `  引数: ${unit}`,
+      "  戻り値: string",
+      "  例:",
+      ...rows.map((row) => `    ${row}`),
+      '    結果: "5"',
+    ]);
+    expect(output.split("**例**")[1]).toBe(`\n\n${preserved}\n結果: "5"`);
+  });
+
+  it.each(["次のどちらか", "次のどれか"])(
+    "空行を飛ばして括弧が閉じるまで型を読む (%s)",
+    (label) => {
+      const output = problemCommentMarkdown([
+        "load",
+        `  戻り値: ${label}`,
+        "    {",
+        "      ok: true",
+        "",
+        "      value: { text: string }",
+        "    }",
+        "",
+        '    { ok: false; error: "}" }',
+        "    成功 → 値",
+        "    失敗 → エラー",
+      ]);
+      expect(output).toContain(
+        markdown(
+          "```ts",
+          "load(): {",
+          "  ok: true",
+          "  value: { text: string }",
+          '} | { ok: false; error: "}" }',
+          "```",
+        ),
+      );
+      expect(output).toContain("| 成功 | 値 |\n| 失敗 | エラー |");
+    },
+  );
+
+  it("矢印のない日本語の例は文章にし、エラーを投げる例はコードで表示する", () => {
+    const output = problemCommentMarkdown([
+      "sum",
+      "  引数: values（number[]）",
+      "  戻り値: number",
+      "  例: 空の配列なら 0 を返す",
+      "  例: sum([-1]) → Error を投げる",
+    ]);
+    expect(output.split("**例**")[1]).toBe(
+      "\n\n空の配列なら 0 を返す\n\n```ts\nsum([-1])\n→ Error を投げる\n```",
+    );
+  });
 });

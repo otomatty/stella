@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Noto Sans JP">
-  <desc>7、" 000007 "、" AA "、"aa"、" "、"7"を整えて、重複と空の文字列を除くと、textは"000007, AA, 7"、rejectedは[1, 3, 4]になります。</desc>
+  <desc>ids の各要素を正規化して、先に出た結果と同じ位置 1、3 と、空になる位置 4 を除きます。結果は text: "000007, AA, 7"、rejected: [1, 3, 4] です。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
@@ -7,7 +7,7 @@
   </defs>
   <rect width="760" height="440" rx="16" fill="#ffffff"/>
   <text x="51" y="36" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">位置</text>
-  <text x="173" y="36" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">元の ID</text>
+  <text x="173" y="36" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">ids の要素</text>
   <text x="362" y="36" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">整えた結果</text>
   <text x="602" y="36" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">採用か除くか</text>
   <text x="51" y="81" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">0</text>

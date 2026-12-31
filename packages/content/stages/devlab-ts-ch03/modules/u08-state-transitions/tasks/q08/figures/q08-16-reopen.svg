@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 329" font-family="Noto Sans JP">
-  <desc>題名Xの完了済みチケットは reopen で open に戻って解決内容が消え、reassign で海を指定すると assigned になり、null なら再開した時点の状態を返します。</desc>
+  <desc>題名 "X"、解決内容 "済" の完了済みチケットは reopen で未対応に戻ります。assignee が "海" の例では、解決内容を引き継がず { status: "assigned", title: "X", assignee: "海" } を返します。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
@@ -8,7 +8,7 @@
   <rect width="760" height="329" rx="16" fill="#ffffff"/>
   <text x="106" y="35" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">完了</text>
   <text x="380" y="35" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">未対応</text>
-  <text x="654" y="35" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">担当あり</text>
+  <text x="654" y="35" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">担当者あり</text>
   <rect x="20" y="55" width="172" height="166" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
   <text x="106" y="98" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">closed</text>
   <text x="106" y="140" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">題名「X」</text>
@@ -27,5 +27,5 @@
   <path d="M476 141L558 141" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <path d="M106 229V243H654V229" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <text x="380" y="274" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">reassign で海を指定すると、再開してから割り当てる</text>
-  <text x="380" y="306" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">担当者が null なら、再開したところまで</text>
+  <text x="380" y="306" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">assignee: "海"</text>
 </svg>

@@ -26,6 +26,7 @@
 //     - 土日の判定には isWeekendDay を使う
 //   例: weekSummary(["土", " 日 ", "火", null, "木曜", ""]) → { weekend: 2, work: 1, unknown: 3 }
 //   例: weekSummary(["月火", "☀"]) → { weekend: 0, work: 0, unknown: 2 }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問7、問9、問15、03章Q02問6、03章Q03問12
 

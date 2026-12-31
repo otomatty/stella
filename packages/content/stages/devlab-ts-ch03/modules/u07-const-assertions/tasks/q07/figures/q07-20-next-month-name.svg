@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 418" font-family="Noto Sans JP">
-  <desc>2025年12月は年も増えて2026年1月になり、2026年1月は2026年2月になるので、成功としてその順に返します。</desc>
+  <desc>2025年12月は年を増やして2026年1月に、2026年1月は2026年2月になります。その順で { ok: true, value: ["2026年1月", "2026年2月"] } を返します。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
@@ -8,7 +8,7 @@
   <rect width="760" height="418" rx="16" fill="#ffffff"/>
   <image href="art:calendar" x="30" y="12" width="84" height="84"/>
   <text x="165" y="70" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">入力</text>
-  <text x="640" y="70" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">翌月の表示</text>
+  <text x="640" y="70" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">翌月の表示名</text>
   <rect x="20" y="108" width="200" height="74" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
   <text x="120" y="154" font-size="24" font-weight="700" fill="#1d1d24" text-anchor="middle">2025年12月</text>
   <rect x="266" y="108" width="228" height="74" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>

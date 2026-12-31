@@ -40,6 +40,7 @@
 //     profiles: [{ name: "月", bio: "A", company: { name: "星", department: "開発" } }]
 //     emails: { 月: "" }
 //     結果: [{ label: "月 / 星（開発） / 開発", complete: true }]
+//   （図は Web の問題ページにあります）
 //
 // 復習 問11、問18、問20、02章Q08問1、03章Q01問7、03章Q02問17
 

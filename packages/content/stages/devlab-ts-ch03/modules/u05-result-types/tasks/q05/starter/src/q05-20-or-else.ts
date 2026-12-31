@@ -26,6 +26,7 @@
 //       [{ ok: false, error: "失敗" }, { ok: true, value: 4 }],
 //     ]
 //     結果: { ok: true, value: 4 }
+//   （図は Web の問題ページにあります）
 //
 // 3. checkTotal
 //   引数: attempts（readonly [Result, Result][]）※ [初回, 再試行] の組の配列

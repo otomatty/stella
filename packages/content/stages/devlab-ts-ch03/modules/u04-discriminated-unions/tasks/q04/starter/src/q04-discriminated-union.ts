@@ -40,6 +40,7 @@
 //     shapes: [null, { kind: "triangle", base: 2, height: 3 }, { kind: "circle", radius: 1 }]
 //     minimum: 3
 //     結果: { label: "円（半径 1）", area: 3.1 }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問1、問5、問20、03章Q01問14、03章Q02問17、03章Q03問13
 

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" font-family="Noto Sans JP">
-  <desc>入力が"S"、15、"L"、50なら、元の大きさ12、15、20、50に1.5を掛け、四捨五入し、8〜40に収めて["18px", "23px", "30px", "40px"]を返します。</desc>
+  <desc>sizes が ["S", 15, "L", 50]、zoom が 1.5 の例。fontPx の値に倍率を掛け、四捨五入してから 8 以上 40 以下に収め、["18px", "23px", "30px", "40px"] を返します。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
     </marker>
   </defs>
   <rect width="760" height="384" rx="16" fill="#ffffff"/>
-  <text x="66.0" y="47" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">入力</text>
-  <text x="180.5" y="47" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">元の値</text>
-  <text x="294.5" y="47" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">×1.5</text>
+  <text x="66.0" y="47" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">sizes</text>
+  <text x="180.5" y="47" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">fontPx</text>
+  <text x="294.5" y="47" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">zoom ×1.5</text>
   <text x="411.5" y="47" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">四捨五入</text>
   <text x="543.5" y="47" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">8〜40に収める</text>
   <text x="680.0" y="47" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">返す値</text>

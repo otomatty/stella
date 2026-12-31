@@ -11,6 +11,7 @@
 //     state が "running" → 引数の timer をそのまま（同じオブジェクト）返す
 //   条件: timer は変更せず、状態が変わるときは新しいオブジェクトを返す
 //   例: startTimer({ state: "paused", elapsed: 300 }, 1000) → { state: "running", startedAt: 700 }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問2、問8、03章Q04問14
 

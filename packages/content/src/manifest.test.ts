@@ -1,4 +1,5 @@
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 import { tmpdir } from "node:os";
@@ -46,6 +47,27 @@ describe("スライドの進捗の版", () => {
 
 // 全ステージの実データは読み取りだけに使う。編集を伴う検査は個別の一時ディレクトリで行う。
 const courseManifest = buildContentManifest();
+
+it("問題文の表ではコードスパン内のパイプを列の区切りにしない", () => {
+  const markdown = problemCommentMarkdown([
+    "summarize",
+    "  戻り値: { value: number | null }",
+    "    value → number | null",
+  ]);
+  const table = unified().use(remarkParse).use(remarkGfm).parse(markdown).children.at(-1);
+  expect(table).toMatchObject({
+    type: "table",
+    children: [
+      { children: [{ children: [{ value: "返す項目" }] }, { children: [{ value: "中身" }] }] },
+      {
+        children: [
+          { children: [{ type: "inlineCode", value: "value" }] },
+          { children: [{ type: "inlineCode", value: "number | null" }] },
+        ],
+      },
+    ],
+  });
+});
 
 it("入れ子の箇条書きのあとに続く説明・例・条件を親の項目の段落にする", () => {
   const markdown = problemCommentMarkdown([
@@ -329,11 +351,11 @@ describe("buildContentManifest", () => {
       return name;
     }
 
-    function writeMarkers(taskDir: string, count: number) {
+    function writeMarkers(taskDir: string, count: number, heading = "問1 足す") {
       writeFileSync(
         join(taskDir, "starter/src/q01.js"),
         [
-          "// 問1 足す",
+          `// ${heading}`,
           "// ## 条件",
           "// 2 つの整数を足す。",
           ...Array.from({ length: count }, () => `// ${PROBLEM_FIGURE_MARKER}`),
@@ -343,61 +365,70 @@ describe("buildContentManifest", () => {
       );
     }
 
-    it("図は Web 本文だけに差し込み、図の更新は配布一式と版に影響しない", () => {
-      withProblemTaskFixture((_root, stagesRoot, taskDir) => {
-        const taskFile = join(taskDir, "task.json");
-        const config = JSON.parse(readFileSync(taskFile, "utf8"));
-        config.problems[0].after = "1-1-1";
-        writeFileSync(taskFile, JSON.stringify(config));
-        const topicDir = join(stagesRoot, "fixture-calculation/modules/u01/l1-add/t1-sum");
-        mkdirSync(topicDir, { recursive: true });
-        writeFileSync(
-          join(topicDir, "slides.md"),
-          "---\nid: 1-1-1\ntitle: 足す\ntakeaway: 和\n---\n# 足す\n",
-        );
-        writeFileSync(
-          join(dirname(topicDir), "knowledge.md"),
-          [
-            "## 確認クイズ",
-            "",
-            "### Q1. 1 足す 1 はいくつですか？",
-            "<!-- kind: single; skills: addition -->",
-            "- A. 2",
-            "- B. 3",
-            "<details>",
-            "<summary>解答</summary>",
-            "",
-            "**A** — 1 足す 1 は 2 です。",
-            "",
-            "</details>",
-            "",
-          ].join("\n"),
-        );
-        writeMarkers(taskDir, 1);
+    it.each([
+      ["問1 足す", ""],
+      ["問1 add(2, 3) のように足す", "`add(2, 3)` のように足す\n\n"],
+    ])(
+      "図は Web 本文だけに差し込み、図の更新は配布一式と版に影響しない (%s)",
+      (heading, introduction) => {
+        withProblemTaskFixture((_root, stagesRoot, taskDir) => {
+          const taskFile = join(taskDir, "task.json");
+          const config = JSON.parse(readFileSync(taskFile, "utf8"));
+          config.problems[0].after = "1-1-1";
+          writeFileSync(taskFile, JSON.stringify(config));
+          const topicDir = join(stagesRoot, "fixture-calculation/modules/u01/l1-add/t1-sum");
+          mkdirSync(topicDir, { recursive: true });
+          writeFileSync(
+            join(topicDir, "slides.md"),
+            "---\nid: 1-1-1\ntitle: 足す\ntakeaway: 和\n---\n# 足す\n",
+          );
+          writeFileSync(
+            join(dirname(topicDir), "knowledge.md"),
+            [
+              "## 確認クイズ",
+              "",
+              "### Q1. 1 足す 1 はいくつですか？",
+              "<!-- kind: single; skills: addition -->",
+              "- A. 2",
+              "- B. 3",
+              "<details>",
+              "<summary>解答</summary>",
+              "",
+              "**A** — 1 足す 1 は 2 です。",
+              "",
+              "</details>",
+              "",
+            ].join("\n"),
+          );
+          writeMarkers(taskDir, 1, heading);
 
-        const name = writeDiagram(taskDir, "q01", "足し算 [入力]");
-        const first = buildContentManifest(stagesRoot);
-        const task = first.tasks[0];
-        const lesson = first.stages[0].sections?.[0].lessons.find(
-          ({ id }) => id === task.problemSteps?.[0].stepLessonId,
-        );
-        const url = assetPath("fixture-calculation", "problem-figures", name);
-        expect(lesson?.markdown).toBe(
-          `## 条件\n2 つの整数を足す。\n\n![足し算 \\[入力\\]](${url})\n\n結果を返す。`,
-        );
-        expect(Buffer.from(task.bundle.files["src/q01.js"], "base64").toString()).toContain(
-          PROBLEM_FIGURE_MARKER,
-        );
-        expect(Object.keys(task.bundle.files).some((file) => file.includes("figures"))).toBe(false);
-        expect(task.bundle.manifest.problems[0]).not.toHaveProperty("statement");
+          const name = writeDiagram(taskDir, "q01", "足し算 [入力]");
+          const first = buildContentManifest(stagesRoot);
+          const task = first.tasks[0];
+          const lesson = first.stages[0].sections?.[0].lessons.find(
+            ({ id }) => id === task.problemSteps?.[0].stepLessonId,
+          );
+          const url = assetPath("fixture-calculation", "problem-figures", name);
+          expect(lesson?.markdown).toBe(
+            introduction +
+              `## 条件\n2 つの整数を足す。\n\n![足し算 \\[入力\\]](${url})\n\n結果を返す。`,
+          );
+          expect(Buffer.from(task.bundle.files["src/q01.js"], "base64").toString()).toContain(
+            PROBLEM_FIGURE_MARKER,
+          );
+          expect(Object.keys(task.bundle.files).some((file) => file.includes("figures"))).toBe(
+            false,
+          );
+          expect(task.bundle.manifest.problems[0]).not.toHaveProperty("statement");
 
-        rmSync(join(taskDir, "figures/rendered", name));
-        writeDiagram(taskDir, "q01", "更新した図");
-        const updated = buildContentManifest(stagesRoot);
-        expect(updated.tasks[0].bundle).toEqual(task.bundle);
-        expect(updated.tasks[0].bundle.contentHash).toBe(task.bundle.contentHash);
-      });
-    });
+          rmSync(join(taskDir, "figures/rendered", name));
+          writeDiagram(taskDir, "q01", "更新した図");
+          const updated = buildContentManifest(stagesRoot);
+          expect(updated.tasks[0].bundle).toEqual(task.bundle);
+          expect(updated.tasks[0].bundle.contentHash).toBe(task.bundle.contentHash);
+        });
+      },
+    );
 
     it.each([
       { count: 0, id: "q01", error: "目印.*がありません" },

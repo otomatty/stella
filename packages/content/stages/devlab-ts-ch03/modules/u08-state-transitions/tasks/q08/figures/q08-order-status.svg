@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" font-family="Noto Sans JP">
-  <desc>未払いの注文1は pay で支払済みになり、支払済みの注文は ship で発送済みになり、未払いと支払済みの注文は cancel でキャンセルになります。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 574" font-family="Noto Sans JP">
+  <desc>未払いは pay で支払済み、支払済みは ship で発送済みになります。未払いと支払済みは cancel も可能です。fulfill の成功例では注文2の支払日時を new Date(1)、発送日時を new Date(2) とし、追跡番号を "X" に整えます。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
     </marker>
   </defs>
-  <rect width="760" height="392" rx="16" fill="#ffffff"/>
+  <rect width="760" height="574" rx="16" fill="#ffffff"/>
   <rect x="20" y="58" width="188" height="150" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
   <image href="art:package" x="78" y="64" width="72" height="72"/>
   <text x="114" y="158" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">pending</text>
@@ -20,8 +20,8 @@
   <text x="646" y="186" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">発送済み</text>
   <rect x="286" y="284" width="188" height="88" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
   <text x="380" y="322" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">cancelled</text>
-  <text x="380" y="350" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">キャンセル</text>
-  <text x="380" y="34" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">注文1の状態を進める</text>
+  <text x="380" y="350" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">キャンセル済み</text>
+  <text x="380" y="34" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">注文の状態の移り変わり</text>
   <text x="247" y="113" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">pay</text>
   <path d="M218 137L276 137" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <text x="513" y="113" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">ship</text>
@@ -30,4 +30,9 @@
   <text x="176" y="307" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">cancel</text>
   <path d="M380 220L380 274" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <text x="395" y="252" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="start">cancel</text>
+  <rect x="20" y="392" width="720" height="162" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="380" y="425" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">fulfill の例　未払いの注文 id: 2、amount: 80</text>
+  <text x="380" y="458" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">paidAt: new Date(1)　shippedAt: new Date(2)</text>
+  <text xml:space="preserve" x="380" y="490" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">tracking: " X " → trackingNumber: "X"</text>
+  <text x="380" y="526" font-size="20" font-weight="700" fill="#1f8a48" text-anchor="middle">ok: true　order の status は "shipped"</text>
 </svg>

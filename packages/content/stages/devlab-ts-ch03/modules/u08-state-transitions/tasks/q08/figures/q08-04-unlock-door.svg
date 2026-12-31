@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Noto Sans JP">
-  <desc>鍵がAの locked のドアに同じ鍵Aを渡すと closed になり、別の鍵を渡すと鍵がAの locked のままです。</desc>
+  <desc>ドアの key が "a" のとき、入力の key が "a" なら closed になります。問題文の例の "A" は一致しないので、ドアを locked のまま返します。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
@@ -12,14 +12,14 @@
   <rect x="20" y="85" width="220" height="176" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
   <image href="art:padlock" x="79" y="91" width="102" height="102"/>
   <text x="130" y="215" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">locked</text>
-  <text x="130" y="243" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">key: "A"</text>
-  <path d="M250 173H266V110H284" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <path d="M250 173H266V229H284" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="130" y="243" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">key: "a"</text>
+  <path d="M250 141H266V110H284" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M250 205H266V229H284" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <rect x="294" y="68" width="156" height="84" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
-  <text x="372" y="103" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">鍵 "A"</text>
+  <text x="372" y="103" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">鍵 "a"</text>
   <text x="372" y="133" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">同じ鍵</text>
   <rect x="294" y="187" width="156" height="84" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
-  <text x="372" y="222" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">別の鍵</text>
+  <text x="372" y="222" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">鍵 "A"</text>
   <text x="372" y="252" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">鍵が違う</text>
   <path d="M462 110L493 110" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <path d="M462 229L493 229" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
@@ -30,5 +30,5 @@
   <rect x="510" y="179" width="230" height="100" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
   <image href="art:padlock" x="522" y="194" width="70" height="70"/>
   <text x="656" y="221" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">locked</text>
-  <text x="656" y="253" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">key: "A" のまま</text>
+  <text x="656" y="253" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">key: "a" のまま</text>
 </svg>

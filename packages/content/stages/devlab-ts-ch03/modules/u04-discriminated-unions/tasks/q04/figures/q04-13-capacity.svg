@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Noto Sans JP">
-  <desc>自転車1台の定員1人と車1台の定員4人を足し、乗る人数5人を引くと、残りは0席です。</desc>
+  <desc>vehicles に自転車と定員 4 人の車が各1台あり、passengers が 5 の例。定員の合計は 1 + 4 で 5 人なので、残りの席数は 0 です。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
@@ -15,7 +15,7 @@
   <text x="380" y="164" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">車　car</text>
   <text x="134" y="200" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">定員 1人</text>
   <text x="380" y="200" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">定員 4人</text>
-  <text x="626" y="112" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">乗る人数</text>
+  <text x="626" y="112" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">乗る人数 passengers</text>
   <text x="626" y="156" font-size="28" font-weight="700" fill="#1d1d24" text-anchor="middle">5人</text>
   <path d="M134 233L134 274" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <path d="M380 233L380 274" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
