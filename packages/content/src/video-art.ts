@@ -37,8 +37,7 @@ export function parseVideoArt(input: unknown): Record<string, VideoArt> {
   if (errors.length) throw new Error(errors.join("\n"));
   return result;
 }
-export const STYLE_REFERENCE =
-  "Use the attached image only as the style reference (same character, same palette, same level of detail). Draw a new scene.";
+export const STYLE_REFERENCE = "Match the art style of the attached image, but draw a new scene.";
 export function buildArtRequest(style: string, art: VideoArt, referenceBase64?: string) {
   const parts: ({ text: string } | { inlineData: { mimeType: string; data: string } })[] = [];
   if (referenceBase64) {
