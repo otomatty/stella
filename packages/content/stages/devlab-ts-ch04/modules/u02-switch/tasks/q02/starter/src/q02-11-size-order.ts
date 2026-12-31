@@ -8,9 +8,7 @@
 //     "M" → 2
 //     "L" → 3
 //     "XL" → 4
-//   条件:
-//     - function で宣言する
-//     - 引数を switch で2つ以上の case に分ける
+//   条件: function で宣言し、switch で場合を分ける
 //   例: sizeOrder("L") → 3
 //
 // 2. sizeChange

@@ -9,8 +9,7 @@
 //     "pdf"、"docx" → "文書"
 //     それ以外 → "その他"
 //   条件:
-//     - function で宣言する
-//     - 引数を switch で2つ以上の case に分ける
+//     - function で宣言し、switch で場合を分ける
 //     - 同じ処理になる case は続けて並べる
 //     - どの case にも当てはまらない値は default で扱う
 //   例: fileKind("jpg") → "画像"

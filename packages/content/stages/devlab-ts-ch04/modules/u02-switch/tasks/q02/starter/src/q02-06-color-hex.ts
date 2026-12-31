@@ -7,9 +7,7 @@
 //     "red" → "#ff0000"
 //     "green" → "#00ff00"
 //     "blue" → "#0000ff"
-//   条件:
-//     - function で宣言する
-//     - 引数を switch で2つ以上の case に分ける
+//   条件: function で宣言し、switch で場合を分ける
 //   例: colorHex("blue") → "#0000ff"
 //
 // 2. colorBadge

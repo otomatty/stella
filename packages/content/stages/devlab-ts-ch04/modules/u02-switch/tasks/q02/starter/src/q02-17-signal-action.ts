@@ -7,9 +7,7 @@
 //     "red" → "止まれ"
 //     "yellow" → "注意"
 //     "green" → "進め"
-//   条件:
-//     - function で宣言する
-//     - 引数を switch で2つ以上の case に分ける
+//   条件: function で宣言し、switch で場合を分ける
 //   例: signalAction("yellow") → "注意"
 //
 // 2. firstStop
