@@ -1,7 +1,12 @@
-// 問2 error を持つ失敗の Result を作る
-//     例: failure("だめ") → { ok: false, error: "だめ" }
-// 引数と戻り値に型注釈を付ける。
-// 定義済みの Result 型を使う。
+// 問2 メッセージを失敗の結果に包む
+// 次の関数を書く。引数と戻り値に型注釈を付ける。Result 型は定義済み。
+//
+// failure
+//   引数: error（string）
+//   戻り値: Result
+//     ok → false
+//     error → 引数の error（空文字もそのまま）
+//   例: failure("") → { ok: false, error: "" }
 
 export type Result = { ok: true; value: number } | { ok: false; error: string };
 

@@ -1,22 +1,44 @@
-// 問20 first が成功なら first、失敗なら second を返す
-//     例: orElse(失敗, { ok: true, value: 2 }) → { ok: true, value: 2 }
-// 引数と戻り値に型注釈を付ける。
-// 定義済みの Result 型を使う。
-// ok で成功か失敗かを見分ける。
+// 問20 初回と再試行の結果から合計を求め、下限を確かめる
+// 関数を3つ書く。すべて export し、引数と戻り値に型注釈を付ける。
+// Result 型は定義済み。
 //
-// 追加する関数も同じファイルから export します。
-// recoverTotal(attempts: readonly [Result, Result][]): Result
-// 各組を [初回, 再試行] として orElse で優先する結果を決め、全組が成功なら選ばれた値の合計で成功します。
-// 両方失敗なら、その最初の組の再試行の失敗を返します。空は合計0の成功です。
-// 例 recoverTotal([[{ok:true,value:0},{ok:true,value:99}],[{ok:false,error:"失敗"},{ok:true,
-//   value:4}]]) → {ok:true,value:4}
+// 1. orElse
+//   引数: first（Result） ※ 初回の結果
+//   引数: second（Result） ※ 再試行の結果
+//   戻り値: Result
+//     first の ok が true → first
+//     first の ok が false → second
+//   例:
+//     first: { ok: false, error: "初回" }
+//     second: { ok: true, value: 2 }
+//     結果: { ok: true, value: 2 }
 //
-// 最後に追加する関数も同じファイルから export します。
-// checkTotal(attempts: readonly [Result, Result][], min: number): Result
-// 最後に recoverTotal で求めた合計を検査します。
-// 失敗はそのまま、合計が min 未満の場合は問17と同じ「<min>未満です」の失敗にし、
-// min 以上なら合計の成功を返します。
-// 例 checkTotal([[{ok:false,error:"初回"},{ok:true,value:2}]],3) → {ok:false,error:"3未満です"}
+// 2. recoverTotal
+//   引数: attempts（readonly [Result, Result][]） ※ [初回, 再試行] の組の配列
+//   戻り値: Result
+//     両方失敗した組がある → 最初に該当した組の再試行の失敗
+//     すべての組で成功を選べた → 選んだ value の合計を入れた成功
+//     attempts が空 → { ok: true, value: 0 }
+//   条件: 各組で orElse を使い、初回の成功を優先する（値が 0 でも）
+//   例:
+//     attempts: [
+//       [{ ok: true, value: 0 }, { ok: true, value: 99 }],
+//       [{ ok: false, error: "失敗" }, { ok: true, value: 4 }],
+//     ]
+//     結果: { ok: true, value: 4 }
+//
+// 3. checkTotal
+//   引数: attempts（readonly [Result, Result][]） ※ [初回, 再試行] の組の配列
+//   引数: min（number） ※ 合計の下限
+//   戻り値: Result
+//     recoverTotal が失敗 → その結果をそのまま返す
+//     合計が min 未満 → 問17と同じく、min に "未満です" をつないだ error の失敗
+//     合計が min 以上 → recoverTotal の成功を返す
+//   例:
+//     attempts: [[{ ok: false, error: "初回" }, { ok: true, value: 2 }]]
+//     min: 3
+//     結果: { ok: false, error: "3未満です" }
+//   例: checkTotal([], 0) → { ok: true, value: 0 }
 //
 // 復習 問12、問17、問19、02章Q06問17、03章Q02問17、03章Q03問13、03章Q04問16
 

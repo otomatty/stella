@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch03/u02-literal-unions@10",
-  "contentHash": "56219555f5926f622e85e9b22677ee374d07eb4c898c7160619d11e635e947cc",
+  "contentHash": "c273067191a6215d09c1c17bd8189a8e12ab12b1da3938db612ffeda51f051ad",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

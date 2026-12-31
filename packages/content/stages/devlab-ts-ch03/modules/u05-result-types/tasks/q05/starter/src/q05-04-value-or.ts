@@ -1,8 +1,13 @@
-// 問4 成功なら value、失敗なら fallback を返す
-//     例: valueOr({ ok: false, error: "x" }, 0) → 0
-// 引数と戻り値に型注釈を付ける。
-// 定義済みの Result 型を使う。
-// ok で成功か失敗かを見分ける。
+// 問4 成功した数値を取り出し、失敗なら予備の値を返す
+// 次の関数を書く。引数と戻り値に型注釈を付ける。Result 型は定義済み。
+//
+// valueOr
+//   引数: result（Result）
+//   引数: fallback（number） ※ 失敗時に使う値
+//   戻り値: number
+//     ok が true → value（0 もそのまま）
+//     ok が false → fallback（error が空文字でも）
+//   例: valueOr({ ok: true, value: 0 }, 99) → 0
 //
 // 復習 問2、問3、03章Q03問3
 
