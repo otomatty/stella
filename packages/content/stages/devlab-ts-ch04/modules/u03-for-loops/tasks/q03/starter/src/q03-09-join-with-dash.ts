@@ -8,7 +8,7 @@
 //     要素が1つだけなら区切りを入れず、その要素を返す
 //     空の配列 → ""
 //   条件:
-//     - function で宣言し、番号も使うところは for か for-of で繰り返す
+//     - function で宣言し、for か for-of で繰り返す
 //     - 空文字も要素の1つとして扱う
 //     - join、map、filter、reduce、forEach は使わない
 //   例: joinWithDash(["a", "b", "c"]) → "a-b-c"

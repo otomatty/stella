@@ -7,7 +7,7 @@
 //   戻り値: number[]
 //     同じ番号の要素どうしを足した値を順に並べた配列
 //   条件:
-//     - function で宣言し、番号も使うところは for か for-of で繰り返す
+//     - function で宣言し、for か for-of で繰り返す
 //     - 長さは短い配列に合わせる
 //     - map、filter、reduce、forEach は使わない
 //   例: zipSum([1, 2, 3], [10, 20]) → [11, 22]

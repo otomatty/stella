@@ -8,7 +8,7 @@
 //     char が現れる位置を先頭から並べた配列（0から数える）
 //     見つからなければ []
 //   条件:
-//     - function で宣言し、番号も使うところは for か for-of で繰り返す
+//     - function で宣言し、for か for-of で繰り返す
 //     - map、filter、reduce、forEach は使わない
 //   例: positionsOf("banana", "a") → [1, 3, 5]
 //

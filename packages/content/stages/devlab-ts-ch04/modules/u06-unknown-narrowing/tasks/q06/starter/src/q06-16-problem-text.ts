@@ -1,18 +1,33 @@
-// 問16 Error、文字列、HTTP ステータスのいずれかを受け取ってメッセージを返す
-// Error なら message、文字列ならそのまま返します。数値は04章Q02問4の対応を使い、
-// 200 は "OK"、201 は "Created"、404 は "Not Found"、500 は "Internal Server Error" とします。
-// それ以外の値は "エラー" です。problemText は function で宣言し、4つの数値を switch の
-// case に書き、当てはまらない値は default で処理します。
-//     例: problemText(404) → "Not Found"、problemText("404") → "404"
-//     例: problemText(new Error("失敗")) → "失敗"
-// 引数と戻り値に型注釈を付けます。
-// Error かどうかは instanceof Error で確かめます。
+// 問16 例外や HTTP ステータスからメッセージを作る
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// errorLines(values: readonly unknown[]): string[]
-// null と undefined を読み飛ばし、残りは problemText で変換します。
-// 先頭に元の行番号（1始まり）と「: 」を付けます。
-// 例 errorLines([null,new TypeError("型"),"入力",42]) → ["2: 型","3: 入力","4: エラー"]
+// 1. problemText
+//   引数: value（unknown）
+//   戻り値: string
+//     Error の仲間 → message
+//     文字列 → value をそのまま返す
+//     200 → "OK"
+//     201 → "Created"
+//     404 → "Not Found"
+//     500 → "Internal Server Error"
+//     それ以外 → "エラー"
+//   条件:
+//     - function で宣言し、04章Q02問4の4つの数値を switch の case に書く
+//     - 当てはまらない値は default で処理する
+//     - Error かどうかは instanceof Error で確かめる
+//   例: problemText(404) → "Not Found"
+//   例: problemText("404") → "404"
+//
+// 2. errorLines
+//   引数: values（readonly unknown[]）
+//   戻り値: string[]
+//     元の行番号（1始まり）、": "、メッセージをつないだ行の配列
+//     残る行がなければ []
+//   条件:
+//     - null と undefined を飛ばし、残りを problemText で変換する
+//     - メッセージが空文字でも行を残し、入力順に並べる
+//   例: errorLines([undefined, ""]) → ["2: "]
+//   例: errorLines([null, new TypeError("型"), "入力", 42]) → ["2: 型", "3: 入力", "4: エラー"]
 //
 // 復習 問5、問7、問13、04章Q02問4、04章Q05問10
 

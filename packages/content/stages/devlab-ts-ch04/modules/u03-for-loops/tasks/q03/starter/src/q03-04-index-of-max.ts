@@ -7,7 +7,7 @@
 //     要素がある → 最大値の番号（0から数える）
 //     空の配列 → -1
 //   条件:
-//     - function で宣言し、番号も使うところは for か for-of で繰り返す
+//     - function で宣言し、for か for-of で繰り返す
 //     - 最大値が同じなら先に出た方を選ぶ
 //     - map、filter、reduce、forEach は使わない
 //   例: indexOfMax([-2, -1, -1]) → 1

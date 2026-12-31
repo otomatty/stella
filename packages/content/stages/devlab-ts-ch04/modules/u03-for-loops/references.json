@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "devlab-ts-ch04/u03-for-loops@11",
-  "contentHash": "a44dc048f3cc592448f566e9d0ab3cb6967485c3331dd7ee44d6c8e1f4f7d1cc",
+  "contentHash": "64c0e7e7bbbf77d80f3114c8f7be087557554b076113c41f02ed1d3d97af564f",
   "environmentRef": "ts-test-01@1",
   "uses": [
     {

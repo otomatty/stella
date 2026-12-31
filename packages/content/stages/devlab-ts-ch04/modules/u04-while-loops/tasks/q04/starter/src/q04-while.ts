@@ -20,7 +20,7 @@
 //   戻り値: number
 //     base が 2 未満 → Error を投げる（メッセージは自由）
 //     それ以外 → base の1乗、2乗、…のうち、初めて limit を超えた値
-//   条件: function で宣言し、回数が決まっていないため while で繰り返す
+//   条件: function で宣言し、while で繰り返す
 //   例: firstPowerOver(3, 9) → 27
 //   例: firstPowerOver(1, 10) → Error を投げる
 //

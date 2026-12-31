@@ -1,18 +1,31 @@
-// 問15 RangeError なら true
-//     例: isRangeError(new RangeError("x")) → true
-// 引数と戻り値に型注釈を付けます。
-// instanceof RangeError で判定します。
+// 問15 種類が分かる最初の例外を探す
+// 関数を3つ書く。すべて export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// errorKind(error: unknown): "範囲" | "型" | "構文" | "その他"
-// isRangeError で範囲の例外を識別し、TypeError なら型、SyntaxError なら構文、残りはその他に分類します。
-// 例 errorKind(new RangeError()) → "範囲"
+// 1. isRangeError
+//   引数: error（unknown）
+//   戻り値: boolean
+//     RangeError → true
+//     それ以外 → false
+//   条件: instanceof RangeError で確かめる
+//   例: isRangeError(new RangeError("x")) → true
 //
-// 最後に追加する関数も同じファイルから export します。
-// firstKnownError(errors: readonly unknown[]): { index: number; kind: "範囲" | "型" | "構文" } | null
-// errorKind が「その他」になる値を飛ばし、最初に分かる例外の添字（0から）と種類を返します。
-// 見つからなければ null です。
-// 例 firstKnownError([new Error(),1,new TypeError(),new SyntaxError()]) → {index:2,kind:"型"}
+// 2. errorKind
+//   引数: error（unknown）
+//   戻り値: "範囲" | "型" | "構文" | "その他"
+//     isRangeError が true → "範囲"
+//     TypeError → "型"
+//     SyntaxError → "構文"
+//     それ以外 → "その他"
+//   条件: 例外と同じ名前を持つだけのオブジェクトは "その他" とする
+//   例: errorKind({ name: "RangeError" }) → "その他"
+//
+// 3. firstKnownError
+//   引数: errors（readonly unknown[]）
+//   戻り値: { index: number; kind: "範囲" | "型" | "構文" } | null
+//     見つかる → index に元の位置（0から）、kind に種類を入れたオブジェクト
+//     見つからない → null
+//   条件: 入力順に errorKind で調べ、"その他" を飛ばして最初の1件を選ぶ
+//   例: firstKnownError([new Error(), 1, new TypeError()]) → { index: 2, kind: "型" }
 //
 // 復習 問5、問10、問11、03章Q04問2、04章Q01問5
 
