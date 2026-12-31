@@ -28,6 +28,7 @@ const READ_BY_PATH = [
   "packages/content/remotion",
   "packages/content/scripts/lib/remotion-runtime.mjs",
   "packages/content/stages",
+  "packages/content/figure-art",
   "packages/content/coding-rules.md",
   "packages/content/narration",
   "packages/content/skills.json",
@@ -173,6 +174,16 @@ describe("fingerprintFrom", () => {
     expect(fingerprintFrom(changed, SEED_INPUT_PATHS)).not.toBe(
       fingerprintFrom(lines, SEED_INPUT_PATHS),
     );
+  });
+
+  it("挿絵の台帳や WebP を変えると指紋が変わる", () => {
+    for (const path of ["figure-art/art.json", "figure-art/person-man.webp"]) {
+      expect(covers(`packages/content/${path}`)).toBe(true);
+      const entry = `100644 initial 0\tpackages/content/${path}\n`;
+      expect(fingerprintFrom(lines + entry, SEED_INPUT_PATHS)).not.toBe(
+        fingerprintFrom(lines + entry.replace("initial", "updated"), SEED_INPUT_PATHS),
+      );
+    }
   });
 
   it("リポジトリ外の入力 (D1 ID) が変われば指紋が変わる", () => {

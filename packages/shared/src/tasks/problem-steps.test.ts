@@ -17,6 +17,12 @@ describe("問題ファイルの冒頭コメント", () => {
     ).toEqual({ heading: "Q01 ★ 差", details: ["2つの整数の差を返す。"] });
   });
 
+  it("コメント記号の直後の空白を一つ外し、本文の字下げは残す", () => {
+    expect(
+      problemStatementFromSource("  //  問1 足す  \n  //   続き  \n  //\t\tさらに続く\n  //  "),
+    ).toEqual({ heading: "問1 足す", details: ["  続き", "\tさらに続く", ""] });
+  });
+
   it.each(["", "export const add = 0;\n// 問1 足す", "// TODO: 実装する\nexport const add = 0;"])(
     "冒頭に問題の見出しがないときは文を返さない (%j)",
     (code) => {

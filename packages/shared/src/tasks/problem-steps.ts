@@ -1,6 +1,8 @@
 import type { StyleReviewStatus } from "./problems.js";
 import { blockingStep, type LockStep } from "./step-lock.js";
 
+export { problemCommentMarkdown, problemInlineCode } from "./problem-markdown.js";
+
 export type ProblemResultSource = "tests" | "manual" | "legacy-pass";
 export const LEGACY_PROBLEM_PASS_LABEL = "以前の形式で合格";
 
@@ -83,10 +85,13 @@ export function problemStatementFromSource(
   }
   const statement: string[] = [];
   for (const sourceLine of code.split(/\r?\n/)) {
-    const line = sourceLine.trim();
+    const line = sourceLine.trimStart();
     if (!line.startsWith("//") && (line || statement.length)) break;
-    if (statement.length || /^\/\/\s+(?:問|Q\d)/.test(line)) statement.push(line.slice(2).trim());
+    if (statement.length || /^\/\/\s+(?:問|Q\d)/.test(line)) {
+      statement.push(line.slice(2).replace(/^\s/, "").trimEnd());
+    }
   }
-  const [heading, ...details] = statement;
+  const [first, ...details] = statement;
+  const heading = first?.trim();
   return heading ? { heading, details } : undefined;
 }

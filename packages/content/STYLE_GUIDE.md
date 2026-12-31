@@ -108,6 +108,44 @@ flowchart LR
 - 図は独立した段落として置きます。表、リスト、引用、OS別のブロックの中、外部URL、生のHTML、SVG、クリック動作、Mermaidの設定は使えません。表は本文のMarkdownで書き、貼り付け画像だけで列名を示さないでください。
 - 作図には執筆者の端末でPlaywrightのChromiumを使います。`bun run --filter=@stella/content figures:render sql-select` のように書き出し、原稿と `statements/rendered/` の生成PNGを一緒に管理します。図を削除した場合は使わなくなったPNGも除きます。原稿だけを変えたときの古い画像や未使用ファイルは `bun run content:check` が検出します。
 
+## ファイル単位の問題文
+
+雛形の先頭の問題コメントには、Markdown の見出し・表・型や例を示す TypeScript（`ts`）のコードフェンス・箇条書きを書けます。復習はこれまでどおり `復習 問1、問2` の形で書きます。見出し・表・コードフェンスのいずれかが1つでもある場合は全体をそのまま Markdown として扱うので、例や文中のコードも Markdown の書式で書いてください。
+
+Web に個別の問題レッスンがある課題では、本文に `（図は Web の問題ページにあります）` だけの行を1つ置くと、その位置に図を表示できます。図が無くても解けるように、入力・出力・条件はすべて本文に書いてください。
+
+````ts
+// 問1 2つの数の和を返す
+//
+// ## 入力と出力
+//
+// | 入力 | 出力 |
+// | --- | --- |
+// | 2つの整数 | その和 |
+//
+// **条件**
+//
+// - 引数と戻り値に型注釈を付ける。
+//
+// （図は Web の問題ページにあります）
+//
+// **例**
+//
+// ```ts
+// add(2, 3)
+// → 5
+// ```
+//
+// 復習 問1、問2
+````
+
+図とコード例を含む手本は [03章 問13「null を飛ばして合計する」](stages/devlab-ts-ch03/modules/u03-null-undefined/tasks/q03/starter/src/q03-13-sum-non-null.ts) です。
+
+- 原稿は `tasks/<課題>/figures/<問題ID>.svg` に1問1点。幅760・高さ640以下の `viewBox` を指定し、`svg` 直下の `<desc>` に改行なしで1〜240文字の画像説明を書きます。文字は16以上にし、`viewBox` の内側に収めます。
+- 人や物は `packages/content/figure-art/` の挿絵を `<image href="art:person-man" … />` のように参照します。値や文字は挿絵に描かせず、SVG の `<text>` で書きます。矢印や枠も SVG に書きます。
+- 挿絵を足すときは `figure-art/art.json` に名前・`prompt`・`aspect`（`1:1` または `16:9`）を登録し、`bun run --filter=@stella/content figure:art` で生成します。挿絵は長辺1,024 px、200 KiBまでです。内容の確認には `--dry-run`、特定の挿絵の再生成には `--only 名前,名前` を使えます。
+- `bun run --filter=@stella/content figures:render <ステージ>` で書き出し、原稿と `figures/rendered/` の WebP（200 KiBまで）を一緒に管理します。
+
 ## 演習(practice.md)のルール
 
 レッスン単位で1本。動画に収まらない手を動かす要素をここへ集約します。

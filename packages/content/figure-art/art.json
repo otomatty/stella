@@ -1,0 +1,34 @@
+{
+  "empty-chair": {
+    "aspect": "1:1",
+    "prompt": "An empty office chair at a desk."
+  },
+  "envelope": {
+    "aspect": "1:1",
+    "prompt": "A mail envelope."
+  },
+  "id-card": {
+    "aspect": "1:1",
+    "prompt": "A blank ID card with a small portrait and no writing."
+  },
+  "person-man": {
+    "aspect": "1:1",
+    "prompt": "A smiling man with glasses, upper body."
+  },
+  "person-senior": {
+    "aspect": "1:1",
+    "prompt": "A smiling elderly person, upper body."
+  },
+  "person-woman": {
+    "aspect": "1:1",
+    "prompt": "A smiling woman, upper body."
+  },
+  "smartphone": {
+    "aspect": "1:1",
+    "prompt": "A smartphone with a blank screen."
+  },
+  "thermometer": {
+    "aspect": "1:1",
+    "prompt": "A thermometer."
+  }
+}

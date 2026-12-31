@@ -58,6 +58,7 @@ export const SEED_INPUT_PATHS = [
   "packages/content/src/video-storyboard.ts",
   // 教材の正本と、生成コードがパスで読む台帳。
   "packages/content/stages",
+  "packages/content/figure-art",
   "packages/content/coding-rules.md",
   "packages/content/narration",
   "packages/content/skills.json",
@@ -81,6 +82,7 @@ export const SEED_INPUT_PATHS = [
   "packages/content/src/parse-quiz.ts",
   "packages/content/src/parse-slides.ts",
   "packages/content/src/problem-statements.ts",
+  "packages/content/src/problem-diagrams.ts",
   "packages/content/src/source-references.ts",
   "packages/content/src/split-slides.ts",
   "packages/content/src/task-content.ts",
@@ -117,6 +119,7 @@ export const SEED_INPUT_PATHS = [
   "packages/shared/src/tasks/manifest.ts",
   "packages/shared/src/tasks/problem-figures.ts",
   "packages/shared/src/tasks/problem-steps.ts",
+  "packages/shared/src/tasks/problem-markdown.ts",
   "packages/shared/src/tasks/problems.ts",
   "packages/shared/src/tasks/run-result.ts",
   "packages/shared/src/tasks/runners.ts",

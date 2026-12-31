@@ -203,9 +203,9 @@ export function StaffTaskDetail({ stageId, taskId }: { stageId: string; taskId: 
                             </div>
                           ) : (
                             problem.statement !== null && (
-                              <pre className="whitespace-pre-wrap break-words font-mono text-sm">
-                                {problem.statement}
-                              </pre>
+                              <div className="prose-lms">
+                                <LessonMarkdown>{problem.statement}</LessonMarkdown>
+                              </div>
                             )
                           )}
                         </li>

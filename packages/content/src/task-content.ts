@@ -13,11 +13,18 @@ import {
 } from "../../shared/src/tasks/manifest.js";
 import { bundleSizeProblem, type TaskBundle } from "../../shared/src/tasks/catalog.js";
 import { FIGURE_FOLDER } from "../../shared/src/tasks/problem-figures.js";
+import {
+  PROBLEM_FIGURE_MARKER,
+  problemFigureMarkerLines,
+} from "../../shared/src/tasks/problem-markdown.js";
+import { problemStatementFromSource } from "../../shared/src/tasks/problem-steps.js";
+import { readTaskDiagrams, type TaskDiagram } from "./problem-diagrams.js";
 import { readProblemStatements } from "./problem-statements.js";
 import { RUNNERS } from "../../shared/src/tasks/runners.js";
 import {
   isProblemSource,
   type ProblemPaths,
+  type TaskProblem,
   isCheckProblemRunner,
   problemCheckPath,
   problemFiles,
@@ -47,6 +54,7 @@ export interface TaskSeed {
   problemSteps?: { problemId: string; stepLessonId: string }[];
   refs?: { problemId: string; position: number; stageId: string; lessonId: string }[];
   definition: TaskDefinition;
+  diagrams?: ReadonlyMap<string, TaskDiagram>;
   bundle: TaskBundle;
   privateFiles: Record<string, string>;
   /** 検査専用の削除指定。配布・seed の素材には含めない。 */
@@ -363,6 +371,44 @@ function assertListedSources(
   }
 }
 
+export function readProblemComment(
+  runner: TaskDefinition["runner"],
+  problem: TaskProblem,
+  files: Record<string, string>,
+) {
+  const path = problemFiles(runner, problem.id, problem.folder)?.source;
+  const file = path ? files[path] : undefined;
+  if (!file) return;
+  const source = Buffer.from(file, "base64").toString("utf8");
+  return problemStatementFromSource(source, path);
+}
+
+function assertDiagramMarkers(
+  definition: TaskDefinition,
+  files: Record<string, string>,
+  diagrams: ReadonlyMap<string, TaskDiagram>,
+) {
+  for (const id of diagrams.keys()) {
+    const problem = definition.problems?.find((entry) => entry.id === id);
+    if (!problem) throw new Error(`${definition.id}: 図に対応する問題 ${id} が存在しません`);
+    if (problem.statement !== undefined)
+      throw new Error(`${definition.id}: statement を持つ問題 ${id} に figures/ は使えません`);
+  }
+  for (const problem of definition.problems ?? []) {
+    const details = readProblemComment(definition.runner, problem, files)?.details ?? [];
+    const markers = problemFigureMarkerLines(details).length;
+    const hasDiagram = diagrams.has(problem.id);
+    const at = `${definition.id} の問題 ${problem.id}`;
+    if (markers > 1) throw new Error(`${at}: 図の目印は 1 つだけにしてください`);
+    if (hasDiagram && !markers)
+      throw new Error(`${at}: 雛形に図の目印「${PROBLEM_FIGURE_MARKER}」がありません`);
+    if (markers && !hasDiagram)
+      throw new Error(`${at}: 図の目印に対応する figures/${problem.id}.svg がありません`);
+    if (hasDiagram && !definition.problems.some(({ after }) => after))
+      throw new Error(`${at}: figures/ には problemSteps が必要です`);
+  }
+}
+
 /**
  * 課題 1 つを読み、配布一式と非公開の素材を組み立てる。
  */
@@ -444,6 +490,14 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
   const starterPath = join(taskDir, "starter");
   const starter = existsSync(starterPath) ? collectFiles(starterPath) : {};
   const files = assemble(starter);
+  let diagrams: ReadonlyMap<string, TaskDiagram>;
+  try {
+    diagrams = readTaskDiagrams(taskDir, root);
+  } catch (cause) {
+    const message = cause instanceof Error ? cause.message : String(cause);
+    throw new Error(`${definition.id}: ${message}`, { cause });
+  }
+  assertDiagramMarkers(definition, files, diagrams);
   const tooLarge = bundleSizeProblem(files);
   if (tooLarge) throw new Error(`${tooLarge}: ${definition.id}`);
   const solutionRemoves: string[] = [];
@@ -472,6 +526,7 @@ function readTask(ctx: UnitContext, taskDir: string, taskId: string): TaskSeed {
     lessonId: manifest.problemSteps ? null : `task-${unitId}-${taskId}`,
     definition,
     bundle: { manifest, contentHash, files },
+    ...(diagrams.size ? { diagrams } : {}),
     privateFiles,
     ...(solutionRemoves.length ? { solutionRemoves } : {}),
     ...(Object.keys(mutantRemoves).length ? { mutantRemoves } : {}),

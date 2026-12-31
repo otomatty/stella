@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 398" font-family="Noto Sans JP">
+  <desc>利用者2人の例。空は会社も bio もないので complete は false、月は bio があり、メールも空の文字列で登録済みなので true です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="398" rx="16" fill="#ffffff"/>
+  <rect x="20" y="20" width="350" height="190" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <image href="art:person-man" x="30" y="40" width="110" height="110"/>
+  <text x="85" y="184" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">空</text>
+  <text x="146" y="66" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">bio</text>
+  <text x="236" y="66" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="start">ない</text>
+  <text x="146" y="116" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">company</text>
+  <text x="236" y="116" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="start">null</text>
+  <text x="146" y="166" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">メール</text>
+  <text x="236" y="166" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="start">ない</text>
+  <path d="M195 218L195 252" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="20" y="262" width="350" height="116" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="40" y="298" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">label</text>
+  <text x="356" y="298" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"空 / フリー / 未設定"</text>
+  <text x="40" y="350" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">complete</text>
+  <text x="356" y="350" font-size="22" font-weight="700" fill="#c93a3a" text-anchor="end">false</text>
+  <rect x="390" y="20" width="350" height="190" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <image href="art:person-woman" x="400" y="40" width="110" height="110"/>
+  <text x="455" y="184" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">月</text>
+  <text x="516" y="66" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">bio</text>
+  <text x="606" y="66" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="start">"A"</text>
+  <text x="516" y="116" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">company</text>
+  <text x="606" y="116" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="start">星・開発</text>
+  <text x="516" y="166" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">メール</text>
+  <text x="606" y="166" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="start">""（登録済み）</text>
+  <path d="M565 218L565 252" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="390" y="262" width="350" height="116" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="410" y="298" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">label</text>
+  <text x="726" y="298" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"月 / 星（開発） / 開発"</text>
+  <text x="410" y="350" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">complete</text>
+  <text x="726" y="350" font-size="22" font-weight="700" fill="#1f8a48" text-anchor="end">true</text>
+</svg>

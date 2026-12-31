@@ -377,7 +377,7 @@ describe("問題つきの課題のファイル", () => {
           "// 例: addTax(1000) → 1100\nexport const tax = 1;\n",
         "starter/src/q02-split-bill.ts":
           "// 問2 別の書き出し\n// 問2 割り勘\n// 2人で分ける\nexport const split = 1;\n",
-        "starter/src/q03-same.ts": "// 問3 同じ題\n// 問3 同じ題\nexport const same = 1;\n",
+        "starter/src/q03-same.ts": "// 問3 同じ題\n//   問3 同じ題\nexport const same = 1;\n",
         "tests/q03-same.test.ts": "export {};\n",
         "private/solution/src/q03-same.ts": "export const same = 1;\n",
       },
@@ -390,7 +390,7 @@ describe("問題つきの課題のファイル", () => {
           ?.markdown,
     );
     expect(markdown).toEqual([
-      "税率10%。税額の1円未満は切り捨て\n\n例: addTax(1000) → 1100",
+      "税率10%。税額の1円未満は切り捨て\n\n**例**\n\n```ts\naddTax(1000)\n→ 1100\n```",
       "問2 別の書き出し\n\n2人で分ける",
       "",
     ]);

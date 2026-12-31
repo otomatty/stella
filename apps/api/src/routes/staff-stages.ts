@@ -2,7 +2,12 @@ import { and, asc, count, desc, eq, isNull, type SQL, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import { parsePublicTaskBundle } from "@stella/shared/tasks/catalog";
 import type { TaskKind } from "@stella/shared/tasks/manifest";
-import { problemStatementFromSource, problemStepLabel } from "@stella/shared/tasks/problem-steps";
+import {
+  problemCommentMarkdown,
+  problemInlineCode,
+  problemStatementFromSource,
+  problemStepLabel,
+} from "@stella/shared/tasks/problem-steps";
 import { problemFiles } from "@stella/shared/tasks/problems";
 import {
   staffTaskSourcePath,
@@ -186,7 +191,12 @@ staffStagesRoute.get("/api/staff/tasks/detail", async (c) => {
             label: problemStepLabel(title, index),
             source: paths?.folder ? `${paths.source}/` : (paths?.source ?? ""),
             statement:
-              markdown ?? (statement ? [statement.heading, ...statement.details].join("\n") : null),
+              markdown ??
+              (statement
+                ? [problemInlineCode(statement.heading), problemCommentMarkdown(statement.details)]
+                    .filter(Boolean)
+                    .join("\n\n")
+                : null),
           },
         ];
       },
