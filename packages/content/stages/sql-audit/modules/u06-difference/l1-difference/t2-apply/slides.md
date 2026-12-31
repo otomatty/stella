@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-pg18-cte, SRC-pg18-group, SRC-pg18-sets]
+sourceRefs: [SRC-pg18-cte, SRC-pg18-group, SRC-pg18-sets, SRC-pg18-from, SRC-pg18-aggs]
 id: 6-1-2
 title: 二つの経路で金額を確かめる
 takeaway: "注文単位の金額と明細の積み上げを番号ごとに照合してから、合計を比べます。"
@@ -48,9 +48,16 @@ GROUP BY slip_id;
 
 # 結果を見比べます
 
-総重量が同じでも、ある伝票の100g不足と別の100g超過が打ち消し合うことがあります。
+```sql
+WITH s AS (SELECT SUM(grams) AS total FROM slips),
+     b AS (SELECT SUM(grams) AS total FROM boxes)
+SELECT s.total AS slip_total, b.total AS box_total
+FROM s CROSS JOIN b;
+```
 
-<!-- ノート: 総重量が同じでも、ある伝票の100g不足と別の100g超過が打ち消し合うことがあります。 -->
+WITHの途中結果は、カンマで区切って二つ書けます。CROSS JOINは左右の行をすべて組み合わせるので、1行同士なら結果も1行です。総重量が同じでも、伝票ごとの不足と超過が打ち消し合うことがあります。
+
+<!-- ノート: WITHの途中結果は、カンマで区切って二つ書けます。CROSS JOINは左右の行をすべて組み合わせるので、1行同士なら結果も1行です。総重量が同じでも、伝票ごとの不足と超過が打ち消し合うことがあります。 -->
 
 ---
 

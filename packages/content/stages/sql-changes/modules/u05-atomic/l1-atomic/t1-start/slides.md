@@ -38,12 +38,13 @@ WITH changed AS (
   UPDATE loans SET state = '返却済み'
   WHERE loan_id = 71 AND state = '貸出中'
   RETURNING loan_id)
-INSERT INTO returns (loan_id) SELECT loan_id FROM changed;
+INSERT INTO returns (loan_id, place)
+SELECT loan_id, '窓口' FROM changed;
 ```
 
-INSERTの後にSELECTを置くと、検索の結果を登録できます。書き換えた行が0件なら changed も0件で、記録は増えません。
+INSERTの後にSELECTを置くと、検索の結果を登録できます。決まった番号や文字は、SELECTに列と並べて書けます。書き換えた行が0件なら changed も0件で、記録は増えません。
 
-<!-- ノート: INSERTの後にSELECTを置くと、検索の結果を登録できます。書き換えた行が0件なら changed も0件で、記録は増えません。 -->
+<!-- ノート: INSERTの後にSELECTを置くと、検索の結果を登録できます。決まった番号や文字は、SELECTに列と並べて書けます。書き換えた行が0件なら changed も0件で、記録は増えません。 -->
 
 ---
 

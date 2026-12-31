@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "sql-join/u03-left@2",
-  "contentHash": "5ccf3ea7d6316dce282119f4cf03be3cb38d84d14f00bbad5905acf69a9fe7a2",
+  "unitId": "sql-join/u03-left@3",
+  "contentHash": "fc40f984566fb0e3ba74dc1e71f73a96de60f10d4ca5cd8420ba1da04410d498",
   "environmentRef": "db-02@1",
   "uses": [
     {
@@ -22,7 +22,7 @@
     },
     {
       "contentId": "l1-left/t2-apply/slides.md",
-      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-aggs", "SRC-pg18-cond"],
+      "sourceRefs": ["SRC-pg18-from", "SRC-pg18-aggs", "SRC-pg18-cond", "SRC-pg18-group"],
       "usedFor": "「残った空欄を数えない」の動作と注意点を確認。例と説明は教材用に作成。",
       "authorship": "summary",
       "reuse": "concept-reference",

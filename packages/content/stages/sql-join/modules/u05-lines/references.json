@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "sql-join/u05-lines@2",
-  "contentHash": "510659e2f051394742f99cc204c5a35d29a485a7417c516a7641e674925f20f2",
+  "unitId": "sql-join/u05-lines@3",
+  "contentHash": "fb58bd2afa2ca1df1fe02a471da140b407af8960bc9d44c77c6364dc83d7fbad",
   "environmentRef": "db-02@1",
   "uses": [
     {

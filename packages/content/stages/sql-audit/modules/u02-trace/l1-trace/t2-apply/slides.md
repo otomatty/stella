@@ -34,16 +34,17 @@ header: "依頼を読み、既存の集計を直す"
 # 例を読みます
 
 ```sql
-SELECT c.claim_id, COUNT(*) AS copies
+SELECT c.claim_id, COUNT(*) AS copies,
+       (COUNT(*) - 1) * c.yen AS extra
 FROM claims c
 JOIN files f ON f.claim_id = c.claim_id
 WHERE c.state = '承認'
-GROUP BY c.claim_id;
+GROUP BY c.claim_id, c.yen;
 ```
 
-7の行が2回、8の行が1回なら、増えた300円は7の分です。添付が必要かを確かめ、集計する単位を戻します。
+正しいのは1回分なので、行数から1を引いて金額に掛けると、余分に足した額が分かります。7は2行なので300円、8は1行なので0円です。計算に使う金額もGROUP BYに並べます。
 
-<!-- ノート: 7の行が2回、8の行が1回なら、増えた300円は7の分です。添付が必要かを確かめ、集計する単位を戻します。 -->
+<!-- ノート: 正しいのは1回分なので、行数から1を引いて金額に掛けると、余分に足した額が分かります。7は2行なので300円、8は1行なので0円です。計算に使う金額もGROUP BYに並べます。 -->
 
 ---
 

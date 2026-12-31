@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "sql-changes/u03-update@2",
-  "contentHash": "1c2628008ca7c3fb5784bc2aaee136825b965a159a7a8a7b9890cb9571b09d5e",
+  "unitId": "sql-changes/u03-update@3",
+  "contentHash": "a9bc32b2838a0108e7f728a7760e51fec08f9a5bd22acb7b9948c17579adc47d",
   "environmentRef": "db-02@1",
   "uses": [
     {

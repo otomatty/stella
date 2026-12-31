@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-pg18-update, SRC-pg18-constraints, SRC-pg18-trans, SRC-pg18-returning]
+sourceRefs: [SRC-pg18-update, SRC-pg18-constraints, SRC-pg18-trans, SRC-pg18-returning, SRC-pg18-sub, SRC-pg18-aggs]
 id: 4-1-1
 title: 再予約の番号を守る
 takeaway: "同じ人の同じ開催回への再予約は、元の予約番号を残してキャンセル状態から戻します。"
@@ -47,9 +47,17 @@ WHERE session_id = 13 AND student_id = 3;
 
 # 作業前後の確認
 
-履歴の登録が失敗したら再予約も取り消します。再実行では有効に戻った行はもう対象になりません。
+```sql
+UPDATE rentals SET state = '貸出中'
+WHERE rental_id = 71 AND state = '予約'
+  AND (SELECT COUNT(*) FROM rentals
+       WHERE item_id = 5 AND state = '貸出中')
+    < (SELECT stock FROM items WHERE item_id = 5);
+```
 
-<!-- ノート: 履歴の登録が失敗したら再予約も取り消します。再実行では有効に戻った行はもう対象になりません。 -->
+備品の貸出の例です。貸出中の数が在庫数より少ないときだけ更新します。履歴の登録が失敗したら更新も取り消します。再実行では、状態が変わった行はもう対象になりません。
+
+<!-- ノート: 備品の貸出の例です。貸出中の数が在庫数より少ないときだけ更新します。履歴の登録が失敗したら更新も取り消します。再実行では、状態が変わった行はもう対象になりません。 -->
 
 ---
 

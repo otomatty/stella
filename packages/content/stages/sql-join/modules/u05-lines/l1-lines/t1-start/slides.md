@@ -34,15 +34,16 @@ header: "複数の表を結び、数字を確かめる"
 # 例を読みます
 
 ```sql
-SELECT l.order_id, l.line_no, p.name
-FROM lines l
+SELECT o.order_id, l.line_no, p.name
+FROM orders o
+JOIN lines l ON l.order_id = o.order_id
 JOIN products p ON p.code = l.code
-ORDER BY l.order_id, l.line_no;
+ORDER BY o.order_id, l.line_no;
 ```
 
-商品Pは注文8にも9にも現れます。注文番号と明細番号の組が1行を見分ける印です。
+JOINを続けて書くと、三つ目の表も結べます。注文から明細へ、明細から商品へと順にたどります。注文番号と明細番号の組が1行を見分ける印です。
 
-<!-- ノート: 商品Pは注文8にも9にも現れます。注文番号と明細番号の組が1行を見分ける印です。 -->
+<!-- ノート: JOINを続けて書くと、三つ目の表も結べます。注文から明細へ、明細から商品へと順にたどります。注文番号と明細番号の組が1行を見分ける印です。 -->
 
 ---
 

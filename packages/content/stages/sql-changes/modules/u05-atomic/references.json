@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "sql-changes/u05-atomic@2",
-  "contentHash": "0696251661cf5422c70dd8db9e28c506322e7a5588cd83315de5f87e2c25460f",
+  "unitId": "sql-changes/u05-atomic@3",
+  "contentHash": "d2f31d74af5ceabc5fe77d0e3b50eef9fa5df7d7ff3bef68e2ee42720f189f43",
   "environmentRef": "db-02@1",
   "uses": [
     {
