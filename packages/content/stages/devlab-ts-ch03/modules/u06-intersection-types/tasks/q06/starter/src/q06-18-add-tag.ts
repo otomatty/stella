@@ -16,8 +16,8 @@
 //   例: addTag({ name: "メモ", tags: ["a"] }, "b") → { name: "メモ", tags: ["a", "b"] }
 //
 // 3. tagAll
-//   引数: x（Tagged） ※ x.tags に重複はない
-//   引数: extras（readonly string[]） ※ 追加するタグの候補
+//   引数: x（Tagged）※ x.tags に重複はない
+//   引数: extras（readonly string[]）※ 追加するタグの候補
 //   戻り値: Tagged
 //     name → x の名前
 //     tags → x のタグの末尾に、条件に合うタグを入力順で足した配列

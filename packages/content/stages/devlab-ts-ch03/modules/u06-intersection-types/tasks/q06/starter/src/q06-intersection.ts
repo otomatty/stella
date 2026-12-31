@@ -27,8 +27,8 @@
 //
 // 4. editPost
 //   引数: saved（SavedPost）
-//   引数: body（string） ※ 編集後の本文
-//   引数: updatedAt（Date） ※ 更新日時
+//   引数: body（string）※ 編集後の本文
+//   引数: updatedAt（Date）※ 更新日時
 //   戻り値: EditedPost
 //     title → saved の題名
 //     body → 渡された本文
@@ -45,14 +45,14 @@
 // 5. saveAndEdit
 //   引数: post（Post）
 //   引数: meta（Meta）
-//   引数: change（{ body: string; at: Date } | null） ※ 編集内容。null は編集なし
+//   引数: change（{ body: string; at: Date } | null）※ 編集内容。null は編集なし
 //   戻り値: { ok: true; value: SavedPost | EditedPost } | { ok: false; error: string }
-//     上から順に確かめる
 //     change が null → ok は true。value は保存した投稿
 //     更新日時が作成日時より前 → { ok: false, error: "日時" }
 //     本文の前後の空白を除くと空 → { ok: false, error: "本文" }
 //     それ以外 → ok は true。value は編集した投稿
 //   条件:
+//     - 上から順に確かめる
 //     - 保存は savePost を使う
 //     - 更新日時が作成日時と同じ場合も編集できる
 //     - 編集は editPost に前後の空白を除いた本文と change.at を渡す

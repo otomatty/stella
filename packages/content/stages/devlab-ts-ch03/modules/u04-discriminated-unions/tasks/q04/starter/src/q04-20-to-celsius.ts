@@ -16,8 +16,8 @@
 //   例: toCelsius({ unit: "F", value: 0 }) → -17.8
 //
 // 3. temperatureAlerts
-//   引数: history（readonly (Reading | null)[]） ※ null は測定値なし
-//   引数: threshold（number） ※ 警告を出す摂氏の下限
+//   引数: history（readonly (Reading | null)[]）※ null は測定値なし
+//   引数: threshold（number）※ 警告を出す摂氏の下限
 //   戻り値: { count: number; max: number | null; alerts: number[] }
 //     count → null を除いた測定件数
 //     max → 最高気温（負の値も含む）。測定がなければ null

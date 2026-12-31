@@ -3,7 +3,7 @@
 // Timestamped 型と Identified 型は定義済み。
 //
 // 1. createdDate
-//   引数: x（Identified & Timestamped） ※ 作成日時と番号を持つ項目
+//   引数: x（Identified & Timestamped）※ 作成日時と番号を持つ項目
 //   戻り値: string
 //     createdAt の UTC の日付。"2026-12-01" の形
 //   条件:
@@ -14,7 +14,7 @@
 //
 // 2. createdOn
 //   引数: items（readonly (Identified & Timestamped)[]）
-//   引数: day（string） ※ 探す日付。UTC の YYYY-MM-DD
+//   引数: day（string）※ 探す日付。UTC の YYYY-MM-DD
 //   戻り値: number[]
 //     作成日が day と同じ項目の id を入力順に並べた配列
 //     該当する項目がなければ []

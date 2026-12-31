@@ -15,7 +15,7 @@
 //
 // 3. primaryContact
 //   引数: contacts（readonly Contact[]）
-//   引数: prefer（"email" | "phone"） ※ 優先する連絡先の種類
+//   引数: prefer（"email" | "phone"）※ 優先する連絡先の種類
 //   戻り値: string | null
 //     希望の種類に有効な連絡先がある → その種類の最初の表示
 //     希望の種類に有効な連絡先がない → 有効な連絡先のうち最初の表示

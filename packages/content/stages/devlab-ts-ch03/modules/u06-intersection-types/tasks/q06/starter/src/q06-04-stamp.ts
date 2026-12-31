@@ -3,8 +3,8 @@
 // Named 型と Timestamped 型は定義済み。
 //
 // stamp
-//   引数: x（Named） ※ 名前を持つオブジェクト
-//   引数: createdAt（Date） ※ 記録する日時
+//   引数: x（Named）※ 名前を持つオブジェクト
+//   引数: createdAt（Date）※ 記録する日時
 //   戻り値: Named & Timestamped
 //     name → x の名前
 //     createdAt → 渡された日時

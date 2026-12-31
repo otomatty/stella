@@ -10,7 +10,7 @@
 //   例: allStatuses() → ["todo", "doing", "done"]
 //
 // 2. unusedStatuses
-//   引数: used（readonly Status[]） ※ 使用済みの状態
+//   引数: used（readonly Status[]）※ 使用済みの状態
 //   戻り値: Status[]
 //     未使用の状態を元の定数の順で並べた配列
 //     全種類が使用済み → []

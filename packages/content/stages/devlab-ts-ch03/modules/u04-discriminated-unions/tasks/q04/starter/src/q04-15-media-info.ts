@@ -15,8 +15,8 @@
 //
 // 3. largeMedia
 //   引数: list（readonly Media[]）
-//   引数: minimumArea（number） ※ 画像の面積の下限
-//   引数: minimumSeconds（number） ※ 動画の秒数の下限
+//   引数: minimumArea（number）※ 画像の面積の下限
+//   引数: minimumSeconds（number）※ 動画の秒数の下限
 //   戻り値: string[]
 //     条件に合う画像と動画を mediaInfo で表示し、入力順に並べた配列
 //     該当がなければ []

@@ -8,8 +8,8 @@
 //
 // 2. place
 //   引数: name（string）
-//   引数: lat（number） ※ 緯度
-//   引数: lng（number） ※ 経度
+//   引数: lat（number）※ 緯度
+//   引数: lng（number）※ 経度
 //   戻り値: Place
 //     name → 渡された名前
 //     lat → 渡された緯度
@@ -17,19 +17,19 @@
 //   例: place("東京駅", 35.68, 139.76) → { name: "東京駅", lat: 35.68, lng: 139.76 }
 //
 // 3. registerPlace
-//   引数: id（string | number） ※ 地点の識別番号
+//   引数: id（string | number）※ 地点の識別番号
 //   引数: name（string）
-//   引数: lat（number | null） ※ 緯度。null は未測定
-//   引数: lng（number | null） ※ 経度。null は未測定
+//   引数: lat（number | null）※ 緯度。null は未測定
+//   引数: lng（number | null）※ 経度。null は未測定
 //   戻り値: 次のどちらか
 //     { ok: true; value: Place & { id: string } }
 //     { ok: false; error: "空欄" | "未測定" | "範囲外" }
-//     上から順に確かめる
 //     整えた id か名前が空 → { ok: false, error: "空欄" }
 //     緯度か経度が null → { ok: false, error: "未測定" }
 //     緯度か経度が有限でないか範囲外 → { ok: false, error: "範囲外" }
 //     それ以外 → ok は true。value は place の結果に整えた id を足したもの
 //   条件:
+//     - 上から順に確かめる
 //     - id は文字列にし、id と名前の前後の空白を除く
 //     - 緯度は -90 から90、経度は -180 から180。端の値も含む
 //     - place に渡す名前は、前後の空白を除いた名前

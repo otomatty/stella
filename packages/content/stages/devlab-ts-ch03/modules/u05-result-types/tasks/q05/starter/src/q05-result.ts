@@ -20,7 +20,7 @@
 //
 // 3. unwrapOr
 //   引数: result（ParseResult）
-//   引数: fallback（number） ※ 失敗時に使う数値
+//   引数: fallback（number）※ 失敗時に使う数値
 //   戻り値: number
 //     ok が true → value
 //     ok が false → fallback
@@ -34,7 +34,7 @@
 //
 // 5. importNumbers
 //   引数: lines（readonly string[]）
-//   引数: mode（"strict" | "skip"） ※ 読み取れない行の扱い
+//   引数: mode（"strict" | "skip"）※ 読み取れない行の扱い
 //   戻り値: ParseResult
 //     "strict" で失敗がある → 入力順で最初の失敗
 //     "skip" で成功が1つもない → { ok: false, error: "数値なし" }

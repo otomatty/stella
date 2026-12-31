@@ -1,10 +1,10 @@
 // 問17 成功の値が下限を満たすか確かめ、最初の失敗を探す
 // 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
-// Result 型は定義済み。
+// Result 型は定義済み（ok で成功と失敗を見分ける）。
 //
 // 1. atLeast
 //   引数: result（Result）
-//   引数: min（number） ※ 下限
+//   引数: min（number）※ 下限
 //   戻り値: Result
 //     ok が true で value が min 未満 → min に "未満です" をつないだ error の失敗
 //     それ以外 → 引数の result をそのまま返す（value が min と同じ場合も）
@@ -12,7 +12,7 @@
 //
 // 2. firstBelow
 //   引数: items（readonly Result[]）
-//   引数: min（number） ※ 下限
+//   引数: min（number）※ 下限
 //   戻り値: string | undefined
 //     失敗がある → 最初の失敗の error（元からの失敗も含む）
 //     失敗がない（空の配列も含む） → undefined

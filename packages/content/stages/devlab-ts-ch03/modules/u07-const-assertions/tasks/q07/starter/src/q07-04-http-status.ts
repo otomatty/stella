@@ -7,7 +7,7 @@
 //   条件: 宣言に as const を付ける
 //
 // 2. statusCode
-//   引数: found（boolean） ※ 見つかったかどうか
+//   引数: found（boolean）※ 見つかったかどうか
 //   戻り値: 200 | 404
 //     found が true → HTTP_STATUS.ok
 //     found が false → HTTP_STATUS.notFound

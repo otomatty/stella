@@ -7,7 +7,7 @@
 //   条件: 宣言に as const を付ける
 //
 // 2. themeStyle
-//   引数: options（{ radius?: number }） ※ radius は角の丸み
+//   引数: options（{ radius?: number }）※ radius は角の丸み
 //   戻り値: string
 //     THEME の色と角の丸みを "#0066ff / 4px" の形でつないだ文字列
 //   条件: options.radius があればその値（0も含む）、なければ THEME.radius を使う

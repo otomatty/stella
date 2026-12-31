@@ -13,7 +13,7 @@
 //   例: finalPrice({ price: 100, discount: 200 }) → 0
 //
 // 3. discountTotal
-//   引数: items（readonly (Discounted & { count: number })[]） ※ count は個数
+//   引数: items（readonly (Discounted & { count: number })[]）※ count は個数
 //   戻り値: { ok: true; value: number } | { ok: false; error: string }
 //     count が正の整数でない行がある → ok は false。error は "2行目" の形
 //     それ以外 → ok は true。value は合計額（空の配列なら0）

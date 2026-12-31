@@ -27,7 +27,7 @@
 //
 // 4. largestShape
 //   引数: shapes（readonly (Shape | null)[]）
-//   引数: minimum（number） ※ 対象にする面積の下限
+//   引数: minimum（number）※ 対象にする面積の下限
 //   戻り値: { label: string; area: number } | null
 //     対象がない → null
 //     対象がある → 面積が最大の図形について次の2つを返す

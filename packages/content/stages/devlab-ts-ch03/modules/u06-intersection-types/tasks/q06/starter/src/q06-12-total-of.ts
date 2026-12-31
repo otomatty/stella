@@ -13,7 +13,7 @@
 //
 // 2. selectedTotal
 //   引数: items（readonly (Named & Priced)[]）
-//   引数: cap（number | "無制限"） ※ 商品ごとの価格の上限
+//   引数: cap（number | "無制限"）※ 商品ごとの価格の上限
 //   戻り値: number
 //     条件に合う商品の price の合計。1件もなければ0
 //   条件:

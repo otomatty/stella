@@ -1,10 +1,10 @@
 // 問20 初回と再試行の結果から合計を求め、下限を確かめる
 // 関数を3つ書く。すべて export し、引数と戻り値に型注釈を付ける。
-// Result 型は定義済み。
+// Result 型は定義済み（ok で成功と失敗を見分ける）。
 //
 // 1. orElse
-//   引数: first（Result） ※ 初回の結果
-//   引数: second（Result） ※ 再試行の結果
+//   引数: first（Result）※ 初回の結果
+//   引数: second（Result）※ 再試行の結果
 //   戻り値: Result
 //     first の ok が true → first
 //     first の ok が false → second
@@ -14,7 +14,7 @@
 //     結果: { ok: true, value: 2 }
 //
 // 2. recoverTotal
-//   引数: attempts（readonly [Result, Result][]） ※ [初回, 再試行] の組の配列
+//   引数: attempts（readonly [Result, Result][]）※ [初回, 再試行] の組の配列
 //   戻り値: Result
 //     両方失敗した組がある → 最初に該当した組の再試行の失敗
 //     すべての組で成功を選べた → 選んだ value の合計を入れた成功
@@ -28,8 +28,8 @@
 //     結果: { ok: true, value: 4 }
 //
 // 3. checkTotal
-//   引数: attempts（readonly [Result, Result][]） ※ [初回, 再試行] の組の配列
-//   引数: min（number） ※ 合計の下限
+//   引数: attempts（readonly [Result, Result][]）※ [初回, 再試行] の組の配列
+//   引数: min（number）※ 合計の下限
 //   戻り値: Result
 //     recoverTotal が失敗 → その結果をそのまま返す
 //     合計が min 未満 → 問17と同じく、min に "未満です" をつないだ error の失敗

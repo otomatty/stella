@@ -14,7 +14,7 @@
 //   例: responseText({ ok: false, status: 404 }) → "エラー 404"
 //
 // 3. readResponse
-//   引数: log（readonly ApiResponse[]） ※ 応答の履歴
+//   引数: log（readonly ApiResponse[]）※ 応答の履歴
 //   戻り値: string | null
 //     成功がある → 最初の成功の表示（data が空文字でも選ぶ）
 //     失敗だけある → 最後の失敗の表示

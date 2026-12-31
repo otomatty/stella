@@ -15,7 +15,7 @@
 //
 // 3. seatsLeft
 //   引数: vehicles（readonly Vehicle[]）
-//   引数: passengers（number） ※ 乗る人数
+//   引数: passengers（number）※ 乗る人数
 //   戻り値: number | "不足"
 //     定員の合計が人数以上 → 定員の合計から人数を引いた数
 //     定員の合計が人数未満 → "不足"

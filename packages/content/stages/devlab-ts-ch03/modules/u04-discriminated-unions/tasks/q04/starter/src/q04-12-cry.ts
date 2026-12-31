@@ -16,7 +16,7 @@
 //
 // 3. rollCall
 //   引数: animals（readonly Animal[]）
-//   引数: kind（"dog" | "cat"） ※ 選ぶ動物の種類
+//   引数: kind（"dog" | "cat"）※ 選ぶ動物の種類
 //   戻り値: string[]
 //     指定した種類の動物の cry の結果を入力順に並べた配列
 //     該当する動物がいなければ []

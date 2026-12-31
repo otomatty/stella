@@ -3,7 +3,7 @@
 // Named 型と Identified 型は定義済み。
 //
 // idLabel
-//   引数: x（Named & Identified） ※ 名前と識別番号を持つオブジェクト
+//   引数: x（Named & Identified）※ 名前と識別番号を持つオブジェクト
 //   戻り値: string
 //     "#3 山田" の形。番号が0でも表示し、名前との間は半角スペース1つ
 //   条件:

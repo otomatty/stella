@@ -10,7 +10,7 @@
 //
 // 3. publish
 //   引数: draft（Draft）
-//   引数: at（Date） ※ 公開日時
+//   引数: at（Date）※ 公開日時
 //   戻り値: Published
 //     title → draft の題名
 //     publishedAt → 渡された公開日時
@@ -18,7 +18,7 @@
 //
 // 4. publishReady
 //   引数: drafts（readonly (Draft | null)[]）
-//   引数: at（Date） ※ 共通の公開日時
+//   引数: at（Date）※ 共通の公開日時
 //   戻り値: Published[]
 //     公開できる原稿を入力順に並べた配列。1件もなければ []
 //   条件:

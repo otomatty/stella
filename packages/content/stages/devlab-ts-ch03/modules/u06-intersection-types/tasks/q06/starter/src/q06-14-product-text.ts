@@ -14,7 +14,7 @@
 //
 // 3. saleLabel
 //   引数: product（Product）
-//   引数: option（{ coupon?: number }） ※ coupon は値引き額
+//   引数: option（{ coupon?: number }）※ coupon は値引き額
 //   戻り値: string
 //     coupon がある → 値引き後の価格で作った値札。下限は0円
 //     coupon がない → 元の価格で作った値札

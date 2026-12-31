@@ -16,7 +16,7 @@
 //   例: makeMember("寿", 99, 0) → { name: "寿", age: 99, id: 0 }
 //
 // 2. memberFrom
-//   引数: x（Named & Aged） ※ 登録前の名前と年齢
+//   引数: x（Named & Aged）※ 登録前の名前と年齢
 //   引数: id（number）
 //   戻り値: (Named & Aged & Identified) | undefined
 //     前後の空白を除いた名前が空か、18歳未満 → undefined

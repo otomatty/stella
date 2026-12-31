@@ -1,6 +1,6 @@
 // 問16 割合を読み取り、割引後の価格を求める
 // 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
-// Result 型は定義済み。
+// Result 型は定義済み（ok で成功と失敗を見分ける）。
 //
 // 1. parsePercent
 //   引数: text（string）
@@ -14,8 +14,8 @@
 //   例: parsePercent("%") → { ok: false, error: "割合ではありません: %" }
 //
 // 2. discounted
-//   引数: price（number） ※ 0以上の整数の価格
-//   引数: text（string） ※ 割引率の文字列
+//   引数: price（number）※ 0以上の整数の価格
+//   引数: text（string）※ 割引率の文字列
 //   戻り値: Result
 //     parsePercent が失敗 → その結果をそのまま返す
 //     割合が 0 未満か 100 を超える → { ok: false, error: "範囲外" }

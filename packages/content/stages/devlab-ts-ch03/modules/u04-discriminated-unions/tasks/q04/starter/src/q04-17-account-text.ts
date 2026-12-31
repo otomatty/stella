@@ -15,7 +15,7 @@
 //
 // 3. activeLabels
 //   引数: accounts（readonly Account[]）
-//   引数: today（string） ※ YYYY-MM-DD 形式の有効な日付
+//   引数: today（string）※ YYYY-MM-DD 形式の有効な日付
 //   戻り値: string[]
 //     今日も使えるプランを accountText で表示し、入力順に並べた配列
 //     該当がなければ []

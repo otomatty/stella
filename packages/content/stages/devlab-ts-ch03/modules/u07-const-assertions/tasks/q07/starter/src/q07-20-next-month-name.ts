@@ -3,16 +3,16 @@
 // 定数 MONTH_NAMES は定義済み。
 //
 // 1. nextMonthName
-//   引数: month（number） ※ 月の番号
+//   引数: month（number）※ 月の番号
 //   戻り値: string
 //     month が1から11の整数 → MONTH_NAMES から取り出した翌月の名前
 //     month が12 → MONTH_NAMES の "1月"
 //     それ以外 → Error を投げる
 //   例: nextMonthName(12) → "1月"
-//   例: nextMonthName(0) → Error
+//   例: nextMonthName(0) → Error を投げる
 //
 // 2. nextPeriods
-//   引数: periods（readonly ({ year: number } & { month: number })[]） ※ year は整数
+//   引数: periods（readonly ({ year: number } & { month: number })[]）※ year は整数
 //   戻り値: { ok: true; value: string[] } | { ok: false; error: number }
 //     1から12の整数でない month がある → ok は false。error は最初の該当位置（0始まり）
 //     すべて有効 → ok は true。value は "2026年1月" の形の文字列を入力順に並べた配列

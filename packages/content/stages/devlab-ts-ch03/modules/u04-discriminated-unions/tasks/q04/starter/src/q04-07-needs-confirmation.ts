@@ -1,9 +1,6 @@
 // 問7 支払いの確認が必要か調べ、確認内容を表示する
 // 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
-// Payment 型は定義済み。
-//
-// 型 Payment
-//   method で現金、カード、振込を見分ける。
+// Payment 型は定義済み（method で現金・カード・振込を見分ける）。
 //
 // 1. needsConfirmation
 //   引数: payment（Payment）
@@ -13,7 +10,7 @@
 //   例: needsConfirmation({ method: "cash" }) → false
 //
 // 2. confirmationText
-//   引数: payment（Payment） ※ カード番号は4文字以上
+//   引数: payment（Payment）※ カード番号は4文字以上
 //   戻り値: string
 //     needsConfirmation が false → "不要"
 //     確認が必要で method が "card" → "確認：" に番号の末尾4文字をつなぐ

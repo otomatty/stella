@@ -4,7 +4,7 @@
 //
 // 1. makeItem
 //   引数: name（string）
-//   引数: price（number） ※ 価格
+//   引数: price（number）※ 価格
 //   戻り値: Named & Priced
 //     name → 渡された商品名
 //     price → 渡された価格（0もそのまま）
@@ -14,8 +14,8 @@
 //   例: makeItem("水", 0) → { name: "水", price: 0 }
 //
 // 2. saleItem
-//   引数: item（Named & Priced） ※ 元の商品。価格は0以上の整数
-//   引数: off（number） ※ 値引き額。0以上の整数
+//   引数: item（Named & Priced）※ 元の商品。価格は0以上の整数
+//   引数: off（number）※ 値引き額。0以上の整数
 //   戻り値: Named & Priced
 //     name → item の名前
 //     price → 元の価格から off を引いた額。下限は0円

@@ -11,7 +11,7 @@
 //
 // 2. rewind
 //   引数: status（Status）
-//   引数: steps（number） ※ 戻す回数。0以上の整数
+//   引数: steps（number）※ 戻す回数。0以上の整数
 //   戻り値: Status
 //     steps が0 → status をそのまま返す
 //     それ以外 → steps 回戻った状態。先頭に達したらそこに留める

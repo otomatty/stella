@@ -1,6 +1,6 @@
 // 問15 価格と個数を確かめ、小計を求める
 // 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
-// Result 型は定義済み。
+// Result 型は定義済み（ok で成功と失敗を見分ける）。
 //
 // 1. validatePrice
 //   引数: price（number）
@@ -12,8 +12,8 @@
 //   例: validatePrice(-1) → { ok: false, error: "価格は0以上にしてください" }
 //
 // 2. lineTotal
-//   引数: price（number） ※ 単価
-//   引数: quantity（number） ※ 個数
+//   引数: price（number）※ 単価
+//   引数: quantity（number）※ 個数
 //   戻り値: Result
 //     validatePrice が失敗 → その結果をそのまま返す
 //     quantity が 0 以下か整数でない → { ok: false, error: "個数エラー" }

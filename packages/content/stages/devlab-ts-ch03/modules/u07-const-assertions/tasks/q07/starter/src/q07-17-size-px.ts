@@ -13,8 +13,8 @@
 //   例: sizePx("L") → 20
 //
 // 3. layoutSize
-//   引数: items（readonly ({ size: "S" | "M" | "L" } & { count: number })[]） ※ count は0以上の整数
-//   引数: gap（number） ※ 要素同士のすき間の幅
+//   引数: items（readonly ({ size: "S" | "M" | "L" } & { count: number })[]）※ count は0以上の整数
+//   引数: gap（number）※ 要素同士のすき間の幅
 //   戻り値: number
 //     全要素の幅とすき間を合計した値。要素が0個なら0
 //   条件:

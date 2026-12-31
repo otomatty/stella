@@ -7,8 +7,8 @@
 //   条件: 宣言に as const を付ける
 //
 // 2. enabled
-//   引数: key（"beta" | "debug"） ※ 機能の名前
-//   引数: override（boolean | undefined） ※ 個別の指定
+//   引数: key（"beta" | "debug"）※ 機能の名前
+//   引数: override（boolean | undefined）※ 個別の指定
 //   戻り値: boolean
 //     override が true または false → override
 //     override が undefined → FLAGS の key に対応する値

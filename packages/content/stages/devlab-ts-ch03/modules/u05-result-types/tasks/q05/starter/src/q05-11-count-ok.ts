@@ -1,6 +1,6 @@
 // 問11 成功の件数と割合を求める
 // 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
-// Result 型は定義済み。
+// Result 型は定義済み（ok で成功と失敗を見分ける）。
 //
 // 1. countOk
 //   引数: results（readonly Result[]）

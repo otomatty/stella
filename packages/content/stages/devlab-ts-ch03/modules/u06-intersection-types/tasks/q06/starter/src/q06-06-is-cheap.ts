@@ -4,7 +4,7 @@
 //
 // isCheap
 //   引数: item（Named & Priced）
-//   引数: limit（number） ※ 予算の上限
+//   引数: limit（number）※ 予算の上限
 //   戻り値: boolean
 //     price が limit 以下 → true
 //     それ以外 → false
