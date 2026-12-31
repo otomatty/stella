@@ -1,14 +1,29 @@
-// 問18 キーの番号 13 は "Enter"、27 は "Escape"、32 は "Space"、それ以外は "Other"
-//     例: keyName(13) → "Enter"
-// 引数と戻り値に型注釈を付けます。
-// switch 文で分けます。
-// どの case にも当てはまらない値は default で扱います。
+// 問18 キーの番号を名前に変え、終了キーの手前まで読み取る
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// readKeys(codes: readonly number[]): string[]
-// keyName で変換します。Escape が出たら以降は対象外です。Other は除き、Enter と Space は出た順で残してください。
-// 例 readKeys([13,1,32,27,13]) → ["Enter","Space"]
-// keyName は function で宣言し、引数を switch で2つ以上の case に分けてください。
+// 1. keyName
+//   引数: code（number）※ キーの番号
+//   戻り値: string
+//     13 → "Enter"
+//     27 → "Escape"
+//     32 → "Space"
+//     それ以外 → "Other"
+//   条件:
+//     - function で宣言する
+//     - 引数を switch で2つ以上の case に分ける
+//     - どの case にも当てはまらない値は default で扱う
+//   例: keyName(13) → "Enter"
+//
+// 2. readKeys
+//   引数: codes（readonly number[]）※ キーの番号の配列
+//   戻り値: string[]
+//     "Enter" と "Space" を出た順に並べた配列。1件もなければ []
+//   条件:
+//     - keyName で各番号を名前に変換する
+//     - "Escape" が出たら、そのキー以降は含めない
+//     - "Other" は除き、同じキーが繰り返し出たらすべて残す
+//   例: readKeys([13, 1, 32, 27, 13]) → ["Enter", "Space"]
+//   例: readKeys([0, 13, 13]) → ["Enter", "Enter"]
 //
 // 復習 問4、問8、問17、03章Q08問4、04章Q01問7
 
