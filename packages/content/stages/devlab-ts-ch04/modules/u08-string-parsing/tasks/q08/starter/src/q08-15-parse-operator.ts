@@ -15,7 +15,6 @@
 //   戻り値: never
 //     呼ばれたら → Error を投げる（メッセージは自由）
 //   条件: export は不要。symbolOf の default で使う
-//   例: assertNever("x" as never) → Error を投げる
 //
 // 3. symbolOf
 //   引数: raw（unknown）

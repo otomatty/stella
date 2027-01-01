@@ -15,7 +15,6 @@
 //   引数: value（never）
 //   戻り値: never
 //     呼ばれたら → Error を投げる（メッセージは自由）
-//   例: Reflect.apply(assertNever, undefined, ["x"]) → Error を投げる
 //
 // 3. levelRank
 //   引数: level（LogLevel）

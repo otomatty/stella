@@ -8,7 +8,6 @@
 //   戻り値: never
 //     呼ばれたら → Error を投げる（メッセージは自由）
 //   補足: switch の default で使うと case の書き忘れが型エラーになる
-//   例: Reflect.apply(assertNever, undefined, ["x"]) → Error を投げる
 //
 // 2. area
 //   引数: shape（Shape）

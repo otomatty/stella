@@ -8,7 +8,7 @@
 //     "M" → 2
 //     "L" → 3
 //     "XL" → 4
-//   条件: function で宣言し、switch で場合を分ける
+//   条件: function で宣言し、switch の2つ以上の case で分ける
 //   例: sizeOrder("L") → 3
 //
 // 2. sizeChange

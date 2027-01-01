@@ -11,7 +11,7 @@
 //     1、3、5、7、8、10、12月 → 31
 //     それ以外 → Error を投げる（メッセージは自由）
 //   条件:
-//     - function で宣言し、month を switch で分ける
+//     - function で宣言し、month を switch の2つ以上の case で分ける
 //     - 同じ処理になる case は続けて並べる
 //     - 各 case の処理を return か break で終える
 //     - どの case にも当てはまらない値は default で扱う
@@ -31,7 +31,7 @@
 //     6 → "土"
 //     それ以外 → Error を投げる（メッセージは自由）
 //   条件:
-//     - function で宣言し、switch で場合を分ける
+//     - function で宣言し、switch の2つ以上の case で分ける
 //     - 各 case の処理を return か break で終える
 //     - どの case にも当てはまらない値は default で扱う
 //   例: weekdayName(3) → "水"
@@ -48,7 +48,7 @@
 //     "/" で b が 0 → Error を投げる（メッセージは自由）
 //     "/" で b が 0 以外 → a を b で割った値
 //   条件:
-//     - function で宣言し、operator を switch で分ける
+//     - function で宣言し、operator を switch の2つ以上の case で分ける
 //     - 各 case の処理を return か break で終える
 //   例: calculate(3, "/", 4) → 0.75
 //   例: calculate(1, "/", 0) → Error を投げる

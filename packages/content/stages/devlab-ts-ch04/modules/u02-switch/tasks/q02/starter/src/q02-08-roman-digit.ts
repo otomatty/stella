@@ -11,7 +11,7 @@
 //     5 → "V"
 //     それ以外 → ""
 //   条件:
-//     - function で宣言し、switch で場合を分ける
+//     - function で宣言し、switch の2つ以上の case で分ける
 //     - どの case にも当てはまらない値は default で扱う
 //   例: romanDigit(4) → "IV"
 //

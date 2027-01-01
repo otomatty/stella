@@ -3,7 +3,7 @@
 //
 // 1. chunk
 //   引数: items（readonly number[]）
-//   引数: size（number）※ 1区切りの要素数
+//   引数: size（number）※ 1区切りの要素数。整数
 //   戻り値: number[][]
 //     size が 1 未満 → Error を投げる（メッセージは自由）
 //     それ以外 → size 個ずつに区切った配列。最後の区切りは短くてもよい

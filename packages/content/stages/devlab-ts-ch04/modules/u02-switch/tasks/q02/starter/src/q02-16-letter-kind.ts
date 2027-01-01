@@ -7,7 +7,7 @@
 //     "a"、"e"、"i"、"o"、"u" → "母音"
 //     それ以外 → "子音"
 //   条件:
-//     - function で宣言し、switch で場合を分ける
+//     - function で宣言し、switch の2つ以上の case で分ける
 //     - 同じ処理になる case は続けて並べる
 //     - どの case にも当てはまらない値は default で扱う
 //   例: letterKind("e") → "母音"

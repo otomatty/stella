@@ -8,7 +8,7 @@
 //     "cm" → 0.01
 //     "m" → 1
 //     "km" → 1000
-//   条件: function で宣言し、switch で場合を分ける
+//   条件: function で宣言し、switch の2つ以上の case で分ける
 //   例: metersPer("km") → 1000
 //
 // 2. routeMeters

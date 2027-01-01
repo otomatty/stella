@@ -9,7 +9,7 @@
 //     "C" → 2
 //     "D" → 1
 //     "F" → 0
-//   条件: function で宣言し、switch で場合を分ける
+//   条件: function で宣言し、switch の2つ以上の case で分ける
 //   例: gradePoint("B") → 3
 //
 // 2. gradeFor

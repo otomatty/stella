@@ -30,7 +30,6 @@
 //     呼ばれたら → Error を投げる（メッセージは自由）
 //   条件: export は不要。execute の switch の default で使う
 //   補足: case の書き忘れが型エラーになる
-//   例: assertNever("x" as never) → Error を投げる
 //
 // 4. parseCommand
 //   引数: text（string）※ "add 3 5" のようなコマンド
