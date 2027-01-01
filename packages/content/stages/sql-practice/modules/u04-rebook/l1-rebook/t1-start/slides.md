@@ -49,7 +49,7 @@ WHERE session_id = 13 AND student_id = 3;
 
 ```sql
 UPDATE rentals SET state = '貸出中'
-WHERE rental_id = 71 AND state = '予約'
+WHERE rental_id = 71 AND item_id = 5 AND state = '予約'
   AND (SELECT COUNT(*) FROM rentals
        WHERE item_id = 5 AND state = '貸出中')
     < (SELECT stock FROM items WHERE item_id = 5);

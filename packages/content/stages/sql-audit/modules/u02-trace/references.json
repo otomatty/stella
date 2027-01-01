@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "sql-audit/u02-trace@3",
-  "contentHash": "52b069ffa913b3fa68bacdec80759cfffd40ff04a198304943c36346d6667fd3",
+  "contentHash": "f453c4b1466e33f1c9726428d406f2df1c225cedb7fb9e6d4f2454f979f74af1",
   "environmentRef": "db-02@1",
   "uses": [
     {

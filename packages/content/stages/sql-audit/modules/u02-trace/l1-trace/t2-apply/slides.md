@@ -36,8 +36,7 @@ header: "依頼を読み、既存の集計を直す"
 ```sql
 SELECT c.claim_id, COUNT(*) AS copies,
        (COUNT(*) - 1) * c.yen AS extra
-FROM claims c
-JOIN files f ON f.claim_id = c.claim_id
+FROM claims c JOIN files f ON f.claim_id = c.claim_id
 WHERE c.state = '承認'
 GROUP BY c.claim_id, c.yen;
 ```

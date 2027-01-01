@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
   "unitId": "sql-practice/u04-rebook@3",
-  "contentHash": "22a1512b217e8a14ce44423145c061292baeec1d65f31271741c6e66851ae70b",
+  "contentHash": "726b20c5bbc773971d316db5eca4a679ed8829e3122580f023da338f97344453",
   "environmentRef": "db-02@1",
   "uses": [
     {
