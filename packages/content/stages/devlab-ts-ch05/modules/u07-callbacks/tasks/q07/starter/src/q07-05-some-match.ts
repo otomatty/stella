@@ -3,7 +3,7 @@
 //
 // someMatch
 //   引数: numbers（readonly number[]）
-//   引数: predicate（(n: number) => boolean）※ 先頭から順に、各要素を1回ずつ判定する
+//   引数: predicate（(n: number) => boolean）※ 先頭から1要素ずつ判定する
 //   戻り値: boolean
 //     判定が true の要素がある → true
 //     それ以外 → false

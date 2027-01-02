@@ -7,6 +7,7 @@
 //   戻り値: string
 //     color を省略した → "<メモ>" の形
 //     color を渡した → "<重要:red>" の形。空文字でもコロンを付ける
+//   条件: 省略は ?? か === undefined で調べる
 //   例: tagText("重要", "red") → "<重要:red>"
 //   例: tagText("note", "") → "<note:>"
 //

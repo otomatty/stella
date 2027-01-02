@@ -3,7 +3,7 @@
 //
 // findIndexWhere
 //   引数: items（readonly string[]）
-//   引数: predicate（(s: string) => boolean）※ 先頭から順に、各要素を1回ずつ判定する
+//   引数: predicate（(s: string) => boolean）※ 先頭から1要素ずつ判定する
 //   戻り値: number
 //     判定が true の最初の要素の番号。先頭は 0、該当なしは -1
 //   条件:

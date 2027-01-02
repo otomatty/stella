@@ -8,7 +8,7 @@
 //   戻り値: boolean
 //     n が min 以上で max 以下 → true
 //     それ以外 → false
-//   条件: 0 を指定した境界にはそのまま 0 を使う
+//   条件: 省略は ?? か === undefined で調べ、0 を指定した境界にはそのまま 0 を使う
 //   例: inRange(150) → false
 //
 // 2. keepRange

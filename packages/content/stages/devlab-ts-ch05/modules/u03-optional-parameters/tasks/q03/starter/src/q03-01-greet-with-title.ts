@@ -6,7 +6,7 @@
 //   引数: title?（string）※ 名前の後に付ける語。省略すると "さん"
 //   戻り値: string
 //     name と title をつないだ文字列
-//   条件: 空文字の title はそのまま使う
+//   条件: 省略は ?? か === undefined で調べ、空文字の title はそのまま使う
 //   例: greetWithTitle("山田") → "山田さん"
 //   例: greetWithTitle("山田", "部長") → "山田部長"
 

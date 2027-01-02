@@ -23,7 +23,7 @@
 //
 // 3. findFirst
 //   引数: numbers（readonly number[]）
-//   引数: predicate（(n: number) => boolean）※ 先頭から順に、各要素を1回ずつ判定する
+//   引数: predicate（(n: number) => boolean）※ 先頭から1要素ずつ判定する
 //   戻り値: number | undefined
 //     判定が true の最初の要素。なければ undefined
 //   条件:
@@ -36,7 +36,7 @@
 //   引数: fn（(i: number) => void）※ 0から数えた番号を順に1回ずつ受け取る
 //   戻り値: void
 //   条件:
-//     - for-of の中で fn を直接呼ぶ
+//     - for か for-of の中で fn を直接呼ぶ
 //     - map と filter は使わない
 //   例:
 //     const seen: number[] = [];

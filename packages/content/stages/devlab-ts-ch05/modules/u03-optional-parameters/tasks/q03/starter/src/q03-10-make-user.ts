@@ -7,7 +7,7 @@
 //   戻り値: { name: string; age?: number }
 //     name → 渡された名前
 //     age → 渡された年齢。省略時はプロパティ自体を作らない
-//   条件: age に 0 を渡したらそのまま入れる
+//   条件: 省略は ?? か === undefined で調べ、age に 0 を渡したらそのまま入れる
 //   例: makeUser("山田") → { name: "山田" }
 //
 // 2. addUser

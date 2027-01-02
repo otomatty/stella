@@ -7,7 +7,7 @@
 //   戻り値: boolean
 //     文字数が min 以上 → true
 //     それ以外 → false
-//   条件: min に 0 を渡したら空文字も条件を満たす
+//   条件: 省略は ?? か === undefined で調べ、min に 0 を渡したら空文字も条件を満たす
 //   例: isLongEnough("abcdefgh") → true
 //   例: isLongEnough("", 0) → true
 //

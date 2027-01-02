@@ -7,6 +7,7 @@
 //   戻り値: string
 //     query を渡した → "/path?query" の形。空文字でも ? を付ける
 //     query を省略した → path をそのまま
+//   条件: 省略は ?? か === undefined で調べる
 //   例: buildUrl("/search", "q=ts") → "/search?q=ts"
 //
 // 2. searchPath
