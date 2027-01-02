@@ -891,6 +891,90 @@ describe("字下げされた戻り値と型の説明", () => {
 });
 
 describe("新形式の例と複数行の戻り値", () => {
+  it.each([
+    [
+      "largest",
+      "  引数: first（number）",
+      "...rest",
+      "number[]",
+      "number",
+      "largest(first: number, ...rest: number[]): number",
+      "残りの数。個数は自由",
+      "rest を使う",
+      "`rest` を使う",
+    ],
+    [
+      "optionText",
+      "",
+      "{ size, color }",
+      "{ size?: string; color?: string }",
+      "string",
+      "optionText({ size, color }: { size?: string; color?: string }): string",
+      "表示に使う設定",
+      "size と color を使う",
+      "`size` と `color` を使う",
+    ],
+    [
+      "sumTail",
+      "",
+      "[head, ...tail]",
+      "readonly number[]",
+      "number",
+      "sumTail([head, ...tail]: readonly number[]): number",
+      "先頭と残りの数",
+      "head と tail を使う",
+      "`head` と `tail` を使う",
+    ],
+  ])(
+    "%s の引数の書き方を宣言と説明に残す",
+    (name, firstArg, parameter, type, returns, declaration, note, condition, renderedCondition) => {
+      expect(
+        problemCommentMarkdown([
+          `1. ${name}`,
+          firstArg,
+          `  引数: ${parameter}（${type}）※ ${note}`,
+          `  戻り値: ${returns}`,
+          `  条件: ${condition}`,
+        ]),
+      ).toBe(
+        [
+          `## 1. \`${name}\``,
+          markdown("```ts", declaration, "```"),
+          `- \`${parameter}\`: ${note}`,
+          "**条件**",
+          `- ${renderedCondition}`,
+        ].join("\n\n"),
+      );
+    },
+  );
+
+  it.each([
+    ["const w = makeWallet(1000);", "w.withdraw(300) → 700", "w.balance() → 700"],
+    ["optionText({", '  color: "red → blue",', "})", '→ "M/red → blue"'],
+  ])("%s で始まる例の行と相対的な字下げを1つのフェンスに保つ", (...sample) => {
+    const output = problemCommentMarkdown([
+      "1. run",
+      "  戻り値: string",
+      "  例:",
+      ...sample.map((line) => "    " + line),
+    ]);
+    expect(output.split("**例**")[1]).toBe(markdown("", "", "```ts", ...sample, "```"));
+  });
+
+  it.each([
+    ['log("値 → 1")', "check(value → 1)"],
+    ["wrong: 1", "結果: f(1) → 2"],
+  ])("%s で始まる例の文章への変換を保つ", (...sample) => {
+    const output = problemCommentMarkdown([
+      "f",
+      "  引数: value（number）",
+      "  戻り値: number",
+      "  例:",
+      ...sample.map((line) => "    " + line),
+    ]);
+    expect(output.split("**例**")[1]).toBe(markdown("", "", ...sample));
+  });
+
   it("末尾の任意引数を省いた例を組み立て、宣言と引数の説明も表示する", () => {
     const output = problemCommentMarkdown([
       "format",
