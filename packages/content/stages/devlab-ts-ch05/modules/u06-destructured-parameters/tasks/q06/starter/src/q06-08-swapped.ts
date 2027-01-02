@@ -1,13 +1,22 @@
-// 問8 タプル [a, b] を受け取り、[b, a] を返す
-//     例: swapped([1, 2]) → [2, 1]
-// 引数と戻り値には型注釈を付けてください。
-// タプルは引数の位置で分割代入してください。
+// 問8 2つの値の並びを入れ替える
+// 関数を2つ、function で書く。どちらも export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// translatedYX([x,y]: [number,number], [dx,dy]: [number,number]): [number,number]
-// 引数で2つの座標を分割代入します。[x + dx, y + dy] を計算し、swapped で順序を入れ替えて返します。
-// 例 translatedYX([1,2],[3,-2]) → [0,4]
-// 関数は function で宣言し、上で指定された引数の書き方を守ります。
+// 1. swapped
+//   引数: [a, b]（[number, number]）
+//   戻り値: [number, number]
+//     b、a の順に並べたタプル
+//   条件: 引数の位置で分割代入する
+//   例: swapped([1, 2]) → [2, 1]
+//
+// 2. translatedYX
+//   引数: [x, y]（[number, number]）※ 元の座標
+//   引数: [dx, dy]（[number, number]）※ 各方向に足す量
+//   戻り値: [number, number]
+//     移動後の座標を [y + dy, x + dx] の順に並べたタプル
+//   条件:
+//     - 2つの引数をどちらも引数の位置で分割代入する
+//     - [x + dx, y + dy] を求め、swapped で順序を入れ替える
+//   例: translatedYX([1, 2], [3, -2]) → [0, 4]
 //
 // 復習 問4、問7、02章Q06問5
 

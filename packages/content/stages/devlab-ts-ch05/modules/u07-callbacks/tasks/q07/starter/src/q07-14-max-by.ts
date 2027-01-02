@@ -1,10 +1,17 @@
-// 問14 fn の値がいちばん大きい単語を返す。同じなら先の方。空なら undefined
-//     例: maxBy(["a", "bcd", "ef"], (w) => w.length) → "bcd"
-// 引数と戻り値には型注釈を付けてください。
-// maxBy の引数は words: readonly string[], fn: (w: string) => number です。
-// map、filter、find、some、every、reduce などは使わず、for-of や for で回してコールバックを直接呼んでください。
-// 各要素の評価は入力順に1回ずつです。すべて負の場合も評価値が最大の先頭を選びます。
-// maxBy は function で宣言し、for または for-of の中で渡された関数を呼びます。
+// 問14 最も高い値が付いた単語を選ぶ
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+//
+// maxBy
+//   引数: words（readonly string[]）
+//   引数: fn（(w: string) => number）※ 先頭から順に、各要素の値を1回ずつ求める
+//   戻り値: string | undefined
+//     単語がある → fn の値が最大の単語。同じ値なら先に出た方
+//     単語がない → undefined
+//   条件:
+//     - function で宣言し、for か for-of の中で fn を呼ぶ
+//     - 全部が負の値でも最大のものを選ぶ。全部が -Infinity なら先頭
+//     - map、filter、find、some、every、reduce、forEach は使わない
+//   例: maxBy(["long", "b", "a"], (w) => -w.length) → "b"
 //
 // 復習 問7、問10、問13、05章Q05問14
 

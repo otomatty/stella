@@ -1,14 +1,14 @@
-// 問5 【型ガード】string | null を受け取り、null でないか。戻り値の型は value is string
+// 問5 文字列が入っているかを調べる
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
 //
-// 入力: value（string | null）
-// 出力: 真偽値。value が null でなければ true、null なら false
-// 例:
-//   isPresent("a") → true
-//   isPresent(null) → false
-// 条件:
-//   - 戻り値の型は型述語（value is …）にする
-//   - 引数に型注釈を付ける
-//   - any は使わない
+// isPresent
+//   引数: value（string | null）
+//   戻り値: value is string
+//     null でない（空文字も含む） → true
+//     null → false
+//   条件: any は使わない
+//   例: isPresent("") → true
+//   例: isPresent(null) → false
 //
 // 復習 問1、問3、03章Q03問11
 

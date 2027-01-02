@@ -1,20 +1,25 @@
-// 問15 【アサーション】string | undefined を受け取り、undefined なら "値がありません" の Error を投げる。
-// 戻り値の型は asserts value is string
+// 問15 名前がそろっているか確かめてつなぐ
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
 //
-// 入力: value（string | undefined）
-// 出力: 戻り値はなし。value が文字列なら何もしない。undefined なら Error "値がありません" を投げる
-// 例:
-//   assertDefined("a") → 何も起きない
-//   assertDefined(undefined) → Error "値がありません" を投げる
-// 条件:
-//   - 戻り値の型はアサーション（asserts value is …）にする
-//   - 引数に型注釈を付ける
-//   - any は使わない
+// 1. assertDefined
+//   引数: value（string | undefined）
+//   戻り値: asserts value is string
+//     undefined → "値がありません" の Error を投げる
+//     文字列 → 何も返さない
+//   条件: any は使わない
+//   例: assertDefined(undefined) → Error "値がありません" を投げる
 //
-// 追加する関数も同じファイルから export します。
-// requireNames(names: readonly (string | undefined)[], separator?: string): string
-// 各要素で assertDefined を使い、空文字も残したまま、指定された区切り（省略なら半角カンマ）でつなぎます。
-// 例 requireNames(["A","","B"]) → "A,,B"
+// 2. requireNames
+//   引数: names（readonly (string | undefined)[]）
+//   引数: separator?（string）※ 区切り。省略すると半角カンマ
+//   戻り値: string
+//     名前を入力順に separator でつないだ文字列
+//   条件:
+//     - 各要素を assertDefined で確かめ、失敗したら元の Error を伝える
+//     - 空の名前も残す。separator の空文字もそのまま使う
+//     - any は使わない
+//   例: requireNames(["A", "", "B"]) → "A,,B"
+//   例: requireNames(["A", "B"], "") → "AB"
 //
 // 復習 問6、問11、問14、05章Q03問1、05章Q04問8
 

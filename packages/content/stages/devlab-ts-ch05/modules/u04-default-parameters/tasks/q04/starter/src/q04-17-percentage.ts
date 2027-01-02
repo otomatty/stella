@@ -1,15 +1,27 @@
-// 問17 part が total の何パーセントかを、整数に四捨五入して返す。total を省略したら 100
-//     例: percentage(25, 200) → 13
-// 省略時の値は、引数に times = 2 のように書いてください。
-// 必須の引数と戻り値には型注釈を付けてください。
-// total が0以下なら Error にします。
+// 問17 進み具合をパーセントで表示する
+// 関数を2つ、function で書く。どちらも export し、必須の引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// completionText(done: number, total = 100, cap = true): string
-// percentage の整数に % を付けます。cap が true なら表示は0〜100に収めます。
-// total のエラーは呼び出し元に伝えます。
-// 例 completionText(4,3) → "100%"
-// 関数は function で宣言し、上で指定された引数の書き方を守ります。
+// 1. percentage
+//   引数: part（number）※ 全体のうちの量
+//   引数: total（number）※ 全体の量。省略すると 100
+//   戻り値: number
+//     total が 0 以下 → Error を投げる（メッセージは自由）
+//     それ以外 → part が total の何パーセントかを整数に四捨五入した値
+//   条件: 省略時の値は total = 100 のように引数に書き、型注釈は付けない
+//   例: percentage(25, 200) → 13
+//
+// 2. completionText
+//   引数: done（number）※ 完了した量
+//   引数: total（number）※ 全体の量。省略すると 100
+//   引数: cap（boolean）※ 0〜100 に収めるか。省略すると true
+//   戻り値: string
+//     cap が true → 0〜100 に収めた整数に "%" を付けた文字列
+//     cap が false → 元の整数に "%" を付けた文字列
+//   条件:
+//     - percentage で整数を求め、エラーはそのまま呼び出し元に伝える
+//     - 省略時の値は引数に書く
+//   例: completionText(4, 3) → "100%"
+//   例: completionText(110, undefined, false) → "110%"
 //
 // 復習 問3、問7、問16、05章Q01問12、05章Q02問13、05章Q03問19
 
