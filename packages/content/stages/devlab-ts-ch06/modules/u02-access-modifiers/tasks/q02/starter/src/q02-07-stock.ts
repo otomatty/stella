@@ -1,10 +1,33 @@
-// 問7 Stock。在庫 { [item: string]: number } は private（初期値 {}）。
-// add(item, n) で増やす（何も返さない）。count(item) で数を返す（なければ 0）
-//     例: add("りんご", 3) の後の count("りんご") → 3
-// フィールド、コンストラクタの引数、メソッドの引数と戻り値には型注釈を付けてください。
-// 非公開のフィールドには TypeScript の private を使ってください。
-// take(item: string, n: number): boolean は在庫が足りる場合だけ n 個減らして true、
-//   足りなければ false を返します。個数は正の整数です。
+// 問7 品ごとの在庫を管理し、足りるときだけ取り出す
+// クラスを1つ書く。export し、フィールド・引数・戻り値に型注釈を付ける。
+//
+// クラス Stock
+//   フィールド: private 在庫（{ [item: string]: number }）※ 始めは {}。名前は自由
+//
+// メソッド add
+//   引数: item（string）※ 品名
+//   引数: n（number）※ 足す個数。正の整数
+//   戻り値: void
+//     item の在庫を n 個増やす
+//
+// メソッド count
+//   引数: item（string）※ 品名
+//   戻り値: number
+//     item の在庫数。なければ 0
+//
+// メソッド take
+//   引数: item（string）※ 品名
+//   引数: n（number）※ 取り出す個数。正の整数
+//   戻り値: boolean
+//     在庫が n 個以上 → n 個減らして true
+//     足りない → 在庫を変えず false
+//   例:
+//     const s = new Stock();
+//     s.add("茶", 2);
+//     s.take("茶", 3) → false
+//     s.count("茶") → 2
+//     s.take("茶", 2) → true
+//     s.count("茶") → 0
 //
 // 復習 問3、問5、04章Q01問3、06章Q01問8
 
