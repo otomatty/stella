@@ -1,8 +1,26 @@
-// 問2 Shape の area() は 0。Shape を継承した Square(size) の area() は size × size
-//     例: new Square(3).area() → 9
-// フィールド、コンストラクタの引数、メソッドの引数と戻り値には型注釈を付けてください。
-// クラスの継承には extends を使ってください。
-// 子クラスの constructor では、最初に super(…) で親の constructor を呼んでください。
-// ここに Shape と Square を書く
+// 問2 図形クラスを継承し、正方形の面積を求める
+// クラスを2つ書く。どちらも export し、フィールド・引数・戻り値に型注釈を付ける。
+// 親のメソッドを上書きするときは override を付ける。
+//
+// 1. クラス Shape
+//   コンストラクタの引数: なし
+//
+// メソッド area
+//   引数: なし
+//   戻り値: number
+//     0
+//   例: new Shape().area() → 0
+//
+// 2. クラス Square extends Shape
+//   コンストラクタの引数: size（number）※ 一辺の長さ。フィールド size に入れる。0 や小数もある
+//   条件: constructor の最初に super() を呼ぶ
+//
+// 上書きするメソッド area
+//   引数: なし
+//   戻り値: number
+//     size × size
+//   例: new Square(1.5).area() → 2.25
 //
 // 復習 問1、06章Q01問2、06章Q03問2
+
+// ここから下に書く

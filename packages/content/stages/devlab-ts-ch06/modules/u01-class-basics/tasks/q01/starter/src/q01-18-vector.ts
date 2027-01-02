@@ -1,9 +1,33 @@
-// 問18 Vector(x, y)。plus(other) で足した新しい Vector を返す。length() で長さ（Math.hypot）を返す
-//     例: new Vector(1, 2).plus(new Vector(2, 2)).length() → 5
-// フィールド、コンストラクタの引数、メソッドの引数と戻り値には型注釈を付けてください。
-// フィールドは宣言し、値は宣言時か constructor の中で設定してください。
-// path(...moves: Vector[]): Vector[] は自分を出発点に各移動を順に plus で加え、
-//   移動直後の位置を毎回別の Vector として並べます。出発点と移動量は変更しません。
+// 問18 移動量を足し、移動のたびに位置を記録する
+// クラスを1つ書く。export し、フィールド・引数・戻り値に型注釈を付ける。
+//
+// クラス Vector
+//   コンストラクタの引数: x（number）※ フィールド x に入れる
+//   コンストラクタの引数: y（number）※ フィールド y に入れる
+//
+// メソッド plus
+//   引数: other（Vector）
+//   戻り値: Vector
+//     x 同士と y 同士をそれぞれ足した新しい Vector
+//
+// メソッド length
+//   引数: なし
+//   戻り値: number
+//     ベクトルの長さ
+//   条件: Math.hypot を使う
+//   例: new Vector(1, 2).plus(new Vector(2, 2)).length() → 5
+//
+// メソッド path
+//   引数: ...moves（Vector[]）※ 移動量。個数は自由
+//   戻り値: Vector[]
+//     各移動の直後の位置を、毎回別の Vector として並べた配列。移動がなければ []
+//   条件:
+//     - 自分を出発点にし、moves を前から順に plus で足す
+//     - 出発点と移動量は変えない
+//   例:
+//     const v = new Vector(1, 0);
+//     const road = v.path(new Vector(2, 0), new Vector(0, 4));
+//     road.map((p) => p.length()) → [3, 5]
 //
 // 復習 問1、問16、問17、04章Q03問6、05章Q05問18
 

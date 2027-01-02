@@ -1,9 +1,18 @@
-// 問8 interface Animal（name: string）と、それを継承した interface Dog（breed: string を足す）、
-// 関数 dogLabel(dog: Dog) を書く。"ポチ（柴）"
-//     例: dogLabel({ name: "ポチ", breed: "柴" }) → "ポチ（柴）"
-// 型は interface で宣言してください。
-// インターフェースの継承には extends を使ってください。
-// 引数と戻り値には型注釈を付けてください。
-// ここに Animal、Dog、dogLabel を書く
+// 問8 犬の名前と犬種を表示用の文字列にする
+// インターフェースを2つ、関数を1つ書く。すべて export し、引数と戻り値に型注釈を付ける。
+//
+// 1. インターフェース Animal
+//   プロパティ: name（string）
+//
+// 2. インターフェース Dog extends Animal
+//   プロパティ: breed（string）※ 犬種
+//
+// 3. dogLabel
+//   引数: dog（Dog）
+//   戻り値: string
+//     "ポチ（柴）" の形。かっこの中は犬種
+//   例: dogLabel({ name: "ポチ", breed: "柴" }) → "ポチ（柴）"
 //
 // 復習 問4、問7、06章Q01問5
+
+// ここから下に書く

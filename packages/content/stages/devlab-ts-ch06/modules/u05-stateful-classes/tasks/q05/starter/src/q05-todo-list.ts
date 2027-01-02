@@ -1,34 +1,118 @@
 // 問題
-// ToDo を管理するクラス TodoList を書いてください。型 Todo と Filter は定義済みです。
-// ToDo の配列は private にし、外からは下のメソッドでしか変えられないようにする。
+// クラスを3つ、インターフェースを1つ、関数を1つ書く。Counter 以外は export し、型注釈を付ける。
+// Todo 型と Filter 型は定義済み。
+// 親のメソッドを上書きするときは override を付ける。
 //
-// - add(title): ToDo を足して、足した ToDo を返す。id は 1, 2, 3… と順に振る。done は false。
-//   前後の空白を取り除いた title が空なら "タイトルを入力してください" の Error を投げる
-// - complete(id): その ToDo を完了（done を true）にする。何も返さない。
-//   見つからなければ "ToDo がありません: <id>" の Error を投げる
-// - remove(id): その ToDo を消す。何も返さない。見つからなければ complete と同じ Error を投げる
-// - list(filter = "all"): ToDo の配列を返す。"active" は未完了だけ、"done" は完了だけ。
-//   返すのはコピー（配列も、中の ToDo も）にして、受け取った側が書き換えても中身が変わらないようにする
-// - count(): { all, active, done } の件数を返す
+// 1. クラス Counter
+//   コンストラクタの引数: start（number）※ 始めの値。省略すると 0
+//   フィールド: count（number）※ 今の値。始めは start
+//   条件:
+//     - export は不要。q01 で書いた Counter をもう一度書く
+//     - start も別のフィールドに残す（名前は自由）
+//     - 省略時の値は start = 0 のように引数に書き、型注釈は付けない
 //
-// このファイルに書くクラス（export は不要）
-// Counter には今の値を表す数値のフィールド count を持たせる。
-// - コンストラクタ: 始めの値 start を受け取る。省略したら 0。
-// - increment(): 1 増やして、増やした後の値を返す。
-// - decrement(): 1 減らして、減らした後の値を返す。ただし 0 より小さくはしない。
-// - reset(): 始めの値に戻す。何も返さない（始めの値を覚えておくフィールドが要る）。
-// フィールド、コンストラクタの引数、メソッドの引数と戻り値には型注釈を付ける。
-// TodoList は Counter を private なフィールドに持ち、increment() の戻り値を id にする。
-// q01 で書いた Counter をこのファイルでもう一度書いてください。
-// add の戻り値もコピーにしてください。
-// interface TodoReader { list(filter?: Filter): Todo[] } を export し、
-// TodoList は implements TodoReader とします。さらに TodoList を継承する LoggedList を export します。
-// complete を上書きして親の処理を呼び、新しく完了したときだけ id を記録します。
-// history(): number[] は完了順のコピーです。重ねて完了したときと例外時は記録せず、削除しても履歴は残します。
+// メソッド increment
+//   引数: なし
+//   戻り値: number
+//     count を1増やし、増やした後の値を返す
 //
-// 追加する関数も同じファイルから export します。
-// pendingTitles(reader: TodoReader, accept: (s: string) => boolean): string[]
-// 利用するクラスに依存せず、list("active") の結果から条件に合うタイトルを登録順に並べます。
+// メソッド decrement
+//   引数: なし
+//   戻り値: number
+//     count を1減らし、減らした後の値を返す。0より小さくしない
+//
+// メソッド reset
+//   引数: なし
+//   戻り値: void
+//     count を start に戻す
+//
+// 2. インターフェース TodoReader
+//   メソッド: list(filter?: Filter): Todo[]
+//
+// 3. クラス TodoList implements TodoReader
+//   フィールド: private ToDo の配列（Todo[]）※ 始めは []。名前は自由
+//   フィールド: private 番号を作る Counter（Counter）※ 名前は自由
+//
+// メソッド add
+//   引数: title（string）
+//   戻り値: Todo
+//     足した ToDo のコピー
+//   条件:
+//     - id は Counter の increment() の戻り値（1, 2, 3…）。remove した後も同じ番号を使わない
+//     - title は前後の空白を除いて入れ、done は false にする
+//     - 空白を除いた title が空なら、"タイトルを入力してください" の Error を投げる
+//   例:
+//     new TodoList().add(" 買い物 ") → { id: 1, title: "買い物", done: false }
+//     new TodoList().add("  ") → Error "タイトルを入力してください" を投げる
+//
+// メソッド complete
+//   引数: id（number）
+//   戻り値: void
+//     id が一致する ToDo の done を true にする
+//   条件: 見つからなければ、"ToDo がありません: 99" の形の Error を投げる（99 は引数の id）
+//   例: new TodoList().complete(99) → Error "ToDo がありません: 99" を投げる
+//
+// メソッド remove
+//   引数: id（number）
+//   戻り値: void
+//     id が一致する ToDo を消す
+//   条件: 見つからなければ、complete と同じ Error を投げる
+//
+// メソッド list
+//   引数: filter（Filter）※ 省略すると "all"
+//   戻り値: Todo[]
+//     filter が "all" → すべての ToDo
+//     filter が "active" → 未完了の ToDo だけ
+//     filter が "done" → 完了した ToDo だけ
+//   条件: 配列も中の ToDo もコピーして返す。受け取った側が書き換えても、中身は変わらない
+//
+// メソッド count
+//   引数: なし
+//   戻り値: { all: number; active: number; done: number }
+//     all → すべての件数
+//     active → 未完了の件数
+//     done → 完了した件数
+//   例:
+//     const todos = new TodoList();
+//     todos.add("買い物");
+//     todos.add("掃除");
+//     todos.complete(2);
+//     todos.list("done") → [{ id: 2, title: "掃除", done: true }]
+//     todos.remove(1);
+//     todos.count() → { all: 1, active: 0, done: 1 }
+//
+// 4. クラス LoggedList extends TodoList
+//   条件: 完了した id を private のフィールドに記録する（名前は自由）
+//
+// 上書きするメソッド complete
+//   引数: id（number）
+//   戻り値: void
+//     親の complete を呼び、新しく完了したときだけ id を記録する
+//   条件: すでに完了している ToDo のときと、Error のときは記録しない
+//
+// メソッド history
+//   引数: なし
+//   戻り値: number[]
+//     記録した id のコピー。完了した順
+//   条件: remove で ToDo を消しても、記録は残す
+//   例:
+//     const log = new LoggedList();
+//     log.add("買い物");
+//     log.complete(1);
+//     log.complete(1);
+//     log.history() → [1]
+//
+// 5. pendingTitles
+//   引数: reader（TodoReader）
+//   引数: accept（(s: string) => boolean）※ タイトルを受け取り、残すなら true を返す
+//   戻り値: string[]
+//     未完了で accept が true を返した ToDo のタイトル。登録順
+//   条件: reader.list("active") の結果だけを使う
+//   例:
+//     const log = new LoggedList();
+//     log.add("買い物");
+//     log.add("掃除");
+//     pendingTitles(log, (s) => s !== "掃除") → ["買い物"]
 //
 // 復習 問15、問16、問19、06章Q01問4、06章Q02問15、06章Q03問18、06章Q04問7
 

@@ -1136,3 +1136,258 @@ describe("箇条書きと空白のない比較", () => {
     );
   });
 });
+
+describe("クラスとインターフェースの問題文", () => {
+  it("Score のフィールド・メソッド・例を節に分け、戻り値の表を保つ", () => {
+    expect(
+      problemCommentMarkdown([
+        "クラス Score",
+        "  フィールド: points（number）※ 今の点数。始めは 0",
+        "メソッド add",
+        "  引数: n（number）※ 足す点数。負の数もある",
+        "  戻り値: void",
+        "    points に n を足す",
+        "  例:",
+        "    const s = new Score();",
+        "    s.add(10);",
+        "メソッド undo",
+        "  引数: なし",
+        "  戻り値: boolean",
+        "    戻せる add がある → points を直前の add の前の値に戻して true",
+        "    戻せる add がない → 何もせず false",
+      ]),
+    ).toBe(
+      [
+        "## クラス `Score`",
+        "**フィールド**",
+        "- `points: number`: 今の点数。始めは 0",
+        "### メソッド `add`",
+        markdown("```ts", "add(n: number): void", "```"),
+        "- `n`: 足す点数。負の数もある",
+        "**戻り値**",
+        "`points` に `n` を足す",
+        "**例**",
+        markdown("```ts", "const s = new Score();", "s.add(10);", "```"),
+        "### メソッド `undo`",
+        markdown("```ts", "undo(): boolean", "```"),
+        markdown(
+          "| 場合 | 返す値 |",
+          "| --- | --- |",
+          "| 戻せる `add` がある | `points` を直前の `add` の前の値に戻して `true` |",
+          "| 戻せる `add` がない | 何もせず `false` |",
+        ),
+      ].join("\n\n"),
+    );
+  });
+
+  it("多角形の継承・実装と上書きを表示し、コンストラクタの引数を区別する", () => {
+    const result = problemCommentMarkdown([
+      "1. クラス Polygon implements Described",
+      "  コンストラクタの引数: sides（number）※ 辺の数",
+      "2. クラス Triangle extends Polygon",
+      "  コンストラクタの引数: なし",
+      "  例:",
+      "    new Triangle()",
+      "3. クラス NamedPolygon extends Polygon implements Described, Named",
+      "  コンストラクタの引数: Polygon と同じ",
+      "上書きするメソッド describe",
+      "  戻り値: string",
+      '  例: new NamedPolygon(5).describe() → "家（5角形）"',
+    ]);
+    expect(result).toContain("## 1. クラス `Polygon implements Described`");
+    expect(result).toContain("new Polygon(sides: number)\n```\n\n- `sides`: 辺の数");
+    expect(result).toContain(
+      "## 2. クラス `Triangle extends Polygon`\n\n```ts\nnew Triangle()\n```",
+    );
+    expect(result).toContain("**例**\n\n```ts\nnew Triangle()\n```");
+    expect(result).toContain(
+      "## 3. クラス `NamedPolygon extends Polygon implements Described, Named`\n\n" +
+        "**コンストラクタの引数**　`Polygon` と同じ\n\n### 上書きするメソッド `describe`",
+    );
+    expect(result).toContain('new NamedPolygon(5).describe()\n→ "家（5角形）"');
+  });
+
+  it("インターフェースを一つの宣言にまとめ、各メンバーの説明を続ける", () => {
+    expect(
+      problemCommentMarkdown([
+        "インターフェース Figure extends Described",
+        "  プロパティ: readonly name（string）※ 図形の名前",
+        "  メソッド: describe(): string",
+        "  メソッド: area(): number ※ name を持つ図形の面積",
+        "  条件: area と describe を定義する。private と protected と static、constructor と abstract と override は不要",
+      ]),
+    ).toBe(
+      [
+        "## インターフェース `Figure extends Described`",
+        markdown(
+          "```ts",
+          "interface Figure extends Described {",
+          "  readonly name: string;",
+          "  describe(): string;",
+          "  area(): number;",
+          "}",
+          "```",
+        ),
+        "- `name`: 図形の名前\n- `area`: `name` を持つ図形の面積",
+        "**条件**",
+        "- `area` と `describe` を定義する。private と protected と static、constructor と abstract と override は不要",
+      ].join("\n\n"),
+    );
+  });
+
+  it("Temperature の getter・setter・static を宣言に反映する", () => {
+    const result = problemCommentMarkdown([
+      "static を付けたフィールドは Temperature.created のように使う。",
+      "1. クラス Temperature",
+      "  コンストラクタの引数: celsius（number）※ private readonly のフィールドに入れる",
+      "  フィールド: static created（number）※ これまでに作った Temperature の数",
+      "  条件: constructor で created を1増やす",
+      "static メソッド fromFahrenheit",
+      "  引数: value（number）※ 華氏",
+      "  戻り値: Temperature",
+      "getter fahrenheit",
+      "  戻り値: number",
+      "setter fahrenheit",
+      "  引数: value（number）※ 華氏",
+      "  例:",
+      "    const t = new Temperature(100);",
+      "    t.fahrenheit = 32;",
+      "    t.celsius → 0",
+    ]);
+    expect(result).toContain("`static` を付けたフィールドは `Temperature.created` のように使う。");
+    expect(result).toContain("- `celsius`: `private` `readonly` のフィールドに入れる");
+    expect(result).toContain("- `constructor` で `created` を1増やす");
+    expect(result).toContain("- `static created: number`: これまでに作った `Temperature` の数");
+    expect(result).toContain(
+      "### static メソッド `fromFahrenheit`\n\n```ts\nstatic fromFahrenheit(value: number): Temperature\n```",
+    );
+    expect(result).toContain("### getter `fahrenheit`\n\n```ts\nget fahrenheit(): number\n```");
+    expect(result).toContain(
+      "### setter `fahrenheit`\n\n```ts\nset fahrenheit(value: number)\n```",
+    );
+    expect(result).toContain(
+      markdown(
+        "```ts",
+        "const t = new Temperature(100);",
+        "t.fahrenheit = 32;",
+        "t.celsius → 0",
+        "```",
+      ),
+    );
+  });
+
+  it.each([
+    "クラス Temperature",
+    "クラス Temperature extends Measurement",
+    "クラス Temperature<Unit> extends Measurement<Unit>",
+  ])("長い static メソッドの例にクラス名を付ける (%s)", (heading) => {
+    const result = problemCommentMarkdown([
+      heading,
+      "  コンストラクタの引数: celsius（number）",
+      "static メソッド fromFahrenheit",
+      "  引数: value（number）",
+      "  戻り値: Temperature",
+      "  例:",
+      "    value: 32",
+      "    結果: new Temperature(0)",
+    ]);
+    expect(result.split("**例**")[1]).toBe(
+      markdown("", "", "```ts", "Temperature.fromFahrenheit(32)", "→ new Temperature(0)", "```"),
+    );
+  });
+
+  it.each([
+    ["メソッド setValue", ["  引数: value（number）"], ["value: 32"]],
+    ["上書きするメソッド setValue", ["  引数: value（number）"], ["value: 32"]],
+    ["abstract メソッド setValue", ["  引数: value（number）"], ["value: 32"]],
+    ["getter celsius", ["  戻り値: number"], []],
+    ["setter fahrenheit", ["  引数: value（number）"], ["value: 32"]],
+  ])("%s の長い例は呼び出しに変換せず、行を保つ", (heading, labels, inputs) => {
+    const rows = [...inputs, "結果: 0"];
+    const result = problemCommentMarkdown([
+      "抽象クラス Temperature",
+      "  コンストラクタの引数: celsius（number）",
+      heading,
+      ...labels,
+      "  例:",
+      ...rows.map((line) => "    " + line),
+    ]);
+    expect(result.split("**例**")[1]).toBe(markdown("", "", "```ts", ...rows, "```"));
+  });
+
+  it("所属するクラスがない static メソッドの例は行を保つ", () => {
+    const result = problemCommentMarkdown([
+      "クラス Temperature",
+      "  コンストラクタの引数: celsius（number）",
+      "readTemperature",
+      "  戻り値: number",
+      "static メソッド fromFahrenheit",
+      "  引数: value（number）",
+      "  戻り値: Temperature",
+      "  例:",
+      "    value: 32",
+      "    結果: new Temperature(0)",
+    ]);
+    expect(result.split("**例**")[1]).toBe(
+      markdown("", "", "```ts", "value: 32", "結果: new Temperature(0)", "```"),
+    );
+  });
+
+  it("長いコンストラクタ宣言を折り返し、自由なフィールド名と抽象メソッドを表示する", () => {
+    const result = problemCommentMarkdown([
+      "抽象クラス Tank",
+      "  コンストラクタの引数: capacity（number）※ 容量",
+      "  コンストラクタの引数: items（ReadonlyArray<InventoryItemWithAnInitialQuantity>）",
+      "  フィールド: private 量（number）※ 始めは 0。名前は自由",
+      "  フィールド: private 在庫 の記録（{ [item: string]: number }）※ 始めは {}。名前は自由",
+      "  フィールド: protected readonly initialCapacity（number）",
+      "  補足: protected の abstract メソッドには子クラスで override を付ける",
+      "abstract メソッド title",
+      "  戻り値: string",
+    ]);
+    expect(result).toContain(
+      markdown(
+        "new Tank(",
+        "  capacity: number,",
+        "  items: ReadonlyArray<InventoryItemWithAnInitialQuantity>",
+        ")",
+      ),
+    );
+    expect(result).toContain(
+      markdown(
+        "- private 量（`number`）: 始めは 0。名前は自由",
+        "- private 在庫 の記録（`{ [item: string]: number }`）: 始めは `{}`。名前は自由",
+        "- `protected readonly initialCapacity: number`",
+      ),
+    );
+    expect(result).toContain(
+      "### abstract メソッド `title`\n\n```ts\nabstract title(): string\n```",
+    );
+    expect(result).toContain(
+      "- `protected` の `abstract` メソッドには子クラスで `override` を付ける",
+    );
+  });
+
+  it("中身のない行を見出しにせず、普通の英単語を残す", () => {
+    const result = problemCommentMarkdown([
+      "クラス Example",
+      "  使い方を説明する文",
+      "1. インターフェース draft",
+      "メソッド preview",
+      "  条件: 先に読む",
+      "クラス Score",
+      "  フィールド: points（number）",
+      "メソッド add",
+      "  引数: n（number）",
+      "  条件: score と example と draft はそのまま。Score の points に n を add する",
+      "getter missing",
+      "復習 問8",
+    ]);
+    expect(result.match(/^#{2,3} .+$/gm)).toEqual(["## クラス `Score`", "### メソッド `add`"]);
+    expect(result).toContain(
+      "score と example と draft はそのまま。`Score` の `points` に `n` を `add` する",
+    );
+    expect(result).toContain("getter missing");
+    expect(result).not.toContain("new Score(");
+  });
+});

@@ -1,13 +1,38 @@
-// 問20 動物 Animal(name) の name を protected にし、それを継承した PetDog の speak() で "ポチ: ワン"
-// を返す。protected は、そのクラスと継承したクラスの中からだけ使える
-//     例: new PetDog("ポチ").speak() → "ポチ: ワン"
-// フィールド、コンストラクタの引数、メソッドの引数と戻り値には型注釈を付けてください。
-// 作った後に値を変えないフィールドには readonly を付けてください。
-// ここに Animal と PetDog を書く
-// Animal と PetDog の両方を export します。name は protected readonly です。
-// PetDog の respond(allow: (caller: string) => boolean,
-// ...callers: string[]): string[] は呼び手の前後の空白を除き、空欄を除いて順に判定します。
-// 許可した呼び手ごとに「呼び手 → ポチ: ワン」の形で speak() の結果を使い、今回の応答を並べて返します。
-// 全応答は private の配列に残します。history(): string[] はそのコピーです。
+// 問20 動物クラスを継承して犬の応答を作り、履歴に残す
+// protected は、そのクラスと継承したクラスの中からだけ使える。
+// クラスを2つ書く。どちらも export し、フィールド・引数・戻り値に型注釈を付ける。
+//
+// 1. クラス Animal
+//   コンストラクタの引数: name（string）※ protected readonly のフィールド name に入れる
+//
+// 2. クラス PetDog extends Animal
+//   コンストラクタの引数: Animal と同じ
+//   フィールド: private 応答の履歴（string[]）※ 始めは []。名前は自由
+//
+// メソッド speak
+//   引数: なし
+//   戻り値: string
+//     Animal の name を使った "ポチ: ワン" の形
+//   例: new PetDog("ポチ").speak() → "ポチ: ワン"
+//
+// メソッド respond
+//   引数: allow（(caller: string) => boolean）※ 呼び手の名前を受け取り、応答するなら true を返す
+//   引数: ...callers（string[]）※ 呼び手の名前。個数は自由
+//   戻り値: string[]
+//     今回の応答を引数の順に並べた新しい配列。書き換えても履歴は変わらない
+//   条件:
+//     - 名前の前後の空白を除き、空欄を飛ばして順に allow に渡す
+//     - 許可された名前と speak() の結果を、例のように両側に空白を入れた右矢印でつなぐ
+//     - 応答を履歴の末尾に足す。同じ名前への応答も毎回残す
+//
+// メソッド history
+//   引数: なし
+//   戻り値: string[]
+//     これまでの応答を順に並べた配列のコピー。書き換えても履歴は変わらない
+//   例:
+//     const d = new PetDog("ポチ");
+//     d.respond((s) => s !== "海", " 山 ", "", "海") → ["山 → ポチ: ワン"]
+//     d.respond(() => true, "山") → ["山 → ポチ: ワン"]
+//     d.history() → ["山 → ポチ: ワン", "山 → ポチ: ワン"]
 //
 // 復習 問13、問15、問18、05章Q05問18、05章Q07問4、06章Q01問20

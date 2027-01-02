@@ -1,6 +1,16 @@
-// 問1 interface Named（name: string）と、それを実装する class Cat(name) を書く。
-// Cat の meow() は "ミケ: ニャー" を返す
-//     例: new Cat("ミケ").meow() → "ミケ: ニャー"
-// 型は interface で宣言し、クラスには implements Named を付けてください。
-// 引数と戻り値には型注釈を付けてください。
-// ここに Named と Cat を書く
+// 問1 名前を持ち、鳴き声を返す猫を作る
+// インターフェースを1つ、クラスを1つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+//
+// 1. インターフェース Named
+//   プロパティ: name（string）
+//
+// 2. クラス Cat implements Named
+//   コンストラクタの引数: name（string）※ フィールド name に入れる
+//
+// メソッド meow
+//   引数: なし
+//   戻り値: string
+//     名前に ": ニャー" をつないだ文字列
+//   例: new Cat("ミケ").meow() → "ミケ: ニャー"
+
+// ここから下に書く

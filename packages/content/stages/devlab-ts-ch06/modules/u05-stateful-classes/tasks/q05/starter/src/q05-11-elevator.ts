@@ -1,12 +1,43 @@
-// 問11 Elevator(floors)。最初は1階。
-// goTo(floor) で移動する（1〜floors の外なら "その階はありません" の Error。何も返さない）。
-// current() で今の階、history() で止まった階の配列（最初の1階を含む）を返す
-//     例: new Elevator(5) で goTo(3) → history() は [1, 3]
-// クラスが持つデータは private にし、外からはメソッドで読み書きできるようにしてください。
-// フィールド、コンストラクタの引数、メソッドの引数と戻り値には型注釈を付けてください。
-// 中の配列のコピーを返してください。
-// visit(stops: readonly number[], reject: (n: number) => void): number は各階を goTo で訪ね、
-//   存在しない階だけ reject に渡して続け、最後の階を返します。history はコピーにします。
+// 問11 エレベーターを動かし、止まった階を記録する
+// クラスを1つ書く。export し、フィールド・引数・戻り値に型注釈を付ける。
+//
+// クラス Elevator
+//   コンストラクタの引数: floors（number）※ 最上階。private のフィールドに入れる（名前は自由）
+//   条件: 止まった階は private のフィールドに持つ（名前は自由）。最初は1階
+//
+// メソッド goTo
+//   引数: floor（number）※ 移動する階
+//   戻り値: void
+//     1〜floors の範囲内 → floor に移動し、止まった階として記録する
+//     1〜floors の範囲外 → "その階はありません" の Error を投げる
+//
+// メソッド current
+//   引数: なし
+//   戻り値: number
+//     今いる階
+//   例:
+//     const e = new Elevator(5);
+//     e.goTo(3);
+//     e.current() → 3
+//
+// メソッド history
+//   引数: なし
+//   戻り値: number[]
+//     止まった階を順に並べた配列のコピー。最初の1階も含める
+//
+// メソッド visit
+//   引数: stops（readonly number[]）※ 訪ねる階の並び
+//   引数: reject（(n: number) => void）※ 存在しない階を受け取る関数
+//   戻り値: number
+//     訪ね終わった時点でいる階。stops が空なら今いる階
+//   条件: 各階を順に goTo で訪ねる。存在しない階は reject に渡して続ける
+//   例:
+//     const e = new Elevator(4);
+//     const rejected: number[] = [];
+//     const reject = (n: number): void => { rejected.push(n); };
+//     e.visit([0, 4, 2], reject) → 2
+//     rejected → [0]
+//     e.history() → [1, 4, 2]
 //
 // 復習 問3、問4、問9、06章Q02問17、06章Q04問17
 
