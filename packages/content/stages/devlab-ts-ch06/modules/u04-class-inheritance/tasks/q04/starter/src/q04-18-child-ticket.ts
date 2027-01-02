@@ -24,12 +24,11 @@
 //
 // 4. ticketTotal
 //   引数: tickets（readonly AdmissionTicket[]）
-//   引数: discounts（readonly Discount[]）※ 割引がなければ券の価格をそのまま使う
+//   引数: discounts（readonly Discount[]）※ 割引がなければ券の価格をそのまま使う。割引後の価格が0より小さくなるものは渡されない
 //   戻り値: number
 //     割引後の各券の価格の合計。券がなければ 0
 //   条件:
 //     - 各券の finalPrice() を出発点に、割引を左から順に適用する
-//     - 割引後の各券の価格は0以上にする
 //     - Discount と同じ形のオブジェクトリテラルも使える
 //   例:
 //     ticketTotal([new AdmissionTicket(21), new ChildTicket(21)],

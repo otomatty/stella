@@ -5,12 +5,13 @@
 //   メソッド: format(n: number): string
 //
 // 2. クラス YenFormatter implements PriceFormatter
-//   例: new YenFormatter().format(1200) → "1,200円"
+//   条件: 引数なしで new できる
 //
 // メソッド format
 //   引数: n（number）
 //   戻り値: string
 //     桁区切りのカンマを入れ、末尾に「円」を付けた文字列
+//   例: new YenFormatter().format(1200) → "1,200円"
 //
 // 3. priceTotal
 //   引数: prices（readonly number[]）

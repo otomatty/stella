@@ -5,12 +5,13 @@
 //   メソッド: greet(name: string): string
 //
 // 2. クラス JapaneseGreeting implements Greeting
-//   例: new JapaneseGreeting().greet("山田") → "こんにちは、山田さん"
+//   条件: 引数なしで new できる
 //
 // メソッド greet
 //   引数: name（string）
 //   戻り値: string
 //     "こんにちは、山田さん" の形。山田の部分は name
+//   例: new JapaneseGreeting().greet("山田") → "こんにちは、山田さん"
 //
 // 復習 問1、問2、06章Q01問5
 

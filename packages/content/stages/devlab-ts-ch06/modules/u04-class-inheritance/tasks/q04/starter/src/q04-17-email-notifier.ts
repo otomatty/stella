@@ -2,12 +2,13 @@
 // クラスを2つ、関数を1つ書く。すべて export し、フィールド・引数・戻り値に型注釈を付ける。
 //
 // 1. クラス Notifier
-//   例: new Notifier().send("完了") → "通知: 完了"
+//   条件: 引数なしで new できる
 //
 // メソッド send
 //   引数: message（string）
 //   戻り値: string
 //     "通知: 完了" の形。コロンと半角スペースの後ろに message を入れる
+//   例: new Notifier().send("完了") → "通知: 完了"
 //
 // 2. クラス EmailNotifier extends Notifier
 //   コンストラクタの引数: address（string）※ メールアドレス

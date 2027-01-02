@@ -6,7 +6,9 @@
 //   コンストラクタの引数: initial（number）※ 始めの残高。省略すると 0
 //   フィールド: private 残高（number）※ 始めは initial。名前は自由
 //   フィールド: private readonly 入出金の履歴（string[]）※ 始めは []。名前は自由
-//   条件: initial が負なら Error を投げる（メッセージは自由）
+//   条件:
+//     - initial が負なら Error を投げる（メッセージは自由）
+//     - 省略時の値は initial = 0 のように引数に書き、型注釈は付けない
 //
 // メソッド deposit
 //   引数: amount（number）※ 入金額

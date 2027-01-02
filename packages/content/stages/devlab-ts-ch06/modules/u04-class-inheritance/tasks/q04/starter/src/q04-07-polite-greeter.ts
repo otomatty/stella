@@ -2,12 +2,13 @@
 // クラスを2つ書く。どちらも export し、フィールド・引数・戻り値に型注釈を付ける。
 //
 // 1. クラス Greeter
-//   例: new Greeter().greet("山田") → "こんにちは、山田さん"
+//   条件: 引数なしで new できる
 //
 // メソッド greet
 //   引数: name（string）
 //   戻り値: string
 //     "こんにちは、山田さん" の形。山田の部分は name
+//   例: new Greeter().greet("山田") → "こんにちは、山田さん"
 //
 // 2. クラス PoliteGreeter extends Greeter
 //   例: new PoliteGreeter().greet("山田") → "こんにちは、山田さん。よろしくお願いします"

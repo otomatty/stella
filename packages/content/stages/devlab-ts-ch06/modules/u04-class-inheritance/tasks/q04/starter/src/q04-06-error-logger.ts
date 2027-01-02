@@ -2,10 +2,7 @@
 // クラスを2つ書く。どちらも export し、フィールド・引数・戻り値に型注釈を付ける。
 //
 // 1. クラス Logger
-//   例:
-//     const logger = new Logger();
-//     logger.prefix() → "[LOG]"
-//     logger.format("起動") → "[LOG] 起動"
+//   条件: 引数なしで new できる
 //
 // メソッド prefix
 //   引数: なし
@@ -17,6 +14,10 @@
 //   戻り値: string
 //     印と message を半角スペース1つでつないだ文字列
 //   条件: 印は prefix() を呼んで求める
+//   例:
+//     const logger = new Logger();
+//     logger.prefix() → "[LOG]"
+//     logger.format("起動") → "[LOG] 起動"
 //
 // 2. クラス ErrorLogger extends Logger
 //   条件: prefix だけを上書きし、format は引き継ぐ

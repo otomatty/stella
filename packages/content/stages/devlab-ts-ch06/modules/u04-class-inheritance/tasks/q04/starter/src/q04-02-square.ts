@@ -2,12 +2,13 @@
 // クラスを2つ書く。どちらも export し、フィールド・引数・戻り値に型注釈を付ける。
 //
 // 1. クラス Shape
-//   例: new Shape().area() → 0
+//   条件: 引数なしで new できる
 //
 // メソッド area
 //   引数: なし
 //   戻り値: number
 //     0
+//   例: new Shape().area() → 0
 //
 // 2. クラス Square extends Shape
 //   コンストラクタの引数: size（number）※ 一辺の長さ。フィールド size に入れる。0 や小数もある

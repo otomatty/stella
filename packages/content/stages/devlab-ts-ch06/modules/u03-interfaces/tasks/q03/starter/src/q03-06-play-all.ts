@@ -5,20 +5,22 @@
 //   メソッド: play(): string
 //
 // 2. クラス Bell implements Instrument
-//   例: new Bell().play() → "チリン"
+//   条件: 引数なしで new できる
 //
 // メソッド play
 //   引数: なし
 //   戻り値: string
 //     "チリン"
+//   例: new Bell().play() → "チリン"
 //
 // 3. クラス Drum implements Instrument
-//   例: new Drum().play() → "ドン"
+//   条件: 引数なしで new できる
 //
 // メソッド play
 //   引数: なし
 //   戻り値: string
 //     "ドン"
+//   例: new Drum().play() → "ドン"
 //
 // 4. playAll
 //   引数: instruments（readonly Instrument[]）
