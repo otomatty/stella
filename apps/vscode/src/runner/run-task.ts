@@ -59,8 +59,10 @@ import { prepareSharedBun, type SharedToolsPaths } from "./shared-tools.js";
 import {
   bunFormatStep,
   bunPreparationStep,
+  checkFormat,
   type CiRunInput,
   formatSourceText,
+  lintTargets,
   type StepContext,
   type StepDefinition,
   TIMEOUTS,
@@ -442,6 +444,62 @@ export async function formatTaskText(
       ok: false,
       summary: `整形できませんでした: ${error instanceof Error ? error.message : String(error)}`,
     };
+  }
+}
+
+/** 確認で整形が必要と判定された編集対象を整える。ファイルは書き換えない。 */
+export async function formatRunTargets(
+  options: PrepareTaskOptions & Pick<RunTaskOptions, "problem">,
+): Promise<{ file: string; original: string; formatted: string }[]> {
+  const { manifest, signal } = options;
+  if (!manifest.checks.format || signal?.aborted) return [];
+  if (!buildPlan(manifest).some(({ id }) => id === "format")) return [];
+  const selected = resolveRunProblem(manifest, options.problem);
+  if (!selected.ok || selected.checkPath) return [];
+
+  try {
+    const ctx = await createStepContext(options, selected.problem);
+    const { root } = ctx;
+    if (selected.problem?.folder) {
+      const collected = await collectFiles(root, manifest, selected.problem);
+      ctx.submitFiles = collected.files.map(({ path }) => path);
+    } else if (!selected.problem) {
+      ctx.submitFiles = matchPatterns(await listFiles(root), manifest.submit.files).files;
+    }
+    const targets = lintTargets(ctx);
+    const fixed = new Set(protectedTaskFiles(manifest, targets).files);
+    const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+    const originals = new Map<string, string>();
+    for (const file of targets) {
+      if (signal?.aborted) return [];
+      if (fixed.has(file)) continue;
+      try {
+        const bytes = await readFileInRoot(root, file, LIMITS.fileBytes);
+        if (bytes.length <= LIMITS.fileBytes) originals.set(file, decoder.decode(bytes));
+      } catch {
+        // 読めないファイルは確認に任せる。
+      }
+    }
+    if (signal?.aborted || originals.size === 0) return [];
+    const outcome = await checkFormat(ctx, [...originals.keys()]);
+    const changes = [];
+    for (const file of outcome.files ?? []) {
+      if (signal?.aborted) return [];
+      const original = originals.get(file);
+      if (original === undefined) continue;
+      const result = await formatSourceText(ctx, file, original);
+      if (
+        result.ok &&
+        result.text !== original &&
+        (result.text.trim() !== "" || original.trim() === "") &&
+        (!original.startsWith("\uFEFF") || result.text.startsWith("\uFEFF"))
+      ) {
+        changes.push({ file, original, formatted: result.text });
+      }
+    }
+    return signal?.aborted ? [] : changes;
+  } catch {
+    return [];
   }
 }
 

@@ -5,7 +5,8 @@
 
 import path from "node:path";
 import * as vscode from "vscode";
-import { formatTaskText, loadTask } from "./runner/run-task.js";
+import { replaceFileInRoot } from "./runner/files.js";
+import { formatRunTargets, formatTaskText, loadTask, sameTaskRoot } from "./runner/run-task.js";
 import type { SharedToolsPaths } from "./runner/shared-tools.js";
 import { waitForTaskPreparation } from "./task-prepare.js";
 import { setTaskBusy, taskBusy } from "./task-run-events.js";
@@ -13,6 +14,60 @@ import { setTaskBusy, taskBusy } from "./task-run-events.js";
 const FORMAT_SOURCE = "STELLA (整形)";
 const FORMAT_ACTION = "STELLA: 確認と同じ道具で整形して直す";
 const FORMAT_COMMAND = "stella.formatWithChecker";
+
+export async function autoFormatBeforeCheck(
+  options: Parameters<typeof formatRunTargets>[0],
+  output: vscode.OutputChannel,
+): Promise<void> {
+  const { root, signal } = options;
+  const reloaded: Promise<void>[] = [];
+  for (const { file, original, formatted } of await formatRunTargets(options)) {
+    if (signal?.aborted) break;
+    const fullPath = path.join(root, ...file.split("/"));
+    const matches = ({ uri }: vscode.TextDocument) =>
+      uri.scheme === "file" && sameTaskRoot(uri.fsPath, fullPath);
+    const canWrite = () =>
+      !signal?.aborted &&
+      !vscode.workspace.textDocuments.some((doc) => matches(doc) && doc.isDirty);
+    if (!canWrite()) continue;
+    try {
+      if (!(await replaceFileInRoot(root, file, original, formatted, canWrite))) continue;
+      if (vscode.workspace.textDocuments.some(matches)) {
+        reloaded.push(waitForFormattedDocument(matches, formatted, signal));
+      }
+      output.appendLine(`自動で整形しました: ${file}`);
+    } catch {
+      // 書けなかったファイルは確認の整形手順で扱う。
+    }
+  }
+  await Promise.all(reloaded);
+}
+
+/** 読み直しで、確認が付けたばかりの指摘が消えないように待つ。 */
+function waitForFormattedDocument(
+  matches: (doc: vscode.TextDocument) => boolean,
+  formatted: string,
+  signal?: AbortSignal,
+): Promise<void> {
+  const expected = formatted.replace(/^\uFEFF/, "").replaceAll("\r\n", "\n");
+  const isReloaded = (doc: vscode.TextDocument) =>
+    matches(doc) && doc.getText().replaceAll("\r\n", "\n") === expected;
+
+  return new Promise<void>((resolve) => {
+    const finish = () => {
+      listener.dispose();
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", finish);
+      resolve();
+    };
+    const listener = vscode.workspace.onDidChangeTextDocument(({ document }) => {
+      if (isReloaded(document)) finish();
+    });
+    const timer = setTimeout(finish, 2_000);
+    signal?.addEventListener("abort", finish, { once: true });
+    if (signal?.aborted || vscode.workspace.textDocuments.some(isReloaded)) finish();
+  });
+}
 
 export async function fixTaskFormatting(input: {
   root: string;

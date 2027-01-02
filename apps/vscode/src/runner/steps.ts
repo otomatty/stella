@@ -390,7 +390,7 @@ function toolPaths(ctx: StepContext, files: readonly string[]): string[] {
 }
 
 /** 問題の指定があるときは、その問題のソースだけを lint・整形する。 */
-function lintTargets(ctx: StepContext): readonly string[] {
+export function lintTargets(ctx: StepContext): readonly string[] {
   return ctx.problem && !ctx.problem.folder ? [ctx.problem.source] : ctx.submitFiles;
 }
 
@@ -592,21 +592,41 @@ export const formatStep: StepDefinition = {
   id: "format",
   label: "整形 (Prettier)",
   async run(ctx) {
-    const targets = lintTargets(ctx);
-    const bin = await packageBin(ctx, "prettier", "prettier", "Prettier");
-    if (isOutcome(bin)) return bin;
-    if (targets.length === 0)
-      return { status: "skipped", summary: "整形の対象になるファイルがありません" };
-    const out = await ctx.exec({
-      file: ctx.node as string,
-      args: [bin.file, "--list-different", "--ignore-unknown", ...toolPaths(ctx, targets)],
-      cwd: ctx.root,
-      timeoutMs: TIMEOUTS.format,
-    });
-    const outcome = await withFormatFindings(ctx, formatOutcome(out, "Prettier", ctx.root));
+    const outcome = await withFormatFindings(ctx, await checkFormat(ctx));
     return outcome.lint ? redactStepOutcome(outcome, localPaths(ctx)) : outcome;
   },
 };
+
+/** 整形の道具で対象を調べ、整形が必要なファイルを返す。 */
+export async function checkFormat(
+  ctx: StepContext,
+  targets: readonly string[] = lintTargets(ctx),
+): Promise<StepOutcome> {
+  const toolchain2 = ctx.manifest.toolchain === 2;
+  const tool = toolchain2 ? "bun fmt" : "Prettier";
+  let file: string;
+  let args: string[];
+  if (toolchain2) {
+    const bun = await ctx.prepareBun?.();
+    if (!bun) return errorOutcome(BUN_PREPARATION_ERROR);
+    file = bun;
+    args = ["fmt", "--list-different", "--ignore-unknown", "--no-script"];
+  } else {
+    const bin = await packageBin(ctx, "prettier", "prettier", "Prettier");
+    if (isOutcome(bin)) return bin;
+    file = ctx.node as string;
+    args = [bin.file, "--list-different", "--ignore-unknown"];
+  }
+  if (targets.length === 0)
+    return { status: "skipped", summary: "整形の対象になるファイルがありません" };
+  const out = await ctx.exec({
+    file,
+    args: [...args, ...toolPaths(ctx, targets)],
+    cwd: ctx.root,
+    timeoutMs: TIMEOUTS.format,
+  });
+  return formatOutcome(out, tool, ctx.root);
+}
 
 const BUN_PREPARATION_ERROR =
   "整形の道具 (bun) を準備できませんでした。ネットワークの接続を確認してください";
@@ -625,24 +645,7 @@ export const bunFormatStep: StepDefinition = {
   id: "format",
   label: "整形 (bun fmt)",
   async run(ctx) {
-    const bun = await ctx.prepareBun?.();
-    if (!bun) return errorOutcome(BUN_PREPARATION_ERROR);
-    const targets = lintTargets(ctx);
-    if (targets.length === 0)
-      return { status: "skipped", summary: "整形の対象になるファイルがありません" };
-    const out = await ctx.exec({
-      file: bun,
-      args: [
-        "fmt",
-        "--list-different",
-        "--ignore-unknown",
-        "--no-script",
-        ...toolPaths(ctx, targets),
-      ],
-      cwd: ctx.root,
-      timeoutMs: TIMEOUTS.format,
-    });
-    const outcome = await withFormatFindings(ctx, formatOutcome(out, "bun fmt", ctx.root));
+    const outcome = await withFormatFindings(ctx, await checkFormat(ctx));
     return redactStepOutcome(outcome, localPaths(ctx));
   },
 };

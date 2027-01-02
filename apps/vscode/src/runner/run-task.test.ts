@@ -10,6 +10,7 @@ import { contentHash, verifyTaskSubmission } from "@stella/shared/tasks/submissi
 import { describe, expect, it, vi } from "vitest";
 import {
   findTaskRoot,
+  formatRunTargets,
   formatTaskText,
   importedEditableFiles,
   loadTask,
@@ -295,6 +296,151 @@ describe("formatTaskText", () => {
     } finally {
       await rm(root, { recursive: true, force: true });
     }
+  });
+});
+
+describe("formatRunTargets", () => {
+  const original = "export const f = 1  ;\r\n";
+  const formatted = "export const f = 1;\r\n";
+  const filter = "src/filter.js";
+  const other = "src/other.js";
+  const ignored = "src/ignored.js";
+  const clean = "src/clean.js";
+  const config = manifest({
+    problems: [
+      { id: "filter", title: "問題" },
+      { id: "other", title: "次の問題" },
+    ],
+    submit: { files: ["src/*.js"] },
+  });
+
+  async function withTask(
+    test: (options: Parameters<typeof formatRunTargets>[0]) => Promise<void>,
+    script = `if (process.argv.some((arg) => arg.startsWith("--stdin-filepath="))) {
+      const fs = require("node:fs");
+      const text = fs.readFileSync(0, "utf8");
+      fs.writeSync(1, text.replaceAll("  ;", ";"));
+    } else {
+      process.argv = process.argv.filter((arg) => arg !== "./src/ignored.js");
+      ${FAKE_PRETTIER}
+    }`,
+  ) {
+    const root = await makeTask({
+      [filter]: original,
+      [other]: original,
+      [ignored]: original,
+      [clean]: formatted,
+      ...fakePackage("prettier", "prettier", script),
+    });
+    try {
+      await test({ root, manifest: config, toolchain: { node: NODE, npm: null } });
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  }
+
+  it("整形の道具が対象とした未整形のファイルだけを返す", async () => {
+    await withTask(async (options) => {
+      expect(await formatRunTargets(options)).toEqual([
+        { file: filter, original, formatted },
+        { file: other, original, formatted },
+      ]);
+      expect(await readFile(path.join(options.root, filter), "utf8")).toBe(original);
+    });
+  });
+
+  it("整形を使わない課題では道具を起動しない", async () => {
+    await withTask(async (options) => {
+      const log = vi.fn();
+      expect(
+        await formatRunTargets({
+          ...options,
+          manifest: { ...config, checks: { lint: false, format: false } },
+          log,
+        }),
+      ).toEqual([]);
+      expect(log).not.toHaveBeenCalled();
+    });
+  });
+
+  it("保護された配布ファイルは整形しない", async () => {
+    await withTask(async (options) => {
+      expect(
+        await formatRunTargets({
+          ...options,
+          manifest: { ...config, protected: [filter] },
+        }),
+      ).toEqual([{ file: other, original, formatted }]);
+    });
+  });
+
+  it("問題を指定するとその問題のファイルだけを整形する", async () => {
+    await withTask(async (options) => {
+      expect(await formatRunTargets({ ...options, problem: "filter" })).toEqual([
+        { file: filter, original, formatted },
+      ]);
+    });
+  });
+
+  it("フォルダー単位の問題は提出 glob の外でも問題の中のファイルを整形する", async () => {
+    await withTask(async (options) => {
+      const file = "src/filter/lib/index.js";
+      await makeFile(options.root, file, original);
+      expect(
+        await formatRunTargets({
+          ...options,
+          problem: "filter",
+          manifest: { ...config, problems: [{ id: "filter", title: "問題", folder: true }] },
+        }),
+      ).toEqual([{ file, original, formatted }]);
+    });
+  });
+
+  it("UTF-8 で読めないファイルと BOM が消えるファイルは飛ばす", async () => {
+    await withTask(
+      async (options) => {
+        await writeFile(path.join(options.root, filter), Buffer.from([0xff, 0x3b]));
+        await makeFile(options.root, other, `\uFEFF${original}`);
+        expect(
+          await formatRunTargets({
+            ...options,
+            manifest: { ...config, submit: { files: [filter, other] } },
+          }),
+        ).toEqual([]);
+      },
+      `if (process.argv.some((arg) => arg.startsWith("--stdin-filepath="))) {
+      require("node:fs").writeSync(1, ${JSON.stringify(formatted)});
+    } else {
+      ${FAKE_PRETTIER}
+    }`,
+    );
+  });
+
+  it("構文の誤りがあるときは整形結果を返さない", async () => {
+    await withTask(async (options) => {
+      await makeFile(options.root, filter, "export const f = (((\n");
+      expect(await formatRunTargets({ ...options, problem: "filter" })).toEqual([]);
+    });
+  });
+
+  it("整形の道具が失敗したときは整形結果を返さない", async () => {
+    await withTask(async (options) => {
+      expect(await formatRunTargets(options)).toEqual([]);
+      expect(await formatRunTargets({ ...options, manifest: { ...config, toolchain: 2 } })).toEqual(
+        [],
+      );
+    }, "process.exit(2);");
+  });
+
+  it("整形の道具を実行中に中断すると整形結果を返さない", async () => {
+    await withTask(async (options) => {
+      const controller = new AbortController();
+      const log = vi.fn((text: string) => {
+        if (text.includes("format-started")) controller.abort();
+      });
+      expect(await formatRunTargets({ ...options, signal: controller.signal, log })).toEqual([]);
+      expect(controller.signal.aborted).toBe(true);
+    }, 'require("node:fs").writeSync(2, "format-started"); setTimeout(() => {}, 30_000);');
   });
 });
 

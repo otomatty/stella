@@ -13,6 +13,7 @@ import {
   listFiles,
   matchPatterns,
   readFileInRoot,
+  replaceFileInRoot,
   UnsafePathError,
   writeStateFile,
 } from "./files.js";
@@ -98,6 +99,43 @@ describe("上限より大きいファイルは読み込まない", () => {
       "big.txt が大きすぎます",
     );
     expect((await hashFiles(root, ["small.txt"], 1024)).map((f) => f.path)).toEqual(["small.txt"]);
+  });
+});
+
+describe("replaceFileInRoot", () => {
+  it.each([
+    ["短くなる", "const a = 1  ;\n", "const a = 1;\n"],
+    ["長くなる", "const a=1;", "const a = 1;\n"],
+  ])("内容が%sときもファイル全体を書き換える", async (_label, original, formatted) => {
+    const root = await makeTree({ "a.js": original });
+    expect(await replaceFileInRoot(root, "a.js", original, formatted, () => true)).toBe(true);
+    expect(await readFile(path.join(root, "a.js"), "utf8")).toBe(formatted);
+  });
+
+  it("ディスクの内容が違えば書き換えない", async () => {
+    const root = await makeTree({ "a.js": "const a = 2;\n" });
+    expect(
+      await replaceFileInRoot(root, "a.js", "const a = 1;\n", "const a = 1;", () => true),
+    ).toBe(false);
+    expect(await readFile(path.join(root, "a.js"), "utf8")).toBe("const a = 2;\n");
+  });
+
+  it("canWrite が false なら書き換えない", async () => {
+    const root = await makeTree({ "a.js": "const a=1;" });
+    expect(await replaceFileInRoot(root, "a.js", "const a=1;", "const a = 1;\n", () => false)).toBe(
+      false,
+    );
+    expect(await readFile(path.join(root, "a.js"), "utf8")).toBe("const a=1;");
+  });
+
+  it("ファイルへのシンボリックリンクは拒む", async () => {
+    const root = await makeTree({ "a.js": "const a=1;" });
+    const target = path.join(root, "a.js");
+    await symlink(target, path.join(root, "link.js"));
+    await expect(
+      replaceFileInRoot(root, "link.js", "const a=1;", "const a = 1;\n", () => true),
+    ).rejects.toBeInstanceOf(UnsafePathError);
+    expect(await readFile(target, "utf8")).toBe("const a=1;");
   });
 });
 

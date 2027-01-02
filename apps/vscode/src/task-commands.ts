@@ -53,7 +53,11 @@ import type { CiRunInput } from "./runner/steps.js";
 import { readDistribution, SUBMIT_AGAIN } from "./task-submission.js";
 import { applyRunProgress, checkProgressLabel, emptyCheckProgress } from "./task-check-progress.js";
 import { readTestSource, resolveDiagnosticFile } from "./task-diagnostics.js";
-import { fixTaskFormatting, registerTaskFormatFix } from "./task-format-fix.js";
+import {
+  autoFormatBeforeCheck,
+  fixTaskFormatting,
+  registerTaskFormatFix,
+} from "./task-format-fix.js";
 import { resolveEditFiles } from "./task-guide.js";
 import { loadProblemFigures } from "./problem-figures.js";
 import {
@@ -263,8 +267,8 @@ function dirtyTaskDocuments(root: string): vscode.TextDocument[] {
 async function confirmUnsaved(
   dirty: readonly vscode.TextDocument[],
   forSubmission = false,
-): Promise<boolean> {
-  if (dirty.length === 0) return true;
+): Promise<"check" | "as-is" | undefined> {
+  if (dirty.length === 0) return "check";
   const action = forSubmission ? "提出" : "確認";
   const save = `保存して${action}する`;
   const asIs = "保存せずに確認する";
@@ -281,12 +285,12 @@ async function confirmUnsaved(
         void vscode.window.showWarningMessage(
           `${path.basename(doc.uri.fsPath)} を保存できなかったため、${action}をやめました。保存してからもう一度実行してください`,
         );
-        return false;
+        return;
       }
     }
-    return true;
+    return "check";
   }
-  return !forSubmission && choice === asIs;
+  if (!forSubmission && choice === asIs) return "as-is";
 }
 
 async function runWithProgress<T>(
@@ -513,7 +517,8 @@ async function checkTask(
   // HTML の確認は拡張の中でファイルを読むだけなので、信頼していないフォルダーでも動かす。
   if (manifest.runner !== "static-preview" && !(await requireTrust())) return;
   const dirty = dirtyTaskDocuments(root);
-  if (!(await confirmUnsaved(dirty, options.forSubmission))) return;
+  const unsaved = await confirmUnsaved(dirty, options.forSubmission);
+  if (!unsaved) return;
   if (options.forSubmission && dirty.length > 0) {
     // 保存した task.json で確認する。HTML から外部プロセスを使う課題に変わった場合も信頼を確かめる。
     const current = await loadTask(root);
@@ -554,6 +559,18 @@ async function checkTask(
     });
     selection ??= await selectProblem();
     const problem = selection?.id;
+    if (
+      unsaved === "check" &&
+      manifest.checks.format &&
+      vscode.workspace.isTrusted &&
+      !signal.aborted &&
+      dirtyTaskDocuments(root).length === 0
+    ) {
+      await autoFormatBeforeCheck(
+        { root, manifest, problem, sharedTools: options.sharedTools, signal },
+        output,
+      ).catch(() => undefined);
+    }
     const problemIndex = manifest.problems?.findIndex(({ id }) => id === problem) ?? -1;
     const problemTitle = manifest.problems?.[problemIndex]?.title;
     const note = !options.forSubmission

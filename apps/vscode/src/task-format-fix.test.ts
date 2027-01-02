@@ -1,3 +1,6 @@
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import type { TaskManifest } from "@stella/shared/tasks/manifest";
 import type {
   CodeAction,
@@ -5,6 +8,7 @@ import type {
   Diagnostic,
   ExtensionContext,
   TextDocument,
+  TextDocumentChangeEvent,
 } from "vscode";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -12,6 +16,15 @@ const state = vi.hoisted(() => ({
   provider: undefined as CodeActionProvider | undefined,
   loadTask: vi.fn(),
   formatTaskText: vi.fn(),
+  formatRunTargets: vi.fn(),
+  documents: [] as TextDocument[],
+  changeListeners: new Set<(event: Pick<TextDocumentChangeEvent, "document">) => void>(),
+  onDidChangeTextDocument: vi.fn(
+    (listener: (event: Pick<TextDocumentChangeEvent, "document">) => void) => {
+      state.changeListeners.add(listener);
+      return { dispose: () => state.changeListeners.delete(listener) };
+    },
+  ),
   openTextDocument: vi.fn(),
   applyEdit: vi.fn(),
   showTextDocument: vi.fn(),
@@ -74,6 +87,10 @@ vi.mock("vscode", () => ({
   workspace: {
     openTextDocument: state.openTextDocument,
     applyEdit: state.applyEdit,
+    get textDocuments() {
+      return state.documents;
+    },
+    onDidChangeTextDocument: state.onDidChangeTextDocument,
   },
   window: {
     activeTextEditor: undefined as { document: unknown } | undefined,
@@ -90,13 +107,19 @@ vi.mock("./task-prepare.js", () => ({
   waitForTaskPreparation: state.waitForPreparation,
 }));
 
-vi.mock("./runner/run-task.js", () => ({
+vi.mock("./runner/run-task.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("./runner/run-task.js")>()),
   loadTask: state.loadTask,
   formatTaskText: state.formatTaskText,
+  formatRunTargets: state.formatRunTargets,
 }));
 
 import * as vscode from "vscode";
-import { fixTaskFormatting, registerTaskFormatFix } from "./task-format-fix.js";
+import {
+  autoFormatBeforeCheck,
+  fixTaskFormatting,
+  registerTaskFormatFix,
+} from "./task-format-fix.js";
 import { setTaskBusy, taskBusy } from "./task-run-events.js";
 
 const root = "/workspace/q01";
@@ -401,5 +424,125 @@ describe("fixTaskFormatting", () => {
     expect(state.withProgress).not.toHaveBeenCalled();
     expect(state.formatTaskText).toHaveBeenCalledOnce();
     expect(saveCalls()).toHaveLength(1);
+  });
+});
+
+describe("autoFormatBeforeCheck", () => {
+  const original = "const x = 1  ;\n";
+  const formatted = "const x = 1;\r\n";
+  const appendLine = vi.fn();
+  const output = { appendLine } as unknown as vscode.OutputChannel;
+  let base: string;
+  let fullPath: string;
+
+  beforeEach(async () => {
+    base = await mkdtemp(path.join(tmpdir(), "stella-auto-format-"));
+    fullPath = path.join(base, file);
+    await mkdir(path.dirname(fullPath), { recursive: true });
+    await writeFile(fullPath, original);
+    state.formatRunTargets.mockResolvedValue([{ file, original, formatted }]);
+  });
+
+  afterEach(async () => {
+    vi.useRealTimers();
+    state.documents = [];
+    state.changeListeners.clear();
+    await rm(base, { recursive: true, force: true });
+  });
+
+  function openSource(isDirty = false) {
+    let text = original;
+    const save = vi.fn();
+    const doc = {
+      uri: vscode.Uri.file(fullPath),
+      isDirty,
+      getText: () => text,
+      save,
+    } as unknown as TextDocument;
+    state.documents = [doc];
+    return {
+      save,
+      reload() {
+        text = formatted.replaceAll("\r\n", "\n");
+        for (const listener of state.changeListeners) listener({ document: doc });
+      },
+    };
+  }
+
+  it("ディスクに書き、エディターのフォーカスや保存時の処理を起こさない", async () => {
+    await autoFormatBeforeCheck({ root: base, manifest, sharedTools }, output);
+    expect(await readFile(fullPath, "utf8")).toBe(formatted);
+    expect(appendLine).toHaveBeenCalledExactlyOnceWith(`自動で整形しました: ${file}`);
+    expect(state.showTextDocument).not.toHaveBeenCalled();
+    expect(state.openTextDocument).not.toHaveBeenCalled();
+    expect(state.applyEdit).not.toHaveBeenCalled();
+    expect(state.executeCommand).not.toHaveBeenCalled();
+    expect(state.showInformationMessage).not.toHaveBeenCalled();
+  });
+
+  it("開いている文書が未保存ならディスクに書かない", async () => {
+    const { save } = openSource(true);
+    await autoFormatBeforeCheck({ root: base, manifest, sharedTools }, output);
+    expect(await readFile(fullPath, "utf8")).toBe(original);
+    expect(save).not.toHaveBeenCalled();
+    expect(appendLine).not.toHaveBeenCalled();
+  });
+
+  it("途中でディスクの内容が変わったら書かない", async () => {
+    state.formatRunTargets.mockImplementationOnce(async () => {
+      await writeFile(fullPath, "const x = 2  ;\n");
+      return [{ file, original, formatted }];
+    });
+    await autoFormatBeforeCheck({ root: base, manifest, sharedTools }, output);
+    expect(await readFile(fullPath, "utf8")).toBe("const x = 2  ;\n");
+    expect(appendLine).not.toHaveBeenCalled();
+  });
+
+  it("開いている文書に整形が反映されるのを待つ", async () => {
+    const { reload, save } = openSource();
+    const done = vi.fn();
+    const checking = autoFormatBeforeCheck({ root: base, manifest, sharedTools }, output).then(
+      done,
+    );
+    await vi.waitFor(() => expect(state.changeListeners.size).toBe(1));
+    expect(done).not.toHaveBeenCalled();
+    reload();
+    await checking;
+    expect(done).toHaveBeenCalledOnce();
+    expect(save).not.toHaveBeenCalled();
+    expect(state.changeListeners.size).toBe(0);
+  });
+
+  it("文書に反映されなくても 2 秒で待ちを終える", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    openSource();
+    const done = vi.fn();
+    const written = new Promise<void>((resolve) =>
+      appendLine.mockImplementationOnce(() => resolve()),
+    );
+    const checking = autoFormatBeforeCheck({ root: base, manifest, sharedTools }, output).then(
+      done,
+    );
+    await written;
+    expect(state.changeListeners.size).toBe(1);
+    await vi.advanceTimersByTimeAsync(1_999);
+    expect(done).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    await checking;
+    expect(done).toHaveBeenCalledOnce();
+    expect(state.changeListeners.size).toBe(0);
+  });
+
+  it("中断されたら文書への反映を待たずに終わる", async () => {
+    openSource();
+    const controller = new AbortController();
+    const checking = autoFormatBeforeCheck(
+      { root: base, manifest, sharedTools, signal: controller.signal },
+      output,
+    );
+    await vi.waitFor(() => expect(state.changeListeners.size).toBe(1));
+    controller.abort();
+    await checking;
+    expect(state.changeListeners.size).toBe(0);
   });
 });
