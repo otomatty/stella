@@ -1,7 +1,18 @@
-// 問2 interface HasArea（area(): number）と、それを実装する class Square(size) を書く
-//     例: new Square(3).area() → 9
-// 型は interface で宣言し、クラスには implements HasArea を付けてください。
-// 引数と戻り値には型注釈を付けてください。
-// ここに HasArea と Square を書く
+// 問2 正方形の面積を求める
+// インターフェースを1つ、クラスを1つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+//
+// 1. インターフェース HasArea
+//   メソッド: area(): number
+//
+// 2. クラス Square implements HasArea
+//   コンストラクタの引数: size（number）※ 一辺の長さ。小数もある
+//
+// メソッド area
+//   引数: なし
+//   戻り値: number
+//     一辺の長さ × 一辺の長さ
+//   例: new Square(1.5).area() → 2.25
 //
 // 復習 問1、06章Q01問2、06章Q02問2
+
+// ここから下に書く

@@ -1,14 +1,37 @@
-// 問17 Notifier の send(message) は "通知: message"。
-// Notifier を継承した EmailNotifier(address) の send(message) は "メール(address): message"
-//     例: new EmailNotifier("a@example.com").send("完了") → "メール(a@example.com): 完了"
-// フィールド、コンストラクタの引数、メソッドの引数と戻り値には型注釈を付けてください。
-// クラスの継承には extends を使ってください。
-// 子クラスの constructor では、最初に super(…) で親の constructor を呼んでください。
-// ここに Notifier と EmailNotifier を書く
+// 問17 通知先を順に呼び、失敗した位置と成功した結果を分けて扱う
+// クラスを2つ、関数を1つ書く。すべて export し、フィールド・引数・戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// broadcast(to: readonly Notifier[], text: string, onError: (index: number) => void): string[]
-// 各通知先の send を順番に呼び、成功時の結果だけを返します。例外が出たら0始まりの位置を onError に渡し、
-// 次の通知先へ進みます。
+// 1. クラス Notifier
+//   例: new Notifier().send("完了") → "通知: 完了"
+//
+// メソッド send
+//   引数: message（string）
+//   戻り値: string
+//     "通知: 完了" の形。コロンと半角スペースの後ろに message を入れる
+//
+// 2. クラス EmailNotifier extends Notifier
+//   コンストラクタの引数: address（string）※ メールアドレス
+//   条件: constructor の最初に super() を呼ぶ
+//
+// 上書きするメソッド send
+//   引数: message（string）
+//   戻り値: string
+//     "メール(a@example.com): 完了" の形。かっこ内は address
+//   例: new EmailNotifier("a@example.com").send("完了") → "メール(a@example.com): 完了"
+//
+// 3. broadcast
+//   引数: to（readonly Notifier[]）※ 通知先
+//   引数: text（string）※ 通知する内容
+//   引数: onError（(index: number) => void）※ 例外が出た通知先の位置を受け取る
+//   戻り値: string[]
+//     成功した send の結果を入力順に並べた配列。成功がなければ []
+//   条件:
+//     - 各通知先の send(text) を入力順に呼ぶ
+//     - send が例外を投げたら、0から数えた位置を onError に渡し、次の通知先へ進む
+//   例:
+//     const to = [new Notifier(), new EmailNotifier("A")];
+//     broadcast(to, "休み", () => undefined) → ["通知: 休み", "メール(A): 休み"]
 //
 // 復習 問1、問7、問14、04章Q05問6、06章Q02問17、06章Q03問9
+
+// ここから下に書く

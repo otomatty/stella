@@ -1,8 +1,17 @@
-// 問3 interface Greeting（greet(name: string): string）と、それを実装する class JapaneseGreeting を書く。
-// greet は "こんにちは、◯◯さん"
-//     例: new JapaneseGreeting().greet("山田") → "こんにちは、山田さん"
-// 型は interface で宣言し、クラスには implements Greeting を付けてください。
-// 引数と戻り値には型注釈を付けてください。
-// ここに Greeting と JapaneseGreeting を書く
+// 問3 名前を入れた日本語のあいさつを返す
+// インターフェースを1つ、クラスを1つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+//
+// 1. インターフェース Greeting
+//   メソッド: greet(name: string): string
+//
+// 2. クラス JapaneseGreeting implements Greeting
+//   例: new JapaneseGreeting().greet("山田") → "こんにちは、山田さん"
+//
+// メソッド greet
+//   引数: name（string）
+//   戻り値: string
+//     "こんにちは、山田さん" の形。山田の部分は name
 //
 // 復習 問1、問2、06章Q01問5
+
+// ここから下に書く

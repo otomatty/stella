@@ -1,9 +1,23 @@
-// 問7 Greeter の greet(name) は "こんにちは、◯◯さん"。
-// Greeter を継承した PoliteGreeter の greet(name) は、
-// 親の結果の後ろに "。よろしくお願いします" を足す（super.greet を使う）
-//     例: new PoliteGreeter().greet("山田") → "こんにちは、山田さん。よろしくお願いします"
-// フィールド、コンストラクタの引数、メソッドの引数と戻り値には型注釈を付けてください。
-// クラスの継承には extends を使ってください。
-// ここに Greeter と PoliteGreeter を書く
+// 問7 あいさつに丁寧な結びの言葉を足す
+// クラスを2つ書く。どちらも export し、フィールド・引数・戻り値に型注釈を付ける。
+//
+// 1. クラス Greeter
+//   例: new Greeter().greet("山田") → "こんにちは、山田さん"
+//
+// メソッド greet
+//   引数: name（string）
+//   戻り値: string
+//     "こんにちは、山田さん" の形。山田の部分は name
+//
+// 2. クラス PoliteGreeter extends Greeter
+//   例: new PoliteGreeter().greet("山田") → "こんにちは、山田さん。よろしくお願いします"
+//
+// 上書きするメソッド greet
+//   引数: name（string）
+//   戻り値: string
+//     親の結果に "。よろしくお願いします" を足した文字列
+//   条件: 親の結果は super.greet(name) で作る
 //
 // 復習 問1、問6、06章Q01問20、06章Q03問3
+
+// ここから下に書く
