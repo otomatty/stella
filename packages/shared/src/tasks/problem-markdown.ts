@@ -450,7 +450,7 @@ function legacyComment(details: readonly string[]): string {
 
 const sectionHeading = /^(\d+\.\s+)?(?:(型|定数)\s+)?([A-Za-z_$][\w$]*)$/;
 const classHeading =
-  /^(\d+\.\s+)?(抽象クラス|クラス|インターフェース)\s+([A-Za-z_$][\w$]*)((?:\s+extends\s+[A-Za-z_$][\w$]*(?:,\s*[A-Za-z_$][\w$]*)*)?(?:\s+implements\s+[A-Za-z_$][\w$]*(?:,\s*[A-Za-z_$][\w$]*)*)?)$/;
+  /^(\d+\.\s+)?(抽象クラス|クラス|インターフェース)\s+([A-Za-z_$][\w$]*)((?:<.+>)?(?:\s+extends\s+[A-Za-z_$][\w$]*(?:<.+>)?(?:,\s*[A-Za-z_$][\w$]*)*)?(?:\s+implements\s+[A-Za-z_$][\w$]*(?:<.+>)?(?:,\s*[A-Za-z_$][\w$]*)*)?)$/;
 const methodHeading =
   /^(\d+\.\s+)?(上書きするメソッド|abstract メソッド|static メソッド|メソッド|getter|setter)\s+([A-Za-z_$][\w$]*)$/;
 const sectionLabel = /^(引数|戻り値|値|型|条件|補足|例)[:：][ \t　]*(.*)$/;
@@ -705,6 +705,10 @@ function dedent(lines: readonly string[]) {
 
 type Parameter = { name: string; optional: boolean };
 
+function isExampleResult(line: string) {
+  return /^結果[:：]/.test(line.trimStart());
+}
+
 function longExample(name: string, parameters: readonly Parameter[], lines: readonly string[]) {
   const fields: { key: string; lines: string[] }[] = [];
   for (const line of lines) {
@@ -812,6 +816,7 @@ function renderStructuredSection(
   prose: (line: string) => void,
   blocks: string[],
   hasClassSections: boolean,
+  className: string | undefined,
 ) {
   const { number, kind, name, heritage, level } = heading;
   blocks.push(`${"#".repeat(level)} ${number}${kind ? kind + " " : ""}\`${name}${heritage}\``);
@@ -947,12 +952,21 @@ function renderStructuredSection(
         } else {
           const lines = dedent(children);
           const sample = lines.join("\n");
-          const code = longExample(isClass(kind) ? "new " + name : name, args, lines);
+          const hasResultField = lines.some(isExampleResult);
+          if (level === 3 && hasResultField) {
+            const code =
+              kind === "static メソッド" && className
+                ? longExample(className + "." + name, args, lines)
+                : undefined;
+            blocks.push(codeFence(code ?? sample));
+            break;
+          }
+          const code =
+            level === 2 && longExample(isClass(kind) ? "new " + name : name, args, lines);
           if (code) blocks.push(codeFence(code));
           else if (lines.length) {
             // 改行直後の矢印も区切りとして調べ、表示には元の改行と字下げを使う。
             const hasCallResult = inspectCode(sample.replaceAll("\n→ ", "\n → ")).firstArrow >= 0;
-            const hasResultField = lines.some((line) => /^結果[:：]/.test(line.trimStart()));
             const startsWithConstructor = hasClassSections && constructorExample.test(sample);
             blocks.push(
               (hasCallResult || startsWithConstructor) && !hasResultField
@@ -980,17 +994,33 @@ function renderStructuredSection(
 }
 
 function structuredComment(lines: readonly string[]): string | undefined {
-  const sections: { heading: Heading; index: number }[] = [];
-  let inClass = false;
+  const sections: { heading: Heading; index: number; className: string | undefined }[] = [];
+  let className: string | undefined;
   for (const index of lines.keys()) {
     const heading = structuredHeading(lines, index);
-    if (!heading || (heading.level === 3 && !inClass)) continue;
-    if (heading.level === 2) inClass = isClass(heading.kind);
-    sections.push({ heading, index });
+    if (!heading) continue;
+    if (heading.level === 2) className = isClass(heading.kind) ? heading.name : undefined;
+    if (heading.level === 3 && !className) {
+      // クラス見出しがなくても、引数と結果を並べた例はそのまま表示する。
+      const end = lines.findIndex((line, i) => i > index && line.trim() && !indent(line));
+      const fields = structuredFields(
+        lines.slice(index + 1, end < 0 ? undefined : end),
+        heading.kind,
+      );
+      if (
+        !fields.some(
+          ({ label, value, children }) =>
+            label === "例" && !value && children.some(isExampleResult),
+        )
+      )
+        continue;
+    }
+    sections.push({ heading, index, className });
   }
   if (!sections.length) return;
-  const parsed = sections.map(({ heading, index }, position) => ({
+  const parsed = sections.map(({ heading, index, className }, position) => ({
     heading,
+    className,
     fields: structuredFields(lines.slice(index + 1, sections[position + 1]?.index), heading.kind),
   }));
   const names = new Set(["export", "satisfies", "typeof", "enum", "readonly", "switch", "case"]);
@@ -1074,8 +1104,8 @@ function structuredComment(lines: readonly string[]): string | undefined {
     else if (line) blocks.push(inline(line));
   };
   introduction.forEach(prose);
-  for (const { heading, fields } of parsed) {
-    renderStructuredSection(heading, fields, inline, prose, blocks, hasClassSections);
+  for (const { heading, fields, className } of parsed) {
+    renderStructuredSection(heading, fields, inline, prose, blocks, hasClassSections, className);
   }
   return [...blocks, ...reviews].join("\n\n");
 }

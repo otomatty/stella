@@ -1276,6 +1276,63 @@ describe("クラスとインターフェースの問題文", () => {
     );
   });
 
+  it.each([
+    "クラス Temperature",
+    "クラス Temperature extends Measurement",
+    "クラス Temperature<Unit> extends Measurement<Unit>",
+  ])("長い static メソッドの例にクラス名を付ける (%s)", (heading) => {
+    const result = problemCommentMarkdown([
+      heading,
+      "  コンストラクタの引数: celsius（number）",
+      "static メソッド fromFahrenheit",
+      "  引数: value（number）",
+      "  戻り値: Temperature",
+      "  例:",
+      "    value: 32",
+      "    結果: new Temperature(0)",
+    ]);
+    expect(result.split("**例**")[1]).toBe(
+      markdown("", "", "```ts", "Temperature.fromFahrenheit(32)", "→ new Temperature(0)", "```"),
+    );
+  });
+
+  it.each([
+    ["メソッド setValue", ["  引数: value（number）"], ["value: 32"]],
+    ["上書きするメソッド setValue", ["  引数: value（number）"], ["value: 32"]],
+    ["abstract メソッド setValue", ["  引数: value（number）"], ["value: 32"]],
+    ["getter celsius", ["  戻り値: number"], []],
+    ["setter fahrenheit", ["  引数: value（number）"], ["value: 32"]],
+  ])("%s の長い例は呼び出しに変換せず、行を保つ", (heading, labels, inputs) => {
+    const rows = [...inputs, "結果: 0"];
+    const result = problemCommentMarkdown([
+      "抽象クラス Temperature",
+      "  コンストラクタの引数: celsius（number）",
+      heading,
+      ...labels,
+      "  例:",
+      ...rows.map((line) => "    " + line),
+    ]);
+    expect(result.split("**例**")[1]).toBe(markdown("", "", "```ts", ...rows, "```"));
+  });
+
+  it("所属するクラスがない static メソッドの例は行を保つ", () => {
+    const result = problemCommentMarkdown([
+      "クラス Temperature",
+      "  コンストラクタの引数: celsius（number）",
+      "readTemperature",
+      "  戻り値: number",
+      "static メソッド fromFahrenheit",
+      "  引数: value（number）",
+      "  戻り値: Temperature",
+      "  例:",
+      "    value: 32",
+      "    結果: new Temperature(0)",
+    ]);
+    expect(result.split("**例**")[1]).toBe(
+      markdown("", "", "```ts", "value: 32", "結果: new Temperature(0)", "```"),
+    );
+  });
+
   it("長いコンストラクタ宣言を折り返し、自由なフィールド名と抽象メソッドを表示する", () => {
     const result = problemCommentMarkdown([
       "抽象クラス Tank",
