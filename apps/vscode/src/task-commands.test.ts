@@ -274,11 +274,13 @@ vi.mock("./api.js", async (importOriginal) => ({
 
 vi.mock("./catalog.js", () => ({ getCachedCatalog: vscodeMock.getCachedCatalog }));
 const formatFix = vi.hoisted(() => ({
+  autoFormatBeforeCheck: vi.fn<typeof import("./task-format-fix.js").autoFormatBeforeCheck>(),
   fixTaskFormatting: vi.fn(async () => undefined),
 }));
 vi.mock("./task-format-fix.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./task-format-fix.js")>()),
   fixTaskFormatting: formatFix.fixTaskFormatting,
+  autoFormatBeforeCheck: formatFix.autoFormatBeforeCheck,
 }));
 
 vi.mock("./runner/run-task.js", async (importOriginal) => {
@@ -349,6 +351,7 @@ let auth: AuthStore;
 
 beforeEach(() => {
   vi.clearAllMocks();
+  formatFix.autoFormatBeforeCheck.mockReset().mockResolvedValue(undefined);
   vscodeMock.showInformationMessage.mockResolvedValue(undefined);
   vscodeMock.getCachedCatalog.mockReturnValue([]);
   vscodeMock.getSecret.mockImplementation(async (key: string) =>
@@ -1303,9 +1306,14 @@ describe("問題つきの課題", () => {
     source = "export const add = 1;\n",
     outcome: "passed" | "failed" = "passed",
     staged = false,
+    format = false,
   ): Promise<string> {
     const root = await makeTask(
-      { ...problemTask, ...(staged ? { problemSteps: true } : {}) },
+      {
+        ...problemTask,
+        ...(staged ? { problemSteps: true } : {}),
+        checks: { lint: false, format },
+      },
       {
         "src/q01-add.ts": source,
         "src/q02-sub.ts": "export const sub = 1;\n",
@@ -1351,6 +1359,123 @@ describe("問題つきの課題", () => {
     state.activeFile = path.join(root, "src", "q01-add.ts");
     return root;
   }
+
+  describe("確認の直前の自動整形", () => {
+    const unformatted =
+      'export type Media =\n  | { type: "image"; width: number; height: number }\n  | { type: "video"; seconds: number };\n';
+    const formatted =
+      'export type Media = { type: "image"; width: number; height: number } | { type: "video"; seconds: number };\n';
+    const source = "src/q01-add.ts";
+
+    async function formatTaskRoot(hasPreviousPass = false) {
+      const root = await problemRoot(unformatted, "passed", false, true);
+      const resultPath = path.join(root, ".stella", "problem-runs", "q01-add.json");
+      const passed = JSON.parse(await readFile(resultPath, "utf8")) as RunResult;
+      if (!hasPreviousPass) await unlink(resultPath);
+      return { root, passed, file: path.join(root, source) };
+    }
+
+    it.each(["stella.runTask", "stella.submitTask"])(
+      "%s は確認の開始イベントと runTask より先に自動整形する",
+      async (command) => {
+        const { root, passed, file } = await formatTaskRoot();
+        const start = vi.fn();
+        context.subscriptions.push(onDidStartTaskCheck(start));
+        formatFix.autoFormatBeforeCheck.mockImplementationOnce(async () =>
+          writeFile(file, formatted),
+        );
+        const checkedText = vi.fn();
+        vi.mocked(runTask).mockImplementationOnce(async () => {
+          checkedText(await readFile(file, "utf8"));
+          return { ...passed, files: [await hashFile(root, source)] };
+        });
+        await run(command, root);
+        expect(formatFix.autoFormatBeforeCheck).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({ root, problem: "q01-add" }),
+          expect.anything(),
+        );
+        expect(formatFix.autoFormatBeforeCheck).toHaveBeenCalledBefore(start);
+        expect(start).toHaveBeenCalledBefore(vi.mocked(runTask));
+        expect(checkedText).toHaveBeenCalledExactlyOnceWith(formatted);
+        if (command === "stella.submitTask") {
+          expect(apiRequest).toHaveBeenCalledWith(
+            "/api/submissions",
+            expect.objectContaining({
+              body: expect.objectContaining({
+                files: [
+                  expect.objectContaining({ content: Buffer.from(formatted).toString("base64") }),
+                ],
+              }),
+            }),
+          );
+        }
+      },
+    );
+
+    it("保存して提出するときは保存時整形のあとで自動整形し、整えた内容を提出する", async () => {
+      const { root, passed, file } = await formatTaskRoot();
+      await writeFile(file, formatted);
+      state.warningChoice = "保存して提出する";
+      const saved = vi.fn(async () => {
+        await writeFile(file, unformatted);
+        state.dirtyDocs = [];
+        return true;
+      });
+      state.dirtyDocs = [{ isDirty: true, uri: { scheme: "file", fsPath: file }, save: saved }];
+      const savedText = vi.fn();
+      formatFix.autoFormatBeforeCheck.mockImplementationOnce(async () => {
+        savedText(await readFile(file, "utf8"));
+        await writeFile(file, formatted);
+      });
+      const checkedText = vi.fn();
+      vi.mocked(runTask).mockImplementationOnce(async () => {
+        checkedText(await readFile(file, "utf8"));
+        return { ...passed, files: [await hashFile(root, source)] };
+      });
+      await run("stella.submitTask", root);
+      expect(saved).toHaveBeenCalledBefore(formatFix.autoFormatBeforeCheck);
+      expect(savedText).toHaveBeenCalledExactlyOnceWith(unformatted);
+      expect(checkedText).toHaveBeenCalledExactlyOnceWith(formatted);
+      expect(apiRequest).toHaveBeenCalledWith(
+        "/api/submissions",
+        expect.objectContaining({
+          body: expect.objectContaining({
+            files: [
+              expect.objectContaining({ content: Buffer.from(formatted).toString("base64") }),
+            ],
+          }),
+        }),
+      );
+    });
+
+    it("保存せずに確認するときは自動整形しない", async () => {
+      const { root, passed, file } = await formatTaskRoot();
+      state.warningChoice = "保存せずに確認する";
+      state.dirtyDocs = [{ isDirty: true, uri: { scheme: "file", fsPath: file }, save: vi.fn() }];
+      vi.mocked(runTask).mockResolvedValueOnce(passed);
+      await run("stella.runTask", root);
+      expect(formatFix.autoFormatBeforeCheck).not.toHaveBeenCalled();
+      expect(runTask).toHaveBeenCalledOnce();
+      expect(await readFile(file, "utf8")).toBe(unformatted);
+    });
+
+    it("前回の合格を使って提出するときは自動整形しない", async () => {
+      const { root } = await formatTaskRoot(true);
+      await run("stella.submitTask", root);
+      expect(formatFix.autoFormatBeforeCheck).not.toHaveBeenCalled();
+      expect(runTask).not.toHaveBeenCalled();
+      expect(apiRequest).toHaveBeenCalledWith("/api/submissions", expect.anything());
+    });
+
+    it("自動整形が失敗しても確認を続ける", async () => {
+      const { root, passed } = await formatTaskRoot();
+      formatFix.autoFormatBeforeCheck.mockRejectedValueOnce(new Error("整形できません"));
+      vi.mocked(runTask).mockResolvedValueOnce(passed);
+      await run("stella.runTask", root);
+      expect(formatFix.autoFormatBeforeCheck).toHaveBeenCalledBefore(vi.mocked(runTask));
+      expect(runTask).toHaveBeenCalledOnce();
+    });
+  });
 
   it("提出の通信中にもう一度押すと、提出中だと知らせる", async () => {
     const root = await problemRoot();

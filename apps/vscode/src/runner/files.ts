@@ -185,6 +185,32 @@ export async function readFileInRoot(
   }
 }
 
+/** 内容と状態を確かめ、同じファイルを開いたまま書き換える。 */
+export async function replaceFileInRoot(
+  root: string,
+  rel: string,
+  original: string,
+  formatted: string,
+  canWrite: () => boolean,
+): Promise<boolean> {
+  const file = await resolveFileInRoot(root, rel);
+  const handle = await open(file, constants.O_RDWR | (constants.O_NOFOLLOW ?? 0));
+  try {
+    const before = Buffer.from(original, "utf8");
+    if (!(await handle.stat()).isFile()) return false;
+    const current = Buffer.alloc(before.length + 1);
+    const { bytesRead } = await handle.read(current, 0, current.length, 0);
+    if (bytesRead !== before.length || !current.subarray(0, bytesRead).equals(before)) return false;
+    if (!canWrite()) return false;
+    const after = Buffer.from(formatted, "utf8");
+    await handle.writeFile(after);
+    if (after.length < before.length) await handle.truncate(after.length);
+    return true;
+  } finally {
+    await handle.close();
+  }
+}
+
 export async function hashFile(root: string, rel: string, maxBytes?: number): Promise<HashedFile> {
   const bytes = await readFileInRoot(root, rel, maxBytes);
   return { path: rel, sha256: sha256Hex(normalizeForHash(bytes)), bytes: bytes.byteLength };
