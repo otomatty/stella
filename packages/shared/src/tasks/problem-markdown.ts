@@ -159,6 +159,7 @@ export function splitProblemIntroduction(introduction: string, details: readonly
       exampleStart.test(line) ||
       condition.test(line) ||
       review.test(line) ||
+      objectHeading(details, consumed) ||
       /^問(?:\d+\s|題$)/.test(line) ||
       /^(?:[-+*](?:\s|$)|\d+(?:[.)．](?!\d)|、)|#{1,6}(?:\s|$)|\||`{3,}|~{3,})|\|$/.test(line)
     )
@@ -448,35 +449,83 @@ function legacyComment(details: readonly string[]): string {
 }
 
 const sectionHeading = /^(\d+\.\s+)?(?:(型|定数)\s+)?([A-Za-z_$][\w$]*)$/;
+const classHeading =
+  /^(\d+\.\s+)?(抽象クラス|クラス|インターフェース)\s+([A-Za-z_$][\w$]*)((?:\s+extends\s+[A-Za-z_$][\w$]*(?:,\s*[A-Za-z_$][\w$]*)*)?(?:\s+implements\s+[A-Za-z_$][\w$]*(?:,\s*[A-Za-z_$][\w$]*)*)?)$/;
+const methodHeading =
+  /^(\d+\.\s+)?(上書きするメソッド|abstract メソッド|static メソッド|メソッド|getter|setter)\s+([A-Za-z_$][\w$]*)$/;
 const sectionLabel = /^(引数|戻り値|値|型|条件|補足|例)[:：][ \t　]*(.*)$/;
+const classLabel = /^(コンストラクタの引数|フィールド)[:：][ \t　]*(.*)$/;
+const interfaceLabel = /^(プロパティ|メソッド)[:：][ \t　]*(.*)$/;
 const argument =
   /^((?:\.\.\.)?[A-Za-z_$][\w$]*|\{.*?\}|\[.*?\])(\?)?（(.+?)）(?:[ \t　]*※[ \t　]*(.*))?$/;
+const member = /^((?:(?:private|protected|readonly|static)\s+)*)(.+?)（(.+?)）(?:\s*※\s*(.*))?$/;
+const inheritedConstructor = /^([A-Za-z_$][\w$]*)\s+と同じ$/;
+const constructorExample = /^(?:const\s+[A-Za-z_$][\w$]*\s*=\s*)?new\s+[A-Za-z_$][\w$]*\s*\(/;
 const unionIntroduction = /^次の(?:どちら|どれ)か$/;
 const inferredReturn = /^型注釈は書かない/;
 const typeKeywords = new Set(["readonly", "typeof", "keyof", "extends", "infer", "is", "new"]);
 
 type Inline = (text: string) => string;
+type Heading = { number: string; kind: string; name: string; heritage: string; level: 2 | 3 };
 
-function structuredHeading(lines: readonly string[], index: number) {
+function isClass(kind: string) {
+  return kind === "クラス" || kind === "抽象クラス";
+}
+
+function matchSectionLabel(line: string, kind: string) {
+  return (
+    sectionLabel.exec(line) ??
+    (isClass(kind) ? classLabel : kind === "インターフェース" ? interfaceLabel : undefined)?.exec(
+      line,
+    )
+  );
+}
+
+function objectHeading(lines: readonly string[], index: number): Heading | undefined {
+  const line = lines[index].trimEnd();
+  const heading = classHeading.exec(line) ?? methodHeading.exec(line);
+  if (!heading) return;
+  const [, number = "", kind, name, heritage = ""] = heading;
+  // 旧形式にも「クラス Name」の下に説明文だけを置く書き方がある。
+  for (const body of lines.slice(index + 1)) {
+    if (!body.trim()) continue;
+    if (!indent(body)) break;
+    if (matchSectionLabel(body.trimStart(), kind)) {
+      return {
+        number,
+        kind,
+        name,
+        heritage,
+        level: isClass(kind) || kind === "インターフェース" ? 2 : 3,
+      };
+    }
+  }
+}
+
+function structuredHeading(lines: readonly string[], index: number): Heading | undefined {
   const heading = sectionHeading.exec(lines[index].trimEnd());
-  if (!heading || heading[2] === "型") return heading;
+  if (!heading) return objectHeading(lines, index);
+  const [, number = "", kind = "", name] = heading;
+  const section: Heading = { number, kind, name, heritage: "", level: 2 };
+  if (kind === "型") return section;
   for (const line of lines.slice(index + 1)) {
     if (!line.trim()) continue;
     if (!indent(line)) break;
-    if (/^(引数|戻り値|値|型)[:：]/.test(line.trimStart())) return heading;
+    if (/^(引数|戻り値|値|型)[:：]/.test(line.trimStart())) return section;
   }
-  return null;
 }
 
-function structuredFields(lines: readonly string[]) {
+function structuredFields(lines: readonly string[], kind: string) {
   const fields: { label: string; value: string; children: string[] }[] = [];
   const base = Math.min(
-    ...lines.filter((line) => indent(line) && sectionLabel.test(line.trimStart())).map(indent),
+    ...lines
+      .filter((line) => indent(line) && matchSectionLabel(line.trimStart(), kind))
+      .map(indent),
   );
   for (let index = 0; index < lines.length; ) {
     const raw = lines[index++];
     const line = raw.trim();
-    const field = indent(raw) === base ? sectionLabel.exec(line) : null;
+    const field = indent(raw) === base ? matchSectionLabel(line, kind) : null;
     if (!field) {
       const start = index;
       if (listItem.test(raw)) {
@@ -709,37 +758,97 @@ function returnColumns(type: string, lines: readonly string[]): [string, string]
     : ["場合", "返す値"];
 }
 
+function readArgument(value: string) {
+  const match = argument.exec(value);
+  if (!match) return;
+  const [, name, optional, type, note = ""] = match;
+  return { name, optional: optional === "?", type, note };
+}
+
+function renderArgument(arg: NonNullable<ReturnType<typeof readArgument>>) {
+  return `${arg.name}${arg.optional ? "?" : ""}: ${arg.type}`;
+}
+
+function appendNotes(
+  entries: readonly { name: string; note: string }[],
+  inline: Inline,
+  blocks: string[],
+) {
+  const notes = entries.flatMap(({ name, note }) =>
+    note ? [`- \`${name}\`: ${inline(note)}`] : [],
+  );
+  if (notes.length) blocks.push(notes.join("\n"));
+}
+
+function readMember(label: string, value: string) {
+  if (label === "メソッド") {
+    const [declaration, note = ""] = value.split(/\s*※\s*/, 2);
+    const name = functionName.exec(declaration)?.[1];
+    if (name) return { name, declaration: declaration.trimEnd().replace(/;$/, ""), note };
+  }
+  if (label === "フィールド" || label === "プロパティ") {
+    const match = member.exec(value);
+    if (!match) return;
+    const [, modifiers, name, type, note = ""] = match;
+    const declaration = `${modifiers}${name}: ${type}`;
+    const field = /^[A-Za-z_$][\w$]*$/.test(name)
+      ? `\`${declaration}\``
+      : `${modifiers}${name}（\`${type}\`）`;
+    return { name, declaration, field, note };
+  }
+}
+
+const methodPrefixes = new Map([
+  ["getter", "get "],
+  ["setter", "set "],
+  ["static メソッド", "static "],
+  ["abstract メソッド", "abstract "],
+]);
+
 function renderStructuredSection(
-  heading: RegExpExecArray,
+  heading: Heading,
   fields: ReturnType<typeof structuredFields>,
   inline: Inline,
   prose: (line: string) => void,
   blocks: string[],
+  hasClassSections: boolean,
 ) {
-  const [, number = "", kind = "", name] = heading;
-  blocks.push(`## ${number}${kind ? kind + " " : ""}\`${name}\``);
-  const args = fields.flatMap((field) => {
-    const match = field.label === "引数" && argument.exec(field.value);
-    return match
-      ? [{ name: match[1], optional: match[2] === "?", type: match[3], note: match[4] }]
-      : [];
-  });
+  const { number, kind, name, heritage, level } = heading;
+  blocks.push(`${"#".repeat(level)} ${number}${kind ? kind + " " : ""}\`${name}${heritage}\``);
+  const argLabel = isClass(kind) ? "コンストラクタの引数" : "引数";
+  const parameters = fields.filter(({ label }) => label === argLabel);
+  const args = parameters.flatMap(({ value }) => readArgument(value) ?? []);
   const returns = fields.find((field) => field.label === "戻り値");
   const result = returns && returnType(returns.value, returns.children);
-  if (!kind && (args.length || result || fields.some(({ label }) => label === "引数"))) {
+  const callable = !kind || level === 3;
+  if (callable && (parameters.length || result || level === 3)) {
     blocks.push(
       codeFence(
         functionDeclaration(
-          name,
-          args.map((arg) => `${arg.name}${arg.optional ? "?" : ""}: ${arg.type}`),
-          result?.type ?? "",
+          (methodPrefixes.get(kind) ?? "") + name,
+          args.map(renderArgument),
+          kind === "setter" ? "" : (result?.type ?? ""),
         ),
       ),
     );
-    const notes = args
-      .filter(({ note }) => note)
-      .map((arg) => `- \`${arg.name}\`: ${inline(arg.note)}`);
-    if (notes.length) blocks.push(notes.join("\n"));
+    appendNotes(args, inline, blocks);
+  }
+  if (isClass(kind)) {
+    if (args.length || parameters.some(({ value }) => value === "なし")) {
+      blocks.push(codeFence(call("new " + name, args.map(renderArgument))));
+      appendNotes(args, inline, blocks);
+    }
+    const members = fields.flatMap(({ label, value }) => {
+      const field = label === "フィールド" ? readMember(label, value) : undefined;
+      return field?.field ? [`- ${field.field}${field.note ? ": " + inline(field.note) : ""}`] : [];
+    });
+    if (members.length) blocks.push("**フィールド**", members.join("\n"));
+  }
+  if (kind === "インターフェース") {
+    const members = fields.flatMap(({ label, value }) => readMember(label, value) ?? []);
+    const declarations = members.map(({ declaration }) => `  ${declaration};`);
+    blocks.push(codeFence([`interface ${name}${heritage} {`, ...declarations, "}"].join("\n")));
+    appendNotes(members, inline, blocks);
   }
 
   let hasExamples = false;
@@ -772,14 +881,28 @@ function renderStructuredSection(
     flushTypeNotes();
     switch (label) {
       case "引数":
-        if (kind || (value !== "なし" && !argument.test(value))) {
+        if (!callable || (value !== "なし" && !argument.test(value))) {
           blocks.push("**引数**" + (value ? "　" + inline(value) : ""));
         }
         children.forEach(prose);
         break;
+      case "コンストラクタの引数": {
+        const inherited = inheritedConstructor.exec(value);
+        if (inherited) blocks.push(`**${label}**　\`${inherited[1]}\` と同じ`);
+        else if (value !== "なし" && !argument.test(value))
+          blocks.push(`**${label}**　${inline(value)}`);
+        children.forEach(prose);
+        break;
+      }
+      case "フィールド":
+      case "プロパティ":
+      case "メソッド":
+        if (!readMember(label, value)) blocks.push(`**${label}**　${inline(value)}`);
+        children.forEach(prose);
+        break;
       case "戻り値": {
         const notes =
-          !kind && field === returns && result ? result.notes : [value, ...dedent(children)];
+          callable && field === returns && result ? result.notes : [value, ...dedent(children)];
         if (notes.some((line) => line.trim()) || !value) {
           const columnsFor = (lines: readonly string[]) => returnColumns(result?.type ?? "", lines);
           blocks.push(...nestedNotes(notes, inline, columnsFor, columnsFor, "戻り値"));
@@ -824,13 +947,18 @@ function renderStructuredSection(
         } else {
           const lines = dedent(children);
           const sample = lines.join("\n");
-          const code = longExample(name, args, lines);
+          const code = longExample(isClass(kind) ? "new " + name : name, args, lines);
           if (code) blocks.push(codeFence(code));
           else if (lines.length) {
             // 改行直後の矢印も区切りとして調べ、表示には元の改行と字下げを使う。
             const hasCallResult = inspectCode(sample.replaceAll("\n→ ", "\n → ")).firstArrow >= 0;
             const hasResultField = lines.some((line) => /^結果[:：]/.test(line.trimStart()));
-            blocks.push(hasCallResult && !hasResultField ? codeFence(sample) : sample);
+            const startsWithConstructor = hasClassSections && constructorExample.test(sample);
+            blocks.push(
+              (hasCallResult || startsWithConstructor) && !hasResultField
+                ? codeFence(sample)
+                : sample,
+            );
           }
         }
         break;
@@ -852,16 +980,33 @@ function renderStructuredSection(
 }
 
 function structuredComment(lines: readonly string[]): string | undefined {
-  const sections = lines.flatMap((_, index) => {
+  const sections: { heading: Heading; index: number }[] = [];
+  let inClass = false;
+  for (const index of lines.keys()) {
     const heading = structuredHeading(lines, index);
-    return heading ? [{ heading, index }] : [];
-  });
+    if (!heading || (heading.level === 3 && !inClass)) continue;
+    if (heading.level === 2) inClass = isClass(heading.kind);
+    sections.push({ heading, index });
+  }
   if (!sections.length) return;
   const parsed = sections.map(({ heading, index }, position) => ({
     heading,
-    fields: structuredFields(lines.slice(index + 1, sections[position + 1]?.index)),
+    fields: structuredFields(lines.slice(index + 1, sections[position + 1]?.index), heading.kind),
   }));
   const names = new Set(["export", "satisfies", "typeof", "enum", "readonly", "switch", "case"]);
+  const hasClassSections = parsed.some(({ heading }) => isClass(heading.kind));
+  if (hasClassSections) {
+    for (const keyword of [
+      "private",
+      "protected",
+      "static",
+      "constructor",
+      "abstract",
+      "override",
+    ]) {
+      names.add(keyword);
+    }
+  }
   const introduction = lines.slice(0, sections[0].index);
   for (const line of introduction.map(withoutStrings)) {
     for (const [, type, constant, discriminant] of line.matchAll(
@@ -871,14 +1016,22 @@ function structuredComment(lines: readonly string[]): string | undefined {
     }
   }
   for (const { heading, fields } of parsed) {
-    names.add(heading[3]);
+    names.add(heading.name);
+    for (const token of identifiers(heading.heritage)) {
+      if (token !== "implements") names.add(token);
+    }
     for (const { label, value, children } of fields) {
-      const arg = label === "引数" ? argument.exec(value) : null;
+      const arg =
+        label === "引数" || label === "コンストラクタの引数" ? readArgument(value) : undefined;
       if (arg) {
-        names.add(arg[1]);
-        for (const token of identifiers(arg[1])) names.add(token);
-        for (const token of identifiers(arg[3])) names.add(token);
+        names.add(arg.name);
+        for (const token of identifiers(arg.name)) names.add(token);
+        for (const token of identifiers(arg.type)) names.add(token);
       }
+      const member = readMember(label, value);
+      if (member) names.add(member.name);
+      const inherited = label === "コンストラクタの引数" && inheritedConstructor.exec(value);
+      if (inherited) names.add(inherited[1]);
       if (label === "戻り値" || label === "型") {
         const type =
           label === "戻り値" ? returnType(value, children).type : [value, ...children].join("\n");
@@ -898,7 +1051,7 @@ function structuredComment(lines: readonly string[]): string | undefined {
           }
         }
       }
-      if (!label && heading[2] === "型") {
+      if (!label && heading.kind === "型") {
         const description = withoutStrings(value.trim());
         const discriminant = /^([A-Za-z_$][\w$]*)\s+(?:が|は)\s/.exec(description);
         if (discriminant) names.add(discriminant[1]);
@@ -922,7 +1075,7 @@ function structuredComment(lines: readonly string[]): string | undefined {
   };
   introduction.forEach(prose);
   for (const { heading, fields } of parsed) {
-    renderStructuredSection(heading, fields, inline, prose, blocks);
+    renderStructuredSection(heading, fields, inline, prose, blocks, hasClassSections);
   }
   return [...blocks, ...reviews].join("\n\n");
 }
