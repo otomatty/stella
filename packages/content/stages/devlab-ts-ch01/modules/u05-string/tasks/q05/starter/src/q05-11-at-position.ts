@@ -10,6 +10,7 @@
 //   補足: indexOf が使える
 //   例: atPosition("taro@example.com") → 4
 //   例: atPosition("@a@b") → 0
+//   （図は Web の問題ページにあります）
 //
 // 2. mailUser
 //   引数: email（string）

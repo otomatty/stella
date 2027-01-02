@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" font-family="Noto Sans JP">
+  <desc>両方無効なら0、読み取りだけ有効なら1、書き込みだけ有効なら2、両方有効なら3を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="345" rx="16" fill="#ffffff"/>
+  <text x="380" y="34" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">flags が返す設定の値</text>
+  <text x="146" y="75" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">読み取り</text>
+  <text x="380" y="75" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">書き込み</text>
+  <text x="614" y="75" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">返す値</text>
+  <rect x="38" y="89" width="216" height="50" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="146.0" y="121.0" font-size="20" font-weight="700" fill="#c93a3a" text-anchor="middle">無効</text>
+  <rect x="272" y="89" width="216" height="50" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="380.0" y="121.0" font-size="20" font-weight="700" fill="#c93a3a" text-anchor="middle">無効</text>
+  <rect x="506" y="89" width="216" height="50" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="614.0" y="121.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+  <rect x="38" y="151" width="216" height="50" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="146.0" y="183.0" font-size="20" font-weight="700" fill="#1f8a48" text-anchor="middle">有効</text>
+  <rect x="272" y="151" width="216" height="50" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="380.0" y="183.0" font-size="20" font-weight="700" fill="#c93a3a" text-anchor="middle">無効</text>
+  <rect x="506" y="151" width="216" height="50" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="614.0" y="183.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <rect x="38" y="213" width="216" height="50" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="146.0" y="245.0" font-size="20" font-weight="700" fill="#c93a3a" text-anchor="middle">無効</text>
+  <rect x="272" y="213" width="216" height="50" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="380.0" y="245.0" font-size="20" font-weight="700" fill="#1f8a48" text-anchor="middle">有効</text>
+  <rect x="506" y="213" width="216" height="50" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="614.0" y="245.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <rect x="38" y="275" width="216" height="50" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="146.0" y="307.0" font-size="20" font-weight="700" fill="#1f8a48" text-anchor="middle">有効</text>
+  <rect x="272" y="275" width="216" height="50" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="380.0" y="307.0" font-size="20" font-weight="700" fill="#1f8a48" text-anchor="middle">有効</text>
+  <rect x="506" y="275" width="216" height="50" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="614.0" y="307.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">3</text>
+</svg>

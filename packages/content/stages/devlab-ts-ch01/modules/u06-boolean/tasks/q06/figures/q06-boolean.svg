@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 313" font-family="Noto Sans JP">
+  <desc>スタッフは入れます。スタッフ以外はチケットがあり12歳以上なら入れ、それ以外は入れません。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="313" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">canEnter</text>
+  <image href="art:person-woman" x="22" y="133" width="106" height="106"/>
+  <image href="art:door-open" x="625" y="98" width="92" height="92"/>
+  <image href="art:door-closed" x="625" y="219" width="92" height="92"/>
+  <rect x="144" y="75" width="265" height="62" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="276" y="113" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">スタッフ</text>
+  <rect x="433" y="75" width="174" height="62" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="520" y="100" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">入れる</text>
+  <text x="520" y="124" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true</text>
+  <rect x="144" y="151" width="265" height="62" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="276" y="176" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">スタッフ以外</text>
+  <rect x="433" y="151" width="174" height="62" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="520" y="176" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">入れる</text>
+  <text x="520" y="200" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true</text>
+  <text x="276" y="201" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">チケットあり・12歳以上</text>
+  <rect x="144" y="227" width="265" height="62" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="276" y="265" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">それ以外</text>
+  <rect x="433" y="227" width="174" height="62" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="520" y="252" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">入れない</text>
+  <text x="520" y="276" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false</text>
+</svg>

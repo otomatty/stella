@@ -12,6 +12,7 @@
 //   補足: trim と toLowerCase が使える
 //   例: normalize("  Hello ") → "hello"
 //   例: normalize("   ") → ""
+//   （図は Web の問題ページにあります）
 //
 // 復習 問2、01章Q02問6
 

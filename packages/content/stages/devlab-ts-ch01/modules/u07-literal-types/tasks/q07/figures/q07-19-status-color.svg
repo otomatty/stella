@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 376" font-family="Noto Sans JP">
+  <desc>内容があれば "online" は常に「送信」、"busy" は緊急なら「送信」でそれ以外は「保留」、"offline" は常に「保留」です。内容が空か空白だけなら「破棄」です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="376" rx="16" fill="#ffffff"/>
+  <image href="art:envelope" x="226" y="10" width="56" height="56"/>
+  <text x="300" y="43" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="start">notify が返す通知の扱い</text>
+  <text x="52" y="85" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="start">内容があるとき</text>
+  <text x="152" y="117" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">在席ステータス</text>
+  <text x="380" y="117" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">緊急ではない</text>
+  <text x="608" y="117" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">緊急</text>
+  <rect x="52" y="130" width="200" height="43" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="152.0" y="158.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"online"</text>
+  <rect x="280" y="130" width="200" height="43" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="158.5" font-size="20" font-weight="700" fill="#1f8a48" text-anchor="middle">"送信"</text>
+  <rect x="508" y="130" width="200" height="43" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="608.0" y="158.5" font-size="20" font-weight="700" fill="#1f8a48" text-anchor="middle">"送信"</text>
+  <rect x="52" y="183" width="200" height="43" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="152.0" y="211.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"busy"</text>
+  <rect x="280" y="183" width="200" height="43" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="211.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"保留"</text>
+  <rect x="508" y="183" width="200" height="43" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="608.0" y="211.5" font-size="20" font-weight="700" fill="#1f8a48" text-anchor="middle">"送信"</text>
+  <rect x="52" y="236" width="200" height="43" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="152.0" y="264.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"offline"</text>
+  <rect x="280" y="236" width="200" height="43" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="264.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"保留"</text>
+  <rect x="508" y="236" width="200" height="43" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="608.0" y="264.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"保留"</text>
+  <rect x="52" y="302" width="400" height="51" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="252.0" y="333.8" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">内容が空か空白だけ</text>
+  <path d="M463 327L497 327" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="508" y="302" width="200" height="51" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="608.0" y="334.5" font-size="20" font-weight="700" fill="#c93a3a" text-anchor="middle">"破棄"</text>
+</svg>

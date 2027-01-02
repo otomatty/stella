@@ -1,4 +1,4 @@
-// 問3 分を時間と分で表示する
+// 問3 分を「◯時間◯分」の文字列にする
 // 次の関数を完成させる。
 //
 // minutesToText
@@ -11,6 +11,7 @@
 //     - テンプレートリテラルで文字列にする
 //   例: minutesToText(125) → "2時間5分"
 //   例: minutesToText(60) → "1時間0分"
+//   （図は Web の問題ページにあります）
 
 export function minutesToText(minutes: number): string {
   // ここに書く

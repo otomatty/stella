@@ -10,6 +10,7 @@
 //   補足: lastIndexOf と slice が使える
 //   例: extension("photo.jpeg") → "jpeg"
 //   例: extension("README") → ""
+//   （図は Web の問題ページにあります）
 //
 // 2. isPreview
 //   引数: fileName（string）※ ファイル名

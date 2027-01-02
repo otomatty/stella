@@ -24,6 +24,7 @@
 //   条件: 色は statusColor で調べる
 //   例: notify("online", " hi ", false) → "送信"
 //   例: notify("online", " ", true) → "破棄"
+//   （図は Web の問題ページにあります）
 //
 // 復習 問7、問14、問18、01章Q05問9、01章Q06問19
 

@@ -34,6 +34,7 @@
 //     それ以外 → false
 //   例: canEnter(10, false, true) → true
 //   例: canEnter(11, true, false) → false
+//   （図は Web の問題ページにあります）
 //
 // 4. canVisitFebruary
 //   引数: name（string）※ 受付する人の名前

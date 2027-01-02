@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Noto Sans JP">
+  <desc>上の "north" と下の "south"、右の "east" と左の "west" がそれぞれ互いに反対の方角です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="330" rx="16" fill="#ffffff"/>
+  <text x="380" y="34" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">opposite が返す反対の方角</text>
+  <rect x="308" y="50" width="144" height="48" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="81.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"north"</text>
+  <rect x="308" y="262" width="144" height="48" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="293.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"south"</text>
+  <rect x="102" y="156" width="144" height="48" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="174.0" y="187.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"west"</text>
+  <rect x="514" y="156" width="144" height="48" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="586.0" y="187.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"east"</text>
+  <path d="M380 180L380 109" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M380 180L380 251" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M380 180L257 180" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M380 180L503 180" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+</svg>

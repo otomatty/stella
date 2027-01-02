@@ -12,6 +12,7 @@
 //   補足: 判定式の結果は return の1行で返せる
 //   例: isOutOfRange(11, 1, 10) → true
 //   例: isOutOfRange(10, 1, 10) → false
+//   （図は Web の問題ページにあります）
 //
 // 2. healthyReading
 //   引数: a（number）※ 1回目の測定値

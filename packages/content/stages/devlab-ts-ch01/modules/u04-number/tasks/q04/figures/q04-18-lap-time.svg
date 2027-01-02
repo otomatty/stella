@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 246" font-family="Noto Sans JP">
+  <desc>72.34秒は「1分12.3秒」、59.96秒は丸めると60.0秒になり「1分0.0秒」を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="246" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">lapTime</text>
+  <image href="art:stopwatch" x="31" y="76" width="132" height="132"/>
+  <rect x="181" y="56" width="184" height="55" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="273.0" y="90.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">72.34秒</text>
+  <path d="M388 84L420 84" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="445" y="56" width="279" height="55" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="584.5" y="90.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"1分12.3秒"</text>
+  <rect x="181" y="130" width="184" height="55" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="273.0" y="164.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">59.96秒</text>
+  <path d="M388 158L420 158" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="445" y="130" width="279" height="55" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="584.5" y="164.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"1分0.0秒"</text>
+  <text x="585" y="215" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">丸めると 60.0秒</text>
+</svg>

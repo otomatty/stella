@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Noto Sans JP">
+  <desc>平日は9時から18時の手前まで、休日は10時から15時の手前まで営業中です。開店時刻ちょうどは true、閉店時刻ちょうどは false です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="310" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">isOpen</text>
+  <text x="127" y="110" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">平日</text>
+  <line x1="187" y1="103" x2="701" y2="103" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <line x1="235" y1="103" x2="640" y2="103" stroke="#1f8a48" stroke-width="9" stroke-linecap="round"/>
+  <line x1="235" y1="92" x2="235" y2="114" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <text x="235" y="143" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">9時</text>
+  <line x1="640" y1="92" x2="640" y2="114" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <text x="640" y="143" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">18時</text>
+  <circle cx="235" cy="103" r="7" fill="#1f8a48" stroke="#1f8a48" stroke-width="2.5"/>
+  <circle cx="640" cy="103" r="7" fill="#ffffff" stroke="#c93a3a" stroke-width="2.5"/>
+  <text x="127" y="208" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">休日</text>
+  <line x1="187" y1="201" x2="701" y2="201" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <line x1="280" y1="201" x2="505" y2="201" stroke="#1f8a48" stroke-width="9" stroke-linecap="round"/>
+  <line x1="280" y1="190" x2="280" y2="212" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <text x="280" y="241" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">10時</text>
+  <line x1="505" y1="190" x2="505" y2="212" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <text x="505" y="241" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">15時</text>
+  <circle cx="280" cy="201" r="7" fill="#1f8a48" stroke="#1f8a48" stroke-width="2.5"/>
+  <circle cx="505" cy="201" r="7" fill="#ffffff" stroke="#c93a3a" stroke-width="2.5"/>
+  <circle cx="75" cy="281" r="7" fill="#1f8a48" stroke="#1f8a48" stroke-width="2.5"/>
+  <text x="95" y="288" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="start">開店ちょうどは営業中（true）</text>
+  <circle cx="401" cy="281" r="7" fill="#ffffff" stroke="#c93a3a" stroke-width="2.5"/>
+  <text x="421" y="288" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="start">閉店ちょうどは閉店（false）</text>
+</svg>

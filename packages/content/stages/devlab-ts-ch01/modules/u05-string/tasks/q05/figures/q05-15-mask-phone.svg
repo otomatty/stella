@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264" font-family="Noto Sans JP">
+  <desc>「090-1234-5678」の真ん中の4桁だけが「****」になり、「090-****-5678」が返ります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="264" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">maskPhone</text>
+  <image href="art:smartphone" x="29" y="74" width="149" height="149"/>
+  <text x="232" y="105" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">入力</text>
+  <rect x="284" y="73" width="110" height="49" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="339.0" y="104.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">090</text>
+  <text x="408" y="105" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">-</text>
+  <rect x="422" y="73" width="110" height="49" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="477.0" y="104.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1234</text>
+  <text x="546" y="105" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">-</text>
+  <rect x="560" y="73" width="110" height="49" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="615.0" y="104.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">5678</text>
+  <text x="232" y="192" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">結果</text>
+  <rect x="284" y="160" width="110" height="49" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="339.0" y="191.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">090</text>
+  <text x="408" y="192" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">-</text>
+  <rect x="422" y="160" width="110" height="49" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="477.0" y="191.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">****</text>
+  <text x="546" y="192" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">-</text>
+  <rect x="560" y="160" width="110" height="49" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="615.0" y="191.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">5678</text>
+  <path d="M477 129L477 152" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="477" y="244" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">真ん中の4桁だけ隠す</text>
+</svg>

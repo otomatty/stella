@@ -10,5 +10,6 @@
 //   条件: 引数と戻り値の型はリテラル型を | でつなぐ。string とは書かない
 //   例: nextLight("green") → "yellow"
 //   例: nextLight("red") → "green"
+//   （図は Web の問題ページにあります）
 
 export function nextLight() {}

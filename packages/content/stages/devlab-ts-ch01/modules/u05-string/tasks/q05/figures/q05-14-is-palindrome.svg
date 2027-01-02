@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 266" font-family="Noto Sans JP">
+  <desc>「level」は前からも後ろからも「level」なので true です。「abca」は後ろから読むと「acba」なので false です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="266" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">isPalindrome</text>
+  <text x="137" y="79" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">前から読む</text>
+  <text x="369" y="79" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">後ろから読む</text>
+  <text x="612" y="79" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">結果</text>
+  <rect x="43" y="98" width="188" height="62" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="137.0" y="136.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">level</text>
+  <rect x="275" y="98" width="188" height="62" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="369.0" y="136.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">level</text>
+  <rect x="507" y="98" width="210" height="62" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="612" y="123" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">同じ</text>
+  <text x="612" y="147" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true</text>
+  <rect x="43" y="180" width="188" height="62" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="137.0" y="218.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">abca</text>
+  <rect x="275" y="180" width="188" height="62" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="369.0" y="218.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">acba</text>
+  <rect x="507" y="180" width="210" height="62" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="612" y="205" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">同じでない</text>
+  <text x="612" y="229" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" font-family="Noto Sans JP">
+  <desc>名前が sora で幅が3なら、3マスには S、-、- が入ります。来客は幅に含めない「客」が前に付き "客S--"、来客以外は "S--" になります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="256" rx="16" fill="#ffffff"/>
+  <image href="art:id-card" x="43" y="73" width="104" height="104"/>
+  <text x="447" y="34" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">名前 sora ・ 幅 3</text>
+  <text x="446" y="69" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">名札の3マス</text>
+  <text x="254" y="116" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">来客</text>
+  <text x="300" y="116" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">客</text>
+  <rect x="344" y="83" width="64" height="51" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="376.0" y="115.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">S</text>
+  <rect x="414" y="83" width="64" height="51" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="446.0" y="115.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">-</text>
+  <rect x="484" y="83" width="64" height="51" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="516.0" y="115.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">-</text>
+  <text x="254" y="186" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">来客以外</text>
+  <rect x="344" y="153" width="64" height="51" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="376.0" y="185.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">S</text>
+  <rect x="414" y="153" width="64" height="51" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="446.0" y="185.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">-</text>
+  <rect x="484" y="153" width="64" height="51" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="516.0" y="185.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">-</text>
+  <text x="300" y="232" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">「客」は幅に含めない</text>
+  <text x="640" y="116" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"客S--"</text>
+  <text x="640" y="186" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"S--"</text>
+</svg>

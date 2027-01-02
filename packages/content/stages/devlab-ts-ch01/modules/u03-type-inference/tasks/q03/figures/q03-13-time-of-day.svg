@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" font-family="Noto Sans JP">
+  <desc>時刻の整数が0から11なら「午前」、12から23なら「午後」を返し、24は範囲外なのでundefinedを返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="256" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">timeOfDay</text>
+  <rect x="24" y="62" width="298" height="56" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="173.0" y="97.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"午前"</text>
+  <rect x="336" y="62" width="298" height="56" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="485.0" y="97.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"午後"</text>
+<line x1="22" y1="142" x2="738" y2="142" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="30" y1="135" x2="30" y2="149" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="316" y1="135" x2="316" y2="149" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="342" y1="135" x2="342" y2="149" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="628" y1="135" x2="628" y2="149" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="654" y1="135" x2="654" y2="149" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <text x="30" y="174" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+  <text x="316" y="174" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">11</text>
+  <text x="342" y="174" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">12</text>
+  <text x="628" y="174" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">23</text>
+  <text x="654" y="174" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">24</text>
+<line x1="30" y1="142" x2="316" y2="142" stroke="#1f8a48" stroke-width="4" stroke-linecap="round"/>
+<line x1="342" y1="142" x2="628" y2="142" stroke="#1f8a48" stroke-width="4" stroke-linecap="round"/>
+<circle cx="30" cy="142" r="5" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="316" cy="142" r="5" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="342" cy="142" r="5" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="628" cy="142" r="5" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="654" cy="142" r="5" fill="#ffffff" stroke="#c93a3a" stroke-width="2"/>
+<line x1="654" y1="181" x2="654" y2="194" stroke="#c93a3a" stroke-width="2" stroke-linecap="round"/>
+  <rect x="544" y="194" width="192" height="40" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="640.0" y="221.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">範囲外  undefined</text>
+</svg>

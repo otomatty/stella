@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="Noto Sans JP">
+  <desc>10,000円を年利10%で預けた残高は1年後に11,000円、2年後に12,100円です。その年の利息を棒の右端に示し、1年目は1,000円、2年目は1,100円です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="280" rx="16" fill="#ffffff"/>
+  <text x="380" y="33" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">10,000円を年利10%で預ける</text>
+  <text x="142" y="67" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">預けた期間</text>
+  <text x="544" y="67" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">残高</text>
+  <text x="652" y="67" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">その年の利息</text>
+  <text x="187" y="117" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="end">預けたとき</text>
+  <rect x="200" y="89" width="230" height="42" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="544" y="117" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">10,000円</text>
+  <text x="187" y="175" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="end">1年後</text>
+  <rect x="200" y="147" width="230" height="42" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="430" y="147" width="23" height="42" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="652" y="175" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1,000円</text>
+  <text x="544" y="175" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">11,000円</text>
+  <text x="187" y="233" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="end">2年後</text>
+  <rect x="200" y="205" width="253" height="42" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="453" y="205" width="25.3" height="42" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="652" y="233" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1,100円</text>
+  <text x="544" y="233" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">12,100円</text>
+</svg>

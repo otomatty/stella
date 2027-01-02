@@ -23,6 +23,7 @@
 //   条件: 週末か祝日かの判定に either を使う
 //   例: isClosed(6, false, false) → true
 //   例: isClosed(0, true, true) → false
+//   （図は Web の問題ページにあります）
 //
 // 復習 問5、問7、01章Q02問16
 

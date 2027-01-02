@@ -12,6 +12,7 @@
 //   条件: 戻り値の型はリテラル型を | でつなぐ。string とは書かない
 //   例: seasonOf(4) → "春"
 //   例: seasonOf(8) → "夏"
+//   （図は Web の問題ページにあります）
 //
 // 2. ticketType
 //   引数: month（number）※ 月の番号。整数

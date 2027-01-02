@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" font-family="Noto Sans JP">
+  <desc>0、100、200が並ぶ数直線で、101は次の100の倍数である200に切り上がり、100はそのまま100を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="230" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">ceilTo100</text>
+  <text x="415" y="82" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">入力 101</text>
+<line x1="397" y1="91" x2="387" y2="106" stroke="#c4c4ce" stroke-width="2" stroke-linecap="round"/>
+  <path d="M383 152V117H680V152" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<line x1="42" y1="164" x2="718" y2="164" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="80" y1="157" x2="80" y2="171" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="380" y1="157" x2="380" y2="171" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="680" y1="157" x2="680" y2="171" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <text x="80" y="196" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+  <text x="380" y="196" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">100</text>
+  <text x="680" y="196" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">200</text>
+<circle cx="380" cy="164" r="5" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="680" cy="164" r="5" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <text x="380" y="218" font-size="16" font-weight="500" fill="#1d1d24" text-anchor="middle">100はそのまま</text>
+</svg>

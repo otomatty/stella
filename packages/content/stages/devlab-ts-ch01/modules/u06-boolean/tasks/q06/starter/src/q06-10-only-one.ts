@@ -11,6 +11,7 @@
 //   補足: 判定式の結果は return の1行で返せる
 //   例: onlyOne(true, true) → false
 //   例: onlyOne(true, false) → true
+//   （図は Web の問題ページにあります）
 //
 // 2. hasSingleContact
 //   引数: mail（string）※ メールアドレス

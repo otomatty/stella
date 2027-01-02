@@ -1,4 +1,4 @@
-// 問2 割り勘で1人が払う金額を求める
+// 問2 割り勘で1人が払う金額を返す
 // 次の関数を完成させる。
 //
 // splitBill
@@ -11,6 +11,7 @@
 //     - すでに100円単位の金額ならそのまま（0円も含む）
 //   例: splitBill(10000, 3) → 3400
 //   例: splitBill(300, 3) → 100
+//   （図は Web の問題ページにあります）
 
 export function splitBill(total: number, people: number): number {
   // ここに書く

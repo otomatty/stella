@@ -18,6 +18,7 @@
 //   例: reception("山田", 18, true, true) → "山田さん（1,250円）"
 //   例: reception("B", 17, true, false) → "Bさん（対象外）"
 //   例: reception("A", 70, true, false) → "Aさん（2,500円）"
+//   （図は Web の問題ページにあります）
 //
 // 復習 問9、問12、問16、問19、01章Q01問15
 

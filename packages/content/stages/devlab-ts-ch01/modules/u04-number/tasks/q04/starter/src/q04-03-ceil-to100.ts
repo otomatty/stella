@@ -9,5 +9,6 @@
 //   補足: Math.ceil が使える
 //   例: ceilTo100(101) → 200
 //   例: ceilTo100(100) → 100
+//   （図は Web の問題ページにあります）
 
 export function ceilTo100() {}

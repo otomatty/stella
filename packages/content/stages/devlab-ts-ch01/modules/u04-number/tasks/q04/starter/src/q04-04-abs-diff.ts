@@ -10,5 +10,6 @@
 //   補足: Math.abs が使える
 //   例: absDiff(3, 10) → 7
 //   例: absDiff(-2, -2) → 0
+//   （図は Web の問題ページにあります）
 
 export function absDiff() {}

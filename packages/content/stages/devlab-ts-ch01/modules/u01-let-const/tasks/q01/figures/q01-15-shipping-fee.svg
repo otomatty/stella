@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 252" font-family="Noto Sans JP">
+  <desc>会員の送料は小計に関係なく無料です。会員でない人も小計が3,000円以上なら無料で、3,000円未満なら500円です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="252" rx="16" fill="#ffffff"/>
+  <image href="art:delivery-truck" x="80" y="17" width="64" height="64"/>
+  <text x="332" y="40" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">小計 3,000円以上</text>
+  <text x="332" y="66" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">ちょうど3,000円を含む</text>
+  <text x="600" y="40" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">小計 3,000円未満</text>
+  <rect x="24" y="87" width="176" height="62" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="112.0" y="125.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">会員</text>
+  <rect x="212" y="87" width="240" height="62" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="332.0" y="125.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">無料（0円）</text>
+  <rect x="464" y="87" width="272" height="62" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="600.0" y="125.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">無料（0円）</text>
+  <rect x="24" y="163" width="176" height="62" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="112.0" y="201.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">会員でない</text>
+  <rect x="212" y="163" width="240" height="62" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="332.0" y="201.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">無料（0円）</text>
+  <rect x="464" y="163" width="272" height="62" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="600.0" y="201.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">送料 500円</text>
+</svg>

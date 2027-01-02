@@ -24,6 +24,7 @@
 //     それ以外 → 末尾の "…" を含めてちょうど max 文字に縮める
 //   例: truncate("TypeScript入門", 6) → "TypeS…"
 //   例: truncate("短い文", 3) → "短い文"
+//   （図は Web の問題ページにあります）
 //
 // 3. maskEmail
 //   引数: email（string）※ メールアドレス

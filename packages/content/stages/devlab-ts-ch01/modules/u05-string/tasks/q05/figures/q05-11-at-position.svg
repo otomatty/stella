@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 276" font-family="Noto Sans JP">
+  <desc>「taro@example.com」の文字の位置を先頭から0、1、2、3、4と数えると、「@」の位置は4です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="276" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">atPosition</text>
+  <text x="380" y="70" font-size="20" font-weight="500" fill="#1d1d24" text-anchor="middle">入力  "taro@example.com"</text>
+  <text x="165" y="104" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="135" y="116" width="60" height="50" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="165.0" y="148.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">t</text>
+  <text x="237" y="104" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="207" y="116" width="60" height="50" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="237.0" y="148.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">a</text>
+  <text x="309" y="104" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="279" y="116" width="60" height="50" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="309.0" y="148.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">r</text>
+  <text x="381" y="104" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">3</text>
+  <rect x="351" y="116" width="60" height="50" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="381.0" y="148.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">o</text>
+  <text x="453" y="104" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">4</text>
+  <rect x="423" y="116" width="60" height="50" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="453.0" y="148.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">@</text>
+  <text x="495" y="148" font-size="20" font-weight="500" fill="#62626e" text-anchor="start">example.com</text>
+  <path d="M453 174L453 198" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="348" y="208" width="210" height="48" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="453.0" y="239.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"@" の位置は 4</text>
+</svg>
