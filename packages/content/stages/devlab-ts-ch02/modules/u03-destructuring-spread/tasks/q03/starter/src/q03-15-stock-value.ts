@@ -4,12 +4,12 @@
 // 引数と戻り値に型注釈を付ける。
 //
 // 1. stockValue
-//   引数: { price, stock }（Item）
+//   引数: item（Item）
 //   戻り値: number
 //     在庫金額（価格 × 在庫）
 //   条件:
 //     - function で宣言する
-//     - 引数の位置で分割代入する
+//     - 引数の位置で { price, stock } に分割代入する
 //   例: stockValue({ id: 1, name: "りんご", price: 150, stock: 12 }) → 1800
 //
 // 2. projectedValue

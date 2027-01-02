@@ -9,11 +9,13 @@
 //   戻り値: string
 //     表に key の値がある → その値（空の文字列も含む）
 //     表に key がないか、値が undefined → fallback
+//   条件: toString・constructor・__proto__ も、表に登録したときだけ使う
 //   補足:
 //     - 表に登録されているかは Object.hasOwn で調べられる
 //     - キーがない場合の値は ?? で補える
 //   例: lookupOr({ ja: "こんにちは" }, "en", "?") → "?"
 //   例: lookupOr({ a: "" }, "a", "?") → ""
+//   例: lookupOr({}, "constructor", "?") → "?"
 //
 // 2. invoiceRows
 //   引数: prices（{ [sku: string]: number }）※ 商品コードごとの単価

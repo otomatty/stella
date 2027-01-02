@@ -4,12 +4,12 @@
 // 引数と戻り値に型注釈を付ける。
 //
 // 1. greetByName
-//   引数: { name }（User）
+//   引数: user（User）
 //   戻り値: string
 //     name を使った "こんにちは、山田さん" の形
 //   条件:
 //     - function で宣言する
-//     - 引数の位置で分割代入する
+//     - 引数の位置で { name } に分割代入する
 //   例: greetByName({ id: 1, name: "山田", age: 30, email: "y@example.com" }) → "こんにちは、山田さん"
 //
 // 2. greetAs
