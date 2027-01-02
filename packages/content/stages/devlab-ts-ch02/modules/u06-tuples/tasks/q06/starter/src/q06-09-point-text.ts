@@ -2,7 +2,7 @@
 // 次の関数を function で書く。引数と戻り値に型注釈を付ける。
 //
 // pointText
-//   引数: point（[number, number]）
+//   引数: [x, y]（[number, number]）
 //   戻り値: string
 //     x、y の順で並べた "(1, 2)" の形
 //   条件:

@@ -4,7 +4,7 @@
 // 引数と戻り値に型注釈を付ける。
 //
 // 1. stockValue
-//   引数: item（Item）
+//   引数: { price, stock }（Item）
 //   戻り値: number
 //     在庫金額（価格 × 在庫）
 //   条件:

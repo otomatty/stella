@@ -4,7 +4,7 @@
 // 引数と戻り値に型注釈を付ける。
 //
 // 1. isExpensive
-//   引数: item（Item）
+//   引数: { price }（Item）
 //   戻り値: boolean
 //     価格が1000円以上 → true
 //     価格が1000円未満 → false

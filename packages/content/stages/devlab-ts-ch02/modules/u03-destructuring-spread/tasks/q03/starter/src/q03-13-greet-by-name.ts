@@ -4,7 +4,7 @@
 // 引数と戻り値に型注釈を付ける。
 //
 // 1. greetByName
-//   引数: user（User）
+//   引数: { name }（User）
 //   戻り値: string
 //     name を使った "こんにちは、山田さん" の形
 //   条件:
