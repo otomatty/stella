@@ -1,5 +1,5 @@
 ---
-sourceRefs: [SRC-pg18-from, SRC-pg18-aggs, SRC-pg18-cond]
+sourceRefs: [SRC-pg18-from, SRC-pg18-aggs, SRC-pg18-cond, SRC-pg18-group]
 id: 3-1-2
 title: 残った空欄を数えない
 takeaway: "件数には右側で必ず値の入る番号を使い、合計の空欄は必要に応じて0にします。"
@@ -34,15 +34,15 @@ header: "複数の表を結び、数字を確かめる"
 # 例を読みます
 
 ```sql
-SELECT m.member_id, COUNT(v.visit_id) AS n
+SELECT m.member_id, m.name, COUNT(v.visit_id) AS n
 FROM members m
 LEFT JOIN visits v ON v.member_id = m.member_id
-GROUP BY m.member_id;
+GROUP BY m.member_id, m.name;
 ```
 
-会員9の来場番号はNULLです。番号を数えると0回になります。金額なら COALESCE(SUM(v.fee), 0) で0円にできます。
+番号と一緒に名前も表示するときは、GROUP BYに両方を並べます。会員9の来場番号はNULLなので、番号を数えると0回です。金額なら COALESCE(SUM(v.fee), 0) で0円にできます。
 
-<!-- ノート: 会員9の来場番号はNULLです。番号を数えると0回になります。金額なら COALESCE(SUM(v.fee), 0) で0円にできます。 -->
+<!-- ノート: 番号と一緒に名前も表示するときは、GROUP BYに両方を並べます。会員9の来場番号はNULLなので、番号を数えると0回です。金額なら COALESCE(SUM(v.fee), 0) で0円にできます。 -->
 
 ---
 

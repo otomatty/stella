@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "sql-audit/u06-difference@2",
-  "contentHash": "c12e811d656ba98e1f41a43e3406c08074a8c689f38666c518c32e13134f1792",
+  "unitId": "sql-audit/u06-difference@3",
+  "contentHash": "831e32f47b9adcf38acf027c3168b7e9e15dfcf1372aaa0250de8267ea6f1a72",
   "environmentRef": "db-02@1",
   "uses": [
     {
@@ -14,7 +14,13 @@
     },
     {
       "contentId": "l1-difference/t2-apply/slides.md",
-      "sourceRefs": ["SRC-pg18-cte", "SRC-pg18-group", "SRC-pg18-sets"],
+      "sourceRefs": [
+        "SRC-pg18-cte",
+        "SRC-pg18-group",
+        "SRC-pg18-sets",
+        "SRC-pg18-from",
+        "SRC-pg18-aggs"
+      ],
       "usedFor": "「二つの経路で金額を確かめる」の動作と注意点を確認。例と説明は教材用に作成。",
       "authorship": "summary",
       "reuse": "concept-reference",

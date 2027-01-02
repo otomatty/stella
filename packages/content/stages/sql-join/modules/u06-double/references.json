@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "sql-join/u06-double@2",
-  "contentHash": "e32822d42154602e5b0c9859ed690c8e16d15e32eb761357a87359cd0b787c46",
+  "unitId": "sql-join/u06-double@3",
+  "contentHash": "fb5edeeca9208eacfec27917dcd90b90eca5db8c12d294d3bac4203be3cb9d73",
   "environmentRef": "db-02@1",
   "uses": [
     {
@@ -14,7 +14,7 @@
     },
     {
       "contentId": "l1-double/t2-apply/slides.md",
-      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-cast", "SRC-pg18-from"],
+      "sourceRefs": ["SRC-pg18-aggs", "SRC-pg18-cast", "SRC-pg18-from", "SRC-pg18-group"],
       "usedFor": "「同じ表から三つの数を出す」の動作と注意点を確認。例と説明は教材用に作成。",
       "authorship": "summary",
       "reuse": "concept-reference",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.1",
-  "unitId": "sql-practice/u04-rebook@2",
-  "contentHash": "08f6573fd1f70d7d2969e9e0c1d5d8b1b2b710073f59be6549420bc74c1fb494",
+  "unitId": "sql-practice/u04-rebook@3",
+  "contentHash": "726b20c5bbc773971d316db5eca4a679ed8829e3122580f023da338f97344453",
   "environmentRef": "db-02@1",
   "uses": [
     {
@@ -10,7 +10,9 @@
         "SRC-pg18-update",
         "SRC-pg18-constraints",
         "SRC-pg18-trans",
-        "SRC-pg18-returning"
+        "SRC-pg18-returning",
+        "SRC-pg18-sub",
+        "SRC-pg18-aggs"
       ],
       "usedFor": "「再予約の番号を守る」の動作と注意点を確認。例と説明は教材用に作成。",
       "authorship": "summary",
