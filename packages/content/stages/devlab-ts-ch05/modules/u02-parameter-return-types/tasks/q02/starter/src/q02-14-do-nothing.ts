@@ -1,13 +1,28 @@
-// 問14 引数を受け取らず、何もしない関数（中身は空でよいが、
-// 書き方の検査の no-empty-function に引っかからないよう、中にコメントを1行書く）
-//     例: doNothing() → undefined
-// 戻り値の型は void と明記してください。
+// 問14 空欄や直前と同じ文を飛ばして記録する
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// recordIfNew(log: string[], text: string): boolean
-// 前後の空白を除いた文字が空か、直前と同じなら doNothing を呼んで false。ほかは末尾に記録して true。
-// 戻り値のない関数と、変更を真偽値で返す関数の違いを確認しましょう。
-// 例 recordIfNew([]," ") → false
+// 1. doNothing
+//   引数: なし
+//   戻り値: void
+//   条件:
+//     - 戻り値の型を void と明記し、何も処理しない
+//     - no-empty-function の検査に備え、中にコメントを1行書く
+//   例: doNothing() → undefined
+//
+// 2. recordIfNew
+//   引数: log（string[]）※ 記録済みの行
+//   引数: text（string）※ 新しい行の候補
+//   戻り値: boolean
+//     空か直前の行と同じ → doNothing を呼び、log を変えずに false
+//     それ以外 → log の配列そのものの末尾に足して true
+//   条件: 判定と記録には text の前後の空白を除いた文字列を使う
+//   例:
+//     const log = ["x"];
+//     recordIfNew(log, " ") → false
+//     recordIfNew(log, " x ") → false
+//     recordIfNew(log, " a ") → true
+//     recordIfNew(log, "x") → true
+//     log → ["x", "a", "x"]
 //
 // 復習 問1、問9、問13、05章Q01問10
 
