@@ -1,12 +1,25 @@
-// 問18 { name, memberId? } に memberId がなければ true（ゲスト）
-//     例: isGuest({ name: "山田" }) → true
-// 引数と戻り値には型注釈を付けます。
-// 値が省略されたかどうかは undefined と比較して確かめます。
+// 問18 会員番号を調べ、利用者をゲスト・会員・停止に分ける
+// 関数を2つ書く。どちらも export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// access(user: { name: string; readonly memberId?: number; enabled?: boolean }): "ゲスト" | "会員" | "停止"
-// 空白だけの名前か、enabled が明示的に false なら停止です。それ以外は isGuest を使います。会員番号0も有効です。
-// 例 access({name:"空"}) → "ゲスト"
+// 1. isGuest
+//   引数: user（{ name: string; memberId?: number }）
+//   戻り値: boolean
+//     memberId が undefined → true（ゲスト）
+//     memberId が数値（0も含む） → false
+//   条件: undefined と比較して調べる
+//   例: isGuest({ name: "山田" }) → true
+//   例: isGuest({ name: "佐藤", memberId: 0 }) → false
+//
+// 2. access
+//   引数: user（{ name: string; readonly memberId?: number; enabled?: boolean }）
+//   戻り値: "ゲスト" | "会員" | "停止"
+//     名前の前後の空白を除くと空、または enabled が false → "停止"
+//     isGuest が true → "ゲスト"
+//     それ以外 → "会員"
+//   条件: 上から順に確かめる。enabled の省略だけでは停止にしない
+//   例: access({ name: "空" }) → "ゲスト"
+//   例: access({ name: "空", memberId: 0, enabled: false }) → "停止"
 //
 // 復習 問2、問10、問16、02章Q01問1、01章Q05問9
 

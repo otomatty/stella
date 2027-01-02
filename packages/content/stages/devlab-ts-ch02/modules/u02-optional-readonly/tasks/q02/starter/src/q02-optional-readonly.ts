@@ -1,22 +1,48 @@
 // 問題
-// 1. 利用者を表す型 User を定義して export してください
-//    - id: 数値。後から書き換えられないように readonly にする
-//    - name: 文字列
-//    - nickname: 文字列。なくてもよい（オプションプロパティにする）
+// 利用者の型を作り、表示名を調べたり更新したりする。
+// 型を1つ、関数を3つ書く。すべて export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 2. displayName(user) を書いてください
-//    nickname があれば nickname を、なければ name を返す
-//    例: displayName({ id: 1, name: "山田太郎", nickname: "たろう" }) → "たろう"
-//        displayName({ id: 2, name: "佐藤花子" })                     → "佐藤花子"
-//    ヒント: ?? 演算子を使うと短く書ける
+// 1. 型 User
+//   id（number）。readonly にする
+//   name（string）
+//   nickname（string）。省略できる
 //
-// 3. hasNickname(user) を書いてください。nickname があれば true を返す
+// 2. displayName
+//   引数: user（User）
+//   戻り値: string
+//     nickname が文字列（空の文字列も含む） → nickname
+//     nickname が undefined → name
+//   補足: ?? が使える
+//   例: displayName({ id: 1, name: "山田太郎", nickname: "たろう" }) → "たろう"
+//   例: displayName({ id: 1, name: "空", nickname: "" }) → ""
 //
-// 追加する関数も同じファイルから export します。
-// updateProfile(user: User, changes: { name?: string; nickname?: string }): User
-// id を保った新しい利用者を返します。指定がなければ元の値を残します。指定された文字列の前後の空白を除き、
-// name が空なら Error、nickname が空ならプロパティ自体を省略します。入力は変えません。
-// 例 updateProfile({id:0,name:"A",nickname:"B"},{name:" C "}) → {id:0,name:"C",nickname:"B"}
+// 3. hasNickname
+//   引数: user（User）
+//   戻り値: boolean
+//     nickname が文字列（空の文字列も含む） → true
+//     nickname が undefined → false
+//   例: hasNickname({ id: 1, name: "山田太郎", nickname: "たろう" }) → true
+//   例: hasNickname({ id: 2, name: "佐藤花子" }) → false
+//
+// 4. updateProfile
+//   引数: user（User）
+//   引数: changes（{ name?: string; nickname?: string }）※ 名前と愛称の変更の指定
+//   戻り値: User
+//     id → 元の id
+//     name → 指定があればその値、なければ元の値
+//     nickname → 指定があればその値、なければ元の値
+//   条件:
+//     - 指定された文字列の前後の空白を除く
+//     - 更新後の name が空の文字列なら Error を投げる（メッセージは自由）
+//     - 愛称の指定がなく元の nickname が undefined なら、nickname を省く
+//     - 指定した愛称が空になった場合も nickname を省く
+//     - 入力を変えず、指定がなくても新しい利用者を返す
+//   例:
+//     user: { id: 0, name: "A", nickname: "B" }
+//     changes: { name: " C " }
+//     結果: { id: 0, name: "C", nickname: "B" }
+//   例: updateProfile({ id: 1, name: "空" }, { name: " " }) → Error を投げる
 //
 // 復習 問10、問16、問19、01章Q05問9、02章Q01問13
 

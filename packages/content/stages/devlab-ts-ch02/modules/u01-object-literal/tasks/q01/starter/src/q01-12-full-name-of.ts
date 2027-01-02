@@ -1,13 +1,25 @@
-// 問12 人 { firstName, lastName } を「姓 名」の順に半角スペースでつなぐ
-//     例: fullNameOf({ firstName: "太郎", lastName: "山田" }) → "山田 太郎"
-// 引数と戻り値には型注釈を付けます。
-// オブジェクトの型は { name: string; age: number } のように書きます。型に type で名前を付けてもかまいません。
+// 問12 姓と名をつなぎ、番号付きの名札を作る
+// 関数を2つ書く。どちらも export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// nameTag(person: { firstName: string; lastName: string }, number: number): { label: string; number: number }
-// 名と姓それぞれの前後の空白を除きます。fullNameOf で表示名を作り、
-// 番号とまとめて新しいオブジェクトにします。元の人の情報は変更しません。
-// 例 nameTag({firstName:" 花 ",lastName:" 森 "},7) → {label:"森 花",number:7}
+// 1. fullNameOf
+//   引数: person（{ firstName: string; lastName: string }）
+//   戻り値: string
+//     姓、名の順に半角スペース1つでつないだ文字列
+//   補足: 型に type で名前を付けてもよい
+//   例: fullNameOf({ firstName: "太郎", lastName: "山田" }) → "山田 太郎"
+//
+// 2. nameTag
+//   引数: person（{ firstName: string; lastName: string }）
+//   引数: number（number）※ 名札の番号
+//   戻り値: { label: string; number: number }
+//     label → 姓と名を fullNameOf でつないだ表示名
+//     number → 引数の number（0もそのまま）
+//   条件:
+//     - 姓と名は、それぞれ前後の空白を除いてからつなぐ
+//     - 元のオブジェクトを変えず、新しいオブジェクトを返す
+//   例: nameTag({ firstName: " 花 ", lastName: " 森 " }, 7) → { label: "森 花", number: 7 }
+//   例: nameTag({ firstName: "Ao", lastName: "Yano" }, 0) → { label: "Yano Ao", number: 0 }
 //
 // 復習 問1、問4、問5、01章Q02問6、01章Q05問9
 
