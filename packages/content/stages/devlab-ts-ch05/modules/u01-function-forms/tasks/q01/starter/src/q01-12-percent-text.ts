@@ -13,7 +13,7 @@
 //   引数: total（number）※ 総数
 //   戻り値: string
 //     total が0以下 → "未設定"
-//     total が正 → 制限した割合を percentText で表示した文字列
+//     total が正 → 割合を percentText で表示した文字列
 //   条件:
 //     - 関数式を const に代入する
 //     - 割合は done ÷ total。0未満なら 0、1を超えたら 1 にする

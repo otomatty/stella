@@ -1,23 +1,48 @@
 // 問題
-// 省略できる引数（オプション引数。name?: string のように ? を付ける）を使って、次の3つの関数を書いてください。
-// 引数と戻り値には型注釈を付けること。省略された引数の値は undefined になる。
+// 来訪者の名前を整えてあいさつする関数を4つ、function で書く。すべて export し、引数と戻り値に型注釈を付ける。
+// 省略できる引数には ? を付ける。省略すると値は undefined になる。
 //
-// 1. greet(name, title?)
-//    title があれば "山田部長、こんにちは"、なければ "山田さん、こんにちは"
+// 1. greet
+//   引数: name（string）
+//   引数: title?（string）※ 敬称。省略すると "さん"
+//   戻り値: string
+//     名前と敬称の後にあいさつを続けた "山田部長、こんにちは" の形
+//   条件: 空文字の title はそのまま使う
+//   例: greet("山田") → "山田さん、こんにちは"
 //
-// 2. formatName(last, first?, middle?)
-//    渡された部分だけを半角スペースでつなぐ。順番は last、middle、first
-//    例: formatName("Kennedy", "John", "F") → "Kennedy F John"、formatName("山田") → "山田"
+// 2. formatName
+//   引数: last（string）※ 姓
+//   引数: first?（string）※ 名
+//   引数: middle?（string）※ ミドルネーム
+//   戻り値: string
+//     last、middle、first の順で、渡された部分を半角スペースでつないだ文字列
+//   条件:
+//     - middle を渡すときも first は省略できる
+//     - 空文字は名前の一部として残す
+//   例: formatName("Kennedy", "John", "F") → "Kennedy F John"
+//   例: formatName("山田") → "山田"
 //
-// 3. createTag(name, color?)
-//    { name, color } を返す。color がなければ "gray"
+// 3. createTag
+//   引数: name（string）
+//   引数: color?（string）※ 色。省略すると "gray"
+//   戻り値: { name: string; color: string }
+//     name → 渡された名前
+//     color → 色。空文字もそのまま使う
+//   例: createTag("メモ") → { name: "メモ", color: "gray" }
 //
-// 追加する関数も同じファイルから export します。
-// visitorLine(last: string, first?: string, middle?: string, title?: string, color?: string): string
-// formatName で作った名前を greet と createTag の両方に渡し、あいさつの後ろに「 [色]」を続けます。
-// 空文字と引数の省略を区別します。
-// 例 visitorLine("山田") → "山田さん、こんにちは [gray]"
-// 関数は function で宣言し、上で指定された引数の書き方を守ります。
+// 4. visitorLine
+//   引数: last（string）※ 姓
+//   引数: first?（string）※ 名
+//   引数: middle?（string）※ ミドルネーム
+//   引数: title?（string）※ 敬称。省略すると "さん"
+//   引数: color?（string）※ 色。省略すると "gray"
+//   戻り値: string
+//     あいさつの後ろに半角スペースと角かっこで囲んだ色を添えた文字列
+//   条件:
+//     - formatName で作った名前を greet と createTag の両方に渡す
+//     - 空文字は省略として扱わない
+//   例: visitorLine("山田") → "山田さん、こんにちは [gray]"
+//   例: visitorLine("A", undefined, "B", "", "") → "A B、こんにちは []"
 //
 // 復習 問10、問12、問16、05章Q01問17、05章Q02問14
 
