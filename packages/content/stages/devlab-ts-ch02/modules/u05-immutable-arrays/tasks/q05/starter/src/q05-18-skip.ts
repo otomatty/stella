@@ -1,15 +1,33 @@
-// 問18 先頭の n 個を除いた新しい配列を返す
-//     例: skip([1, 2, 3, 4], 2) → [3, 4]
-// 引数と戻り値には型注釈を付けます。
-// 配列の一部を取り出すには slice が使えます。
+// 問18 先頭の要素を飛ばし、指定のページを取り出す
+// 関数を2つ書く。どちらも export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// page(numbers: readonly number[], options: { page?: number; size?: number }): { items: number[];
-//   more: boolean }
-// 1始まりのページ番号と件数を使い、skip で前のページを飛ばします。
-// 指定ページの新しい配列と、続きがあるかを返してください。省略は1ページ目、3件です。
-// どちらかが正の整数でなければ Error。
-// 例 page(Object.freeze([1,2,3,4]),{}) → {items:[1,2,3],more:true}
+// 1. skip
+//   引数: numbers（readonly number[]）
+//   引数: n（number）※ 先頭から飛ばす個数
+//   戻り値: number[]
+//     先頭の n 個を除いた新しい配列
+//     n が要素数以上なら []
+//   条件: 元の配列を変えない
+//   補足: slice が使える
+//   例: skip([1, 2, 3, 4], 2) → [3, 4]
+//   例: skip([1], 5) → []
+//
+// 2. page
+//   引数: numbers（readonly number[]）
+//   引数: options（{ page?: number; size?: number }）※ page は1始まりのページ番号、size は1ページの件数
+//   戻り値: { items: number[]; more: boolean }
+//     items → 指定ページの要素を元の順に入れた新しい配列
+//     more → 次のページに要素があれば true、なければ false
+//   条件:
+//     - 省略した値や undefined は page なら1、size なら3を使う
+//     - page か size が正の整数でなければ Error を投げる
+//     - Error のメッセージは自由
+//     - skip で指定ページより前の要素を飛ばす
+//     - 指定ページに要素がなければ items は []、more は false
+//     - 元の配列を変えない
+//   例: page([1, 2, 3, 4], {}) → { items: [1, 2, 3], more: true }
+//   例: page([2], { page: 2 }) → { items: [], more: false }
 //
 // 復習 問3、問4、問12、02章Q01問5、02章Q04問17
 
