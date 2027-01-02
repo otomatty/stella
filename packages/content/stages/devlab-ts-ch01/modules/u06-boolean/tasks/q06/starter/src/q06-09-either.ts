@@ -1,13 +1,29 @@
-// 問9 どちらか1つでも true なら true
-//     例: either(false, true) → true
-// 戻り値には型注釈を付けてください。
-// 判定式の結果を return の1行で返せます。
+// 問9 どちらかの条件を満たすか調べる
+// 関数を2つ書く。どちらも export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// isClosed(day: number, holiday: boolean, special: boolean): boolean
-// 曜日は日曜が0、土曜が6です。週末または祝日のときは休みですが、特別営業なら必ず開きます。
-// 休みかどうかを either を使って判定してください。
-// 例 isClosed(6,false,false) → true
+// 1. either
+//   引数: a（boolean）
+//   引数: b（boolean）
+//   戻り値: boolean
+//     1つでも true（両方とも true の場合を含む） → true
+//     両方とも false → false
+//   補足: 判定式の結果は return の1行で返せる
+//   例: either(false, true) → true
+//   例: either(false, false) → false
+//
+// 2. isClosed
+//   引数: day（number）※ 曜日の番号。0が日曜、6が土曜
+//   引数: holiday（boolean）※ 祝日なら true
+//   引数: special（boolean）※ 特別営業なら true
+//   戻り値: boolean
+//     特別営業の日 → false
+//     特別営業でなく、土曜・日曜・祝日のいずれか → true
+//     それ以外 → false
+//   条件: 週末か祝日かの判定に either を使う
+//   例: isClosed(6, false, false) → true
+//   例: isClosed(0, true, true) → false
+//   （図は Web の問題ページにあります）
 //
 // 復習 問5、問7、01章Q02問16
 

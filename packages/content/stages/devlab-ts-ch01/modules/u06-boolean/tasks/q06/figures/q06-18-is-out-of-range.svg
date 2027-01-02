@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" font-family="Noto Sans JP">
+  <desc>1から10までが範囲内です。端の1と10は範囲内なので false、11は範囲外なので true です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="250" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">isOutOfRange</text>
+  <text x="356" y="83" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">範囲内</text>
+  <text x="688" y="83" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">範囲外</text>
+  <line x1="44" y1="124" x2="733" y2="124" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <line x1="104" y1="124" x2="608" y2="124" stroke="#1f8a48" stroke-width="6" stroke-linecap="round"/>
+  <line x1="104" y1="113" x2="104" y2="135" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <text x="104" y="164" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <circle cx="104" cy="124" r="7" fill="#1f8a48" stroke="#1f8a48" stroke-width="2.5"/>
+  <line x1="608" y1="113" x2="608" y2="135" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <text x="608" y="164" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">10</text>
+  <circle cx="608" cy="124" r="7" fill="#1f8a48" stroke="#1f8a48" stroke-width="2.5"/>
+  <line x1="664" y1="113" x2="664" y2="135" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <text x="664" y="164" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">11</text>
+  <circle cx="664" cy="124" r="7" fill="#ffffff" stroke="#c93a3a" stroke-width="2.5"/>
+  <rect x="70" y="182" width="68" height="44" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="104.0" y="211.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false</text>
+  <rect x="558" y="182" width="68" height="44" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="592.0" y="211.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false</text>
+  <rect x="638" y="182" width="68" height="44" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="672.0" y="211.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true</text>
+  <text x="380" y="211" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">範囲外かどうか</text>
+</svg>

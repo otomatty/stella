@@ -1,18 +1,30 @@
-// 問19 在席ステータスから色を返す。"online" は "green"、"busy" は "red"、"offline" は "gray"
-// 引数: status（"online"、"busy"、"offline" のどれか。在席ステータス）
-// 出力: "online" なら "green"、"busy" なら "red"、"offline" なら "gray"
-// 例:
-//   statusColor("online") → "green"
-//   statusColor("busy") → "red"
-//   statusColor("offline") → "gray"
-// 条件: 引数も戻り値も、リテラル型を | でつないだ型注釈にする（引数は "online" | "busy" | "offline"、
-// 戻り値は "green" | "red" | "gray"）。string とは書かない。
+// 問19 在席ステータスから通知を送るか決める
+// 関数を2つ書く。どちらも function で宣言し、export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// notify(status: "online" | "busy" | "offline", message: string, urgent: boolean): "送信" | "保留" | "破棄"
-// 空白だけなら破棄。statusColor の結果が緑なら送信、赤は緊急時だけ送信します。送信できない場合は保留です。
-// 例 notify("online"," hi ",false) → "送信"
-// 関数は function で宣言し、引数と戻り値に型注釈を付けてください。
+// 1. statusColor
+//   引数: status（"online" | "busy" | "offline"）※ 在席ステータス
+//   戻り値: "green" | "red" | "gray"
+//     status が "online" → "green"
+//     status が "busy" → "red"
+//     status が "offline" → "gray"
+//   条件: 引数と戻り値の型はリテラル型を | でつなぐ。string とは書かない
+//   例: statusColor("online") → "green"
+//
+// 2. notify
+//   引数: status（"online" | "busy" | "offline"）※ 在席ステータス
+//   引数: message（string）※ 通知の内容
+//   引数: urgent（boolean）※ 緊急なら true
+//   戻り値: "送信" | "保留" | "破棄"
+//     内容が空の文字列か空白だけ → "破棄"
+//     内容があり、色が "green" → "送信"
+//     内容があり、色が "red" で緊急 → "送信"
+//     内容があり、色が "red" で緊急でない → "保留"
+//     内容があり、色が "gray" → "保留"
+//   条件: 色は statusColor で調べる
+//   例: notify("online", " hi ", false) → "送信"
+//   例: notify("online", " ", true) → "破棄"
+//   （図は Web の問題ページにあります）
 //
 // 復習 問7、問14、問18、01章Q05問9、01章Q06問19
 

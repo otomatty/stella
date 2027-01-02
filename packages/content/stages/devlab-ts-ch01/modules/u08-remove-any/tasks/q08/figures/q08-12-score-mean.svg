@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 234" font-family="Noto Sans JP">
+  <desc>得点が110・0・1なら、100を超えている110だけが100になり、補正後の得点の平均を整数に四捨五入した34を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="234" rx="16" fill="#ffffff"/>
+  <text x="380" y="34" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">scoreMean が返す平均点</text>
+  <text x="135" y="86" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">入力の得点</text>
+  <text x="380" y="86" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">補正後の得点</text>
+  <text x="625" y="86" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">返す値</text>
+  <rect x="30" y="101" width="210" height="72" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="135" y="144" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle"><tspan fill="#c93a3a">110</tspan> ・ 0 ・ 1</text>
+  <path d="M251 137L264 137" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="275" y="101" width="210" height="72" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="380.0" y="144.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">100 ・ 0 ・ 1</text>
+  <path d="M496 137L509 137" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="520" y="101" width="210" height="72" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="625.0" y="144.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">34</text>
+  <text x="135" y="204" font-size="17" font-weight="500" fill="#c93a3a" text-anchor="middle">110 は範囲外</text>
+  <text x="625" y="204" font-size="17" font-weight="500" fill="#62626e" text-anchor="middle">整数に四捨五入</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 248" font-family="Noto Sans JP">
+  <desc>「  Hello 」の先頭2つと末尾1つの空白がなくなり、英字が小文字になった「hello」が返ります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="248" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">normalize</text>
+  <text x="125" y="111" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">入力</text>
+  <rect x="204" y="80" width="106" height="48" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="257.0" y="111.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">␣ ␣</text>
+  <rect x="320" y="80" width="120" height="48" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="111.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">Hello</text>
+  <rect x="450" y="80" width="106" height="48" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="503.0" y="111.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">␣</text>
+  <text x="634" y="110" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">␣ は空白</text>
+  <path d="M380 136L380 174" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="125" y="210" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">結果</text>
+  <rect x="292" y="181" width="176" height="48" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="212.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">hello</text>
+  <text x="604" y="211" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">前後の空白なし・小文字</text>
+</svg>

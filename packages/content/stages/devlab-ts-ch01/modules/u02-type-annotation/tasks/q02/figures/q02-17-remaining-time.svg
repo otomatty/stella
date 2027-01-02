@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Noto Sans JP">
+  <desc>制限130秒で5秒経過すると、残り125秒は "2分05秒" です。経過時間が制限時間に届くと "終了" を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="270" rx="16" fill="#ffffff"/>
+  <text x="380" y="34" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">制限時間 130秒</text>
+  <text x="87" y="66" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">経過 5秒</text>
+  <line x1="55" y1="71" x2="55" y2="88" stroke="#62626e" stroke-width="2"/>
+  <rect x="40" y="89" width="26" height="47" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="66" y="89" width="654" height="47" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="393" y="119" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">残り 125秒</text>
+  <path d="M393 146L393 170" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="296" y="180" width="194" height="44" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="393.0" y="209.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"2分05秒"</text>
+  <text x="393" y="249" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">経過が制限時間に届くと "終了"</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 272" font-family="Noto Sans JP">
+  <desc>品物13個を1箱に4個まで詰めると、3箱に4個ずつ入り、最後の箱には1個が入るので、必要な箱は4箱です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="272" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">boxesNeeded    13個・1箱に4個</text>
+  <rect x="44" y="68" width="150" height="83" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="119" y="178" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">4個</text>
+<circle cx="101" cy="94" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="137" cy="94" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="101" cy="123" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="137" cy="123" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <rect x="218" y="68" width="150" height="83" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="293" y="178" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">4個</text>
+<circle cx="275" cy="94" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="311" cy="94" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="275" cy="123" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="311" cy="123" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <rect x="392" y="68" width="150" height="83" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="467" y="178" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">4個</text>
+<circle cx="449" cy="94" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="485" cy="94" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="449" cy="123" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="485" cy="123" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <rect x="566" y="68" width="150" height="83" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="641" y="178" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">1個</text>
+<circle cx="623" cy="94" r="8" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <rect x="268" y="199" width="224" height="53" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="232.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">必要な箱は 4箱</text>
+</svg>

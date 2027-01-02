@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Noto Sans JP">
+  <desc>単価1,000円を5個、クーポン0円では値引き後が5,000円ちょうどで、送料無料の合計5,000円です。単価100円を1個、クーポン500円では値引き後が0円になり、送料込みの合計は500円です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="320" rx="16" fill="#ffffff"/>
+  <text x="121" y="41" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">小計 − クーポン</text>
+  <text x="314" y="41" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">値引き後</text>
+  <text x="476" y="41" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">送料</text>
+  <text x="647" y="41" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">送料込みの合計</text>
+  <rect x="24" y="62" width="194" height="89" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="121.0" y="100.5" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">1,000円 × 5個</text>
+  <text x="121.0" y="126.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">5,000円 − 0円</text>
+  <path d="M226 107L242 107" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="250" y="62" width="128" height="89" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="314.0" y="113.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">5,000円</text>
+  <path d="M386 107L402 107" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="410" y="62" width="132" height="89" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="476.0" y="100.5" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">5,000円以上</text>
+  <text x="476.0" y="126.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">0円</text>
+  <path d="M550 107L566 107" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="574" y="62" width="162" height="89" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="655.0" y="113.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">5,000円</text>
+  <rect x="24" y="171" width="194" height="89" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="121.0" y="209.5" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">100円 × 1個</text>
+  <text x="121.0" y="235.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">100円 − 500円</text>
+  <path d="M226 216L242 216" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="250" y="171" width="128" height="89" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="314.0" y="222.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">0円</text>
+  <path d="M386 216L402 216" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="410" y="171" width="132" height="89" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="476.0" y="209.5" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">5,000円未満</text>
+  <text x="476.0" y="235.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">500円</text>
+  <path d="M550 216L566 216" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="574" y="171" width="162" height="89" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="655.0" y="222.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">500円</text>
+  <text x="380" y="294" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">クーポンが小計を超えると、値引き後は0円</text>
+</svg>

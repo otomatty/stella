@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 273" font-family="Noto Sans JP">
+  <desc>0から10までを両端を含む範囲とすると、-5は下端の0、5はそのまま5、15は上端の10になります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="273" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">clamp    0〜10に収める</text>
+  <text x="380" y="79" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">範囲内（両端を含む）</text>
+<line x1="44" y1="110" x2="716" y2="110" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="80" y1="103" x2="80" y2="117" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="230" y1="103" x2="230" y2="117" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="380" y1="103" x2="380" y2="117" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="530" y1="103" x2="530" y2="117" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+<line x1="680" y1="103" x2="680" y2="117" stroke="#62626e" stroke-width="2" stroke-linecap="round"/>
+  <text x="80" y="142" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">-5</text>
+  <text x="230" y="142" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+  <text x="380" y="142" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">5</text>
+  <text x="530" y="142" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">10</text>
+  <text x="680" y="142" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">15</text>
+<line x1="230" y1="110" x2="530" y2="110" stroke="#1f8a48" stroke-width="5" stroke-linecap="round"/>
+<circle cx="230" cy="110" r="5" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="530" cy="110" r="5" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="80" cy="110" r="5" fill="#ffffff" stroke="#c93a3a" stroke-width="2"/>
+<circle cx="680" cy="110" r="5" fill="#ffffff" stroke="#c93a3a" stroke-width="2"/>
+  <rect x="24" y="179" width="222" height="60" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="135.0" y="216.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">範囲外  -5 → 0</text>
+  <rect x="269" y="179" width="222" height="60" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="380.0" y="216.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">範囲内  5 → 5</text>
+  <rect x="514" y="179" width="222" height="60" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="625.0" y="216.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">範囲外  15 → 10</text>
+</svg>

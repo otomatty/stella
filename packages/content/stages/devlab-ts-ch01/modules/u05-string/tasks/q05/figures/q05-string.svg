@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 289" font-family="Noto Sans JP">
+  <desc>上限が6文字のとき「TypeScript入門」は「…」も含めて6文字の「TypeS…」になります。「abcdef」はすでに6文字なのでそのままです。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="289" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">truncate</text>
+  <text x="190" y="77" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">入力</text>
+  <text x="560" y="77" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">結果</text>
+  <rect x="40" y="96" width="300" height="58" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="190.0" y="132.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">TypeScript入門</text>
+  <path d="M354 125L396 125" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="410" y="96" width="300" height="58" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="560" y="120" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">TypeS…</text>
+  <text x="560" y="143" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">「…」も数えて6文字</text>
+  <rect x="40" y="177" width="300" height="58" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="190.0" y="213.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">abcdef</text>
+  <path d="M354 206L396 206" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="410" y="177" width="300" height="58" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="560" y="201" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">abcdef</text>
+  <text x="560" y="224" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">6文字なのでそのまま</text>
+  <text x="380" y="269" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">文字数の上限  6</text>
+</svg>

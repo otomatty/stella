@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 349" font-family="Noto Sans JP">
+  <desc>特別営業の日は開くので false です。特別営業でない土曜・日曜・祝日は休みで true、それ以外の日は開くので false です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="349" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">isClosed</text>
+  <image href="art:door-open" x="608" y="116" width="64" height="64"/>
+  <image href="art:door-closed" x="608" y="191" width="64" height="64"/>
+  <image href="art:door-open" x="608" y="266" width="64" height="64"/>
+  <text x="248" y="89" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">どんな日か</text>
+  <text x="516" y="89" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">休みかどうか</text>
+  <rect x="88" y="118" width="320" height="60" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="248" y="155" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">特別営業の日</text>
+  <rect x="436" y="118" width="160" height="60" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="516" y="142" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">開く</text>
+  <text x="516" y="166" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false</text>
+  <rect x="88" y="193" width="320" height="60" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="248" y="217" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">特別営業でない</text>
+  <rect x="436" y="193" width="160" height="60" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="516" y="217" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">休み</text>
+  <text x="516" y="241" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true</text>
+  <text x="248" y="241" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">土曜・日曜・祝日</text>
+  <rect x="88" y="268" width="320" height="60" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="248" y="305" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">それ以外の日</text>
+  <rect x="436" y="268" width="160" height="60" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="516" y="292" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">開く</text>
+  <text x="516" y="316" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false</text>
+</svg>

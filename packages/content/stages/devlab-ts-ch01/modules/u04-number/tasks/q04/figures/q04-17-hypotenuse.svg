@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 332" font-family="Noto Sans JP">
+  <desc>直角をはさむ辺が3と4なら斜辺は5です。点(1, 2)と点(4, 6)の直線距離は5で、5 ÷ 0.8 を切り上げると、移動に必要な歩数は7歩です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="332" rx="16" fill="#ffffff"/>
+  <text x="195" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">hypotenuse</text>
+  <text x="565" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">walkingDistance</text>
+<line x1="380" y1="26" x2="380" y2="276" stroke="#c4c4ce" stroke-width="2" stroke-linecap="round"/>
+<path d="M114 218V78L219 218Z" fill="#f5f5f8" stroke="#62626e" stroke-width="2.5"/>
+<path d="M114 201H131V218" fill="none" stroke="#62626e" stroke-width="2"/>
+  <text x="92" y="154" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">4</text>
+  <text x="165" y="244" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">3</text>
+  <text x="188" y="145" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">5</text>
+<line x1="508" y1="209" x2="613" y2="69" stroke="#1f8a48" stroke-width="3" stroke-linecap="round"/>
+<circle cx="508" cy="209" r="5" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="613" cy="69" r="5" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <text x="492" y="237" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">(1, 2)</text>
+  <text x="656" y="74" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">(4, 6)</text>
+  <text x="634" y="158" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">直線距離 5</text>
+  <rect x="460" y="249" width="214" height="64" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="567" y="272" font-size="16" font-weight="500" fill="#1d1d24" text-anchor="middle">5 ÷ 0.8 を切り上げ</text>
+  <text x="567" y="299" font-size="22" font-weight="700" fill="#1d1d24" text-anchor="middle">7歩</text>
+</svg>

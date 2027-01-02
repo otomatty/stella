@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 398" font-family="Noto Sans JP">
+  <desc>18歳以上70歳以下で免許がある人が参加でき、会員は1,250円、会員でない人は2,500円です。17歳の人や免許がない人は対象外と表示します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="398" rx="16" fill="#ffffff"/>
+  <image href="art:car" x="41" y="19" width="65" height="65"/>
+  <text x="413" y="51" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">参加対象は18歳以上70歳以下で、免許あり</text>
+  <text x="121" y="108" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">名前・年齢</text>
+  <text x="286" y="108" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">免許</text>
+  <text x="424" y="108" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">会員</text>
+  <text x="615" y="108" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">受付の表示</text>
+  <rect x="38" y="125" width="166" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="121.0" y="159.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">山田・18歳</text>
+  <rect x="216" y="125" width="140" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="286.0" y="159.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">あり</text>
+  <rect x="368" y="125" width="112" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="424.0" y="159.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">会員</text>
+  <rect x="492" y="125" width="246" height="54" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="615.0" y="159.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"山田さん（1,250円）"</text>
+  <rect x="38" y="191" width="166" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="121.0" y="225.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">A・70歳</text>
+  <rect x="216" y="191" width="140" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="286.0" y="225.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">あり</text>
+  <rect x="368" y="191" width="112" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="424.0" y="225.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">会員でない</text>
+  <rect x="492" y="191" width="246" height="54" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="615.0" y="225.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"Aさん（2,500円）"</text>
+  <rect x="38" y="257" width="166" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="121.0" y="291.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">B・17歳</text>
+  <rect x="216" y="257" width="140" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="286.0" y="291.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">あり</text>
+  <rect x="368" y="257" width="112" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="424.0" y="291.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">会員でない</text>
+  <rect x="492" y="257" width="246" height="54" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="615.0" y="291.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"Bさん（対象外）"</text>
+  <rect x="38" y="323" width="166" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="121.0" y="357.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">山田・18歳</text>
+  <rect x="216" y="323" width="140" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="286.0" y="357.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">なし</text>
+  <rect x="368" y="323" width="112" height="54" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="424.0" y="357.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">会員</text>
+  <rect x="492" y="323" width="246" height="54" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="615.0" y="357.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"山田さん（対象外）"</text>
+</svg>

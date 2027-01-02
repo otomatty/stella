@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Noto Sans JP">
+  <desc>6から3、10、5、16、8、4、2、1の順に変わります。1になるまでに8回変わります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="270" rx="16" fill="#ffffff"/>
+  <text x="78" y="40" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">最初</text>
+  <rect x="29" y="51" width="98" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="78.0" y="78.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">6</text>
+  <rect x="169" y="51" width="98" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="218.0" y="78.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">3</text>
+  <rect x="309" y="51" width="98" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="358.0" y="78.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">10</text>
+  <rect x="449" y="51" width="98" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="498.0" y="78.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">5</text>
+  <rect x="589" y="51" width="98" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="638.0" y="78.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">16</text>
+  <path d="M137 71L159 71" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M277 71L299 71" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M417 71L439 71" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M557 71L579 71" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M638 101L638 128" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="169" y="138" width="98" height="40" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="218.0" y="165.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <rect x="309" y="138" width="98" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="358.0" y="165.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <rect x="449" y="138" width="98" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="498.0" y="165.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">4</text>
+  <rect x="589" y="138" width="98" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="638.0" y="165.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">8</text>
+  <path d="M579 158L557 158" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M439 158L417 158" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M299 158L277 158" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="147" y="165" font-size="16" font-weight="500" fill="#1f8a48" text-anchor="end">到着</text>
+  <rect x="216" y="200" width="328" height="50" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="232.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1になるまで8回</text>
+</svg>

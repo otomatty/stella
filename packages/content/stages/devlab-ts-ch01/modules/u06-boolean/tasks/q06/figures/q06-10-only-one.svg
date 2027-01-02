@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 322" font-family="Noto Sans JP">
+  <desc>a と b の4通りのうち、どちらか片方だけが true の2通りは true です。両方とも true か、両方とも false なら false です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="322" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">onlyOne</text>
+  <text x="160" y="80" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">a</text>
+  <text x="380" y="80" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">b</text>
+  <text x="600" y="80" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">結果</text>
+  <rect x="64" y="95" width="192" height="43" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="160.0" y="123.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false</text>
+  <rect x="284" y="95" width="192" height="43" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="123.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false</text>
+  <rect x="504" y="95" width="192" height="43" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="600.0" y="123.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false</text>
+  <rect x="64" y="149" width="192" height="43" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="160.0" y="177.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false</text>
+  <rect x="284" y="149" width="192" height="43" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="177.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true</text>
+  <rect x="504" y="149" width="192" height="43" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="600.0" y="177.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true</text>
+  <rect x="64" y="203" width="192" height="43" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="160.0" y="231.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true</text>
+  <rect x="284" y="203" width="192" height="43" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="231.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false</text>
+  <rect x="504" y="203" width="192" height="43" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="600.0" y="231.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true</text>
+  <rect x="64" y="257" width="192" height="43" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="160.0" y="285.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true</text>
+  <rect x="284" y="257" width="192" height="43" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="285.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true</text>
+  <rect x="504" y="257" width="192" height="43" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="600.0" y="285.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false</text>
+</svg>

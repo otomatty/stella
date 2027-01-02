@@ -220,9 +220,11 @@ test("問題のレッスンは手元の進捗でロックし、提出は取り�
   const statement = lesson.getByTestId("lesson-doc");
   await statement.waitFor({ state: "visible" });
   await expect(lesson.getByRole("heading", { level: 1 })).toHaveText("問1 税込価格を返す");
-  await expect(statement.getByRole("heading")).toHaveCount(0);
+  await expect(statement.getByRole("heading")).toHaveText(["addTax"]);
   await expect(
-    statement.getByRole("paragraph").filter({ hasText: "税率10%。税額の1円未満は切り捨て" }),
+    statement
+      .getByRole("listitem")
+      .filter({ hasText: "税額は price の10%。1円未満の端数は切り捨て" }),
   ).toBeVisible();
   await expect(statement.locator("pre").filter({ hasText: "addTax(1000)" })).toContainText(
     "→ 1100",

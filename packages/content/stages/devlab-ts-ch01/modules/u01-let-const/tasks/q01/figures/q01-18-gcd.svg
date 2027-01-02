@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Noto Sans JP">
+  <desc>長さ12は長さ6が2つ、長さ18は長さ6が3つで埋まります。両方をちょうど分けられる最大の長さは6で、比は "2:3" です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="270" rx="16" fill="#ffffff"/>
+  <text x="380" y="32" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">どちらもちょうど分けられる長さ</text>
+  <text x="145" y="87" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">長さ 12</text>
+  <rect x="162" y="54" width="156" height="50" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="240.0" y="86.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">6</text>
+  <rect x="330" y="54" width="156" height="50" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="408.0" y="86.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">6</text>
+  <text x="145" y="149" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">長さ 18</text>
+  <rect x="162" y="116" width="156" height="50" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="240.0" y="148.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">6</text>
+  <rect x="330" y="116" width="156" height="50" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="408.0" y="148.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">6</text>
+  <rect x="498" y="116" width="156" height="50" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="576.0" y="148.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">6</text>
+  <rect x="162" y="187" width="240" height="62" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="282.0" y="212.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">最大公約数</text>
+  <text x="282.0" y="238.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">6</text>
+  <rect x="414" y="187" width="240" height="62" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="534.0" y="212.0" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">簡単な整数の比</text>
+  <text x="534.0" y="238.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"2:3"</text>
+</svg>

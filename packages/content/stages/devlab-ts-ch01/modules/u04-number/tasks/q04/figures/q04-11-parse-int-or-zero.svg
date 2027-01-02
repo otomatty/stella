@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 374" font-family="Noto Sans JP">
+  <desc>「42px」から読める整数は42で、「abc」からは読めないので0を返します。在庫「7個」では2個組が3つでき、1個が余るので6を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="374" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">parseIntOrZero</text>
+  <rect x="24" y="55" width="348" height="98" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="198" y="87" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"42px" → 42</text>
+  <text x="198" y="125" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">読めるのは 42 まで</text>
+  <rect x="388" y="55" width="348" height="98" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="562" y="87" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"abc" → 0</text>
+  <text x="562" y="125" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">整数を読めない</text>
+<line x1="24" y1="179" x2="736" y2="179" stroke="#c4c4ce" stroke-width="2" stroke-linecap="round"/>
+  <text x="380" y="216" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">evenStock    入力 "7個"</text>
+  <rect x="44" y="237" width="150" height="54" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="102" cy="264" r="7" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="136" cy="264" r="7" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <rect x="218" y="237" width="150" height="54" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="276" cy="264" r="7" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="310" cy="264" r="7" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <rect x="392" y="237" width="150" height="54" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="450" cy="264" r="7" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+<circle cx="484" cy="264" r="7" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <rect x="566" y="237" width="150" height="54" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+<circle cx="641" cy="264" r="7" fill="#c93a3a" stroke="#c93a3a" stroke-width="2"/>
+  <text x="641" y="317" font-size="16" font-weight="700" fill="#c93a3a" text-anchor="middle">1個余る</text>
+  <rect x="50" y="307" width="486" height="47" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="293.0" y="337.5" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">2個組が3つ  →  売れるのは6個</text>
+</svg>
