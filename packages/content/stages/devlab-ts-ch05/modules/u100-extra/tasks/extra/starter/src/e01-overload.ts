@@ -1,27 +1,40 @@
 // 問題
-// 引数の型によって戻り値の型が変わる関数は、オーバーロード（同じ名前の関数の型を複数並べる書き方）で表せます。
-// 次の2つの関数を、オーバーロードで書いてください。
-//
-// 1. convert(value)
-//    - 文字列を渡したら、数値にして返す（戻り値の型は number）
-//    - 数値を渡したら、文字列にして返す（戻り値の型は string）
-//    例: convert("42") → 42、convert(42) → "42"
-//
-// 2. pick(items, index?)
-//    - index を渡したら、その番号の要素を返す（戻り値の型は string | undefined）
-//    - index を省略したら、配列のコピーを返す（戻り値の型は string[]）
-//    引数の配列は readonly string[]
-//
+// オーバーロードは、同じ名前の関数の型を複数並べて、引数の型ごとに戻り値の型を変える書き方。
 // 書き方の例:
 //   export function f(value: string): number;
 //   export function f(value: number): string;
 //   export function f(value: string | number): number | string { … }
 //
-// 追加する関数も同じファイルから export します。
-// pickNumber(items: readonly string[], index?: number): number | undefined
-// index の指定時は pick で取り出した1件を、未指定ならコピーした配列を先頭から調べます。
-// 空欄を除き、convert で有限の数になった最初の値を返します。なければ undefined。
-// 例 pickNumber([" ","x","0","7"]) → 0
+// 関数を3つ書く。すべて export し、引数と戻り値に型注釈を付ける。
+//
+// 1. convert
+//   引数: value（string | number）
+//   戻り値: number | string
+//     value が文字列 → 数値に変えた値（型は number）
+//     value が数値 → 文字列に変えた値（型は string）
+//   条件: オーバーロードで書く
+//   例: convert("42") → 42
+//   例: convert(42) → "42"
+//
+// 2. pick
+//   引数: items（readonly string[]）
+//   引数: index?（number）
+//   戻り値: string | undefined | string[]
+//     index を渡した → その番号の要素。なければ undefined（型は string | undefined）
+//     index を省略した → items をコピーした新しい配列（型は string[]）
+//   条件: オーバーロードで書く
+//   例: pick(["a", "b"], 1) → "b"
+//   例: pick(["a", "b"]) → ["a", "b"]
+//
+// 3. pickNumber
+//   引数: items（readonly string[]）
+//   引数: index?（number）
+//   戻り値: number | undefined
+//     有限の数に変えられる最初の値。なければ undefined
+//   条件:
+//     - index を渡したら pick で取り出した1件だけ、省略したら pick でコピーした配列を先頭から調べる
+//     - 空白だけの文字列は飛ばし、convert で数値に変える
+//   例: pickNumber([" ", "x", "0", "7"]) → 0
 //
 // 復習 05章Q03問19、05章Q05問18、05章Q09問12
 

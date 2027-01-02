@@ -1,13 +1,13 @@
-// 問1 【型ガード】文字列か。戻り値の型は value is string
+// 問1 文字列かどうかを調べる
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
 //
-// 入力: value（unknown）
-// 出力: 真偽値。value が文字列なら true、そうでなければ false
-// 例:
-//   isText("a") → true
-//   isText(1) → false
-// 条件:
-//   - 戻り値の型は型述語（value is …）にする
-//   - 引数に型注釈を付ける
-//   - any は使わない
+// isText
+//   引数: value（unknown）
+//   戻り値: value is string
+//     文字列（空文字も含む） → true
+//     それ以外 → false
+//   条件: any は使わない
+//   例: isText("") → true
+//   例: isText(1) → false
 
 export function isText() {}

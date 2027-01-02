@@ -1,13 +1,44 @@
-// 問19 name の生徒の点数だけを score にした新しい配列を返す。元の配列と生徒は変えない
-//     例: updateScore(students, "山田", 90) → 山田の点数が 90 の新しい配列
-// 引数と戻り値には型注釈を付けてください。
-// ファイル内に定義済みの Student 型を使ってください。
+// 問19 点数を修正した一覧を作り、修正の件数を記録する
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Student 型は定義済み。
 //
-// 追加する関数も同じファイルから export します。
-// corrected(students: readonly Student[], { name, score }: { name: string; score: number },
-//   log: string[]): Student[]
-// 更新点が0〜100の整数でなければ Error。対象がなければログに「未登録」を加えコピーを返します。
-// 対象があれば名前と件数をログに追加し、updateScore で同名の全員を更新します。元の一覧は変更しません。
+// 1. updateScore
+//   引数: students（readonly Student[]）
+//   引数: name（string）※ 修正する生徒の名前
+//   引数: score（number）※ 修正後の点数
+//   戻り値: Student[]
+//     name と一致する生徒全員の点数を score にした新しい配列
+//   条件:
+//     - 生徒の並び順を保ち、該当する生徒の点数だけを変える
+//     - 元の配列や生徒のオブジェクトは変更しない
+//   例:
+//     const students = [
+//       { name: "山田", grade: 1, score: 80 },
+//       { name: "佐藤", grade: 2, score: 95 },
+//     ];
+//     updateScore(students, "山田", 90) → [{ ...students[0], score: 90 }, students[1]]
+//
+// 2. corrected
+//   引数: students（readonly Student[]）
+//   引数: { name, score }（{ name: string; score: number }）※ 修正する名前と点数
+//   引数: log（string[]）※ 記録を書き足す配列
+//   戻り値: Student[]
+//     score が0〜100の整数でない → Error を投げる（メッセージは自由）
+//     対象がいない → 元の配列のコピー
+//     対象がいる → updateScore で同名の全員を更新した配列
+//   条件:
+//     - 引数の位置で分割代入する
+//     - 点数を先に確かめる。0点も有効
+//     - 対象がいなければ "未登録"、いれば "空: 2件" の形で log の末尾に足す
+//     - 元の配列や生徒のオブジェクトは変更しない
+//   例:
+//     const students = [
+//       { name: "空", grade: 1, score: 60 },
+//       { name: "空", grade: 2, score: 60 },
+//     ];
+//     const log: string[] = [];
+//     corrected(students, { name: "空", score: 0 }, log).map((s) => s.score) → [0, 0]
+//     log → ["空: 2件"]
 //
 // 復習 問13、問17、問18、05章Q02問1、05章Q06問10、05章Q07問2
 

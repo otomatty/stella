@@ -1,16 +1,41 @@
-// 問12 点数の高い順に n 人を返す
-//     例: topStudents(students, 1) → [佐藤]
-// 引数と戻り値には型注釈を付けてください。
-// ファイル内に定義済みの Student 型を使ってください。
-// 元の配列や生徒のオブジェクトは変更しないでください。
-// sort を使う場合は、配列をコピーしてから並べ替えてください。
+// 問12 点数が上位の生徒を選ぶ
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Student 型は定義済み。
 //
-// 追加する関数も同じファイルから export します。
-// topGrade(students: readonly Student[], count: number, grade?: number): string[]
-// 学年の指定があれば該当する人だけを選び、topStudents で上位 count 人の名前を求めます。0件を許します。
-// 同点なら元の順です。
-// 例 topGrade(Object.freeze([{name:"空",grade:1,score:60},{name:"海",grade:2,score:90},{name:"山",
-//   grade:1,score:90}]),1) → ["海"]
+// 1. topStudents
+//   引数: students（readonly Student[]）
+//   引数: n（number）※ 選ぶ人数。0以上の整数
+//   戻り値: Student[]
+//     点数の高い順に最大 n 人を並べた配列
+//   条件:
+//     - 同点なら元の順を保つ
+//     - 元の配列や生徒のオブジェクトは変更しない
+//     - sort を使う場合は、配列をコピーしてから並べ替える
+//   例:
+//     const students = [
+//       { name: "山田", grade: 1, score: 80 },
+//       { name: "佐藤", grade: 2, score: 95 },
+//     ];
+//     topStudents(students, 1) → [students[1]]
+//
+// 2. topGrade
+//   引数: students（readonly Student[]）
+//   引数: count（number）※ 選ぶ人数。0以上の整数
+//   引数: grade?（number）※ 対象の学年。省略すると全学年
+//   戻り値: string[]
+//     対象から上位 count 人までの名前を点数の高い順に並べた配列。count が 0 なら []
+//   条件:
+//     - grade を指定したら、その学年の生徒を選ぶ
+//     - 上位の生徒は topStudents で選び、同点なら元の順を保つ
+//     - 元の配列や生徒のオブジェクトは変更しない
+//   例:
+//     const students = [
+//       { name: "空", grade: 1, score: 60 },
+//       { name: "海", grade: 2, score: 90 },
+//       { name: "山", grade: 1, score: 90 },
+//     ];
+//     topGrade(students, 1) → ["海"]
+//     topGrade(students, 2, 1) → ["山", "空"]
 //
 // 復習 問4、問6、問7、05章Q03問19、05章Q07問15
 
