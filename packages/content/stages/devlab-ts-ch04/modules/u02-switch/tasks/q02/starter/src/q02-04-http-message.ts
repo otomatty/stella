@@ -10,7 +10,7 @@
 //     500 → "Internal Server Error"
 //     それ以外 → "Unknown"
 //   条件:
-//     - function で宣言し、switch の2つ以上の case で分ける
+//     - function で宣言し、code を switch の2つ以上の case で分ける
 //     - どの case にも当てはまらない値は default で扱う
 //   例: httpMessage(404) → "Not Found"
 //   例: httpMessage(403) → "Unknown"

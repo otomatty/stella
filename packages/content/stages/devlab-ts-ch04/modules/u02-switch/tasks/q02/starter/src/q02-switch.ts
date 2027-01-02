@@ -31,7 +31,7 @@
 //     6 → "土"
 //     それ以外 → Error を投げる（メッセージは自由）
 //   条件:
-//     - function で宣言し、switch の2つ以上の case で分ける
+//     - function で宣言し、day を switch の2つ以上の case で分ける
 //     - 各 case の処理を return か break で終える
 //     - どの case にも当てはまらない値は default で扱う
 //   例: weekdayName(3) → "水"

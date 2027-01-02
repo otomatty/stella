@@ -8,7 +8,7 @@
 //     "W" → "S"
 //     "S" → "E"
 //     "E" → "N"
-//   条件: function で宣言し、switch の2つ以上の case で分ける
+//   条件: function で宣言し、direction を switch の2つ以上の case で分ける
 //   例: turnLeft("N") → "W"
 //
 // 2. turn

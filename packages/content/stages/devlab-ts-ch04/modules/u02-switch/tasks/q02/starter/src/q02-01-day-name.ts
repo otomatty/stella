@@ -13,7 +13,7 @@
 //     6 → "土"
 //     それ以外 → "?"
 //   条件:
-//     - function で宣言し、switch の2つ以上の case で分ける
+//     - function で宣言し、day を switch の2つ以上の case で分ける
 //     - どの case にも当てはまらない値は default で扱う
 //   例: dayName(1) → "月"
 
