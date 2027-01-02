@@ -1,13 +1,24 @@
-// 問6 "red"、"green"、"blue" を "#ff0000"、"#00ff00"、"#0000ff" にする
-//     例: colorHex("blue") → "#0000ff"
-// 引数と戻り値に型注釈を付けます。
-// switch 文で分けます。
+// 問6 色名を色コードに変え、選択中の色に印を付ける
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// colorBadge(color: "red" | "green" | "blue", selected: boolean): string
-// colorHex の色コードを大文字にして、選択中のときだけ先頭に「✓」を付けます。
-// 例 colorBadge("red",true) → "✓#FF0000"
-// colorHex は function で宣言し、引数を switch で2つ以上の case に分けてください。
+// 1. colorHex
+//   引数: color（"red" | "green" | "blue"）※ 色名
+//   戻り値: string
+//     "red" → "#ff0000"
+//     "green" → "#00ff00"
+//     "blue" → "#0000ff"
+//   条件: function で宣言し、color を switch の2つ以上の case で分ける
+//   例: colorHex("blue") → "#0000ff"
+//
+// 2. colorBadge
+//   引数: color（"red" | "green" | "blue"）※ 色名
+//   引数: selected（boolean）※ 選択中なら true
+//   戻り値: string
+//     選択中 → 色コードの先頭に "✓" を付けた文字列
+//     選択していない → 色コードだけ
+//   条件: colorHex で取得した色コードを大文字にする
+//   例: colorBadge("red", true) → "✓#FF0000"
+//   例: colorBadge("blue", false) → "#0000FF"
 //
 // 復習 問4、問5、01章Q07問19
 

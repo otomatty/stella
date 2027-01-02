@@ -1,8 +1,18 @@
-// 問9 要素を「-」でつないだ文字列を返す（join を使わない）
-//     例: joinWithDash(["a", "b", "c"]) → "a-b-c"
-// 引数と戻り値に型注釈を付けます。
-// 番号も使うところは for 文か for-of 文で回します。map や filter などでループを置き換えないでください。
-// joinWithDash は function で宣言し、for 文か for-of 文を使います。map、filter、reduce、forEach は使いません。
+// 問9 配列の要素をハイフンでつなぐ
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+//
+// joinWithDash
+//   引数: items（readonly string[]）
+//   戻り値: string
+//     要素が2つ以上 → 要素の間に "-" を入れてつないだ文字列
+//     要素が1つ → その要素（区切りは入れない）
+//     空の配列 → ""
+//   条件:
+//     - function で宣言し、for か for-of で繰り返す
+//     - 空文字も要素の1つとして扱う
+//     - join、map、filter、reduce、forEach は使わない
+//   例: joinWithDash(["a", "b", "c"]) → "a-b-c"
+//   例: joinWithDash(["", "b", ""]) → "-b-"
 //
 // 復習 問2、問6、02章Q04問11
 

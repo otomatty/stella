@@ -1,14 +1,27 @@
-// 問16 apple は "🍎"、banana は "🍌"、cherry は "🍒" を返す
-//     例: fruitEmoji("cherry") → "🍒"
-// 引数と戻り値に型注釈を付けます。
-// switch で分け、default で用意されている assertNever を呼んだ結果を返します。
+// 問16 果物の名前を絵文字に変える
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Fruit 型と assertNever は定義済み。
 //
-// 追加する関数も同じファイルから export します。
-// fruitLabels(items: readonly unknown[]): string[]
-// 文字列のみ前後の空白を除いて小文字に直します。Fruit に絞れる値は fruitEmoji に変え、ほかは「?」です。
-// 位置を保ちます。
-// 例 fruitLabels([" APPLE ",null,"cherry"]) → ["🍎","?","🍒"]
-// fruitEmoji は function で宣言し、switch の default で判定対象の変数をそのまま assertNever に渡してください。
+// 1. fruitEmoji
+//   引数: fruit（Fruit）
+//   戻り値: "🍎" | "🍌" | "🍒"
+//     "apple" → "🍎"
+//     "banana" → "🍌"
+//     "cherry" → "🍒"
+//   条件:
+//     - function で宣言し、fruit を switch で分ける
+//     - default では fruit をそのまま assertNever に渡し、その結果を返す
+//   例: fruitEmoji("cherry") → "🍒"
+//
+// 2. fruitLabels
+//   引数: items（readonly unknown[]）
+//   戻り値: string[]
+//     整えた文字列が "apple"、"banana"、"cherry" のいずれか → fruitEmoji の結果
+//     それ以外 → "?"
+//   条件:
+//     - 文字列だけ前後の空白を除き、小文字にする
+//     - 元の位置に1件ずつ入れる。空の配列なら []
+//   例: fruitLabels([" APPLE ", null, "cherry"]) → ["🍎", "?", "🍒"]
 //
 // 復習 問10、問14、問15、04章Q02問6、04章Q05問14、04章Q06問1
 

@@ -1,15 +1,28 @@
-// 問16 text をつなげていき、ちょうど length 文字にして返す（長くなった分は切る）
-//     例: repeatToLength("ab", 5) → "ababa"
-// 引数と戻り値に型注釈を付けます。
-// 繰り返しには while 文を使います。
-// length は0以上の整数。text が空のときは空文字を返します。
+// 問16 文字列を繰り返してラベルの長さをそろえる
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// paddedLabels(labels: readonly string[], width: number, fill: string): string[]
-// 各ラベルを幅 width にそろえます。長ければ先頭だけを残し、短ければ repeatToLength で末尾を補います。
-// 幅は0以上の整数で fill は空でない文字列です。
-// 例 paddedLabels(["A","abcde",""],4,"+-") → ["A+-+","abcd","+-+-"]
-// repeatToLength は function で宣言してください。
+// 1. repeatToLength
+//   引数: text（string）※ 繰り返す文字列
+//   引数: length（number）※ 仕上がりの文字数。0以上の整数
+//   戻り値: string
+//     text が空、または length が 0 → ""
+//     それ以外 → text をつなげ、長くなった分を切った length 文字の文字列
+//   条件: function で宣言し、while で繰り返す
+//   例: repeatToLength("ab", 5) → "ababa"
+//
+// 2. paddedLabels
+//   引数: labels（readonly string[]）
+//   引数: width（number）※ そろえる幅。0以上の整数
+//   引数: fill（string）※ 末尾を補う文字列。空文字は使わない
+//   戻り値: string[]
+//     幅を width にそろえたラベルを入力順に並べた配列
+//     長いラベル → 先頭から width 文字
+//     短いラベル → 末尾を補って width 文字
+//     幅が同じラベル → そのまま
+//     labels が空 → []
+//   条件: 短いラベルを補う文字列は repeatToLength で作る
+//   例: paddedLabels(["A", "abcde", ""], 4, "+-") → ["A+-+", "abcd", "+-+-"]
+//   例: paddedLabels(["xy"], 0, "_") → [""]
 //
 // 復習 問5、問12、問13、01章Q05問8、04章Q03問9
 

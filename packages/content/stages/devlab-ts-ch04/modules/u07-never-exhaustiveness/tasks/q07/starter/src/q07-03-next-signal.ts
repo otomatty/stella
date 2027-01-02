@@ -1,8 +1,17 @@
-// 問3 green → yellow → red → green の順に、次の色を返す
-//     例: nextSignal("yellow") → "red"
-// 引数と戻り値に型注釈を付けます。
-// switch で分け、default で用意されている assertNever を呼んだ結果を返します。
-// nextSignal は function で宣言し、switch の default で判定対象の変数をそのまま assertNever に渡してください。
+// 問3 信号の次の色を返す
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+// Signal 型と assertNever は定義済み。
+//
+// nextSignal
+//   引数: signal（Signal）
+//   戻り値: Signal
+//     "green" → "yellow"
+//     "yellow" → "red"
+//     "red" → "green"
+//   条件:
+//     - function で宣言し、signal を switch で分ける
+//     - default では signal をそのまま assertNever に渡し、その結果を返す
+//   例: nextSignal("yellow") → "red"
 //
 // 復習 問1、問2、04章Q02問17
 

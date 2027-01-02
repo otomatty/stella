@@ -1,8 +1,16 @@
-// 問4 最大値の番号（0から数える）を返す。同じなら先の方。空の配列なら -1
-//     例: indexOfMax([3, 9, 2]) → 1
-// 引数と戻り値に型注釈を付けます。
-// 番号も使うところは for 文か for-of 文で回します。map や filter などでループを置き換えないでください。
-// indexOfMax は function で宣言し、for 文か for-of 文を使います。map、filter、reduce、forEach は使いません。
+// 問4 いちばん大きい数の番号を探す
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+//
+// indexOfMax
+//   引数: numbers（readonly number[]）
+//   戻り値: number
+//     要素がある → 最大値の番号（0から数える）
+//     空の配列 → -1
+//   条件:
+//     - function で宣言し、for か for-of で繰り返す
+//     - 最大値が同じなら先に出た方を選ぶ
+//     - map、filter、reduce、forEach は使わない
+//   例: indexOfMax([-2, -1, -1]) → 1
 //
 // 復習 問1、問3、04章Q01問2
 
