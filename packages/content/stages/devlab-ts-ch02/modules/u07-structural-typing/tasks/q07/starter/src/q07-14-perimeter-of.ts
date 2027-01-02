@@ -1,11 +1,22 @@
-// 問14 周りの長さ（(width + height) × 2）を返す
-//     例: perimeterOf({ width: 3, height: 4 }) → 14
-// 引数と戻り値には型注釈を付けます。
+// 問14 図形の周りの長さを求め、複数の図形の分を合計する
+// 関数を2つ書く。どちらも export する。
+// Box 型と Paper 型は定義済み。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// frameTotal(shapes: readonly { width: number; height: number }[]): number
-// 各図形の共通の2辺だけを受け取り、perimeterOf で求めた周の長さを合計します。空なら0です。
-// 例 frameTotal([{width:2,height:5},{width:1,height:3}]) → 22
+// 1. perimeterOf
+//   引数: x（{ width: number; height: number }）
+//   戻り値: number
+//     (width + height) × 2
+//   条件: Box と Paper のどちらも受け取る
+//   例: perimeterOf({ width: 3, height: 4 }) → 14
+//
+// 2. frameTotal
+//   引数: shapes（readonly { width: number; height: number }[]）
+//   戻り値: number
+//     perimeterOf で求めた周りの長さの合計。空の配列なら0
+//   条件: 幅と高ささえあれば、奥行きなどの項目があっても受け取る
+//   例: frameTotal([{ width: 2, height: 5 }, { width: 1, height: 3 }]) → 22
+//   例: frameTotal([]) → 0
 //
 // 復習 問5、問6、問12、02章Q01問10、02章Q04問1
 
