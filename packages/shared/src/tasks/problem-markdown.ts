@@ -449,7 +449,8 @@ function legacyComment(details: readonly string[]): string {
 
 const sectionHeading = /^(\d+\.\s+)?(?:(型|定数)\s+)?([A-Za-z_$][\w$]*)$/;
 const sectionLabel = /^(引数|戻り値|値|型|条件|補足|例)[:：][ \t　]*(.*)$/;
-const argument = /^([A-Za-z_$][\w$]*)(\?)?（(.+?)）(?:[ \t　]*※[ \t　]*(.*))?$/;
+const argument =
+  /^((?:\.\.\.)?[A-Za-z_$][\w$]*|\{.*?\}|\[.*?\])(\?)?（(.+?)）(?:[ \t　]*※[ \t　]*(.*))?$/;
 const unionIntroduction = /^次の(?:どちら|どれ)か$/;
 const inferredReturn = /^型注釈は書かない/;
 const typeKeywords = new Set(["readonly", "typeof", "keyof", "extends", "infer", "is", "new"]);
@@ -655,9 +656,9 @@ function dedent(lines: readonly string[]) {
 
 type Parameter = { name: string; optional: boolean };
 
-function longExample(name: string, parameters: readonly Parameter[], children: readonly string[]) {
+function longExample(name: string, parameters: readonly Parameter[], lines: readonly string[]) {
   const fields: { key: string; lines: string[] }[] = [];
-  for (const line of dedent(children)) {
+  for (const line of lines) {
     const field = /^([A-Za-z_$][\w$]*|結果)[:：][ \t　]*(.*)$/.exec(line);
     const current = fields.at(-1);
     if (field) fields.push({ key: field[1], lines: [field[2]] });
@@ -821,9 +822,16 @@ function renderStructuredSection(
             blocks.push(codeFence(exampleCode(sample)));
           }
         } else {
-          const code = longExample(name, args, children);
+          const lines = dedent(children);
+          const sample = lines.join("\n");
+          const code = longExample(name, args, lines);
           if (code) blocks.push(codeFence(code));
-          else if (children.length) blocks.push(dedent(children).join("\n"));
+          else if (lines.length) {
+            // 改行直後の矢印も区切りとして調べ、表示には元の改行と字下げを使う。
+            const hasCallResult = inspectCode(sample.replaceAll("\n→ ", "\n → ")).firstArrow >= 0;
+            const hasResultField = lines.some((line) => /^結果[:：]/.test(line.trimStart()));
+            blocks.push(hasCallResult && !hasResultField ? codeFence(sample) : sample);
+          }
         }
         break;
       }
@@ -868,6 +876,7 @@ function structuredComment(lines: readonly string[]): string | undefined {
       const arg = label === "引数" ? argument.exec(value) : null;
       if (arg) {
         names.add(arg[1]);
+        for (const token of identifiers(arg[1])) names.add(token);
         for (const token of identifiers(arg[3])) names.add(token);
       }
       if (label === "戻り値" || label === "型") {

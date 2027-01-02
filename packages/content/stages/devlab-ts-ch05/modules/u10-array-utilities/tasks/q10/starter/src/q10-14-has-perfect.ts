@@ -1,14 +1,36 @@
-// 問14 100点の生徒が1人でもいれば true（some を使う）
-//     例: hasPerfect(students) → false
-// 引数と戻り値には型注釈を付けてください。
-// ファイル内に定義済みの Student 型を使ってください。
-// 元の配列や生徒のオブジェクトは変更しないでください。
+// 問14 満点の生徒がいるか学年ごとに調べる
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Student 型は定義済み。
 //
-// 追加する関数も同じファイルから export します。
-// perfectGrades(students: readonly Student[]): number[]
-// 満点の人がいる学年を、重複なしの昇順で返します。各学年の判定には hasPerfect を使います。
-// 例 perfectGrades([{name:"a",grade:2,score:100},{name:"b",grade:1,score:100},{name:"c",grade:2,
-//   score:100}]) → [1,2]
+// 1. hasPerfect
+//   引数: students（readonly Student[]）
+//   戻り値: boolean
+//     100点の生徒が1人でもいる → true
+//     100点の生徒がいない → false
+//   条件:
+//     - some を使う
+//     - 元の配列や生徒のオブジェクトは変更しない
+//   例:
+//     const students = [
+//       { name: "山田", grade: 1, score: 99 },
+//       { name: "佐藤", grade: 2, score: 100 },
+//     ];
+//     hasPerfect(students) → true
+//
+// 2. perfectGrades
+//   引数: students（readonly Student[]）
+//   戻り値: number[]
+//     満点の生徒がいる学年を小さい順に並べた配列。該当する学年がなければ []
+//   条件:
+//     - 学年ごとに hasPerfect で調べ、学年の重複は除く
+//     - 元の配列や生徒のオブジェクトは変更しない
+//   例:
+//     const students = [
+//       { name: "空", grade: 2, score: 100 },
+//       { name: "海", grade: 1, score: 100 },
+//       { name: "山", grade: 2, score: 100 },
+//     ];
+//     perfectGrades(students) → [1, 2]
 //
 // 復習 問3、問4、問11、05章Q05問20、05章Q07問5
 

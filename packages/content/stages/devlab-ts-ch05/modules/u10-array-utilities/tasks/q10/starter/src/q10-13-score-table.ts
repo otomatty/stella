@@ -1,15 +1,38 @@
-// 問13 { 名前: 点数 } のオブジェクトを返す
-//     例: scoreTable(students) → { 山田: 80, 佐藤: 95 }
-// 引数と戻り値には型注釈を付けてください。
-// ファイル内に定義済みの Student 型を使ってください。
-// 元の配列や生徒のオブジェクトは変更しないでください。
-// 同じ名前が複数あれば最後の点数を使います。
+// 問13 名前から点数を引ける表を作る
+// 関数を2つ書く。どちらも export し、引数と戻り値に型注釈を付ける。
+// Student 型は定義済み。
 //
-// 追加する関数も同じファイルから export します。
-// mergeTables(...groups: (readonly Student[])[]): { [name: string]: number }
-// 複数の組を順につなぎ、同名なら後の組を優先して scoreTable に渡します。元は変えません。
-// 例 mergeTables(Object.freeze([{name:"空",grade:1,score:60},{name:"海",grade:2,score:90},{name:"山",
-//   grade:1,score:90}]),[{name:"空",grade:1,score:0}]) → {空:0,海:90,山:90}
+// 1. scoreTable
+//   引数: students（readonly Student[]）
+//   戻り値: { [name: string]: number }
+//     名前をキーに点数を入れたオブジェクト
+//   条件:
+//     - 同じ名前が複数あれば最後の点数を使う
+//     - 元の配列や生徒のオブジェクトは変更しない
+//   例:
+//     const students = [
+//       { name: "山田", grade: 1, score: 80 },
+//       { name: "佐藤", grade: 2, score: 95 },
+//     ];
+//     scoreTable(students) → { 山田: 80, 佐藤: 95 }
+//
+// 2. mergeTables
+//   引数: ...groups（(readonly Student[])[]）※ 生徒の組。個数は自由
+//   戻り値: { [name: string]: number }
+//     全体の名前と点数をまとめたオブジェクト。組がなければ {}
+//   条件:
+//     - 複数の組を入力順につないで scoreTable に渡す
+//     - 同じ名前が別の組にあれば後の組を優先する
+//     - 元の配列や生徒のオブジェクトは変更しない
+//   例:
+//     const first = [
+//       { name: "空", grade: 1, score: 60 },
+//       { name: "海", grade: 2, score: 90 },
+//     ];
+//     const second = [
+//       { name: "空", grade: 1, score: 0 },
+//     ];
+//     mergeTables(first, second) → { 空: 0, 海: 90 }
 //
 // 復習 問8、問9、問12、05章Q02問1、05章Q05問18
 

@@ -1,10 +1,17 @@
-// 問5 predicate が true になる要素が1つでもあれば true
-//     例: someMatch([1, 3], (n) => n > 2) → true
-// 引数と戻り値には型注釈を付けてください。
-// someMatch の引数は numbers: readonly number[], predicate: (n: number) => boolean です。
-// map、filter、find、some、every、reduce などは使わず、for-of や for で回してコールバックを直接呼んでください。
-// 結果が確定した後の要素では predicate を呼びません。
-// someMatch は function で宣言し、for または for-of の中で渡された関数を呼びます。
+// 問5 条件に合う数値が一つでもあるか調べる
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+//
+// someMatch
+//   引数: numbers（readonly number[]）
+//   引数: predicate（(n: number) => boolean）※ 先頭から1要素ずつ判定する
+//   戻り値: boolean
+//     判定が true の要素がある → true
+//     それ以外 → false
+//   条件:
+//     - function で宣言し、for か for-of の中で predicate を呼ぶ
+//     - 最初に true が出たところで呼ぶのをやめる
+//     - map、filter、find、some、every、reduce、forEach は使わない
+//   例: someMatch([1, 3], (n) => n > 2) → true
 //
 // 復習 問2、問4、05章Q05問9
 

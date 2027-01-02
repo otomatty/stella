@@ -1,15 +1,25 @@
-// 問14 { pref, city, line } をつなぐ。line を省略したら付けない
-//     例: addressText({ pref: "東京都", city: "渋谷区" }) → "東京都渋谷区"
-// 引数と戻り値には型注釈を付けてください。
-// オブジェクトは引数の位置で分割代入してください。
+// 問14 住所と宛名を2行にまとめる
+// 関数を2つ、function で書く。どちらも export し、引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// mailLabel({ name, address }: { name: string; address: { pref: string; city: string; line?: string } },
-//   honorific?: string): string
-// 受取人と住所を引数で分割代入し、addressText の結果と宛名を改行1個でつなぎます。
-// 宛名は前後の空白を取った名前に敬称を続けます。敬称の省略時は「様」、空文字なら敬称を付けません。
-// 例 mailLabel({name:" 部長 ",address:{pref:"東京都",city:"北区"}}) → "東京都北区\n部長様"
-// 関数は function で宣言し、上で指定された引数の書き方を守ります。
+// 1. addressText
+//   引数: { pref, city, line }（{ pref: string; city: string; line?: string }）※ line は省略すると ""
+//   戻り値: string
+//     pref、city、line の順につないだ文字列
+//   条件: 引数の位置で分割代入し、省略時の値もそこに書く
+//   例: addressText({ pref: "東京都", city: "渋谷区" }) → "東京都渋谷区"
+//
+// 2. mailLabel
+//   引数: { name, address }（{ name: string; address: { pref: string; city: string; line?: string } }）
+//   引数: honorific?（string）※ 敬称。省略すると "様"。空文字なら敬称を付けない
+//   戻り値: string
+//     住所と宛名を改行1つでつないだ文字列
+//   条件:
+//     - 1つ目の引数は引数の位置で分割代入する
+//     - 住所は addressText で作る
+//     - 宛名は name の前後の空白を除き、後ろに敬称を付ける
+//   例:
+//     const address = { pref: "東京都", city: "北区" };
+//     mailLabel({ name: " 部長 ", address }) → "東京都北区\n部長様"
 //
 // 復習 問5、問10、問13、05章Q03問3
 

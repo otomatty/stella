@@ -1,16 +1,16 @@
-// 問4 【型ガード】すべての要素が文字列の配列か。戻り値の型は value is string[]
+// 問4 文字列だけが入った配列かどうかを調べる
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
 //
-// 入力: value（unknown）
-// 出力: 真偽値。value が配列で、すべての要素が文字列なら true、そうでなければ false
-// 例:
-//   isStringArray(["a", "b"]) → true
-//   isStringArray(["a", 1]) → false
-//   isStringArray("ab") → false
-// 条件:
-//   - 戻り値の型は型述語（value is …）にする
-//   - 引数に型注釈を付ける
-//   - 配列かどうかの判定には Array.isArray を使う
-//   - any は使わない
+// isStringArray
+//   引数: value（unknown）
+//   戻り値: value is string[]
+//     すべての要素が文字列の配列（空の配列も含む） → true
+//     それ以外 → false
+//   条件:
+//     - 配列かどうかの判定には Array.isArray を使う
+//     - any は使わない
+//   例: isStringArray([]) → true
+//   例: isStringArray("ab") → false
 //
 // 復習 問1、問2、04章Q06問14
 

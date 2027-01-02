@@ -1,8 +1,16 @@
-// 問8 要素を separator でつなぐ。separator を省略したら ", "
-//     例: joinItems(["a", "b"]) → "a, b"
-// 省略時の値は、引数に times = 2 のように書いてください。
-// 必須の引数と戻り値には型注釈を付けてください。
-// 関数は function で宣言し、上で指定された引数の書き方を守ります。
+// 問8 配列の要素を区切り文字でつなぐ
+// 次の関数を function で書く。必須の引数と戻り値に型注釈を付ける。
+//
+// joinItems
+//   引数: items（readonly string[]）
+//   引数: separator（string）※ 区切り。省略すると ", "
+//   戻り値: string
+//     items を separator でつないだ文字列。空の配列なら ""
+//   条件:
+//     - 省略時の値は separator = ", " のように引数に書き、型注釈は付けない
+//     - separator に空文字を渡したら要素をそのままつなぐ
+//   例: joinItems(["a", "b"]) → "a, b"
+//   例: joinItems(["a", "b"], "") → "ab"
 //
 // 復習 問5、問6、02章Q04問11
 

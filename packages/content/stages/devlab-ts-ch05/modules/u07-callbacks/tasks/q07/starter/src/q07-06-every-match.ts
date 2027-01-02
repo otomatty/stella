@@ -1,10 +1,17 @@
-// 問6 すべての要素で predicate が true なら true。空の配列は true
-//     例: everyMatch([2, 4], (n) => n % 2 === 0) → true
-// 引数と戻り値には型注釈を付けてください。
-// everyMatch の引数は numbers: readonly number[], predicate: (n: number) => boolean です。
-// map、filter、find、some、every、reduce などは使わず、for-of や for で回してコールバックを直接呼んでください。
-// 結果が確定した後の要素では predicate を呼びません。
-// everyMatch は function で宣言し、for または for-of の中で渡された関数を呼びます。
+// 問6 すべての数値が条件に合うか調べる
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+//
+// everyMatch
+//   引数: numbers（readonly number[]）
+//   引数: predicate（(n: number) => boolean）※ 先頭から1要素ずつ判定する
+//   戻り値: boolean
+//     判定が false の要素がある → false
+//     それ以外（空の配列も含む） → true
+//   条件:
+//     - function で宣言し、for か for-of の中で predicate を呼ぶ
+//     - 最初に false が出たところで呼ぶのをやめる
+//     - map、filter、find、some、every、reduce、forEach は使わない
+//   例: everyMatch([2, 4], (n) => n % 2 === 0) → true
 //
 // 復習 問4、問5、05章Q05問8
 
