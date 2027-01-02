@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 273" font-family="Noto Sans JP">
+  <desc>findNameで「BEE」を探すと、名前の前後の空白と英字の大小を区別しないので、最初に一致する1番目の「 Bee 」の位置が返ります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="273" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">findName</text>
+  <text x="380" y="67" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">探す名前は "BEE"</text>
+  <text x="220" y="100" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">名前の配列</text>
+  <rect x="42" y="135" width="110" height="41" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="97.0" y="162" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"A"</text>
+  <text x="97.0" y="127" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <text x="97.0" y="200" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">一致しない</text>
+  <rect x="164" y="135" width="110" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="219.0" y="162" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">" Bee "</text>
+  <text x="219.0" y="127" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <text x="219.0" y="200" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">最初の一致</text>
+  <rect x="286" y="135" width="110" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="341.0" y="162" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"bee"</text>
+  <text x="341.0" y="127" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <text x="341.0" y="200" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">次の一致</text>
+  <path d="M413 155L493 155" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="506" y="135" width="211" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="611.5" y="162" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <text x="611.5" y="200" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">最初の位置</text>
+  <text x="380" y="245" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">番号は0から。名前の前後の空白と英字の大小は区別しない</text>
+</svg>

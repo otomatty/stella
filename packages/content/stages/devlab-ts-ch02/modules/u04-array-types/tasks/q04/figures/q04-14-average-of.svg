@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 305" font-family="Noto Sans JP">
+  <desc>validMeanは0以上100以下の得点0、100、1の平均を小数第1位までの33.7として返します。−1と105は範囲外です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="305" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">validMean</text>
+  <text x="220" y="74" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">得点の配列</text>
+  <rect x="48" y="108" width="106" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="101.0" y="135" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+  <text x="101.0" y="100" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <text x="101.0" y="173" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">範囲内</text>
+  <rect x="166" y="108" width="106" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="219.0" y="135" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">100</text>
+  <text x="219.0" y="100" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <text x="219.0" y="173" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">範囲内</text>
+  <rect x="284" y="108" width="106" height="41" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="337.0" y="135" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">−1</text>
+  <text x="337.0" y="100" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <text x="337.0" y="173" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">範囲外</text>
+  <rect x="48" y="211" width="106" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="101.0" y="238" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <text x="101.0" y="203" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">3</text>
+  <text x="101.0" y="276" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">範囲内</text>
+  <rect x="166" y="211" width="106" height="41" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="219.0" y="238" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">105</text>
+  <text x="219.0" y="203" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">4</text>
+  <text x="219.0" y="276" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">範囲外</text>
+  <text x="592" y="122" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">範囲内の3件の平均</text>
+  <path d="M408 159L465 159" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="478" y="138" width="228" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="592.0" y="165" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">33.7</text>
+  <text x="592" y="210" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">0と100も範囲内</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 237" font-family="Noto Sans JP">
+  <desc>alternatingTotalは0番目と2番目の小計20と8を偶数番目の合計28に、1番目と3番目の小計3と0を奇数番目の合計3にまとめます。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="237" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">alternatingTotal</text>
+  <text x="230" y="78" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">注文ごとの小計</text>
+  <rect x="39" y="113" width="87" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="82.5" y="140" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">20</text>
+  <text x="82.5" y="105" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <text x="82.5" y="178" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">偶数番目</text>
+  <rect x="138" y="113" width="87" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="181.5" y="140" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">3</text>
+  <text x="181.5" y="105" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <text x="181.5" y="178" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">奇数番目</text>
+  <rect x="237" y="113" width="87" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="280.5" y="140" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">8</text>
+  <text x="280.5" y="105" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <text x="280.5" y="178" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">偶数番目</text>
+  <rect x="336" y="113" width="87" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="379.5" y="140" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+  <text x="379.5" y="105" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">3</text>
+  <text x="379.5" y="178" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">奇数番目</text>
+  <path d="M438 133L493 133" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="615" y="78" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">番号で分けた合計</text>
+  <rect x="507" y="98" width="216" height="82" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="521" y="128" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">even</text>
+  <text x="709" y="128" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">28</text>
+  <line x1="517" y1="139" x2="713" y2="139" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="521" y="163" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">odd</text>
+  <text x="709" y="163" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">3</text>
+  <text x="602" y="211" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">evenは偶数番目、oddは奇数番目</text>
+</svg>

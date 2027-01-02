@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 477" font-family="Noto Sans JP">
+  <desc>4つのうち横長は0番目、2番目、3番目です。上限2件のlandscapeReportは面積の大きい順に3番目と0番目を選び、合計20をarea、元の位置[3, 0]をindicesとして返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="477" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">landscapeReport</text>
+  <text x="380" y="66" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">選ぶ件数の上限は2</text>
+  <text x="111" y="104" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="81.0" y="126.0" width="60" height="30" fill="#f5f5f8" stroke="#62626e" stroke-width="2"/>
+  <rect x="27" y="180" width="168" height="82" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="41" y="210" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">width</text>
+  <text x="181" y="210" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">4</text>
+  <line x1="37" y1="221" x2="185" y2="221" stroke="#c4c4ce"/>
+  <text x="41" y="245" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">height</text>
+  <text x="181" y="245" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <text x="111" y="296" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">面積8</text>
+  <text x="111" y="320" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">選ばれる</text>
+  <text x="290" y="104" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="267.5" y="118.5" width="45" height="45" fill="#f5f5f8" stroke="#62626e" stroke-width="2"/>
+  <rect x="206" y="180" width="168" height="82" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="220" y="210" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">width</text>
+  <text x="360" y="210" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">3</text>
+  <line x1="216" y1="221" x2="364" y2="221" stroke="#c4c4ce"/>
+  <text x="220" y="245" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">height</text>
+  <text x="360" y="245" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">3</text>
+  <text x="290" y="296" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">正方形</text>
+  <text x="290" y="320" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">対象外</text>
+  <text x="469" y="104" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="409.0" y="133.5" width="120" height="15" fill="#f5f5f8" stroke="#62626e" stroke-width="2"/>
+  <rect x="385" y="180" width="168" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="399" y="210" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">width</text>
+  <text x="539" y="210" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">8</text>
+  <line x1="395" y1="221" x2="543" y2="221" stroke="#c4c4ce"/>
+  <text x="399" y="245" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">height</text>
+  <text x="539" y="245" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <text x="469" y="296" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">面積8</text>
+  <text x="469" y="320" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">上限で外れる</text>
+  <text x="648" y="104" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">3</text>
+  <rect x="603.0" y="126.0" width="90" height="30" fill="#f5f5f8" stroke="#62626e" stroke-width="2"/>
+  <rect x="564" y="180" width="168" height="82" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="578" y="210" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">width</text>
+  <text x="718" y="210" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">6</text>
+  <line x1="574" y1="221" x2="722" y2="221" stroke="#c4c4ce"/>
+  <text x="578" y="245" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">height</text>
+  <text x="718" y="245" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <text x="648" y="296" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">面積12</text>
+  <text x="648" y="320" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">選ばれる</text>
+  <path d="M380 335L380 356" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="118" y="371" width="524" height="82" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="132" y="401" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">area（合計面積）</text>
+  <text x="628" y="401" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">20</text>
+  <line x1="128" y1="412" x2="632" y2="412" stroke="#c4c4ce"/>
+  <text x="132" y="436" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">indices（元の位置）</text>
+  <text x="628" y="436" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">[3, 0]</text>
+</svg>

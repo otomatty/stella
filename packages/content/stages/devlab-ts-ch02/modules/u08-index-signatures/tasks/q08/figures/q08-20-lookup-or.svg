@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" font-family="Noto Sans JP">
+  <desc>invoiceRowsは注文順に表示名と小計を並べ、合計300を返します。表示名の登録がない商品bはコード"b"で表示します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="580" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">invoiceRows</text>
+  <rect x="50" y="88" width="310" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="205.0" y="76" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">価格表</text>
+  <text x="64" y="118" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"a"</text>
+  <text x="346" y="118" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">100</text>
+  <line x1="60" y1="129" x2="350" y2="129" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="64" y="153" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"b"</text>
+  <text x="346" y="153" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">0</text>
+  <rect x="400" y="88" width="310" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="555.0" y="76" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">表示名の表</text>
+  <text x="414" y="118" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"a"</text>
+  <text x="696" y="118" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"米"</text>
+  <text x="380" y="205" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">注文の配列</text>
+  <text x="150" y="235" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <text x="380" y="235" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <text x="610" y="235" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="50" y="243" width="200" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="64" y="273" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">sku</text>
+  <text x="236" y="273" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"a"</text>
+  <line x1="60" y1="284" x2="240" y2="284" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="64" y="308" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">count</text>
+  <text x="236" y="308" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <rect x="280" y="243" width="200" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="294" y="273" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">sku</text>
+  <text x="466" y="273" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"b"</text>
+  <rect x="510" y="243" width="200" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="524" y="273" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">sku</text>
+  <text x="696" y="273" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"a"</text>
+  <path d="M380 332L380 371" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="380" y="394" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">返す明細と合計</text>
+  <rect x="50" y="408" width="660" height="117" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="70" y="438" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">rows</text>
+  <rect x="70" y="449" width="198" height="33" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="280" y="449" width="198" height="33" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="490" y="449" width="198" height="33" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="169" y="473" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">["米", 200]</text>
+  <text x="379" y="473" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">["b", 0]</text>
+  <text x="589" y="473" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">["米", 100]</text>
+  <text x="70" y="508" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">total</text>
+  <text x="690" y="508" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">300</text>
+  <text x="380" y="549" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">表示名が未登録なら商品コード</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 389" font-family="Noto Sans JP">
+  <desc>bonusStatsでは加点後の2、4、0、4のうち0より大きい3件が集計に入り、2倍した得点は4、8、8です。戻り値は件数3、最高8、整数に丸めた平均7です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="389" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">bonusStats</text>
+  <text x="208" y="74" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">加点後の得点</text>
+  <rect x="42" y="111" width="74" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="79.0" y="138" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <text x="79.0" y="103" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <text x="79.0" y="176" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">対象</text>
+  <rect x="128" y="111" width="74" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="165.0" y="138" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">4</text>
+  <text x="165.0" y="103" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <text x="165.0" y="176" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">対象</text>
+  <rect x="214" y="111" width="74" height="41" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="251.0" y="138" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+  <text x="251.0" y="103" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <text x="251.0" y="176" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">対象外</text>
+  <rect x="300" y="111" width="74" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="337.0" y="138" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">4</text>
+  <text x="337.0" y="103" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">3</text>
+  <text x="337.0" y="176" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">対象</text>
+  <path d="M388 131L459 131" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="593" y="74" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">集計対象の得点（2倍）</text>
+  <rect x="472" y="111" width="73" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="508.5" y="138" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">4</text>
+  <text x="508.5" y="103" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="557" y="111" width="73" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="593.5" y="138" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">8</text>
+  <text x="593.5" y="103" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="642" y="111" width="73" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="678.5" y="138" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">8</text>
+  <text x="678.5" y="103" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <path d="M593 165L593 187" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="593" y="216" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">集計結果</text>
+  <rect x="478" y="225" width="230" height="117" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="492" y="255" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">count</text>
+  <text x="694" y="255" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">3</text>
+  <line x1="488" y1="266" x2="698" y2="266" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="492" y="290" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">best</text>
+  <text x="694" y="290" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">8</text>
+  <line x1="488" y1="301" x2="698" y2="301" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="492" y="325" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">mean</text>
+  <text x="694" y="325" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">7</text>
+  <text x="593" y="368" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">平均は整数に丸める</text>
+</svg>

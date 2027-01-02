@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 242" font-family="Noto Sans JP">
+  <desc>seatLabelsに前後に空白がある列名「 b 」と座席数3を渡し、開始番号を指定しないと、B-1、B-2、B-3が順に返ります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="242" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">seatLabels</text>
+  <rect x="46" y="77" width="230" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="161.0" y="104" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">列名は " b "</text>
+  <rect x="46" y="134" width="230" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="60" y="164" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">座席数</text>
+  <text x="262" y="164" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">3</text>
+  <line x1="56" y1="175" x2="266" y2="175" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="60" y="199" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">開始番号</text>
+  <text x="262" y="199" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">指定なし</text>
+  <path d="M289 177L390 177" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <image href="art:empty-chair" x="532" y="48" width="54" height="54"/>
+  <text x="549" y="124" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">B列の座席ラベル</text>
+  <rect x="403" y="157" width="90" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="448.0" y="184" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"B-1"</text>
+  <rect x="505" y="157" width="90" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="550.0" y="184" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"B-2"</text>
+  <rect x="607" y="157" width="90" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="652.0" y="184" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"B-3"</text>
+</svg>

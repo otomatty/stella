@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 338" font-family="Noto Sans JP">
+  <desc>seniorに2歳の"空"と5歳の"月"を渡すと、年上の"月"と年齢差3を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="338" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">senior</text>
+  <text x="206" y="78" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">a</text>
+  <text x="554" y="78" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">b（年上）</text>
+  <rect x="76" y="94" width="260" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="90" y="124" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="322" y="124" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"空"</text>
+  <line x1="86" y1="135" x2="326" y2="135" stroke="#c4c4ce"/>
+  <text x="90" y="159" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">age</text>
+  <text x="322" y="159" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <rect x="424" y="94" width="260" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="429" y="101" width="250" height="33" rx="6" fill="#ecf8f0" stroke="#1f8a48"/>
+  <text x="438" y="124" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="670" y="124" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"月"</text>
+  <text x="438" y="159" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">age</text>
+  <text x="670" y="159" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">5</text>
+  <path d="M380 190L380 214" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="215" y="229" width="330" height="82" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="229" y="259" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="531" y="259" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"月"</text>
+  <line x1="225" y1="270" x2="535" y2="270" stroke="#c4c4ce"/>
+  <text x="229" y="294" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">gap（年齢差）</text>
+  <text x="531" y="294" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">3</text>
+</svg>

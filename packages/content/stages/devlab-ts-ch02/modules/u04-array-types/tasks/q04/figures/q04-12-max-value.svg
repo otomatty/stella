@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" font-family="Noto Sans JP">
+  <desc>peakに2、3、1、3の配列を渡すと、最大値のmaxは3、出現回数のcountは2になります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="220" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">peak</text>
+  <text x="216" y="80" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">入力の配列</text>
+  <text x="617" y="80" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">最大値と出現回数</text>
+  <rect x="42" y="115" width="78" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="81.0" y="142" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <text x="81.0" y="107" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="132" y="115" width="78" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="171.0" y="142" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">3</text>
+  <text x="171.0" y="107" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="222" y="115" width="78" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="261.0" y="142" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <text x="261.0" y="107" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="312" y="115" width="78" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="351.0" y="142" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">3</text>
+  <text x="351.0" y="107" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">3</text>
+  <text x="216" y="190" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">最大値3は1番目と3番目の2個</text>
+  <path d="M403 135L491 135" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="505" y="95" width="224" height="82" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="519" y="125" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">max</text>
+  <text x="715" y="125" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">3</text>
+  <line x1="515" y1="136" x2="719" y2="136" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="519" y="160" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">count</text>
+  <text x="715" y="160" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+</svg>

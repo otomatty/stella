@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 383" font-family="Noto Sans JP">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 349" font-family="Noto Sans JP">
   <desc>replaceBookは元の0番目の"a"を指定して"d"に交換し、上限30円以下の本を安い順に返します。同額の"b"と"d"では追加した"d"が後ろに来て、元の3冊はそのままです。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
     </marker>
   </defs>
-  <rect width="760" height="383" rx="16" fill="#ffffff"/>
+  <rect width="760" height="349" rx="16" fill="#ffffff"/>
   <text x="380" y="34" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">replaceBook</text>
   <text x="380" y="62" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">0番目を交換し、30円以下の本を安い順に返す</text>
-  <text x="190" y="98" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の本の配列</text>
+  <text x="190" y="98" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の本の配列（そのまま）</text>
   <text x="84.0" y="118" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">0</text>
   <rect x="35.0" y="125" width="98" height="74" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
   <text x="43.0" y="153" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">title</text>
@@ -30,14 +30,13 @@
   <line x1="257.0" y1="162" x2="335.0" y2="162" stroke="#c4c4ce"/>
   <text x="255.0" y="187" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
   <text x="338.0" y="187" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">80</text>
-  <text x="190" y="222" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">そのまま</text>
-  <text x="190" y="275" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">追加する本</text>
-  <rect x="141" y="283" width="98" height="74" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
-  <text x="149" y="311" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">title</text>
-  <text x="232" y="311" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"d"</text>
-  <line x1="151" y1="320" x2="229" y2="320" stroke="#c4c4ce"/>
-  <text x="149" y="345" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
-  <text x="232" y="345" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">30</text>
+  <text x="190" y="233" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">追加する本</text>
+  <rect x="141" y="245" width="98" height="74" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="149" y="273" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">title</text>
+  <text x="232" y="273" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"d"</text>
+  <line x1="151" y1="282" x2="229" y2="282" stroke="#c4c4ce"/>
+  <text x="149" y="307" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="232" y="307" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">30</text>
   <path d="M358 162L438 162" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <text x="570" y="98" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">新しい本の配列</text>
   <text x="517.0" y="118" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">0</text>

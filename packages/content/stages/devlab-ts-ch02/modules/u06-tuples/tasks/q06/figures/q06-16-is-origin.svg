@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365" font-family="Noto Sans JP">
+  <desc>原点から出発し、1歩目は[1, 2]、2歩目は原点、3歩目は移動量が[0, 0]で原点のままなので、原点にいた回数は2回です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="365" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">returnCount</text>
+  <line x1="190" y1="100" x2="190" y2="260" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="270" y1="100" x2="270" y2="260" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="110" y1="180" x2="270" y2="180" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="110" y1="100" x2="270" y2="100" stroke="#c4c4ce" stroke-width="1"/>
+  <path d="M98 260L293 260" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M110 272L110 87" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="306" y="265" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">x</text>
+  <text x="110" y="77" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">y</text>
+  <path d="M119 252 Q176 210 187 112" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M201 106 Q264 207 123 257" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M101 252 C50 203 28 294 100 265" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <circle cx="110" cy="260" r="5" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <circle cx="190" cy="100" r="5" fill="#1d1d24" stroke="#1d1d24" stroke-width="2"/>
+  <text x="207" y="89" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="start">[1, 2]</text>
+  <text x="110" y="306" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">原点[0, 0]</text>
+  <text x="110" y="333" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">出発地点</text>
+  <text x="144" y="173" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">1歩目</text>
+  <rect x="225" y="188" width="62" height="24" fill="#ffffff"/>
+  <text x="256" y="206" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">2歩目</text>
+  <text x="64" y="219" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">3歩目</text>
+  <rect x="367" y="74" width="327" height="44" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="530.5" y="103.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1歩目は原点以外</text>
+  <rect x="367" y="129" width="327" height="44" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="530.5" y="158.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2歩目は原点</text>
+  <rect x="367" y="184" width="327" height="44" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="530.5" y="213.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">3歩目も原点（動かない）</text>
+  <path d="M530 241L530 265" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="367" y="278" width="327" height="44" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="530.5" y="307.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">原点にいた回数は2回</text>
+</svg>

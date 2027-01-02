@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 238" font-family="Noto Sans JP">
+  <desc>evensに1、2、3、4の配列を渡すと、偶数の2と4だけが元の順で並ぶ配列が返ります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="238" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">evens</text>
+  <text x="214" y="80" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">入力の配列</text>
+  <text x="600" y="80" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">偶数だけの配列</text>
+  <rect x="40" y="119" width="78" height="41" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="79.0" y="146" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <text x="79.0" y="111" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <text x="79.0" y="184" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">奇数</text>
+  <rect x="130" y="119" width="78" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="169.0" y="146" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <text x="169.0" y="111" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <text x="169.0" y="184" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">偶数</text>
+  <rect x="220" y="119" width="78" height="41" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="259.0" y="146" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">3</text>
+  <text x="259.0" y="111" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <text x="259.0" y="184" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">奇数</text>
+  <rect x="310" y="119" width="78" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="349.0" y="146" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">4</text>
+  <text x="349.0" y="111" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">3</text>
+  <text x="349.0" y="184" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">偶数</text>
+  <path d="M401 139L473 139" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="487" y="119" width="107" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="540.5" y="146" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <text x="540.5" y="111" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="606" y="119" width="107" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="659.5" y="146" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">4</text>
+  <text x="659.5" y="111" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <text x="600" y="194" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">元の順のまま</text>
+</svg>

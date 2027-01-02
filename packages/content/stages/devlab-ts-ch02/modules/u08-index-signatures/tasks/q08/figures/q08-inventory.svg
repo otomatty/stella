@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 579" font-family="Noto Sans JP">
+  <desc>saleReportで飲料を25%引きにすると、分類ごとの在庫金額は飲料150円、食品160円となり、最も高い分類は"食品"です。報告の文字列は"商品数 3、在庫切れ 1、在庫金額 310円"です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="579" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">saleReport</text>
+  <text x="380" y="73" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">飲料が25%引き</text>
+  <text x="380" y="109" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の商品一覧</text>
+  <text x="154" y="146" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <text x="380" y="146" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <text x="606" y="146" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="53" y="154" width="202" height="152" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="67" y="184" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="241" y="184" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"紅茶"</text>
+  <line x1="63" y1="195" x2="245" y2="195" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="67" y="219" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">category</text>
+  <text x="241" y="219" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"飲料"</text>
+  <line x1="63" y1="230" x2="245" y2="230" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="67" y="254" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="241" y="254" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">101</text>
+  <line x1="63" y1="265" x2="245" y2="265" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="67" y="289" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">stock</text>
+  <text x="241" y="289" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <rect x="279" y="154" width="202" height="152" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="293" y="184" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="467" y="184" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"米"</text>
+  <line x1="289" y1="195" x2="471" y2="195" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="293" y="219" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">category</text>
+  <text x="467" y="219" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"食品"</text>
+  <line x1="289" y1="230" x2="471" y2="230" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="293" y="254" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="467" y="254" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">160</text>
+  <line x1="289" y1="265" x2="471" y2="265" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="293" y="289" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">stock</text>
+  <text x="467" y="289" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <rect x="505" y="154" width="202" height="152" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="519" y="184" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="693" y="184" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"水"</text>
+  <line x1="515" y1="195" x2="697" y2="195" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="519" y="219" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">category</text>
+  <text x="693" y="219" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"飲料"</text>
+  <line x1="515" y1="230" x2="697" y2="230" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="519" y="254" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="693" y="254" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">50</text>
+  <line x1="515" y1="265" x2="697" y2="265" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="519" y="289" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">stock</text>
+  <text x="693" y="289" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">0</text>
+  <path d="M380 315L380 337" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="380" y="364" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">結果</text>
+  <rect x="53" y="377" width="654" height="178" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="69" y="416" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">totals</text>
+  <text x="69" y="451" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"飲料"</text>
+  <text x="247" y="451" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">150</text>
+  <text x="69" y="486" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"食品"</text>
+  <text x="247" y="486" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">160</text>
+  <line x1="270" y1="393" x2="270" y2="539" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="292" y="416" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">top</text>
+  <text x="689" y="416" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"食品"</text>
+  <text x="689" y="451" font-size="16" font-weight="500" fill="#62626e" text-anchor="end">在庫金額が最も高い分類</text>
+  <text x="292" y="521" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">text</text>
+  <text x="689" y="521" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"商品数 3、在庫切れ 1、在庫金額 310円"</text>
+</svg>

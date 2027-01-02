@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 297" font-family="Noto Sans JP">
+  <desc>doubleEachは0番目から並ぶ1、2、3をそれぞれ2、4、6にした新しい配列を返し、元の配列はそのままです。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="297" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">doubleEach</text>
+  <text x="242" y="117" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の配列</text>
+  <text x="242" y="141" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">そのまま</text>
+  <rect x="349" y="100" width="74" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="386.0" y="127" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <text x="386.0" y="92" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="435" y="100" width="74" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="472.0" y="127" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <text x="472.0" y="92" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="521" y="100" width="74" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="558.0" y="127" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">3</text>
+  <text x="558.0" y="92" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <path d="M386 154L386 194" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M472 154L472 194" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M558 154L558 194" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="242" y="224" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">新しい配列</text>
+  <text x="242" y="248" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">同じ番号の値が2倍</text>
+  <rect x="349" y="208" width="74" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="386.0" y="235" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <text x="386.0" y="273" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="435" y="208" width="74" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="472.0" y="235" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">4</text>
+  <text x="472.0" y="273" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="521" y="208" width="74" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="558.0" y="235" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">6</text>
+  <text x="558.0" y="273" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+</svg>

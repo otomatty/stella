@@ -1,18 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 234" font-family="Noto Sans JP">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 194" font-family="Noto Sans JP">
   <desc>fixedWidthに[2]と長さ3を渡して補う値を省略すると、不足する2マスに-1が入った[2, -1, -1]を返します。元の配列はそのままです。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0 0L10 5L0 10z" fill="#62626e"/>
     </marker>
   </defs>
-  <rect width="760" height="234" rx="16" fill="#ffffff"/>
+  <rect width="760" height="194" rx="16" fill="#ffffff"/>
   <text x="380" y="34" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">fixedWidth</text>
   <text x="380" y="62" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">長さ3にそろえ、足りない2マスを-1で補う</text>
-  <text x="190" y="96" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の配列</text>
+  <text x="190" y="96" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の配列（そのまま）</text>
   <text x="190.0" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">0</text>
   <rect x="161.0" y="123" width="58" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
   <text x="190.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
-  <text x="190" y="191" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">そのまま</text>
   <path d="M325 144L424 144" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
   <text x="570" y="96" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">新しい配列</text>
   <text x="503.0" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">0</text>

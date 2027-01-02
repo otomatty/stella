@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="Noto Sans JP">
+  <desc>scoreOfは点数表に登録されている"山田"には80を、登録されていない"toString"には0を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="260" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">scoreOf</text>
+  <rect x="44" y="100" width="238" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="163.0" y="88" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">点数表</text>
+  <text x="58" y="130" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">キー（名前）</text>
+  <text x="268" y="130" font-size="18" font-weight="700" fill="#62626e" text-anchor="end">値（点数）</text>
+  <line x1="54" y1="141" x2="272" y2="141" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="58" y="165" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"山田"</text>
+  <text x="268" y="165" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">80</text>
+  <text x="400" y="88" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">調べる名前</text>
+  <text x="632" y="88" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">返す点数</text>
+  <rect x="322" y="100" width="156" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="400.0" y="127" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"山田"</text>
+  <text x="400" y="163" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">登録あり</text>
+  <path d="M491 120L545 120" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="558" y="100" width="148" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="632.0" y="127" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">80</text>
+  <rect x="322" y="181" width="156" height="41" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="400.0" y="208" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"toString"</text>
+  <text x="400" y="244" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">登録なし</text>
+  <path d="M491 201L545 201" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="558" y="181" width="148" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="632.0" y="208" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+</svg>
