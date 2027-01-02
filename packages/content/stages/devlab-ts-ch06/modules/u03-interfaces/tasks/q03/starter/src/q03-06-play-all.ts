@@ -5,7 +5,7 @@
 //   メソッド: play(): string
 //
 // 2. クラス Bell implements Instrument
-//   条件: 引数なしで new できる
+//   コンストラクタの引数: なし
 //
 // メソッド play
 //   引数: なし
@@ -14,7 +14,7 @@
 //   例: new Bell().play() → "チリン"
 //
 // 3. クラス Drum implements Instrument
-//   条件: 引数なしで new できる
+//   コンストラクタの引数: なし
 //
 // メソッド play
 //   引数: なし

@@ -1,5 +1,6 @@
 // 問20 多角形のクラスを継承して使い分け、条件に合う図形を集計する
 // インターフェースを1つ、クラスを3つ、関数を1つ書く。すべて export し、型注釈を付ける。
+// 親のメソッドを上書きするときは override を付ける。
 //
 // 1. インターフェース Described
 //   メソッド: describe(): string
@@ -21,6 +22,7 @@
 // 4. クラス NamedPolygon extends Polygon
 //   コンストラクタの引数: sides（number）
 //   コンストラクタの引数: name（string）※ private readonly のフィールド name に入れる
+//   条件: constructor の最初に super(sides) を呼ぶ
 //
 // 上書きするメソッド describe
 //   引数: なし

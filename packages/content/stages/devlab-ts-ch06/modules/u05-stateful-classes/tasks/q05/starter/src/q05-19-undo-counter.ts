@@ -1,6 +1,7 @@
 // 問19 取り消しとやり直しができるカウンターと、上限のあるカウンターを作る
 // クラスを2つ書く。どちらも export し、フィールド・引数・戻り値に型注釈を付ける。
 // 0 で始めるフィールドには、値から型が決まるので型注釈を付けない。
+// 親のメソッドを上書きするときは override を付ける。
 //
 // 1. クラス UndoCounter
 //   条件: 値や操作の記録は private のフィールドに持つ（名前は自由）。値は 0 から始める
@@ -42,13 +43,15 @@
 //
 // 2. クラス LimitedCounter extends UndoCounter
 //   コンストラクタの引数: limit（number）※ 上限。0以上の整数
+//   条件:
+//     - constructor の最初に super() を呼ぶ
+//     - run の途中で increment が Error になったら、そこまでの操作を残して中断する
 //
 // 上書きするメソッド increment
 //   引数: なし
 //   戻り値: void
 //     値が limit 以上 → "上限です" の Error を投げる
 //     それ以外 → 親の increment を呼ぶ
-//   条件: run の途中で Error になったら、そこまでの操作を残して中断する
 //   例:
 //     const limited = new LimitedCounter(1);
 //     limited.run("inc", "undo", "inc") → [1, 0, 1]

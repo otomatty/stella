@@ -5,7 +5,7 @@
 //   メソッド: greet(name: string): string
 //
 // 2. クラス JapaneseGreeting implements Greeting
-//   条件: 引数なしで new できる
+//   コンストラクタの引数: なし
 //
 // メソッド greet
 //   引数: name（string）

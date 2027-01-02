@@ -5,7 +5,7 @@
 //   メソッド: format(n: number): string
 //
 // 2. クラス YenFormatter implements PriceFormatter
-//   条件: 引数なしで new できる
+//   コンストラクタの引数: なし
 //
 // メソッド format
 //   引数: n（number）
