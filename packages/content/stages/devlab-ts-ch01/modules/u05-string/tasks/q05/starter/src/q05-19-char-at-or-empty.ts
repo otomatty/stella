@@ -1,17 +1,27 @@
-// 問19 index 番目（0から数える）の文字を返す。範囲外なら空の文字列（charAt を使う）
-// 引数: text（string）、index（number。0 から数える位置）
-// 出力: index 番目の 1 文字（string）。index が範囲外のときは空の文字列。charAt を使う
-// 例:
-//   charAtOrEmpty("abc", 1) → "b"
-//   charAtOrEmpty("abc", 5) → ""
-// 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (string, number)、
-// 戻り値の型は string になる（undefined を返さない）。
+// 問19 指定した位置の文字を取り出し、IDの両端だけを見せる
+// 関数を2つ書く。どちらも export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// maskedId(text: string): string
-// 前後の空白を除き、3文字未満なら「短すぎます」。それ以外は charAtOrEmpty で両端の文字を取得し、
-// 間を元と同じ文字数の * にします。入力は英数字と空白です。
-// 例 maskedId("  Abcd9  ") → "A***9"
+// 1. charAtOrEmpty
+//   引数: text（string）
+//   引数: index（number）※ 0から数える位置
+//   戻り値: string
+//     index が範囲内 → その位置の1文字
+//     index が範囲外 → ""
+//   条件: charAt を使う
+//   例: charAtOrEmpty("abc", 1) → "b"
+//   例: charAtOrEmpty("abc", 3) → ""
+//
+// 2. maskedId
+//   引数: text（string）※ 英数字と空白からなるID
+//   戻り値: string
+//     3文字未満（空の文字列も含む） → "短すぎます"
+//     3文字以上 → 両端の文字を残し、間を元と同じ文字数の "*" にしたID
+//   条件:
+//     - text の前後の空白を除いてから扱う
+//     - 両端の文字は charAtOrEmpty で取り出す
+//   例: maskedId("  Abcd9  ") → "A***9"
+//   例: maskedId(" 12") → "短すぎます"
 //
 // 復習 問3、問4、問15、01章Q02問4、01章Q03問20
 

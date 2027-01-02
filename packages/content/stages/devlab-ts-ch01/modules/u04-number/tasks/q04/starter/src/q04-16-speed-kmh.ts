@@ -1,8 +1,15 @@
 // 問16 距離と走行時間から時速を求める
-// 有限の距離（メートル）と時間（秒）を使い、時速をkm単位で小数第1位まで四捨五入します。
-// どちらかが有限でない、距離が負、時間が0以下なら undefined です。
-// 例 speedKmh(100,11) → 32.7
-// 関数の型 speedKmh(meters: number, seconds: number): number | undefined
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+//
+// speedKmh
+//   引数: meters（number）※ 距離（メートル）
+//   引数: seconds（number）※ 走行時間（秒）
+//   戻り値: number | undefined
+//     どちらかが有限でない → undefined
+//     距離が負か、時間が0以下 → undefined
+//     それ以外 → 時速（km/h）を小数第1位までに四捨五入した値
+//   例: speedKmh(100, 11) → 32.7
+//   例: speedKmh(100, 0) → undefined
 //
 // 復習 問12、問13、問15、01章Q03問12
 

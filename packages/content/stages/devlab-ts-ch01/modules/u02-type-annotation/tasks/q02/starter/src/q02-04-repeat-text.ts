@@ -1,9 +1,14 @@
-// 問4 text を times 回つなげた文字列を返す
-// 引数: text（string）、times（number。0 以上の整数）
-// 出力: text を times 回つなげた文字列（string）。times が 0 のときは空文字列
-// 例:
-//   repeatText("ab", 3) → "ababab"
-//   repeatText("x", 0) → ""
-// 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (string, number)、戻り値の型は string になる。
+// 問4 文字列を指定された回数だけ繰り返す
+// 次の関数を書く。引数と戻り値に型注釈を付ける。
+//
+// repeatText
+//   引数: text（string）
+//   引数: times（number）※ 繰り返す回数。0以上の整数
+//   戻り値: string
+//     times が0 → ""
+//     times が1以上 → text 全体を times 回つなげた文字列
+//   条件: 大文字と小文字はそのまま
+//   例: repeatText("ab", 3) → "ababab"
+//   例: repeatText("x", 0) → ""
 
 export function repeatText() {}

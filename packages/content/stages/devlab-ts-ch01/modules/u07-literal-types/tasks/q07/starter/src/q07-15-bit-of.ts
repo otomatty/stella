@@ -1,17 +1,26 @@
-// 問15 true なら 1、false なら 0 を返す
-// 引数: flag（boolean）
-// 出力: true なら 1、false なら 0
-// 例:
-//   bitOf(true) → 1
-//   bitOf(false) → 0
-// 条件: 引数は boolean。戻り値は、リテラル型を | でつないだ型注釈（0 | 1）にする。number とは書かない。
+// 問15 読み取りと書き込みの設定を数で表す
+// 関数を2つ書く。どちらも function で宣言し、export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// flags(read: boolean, write: boolean): 0 | 1 | 2 | 3
-// bitOf を使い、読み取りなら1、書き込みなら2を加算した合計を返してください。どちらも無効なら0です。
-// 型アサーションは不要です。
-// 例 flags(false,false) → 0
-// 関数は function で宣言し、引数と戻り値に型注釈を付けてください。
+// 1. bitOf
+//   引数: flag（boolean）
+//   戻り値: 0 | 1
+//     flag が true → 1
+//     flag が false → 0
+//   条件: 戻り値の型はリテラル型を | でつなぐ。number とは書かない
+//   例: bitOf(true) → 1
+//   例: bitOf(false) → 0
+//
+// 2. flags
+//   引数: read（boolean）※ 読み取りが有効なら true
+//   引数: write（boolean）※ 書き込みが有効なら true
+//   戻り値: 0 | 1 | 2 | 3
+//     読み取りは有効なら1、書き込みは有効なら2を足した合計
+//     両方とも無効なら0
+//   条件: bitOf を使う
+//   補足: 型アサーションは不要
+//   例: flags(true, false) → 1
+//   例: flags(false, false) → 0
 //
 // 復習 問2、問3、問10、01章Q06問10
 

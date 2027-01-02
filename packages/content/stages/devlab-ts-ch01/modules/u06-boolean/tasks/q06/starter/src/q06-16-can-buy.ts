@@ -1,13 +1,34 @@
-// 問16 所持金が価格以上で、在庫があれば true
-//     例: canBuy(1000, 800, true) → true
-// 戻り値には型注釈を付けてください。
-// 判定式の結果を return の1行で返せます。
+// 問16 商品を買えるか調べる
+// 関数を2つ書く。どちらも export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// canOrder(item: string, count: number, price: number, money: number, available: number): boolean
-// 品名は空白だけではなく、数量は1以上かつ在庫以下が必要です。単価が負なら買えません。
-// すべて整数とし、合計額を払えるか canBuy で確かめます。
-// 例 canOrder("水",3,80,240,3) → true
+// 1. canBuy
+//   引数: money（number）※ 所持金
+//   引数: price（number）※ 価格
+//   引数: inStock（boolean）※ 在庫があれば true
+//   戻り値: boolean
+//     所持金が価格以上で、在庫がある → true
+//     それ以外 → false
+//   補足: 判定式の結果は return の1行で返せる
+//   例: canBuy(1000, 800, true) → true
+//   例: canBuy(799, 800, true) → false
+//
+// 2. canOrder
+//   引数: item（string）※ 品名
+//   引数: count（number）※ 注文する個数。整数
+//   引数: price（number）※ 1個の価格。整数
+//   引数: money（number）※ 所持金。整数
+//   引数: available（number）※ 在庫の個数。整数
+//   戻り値: boolean
+//     下の条件をすべて満たす → true
+//     それ以外 → false
+//   条件:
+//     - 品名に空白以外の文字がある
+//     - 注文する個数が1以上で、在庫の個数以下
+//     - 1個の価格が0以上
+//     - 合計額を払えて在庫が足りるか、canBuy で確かめる
+//   例: canOrder("水", 3, 80, 240, 3) → true
+//   例: canOrder("水", 2, 80, 159, 2) → false
 //
 // 復習 問1、問4、問8、01章Q02問5、01章Q05問9
 

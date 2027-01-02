@@ -1,17 +1,30 @@
-// 問11 文字列の先頭の整数を取り出す。取り出せなければ 0 を返す（Number.parseInt と Number.isNaN）
-// 引数: text（string。数字で始まる文字列、または数字で始まらない文字列）
-// 出力: 先頭から読み取れる整数（number）。10 進数として読む。数として読み取れないときは 0 を返す。
-// Number.parseInt と Number.isNaN を使う
-// 例:
-//   parseIntOrZero("42px") → 42
-//   parseIntOrZero("abc") → 0
-//   parseIntOrZero("-7") → -7
-// 条件: 引数にも戻り値にも型注釈を付ける。引数の型は (string)、戻り値の型は number になる。
+// 問11 文字列から整数を読み、2個組で売れる個数を求める
+// 関数を2つ書く。どちらも export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// evenStock(text: string): number
-// 在庫を parseIntOrZero で読みます。0〜100個に収めてから、2個組で売れる個数を返します。端数の1個は売れません。
-// 例 evenStock("7個") → 6
+// 1. parseIntOrZero
+//   引数: text（string）※ 空の文字列や、数字で始まらない文字列もある
+//   戻り値: number
+//     先頭から整数を読める → 読み取った整数
+//     整数を読めない → 0
+//   条件:
+//     - Number.parseInt と Number.isNaN を使う
+//     - 10進数として読む
+//     - 先頭の空白は飛ばし、数字の前の + や - も読む
+//     - 数字が続くところまで読み、小数点や文字の手前で止める
+//   例: parseIntOrZero("42px") → 42
+//   例: parseIntOrZero("abc") → 0
+//
+// 2. evenStock
+//   引数: text（string）※ 在庫数を表す文字列
+//   戻り値: number
+//     2個組で売れる品物の個数
+//   条件:
+//     - 在庫数は parseIntOrZero で読み、0〜100個に収める
+//     - 読み取れない在庫数や負の在庫数は0個として扱う
+//     - 余った1個は売れる個数に含めない
+//   例: evenStock("7個") → 6
+//   例: evenStock("110") → 100
 //
 // 復習 問6、問9、01章Q02問8
 
