@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 415" font-family="Noto Sans JP">
+  <desc>前後の空白を除いた名前が空か、利用が無効なら「停止」。停止の条件に当てはまらない場合、会員番号の指定がなければ「ゲスト」、0を含む会員番号の指定があれば「会員」を返す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="415" rx="16" fill="#ffffff"/>
+  <text x="380" y="38" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">access</text>
+  <text x="109" y="73" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">条件の優先順</text>
+  <text x="380" y="73" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">利用者の例</text>
+  <text x="666" y="73" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">結果</text>
+  <text x="109" y="115" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">最優先</text>
+  <text x="109" y="142" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">名前が空欄</text>
+  <text x="109" y="167" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">または利用が無効</text>
+  <rect x="250" y="86" width="260" height="112" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="268" y="116" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="492" y="116" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"空"</text>
+  <text x="268" y="148" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">memberId</text>
+  <text x="492" y="148" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">0</text>
+  <text x="268" y="180" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">enabled</text>
+  <text x="492" y="180" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">false</text>
+  <path d="M523 142.0L586 142.0" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="598" y="119.0" width="136" height="46" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="666.0" y="149.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"停止"</text>
+  <text x="109" y="239" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">停止の対象外</text>
+  <text x="109" y="266" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">会員番号なし</text>
+  <rect x="250" y="210" width="260" height="80" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="268" y="240" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="492" y="240" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"空"</text>
+  <text x="268" y="272" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">memberId</text>
+  <text x="492" y="272" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">なし</text>
+  <path d="M523 250.0L586 250.0" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="598" y="227.0" width="136" height="46" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="666.0" y="257.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"ゲスト"</text>
+  <text x="109" y="339" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">停止の対象外</text>
+  <text x="109" y="366" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">会員番号あり</text>
+  <rect x="250" y="310" width="260" height="80" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="268" y="340" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="492" y="340" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"空"</text>
+  <text x="268" y="372" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">memberId</text>
+  <text x="492" y="372" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">0</text>
+  <path d="M523 350.0L586 350.0" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="598" y="327.0" width="136" height="46" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="666.0" y="357.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"会員"</text>
+</svg>

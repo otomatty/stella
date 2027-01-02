@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 232" font-family="Noto Sans JP">
+  <desc>元の ToDo は id が1、title が「買い物」、done が false のままで、新しい ToDo は done だけが true になる。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="232" rx="16" fill="#ffffff"/>
+  <text x="380" y="38" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">completeTodo</text>
+  <image href="art:document" x="240" y="10" width="41" height="41"/>
+  <text x="200" y="78" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">元の ToDo</text>
+  <text x="560" y="78" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">新しい ToDo</text>
+  <rect x="60" y="92" width="280" height="112" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="78" y="122" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">id</text>
+  <text x="322" y="122" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <text x="78" y="154" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">title</text>
+  <text x="322" y="154" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"買い物"</text>
+  <text x="78" y="186" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">done</text>
+  <text x="322" y="186" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">false</text>
+  <path d="M351 148L409 148" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="420" y="92" width="280" height="112" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="438" y="122" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">id</text>
+  <text x="682" y="122" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <text x="438" y="154" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">title</text>
+  <text x="682" y="154" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"買い物"</text>
+  <rect x="427" y="167" width="266" height="26" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="438" y="186" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">done</text>
+  <text x="682" y="186" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">true</text>
+</svg>

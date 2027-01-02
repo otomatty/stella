@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 308" font-family="Noto Sans JP">
+  <desc>青に近い色（rが0、gが10、bが255）と赤に近い色（rが255、gが20、bが0）を混ぜます。blendは赤・緑・青ごとの平均を整数で表した新しい色（rが128、gが15、bが128）を返し、元の2色はそのままです。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="308" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">blend</text>
+  <text x="121" y="79" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">元の色①</text>
+  <text x="310" y="79" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">元の色②</text>
+  <text x="622" y="79" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">新しい色</text>
+  <rect x="88" y="93" width="66" height="66" fill="rgb(0,10,255)"/>
+  <rect x="277" y="93" width="66" height="66" fill="rgb(255,20,0)"/>
+  <text x="216" y="133" font-size="20" font-weight="700" fill="#62626e" text-anchor="middle">＋</text>
+  <rect x="589" y="93" width="66" height="66" fill="rgb(128,15,128)"/>
+  <rect x="46" y="169" width="150" height="116" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="62" y="200" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">r</text>
+  <text x="180" y="200" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">0</text>
+  <line x1="56" y1="210" x2="186" y2="210" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="62" y="234" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">g</text>
+  <text x="180" y="234" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">10</text>
+  <line x1="56" y1="244" x2="186" y2="244" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="62" y="268" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">b</text>
+  <text x="180" y="268" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">255</text>
+  <rect x="235" y="169" width="150" height="116" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="251" y="200" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">r</text>
+  <text x="369" y="200" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">255</text>
+  <line x1="245" y1="210" x2="375" y2="210" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="251" y="234" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">g</text>
+  <text x="369" y="234" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">20</text>
+  <line x1="245" y1="244" x2="375" y2="244" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="251" y="268" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">b</text>
+  <text x="369" y="268" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">0</text>
+  <rect x="547" y="169" width="150" height="116" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="554" y="176" width="136" height="34" fill="#ecf8f0"/>
+  <text x="563" y="200" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">r</text>
+  <text x="681" y="200" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">128</text>
+  <rect x="554" y="210" width="136" height="34" fill="#ecf8f0"/>
+  <line x1="557" y1="210" x2="687" y2="210" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="563" y="234" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">g</text>
+  <text x="681" y="234" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">15</text>
+  <rect x="554" y="244" width="136" height="34" fill="#ecf8f0"/>
+  <line x1="557" y1="244" x2="687" y2="244" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="563" y="268" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">b</text>
+  <text x="681" y="268" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">128</text>
+  <text x="466" y="196" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">成分ごとの</text>
+  <text x="466" y="225" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">平均を整数で</text>
+  <path d="M408 247L527 247" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+</svg>

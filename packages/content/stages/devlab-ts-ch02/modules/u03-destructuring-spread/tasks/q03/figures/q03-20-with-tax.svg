@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 356" font-family="Noto Sans JP">
+  <desc>単価19円の紙を在庫と同じ2個注文すると、prepareOrderは税抜価格19円・在庫0の残りの商品と税込総額40円を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="356" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">prepareOrder</text>
+  <image href="art:document" x="356" y="65" width="48" height="48"/>
+  <text x="162.0" y="82" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の Item</text>
+  <rect x="32" y="94" width="260" height="152" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="46" y="124" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">id</text>
+  <text x="278" y="124" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <line x1="42" y1="135" x2="282" y2="135" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="46" y="159" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="278" y="159" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"紙"</text>
+  <line x1="42" y1="170" x2="282" y2="170" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="46" y="194" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="278" y="194" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">19</text>
+  <line x1="42" y1="205" x2="282" y2="205" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="46" y="229" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">stock</text>
+  <text x="278" y="229" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <text x="380.0" y="137" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">注文</text>
+  <rect x="308" y="149" width="144" height="47" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="322" y="179" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">quantity</text>
+  <text x="438" y="179" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <path d="M380 204 V234 H454" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <line x1="306" y1="221" x2="380" y2="221" stroke="#62626e" stroke-width="2.5"/>
+  <path d="M380 234 V288 Q380 306 398 306 H454" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="598.0" y="82" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">新しい Item · remaining</text>
+  <rect x="468" y="94" width="260" height="152" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="482" y="124" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">id</text>
+  <text x="714" y="124" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <line x1="478" y1="135" x2="718" y2="135" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="482" y="159" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="714" y="159" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"紙"</text>
+  <line x1="478" y1="170" x2="718" y2="170" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="482" y="194" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="714" y="194" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">19</text>
+  <rect x="473" y="206" width="250" height="33" rx="6" fill="#ecf8f0" stroke="#1f8a48" stroke-width="1"/>
+  <text x="482" y="229" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">stock</text>
+  <text x="714" y="229" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">0</text>
+  <rect x="468" y="286" width="260" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="598.0" y="313" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">税込総額 · total 40円</text>
+  <text x="598" y="271" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">残りの商品の価格は税抜</text>
+</svg>

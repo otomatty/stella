@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" font-family="Noto Sans JP">
+  <desc>全体が21件で設定に perPage の指定がないとき、1ページ目に20件、2ページ目に1件が入り、pageCount は2を返す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="278" rx="16" fill="#ffffff"/>
+  <text x="380" y="38" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">pageCount</text>
+  <rect x="48" y="62" width="246" height="48" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="171.0" y="93.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">全体  21件</text>
+  <rect x="314" y="62" width="398" height="48" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="332" y="92" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">perPage</text>
+  <text x="694" y="92" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">指定なし</text>
+  <text x="380" y="141" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">1ページに最大20件</text>
+  <rect x="48" y="157" width="326" height="48" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="211.0" y="188.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1ページ目  20件</text>
+  <rect x="386" y="157" width="326" height="48" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="549.0" y="188.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2ページ目  1件</text>
+  <rect x="262" y="221" width="236" height="40" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="248.0" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">返す数  2</text>
+</svg>

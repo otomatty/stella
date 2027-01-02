@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 266" font-family="Noto Sans JP">
+  <desc>toOptionはりんごのid 1を選択肢のvalueに、name「りんご」をlabelにしたオブジェクトを返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="266" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">toOption</text>
+  <text x="175.0" y="82" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">商品 Item</text>
+  <rect x="42" y="94" width="266" height="152" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="56" y="124" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">id</text>
+  <text x="294" y="124" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <line x1="52" y1="135" x2="298" y2="135" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="56" y="159" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="294" y="159" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"りんご"</text>
+  <line x1="52" y1="170" x2="298" y2="170" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="56" y="194" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="294" y="194" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">150</text>
+  <line x1="52" y1="205" x2="298" y2="205" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="56" y="229" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">stock</text>
+  <text x="294" y="229" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">12</text>
+  <text x="585.0" y="82" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">選択肢</text>
+  <rect x="452" y="94" width="266" height="82" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="466" y="124" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">value</text>
+  <text x="704" y="124" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <line x1="462" y1="135" x2="708" y2="135" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="466" y="159" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">label</text>
+  <text x="704" y="159" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"りんご"</text>
+  <path d="M322 118L438 118" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M322 153L438 153" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+</svg>

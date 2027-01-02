@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" font-family="Noto Sans JP">
+  <desc>元の人の情報では姓の「森」と名の「花」に前後の空白があります。nameTagは元の情報をそのまま残し、姓が先の「森 花」と番号7が入った新しい名札を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="270" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">nameTag</text>
+  <text x="178" y="83" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">元の人の情報</text>
+  <rect x="42" y="98" width="272" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="58" y="129" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">firstName</text>
+  <text x="298" y="129" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">"␣花␣"</text>
+  <line x1="52" y1="139" x2="304" y2="139" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="58" y="163" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">lastName</text>
+  <text x="298" y="163" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">"␣森␣"</text>
+  <text x="178" y="208" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">␣は空白（元の情報はそのまま）</text>
+  <text x="178" y="240" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">名札の番号：7</text>
+  <path d="M333 140L427 140" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <image href="art:id-card" x="463" y="42" width="48" height="48"/>
+  <text x="600" y="83" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">新しい名札</text>
+  <rect x="446" y="98" width="272" height="82" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="453" y="105" width="258" height="34" fill="#ecf8f0"/>
+  <text x="462" y="129" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">label</text>
+  <text x="702" y="129" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">"森 花"</text>
+  <line x1="456" y1="139" x2="708" y2="139" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="462" y="163" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">number</text>
+  <text x="702" y="163" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">7</text>
+  <text x="582" y="208" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">姓が先・前後に空白なし</text>
+</svg>

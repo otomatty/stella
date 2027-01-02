@@ -1,20 +1,44 @@
-// 問20 key の値を返す。なければ fallback
-//     例: lookupOr({ ja: "こんにちは" }, "en", "?") → "?"
-// 引数と戻り値には型注釈を付けます。
-// キーが自由なオブジェクトの型は { [key: string]: string } の形で書きます。
-// キーがない場合の値は ?? で補えます。
-// 登録の有無は表そのものにキーがあるかで判断します。Object.hasOwn(表, キー) で調べられます。
+// 問20 注文と価格表を照合して明細と合計を作る
+// 関数を2つ書く。どちらも export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// invoiceRows(prices: { [sku: string]: number }, names: { [sku: string]: string },
-//   orders: readonly { sku: string; count?: number }[]): { rows: [string, number][]; total: number }
-// 商品コードの単価を価格表から調べ、未登録なら Error にします。数量は省略時だけ1。
-// 注文に配送先や社内メモなどの項目がある場合も、商品コードと数量だけを使います。
-// 呼び出し元の注文の型を広げず、必要な項目だけを引数の型に書いてください。
-// 行ごとの表示名を lookupOr で検索し、登録がなければコードを使います。
-// 入力順に [表示名, 小計] を並べて総額とまとめます。0円と空文字の登録も有効です。
-// 例 invoiceRows({a:100,b:0},{a:"米"},[{sku:"a",count:2},{sku:"b"},{sku:"a"}]) → {rows:[["米",200],
-//   ["b",0],["米",100]],total:300}
+// 1. lookupOr
+//   引数: record（{ [key: string]: string }）
+//   引数: key（string）
+//   引数: fallback（string）※ 見つからないときに使う値
+//   戻り値: string
+//     表に key の値がある → その値（空の文字列も含む）
+//     表に key がないか、値が undefined → fallback
+//   条件: toString・constructor・__proto__ も、表に登録したときだけ使う
+//   補足:
+//     - 表に登録されているかは Object.hasOwn で調べられる
+//     - キーがない場合の値は ?? で補える
+//   例: lookupOr({ ja: "こんにちは" }, "en", "?") → "?"
+//   例: lookupOr({ a: "" }, "a", "?") → ""
+//   例: lookupOr({}, "constructor", "?") → "?"
+//
+// 2. invoiceRows
+//   引数: prices（{ [sku: string]: number }）※ 商品コードごとの単価
+//   引数: names（{ [sku: string]: string }）※ 商品コードごとの表示名
+//   引数: orders（readonly { sku: string; count?: number }[]）※ sku が商品コード、count が数量
+//   戻り値: { rows: [string, number][]; total: number }
+//     rows → [表示名, 単価 × 数量] を入力順に並べた配列。注文が空なら []
+//     total → 各行の小計の合計。注文が空なら0
+//   条件:
+//     - 価格表に単価が登録されていない商品があれば Error を投げる（メッセージは自由）
+//     - 0円の単価も使う
+//     - count が undefined なら1、0なら0として計算する
+//     - 配送先や社内メモなどがあっても、使うのは商品コードと数量だけ
+//     - 注文の要素の型には sku と count だけを書く
+//     - 元の注文の配列と各行は変えない
+//     - 表示名は lookupOr で調べ、登録がないときは商品コードを使う
+//   例:
+//     prices: { a: 100, b: 0 }
+//     names: { a: "米" }
+//     orders: [{ sku: "a", count: 2 }, { sku: "b" }, { sku: "a" }]
+//     結果: { rows: [["米", 200], ["b", 0], ["米", 100]], total: 300 }
+//   例: invoiceRows({ a: 90 }, { a: "" }, [{ sku: "a", count: 0 }]) → { rows: [["", 0]], total: 0 }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問12、問16、問17、02章Q01問9、02章Q02問6、02章Q04問1、02章Q06問17、02章Q07問18
 

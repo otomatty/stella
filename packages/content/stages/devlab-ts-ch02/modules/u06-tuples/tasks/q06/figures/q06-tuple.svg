@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 363" font-family="Noto Sans JP">
+  <desc>点[0, 0]、[3, 4]、[3, 0]を順に結んだ道の長さは9で、3点を囲む最小の長方形の中心は[1.5, 2]です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="363" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">route</text>
+  <line x1="155" y1="109" x2="155" y2="289" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="200" y1="109" x2="200" y2="289" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="245" y1="109" x2="245" y2="289" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="290" y1="109" x2="290" y2="289" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="335" y1="109" x2="335" y2="289" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="110" y1="244" x2="335" y2="244" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="110" y1="199" x2="335" y2="199" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="110" y1="154" x2="335" y2="154" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="110" y1="109" x2="335" y2="109" stroke="#c4c4ce" stroke-width="1"/>
+  <path d="M98 289L358 289" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M110 301L110 96" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="371" y="294" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">x</text>
+  <text x="110" y="86" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">y</text>
+  <path d="M110 289V109H245V289Z" fill="#f5f5f8" fill-opacity="0.65" stroke="#62626e" stroke-width="2" stroke-dasharray="5 5"/>
+  <path d="M115 282L239 117" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M245 118L245 280" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <circle cx="110" cy="289" r="5" fill="#1d1d24" stroke="#1d1d24" stroke-width="2"/>
+  <circle cx="245" cy="109" r="5" fill="#1d1d24" stroke="#1d1d24" stroke-width="2"/>
+  <circle cx="245" cy="289" r="5" fill="#1d1d24" stroke="#1d1d24" stroke-width="2"/>
+  <circle cx="177.5" cy="199" r="6" fill="#fff" stroke="#1d1d24" stroke-width="2"/>
+  <text x="252" y="96" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="start">[3, 4]</text>
+  <text x="101" y="323" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">[0, 0]</text>
+  <text x="250" y="323" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">[3, 0]</text>
+  <text x="162" y="205" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">中心</text>
+  <text x="544" y="133" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">戻り値</text>
+  <rect x="405" y="151" width="278" height="82" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="419" y="181" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">center</text>
+  <text x="669" y="181" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">[1.5, 2]</text>
+  <line x1="415" y1="192" x2="673" y2="192" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="419" y="216" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">length</text>
+  <text x="669" y="216" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">9</text>
+  <text x="544" y="262" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">center：長方形の中心</text>
+  <text x="544" y="292" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">length：道の長さ</text>
+</svg>

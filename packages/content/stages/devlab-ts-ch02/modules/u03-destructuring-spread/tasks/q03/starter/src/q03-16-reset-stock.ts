@@ -1,15 +1,32 @@
-// 問16 stock を 0 にした新しい Item を返す
-//     例: resetStock(りんご) → stock が 0 の新しい Item
-// 引数と戻り値には型注釈を付けます。
-// 定義済みの Item 型を使います。
-// 元のオブジェクトを変えず、スプレッド構文で新しいオブジェクトを作ります。
+// 問16 在庫を0にして、減らした在庫の金額を求める
+// 関数を2つ書く。どちらも export する。
+// Item 型は定義済み。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// clearance(item: Item): { item: Item; removedValue: number }
-// 在庫を0にする前の評価額（価格 × 在庫）と、resetStock で作った在庫0の商品をまとめます。元の商品は変えません。
-// 例 clearance(Object.freeze({id:1,name:"紙",price:35,stock:4})) → {item:{id:1,name:"紙",price:35,
-//   stock:0},removedValue:140}
-// resetStock は function で宣言し、スプレッド構文を使います。
+// 1. resetStock
+//   引数: item（Item）
+//   戻り値: Item
+//     item の stock だけを0にした商品
+//   条件:
+//     - function で宣言する
+//     - スプレッド構文で新しいオブジェクトを作る
+//     - 元のオブジェクトを変えない
+//   例:
+//     item: { id: 1, name: "りんご", price: 150, stock: 12 }
+//     結果: { id: 1, name: "りんご", price: 150, stock: 0 }
+//
+// 2. clearance
+//   引数: item（Item）
+//   戻り値: { item: Item; removedValue: number }
+//     item → resetStock で作った在庫0の新しい商品
+//     removedValue → 元の価格 × 元の在庫（在庫が0なら0）
+//   条件: 元の商品を変えない
+//   例:
+//     item: { id: 1, name: "紙", price: 35, stock: 4 }
+//     結果: { item: { id: 1, name: "紙", price: 35, stock: 0 }, removedValue: 140 }
+//   例:
+//     item: { id: 0, name: "筆", price: 20, stock: 0 }
+//     結果: { item: { id: 0, name: "筆", price: 20, stock: 0 }, removedValue: 0 }
 //
 // 復習 問2、問11、問15、02章Q01問9、02章Q02問8
 

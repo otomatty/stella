@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 334" font-family="Noto Sans JP">
+  <desc>1冊1,200円の『空』を2冊買い、100円引きで合計2,300円になります。1冊500円の『月』を1冊買い、700円引きで0円を下回る場合、bookOfferの表示は合計0円です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="334" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">bookOffer</text>
+  <rect x="65" y="66" width="200" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="165.0" y="93.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">単価1,200円</text>
+  <rect x="279" y="66" width="175" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="366.5" y="93.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2冊</text>
+  <rect x="468" y="66" width="227" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="581.5" y="93.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">値引き100円</text>
+  <rect x="65" y="118" width="630" height="47" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="148.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"『空』星（1,200円） × 2冊 合計2,300円"</text>
+  <rect x="65" y="182" width="200" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="165.0" y="209.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">単価500円</text>
+  <rect x="279" y="182" width="175" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="366.5" y="209.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1冊</text>
+  <rect x="468" y="182" width="227" height="40" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="581.5" y="209.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">値引き700円</text>
+  <rect x="65" y="234" width="630" height="47" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="264.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"『月』星（500円） × 1冊 合計0円"</text>
+  <text x="380" y="309" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">値引き後に0円を下回る場合は合計0円</text>
+</svg>

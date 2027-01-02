@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Noto Sans JP">
+  <desc>mergeCountsは2つの集計を合わせた新しい表を返します。両方にある"b"は2と3で5になり、片方にある"a"と"c"の値はそのままです。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="300" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">mergeCounts</text>
+  <rect x="32" y="98" width="177" height="152" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="120.5" y="86" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の集計①</text>
+  <text x="46" y="128" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">キー</text>
+  <text x="195" y="128" font-size="18" font-weight="700" fill="#62626e" text-anchor="end">件数</text>
+  <line x1="42" y1="139" x2="199" y2="139" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="46" y="163" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"a"</text>
+  <text x="195" y="163" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <line x1="42" y1="174" x2="199" y2="174" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="46" y="198" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"b"</text>
+  <text x="195" y="198" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <rect x="224" y="98" width="177" height="152" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="312.5" y="86" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の集計②</text>
+  <text x="238" y="128" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">キー</text>
+  <text x="387" y="128" font-size="18" font-weight="700" fill="#62626e" text-anchor="end">件数</text>
+  <line x1="234" y1="139" x2="391" y2="139" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="238" y="163" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"b"</text>
+  <text x="387" y="163" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">3</text>
+  <line x1="234" y1="174" x2="391" y2="174" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="238" y="198" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"c"</text>
+  <text x="387" y="198" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">4</text>
+  <path d="M425 174L513 174" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="542" y="98" width="186" height="152" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="635.0" y="86" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">新しい集計</text>
+  <text x="556" y="128" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">キー</text>
+  <text x="714" y="128" font-size="18" font-weight="700" fill="#62626e" text-anchor="end">件数</text>
+  <line x1="552" y1="139" x2="718" y2="139" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="556" y="163" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"a"</text>
+  <text x="714" y="163" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <rect x="547" y="175" width="176" height="33" rx="6" fill="#ecf8f0" stroke="#1f8a48" stroke-width="1"/>
+  <text x="556" y="198" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"b"</text>
+  <text x="714" y="198" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">5</text>
+  <line x1="552" y1="209" x2="718" y2="209" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="556" y="233" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"c"</text>
+  <text x="714" y="233" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">4</text>
+  <text x="635" y="281" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">"b"の件数は2と3で5</text>
+</svg>

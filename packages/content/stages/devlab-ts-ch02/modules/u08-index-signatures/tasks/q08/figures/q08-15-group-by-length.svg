@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Noto Sans JP">
+  <desc>lengthTotalsは前後の空白を除いた"a"と"A"を1文字、"bb"を2文字として数え、"1"が2件、"2"が1件の表を返します。空白だけの項目は数えません。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="400" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">lengthTotals</text>
+  <text x="304" y="80" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">単語の配列</text>
+  <text x="110.5" y="111" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="52" y="119" width="117" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="110.5" y="146" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"␣a␣"</text>
+  <text x="239.5" y="111" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="181" y="119" width="117" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="239.5" y="146" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"bb"</text>
+  <text x="368.5" y="111" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="310" y="119" width="117" height="41" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="368.5" y="146" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"␣"</text>
+  <text x="497.5" y="111" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">3</text>
+  <rect x="439" y="119" width="117" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="497.5" y="146" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"A"</text>
+  <text x="369" y="183" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">空白だけなので対象外</text>
+  <text x="645" y="145" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">␣ は空白</text>
+  <path d="M213 173L213 216" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="213" y="245" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">文字数ごとの単語</text>
+  <rect x="43" y="257" width="161" height="117" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="123" y="304" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">1文字</text>
+  <text x="123" y="337" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">"a"、"A"</text>
+  <rect x="222" y="257" width="161" height="117" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="302" y="304" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">2文字</text>
+  <text x="302" y="337" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">"bb"</text>
+  <path d="M400 316L458 316" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="475" y="257" width="242" height="117" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="596.0" y="245" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">返す件数表</text>
+  <text x="489" y="287" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">文字数</text>
+  <text x="703" y="287" font-size="18" font-weight="700" fill="#62626e" text-anchor="end">件数</text>
+  <line x1="485" y1="298" x2="707" y2="298" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="489" y="322" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"1"</text>
+  <text x="703" y="322" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <line x1="485" y1="333" x2="707" y2="333" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="489" y="357" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"2"</text>
+  <text x="703" y="357" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+</svg>

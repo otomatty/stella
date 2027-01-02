@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 247" font-family="Noto Sans JP">
+  <desc>名簿の1行目は空欄、3行目の「ada」は2行目の「Ada」と同じ名前なので、元の行番号を添えた [[2, "Ada"], [4, "Bee"]] が返ります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="247" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">directory</text>
+  <text x="217" y="81" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">元の名簿（そのまま）</text>
+  <rect x="37" y="120" width="84" height="44" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="79.0" y="149.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">" "</text>
+  <rect x="129" y="120" width="84" height="44" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="171.0" y="149.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">" Ada "</text>
+  <rect x="221" y="120" width="84" height="44" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="263.0" y="149.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"ada"</text>
+  <rect x="313" y="120" width="84" height="44" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="355.0" y="149.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"Bee"</text>
+  <text x="79" y="191" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">1行目</text>
+  <text x="79" y="219" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">空欄</text>
+  <text x="171" y="191" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">2行目</text>
+  <text x="171" y="219" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">採用</text>
+  <text x="263" y="191" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">3行目</text>
+  <text x="263" y="219" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">重複</text>
+  <text x="355" y="191" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">4行目</text>
+  <text x="355" y="219" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">採用</text>
+  <path d="M410 142L468 142" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="606" y="81" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">新しい名簿</text>
+  <text x="541.5" y="112" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="481" y="120" width="121" height="44" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="541.5" y="149.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">[2, "Ada"]</text>
+  <text x="670.5" y="112" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="610" y="120" width="121" height="44" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="670.5" y="149.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">[4, "Bee"]</text>
+</svg>

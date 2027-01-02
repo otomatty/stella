@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 242" font-family="Noto Sans JP">
+  <desc>利用者のカードには名前と値の組が2つあり、nameの値は「山田」、ageの値は30です。getNameはnameの値「山田」を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="242" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">getName</text>
+  <image href="art:person-woman" x="51" y="108" width="72" height="72"/>
+  <text x="297" y="87" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">入力：利用者のカード</text>
+  <text x="228" y="116" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">プロパティ名</text>
+  <text x="363" y="116" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">値</text>
+  <rect x="150" y="126" width="294" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="157" y="133" width="280" height="34" fill="#ecf8f0"/>
+  <text x="166" y="157" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">name</text>
+  <text x="428" y="157" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">"山田"</text>
+  <line x1="160" y1="167" x2="434" y2="167" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="166" y="191" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">age</text>
+  <text x="428" y="191" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">30</text>
+  <path d="M457 151L520 151" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="622" y="108" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">nameの値</text>
+  <rect x="533" y="126" width="178" height="50" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="622.0" y="158.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"山田"</text>
+</svg>

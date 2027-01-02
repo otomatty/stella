@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Noto Sans JP">
+  <desc>設定の指定がないと初回と2回の再試行にそれぞれ30秒ずつ待つため、合計90秒にあたる90000ミリ秒を返す。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="300" rx="16" fill="#ffffff"/>
+  <text x="380" y="38" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">retryBudget</text>
+  <image href="art:stopwatch" x="236" y="5" width="53" height="53"/>
+  <text x="380" y="84" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">再試行回数も待ち時間も指定なし</text>
+  <text x="154" y="127" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">初回</text>
+  <rect x="44" y="142" width="220" height="44" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="154.0" y="171.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">30秒</text>
+  <text x="380" y="127" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">再試行1回目</text>
+  <rect x="270" y="142" width="220" height="44" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="171.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">30秒</text>
+  <text x="606" y="127" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">再試行2回目</text>
+  <rect x="496" y="142" width="220" height="44" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="606.0" y="171.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">30秒</text>
+  <line x1="44" y1="208" x2="716" y2="208" stroke="#62626e" stroke-width="2"/>
+  <line x1="44" y1="199" x2="44" y2="217" stroke="#62626e" stroke-width="2"/>
+  <line x1="716" y1="199" x2="716" y2="217" stroke="#62626e" stroke-width="2"/>
+  <rect x="182" y="229" width="396" height="47" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="259.5" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">合計90秒 ＝ 90000ミリ秒</text>
+</svg>

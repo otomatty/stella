@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 339" font-family="Noto Sans JP">
+  <desc>correctScoreは範囲を外れた点数を0点か100点に収め、小数の点数も整数にそろえます。数学−1点、英語90.5点、理科120点を渡すと、0点、91点、100点を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="339" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">correctScore</text>
+  <text x="160" y="76" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">範囲外</text>
+  <text x="380" y="76" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">範囲内</text>
+  <text x="600" y="76" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">範囲外</text>
+  <line x1="58" y1="101" x2="255" y2="101" stroke="#c93a3a" stroke-width="3"/>
+  <line x1="255" y1="121" x2="505" y2="121" stroke="#1f8a48" stroke-width="3"/>
+  <line x1="505" y1="101" x2="702" y2="101" stroke="#c93a3a" stroke-width="3"/>
+  <line x1="255" y1="91" x2="255" y2="132" stroke="#c4c4ce" stroke-width="2"/>
+  <line x1="505" y1="91" x2="505" y2="132" stroke="#c4c4ce" stroke-width="2"/>
+  <circle cx="255" cy="101" r="6" fill="#ffffff" stroke="#c93a3a" stroke-width="2"/>
+  <circle cx="255" cy="121" r="6" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <circle cx="505" cy="101" r="6" fill="#ffffff" stroke="#c93a3a" stroke-width="2"/>
+  <circle cx="505" cy="121" r="6" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <text x="255" y="155" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">0点</text>
+  <text x="505" y="155" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">100点</text>
+  <text x="192" y="187" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">入力の点数</text>
+  <rect x="70" y="199" width="244" height="116" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="86" y="230" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">数学</text>
+  <text x="298" y="230" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">−1</text>
+  <line x1="80" y1="240" x2="304" y2="240" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="86" y="264" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">英語</text>
+  <text x="298" y="264" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">90.5</text>
+  <line x1="80" y1="274" x2="304" y2="274" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="86" y="298" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">理科</text>
+  <text x="298" y="298" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">120</text>
+  <path d="M331 257L429 257" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="568" y="187" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">補正した成績</text>
+  <rect x="446" y="199" width="244" height="116" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="462" y="230" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">math</text>
+  <text x="674" y="230" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">0</text>
+  <line x1="456" y1="240" x2="680" y2="240" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="462" y="264" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">english</text>
+  <text x="674" y="264" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">91</text>
+  <line x1="456" y1="274" x2="680" y2="274" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="462" y="298" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">science</text>
+  <text x="674" y="298" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">100</text>
+</svg>

@@ -1,13 +1,29 @@
-// 問6 { perPage? } の perPage を返す。なければ 20
-//     例: perPageOf({}) → 20
-// 引数と戻り値には型注釈を付けます。
-// 値が省略されている場合は、?? で補えます。
+// 問6 1ページの件数を補い、必要なページ数を求める
+// 関数を2つ書く。どちらも export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// pageCount(total: number, settings: { perPage?: number }): number
-// 件数 total を perPageOf の結果で割り、ページ数を切り上げます。
-// 件数が0、または1ページの件数が0なら0ページです。件数は0以上の整数です。設定は変更しません。
-// 例 pageCount(21,{}) → 2
+// 1. perPageOf
+//   引数: options（{ perPage?: number }）※ perPage は1ページの件数
+//   戻り値: number
+//     perPage が数値（0も含む） → そのまま返す
+//     perPage が undefined → 20
+//   条件: 元の設定を変えない
+//   補足: ?? が使える
+//   例: perPageOf({}) → 20
+//   例: perPageOf({ perPage: 0 }) → 0
+//
+// 2. pageCount
+//   引数: total（number）※ 全体の件数。0以上の整数
+//   引数: settings（{ perPage?: number }）※ perPage は1ページの件数
+//   戻り値: number
+//     全体か1ページの件数が0 → 0
+//     それ以外 → 全体の件数を1ページの件数で割り、小数点以下を切り上げた値
+//   条件:
+//     - 1ページの件数は perPageOf で求める
+//     - 元の設定を変えない
+//   例: pageCount(21, {}) → 2
+//   例: pageCount(5, { perPage: 0 }) → 0
+//   （図は Web の問題ページにあります）
 //
 // 復習 問4、問5、02章Q01問9
 

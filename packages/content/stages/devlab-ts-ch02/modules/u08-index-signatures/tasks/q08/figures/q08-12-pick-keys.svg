@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 391" font-family="Noto Sans JP">
+  <desc>pickKeysに["a", "c", "z"]を渡すと、元の表にある"a"と"c"だけの新しい表が返ります。"z"は未登録なので入りません。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="391" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">pickKeys</text>
+  <text x="380" y="80" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">指定するキー</text>
+  <text x="260.0" y="115" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="206" y="123" width="108" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="260.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"a"</text>
+  <text x="380.0" y="115" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="326" y="123" width="108" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"c"</text>
+  <text x="500.0" y="115" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="446" y="123" width="108" height="41" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="500.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"z"</text>
+  <text x="616" y="149" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">表にない</text>
+  <rect x="44" y="214" width="250" height="152" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="169.0" y="202" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の表</text>
+  <text x="58" y="244" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">キー</text>
+  <text x="280" y="244" font-size="18" font-weight="700" fill="#62626e" text-anchor="end">値</text>
+  <rect x="49" y="256" width="240" height="33" rx="6" fill="#ecf8f0" stroke="#1f8a48" stroke-width="1"/>
+  <text x="58" y="279" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"a"</text>
+  <text x="280" y="279" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <line x1="54" y1="290" x2="284" y2="290" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="58" y="314" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"b"</text>
+  <text x="280" y="314" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <rect x="49" y="326" width="240" height="33" rx="6" fill="#ecf8f0" stroke="#1f8a48" stroke-width="1"/>
+  <text x="58" y="349" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"c"</text>
+  <text x="280" y="349" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">3</text>
+  <path d="M320 290L439 290" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="466" y="214" width="250" height="152" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="591.0" y="202" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">新しい表</text>
+  <text x="480" y="244" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">キー</text>
+  <text x="702" y="244" font-size="18" font-weight="700" fill="#62626e" text-anchor="end">値</text>
+  <line x1="476" y1="255" x2="706" y2="255" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="480" y="279" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"a"</text>
+  <text x="702" y="279" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <line x1="476" y1="290" x2="706" y2="290" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="480" y="314" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"c"</text>
+  <text x="702" y="314" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">3</text>
+</svg>

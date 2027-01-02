@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 402" font-family="Noto Sans JP">
+  <desc>voteCountsでは投票先0・1・1が有効で、-1と3は範囲外です。元の得票数[1, 0, 10]はそのままで、新しい得票数[2, 2, 10]と、重複のない上位[10, 2]を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="402" rx="16" fill="#ffffff"/>
+  <text x="380" y="34" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">voteCounts</text>
+  <text x="380" y="62" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">有効な票を反映した得票数と、重複のない上位を返す</text>
+  <text x="190" y="131" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の得票数（そのまま）</text>
+  <text x="123.0" y="151" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="94.0" y="158" width="58" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="123.0" y="185" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <text x="190.0" y="151" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="161.0" y="158" width="58" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="190.0" y="185" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+  <text x="257.0" y="151" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="228.0" y="158" width="58" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="257.0" y="185" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">10</text>
+  <text x="190" y="237" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">投票先</text>
+  <text x="123.0" y="257" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="94.0" y="264" width="58" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="123.0" y="291" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">0</text>
+  <text x="190.0" y="257" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="161.0" y="264" width="58" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="190.0" y="291" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <text x="257.0" y="257" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="228.0" y="264" width="58" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="257.0" y="291" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <text x="123.0" y="322" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">3</text>
+  <rect x="94.0" y="329" width="58" height="41" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="123.0" y="356" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">-1</text>
+  <text x="190.0" y="322" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">4</text>
+  <rect x="161.0" y="329" width="58" height="41" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="190.0" y="356" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">3</text>
+  <text x="326" y="291" font-size="18" font-weight="700" fill="#1f8a48" text-anchor="middle">有効</text>
+  <text x="302" y="356" font-size="18" font-weight="700" fill="#c93a3a" text-anchor="middle">無視（範囲外）</text>
+  <path d="M325 179L368 179" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="559" y="96" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">結果</text>
+  <rect x="384" y="108" width="350" height="177" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="398" y="132" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">counts（新しい得票数）</text>
+  <text x="515.0" y="151" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="486.0" y="158" width="58" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="515.0" y="185" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <text x="582.0" y="151" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="553.0" y="158" width="58" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="582.0" y="185" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <text x="649.0" y="151" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="620.0" y="158" width="58" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="649.0" y="185" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">10</text>
+  <line x1="400" y1="209" x2="718" y2="209" stroke="#c4c4ce"/>
+  <text x="398" y="260" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">top（上位）</text>
+  <text x="548.5" y="226" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="519.5" y="233" width="58" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="548.5" y="260" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">10</text>
+  <text x="615.5" y="226" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="586.5" y="233" width="58" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="615.5" y="260" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+</svg>

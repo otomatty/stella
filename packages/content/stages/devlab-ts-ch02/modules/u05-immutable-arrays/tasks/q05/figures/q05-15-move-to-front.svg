@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 218" font-family="Noto Sans JP">
+  <desc>moveToFrontに["a", "b", "c"]と位置2を渡すと、"c"が先頭に移った["c", "a", "b"]を返します。"a"と"b"の前後関係は同じで、元の配列もそのままです。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="218" rx="16" fill="#ffffff"/>
+  <text x="380" y="34" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">moveToFront</text>
+  <text x="380" y="62" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">2番目の"c"を先頭に移す</text>
+  <text x="190" y="96" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の配列（そのまま）</text>
+  <text x="123.0" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="94.0" y="123" width="58" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="123.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"a"</text>
+  <text x="190.0" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="161.0" y="123" width="58" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="190.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"b"</text>
+  <text x="257.0" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="228.0" y="123" width="58" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="257.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"c"</text>
+  <path d="M325 144L424 144" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="570" y="96" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">新しい配列</text>
+  <text x="503.0" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="474.0" y="123" width="58" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="503.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"c"</text>
+  <text x="570.0" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="541.0" y="123" width="58" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="570.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"a"</text>
+  <text x="637.0" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="608.0" y="123" width="58" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="637.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"b"</text>
+  <text x="570" y="185" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">ほかは"a"、"b"の順</text>
+</svg>

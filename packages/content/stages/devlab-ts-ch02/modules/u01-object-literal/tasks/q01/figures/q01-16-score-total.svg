@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 373" font-family="Noto Sans JP">
+  <desc>四捨五入後の平均が60点未満ならC、60点以上80点未満ならB、80点以上ならAです。数学80点・英語80点・理科79点では、丸めた平均が80点なのでscoreGradeはAを返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="373" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">scoreGrade</text>
+  <text x="170" y="75" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">C：60点未満</text>
+  <text x="380" y="75" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">B：60点以上80点未満</text>
+  <text x="601" y="75" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">A：80点以上</text>
+  <line x1="49" y1="108" x2="274" y2="108" stroke="#62626e" stroke-width="3"/>
+  <line x1="274" y1="130" x2="494" y2="130" stroke="#62626e" stroke-width="3"/>
+  <path d="M494 152L709 152" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <line x1="274" y1="98" x2="274" y2="162" stroke="#c4c4ce" stroke-width="2"/>
+  <line x1="494" y1="120" x2="494" y2="162" stroke="#c4c4ce" stroke-width="2"/>
+  <circle cx="274" cy="108" r="6" fill="#ffffff" stroke="#62626e" stroke-width="2"/>
+  <circle cx="274" cy="130" r="6" fill="#62626e" stroke="#62626e" stroke-width="2"/>
+  <circle cx="494" cy="130" r="6" fill="#ffffff" stroke="#62626e" stroke-width="2"/>
+  <circle cx="494" cy="152" r="6" fill="#62626e" stroke="#62626e" stroke-width="2"/>
+  <text x="274" y="188" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">60点</text>
+  <text x="494" y="188" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">80点</text>
+  <text x="164" y="225" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">3教科の点数</text>
+  <rect x="54" y="235" width="220" height="116" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="70" y="266" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">math</text>
+  <text x="258" y="266" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">80</text>
+  <line x1="64" y1="276" x2="264" y2="276" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="70" y="300" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">english</text>
+  <text x="258" y="300" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">80</text>
+  <line x1="64" y1="310" x2="264" y2="310" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="70" y="334" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">science</text>
+  <text x="258" y="334" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="end">79</text>
+  <path d="M290 282L403 282" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="565" y="252" font-size="18" font-weight="500" fill="#1d1d24" text-anchor="middle">四捨五入した平均は80点</text>
+  <rect x="419" y="267" width="292" height="54" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="565.0" y="301.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">評価 "A"</text>
+</svg>

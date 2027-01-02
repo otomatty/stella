@@ -1,12 +1,25 @@
-// 問9 注文 { price, quantity } の小計（価格 × 個数）を返す
-//     例: subtotal({ price: 150, quantity: 3 }) → 450
-// 引数と戻り値には型注釈を付けます。
-// オブジェクトの型は { name: string; age: number } のように書きます。型に type で名前を付けてもかまいません。
+// 問9 注文の小計を求め、税込みの金額を表示する
+// 関数を2つ書く。どちらも export する。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// totalText(line: { price: number; quantity: number }): string
-// subtotal で求めた小計に10%の税を足します。税額の1円未満は切り捨て、3桁区切りの金額と「円」をつないで返します。
-// 例 totalText({price:399,quantity:3}) → "1,316円"
+// 1. subtotal
+//   引数: line（{ price: number; quantity: number }）※ 1個の価格と個数
+//   戻り値: number
+//     価格 × 個数。どちらかが0なら0
+//   補足: 型に type で名前を付けてもよい
+//   例: subtotal({ price: 150, quantity: 3 }) → 450
+//   例: subtotal({ price: 0, quantity: 100 }) → 0
+//
+// 2. totalText
+//   引数: line（{ price: number; quantity: number }）※ 1個の価格と個数
+//   戻り値: string
+//     小計に10%の税を足した金額を "1,316円" の形で返す
+//   条件:
+//     - 小計は subtotal で求める
+//     - 税額の1円未満は切り捨てる
+//     - 金額は3桁ごとにカンマで区切り、末尾に "円" を付ける
+//   例: totalText({ price: 399, quantity: 3 }) → "1,316円"
+//   例: totalText({ price: 2, quantity: 0 }) → "0円"
 //
 // 復習 問7、問8、01章Q01問1、01章Q02問12
 

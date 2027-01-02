@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 336" font-family="Noto Sans JP">
+  <desc>125秒には60秒が2つと残りの5秒があり、残りの秒を表す文字列と分の数を並べた["05", 2]を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="336" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">timePair</text>
+  <text x="380" y="77" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">全部で125秒</text>
+  <rect x="60" y="93" width="307" height="44" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="213.5" y="122.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">60秒</text>
+  <rect x="371" y="93" width="307" height="44" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="524.5" y="122.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">60秒</text>
+  <rect x="682" y="93" width="24" height="44" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="694" y="171" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">5秒</text>
+  <path d="M380 155L380 196" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="310.0" y="229" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="244" y="237" width="132" height="44" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="310.0" y="266.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"05"</text>
+  <text x="450.0" y="229" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="384" y="237" width="132" height="44" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="450.0" y="266.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <text x="310" y="305" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">残りの秒</text>
+  <text x="450" y="305" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">分の数</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 242" font-family="Noto Sans JP">
+  <desc>countWordsに["a", "b", "a"]を渡すと、"a"が2回、"b"が1回と記録された表が返ります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="242" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">countWords</text>
+  <text x="204" y="87" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">単語の配列</text>
+  <text x="92.5" y="129" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="43" y="137" width="99" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="92.5" y="164" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"a"</text>
+  <text x="203.5" y="129" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="154" y="137" width="99" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="203.5" y="164" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"b"</text>
+  <text x="314.5" y="129" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="265" y="137" width="99" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="314.5" y="164" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">"a"</text>
+  <path d="M390 158L447 158" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="477" y="99" width="240" height="117" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="597.0" y="87" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">単語ごとの回数</text>
+  <text x="491" y="129" font-size="18" font-weight="700" fill="#62626e" text-anchor="start">単語</text>
+  <text x="703" y="129" font-size="18" font-weight="700" fill="#62626e" text-anchor="end">回数</text>
+  <line x1="487" y1="140" x2="707" y2="140" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="491" y="164" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"a"</text>
+  <text x="703" y="164" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <line x1="487" y1="175" x2="707" y2="175" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="491" y="199" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">"b"</text>
+  <text x="703" y="199" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+</svg>

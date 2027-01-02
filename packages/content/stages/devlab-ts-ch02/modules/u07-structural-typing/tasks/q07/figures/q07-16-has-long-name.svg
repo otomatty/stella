@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 393" font-family="Noto Sans JP">
+  <desc>上限が2文字なら、整えた"A"は対象外です。longNamesは3文字の"Bee"と"Cat"を元の位置と組にして[[1, "Bee"], [2, "Cat"]]を返します。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="393" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">longNames</text>
+  <text x="380" y="65" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">文字数の上限は2</text>
+  <text x="148" y="104" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="38" y="112" width="220" height="47" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="52" y="142" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="244" y="142" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">" A "</text>
+  <rect x="50" y="171" width="196" height="60" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="148" y="195" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">"A"</text>
+  <text x="148" y="218" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">1文字</text>
+  <text x="380" y="104" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="270" y="112" width="220" height="47" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="284" y="142" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="476" y="142" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">" Bee "</text>
+  <rect x="282" y="171" width="196" height="60" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="380" y="195" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">"Bee"</text>
+  <text x="380" y="218" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">3文字</text>
+  <text x="612" y="104" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="502" y="112" width="220" height="47" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="516" y="142" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="708" y="142" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"Cat"</text>
+  <rect x="514" y="171" width="196" height="60" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="612" y="195" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">"Cat"</text>
+  <text x="612" y="218" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">3文字</text>
+  <path d="M380 246L380 270" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="380" y="309" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の位置と整えた名前</text>
+  <rect x="91" y="325" width="282" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="232.0" y="352" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">[1, "Bee"]</text>
+  <rect x="386" y="325" width="282" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="527.0" y="352" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">[2, "Cat"]</text>
+</svg>

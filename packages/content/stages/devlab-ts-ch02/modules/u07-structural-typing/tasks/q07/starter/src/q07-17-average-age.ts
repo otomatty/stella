@@ -1,12 +1,28 @@
-// 問17 age の平均を返す。空の配列なら 0
-//     例: averageAge([ミケ, ポチ]) → 4
-// 引数と戻り値には型注釈を付けます。
+// 問17 平均年齢を求め、平均以上の名前と年齢を並べる
+// 関数を2つ書く。どちらも export する。
+// Cat 型と Dog 型は定義済み。
+// 引数と戻り値に型注釈を付ける。
 //
-// 追加する関数も同じファイルから export します。
-// atLeastAverage(items: readonly { name: string; age: number }[]): [string, number][]
-// 名前と年齢だけが共通の配列を受け取り、averageAge で全体の平均を求めます。
-// 平均以上の人の [名前, 年齢] を元の順で返します。
-// 例 atLeastAverage([{name:"A",age:5},{name:"B",age:2},{name:"C",age:8}]) → [["A",5],["C",8]]
+// 1. averageAge
+//   引数: items（readonly { age: number }[]）
+//   戻り値: number
+//     age の平均。空の配列なら0
+//   条件: Cat と Dog が混ざった配列も受け取る
+//   例: averageAge([{ age: 3 }, { age: 5 }]) → 4
+//   例: averageAge([]) → 0
+//
+// 2. atLeastAverage
+//   引数: items（readonly { name: string; age: number }[]）
+//   戻り値: [string, number][]
+//     平均以上の [名前, 年齢] を元の順に並べた配列
+//     平均と同じ年齢も含める。空の配列を渡されたら []
+//   条件:
+//     - 名前と年齢があれば、追加の項目が異なる要素が混ざってもよい
+//     - 全体の平均は averageAge で求める
+//   例:
+//     items: [{ name: "A", age: 5 }, { name: "B", age: 2 }, { name: "C", age: 8 }]
+//     結果: [["A", 5], ["C", 8]]
+//   例: atLeastAverage([]) → []
 //
 // 復習 問4、問12、問13、02章Q04問14、02章Q06問17
 
