@@ -17,7 +17,7 @@
 //
 // 2. truncate
 //   引数: text（string）
-//   引数: max（number）※ 文字数の上限
+//   引数: max（number）※ 文字数の上限（整数）
 //   戻り値: string
 //     max が1未満 → Error を投げる（メッセージは自由）
 //     max が1以上で、text が max 文字以下 → text をそのまま返す
@@ -38,7 +38,7 @@
 // 4. publicContact
 //   引数: title（string）※ 見出し
 //   引数: email（string）※ メールアドレス
-//   引数: max（number）※ 見出しの文字数の上限
+//   引数: max（number）※ 見出しの文字数の上限（整数）
 //   戻り値: string
 //     slugify で見出しが空になる → Error を投げる（メッセージは自由）
 //     truncate や maskEmail が Error を投げる → 同じ Error を投げる
