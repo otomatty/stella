@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 267" font-family="Noto Sans JP">
+  <desc>元はダークモードで文字サイズ22。ライトモードと文字サイズ0を指定すると、文字サイズを下限の8に収めた新しい設定が返り、表示は「ライト / 8px」になる。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="267" rx="16" fill="#ffffff"/>
+  <text x="380" y="38" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">applySetting</text>
+  <text x="122" y="82" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">元の設定</text>
+  <text x="346" y="82" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">変更の指定</text>
+  <text x="603" y="82" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">新しい設定</text>
+  <rect x="20" y="96" width="204" height="80" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="38" y="126" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">darkMode</text>
+  <text x="206" y="126" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">true</text>
+  <text x="38" y="158" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">fontSize</text>
+  <text x="206" y="158" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">22</text>
+  <text x="237" y="143" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">+</text>
+  <rect x="250" y="96" width="192" height="80" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="268" y="126" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">darkMode</text>
+  <text x="424" y="126" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">false</text>
+  <text x="268" y="158" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">fontSize</text>
+  <text x="424" y="158" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">0</text>
+  <path d="M451 136L477 136" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="487" y="96" width="249" height="112" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="494" y="107" width="235" height="26" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="505" y="126" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">darkMode</text>
+  <text x="718" y="126" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">false</text>
+  <rect x="494" y="139" width="235" height="26" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="505" y="158" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">fontSize</text>
+  <text x="718" y="158" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">8</text>
+  <rect x="494" y="171" width="235" height="26" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="505" y="190" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">label</text>
+  <text x="718" y="190" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"ライト / 8px"</text>
+  <text x="610" y="239" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">文字サイズの下限は8px</text>
+</svg>

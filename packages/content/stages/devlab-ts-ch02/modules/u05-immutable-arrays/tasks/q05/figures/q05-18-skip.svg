@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 263" font-family="Noto Sans JP">
+  <desc>pageに[1, 2, 3, 4]を渡し、ページ番号と件数を省略すると、3件ずつのうち1ページ目の[1, 2, 3]を返します。次のページに4があるのでmoreはtrueです。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="263" rx="16" fill="#ffffff"/>
+  <text x="380" y="34" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">page</text>
+  <text x="380" y="62" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">1ページ3件で、1ページ目を返す</text>
+  <text x="190" y="96" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の配列</text>
+  <text x="89.5" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="60.5" y="123" width="58" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="89.5" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <text x="156.5" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="127.5" y="123" width="58" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="156.5" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <text x="223.5" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="194.5" y="123" width="58" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="223.5" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">3</text>
+  <text x="290.5" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">3</text>
+  <rect x="261.5" y="123" width="58" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="290.5" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">4</text>
+  <text x="190" y="224" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">そのまま</text>
+  <text x="290.5" y="192" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">次のページに4がある</text>
+  <path d="M337 144L368 144" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="559" y="87" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">結果</text>
+  <rect x="384" y="99" width="350" height="138" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="400" y="150" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">items</text>
+  <text x="515.0" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="486.0" y="123" width="58" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="515.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1</text>
+  <text x="582.0" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">1</text>
+  <rect x="553.0" y="123" width="58" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="582.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">2</text>
+  <text x="649.0" y="116" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">2</text>
+  <rect x="620.0" y="123" width="58" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="649.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">3</text>
+  <line x1="400" y1="176" x2="718" y2="176" stroke="#c4c4ce"/>
+  <text x="400" y="214" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">more</text>
+  <rect x="487" y="187" width="190" height="41" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="582.0" y="214" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true（続きあり）</text>
+</svg>

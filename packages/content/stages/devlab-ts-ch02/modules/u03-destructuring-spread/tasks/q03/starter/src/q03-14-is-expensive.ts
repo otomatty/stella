@@ -23,6 +23,7 @@
 //   条件: 価格と個数の積を価格にしたコピーを isExpensive に渡す
 //   例: freeShipping({ id: 2, name: "茶", price: 500, stock: 2 }, 2) → true
 //   例: freeShipping({ id: 2, name: "茶", price: 600, stock: 1 }, 2) → false
+//   （図は Web の問題ページにあります）
 //
 // 復習 問1、問3、問12、01章Q06問16、02章Q01問9
 

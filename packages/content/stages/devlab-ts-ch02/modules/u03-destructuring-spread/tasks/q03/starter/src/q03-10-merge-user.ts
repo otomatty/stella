@@ -15,6 +15,7 @@
 //     user: { id: 1, name: "山田", age: 30, email: "y@example.com" }
 //     patch: { name: "山田太郎", email: "t@example.com" }
 //     結果: { id: 1, name: "山田太郎", age: 30, email: "t@example.com" }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問5、問8、02章Q02問8
 

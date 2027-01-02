@@ -23,6 +23,7 @@
 //     - 元の配列を変えない
 //   例: wideArea([{ width: 5, height: 2 }, { width: 3, height: 3 }, { width: 1, height: 4 }]) → 10
 //   例: wideArea([]) → 0
+//   （図は Web の問題ページにあります）
 //
 // 復習 問5、問6、問11、01章Q07問17、02章Q05問6
 

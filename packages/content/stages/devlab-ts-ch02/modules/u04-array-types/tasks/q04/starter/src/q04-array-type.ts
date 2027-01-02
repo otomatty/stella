@@ -57,6 +57,7 @@
 //     rows: [{ score: -1, bonus: 3 }, { score: 4 }, { score: 3, bonus: -3 }, { score: 4 }]
 //     結果: { count: 3, best: 8, mean: 7 }
 //   例: bonusStats([{ score: -1 }, { score: 0 }]) → { count: 0, best: 0, mean: 0 }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問12、問14、問16、01章Q04問1、02章Q01問16、02章Q02問12
 

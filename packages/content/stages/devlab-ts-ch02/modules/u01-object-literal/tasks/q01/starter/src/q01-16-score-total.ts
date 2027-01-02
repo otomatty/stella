@@ -20,6 +20,7 @@
 //     - 平均を整数に四捨五入してから評価する
 //   例: scoreGrade({ math: 80, english: 80, science: 79 }) → "A"
 //   例: scoreGrade({ math: 70, english: 60, science: 50 }) → "B"
+//   （図は Web の問題ページにあります）
 //
 // 復習 問6、問9、問14、01章Q04問1、01章Q07問6
 

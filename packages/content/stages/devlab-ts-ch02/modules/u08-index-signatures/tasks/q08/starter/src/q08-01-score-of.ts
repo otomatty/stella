@@ -13,5 +13,6 @@
 //     - 登録を確認したあと、undefined は ?? で補える
 //   例: scoreOf({ 山田: 80 }, "山田") → 80
 //   例: scoreOf({}, "toString") → 0
+//   （図は Web の問題ページにあります）
 
 export function scoreOf() {}

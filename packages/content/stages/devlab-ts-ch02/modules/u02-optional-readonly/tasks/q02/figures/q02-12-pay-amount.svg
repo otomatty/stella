@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="Noto Sans JP">
+  <desc>800円の商品で送料の指定がなければ送料は500円で、支払額は1,300円。100円引きで送料が0円と指定されていれば、支払額は700円。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="350" rx="16" fill="#ffffff"/>
+  <text x="380" y="38" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">totalDue</text>
+  <image href="art:delivery-truck" x="224" y="5" width="58" height="58"/>
+  <text x="157" y="79" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">注文</text>
+  <text x="414" y="79" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">支払額の内訳</text>
+  <text x="662" y="79" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">支払額</text>
+  <rect x="28" y="94" width="258" height="112" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="46" y="124" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="268" y="124" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">800</text>
+  <text x="46" y="156" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">coupon</text>
+  <text x="268" y="156" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">なし</text>
+  <text x="46" y="188" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">shipping</text>
+  <text x="268" y="188" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">なし</text>
+  <rect x="314" y="106" width="200" height="88" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="414" y="141" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">値引き後  800円</text>
+  <text x="414" y="170" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">送料  500円</text>
+  <path d="M526 150L581 150" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="592" y="125" width="140" height="50" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="662.0" y="157.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">1,300円</text>
+  <rect x="28" y="220" width="258" height="112" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="46" y="250" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="268" y="250" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">800</text>
+  <text x="46" y="282" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">coupon</text>
+  <text x="268" y="282" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">100</text>
+  <text x="46" y="314" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">shipping</text>
+  <text x="268" y="314" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">0</text>
+  <rect x="314" y="232" width="200" height="88" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="414" y="267" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">値引き後  700円</text>
+  <text x="414" y="296" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">送料  0円</text>
+  <path d="M526 276L581 276" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="592" y="251" width="140" height="50" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="662.0" y="283.0" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">700円</text>
+</svg>

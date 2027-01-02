@@ -23,6 +23,7 @@
 //     - 元の商品を変えず、変更を反映したコピーを stockValue に渡す
 //   例: projectedValue({ id: 1, name: "米", price: 100, stock: 2 }, { arrival: 2 }) → 400
 //   例: projectedValue({ id: 1, name: "米", price: 100, stock: 2 }, { price: 0 }) → 0
+//   （図は Web の問題ページにあります）
 //
 // 復習 問4、問12、問14、02章Q01問9、02章Q02問12
 

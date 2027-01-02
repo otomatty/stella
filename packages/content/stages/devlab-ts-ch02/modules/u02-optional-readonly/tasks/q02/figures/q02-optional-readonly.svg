@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 248" font-family="Noto Sans JP">
+  <desc>id が0、name が「A」、nickname が「B」の利用者に名前の変更「 C 」を指定すると、名前が「C」になり、id と nickname を引き継いだ新しい User が返る。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="248" rx="16" fill="#ffffff"/>
+  <text x="380" y="38" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">updateProfile</text>
+  <image href="art:id-card" x="242" y="3" width="52" height="52"/>
+  <text x="122" y="82" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">元の User</text>
+  <text x="360" y="82" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">変更の指定</text>
+  <text x="614" y="82" font-size="18" font-weight="700" fill="#62626e" text-anchor="middle">新しい User</text>
+  <rect x="22" y="96" width="200" height="112" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="40" y="126" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">id</text>
+  <text x="204" y="126" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">0</text>
+  <text x="40" y="158" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="204" y="158" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"A"</text>
+  <text x="40" y="190" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">nickname</text>
+  <text x="204" y="190" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"B"</text>
+  <text x="240" y="158" font-size="20" font-weight="700" fill="#62626e" text-anchor="middle">+</text>
+  <rect x="258" y="128" width="204" height="48" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="276" y="158" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="444" y="158" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"␣C␣"</text>
+  <path d="M474 152L500 152" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="512" y="96" width="212" height="112" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="530" y="126" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">id</text>
+  <text x="706" y="126" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">0</text>
+  <rect x="519" y="139" width="198" height="26" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="530" y="158" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="706" y="158" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"C"</text>
+  <text x="530" y="190" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">nickname</text>
+  <text x="706" y="190" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="end">"B"</text>
+  <text x="360" y="201" font-size="16" font-weight="500" fill="#62626e" text-anchor="middle">␣ は半角スペース</text>
+</svg>

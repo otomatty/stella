@@ -20,6 +20,7 @@
 //     item: { id: 1, name: "りんご", price: 150, stock: 12 }
 //     percentOff: 15
 //     結果: { id: 1, name: "りんご", price: 127, stock: 12 }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問2、問11、01章Q02問11
 

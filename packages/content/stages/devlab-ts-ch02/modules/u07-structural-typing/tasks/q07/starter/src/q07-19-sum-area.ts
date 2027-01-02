@@ -24,6 +24,7 @@
 //     shapes: [{ width: 4, height: 2 }, { width: 1, height: 3 }, { width: 2, height: 2 }]
 //     結果: { wide: 8, tall: 3, square: 4 }
 //   例: areaGroups([]) → { wide: 0, tall: 0, square: 0 }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問12、問14、問15、02章Q01問10、02章Q04問7
 

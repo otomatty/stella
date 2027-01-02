@@ -12,6 +12,7 @@
 //     - 元の配列を変えない
 //   例: headTail(["a", "b", "c"]) → ["a", ["b", "c"]]
 //   例: headTail(["", "b"]) → ["", ["b"]]
+//   （図は Web の問題ページにあります）
 //
 // 2. nextTask
 //   引数: tasks（readonly string[]）※ 作業の一覧

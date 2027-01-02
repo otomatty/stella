@@ -23,6 +23,7 @@
 //     lines: [{ price: 10, count: 2 }, { price: 3 }, { price: 8 }, { price: 20, count: 0 }]
 //     結果: { even: 28, odd: 3 }
 //   例: alternatingTotal([{ price: 5 }]) → { even: 5, odd: 0 }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問1、問7、問16、02章Q01問9、02章Q02問12
 

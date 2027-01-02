@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 298" font-family="Noto Sans JP">
+  <desc>translateで点(3, −2)を左へ5動かすと(−2, −2)になります。そこから原点までは横2と縦2で、distanceは4です。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="298" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">translate</text>
+  <text x="105.0" y="101" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の座標</text>
+  <rect x="20" y="113" width="170" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="34" y="143" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">x</text>
+  <text x="176" y="143" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">3</text>
+  <line x1="30" y1="154" x2="180" y2="154" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="34" y="178" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">y</text>
+  <text x="176" y="178" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">−2</text>
+  <line x1="240" y1="67" x2="240" y2="268" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="280" y1="67" x2="280" y2="268" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="320" y1="67" x2="320" y2="268" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="360" y1="67" x2="360" y2="268" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="400" y1="67" x2="400" y2="268" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="440" y1="67" x2="440" y2="268" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="480" y1="67" x2="480" y2="268" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="520" y1="67" x2="520" y2="268" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="220" y1="72" x2="538" y2="72" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="220" y1="112" x2="538" y2="112" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="220" y1="152" x2="538" y2="152" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="220" y1="192" x2="538" y2="192" stroke="#c4c4ce" stroke-width="1"/>
+  <line x1="220" y1="232" x2="538" y2="232" stroke="#c4c4ce" stroke-width="1"/>
+  <path d="M220 112L540 112" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M360 268L360 62" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="551" y="119" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">x</text>
+  <text x="385" y="72" font-size="18" font-weight="700" fill="#1d1d24" text-anchor="middle">y</text>
+  <text x="376" y="102" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">0</text>
+  <rect x="265" y="85" width="30" height="22" fill="white"/>
+  <text x="280" y="103" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">−2</text>
+  <text x="480" y="103" font-size="16" font-weight="700" fill="#62626e" text-anchor="middle">3</text>
+  <text x="371" y="222" font-size="16" font-weight="700" fill="#62626e" text-anchor="start">−2</text>
+  <line x1="280" y1="112" x2="280" y2="192" stroke="#1f8a48" stroke-width="3" stroke-dasharray="5 5"/>
+  <line x1="280" y1="112" x2="360" y2="112" stroke="#1f8a48" stroke-width="3" stroke-dasharray="5 5"/>
+  <text x="320" y="103" font-size="16" font-weight="700" fill="#1f8a48" text-anchor="middle">横2</text>
+  <text x="269" y="157" font-size="16" font-weight="700" fill="#1f8a48" text-anchor="end">縦2</text>
+  <path d="M471 192L291 192" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <circle cx="480" cy="192" r="6" fill="#ffffff" stroke="#62626e" stroke-width="2"/>
+  <circle cx="280" cy="192" r="6" fill="#1f8a48" stroke="#1f8a48" stroke-width="2"/>
+  <rect x="383" y="160" width="60" height="25" fill="white"/>
+  <text x="413" y="181" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">左へ5</text>
+  <rect x="248" y="230" width="64" height="25" fill="white"/>
+  <rect x="448" y="230" width="64" height="25" fill="white"/>
+  <text x="280" y="251" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">移動後</text>
+  <text x="480" y="251" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">移動前</text>
+  <text x="655.0" y="101" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">新しい座標</text>
+  <rect x="570" y="113" width="170" height="117" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <rect x="575" y="120" width="160" height="33" rx="6" fill="#ecf8f0" stroke="#1f8a48" stroke-width="1"/>
+  <text x="584" y="143" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">x</text>
+  <text x="726" y="143" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">−2</text>
+  <text x="584" y="178" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">y</text>
+  <text x="726" y="178" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">−2</text>
+  <rect x="575" y="190" width="160" height="33" rx="6" fill="#ecf8f0" stroke="#1f8a48" stroke-width="1"/>
+  <text x="584" y="213" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">distance</text>
+  <text x="726" y="213" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">4</text>
+</svg>

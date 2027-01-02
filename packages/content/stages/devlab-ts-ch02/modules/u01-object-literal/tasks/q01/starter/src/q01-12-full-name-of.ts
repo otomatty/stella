@@ -20,6 +20,7 @@
 //     - 元のオブジェクトを変えず、新しいオブジェクトを返す
 //   例: nameTag({ firstName: " 花 ", lastName: " 森 " }, 7) → { label: "森 花", number: 7 }
 //   例: nameTag({ firstName: "Ao", lastName: "Yano" }, 0) → { label: "Yano Ao", number: 0 }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問1、問4、問5、01章Q02問6、01章Q05問9
 

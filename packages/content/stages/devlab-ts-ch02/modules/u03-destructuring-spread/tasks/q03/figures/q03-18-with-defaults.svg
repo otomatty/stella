@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 255" font-family="Noto Sans JP">
+  <desc>withDefaultsに色「red」だけを指定すると、sizeは初期値10のままで、colorは指定された「red」になります。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="255" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">withDefaults</text>
+  <text x="162.0" y="96" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">初期値</text>
+  <rect x="36" y="108" width="252" height="82" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="50" y="138" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">size</text>
+  <text x="274" y="138" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">10</text>
+  <line x1="46" y1="149" x2="278" y2="149" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="50" y="173" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">color</text>
+  <text x="274" y="173" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"black"</text>
+  <text x="347.0" y="166" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">指定した値</text>
+  <rect x="238" y="178" width="218" height="47" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="252" y="208" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">color</text>
+  <text x="442" y="208" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"red"</text>
+  <path d="M302 131L498 131" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M470 201 H476 Q486 201 486 191 V176 Q486 166 498 166" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <text x="618.0" y="96" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">新しい設定</text>
+  <rect x="512" y="108" width="212" height="82" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="526" y="138" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">size</text>
+  <text x="710" y="138" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">10</text>
+  <rect x="517" y="150" width="202" height="33" rx="6" fill="#ecf8f0" stroke="#1f8a48" stroke-width="1"/>
+  <text x="526" y="173" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">color</text>
+  <text x="710" y="173" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"red"</text>
+  <text x="618" y="220" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">sizeは初期値のまま</text>
+</svg>

@@ -12,6 +12,7 @@
 //     - 負の値や -Infinity も比べる
 //   例: topKey({ a: 1, b: 3, c: 2 }) → "b"
 //   例: topKey({ a: -Infinity, b: -Infinity }) → "a"
+//   （図は Web の問題ページにあります）
 //
 // 復習 問5、問9、02章Q07問18
 

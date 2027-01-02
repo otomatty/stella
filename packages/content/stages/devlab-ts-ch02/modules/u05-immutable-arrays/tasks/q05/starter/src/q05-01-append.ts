@@ -11,5 +11,6 @@
 //     - 元の配列を変えない
 //   例: append(["a", "b"], "c") → ["a", "b", "c"]
 //   例: append(["b", "a", "a"], "a") → ["b", "a", "a", "a"]
+//   （図は Web の問題ページにあります）
 
 export function append() {}

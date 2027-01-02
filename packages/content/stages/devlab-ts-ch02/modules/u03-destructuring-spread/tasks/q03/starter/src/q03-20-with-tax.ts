@@ -33,6 +33,7 @@
 //     order: { quantity: 2 }
 //     結果: { remaining: { id: 1, name: "紙", price: 19, stock: 0 }, total: 40 }
 //   例: prepareOrder({ id: 1, name: "紙", price: 19, stock: 2 }, { quantity: 1.5 }) → Error を投げる
+//   （図は Web の問題ページにあります）
 //
 // 復習 問4、問12、問15、01章Q04問2、02章Q01問9、02章Q02問20
 

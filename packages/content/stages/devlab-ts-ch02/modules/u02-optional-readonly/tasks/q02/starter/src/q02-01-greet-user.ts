@@ -10,5 +10,6 @@
 //   補足: ?? が使える
 //   例: greetUser({ name: "山田太郎", nickname: "たろう" }) → "こんにちは、たろうさん"
 //   例: greetUser({ name: "春", nickname: "" }) → "こんにちは、さん"
+//   （図は Web の問題ページにあります）
 
 export function greetUser() {}

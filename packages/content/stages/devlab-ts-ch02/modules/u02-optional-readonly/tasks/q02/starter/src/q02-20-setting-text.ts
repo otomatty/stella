@@ -31,6 +31,7 @@
 //     base: { darkMode: true }
 //     update: { fontSize: 44 }
 //     結果: { darkMode: true, fontSize: 32, label: "ダーク / 32px" }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問15、問18、問19、01章Q04問9、02章Q01問14
 

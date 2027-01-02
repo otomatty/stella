@@ -13,6 +13,7 @@
 //     - size が0、color が空の文字列でもそのまま使う
 //   例: withDefaults({ color: "red" }) → { size: 10, color: "red" }
 //   例: withDefaults({ size: 0, color: "" }) → { size: 0, color: "" }
+//   （図は Web の問題ページにあります）
 //
 // 2. theme
 //   引数: base（{ size?: number; color?: string }）※ 元の設定。size は整数

@@ -18,6 +18,7 @@
 //     item: { id: 5, name: "茶", price: 120, stock: 8 }
 //     price: 0
 //     結果: { id: 5, name: "茶", price: 0, stock: 8 }
+//   （図は Web の問題ページにあります）
 
 export type Item = { id: number; name: string; price: number; stock: number };
 

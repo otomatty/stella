@@ -18,6 +18,7 @@
 //   条件: 床の面積は rectArea で求める
 //   例: tileCount({ width: 4, height: 3 }, 5) → 3
 //   例: tileCount({ width: 4, height: 3 }, 6) → 2
+//   （図は Web の問題ページにあります）
 //
 // 復習 問3、問9、01章Q02問5、01章Q04問3
 

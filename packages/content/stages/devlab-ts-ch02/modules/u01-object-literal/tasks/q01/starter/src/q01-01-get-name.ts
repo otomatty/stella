@@ -8,5 +8,6 @@
 //   補足: 型に type で名前を付けてもよい
 //   例: getName({ name: "山田", age: 30 }) → "山田"
 //   例: getName({ name: "", age: 72 }) → ""
+//   （図は Web の問題ページにあります）
 
 export function getName() {}

@@ -12,6 +12,7 @@
 //     - function で宣言する
 //     - 分割代入で id を value、name を label として取り出す
 //   例: toOption({ id: 1, name: "りんご", price: 150, stock: 12 }) → { value: 1, label: "りんご" }
+//   （図は Web の問題ページにあります）
 //
 // 2. purchaseOption
 //   引数: item（Item）

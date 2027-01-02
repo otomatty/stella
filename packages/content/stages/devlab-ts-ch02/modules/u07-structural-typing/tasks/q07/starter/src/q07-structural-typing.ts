@@ -52,6 +52,7 @@
 //     options: { max: 2 }
 //     結果: { area: 20, indices: [3, 0] }
 //   例: landscapeReport([{ width: 4, height: 1 }], { max: 0 }) → { area: 0, indices: [] }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問12、問19、問20、02章Q02問6、02章Q05問9、02章Q06問20
 

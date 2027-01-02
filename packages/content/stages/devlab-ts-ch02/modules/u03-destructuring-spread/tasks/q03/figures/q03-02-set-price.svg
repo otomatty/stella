@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264" font-family="Noto Sans JP">
+  <desc>setPriceに価格150円のりんごと新しい価格120円を渡すと、priceだけが120の新しいItemが返り、元のItemはそのままです。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="264" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">setPrice</text>
+  <text x="168.0" y="82" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">元の Item</text>
+  <rect x="38" y="94" width="260" height="152" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="52" y="124" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">id</text>
+  <text x="284" y="124" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <line x1="48" y1="135" x2="288" y2="135" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="52" y="159" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="284" y="159" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"りんご"</text>
+  <line x1="48" y1="170" x2="288" y2="170" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="52" y="194" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="284" y="194" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">150</text>
+  <line x1="48" y1="205" x2="288" y2="205" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="52" y="229" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">stock</text>
+  <text x="284" y="229" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">12</text>
+  <text x="592.0" y="82" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">新しい Item</text>
+  <rect x="462" y="94" width="260" height="152" rx="12" fill="#f5f5f8" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="476" y="124" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">id</text>
+  <text x="708" y="124" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <line x1="472" y1="135" x2="712" y2="135" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="476" y="159" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="708" y="159" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"りんご"</text>
+  <rect x="467" y="171" width="250" height="33" rx="6" fill="#ecf8f0" stroke="#1f8a48" stroke-width="1"/>
+  <text x="476" y="194" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="708" y="194" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">120</text>
+  <text x="476" y="229" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">stock</text>
+  <text x="708" y="229" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">12</text>
+  <text x="380" y="149" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">指定価格</text>
+  <rect x="318" y="157" width="124" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="380.0" y="184" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">120円</text>
+  <path d="M312 216L448 216" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+</svg>

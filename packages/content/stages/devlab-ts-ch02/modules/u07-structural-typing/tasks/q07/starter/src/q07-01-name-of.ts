@@ -8,6 +8,7 @@
 //     x の name
 //   条件: name さえあれば、Cat や Robot のようにほかの項目があっても受け取る
 //   例: nameOf({ name: "ミケ" }) → "ミケ"
+//   （図は Web の問題ページにあります）
 
 export type Cat = { name: string; age: number; meow: string };
 

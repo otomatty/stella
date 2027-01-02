@@ -65,6 +65,7 @@
 //     options: { maxPrice: 30 }
 //     結果: [{ title: "b", price: 30 }, { title: "d", price: 30 }]
 //   例: replaceBook([{ title: "a", price: 1 }], 0, { title: "b", price: 50 }, { maxPrice: 0 }) → []
+//   （図は Web の問題ページにあります）
 //
 // 復習 問15、問17、問18、02章Q01問7、02章Q02問6、02章Q04問14
 

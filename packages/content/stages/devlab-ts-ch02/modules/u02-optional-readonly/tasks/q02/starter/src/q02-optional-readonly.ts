@@ -43,6 +43,7 @@
 //     changes: { name: " C " }
 //     結果: { id: 0, name: "C", nickname: "B" }
 //   例: updateProfile({ id: 1, name: "空" }, { name: " " }) → Error を投げる
+//   （図は Web の問題ページにあります）
 //
 // 復習 問10、問16、問19、01章Q05問9、02章Q01問13
 

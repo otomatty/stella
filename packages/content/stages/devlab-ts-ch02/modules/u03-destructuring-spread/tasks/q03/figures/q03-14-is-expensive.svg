@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 444" font-family="Noto Sans JP">
+  <desc>freeShippingは500円の茶を在庫と同じ2個注文すると、1000円ちょうどでtrueを返します。在庫1個に対する2個の注文はfalseです。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#62626e"/>
+    </marker>
+  </defs>
+  <rect width="760" height="444" rx="16" fill="#ffffff"/>
+  <text x="380" y="36" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">freeShipping</text>
+  <text x="148.0" y="64" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">商品</text>
+  <rect x="24" y="76" width="248" height="152" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="38" y="106" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">id</text>
+  <text x="258" y="106" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <line x1="34" y1="117" x2="262" y2="117" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="38" y="141" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="258" y="141" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"茶"</text>
+  <line x1="34" y1="152" x2="262" y2="152" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="38" y="176" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="258" y="176" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">500</text>
+  <line x1="34" y1="187" x2="262" y2="187" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="38" y="211" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">stock</text>
+  <text x="258" y="211" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <text x="148.0" y="256" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="middle">在庫が少ない商品</text>
+  <rect x="24" y="268" width="248" height="152" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="38" y="298" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">id</text>
+  <text x="258" y="298" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">2</text>
+  <line x1="34" y1="309" x2="262" y2="309" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="38" y="333" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">name</text>
+  <text x="258" y="333" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">"茶"</text>
+  <line x1="34" y1="344" x2="262" y2="344" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="38" y="368" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">price</text>
+  <text x="258" y="368" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">600</text>
+  <line x1="34" y1="379" x2="262" y2="379" stroke="#c4c4ce" stroke-width="1"/>
+  <text x="38" y="403" font-size="18" font-weight="500" fill="#62626e" text-anchor="start">stock</text>
+  <text x="258" y="403" font-size="19" font-weight="700" fill="#1d1d24" text-anchor="end">1</text>
+  <rect x="294" y="123" width="127" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="357.5" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">注文2個</text>
+  <path d="M433 143L470 143" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="482" y="123" width="254" height="41" rx="12" fill="#ecf8f0" stroke="#1f8a48" stroke-width="2"/>
+  <text x="609.0" y="150" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">true · 送料無料</text>
+  <text x="609" y="192" font-size="18" font-weight="500" fill="#62626e" text-anchor="middle">500円×2個で1000円ちょうど</text>
+  <rect x="294" y="325" width="127" height="41" rx="12" fill="#ffffff" stroke="#c4c4ce" stroke-width="2"/>
+  <text x="357.5" y="352" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">注文2個</text>
+  <path d="M433 345L470 345" stroke="#62626e" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <rect x="482" y="325" width="254" height="41" rx="12" fill="#fdefef" stroke="#c93a3a" stroke-width="2"/>
+  <text x="609.0" y="352" font-size="20" font-weight="700" fill="#1d1d24" text-anchor="middle">false · 在庫を超過</text>
+</svg>

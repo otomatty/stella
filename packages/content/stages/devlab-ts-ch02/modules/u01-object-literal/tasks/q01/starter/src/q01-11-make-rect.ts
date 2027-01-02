@@ -23,6 +23,7 @@
 //     - 同じ点なら幅も高さも0
 //   例: fromCorners({ x: 5, y: -1 }, { x: 2, y: 4 }) → { width: 3, height: 5 }
 //   例: fromCorners({ x: 0, y: 1 }, { x: 0, y: 1 }) → { width: 0, height: 0 }
+//   （図は Web の問題ページにあります）
 //
 // 復習 問3、問8、問10、01章Q04問4
 

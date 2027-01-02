@@ -25,6 +25,7 @@
 //     - Error のメッセージは自由
 //   例: retryBudget({}) → 90000
 //   例: retryBudget({ retries: 0, timeoutSeconds: 1.5 }) → 1500
+//   （図は Web の問題ページにあります）
 //
 // 復習 問6、問12、問15、01章Q04問12、02章Q01問9
 
