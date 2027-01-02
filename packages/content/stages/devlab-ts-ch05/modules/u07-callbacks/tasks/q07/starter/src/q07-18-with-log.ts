@@ -7,7 +7,7 @@
 //   引数: x（number）
 //   戻り値: number
 //     fn を1回呼んだ結果
-//   条件: fn を呼ぶ前に、x が 5 なら "call(5)" の形で log の末尾に足す
+//   条件: fn を呼ぶ前に、渡された x を毎回 "call(5)" の形で log の末尾に足す
 //   例:
 //     const log = ["先"];
 //     withLog(log, (n) => n * 2, 5) → 10
